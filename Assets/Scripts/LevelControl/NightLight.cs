@@ -34,7 +34,7 @@ public class NightLight : MonoBehaviour
     private const float PoolRadius = 1.6f, Falloff = 1.3f, PoolLift = 0.9f;
     private const float WarmPeak = 0.42f, AirPeak = 0.04f, HaloPeak = 0.22f;
     private const float TopFade = 0.4f;              // the warm light fades in over this much below the cloth's back edge
-    private const float TutorialDelay = 1.5f;        // the tutorial's drop waits this long after the scene starts
+    private const float TutorialDelay = 0.4f;        // the tutorial opens with the drop (28 November 2026; was 1.5 s, after the first note)
     private const float PendantDrop = 0.55f;         // the pendant's attach point rests this far below the screen's top edge
     private static readonly Color Navy = new Color(0.07f, 0.08f, 0.21f);
     private static readonly Color NightTint = new Color(0.58f, 0.60f, 0.74f);
@@ -54,6 +54,10 @@ public class NightLight : MonoBehaviour
     private MaterialPropertyBlock block;
     private readonly Dictionary<SpriteRenderer, float> tinted = new Dictionary<SpriteRenderer, float>();
     private static Sprite glowSprite, cordSprite;
+
+    /// The light has dropped in and is fully on (true too when this chapter has no light to show). The tutorial waits for
+    /// it before its customer comes.
+    public bool LightOn => started && (fixture == null || lastLit >= 0.99f);
 
     /// Editor captures only: the night as it was before this (no dim, no light).
     public static bool Off;

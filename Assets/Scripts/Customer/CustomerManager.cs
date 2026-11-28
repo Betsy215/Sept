@@ -165,6 +165,11 @@ public class CustomerManager : MonoBehaviour
 
     /// Starts the day's arrivals: one customer now, then one every timeBetweenOrders seconds while the day clock
     /// runs, each waiting for a free slot (two at most) and for the previous one to have reached the counter.
+    /// The tutorial holds the first customer until its light has dropped in and come on (owner, 28 November 2026: "when
+    /// tutorial starts, i want to see the light drop down and turned on as the begining of the tutprial ... then let the
+    /// customer think, just like game play"); TutorialDirector sets and clears it.
+    public static bool HoldArrivals;
+
     public void SpawnCustomerForCurrentLevel()
     {
         if (!enabled) return;
@@ -175,7 +180,7 @@ public class CustomerManager : MonoBehaviour
     {
         while (enabled)
         {
-            yield return new WaitUntil(() => !enabled || (levelManager != null && levelManager.DayOver) || (FreeSlot() >= 0 && !AnyWalkingIn()));
+            yield return new WaitUntil(() => !enabled || (levelManager != null && levelManager.DayOver) || (!HoldArrivals && FreeSlot() >= 0 && !AnyWalkingIn()));
             if (!enabled || (levelManager != null && levelManager.DayOver)) break;
             SpawnOne();
             var interval = orderSystem != null ? Mathf.Max(0.5f, orderSystem.timeBetweenOrders) : 5f;

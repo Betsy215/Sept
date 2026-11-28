@@ -49,7 +49,9 @@ public class TutorialDirector : MonoBehaviour
         if (os != null) os.maxConcurrentOrders = 1;   // a demo like chapter 1's: one customer, no clock, coins given back at the end (owner, 26 October 2026)
         ReplayRequested2 = false;
         if (lm != null && lm.levelInfoText != null) lm.levelInfoText.text = "Tutorial";
+        CustomerManager.HoldArrivals = true;
         BuildUi();
+        captionBox.gameObject.SetActive(false);   // no banner until the customer's order bubble shows (owner, 28 November 2026)
         StartCoroutine(Run2());
     }
 
@@ -61,14 +63,14 @@ public class TutorialDirector : MonoBehaviour
         yield return null;
         if (phaseManager.GetCurrentPhase() == GamePhase.ARRANGEMENT) phaseManager.OnDoneButtonClicked();   // like chapter 1's demo: straight into play
         var station = FindObjectOfType<IceCreamStation>();
-        if (station == null) { Finish2(); yield break; }
+        if (station == null) { CustomerManager.HoldArrivals = false; Finish2(); yield break; }
         var taps = IceCreamStation.Letters.Substring(0, 2);                                   // the two open flavours, tapped vanilla first
         var sorted = taps.ToCharArray(); System.Array.Sort(sorted);
         var want = new string(sorted) + IceCreamStation.WaffleLetter;   // the order as the station spells a glass (sorted scoops, then the waffle), so the serve matches (owner, 26 October: "the ice cream should get served, not it shakes")
         orderSystem.freezeTimer = true;
         orderSystem.forcedNextOrder = new List<string> { "IceCream" }; orderSystem.forcedIceCreamVariant = want;
 
-        Say("A customer walks up");
+        yield return LightFirst();   // as chapter 1's: light, customer, then the first banner with the order bubble
         yield return new WaitUntil(() => customerManager.HasCustomerAtService());
         yield return new WaitUntil(() => orderSystem.IsOrderActive());
         if (PatienceMeter.HoldFourth) yield return FlowerGift();   // chapter 2's gift, once: the customer stands there with three flowers and is handed the fourth
@@ -198,7 +200,9 @@ public class TutorialDirector : MonoBehaviour
         if (os != null) os.maxConcurrentOrders = 1;   // the demo is one customer at the scene's place
         ReplayRequested = false;
         if (lm != null && lm.levelInfoText != null) lm.levelInfoText.text = "Day 0";   // the tutorial is day 0, not counted
+        CustomerManager.HoldArrivals = true;
         BuildUi();
+        captionBox.gameObject.SetActive(false);   // no banner until the customer's order bubble shows (owner, 28 November 2026)
         StartCoroutine(Run());
     }
 
@@ -215,7 +219,9 @@ public class TutorialDirector : MonoBehaviour
         orderSystem.freezeTimer = true; // the demo order must not expire while the captions play
         orderSystem.forcedNextOrder = new List<string> { "Coffee", "Bread" };
 
-        Say("A customer walks up");
+        // the opening (owner, 28 November 2026): the light drops in and comes on, then the customer walks up and thinks as
+        // in a real day, and the first banner shows with the order bubble
+        yield return LightFirst();
         yield return new WaitUntil(() => customerManager.HasCustomerAtService());
         yield return new WaitUntil(() => orderSystem.IsOrderActive());
 
@@ -581,7 +587,17 @@ public class TutorialDirector : MonoBehaviour
         if (SessionManager.Instance != null) SessionManager.Instance.MarkChapter2GiftSeen();
     }
 
-    private void OnDestroy() { PatienceMeter.HoldFourth = false; }   // a tutorial left half way must not leave later customers at three flowers
+    /// The tutorial's opening: wait for the Night Light to drop in and come on (at most 6 s; no light, no wait), a short
+    /// beat, then let the customer come.
+    private IEnumerator LightFirst()
+    {
+        var light = FindObjectOfType<NightLight>(); var t0 = Time.unscaledTime;
+        while (light != null && light.isActiveAndEnabled && !light.LightOn && Time.unscaledTime - t0 < 6f) yield return null;
+        yield return new WaitForSecondsRealtime(0.4f);
+        CustomerManager.HoldArrivals = false;
+    }
+
+    private void OnDestroy() { PatienceMeter.HoldFourth = false; CustomerManager.HoldArrivals = false; }   // a tutorial left half way must not leave later customers at three flowers
 
     private static float Back(float k, float from) { var c = 1.70158f; var e = 1f + (c + 1f) * Mathf.Pow(k - 1f, 3f) + c * Mathf.Pow(k - 1f, 2f); return from + (1f - from) * e; }   // a little past, then back
 
