@@ -87,6 +87,11 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
 <div class="card">
+<p style="margin-top:0"><b>If a release changes how many days a chapter has, what happens to players who update?</b> <small>28 November</small></p>
+<p>Today: their progress would get mixed up. The save keeps days as one running number (day 1 to 28), and the game works out the chapter from today's lengths (12 and 16). Example, chapter 1 grows to 14: a player on chapter 2 day 3 would see their chapter 2 stars on the new chapter 1 days, the new days could count as done, the next day and its difficulty would shift, and the day 9 gift or chapter 2 tutorial could come again.</p>
+<p>The fix, in the same release: the save records the layout it was made with, and the first launch converts every saved day to the new layout. Stars stay on their day, and new days show as not played yet. I build it when you decide the new day counts. Nothing is affected today (no change since 25 October).</p>
+</div>
+<div class="card">
 <p style="margin-top:0"><b>What does a new release change for players who already have the game?</b> <small>28 November</small></p>
 <ul>
 <li><b>Automatic updates on</b> (an iPhone setting since iOS 7, 2013, on by default): iOS installs it by itself, usually overnight on Wi-Fi while charging; Apple gives no timing. They open the game and play on. Many turn it off: on 25 November 5 of 11 players were still on older versions.</li>
