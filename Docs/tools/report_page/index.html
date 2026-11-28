@@ -67,70 +67,50 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">26 November. 2026.11.24 is live on the App Store.</p>
+<p class="sub">28 November. 2026.11.24 is live on the App Store; the next test build waits for your go.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#mvp"><b>4</b>MVP</a><a href="#backlog"><b>5</b>Backlog</a><a href="#analysis"><b>6</b>Analysis</a><a href="#marketing"><b>7</b>Marketing</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><span id="saved"></span></nav>
 
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Test build:</b> everything in MVP is on main; say go when you want it (Q&amp;A lists what is in it).</p>
-<p><b>To pick (Chapter 3 in Current):</b> a window view (1 to 6); the gingham (A, B or C); the room and café sets; the C chapter colours (A, B or C).</p>
-<p><b>To look at:</b> customer fixes as they are now; the yoga snowman; customers in outfits.</p>
+<p><b>Test build:</b> say go when you want it.</p>
+<p><b>Beach outfits:</b> the final check sheet in Current; tick "Ship" or tell me changes.</p>
+<p><b>Day 1 soft opening:</b> tick the ideas you want.</p>
+<p><b>Night Light icon:</b> card and popup in Current.</p>
+<p><b>Chapter 3 picks</b> (Current): window view, gingham, room, café sets, colours.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p>Test build 2026.11.27 waits for your go.</p>
+<p>Waiting on your ticks; the test build waits for your go.</p>
 </div>
 </div>
 
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card">
-<p style="margin-top:0"><b>If a release changes how many days a chapter has, what happens to players who update?</b> <small>28 November</small></p>
-<p>Today: their progress would get mixed up. The save keeps days as one running number (day 1 to 28), and the game works out the chapter from today's lengths (12 and 16). Example, chapter 1 grows to 14: a player on chapter 2 day 3 would see their chapter 2 stars on the new chapter 1 days, the new days could count as done, the next day and its difficulty would shift, and the day 9 gift or chapter 2 tutorial could come again.</p>
-<p>The fix, in the same release: the save records the layout it was made with, and the first launch converts every saved day to the new layout. Stars stay on their day, and new days show as not played yet. I build it when you decide the new day counts. Nothing is affected today (no change since 25 October).</p>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>What does a new release change for players who already have the game?</b> <small>28 November</small></p>
-<ul>
-<li><b>Automatic updates on</b> (an iPhone setting since iOS 7, 2013, on by default): iOS installs it by itself, usually overnight on Wi-Fi while charging; Apple gives no timing. They open the game and play on. Many turn it off: on 25 November 5 of 11 players were still on older versions.</li>
-<li><b>On 2026.11.23 or 2026.11.24 without automatic updates</b>: from 36 hours after the release, when the game opens with internet, a card covers the start menu, map or shop (never during a day): "NEW VERSION! Please update to keep playing." Its only button opens the App Store page. They cannot play until they update. Offline: no card, the old copy plays.</li>
-<li><b>After updating</b>: same coins, stars, day and items, Remove Ads kept. They carry on where they were and meet the new things (Night Light in the star shop, slightly darker nights, the cloth edge, cleaner customers, local price signs, "Try again").</li>
-<li><b>On 2026.11.20 or older</b>: those copies have no check; only automatic updates move them.</li>
-<li>A phone whose iOS is too old for the new version gets no card.</li>
-</ul>
-<p>2026.11.24 has been live for more than 36 hours, so 2026.11.23 copies see the card already.</p>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>What goes in the next test build?</b> <small>27 November</small></p>
-<p><b>Done and on main (goes in):</b> everything in MVP, plus the Night Light (3-star shop item, light per chapter, night slightly dimmer, in the tutorials), the customer clean-ups (Yoga, Girl, Chef, Boy neck), the tablecloth far edge, the price-sign fix.</p>
-<p><b>Almost done (can go in today):</b> 1. the Businessman's glasses: A in (on main); 2. the cookie hanging bulb icon: in (on main). The build waits for your go.</p>
-<p><b>Not in this build:</b> everything for chapter 3 (room, cloths, window, yoga, café sets, winter outfits), the beach outfits.</p>
-<p>Version 2026.11.27 build 0. The Night Light has only been tried in the editor so far, so this build is where to check it on a phone.</p>
-</div>
+<p class="sub" style="margin:0 0 8px">Nothing open.</p>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
-<p class="sub" style="margin:16px 0 8px"><b>Next test build (on main, waiting for your go)</b></p>
+<p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
+<!--INPROGRESS-->
 <div class="card">
-<p style="margin-top:0"><b>Night Light: built, on main (with your three tweaks).</b> <small>Brightest in the middle of the table, fading slowly to the cloth's edges, brighter than before; customers get almost nothing. Without it every night is a touch darker on the table. Chapter 1 mushroom, chapter 2 rattan, chapter 3 fairy lights. 3 stars in the star shop, "A cosy glow for your table at night". <b>Tutorials now open with the light</b>: it drops in and comes on first, then the girl walks up and thinks as in a day, and the first banner shows with her order bubble ("A customer walks up" is gone). <b>28 Nov fixes</b>: the shade hangs from its sleeve on both lamps (no gap), and the mushroom when off is the same lamp as when on, just unlit (bulb visible). Tested in the editor; the next test build checks it on a phone. The shop icon is the cookie hanging bulb.</small></p>
-<p><b>Chapter 1</b></p><div class="two"><figure style="margin:8px 0"><img src="rev25/night_today_c1.jpg" alt="Chapter 1 at night today" style="height:600px;max-height:600px;width:auto"><figcaption>today's night</figcaption></figure><figure style="margin:8px 0"><img src="rev25/night_nolight_c1.jpg" alt="Chapter 1 at night without the light: a little dimmer" style="height:600px;max-height:600px;width:auto"><figcaption>new: no light, a little dimmer</figcaption></figure><figure style="margin:8px 0"><img src="rev25/night_light_c1.jpg" alt="Chapter 1 at night with the mushroom light on the table" style="height:600px;max-height:600px;width:auto"><figcaption>new: with the Night Light</figcaption></figure></div>
-<p><b>Chapter 2</b></p><div class="two"><figure style="margin:8px 0"><img src="rev25/night_today_c2.jpg" alt="Chapter 2 at night today" style="height:600px;max-height:600px;width:auto"><figcaption>today's night</figcaption></figure><figure style="margin:8px 0"><img src="rev25/night_nolight_c2.jpg" alt="Chapter 2 at night without the light" style="height:600px;max-height:600px;width:auto"><figcaption>no light</figcaption></figure><figure style="margin:8px 0"><img src="rev25/night_light_c2.jpg" alt="Chapter 2 at night with the rattan light" style="height:600px;max-height:600px;width:auto"><figcaption>with the Night Light</figcaption></figure></div>
-<p><b>Tutorial opening</b> (chapter 1, editor; the gaps between pictures look longer than on a phone because the editor slows while capturing)</p><figure style="margin:8px 0"><img src="rev25/tut28_opening.jpg" alt="Tutorial opening: light on, the girl walks up, thinks, her order bubble, then the first banner" style="width:100%;max-height:none;height:auto"><figcaption>light on &rarr; she walks up &rarr; thinks &rarr; order bubble &rarr; first banner</figcaption></figure><p><b>The lamps</b></p><figure style="margin:8px 0"><img src="rev25/lamp28_sprites.jpg" alt="Lamp pictures before (top) and after (bottom): sleeve joined to the shade; mushroom off matched to on" style="width:100%;max-height:none;height:auto"><figcaption>top: before; bottom: now (off, on, off, on)</figcaption></figure><figure style="margin:8px 0"><img src="rev25/lamp28_game.jpg" alt="Both lamps in the game, joined to the cord" style="width:100%;max-height:none;height:auto"><figcaption>in the game</figcaption></figure>
-<p><b>In the shop</b> (the cookie hanging bulb, 3 stars)</p><figure style="margin:8px 0"><img src="rev25/nlcookie_card_own.jpg" alt="The cookie hanging bulb in both shops and the buy popup" style="width:100%;max-height:none;height:auto"><figcaption>in the shops and the popup</figcaption></figure><div class="two"><figure style="margin:8px 0"><img src="rev25/light_drop.gif" alt="The light dropping in at night" style="height:480px;max-height:480px;width:auto"><figcaption>the drop</figcaption></figure></div>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.nightlight.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="cur.nightlight.good"> <span>Looks good, into the next test build</span></label></li><li><label><input type="checkbox" data-id="cur.nightlight.change"> <span>Changes (tell me)</span></label></li></ul>
+<p style="margin-top:0"><b>Night Light icon: open eyes on the shop card, sleepy in the popup (on main).</b> <small>The open-eye bulb without its ring knob, made in the same cookie style as the sleepy one. The card shows it; the item popup shows the sleepy bulb. Captured in the editor.</small></p>
+<figure style="margin:8px 0"><img src="rev25/nlicon28.jpg" alt="Star shop with the open-eye cookie bulb on the Night Light card, and the popup with the sleepy cookie bulb" style="width:100%;max-height:none;height:auto"><figcaption>left: the shop card; right: the popup</figcaption></figure>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.nlicon28.good"> <span>Looks good</span></label></li><li><label><input type="checkbox" data-id="cur.nlicon28.change"> <span>Changes (tell me)</span></label></li></ul>
 </div>
 <div class="card">
-<p style="margin-top:0"><b>Customer fixes: how they are now (all on main).</b> <small><b>Businessman</b>: right lens frame on its original circle, clear glass (below: in the game, and today's files close up). <b>Boy</b>: neck and hood lining repainted clean, face his own. <b>Yoga</b>, <b>Chef</b>: done. <b>Girl</b>: white bits removed on both sides of her hair. Each sheet: before | after (after = now).</small></p>
-<figure style="margin:8px 0"><img src="rev25/bm_glass_game.jpg" alt="The Businessman in chapter 2, happy and waiting, with close-ups of the fixed glasses" style="width:100%;max-height:none;height:auto"><figcaption>Businessman in the game</figcaption></figure>
-<div class="two"><figure style="margin:8px 0"><img src="rev25/bm_glass_now.jpg" alt="The Businessman now: neutral and happy, light and dark, small, 2x and 4x" style="height:600px;max-height:600px;width:auto"><figcaption>Businessman now</figcaption></figure></div>
-<figure style="margin:8px 0"><img src="rev25/clean_boy.jpg" alt="Boy neck before and after at 1x, 2x, 4x and game size" style="width:100%;max-height:none;height:auto"><figcaption>Boy: before | after</figcaption></figure><div class="two"><figure style="margin:8px 0"><img src="rev25/clean_game_c1.jpg" alt="Chapter 1 in the game with the Boy in the line" style="height:520px;max-height:520px;width:auto"><figcaption>Boy in the game</figcaption></figure><figure style="margin:8px 0"><img src="rev25/clean_yoga.jpg" alt="yoga before and after" style="height:420px;max-height:420px;width:auto"><figcaption>yoga</figcaption></figure><figure style="margin:8px 0"><img src="rev25/clean_chef.jpg" alt="chef before and after" style="height:420px;max-height:420px;width:auto"><figcaption>chef</figcaption></figure><figure style="margin:8px 0"><img src="rev25/clean_girl.jpg" alt="girl before and after" style="height:420px;max-height:420px;width:auto"><figcaption>girl</figcaption></figure></div>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.custfix.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="cur.custfix.more"> <span>More to fix (tell me)</span></label></li></ul>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Two bulbs kept for later (your pick).</b> <small>Bulb 4 (open eyes, mint base, soft glow) and the hanging bulb (alt). The hanging one is being remade in full cookie style for the Night Light (see Me).</small></p>
-<figure style="margin:8px 0"><img src="rev25/nlbulb_card_4.jpg" alt="Bulb 4: open eyes, mint base, soft glow, in the shops and popup" style="width:100%;max-height:none;height:auto"><figcaption><b>4</b></figcaption></figure><figure style="margin:8px 0"><img src="rev25/nlbulb_card_alt.jpg" alt="The hanging bulb: ring, base, then glass at the bottom, in the shops and popup" style="width:100%;max-height:none;height:auto"><figcaption><b>alt</b> hanging</figcaption></figure><ul class="checks"><li><label><input type="checkbox" data-id="cur.nlkeep.seen"> <span>Seen, remove this</span></label></li></ul>
+<p style="margin-top:0"><b>Day 1 as a soft opening: ideas.</b> <small>Day 1 today: 48 s, a customer every 4 s (about 9), each waits 7 s, 1 or 2 items. Only 8 of 27 new players got 3 stars on their first try; 9 of the 15 with 2 stars quit right there. Tick any; I suggest 1 + 2 + 3 + 6 together.</small></p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.soft28.patience"> <span><strong>1. Patient first customers</strong>: they wait 11 s instead of 7 on day 1.</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.fewer"> <span><strong>2. A gentle stream</strong>: one customer every 6 s (about 6 in the day), one at the counter at a time.</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.single"> <span><strong>3. One item each</strong>: bread or coffee only; two-item orders start on day 2.</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.ramp"> <span><strong>4. A warm-up</strong>: the first three customers order one item and are extra patient, then the day goes on as today.</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.help"> <span><strong>5. A helping hand</strong>: if an order waits 3 s untouched, the tutorial hand points at the food (day 1 only).</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.sign"> <span><strong>6. "Soft opening" look</strong>: a ribbon and a small "Soft opening" sign on the truck, the day card says "Soft opening" instead of "Day 1".</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.stars"> <span><strong>7. Kinder stars on day 1</strong>: 3 stars when at most one customer leaves unserved.</span></label></li>
+<li><label><input type="checkbox" data-id="cur.soft28.gift"> <span><strong>8. An opening gift</strong>: day 1 always ends with a small gift (coins or a candy) whatever the stars.</span></label></li>
+</ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>Chapter 3 (drafts, nothing in the game yet)</b></p>
 <div class="card">
@@ -171,15 +151,20 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <ul class="checks"><li><label><input type="checkbox" data-id="cur.c3col.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="cur.c3col.a"> <span>A</span></label></li><li><label><input type="checkbox" data-id="cur.c3col.b"> <span>B</span></label></li><li><label><input type="checkbox" data-id="cur.c3col.c"> <span>C (Gemini; the inside done the same way after 8 PM)</span></label></li><li><label><input type="checkbox" data-id="cur.c3col.more"> <span>Stronger still</span></label></li></ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>Customers in outfits (waiting on your tick)</b></p>
+<p class="sub" style="margin:16px 0 8px"><b>Beach outfits for chapter 2: final check</b></p>
 <div class="card">
-<p style="margin-top:0"><b>All customers now: S2 edge, regular, beach and winter.</b> <small>The thin soft contour (S2) instead of the dark glow, on every sprite; the Boy with his jaw and chin fixed; Kid and Chef with the smaller heads (Chef slimmer and taller); the Kid and Yoga fixes. Rows: regular (the game today, chapter 1), beach (chapter 2), winter (chapter 3). Waiting, then happy.</small></p>
-<figure style="margin:8px 0"><img src="rev25/outfits_overview.jpg" alt="All seven customers in regular, beach and winter outfits, waiting, with the thin soft contour" style="width:100%;max-height:none;height:auto"><figcaption><b>1</b> waiting</figcaption></figure><figure style="margin:8px 0"><img src="rev25/outfits_overview_happy.jpg" alt="The same, happy" style="width:100%;max-height:none;height:auto"><figcaption><b>2</b> happy</figcaption></figure><p style="font-size:14px">In the game today: S2 on all seven (waiting and happy), on main. Not in the game yet: the beach and winter outfits, and the smaller Kid and Chef heads in the regular row (they wait for your yes). Beach and winter happy sprites keep the outfit's waiting pose with the happy face.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.cust28.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="cur.cust28.outfits"> <span>Put beach in chapter 2 and winter in chapter 3</span></label></li><li><label><input type="checkbox" data-id="cur.cust28.kidchef"> <span>Use the smaller Kid and Chef heads in the regular row too</span></label></li><li><label><input type="checkbox" data-id="cur.cust28.gestures"> <span>Get the happy gestures for beach and winter (ChatGPT)</span></label></li><li><label><input type="checkbox" data-id="cur.cust28.some"> <span>Some need changes (tell me)</span></label></li></ul>
+<p style="margin-top:0"><b>Everyone except the winter set: today's sprites (top row) and the beach set (bottom row).</b> <small>1:1 pixels, feet on one line, over chapter 2's beach. Waiting first, then happy. As you asked before, the beach Kid's head is 85 % and the beach Chef's head 88 % and slimmer; their everyday sprites in the game are unchanged.</small></p>
+<figure style="margin:8px 0"><img src="rev25/beach28_neutral.jpg" alt="Seven customers waiting: everyday on top, beach below" style="width:100%;max-height:none;height:auto"><figcaption>waiting</figcaption></figure>
+<figure style="margin:8px 0"><img src="rev25/beach28_happy.jpg" alt="Seven customers happy: everyday on top, beach below" style="width:100%;max-height:none;height:auto"><figcaption>happy</figcaption></figure>
+<p><b>Fixed in this check</b> (left of each pair: before): the Kid's light line across the jaw, the ragged hair under her ear, the step where her collar meets her hair, light specks on her hair edge; Grandma's white and dark bits beside her neck and the orange jag on her shoulder.</p>
+<figure style="margin:8px 0"><img src="rev25/beach28_fixes.jpg" alt="Before and after: beach Kid (top) and beach Grandma (bottom), waiting and happy" style="width:100%;max-height:none;height:auto"><figcaption>top: Kid; bottom: Grandma (before, after, before, after)</figcaption></figure>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.beach28.ship"> <span>Ship the beach outfits in chapter 2</span></label></li><li><label><input type="checkbox" data-id="cur.beach28.change"> <span>Changes first (tell me)</span></label></li></ul>
 </div>
-
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
 <ol>
-<li>Businessman glasses: the right lens frame on its original circle, clear glass; Night Light icon: the cookie hanging bulb.</li>
+<li>Night Light: 3-star star-shop item, a light per chapter (mushroom, rattan; fairy lights for chapter 3), brightest in the middle of the table, nights a touch darker without it; the shades hang from their sleeves; the mushroom off is the same lamp unlit.</li>
+<li>Tutorials open with the light: it drops in and comes on, the customer walks up and thinks, the first banner shows with the order bubble.</li>
+<li>Customer clean-ups: Yoga's hair, the Girl's hair on both sides, the Chef's ear, the Boy's neck; the Businessman's right lens on its original circle, clear glass.</li>
 <li>Shop prices draw in every currency: ฿ and ₫ as "THB 39", "VND 25,000"; one line on the card; blue in the popup.</li>
 <li>Tablecloth far edge a: the cloth rolls away at the far edge, chapters 1 and 2 (3aa7b508).</li>
 <li>Remove Ads prices set 27 Nov (live now): US$1.99 base; Philippines ₱49, Indonesia Rp15,000, Vietnam 25,000₫, Malaysia RM4.90, Thailand ฿39; other countries Apple's automatic conversion.</li>
@@ -209,51 +194,25 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 </ol>
 
 <h2 id="backlog"><span class="n">5</span>Backlog</h2>
-<p class="sub" style="margin:0 0 8px">Nothing open.</p>
+<div class="card">
+<p style="margin-top:0"><b>Ideas kept from the analysis and market research</b> <small>(tick one to start it)</small></p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="mk.rev25.rating"> <span><strong>Ask for a rating sooner</strong>: after the first 3-star day.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.ads"> <span><strong>Fewer early ads</strong>: none right after a 1- or 2-star day.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.event"> <span><strong>Winter chapter on the App Store</strong>: feature request and an In-App Event.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.aso"> <span><strong>Search words</strong>: "cooking game", "bakery" in the subtitle; all 100 keyword letters.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.reward"> <span><strong>Rewarded ads players want</strong>: double coins at the day end, retry with extra time.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.mediation"> <span><strong>More ad networks</strong> for better pay in Asia.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.lang"> <span><strong>Store page</strong> in Indonesian, Vietnamese and Thai.</span></label></li>
+<li><label><input type="checkbox" data-id="mk.rev25.video"> <span><strong>Short videos</strong>, a Reddit post and a press email at the winter launch.</span></label></li>
+</ul>
+</div>
 
 <h2 id="analysis"><span class="n">6</span>Analysis</h2>
-<div class="card">
-<p style="margin-top:0"><b>Yesterday, 27 November, and what the data says for tuning.</b> <small>Unity Analytics and Unity Ads, read 28 November. The tuning numbers pool every day played on 2026.11.20, .23 and .24 since 20 November: 28 players, 161 days (you left out).</small></p>
-<p><b>Yesterday</b>: 5 new players, 1 returning. All 5 finished the tutorial and day 1. Vietnam played 70 minutes, days 1 to 12, all 3 stars. 21 between-days ads started, 5 watched; Unity paid $0.03 for 23 ads ($0.68 for the week).</p>
-<p><b>1. Day 1 decides who stays.</b></p>
-<ul>
-<li>First try at day 1: <b>8 of 27 got 3 stars</b> (30 %), 15 got 2, 4 got 1 or 0.</li>
-<li>All 8 with 3 stars played day 2. Of the 15 with 2 stars, <b>9 stopped right after day 1</b>.</li>
-<li>Days 1 to 3: after a 2-star day 12 of 31 stopped there; after a 3-star day, 4 of 33.</li>
-</ul>
-<p><b>2. Day 1 is the hardest day for a new player.</b> 3 stars on the first try: day 1 30 %, days 2 and 3 about 50 %, days 4 to 12 about 70 %. Day 1 today: each customer waits 7 seconds (3 flowers), one arrives every 4 seconds, 1 or 2 items, 48-second day. Two stars on day 1 means one or two customers left with part of their order while the player was still learning the taps.</p>
-<p><b>3. Few replay a weak day.</b> Only 18 of 73 days under 3 stars were played again straight away. The "Try again" label (on main, next build) should help.</p>
-<p><b>4. Players who stay find it easy.</b> Days 9 to 12: 15 of 20 first tries got 3 stars. A day grows from about 1 minute (day 1) to 2 minutes (day 20).</p>
-<p><b>Ideas to tune</b> (nothing changes until you tick)</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="an.nov28.patience"> <span><strong>More time on days 1 and 2</strong>: customers wait 10 seconds instead of 7, only on those two days. Aim: most first tries get 3 stars.</span></label></li>
-<li><label><input type="checkbox" data-id="an.nov28.d1stars"> <span><strong>Kinder stars on day 1 only</strong>: 3 stars when at most one customer left unserved.</span></label></li>
-<li><label><input type="checkbox" data-id="an.nov28.seen"> <span>Seen, remove this</span></label></li>
-</ul>
-</div>
+<p class="sub" style="margin:0 0 8px">Nothing new.</p>
 
 <h2 id="marketing"><span class="n">7</span>Marketing</h2>
-<div class="card">
-<p style="margin-top:0"><b>How to grow: market research, 25 November.</b> <small>Our numbers: ~50 installs a week, mostly Philippines, Indonesia, Vietnam; no ratings; most players leave in days 1-3. Cooking games that do well start gently, run limited-time events and sell a retry right after a lost level. Players dislike heavy ads early.</small></p>
-<p><b>Quick wins</b></p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="mk.rev25.seen"> <span>Seen, remove this</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.rating"> <span><strong>Ask for a rating sooner</strong>: after the first 3-star day. Today it waits for day 3, which most players never reach.</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.ads"> <span><strong>Fewer early ads</strong>: no ad right after a 1- or 2-star day (that is where players leave), and maybe the first ad later than day 3.</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.easy"> <span><strong>Gentler days 2 and 3</strong>: a little more patience or fewer items per order, so new players keep 3 stars.</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.event"> <span><strong>Winter chapter on the App Store</strong>: ask Apple to feature it (form in App Store Connect, needs 2+ weeks) and make an In-App Event "New Season" (two pictures, no words on them).</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.aso"> <span><strong>Search words</strong>: "cooking game" and "bakery" in the subtitle, and use all 100 keyword letters.</span></label></li>
-</ul>
-<p><b>Bigger steps</b></p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="mk.rev25.price"> <span>Lower prices for the Philippines, Indonesia and Vietnam; a cheap starter pack after day 3; Remove Ads with a bonus</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.reward"> <span>Rewarded ads players want: double coins at the day end, retry with extra time after a weak day</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.mediation"> <span>More ad networks (Unity LevelPlay + AdMob) for better pay in Asia</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.lang"> <span>Store page in Indonesian, Vietnamese and Thai</span></label></li>
-<li><label><input type="checkbox" data-id="mk.rev25.video"> <span>Short videos (YouTube Shorts first) and a Reddit post and press email at the winter launch</span></label></li>
-</ul>
-<p style="margin:8px 0 0;font-size:14px">For scale: a typical casual game keeps about 22 % of players the next day (the best quarter about 30 %) and about 4 % after a week. Ads in Southeast Asia pay a fraction of the US.</p>
-</div>
+<p class="sub" style="margin:0 0 8px">Nothing open.</p>
 
 </main>
 <script>

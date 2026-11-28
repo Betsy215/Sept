@@ -933,7 +933,10 @@ public class ShopManager : MonoBehaviour
         var iconImage = iconTransform != null ? iconTransform.GetComponent<Image>() : null;
         if (popupItemIcon != null && iconImage != null)
         {
-            popupItemIcon.sprite = iconImage.sprite;
+            // an item can have its own picture for the popup: Resources/Cookies/<item>_popup (owner, 28 November 2026: the
+            // Night Light's card shows the open-eye bulb, its popup the sleepy one)
+            var own = !string.IsNullOrEmpty(item.itemName) ? Resources.Load<Sprite>("Cookies/" + item.itemName + "_popup") : null;
+            popupItemIcon.sprite = own != null ? own : iconImage.sprite;
             popupItemIcon.preserveAspect = true;   // the cookies are not all square (17 November)
 
             var iconRect = iconTransform.GetComponent<RectTransform>();
