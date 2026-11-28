@@ -84,12 +84,26 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 </div>
 
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
+<ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
+<div id="qa-body">
+<div class="card">
+<p style="margin-top:0"><b>What does a new release change for players who already have the game?</b> <small>28 November</small></p>
+<ul>
+<li><b>Automatic updates on</b> (most phones): iOS installs it by itself within a day or two. They open the game and play on.</li>
+<li><b>On 2026.11.23 or 2026.11.24 without automatic updates</b>: from 36 hours after the release, when the game opens with internet, a card covers the start menu, map or shop (never during a day): "NEW VERSION! Please update to keep playing." Its only button opens the App Store page. They cannot play until they update. Offline: no card, the old copy plays.</li>
+<li><b>After updating</b>: same coins, stars, day and items, Remove Ads kept. They carry on where they were and meet the new things (Night Light in the star shop, slightly darker nights, the cloth edge, cleaner customers, local price signs, "Try again").</li>
+<li><b>On 2026.11.20 or older</b>: those copies have no check; only automatic updates move them.</li>
+<li>A phone whose iOS is too old for the new version gets no card.</li>
+</ul>
+<p>2026.11.24 has been live for more than 36 hours, so 2026.11.23 copies see the card already.</p>
+</div>
 <div class="card">
 <p style="margin-top:0"><b>What goes in the next test build?</b> <small>27 November</small></p>
 <p><b>Done and on main (goes in):</b> everything in MVP, plus the Night Light (3-star shop item, light per chapter, night slightly dimmer, in the tutorials), the customer clean-ups (Yoga, Girl, Chef, Boy neck), the tablecloth far edge, the price-sign fix.</p>
 <p><b>Almost done (can go in today):</b> 1. the Businessman's glasses: A in (on main); 2. the cookie hanging bulb icon: in (on main). The build waits for your go.</p>
 <p><b>Not in this build:</b> everything for chapter 3 (room, cloths, window, yoga, café sets, winter outfits), the beach outfits.</p>
 <p>Version 2026.11.27 build 0. The Night Light has only been tried in the editor so far, so this build is where to check it on a phone.</p>
+</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
@@ -194,83 +208,22 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 
 <h2 id="analysis"><span class="n">6</span>Analysis</h2>
 <div class="card">
-<p style="margin-top:0"><b>Yesterday, 27 November (Pacific).</b> <small>Unity Analytics and Unity Ads, read 28 November. Apple's downloads and purchases need your App Store Connect sign-in (the session ran out).</small></p>
-<p><b>Players (store copies, all on 2026.11.24)</b>: 5 new, 1 returning. You did not play the store copy.</p>
+<p style="margin-top:0"><b>Yesterday, 27 November, and what the data says for tuning.</b> <small>Unity Analytics and Unity Ads, read 28 November. The tuning numbers pool every day played on 2026.11.20, .23 and .24 since 20 November: 28 players, 161 days (you left out).</small></p>
+<p><b>Yesterday</b>: 5 new players, 1 returning. All 5 finished the tutorial and day 1. Vietnam played 70 minutes, days 1 to 12, all 3 stars. 21 between-days ads started, 5 watched; Unity paid $0.03 for 23 ads ($0.68 for the week).</p>
+<p><b>1. Day 1 decides who stays.</b></p>
 <ul>
-<li><b>Funnel, new players:</b> 5 opened &rarr; 5 finished the tutorial &rarr; 5 finished day 1 &rarr; 3 finished day 2 &rarr; 2 reached day 7 &rarr; 1 reached chapter 2. Best tutorial day yet: nobody left in it.</li>
-<li><b>Day 1 stars decide again:</b> the three with 3 stars went on; the two with 2 stars (Slovenia, Thailand 0db8dc) left right after day 1. Same as 21 to 23 November.</li>
-<li><b>Vietnam (376dfc), 00:14, 70 minutes:</b> chapter 1 days 1 to 12, all 3 stars (day 8 replayed from 2 to 3), then closed 22 seconds into chapter 2 day 1. Bought 20 things, star items too (Star Yoga, Star Kitchen, a coin star). 13 between-days ads: 3 watched, 10 skipped. Once closed the app right after an ad and came back 1.5 minutes later.</li>
-<li><b>Philippines (8e7321), 04:02, 19 minutes:</b> days 1 to 7 (3 stars except days 4 and 7: 2), 8 things bought, 5 ads (1 watched). Left after day 7.</li>
-<li><b>Thailand (864a34), 23:03:</b> days 1 and 2, 3 stars, bought Juice, Yoga and the oven, closed before day 3 (where the first ad comes).</li>
-<li><b>Returning, Malaysia (3d8e9c)</b>, third day in a row: days 11 to 13, chapter 2 day 1 at 2 stars, replayed to 3. 3 ads (1 watched).</li>
+<li>First try at day 1: <b>8 of 27 got 3 stars</b> (30 %), 15 got 2, 4 got 1 or 0.</li>
+<li>All 8 with 3 stars played day 2. Of the 15 with 2 stars, <b>9 stopped right after day 1</b>.</li>
+<li>Days 1 to 3: after a 2-star day 12 of 31 stopped there; after a 3-star day, 4 of 33.</li>
 </ul>
-<p><b>Ads</b>: 21 between-days ads started, 5 watched to the end (24 %). Unity Ads 27 November (UTC): <b>23 ads, $0.03</b>, the most ads of the week but the lowest pay ($1.12 per 1,000; Vietnam and the Philippines pay little). 7 days to 27 November: <b>$0.68</b>.</p>
-<p><b>Purchases</b>: the game does not log Remove Ads or star pack buys, so Apple is the only source; the new local prices went live 27 November.</p>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Yesterday, 26 November (Pacific).</b> <small>Unity Analytics and Unity Ads, read 27 November. Apple's numbers need your App Store Connect sign-in (the session ran out).</small></p>
-<p><b>You</b>: no play from your phone, neither the store copy nor TestFlight. The only test data is the Unity editor's (my recordings).</p>
-<p><b>Players (store copies)</b>: 5 new (maybe 4 people), 3 returning, all on 2026.11.24 except one.</p>
-<ul>
-<li><b>New, funnel:</b> 5 opened &rarr; 5 started the tutorial &rarr; 3 finished it &rarr; 2 finished day 1 &rarr; 2 finished day 2.</li>
-<li><b>France (d7f610)</b>: tutorial, day 1 and day 2 both 3 stars, bought Juice and a flower pot, 6 minutes. An earlier France opening that morning (b21a97, the same iPhone model) stopped at tutorial step 9; probably the same person, reinstalled.</li>
-<li><b>Thailand (b5aed3)</b>: day 1 got 1 star; they watched a coin ad, then <b>started a new game three more times</b> to play day 1 again (2, 2, then 2 stars and day 2 at 2 stars with Juice bought). Each new game wiped their save and replayed the tutorial. They wanted another try at day 1 and found New game, not the map's replay. An idea: a "Try again" button on the day-end card when a day ends under 3 stars.</li>
-<li><b>Indonesia, iPad (190ca5)</b>: finished the tutorial, never started day 1. <b>UK, iPad (ef37fd)</b>: left at tutorial step 6.</li>
-<li><b>Returning, Malaysia (3d8e9c)</b>, the best player since the 25th: days 7 to 10, all 3 stars. 4 between-days ads: 1 watched, 3 skipped.</li>
-<li><b>Returning, Japan (7c83c0)</b>: days 2 and 3, both 3 stars. No ad at the start of day 3, where the first one is due: either none was ready or the app was closed during it.</li>
-<li><b>Returning, US (488062)</b>: day 5, 1 star.</li>
-</ul>
-<p><b>Income</b>: Unity Ads <b>$0.06</b> on 26 November (UTC), 11 ads shown; <b>$0.75</b> for the 7 days to 26 November, 74 % more than the week before. Downloads and purchases: waiting on your App Store Connect sign-in.</p>
-</div>
-
-<div class="card">
-<p style="margin-top:0"><b>Yesterday, 25 November (Pacific).</b> <small>Unity Analytics and Unity Ads, read 26 November 08:10; Apple for 25 November (UTC).</small></p>
-<p><b>Players (store copies)</b>: 10 new, 1 returning. You did not play (store or TestFlight).</p>
-<ul>
-<li><b>Funnel:</b> 10 opened &rarr; 6 started the tutorial &rarr; 5 finished it &rarr; 5 finished day 1 &rarr; 4 finished day 2 &rarr; 1 went further.</li>
-<li><b>4 of 10 left at the first screen</b> (opened, never started the tutorial): US, US, Vietnam, China. That is a lot; one thing they all meet at first launch is the notification prompt (review problem R2), which the game never uses.</li>
-<li><b>The best player: Malaysia (3d8e9c)</b>, 09:04 to 09:36, on the old 2026.11.20: days 1 to 6, and replayed every day that ended on 2 stars until it got 3. 15 things bought (Juice, Grandma, Choux, Chef, the oven upgrade, the yoga lady...). 7 between-days ads (2 watched, 5 skipped) and 1 coin ad watched.</li>
-<li><b>South Africa (abfd66)</b>: day 1 3 stars, day 2 2 stars, bought Juice, Grandma and the yoga lady, then left.</li>
-<li><b>Indonesia, iPad (8d30c5)</b>: day 1 2 stars, day 2 3 stars, still going at the end of the day.</li>
-<li><b>Philippines (d4dc67)</b>, on the old 2026.11.23: day 1 2 stars, an ad after it, day 2 1 star, left.</li>
-<li><b>Philippines, iPad (2257af)</b>: day 1 2 stars, left; opened again in the evening.</li>
-<li><b>Vietnam (8b56b9)</b>: left at tutorial step 5.</li>
-<li><b>Returning, US (488062)</b>, first seen 13 November: days 3 and 4, no stars on either.</li>
-<li><b>Old versions:</b> 5 of the 11 played 2026.11.18, .20 or .23 (automatic updates off).</li>
-<li>One US first opening came from an unknown device ("iPhone99,7"), maybe a test or review device; counted above.</li>
-</ul>
-<p><b>Income</b>: <b>$0.10</b>, all ads, all from players (12 ads shown, most by the Malaysian player). No purchases. <b>Downloads</b> (Apple, 25 November UTC): 8.</p>
-</div>
-
-<div class="card">
-<p style="margin-top:0"><b>Yesterday, 24 November (Pacific).</b> <small>Unity Analytics, read 25 November 07:45.</small></p>
-<p><b>Players (store copies)</b></p>
-<ul>
-<li><b>3 new players, all finished the tutorial; only 1 started day 1.</b> A quiet day.</li>
-<li><b>US, iPad (5e4c6b), 17:38, on 2026.11.23:</b> day 1 two stars ($239), day 2 <b>no stars</b> ($186), day 3 <b>no stars</b> ($314). Earned more on day 3 than on day 1, so they were serving; customers just left before their whole order was done. Skipped all 3 between-days ads; sat 20 minutes on the last one, then left.</li>
-<li><b>China (c087f3), 22:48:</b> finished the tutorial, did not start day 1.</li>
-<li><b>Indonesia (3e57ca), 01:27:</b> finished the tutorial and closed 3 seconds later (already in the card below).</li>
-<li><b>Income without you: $0.04</b> (ads only, no purchases). With your play: $0.24.</li>
-<li>Left out: Apple's review of 2026.11.24 (US iPhone, 13:09, on 2026.11.24, stopped at tutorial step 3, as every review run does).</li>
-</ul>
-<p><b>You</b></p>
-<ul>
-<li><b>Store copy (2026.11.23), 10:36 to 12:17:</b> new game, tutorial, chapter 1 days 1 to 9, then chapter 2 day 1. Stars 3, 2, 2, 2, 3, 3, 2, 2, 2 and 2. 18 things bought. 9 between-days ads (8 watched, the last skipped) and 1 coin ad: ads loaded every time. Every event arrived.</li>
-<li><b>TestFlight (2026.11.24), 15:55 to 16:00:</b> chapter 1 day 10 and chapter 2 day 2, three stars each.</li>
-</ul>
-</div>
-
-<div class="card">
-<p style="margin-top:0"><b>Players, 22 Nov 9:00 to 24 Nov 9:40 (Pacific).</b> <small>Unity Analytics, production (store copies only).</small></p>
-<ul>
-<li><b>13 players, 12 of them new.</b> By country: Indonesia 3, China 2, US 2, Philippines, Pakistan, Egypt, Cambodia, Taiwan and Malaysia 1 each. Almost all Asia again.</li>
-<li><b>Tutorial:</b> 7 of the 12 new players finished it. 4 left in the first captions (steps 0 to 5), within a minute. One of those, a US player on 2026.11.23 at 13:24 on the 23rd, is Apple's reviewer (the build under review).</li>
-<li><b>Two players played a lot:</b>
-<ul>
-<li><b>Indonesia (599414):</b> 7 visits over two days. Finished all of chapter 1 and is on chapter 2 day 7, with 23 days finished (replays included) and 27 things bought, the whole shop. <b>Not a single ad in all that time.</b> That is the ad start failing and never retrying, the bug fixed for the next release.</li>
-<li><b>Philippines (425b7c):</b> 4 visits. Finished chapter 1 and reached chapter 2 day 1, 23 things bought. 13 between-days ads, 10 of them skipped; the Daily Treats ad was watched. These are the Philippine ads that made 23 November's income so small.</li>
-</ul></li>
-<li><b>Others:</b> Egypt played 3 days and watched both its ads (one rewarded). Indonesia (9b5f99) played 1 day. Malaysia came back for days 1 and 2. China (e7015c) played day 1. Pakistan and Indonesia (3e57ca) finished the tutorial but did not start day 1.</li>
+<p><b>2. Day 1 is the hardest day for a new player.</b> 3 stars on the first try: day 1 30 %, days 2 and 3 about 50 %, days 4 to 12 about 70 %. Day 1 today: each customer waits 7 seconds (3 flowers), one arrives every 4 seconds, 1 or 2 items, 48-second day. Two stars on day 1 means one or two customers left with part of their order while the player was still learning the taps.</p>
+<p><b>3. Few replay a weak day.</b> Only 18 of 73 days under 3 stars were played again straight away. The "Try again" label (on main, next build) should help.</p>
+<p><b>4. Players who stay find it easy.</b> Days 9 to 12: 15 of 20 first tries got 3 stars. A day grows from about 1 minute (day 1) to 2 minutes (day 20).</p>
+<p><b>Ideas to tune</b> (nothing changes until you tick)</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="an.nov28.patience"> <span><strong>More time on days 1 and 2</strong>: customers wait 10 seconds instead of 7, only on those two days. Aim: most first tries get 3 stars.</span></label></li>
+<li><label><input type="checkbox" data-id="an.nov28.d1stars"> <span><strong>Kinder stars on day 1 only</strong>: 3 stars when at most one customer left unserved.</span></label></li>
+<li><label><input type="checkbox" data-id="an.nov28.seen"> <span>Seen, remove this</span></label></li>
 </ul>
 </div>
 
@@ -308,12 +261,13 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
   let state={};
   try{ const snap=await ref.get(); const d=snap&&typeof snap.data==='function'?snap.data():snap; if(d&&typeof d==='object'&&d.exists!==false) state=Object.assign({},d); }catch(e){}
   for(const b of boxes) b.checked=state[b.dataset.id]===true;
+  const qaBody=document.getElementById('qa-body'); const qaShow=()=>{ if(qaBody) qaBody.style.display=state['qa.clear']===true?'none':''; }; qaShow();
   let busy=false, dirty=false;
   async function flush(){ if(busy){ dirty=true; return; } busy=true; dirty=false;
     try{ await ref.set(state); saved.textContent='ticks saved '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); }
     catch(e){ saved.textContent='tick not saved'; }
     busy=false; if(dirty) flush(); }
-  for(const b of boxes) b.addEventListener('change',()=>{ state[b.dataset.id]=b.checked; state[b.dataset.id+'@']=new Date().toISOString(); flush(); });
+  for(const b of boxes) b.addEventListener('change',()=>{ state[b.dataset.id]=b.checked; state[b.dataset.id+'@']=new Date().toISOString(); qaShow(); flush(); });
 })();
 </script>
 </body></html>

@@ -1,4 +1,4 @@
-> **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). Sections: Next, Q&A, Current, MVP, Backlog, Analysis, Marketing (numbered 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
+> **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). Sections: Next, Q&A, Current, MVP, Backlog, Analysis, Marketing (numbered 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. **28 November:** Q&A has a `qa.clear` box ("Clear: I have read this section"): ticked, the page hides `#qa-body` at once; the next session deletes the cards inside `#qa-body` and sets `qa.clear` back to false (db_write) before adding new Q&A content. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
 
 # The report: how to write it and how to use it
 
