@@ -248,6 +248,11 @@ public class PatienceMeter : MonoBehaviour
                 if (t >= 1f) f.gone = true;
             }
             else if (s > 0.02f) f.head.localPosition = new Vector3(0f, 0.04f, 0f);
+            if (f.gone)   // a flower that has dropped stays gone (owner, 28 November 2026: "don't show faded flowers"; the petal
+            {             // loop above set it back to 25 % every frame after its fall, a ghost flower)
+                foreach (var p in f.petals) { var c = p.color; c.a = 0f; p.color = c; }
+                var gc = f.centre.color; gc.a = 0f; f.centre.color = gc;
+            }
         }
     }
 
