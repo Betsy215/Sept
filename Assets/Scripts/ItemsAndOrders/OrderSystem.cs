@@ -516,7 +516,8 @@ public class OrderSystem : MonoBehaviour
     [System.NonSerialized] public bool freezeTimer;
 
     /// Opens an order for a customer in its slot. Called by CustomerManager after the customer's order delay.
-    public void StartOrderForCustomer(CustomerController customer, int slot, int minItems, float displayTime, float tipMultiplier, int petals)
+    /// maxItems > 0 caps this order's size below the level's maximum (day 1's warm-up customers order one item).
+    public void StartOrderForCustomer(CustomerController customer, int slot, int minItems, float displayTime, float tipMultiplier, int petals, int maxItems = 0)
     {
         if (slots == null) BuildSlots();
         slot = Mathf.Clamp(slot, 0, slots.Length - 1);
@@ -544,7 +545,7 @@ public class OrderSystem : MonoBehaviour
         else
         {
             // Random order items (clamp so min can never exceed max, e.g. a customer-specific minimum on a small level)
-            var safeMax = Mathf.Max(1, maxOrderItems);
+            var safeMax = Mathf.Max(1, maxItems > 0 ? Mathf.Min(maxItems, maxOrderItems) : maxOrderItems);
             var safeMin = Mathf.Clamp(minItems, 1, safeMax);
             var orderSize = Random.Range(safeMin, safeMax + 1);
             for (var i = 0; i < orderSize; i++)

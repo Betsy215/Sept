@@ -1,4 +1,4 @@
-> **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). Sections: Next, Q&A, Current, MVP, Backlog, Analysis, Marketing (numbered 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. **28 November:** Q&A has a `qa.clear` box ("Clear: I have read this section"): ticked, the page hides `#qa-body` at once; the next session deletes the cards inside `#qa-body` and sets `qa.clear` back to false (db_write) before adding new Q&A content. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
+> **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). **28 November:** Chapter 3 is its own section after Current (owner: "move the chapter 3 section below current section"). Sections: Next, Q&A, Current, Chapter 3, MVP, Backlog, Analysis, Marketing (numbered 1 to 8; was 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. **28 November:** Q&A has a `qa.clear` box ("Clear: I have read this section"): ticked, the page hides `#qa-body` at once; the next session deletes the cards inside `#qa-body` and sets `qa.clear` back to false (db_write) before adding new Q&A content. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
 
 # The report: how to write it and how to use it
 
@@ -10,7 +10,7 @@ bar). Chat replies stay short (a few lines); the substance goes in the page. The
 
 ## Pages and sections (fixed; never add, rename, remove or reorder unless the owner asks)
 
-`index.html`, the report, seven sections (Q&A back since 27 November 2026; an answer to
+`index.html`, the report, eight sections (Chapter 3 its own since 28 November 2026) (Q&A back since 27 November 2026; an answer to
 the owner's question goes in Q&A):
 
 1. **Next**: two cards, **You** (what the owner should look at or decide, my questions with tick boxes) and **Me** (what

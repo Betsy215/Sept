@@ -41,6 +41,16 @@ public class CustomerManager : MonoBehaviour
     // Customer-specific minimums raise this per customer. -1 = not captured yet.
     private int levelMinOrderItems = -1;
     private float levelOrderDisplayTime = -1f; // LevelData value, before any customer multiplier
+    private int arrivedCount;                  // customers who reached the counter this day (day 1's warm-up counts them)
+
+    // Day 1 is a soft opening (owner, 28 November 2026, ideas 1 and 4 of the report's list: "For day 1, let's do item 1, 4"):
+    // every customer waits 11 s instead of the level's 7, and the first three order one item and wait 14 s. The patience
+    // flowers keep the level's petals; only their pace changes. The data: 8 of 27 new players got 3 stars on their first
+    // try at day 1, and 9 of the 15 with 2 stars quit right there.
+    public const float SoftOpeningPatience = 11f, WarmUpPatience = 14f;
+    public const int WarmUpCustomers = 3;
+    private static bool SoftOpening => SessionManager.Instance != null && SessionManager.Instance.GetCurrentLevelIndex() == 0
+                                       && FindObjectOfType<TutorialDirector>() == null;
 
     // Tracked coroutines so disabling the manager can stop future spawns/orders
     // (disabling a component does NOT stop its running coroutines)
@@ -249,7 +259,7 @@ public class CustomerManager : MonoBehaviour
             if (slots[i] != null) Destroy(slots[i].gameObject);
             slots[i] = null;
         }
-        spawnedCount = 0;
+        spawnedCount = 0; arrivedCount = 0;
 
         // LevelManager applies LevelData.minOrderItems to OrderSystem before calling this - capture it as the baseline
         if (orderSystem != null)
@@ -280,11 +290,19 @@ public class CustomerManager : MonoBehaviour
         var decorBonus = SessionManager.Instance != null ? SessionManager.Instance.PatienceMultiplier : 1f;
         // Chapter 2 (owner, 26 October 2026: "make chapter 2 patience go down slightly slower because ice cream is hard to serve")
         var chapterBonus = SessionManager.Instance != null && Chapter.Of(SessionManager.Instance.GetCurrentLevelIndex()) >= 2 ? (float)PatienceMeter.Flowers / PatienceMeter.BaseFlowers : 1f;   // a third more with the fourth flower; none yet for the tutorial's customer, who is handed it (PatienceMeter.HoldFourth)
-        var displayTime = patience * customer.OrderTimeMultiplier * decorBonus * chapterBonus;
         var petals = Mathf.Max(1, Mathf.RoundToInt(patience));
-        DebugLog($"{customer.name}: min items {minItems}, time {displayTime:F1}s, tip x{customer.TipMultiplier}");
+        var maxItems = 0;   // 0 = the level's maximum
+        arrivedCount++;
+        if (SoftOpening)
+        {
+            var warmUp = arrivedCount <= WarmUpCustomers;
+            patience = warmUp ? WarmUpPatience : SoftOpeningPatience;
+            if (warmUp) { maxItems = 1; minItems = 1; }
+        }
+        var displayTime = patience * customer.OrderTimeMultiplier * decorBonus * chapterBonus;
+        DebugLog($"{customer.name}: min items {minItems}, max {maxItems}, time {displayTime:F1}s, tip x{customer.TipMultiplier}");
 
-        orderDelayCoroutines.Add(StartCoroutine(HandleCustomerOrderDelay(customer, minItems, displayTime, customer.TipMultiplier, petals)));
+        orderDelayCoroutines.Add(StartCoroutine(HandleCustomerOrderDelay(customer, minItems, displayTime, customer.TipMultiplier, petals, maxItems)));
     }
 
     public void OnCustomerExited(CustomerController customer)
@@ -397,7 +415,7 @@ public class CustomerManager : MonoBehaviour
         if (spot != null) spot.position = home;
     }
 
-    private IEnumerator HandleCustomerOrderDelay(CustomerController customer, int minItems, float displayTime, float tipMultiplier, int petals)
+    private IEnumerator HandleCustomerOrderDelay(CustomerController customer, int minItems, float displayTime, float tipMultiplier, int petals, int maxItems = 0)
     {
         var delay = customer.OrderDelay;
         DebugLog($"Waiting {delay}s before generating order for {customer.name}");
@@ -413,7 +431,7 @@ public class CustomerManager : MonoBehaviour
         if (orderSystem != null)
         {
             DebugLog("Customer delay complete - opening the order");
-            orderSystem.StartOrderForCustomer(customer, customer.Slot, minItems, displayTime, tipMultiplier, petals);
+            orderSystem.StartOrderForCustomer(customer, customer.Slot, minItems, displayTime, tipMultiplier, petals, maxItems);
             customer.OnOrderGenerated();
         }
         else Debug.LogError("OrderSystem reference missing!");

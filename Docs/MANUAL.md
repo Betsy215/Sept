@@ -50,7 +50,7 @@ the October notes moved to `Docs/history/`.
    day, day lengths and money). The C chapter page existed 19 to 24 November 2026; the owner removed it ("this becomes
    the main focus now") and C chapter work now goes in the main sections (Current with ticks, Next).
    **Q&A is back since 27 November 2026** (the owner meant clear its content, not remove it; 26 Nov it was removed by mistake): the sections are Next, Q&A,
-   Current, MVP, Backlog, Analysis, Marketing; an answer to the owner's question goes in Q&A, cleared once read.
+   Current, Chapter 3 (its own section since 28 November 2026), MVP, Backlog, Analysis, Marketing; an answer to the owner's question goes in Q&A, cleared once read (Q&A's Clear box, tick qa.clear, hides it; the next session deletes it).
    Never add, rename, remove or reorder a section unless the owner asks.
    At the end of every exchange: read the ticks, drop approved cards (approved work moves to MVP), refresh Next, publish.
    Every Q&A and Current entry ends with check boxes ("Seen, remove this", then the choices); they are the
