@@ -95,6 +95,16 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
 <div class="card">
+<p style="margin-top:0"><b>Should the table's handle be movable like the kitchen's?</b> <small>29 November</small></p>
+<p><b>It already is, since 19 November</b> (your ask then: "the kitchen pulling handle can be moved anytime, i like it, do that for the game scene handle too"). It is in the live game and in today's test build. I checked it in the editor: during a running day, a drag on the table handle moved it up.</p>
+<ul>
+<li><b>How it moves:</b> up and down its edge, any time, by dragging the knob. It stops under the settings button and at the bottom of the food area.</li>
+<li><b>Why it may seem stuck:</b> over a food it turns red and goes back where it was; it only wiggles (the "you can move me" hint) while arranging; it cannot move during the day 1 lesson.</li>
+<li><b>One thing to watch in your test:</b> a hurried swipe that starts on the knob and drifts up or down also shifts it a little. If that annoys you, a press-and-hold before it moves would stop it.</li>
+</ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="qa.handle29.ok"> <span>Good as it is</span></label></li><li><label><input type="checkbox" data-id="qa.handle29.hold"> <span>Add press-and-hold before it moves</span></label></li><li><label><input type="checkbox" data-id="qa.handle29.more"> <span>I meant something else (tell me)</span></label></li></ul>
+</div>
+<div class="card">
 <p style="margin-top:0"><b>Were yesterday's players all new?</b> <small>29 November</small></p>
 <p><b>Yes, all 3.</b> Each one's very first event in the data is on 28 November (Thailand 01:03, Vietnam 08:31, Thailand 09:16, Pacific time). No player from an earlier day came back. The Vietnam player did come back the same evening (10 PM) for days 2 to 7. One limit: a player who deletes the game and installs it again gets a new id, so that would also count as new.</p>
 </div>

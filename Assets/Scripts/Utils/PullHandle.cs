@@ -18,6 +18,7 @@ using UnityEngine.UI;
 /// moves only in the arrangement phase, between the settings button and the bottom of the food area, and never onto a
 /// food; food cannot be put onto it either (DraggableFood asks TableOverlaps). In the kitchen, which has no arranging,
 /// it can be dragged at any time. Each height is kept in the save, as a world height.
+/// Since 19 November 2026 the table's handle can be dragged at any time too (MayMove), not only while arranging.
 public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     // all lengths in the table canvas's own units (the truck button's scene size is the measure); the kitchen's canvas
