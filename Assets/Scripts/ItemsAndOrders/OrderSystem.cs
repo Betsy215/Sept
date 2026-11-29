@@ -42,6 +42,9 @@ public class OrderSystem : MonoBehaviour
     // The day's customers by how their order closed (owner, 14 November 2026: the stars come from these, see StarRule)
     private int customersServed, customersLost;
     public int CustomersServed => customersServed;   // got the whole order
+    /// Served while the clock stood still (day 1's lesson): left out of the hen's "pace so far", or its guess of the
+    /// customers still to come is several times too high (review, 29 November 2026).
+    public int ServedWhileFrozen { get; private set; }
     public int CustomersLost => customersLost;       // left with nothing, or with only part of it
     private int customersLostPartly;
     public int CustomersLostPartly => customersLostPartly;   // of the lost: those who got part of their order (the testers' receipt line)
@@ -169,7 +172,7 @@ public class OrderSystem : MonoBehaviour
     {
         // Reset when re-enabled by LevelManager: no order survives a level change
         ordersCompleted = 0;
-        customersServed = 0; customersLost = 0; customersLostPartly = 0;
+        customersServed = 0; customersLost = 0; customersLostPartly = 0; ServedWhileFrozen = 0;
         foreach (var o in orders.ToArray()) { PatienceMeter.Hide(o); ClearOrderDisplay(o); if (slots != null) SetBubble(slots[o.slot], 0); }
         orders.Clear();
         hasInitializedSinceEnable = false;
@@ -325,10 +328,28 @@ public class OrderSystem : MonoBehaviour
         // the whole bubble: body, tail dots and icons together
         var rs = b.GetComponentsInChildren<Renderer>();
         if (rs.Length == 0) return;
+        if (!layoutForTwo) s.root.localScale = Vector3.one;   // one customer at a time: full size unless it would not fit (below)
         var bb = rs[0].bounds;
         foreach (var r in rs) bb.Encapsulate(r.bounds);
         var cb = cr.bounds;
         var headTop = cb.max.y - (cr.sprite != null ? customerCanvasPadPx * cb.size.y / cr.sprite.rect.height : 0f);
+        // One customer at a time (day 1): a full-size customer with a full-size two-item bubble put the patience flowers
+        // past the top of the screen (review, 29 November 2026; the Girl's flowers were cut in half). Shrink the set just
+        // enough to keep bubble and flowers under the top safe area, never below the two-customer size.
+        var cam = Camera.main;
+        if (!layoutForTwo && cam != null && cam.orthographic && Screen.height > 0)
+        {
+            var inset = (Screen.height - Screen.safeArea.yMax) / Screen.height * 2f * cam.orthographicSize;
+            var limit = cam.transform.position.y + cam.orthographicSize - inset - 0.06f;
+            const float flowersAbove = 0.2f;   // the flowers stand on the bubble's top edge, about this much above it
+            var room = limit - flowersAbove - (headTop + bubbleGapAboveHead);
+            if (bb.size.y > room && bb.size.y > 0.01f)
+            {
+                s.root.localScale = Vector3.one * Mathf.Clamp(room / bb.size.y, twoSlotBubbleScale, 1f);
+                bb = rs[0].bounds;
+                foreach (var r in rs) bb.Encapsulate(r.bounds);
+            }
+        }
         var delta = new Vector3(cb.center.x - bb.center.x, headTop + bubbleGapAboveHead - bb.min.y, 0f);
         s.root.position += delta;
     }
@@ -785,6 +806,7 @@ public class OrderSystem : MonoBehaviour
         // Count as completed
         ordersCompleted++;
         customersServed++;
+        if (freezeTimer) ServedWhileFrozen++;
         UpdateOrderProgress();
 
         // CUSTOMER INTEGRATION: Notify customer manager (once, null-guarded)

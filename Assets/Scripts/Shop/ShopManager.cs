@@ -454,6 +454,28 @@ public class ShopManager : MonoBehaviour
         if (scoreStarIcon != null && playerScoreText != null) scoreStarIcon.enabled = playerScoreText.text.StartsWith("EARNED:");
         // the store answers a moment after the shop opens: show or hide the $ tab when its answer changes
         if (tabButtons.Count > 0 && (DollarTabOffered != dollarShown || StarPack.Available != starPackShown)) { starPackShown = StarPack.Available; PaintTabs(); LayoutCards(); RefreshShopDisplay(); }
+        RefreshStorePrices();
+    }
+
+    private string shownAdsPrice, shownStarPrice;
+    /// The two store cards are built before the store has answered, with the fallback "$1.99" / "$0.99": once the real
+    /// local price arrives, write it on the card and in the popup (review, 29 November 2026: the first shop visit after
+    /// a launch showed dollars in every country).
+    private void RefreshStorePrices()
+    {
+        var ads = RemoveAds.PriceText; var stars = StarPack.PriceText;
+        if (ads == shownAdsPrice && stars == shownStarPrice) return;
+        shownAdsPrice = ads; shownStarPrice = stars;
+        foreach (var c in GetAllShopItems())
+        {
+            if (c == null) continue;
+            string price;
+            if (c.itemName == RemoveAdsCardName) { price = ads; c.popupInfoText = ads + "\nNo more ads between days.\nThe treat and coin ads stay."; }
+            else if (c.itemName == StarPackCardName) { price = stars; c.popupInfoText = stars + "\n" + StarPack.Stars + " " + TextStars.Token + " for the star shop."; }
+            else continue;
+            var priceT = c.transform.Find("PriceText"); var text = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (text != null) { text.text = price; FitStorePrice(text); }
+        }
     }
 
     private void InitializeShop()

@@ -49,6 +49,7 @@ public class NightLight : MonoBehaviour
     private Transform pivot;
     private Sprite off, on;
     private bool fairy, started, tutorial;
+    private static int FoodLayer;
     private float clothTop, poolX, poolY, rest, start, height, painted, lightX, startedAt, dropStart = -1f, lastLit = -1f, lastK, nextScan;
     private Bounds cloth;
     private MaterialPropertyBlock block;
@@ -234,9 +235,10 @@ public class NightLight : MonoBehaviour
         if (Time.unscaledTime < nextScan && Mathf.Abs(k - lastK) < 0.05f && DebugTime < 0f) return;
         nextScan = Time.unscaledTime + 0.25f; lastK = k;
         if (block == null) block = new MaterialPropertyBlock();
+        if (FoodLayer == 0) FoodLayer = SortingLayer.NameToID("FoodItems");
         foreach (var sr in FindObjectsOfType<SpriteRenderer>())
         {
-            if (sr.sortingLayerName != "FoodItems" || sr.transform.IsChildOf(transform)) continue;
+            if (sr.sortingLayerID != FoodLayer || sr.transform.IsChildOf(transform)) continue;   // the id, not the name: the name makes a new string per sprite, four times a second
             var bb = sr.bounds;
             var d = k * (1f - lit * Lift(bb.center.x, bb.min.y + 0.15f * bb.size.y)) * Dim / 0.42f;
             d = Mathf.Round(d * 50f) / 50f;

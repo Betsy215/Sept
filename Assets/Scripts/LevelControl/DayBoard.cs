@@ -42,7 +42,7 @@ public class DayBoard : MonoBehaviour
             Pose(t, out float x, out float y, out float rot);
             rt.anchoredPosition = new Vector2(x, -(RestY + y));
             rt.localEulerAngles = new Vector3(0f, 0f, -rot);
-            t += Time.unscaledDeltaTime;
+            t += Mathf.Min(Time.unscaledDeltaTime, 0.05f);   // a long frame (the scene's first, on day 1) must not skip the drop
             yield return null;
         }
         Showing = false;

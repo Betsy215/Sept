@@ -629,7 +629,7 @@ public class LevelManager : MonoBehaviour
         dayTimeLeft = DayDuration;
         dayClockDisabled = TutorialDirector.IsDue2(SessionManager.Instance);   // the chapter 2 demo has no end of day; day 1's soft opening is a real day (its clock waits while the lesson freezes the orders)
         if (!dayClockDisabled) YogaHire.StartDay(this, orderSystem);   // the hired yoga lady, when bought in the star shop
-        if (!dayClockDisabled) DayBoard.Show(currentLevelIndex == 0);   // the start-of-day board: "Soft opening" on day 1, "We're open!" after (owner's pick 5, 29 November 2026)
+        if (!dayClockDisabled && !CandyGift.Due) DayBoard.Show(currentLevelIndex == 0);   // the start-of-day board: "Soft opening" on day 1, "We're open!" after (owner's pick 5, 29 November 2026); not under day 3's candy gift card
 
         if (orderSystem != null)
         {
@@ -746,9 +746,24 @@ public class LevelManager : MonoBehaviour
         var totalScore = SessionManager.Instance.GetTotalScore();
         var isNewRecord = finalRunIsNewRecord; // decided and saved in OnLevelComplete
 
-        if (todaySale != null)
-            todaySale.text = $"\nCongrats!\nChapter {Chapter.Of(currentLevelIndex)} complete!";
-        todayTip.text = "";
+        if (DayEndPreview.PreviewStyle != 0)
+        {
+            // The slips keep the day's money (look 5 writes on them; the congrats used to replace the two plain rows and
+            // landed tilted across the slips: review, 29 November 2026). The title carries the news instead.
+            var dayTitle = levelCompletePanel != null ? levelCompletePanel.transform.Find("DayTitle") : null;
+            var title = dayTitle != null ? dayTitle.GetComponent<TextMeshProUGUI>() : null;
+            if (title != null)
+            {
+                title.enableAutoSizing = true; title.fontSizeMax = 80f; title.fontSizeMin = 40f;
+                title.text = "CHAPTER " + Chapter.Of(currentLevelIndex) + " COMPLETE!";
+            }
+        }
+        else
+        {
+            if (todaySale != null)
+                todaySale.text = $"\nCongrats!\nChapter {Chapter.Of(currentLevelIndex)} complete!";
+            todayTip.text = "";
+        }
         UpdateUnlockedItemsDisplay();
 
         if (isNewRecord)

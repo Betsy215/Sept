@@ -367,7 +367,22 @@ public class TutorialDirector : MonoBehaviour
     /// Waits for the next customer's order: the last one closed, then a new one open
     private IEnumerator NextOrder()
     {
-        yield return new WaitUntil(() => !orderSystem.IsOrderActive());
+        // Safety net: while the lesson holds every tap and the clock, an order that did not close would leave the player
+        // stuck for good. After 10 s the lesson lets go and day 1 goes on as a normal day (review, 29 November 2026).
+        var waited = 0f;
+        while (orderSystem.IsOrderActive())
+        {
+            waited += Time.deltaTime;
+            if (guiding && waited > 10f)
+            {
+                Debug.LogWarning("Day 1 lesson: an order did not close; handing over");
+                HandOver();
+                if (canvas != null) Destroy(canvas.gameObject);
+                Destroy(this);
+                yield break;
+            }
+            yield return null;
+        }
         yield return new WaitUntil(() => orderSystem.IsOrderActive() && customerManager.HasCustomerAtService());
     }
 
@@ -375,6 +390,7 @@ public class TutorialDirector : MonoBehaviour
     private IEnumerator ServeStep(string text, ServeableItem item)
     {
         if (item == null) yield break;
+        if (Count(item) < 1) SetCount(item, 1);                               // never an empty basket under the hand (the taps are blocked: nothing else could fill it)
         Say(text);
         yield return PointAtWorld(item.transform.position);
         yield return WaitForTapOnWorld(item.transform);
@@ -410,6 +426,9 @@ public class TutorialDirector : MonoBehaviour
     {
         guiding = false;
         orderSystem.freezeTimer = false;
+        // The lesson is learnt here: a restart or a closed app during customer 5 must not replay all of it, with Continue
+        // grey on the menu (review, 29 November 2026).
+        if (SessionManager.Instance != null) SessionManager.Instance.MarkTutorialSeen();
         if (blocker != null) blocker.raycastTarget = false;
         if (captionBox != null) foreach (var g in captionBox.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
         HideHand();

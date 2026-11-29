@@ -144,7 +144,7 @@ public class StarProgressBar : MonoBehaviour
             if (levelManager == null) levelManager = FindObjectOfType<LevelManager>();
             int toCome = 0;
             if (!dayClosed && levelManager != null && levelManager.DayStarted && !levelManager.DayOver)
-                toCome = StarRule.StillToCome(orderSystem.CustomersServed, orderSystem.CustomersLost, orderSystem.OpenOrders,
+                toCome = StarRule.StillToCome(orderSystem.CustomersServed - orderSystem.ServedWhileFrozen, orderSystem.CustomersLost, orderSystem.OpenOrders,
                     levelManager.DayDuration - levelManager.DayTimeLeft, levelManager.DayTimeLeft);
             else if (!dayClosed) toCome = orderSystem.OpenOrders;
             earned = StarRule.StarsSoFar(orderSystem.CustomersServed, orderSystem.CustomersLost, toCome);

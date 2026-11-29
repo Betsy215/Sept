@@ -26,7 +26,10 @@ public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     public static bool ReleasedOver(Component button, PointerEventData eventData)
     {
         var rt = button.transform as RectTransform;
-        return rt == null || RectTransformUtility.RectangleContainsScreenPoint(rt, eventData.position, eventData.pressEventCamera);
+        if (rt == null || RectTransformUtility.RectangleContainsScreenPoint(rt, eventData.position, eventData.pressEventCamera)) return true;
+        // The cookie sinks and shrinks while pressed (CookiePress), so a tap on its top edge is released just outside the
+        // pressed picture: a finger that has not moved is still a tap (review, 29 November 2026).
+        return (eventData.position - eventData.pressPosition).magnitude <= Mathf.Max(20f, 0.02f * Screen.height);
     }
 
     private void Awake() { MenuLaunchAccepted = false; }
