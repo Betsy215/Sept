@@ -40,7 +40,7 @@ public class KitchenSwipe : MonoBehaviour
         if (Time.unscaledTime - downTime > MaxSeconds) return;
         if (Mathf.Abs(move.x) < Screen.width * MinWidthShare || Mathf.Abs(move.x) < Mathf.Abs(move.y) * Sideways) return;
         var direction = move.x > 0f ? 1 : -1;
-        var tutorial = FindObjectOfType<TutorialDirector>();
+        var tutorial = TutorialDirector.Guiding ? FindObjectOfType<TutorialDirector>() : null;
         if (tutorial != null) tutorial.OnSwipe(direction);   // the tutorial opens and closes the kitchen itself, on its own steps
         else Swipe(direction);
     }
@@ -76,7 +76,7 @@ public class KitchenSwipe : MonoBehaviour
     private bool MayListen()
     {
         if (Time.timeScale == 0f) return false;
-        if (FindObjectOfType<TutorialDirector>() != null) return false;
+        if (TutorialDirector.Guiding) return false;
         var lm = FindObjectOfType<LevelManager>();
         if (lm == null || !lm.DayStarted) return false;
         if (lm.levelCompletePanel != null && lm.levelCompletePanel.activeInHierarchy) return false;

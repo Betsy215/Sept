@@ -130,7 +130,8 @@ public class LevelManager : MonoBehaviour
         // Level 0: a self-playing tutorial before the first real day (or a requested replay)
         CandyJar.Ensure();                                                              // the candy jar on the table's back band (owner, 26 October 2026)
         if (CandyGift.Due) CandyGift.HideJarForShow(FindObjectOfType<CandyJar>());     // day 3: it arrives when the day begins (24 November 2026)
-        if (currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance))
+        if (currentLevelIndex == 0 && orderSystem != null) orderSystem.maxConcurrentOrders = 1;   // day 1: one customer at a time (owner, 28 November 2026)
+        if (currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance))   // a new player's day 1 is the soft opening (28 November 2026)
             gameObject.AddComponent<TutorialDirector>().Begin(this, gamePhaseManager, orderSystem, customerManager);
         else if (TutorialDirector.IsDue2(SessionManager.Instance))   // chapter 2, first day: the waffle machine, the blender, serving an ice cream (owner, 26 October 2026)
             gameObject.AddComponent<TutorialDirector>().Begin2(this, gamePhaseManager, orderSystem, customerManager);
@@ -626,7 +627,7 @@ public class LevelManager : MonoBehaviour
         StartGameplayMusic();
         dayStarted = true;
         dayTimeLeft = DayDuration;
-        dayClockDisabled = (currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance)) || TutorialDirector.IsDue2(SessionManager.Instance);   // the demos have no end of day
+        dayClockDisabled = TutorialDirector.IsDue2(SessionManager.Instance);   // the chapter 2 demo has no end of day; day 1's soft opening is a real day (its clock waits while the lesson freezes the orders)
         if (!dayClockDisabled) YogaHire.StartDay(this, orderSystem);   // the hired yoga lady, when bought in the star shop
 
         if (orderSystem != null)

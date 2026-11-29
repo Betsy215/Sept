@@ -62,7 +62,7 @@ public class DayNightTint : MonoBehaviour
     {
         CurrentStage = 0f;
         orderSystem = os;
-        tutorial = FindObjectOfType<TutorialDirector>();
+        tutorial = TutorialDirector.DemoRunning ? FindObjectOfType<TutorialDirector>() : null;   // the demo plays at night; day 1's soft opening is a day
         if (tutorial != null) { stage = 2f; CurrentStage = 2f; }
 
         var canvasGo = GameObject.Find("Canvas");

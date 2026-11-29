@@ -104,7 +104,7 @@ public static class KitchenArrange
 
     public static bool Arranging()
     {
-        if (Object.FindObjectOfType<TutorialDirector>() != null) return false;
+        if (TutorialDirector.Guiding) return false;
         var phases = Object.FindObjectOfType<GamePhaseManager>();
         return phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT && !phases.SkipsArrangement;
     }

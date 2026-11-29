@@ -366,7 +366,7 @@ public class GamePhaseManager : MonoBehaviour
     {
         currentPhase = GamePhase.PLAYING;
         DebugLog("=== PLAY PHASE STARTED ===");
-        if (SessionManager.Instance != null && FindObjectOfType<TutorialDirector>() == null)
+        if (SessionManager.Instance != null && !TutorialDirector.DemoRunning)
             AnalyticsLog.DayStarted(SessionManager.Instance.GetCurrentLevelIndex());
 
         if (refillSystem != null)
@@ -382,7 +382,7 @@ public class GamePhaseManager : MonoBehaviour
         ShowHint(false);
         NewTag.ClearWorld(); GlowFx.ClearWorld();
         // seen: not new tomorrow. The demos (both tutorials) skip the arrangement, so what is new waits for the next one.
-        if (SessionManager.Instance != null && FindObjectOfType<TutorialDirector>() == null) SessionManager.Instance.ClearNewToArrange();
+        if (SessionManager.Instance != null && !TutorialDirector.DemoRunning) SessionManager.Instance.ClearNewToArrange();
         if (CandyGift.Due && FindObjectOfType<TutorialDirector>() == null) StartCoroutine(CandyGift.Run());   // day 3: the candy jar arrives with two candies
     }
 

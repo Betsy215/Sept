@@ -206,7 +206,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
         if (pulling || Time.timeScale == 0f) return false;
         // at any time, on the table as in the kitchen (owner, 19 November 2026: "the kitchen pulling handle can be moved
         // anytime, i like it, do that for the game scene handle too"); until then the table's only while arranging
-        return FindObjectOfType<TutorialDirector>() == null;
+        return !TutorialDirector.Guiding;
     }
 
     /// Moves the knob to a world height if it may be there (inside the limits, on no food). False when it stayed.
@@ -271,7 +271,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
         if (dragged) { dragged = false; return true; }   // the finger moved the handle: that was not a tap
         if (pulling) return true;
         if (Time.timeScale == 0f) return false;
-        var tutorial = FindObjectOfType<TutorialDirector>() != null;
+        var tutorial = TutorialDirector.Guiding;
         StartCoroutine(Bounce(tutorial ? null : then));
         return !tutorial;
     }

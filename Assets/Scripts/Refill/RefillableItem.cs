@@ -297,6 +297,14 @@ public class RefillableItem : MonoBehaviour
         transform.localScale = hopBaseScale; hopping = false;
     }
 
+    /// Sets the count outright (chapter 1's day 1 soft opening starts with one apple and one bread, 28 November 2026)
+    public void SetCount(int count)
+    {
+        currentCount = Mathf.Clamp(count, 0, maxCount);
+        isOutOfStock = currentCount <= 0;
+        OnCountChanged?.Invoke(currentCount, maxCount);
+    }
+
     public bool HasSpace(int amount)
     {
         return currentCount + amount <= maxCount;

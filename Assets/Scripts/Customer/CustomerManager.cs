@@ -50,7 +50,7 @@ public class CustomerManager : MonoBehaviour
     public const float SoftOpeningPatience = 11f, WarmUpPatience = 14f;
     public const int WarmUpCustomers = 3;
     private static bool SoftOpening => SessionManager.Instance != null && SessionManager.Instance.GetCurrentLevelIndex() == 0
-                                       && FindObjectOfType<TutorialDirector>() == null;
+                                       && !TutorialDirector.DemoRunning;
 
     // Tracked coroutines so disabling the manager can stop future spawns/orders
     // (disabling a component does NOT stop its running coroutines)
@@ -295,7 +295,7 @@ public class CustomerManager : MonoBehaviour
         arrivedCount++;
         if (SoftOpening)
         {
-            var warmUp = arrivedCount <= WarmUpCustomers;
+            var warmUp = arrivedCount <= WarmUpCustomers && !TutorialDirector.SoftDayRunning;   // a new player's lesson sets its own orders
             patience = warmUp ? WarmUpPatience : SoftOpeningPatience;
             if (warmUp) { maxItems = 1; minItems = 1; }
         }
@@ -353,7 +353,14 @@ public class CustomerManager : MonoBehaviour
         // the tutorials get the girl (owner, round 1 of the November test: "during tutorial, use a girl customer"): only
         // while a tutorial runs. The rule first covered all of day 1 and of chapter 2's first day, so every customer there
         // was the girl, two of her side by side (owner, 14 November: "all the orders are girl customer, why")
-        if (FindObjectOfType<TutorialDirector>() != null)
+        // A new player's day 1 (the soft opening): the Girl, the Boy and the Kid come first (owner, 29 November 2026)
+        if (TutorialDirector.SoftDayRunning && spawnedCount < 3)
+        {
+            var who = new[] { "Girl", "Boy", "Kid" }[spawnedCount];
+            var first = availableCustomers.Find(p => p.name.Replace("Customer", "").Replace("Prefab", "").Trim() == who);
+            if (first != null) return first;
+        }
+        else if (TutorialDirector.DemoRunning)
         {
             var girl = availableCustomers.Find(p => p.name.Contains("Girl"));
             if (girl != null) return girl;

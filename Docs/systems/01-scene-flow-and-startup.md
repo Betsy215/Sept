@@ -55,7 +55,17 @@ also sets the time scale to 1.
 
 ## Tutorials
 
-- Chapter 1 ("day 0"): `Tutorial/TutorialDirector.cs` `Begin`. Ends on the Map; `tutorialSeen` is saved.
+- Chapter 1, a new player's day 1 (since 29 November 2026; it replaced the "day 0" demo): the soft opening,
+  `TutorialDirector.Begin` / `RunDay1`, a real day. One customer at a time on day 1 (always). The basket starts with one
+  apple and one bread and one coffee (`RefillableItem.SetCount`). (1) the Girl: apple + bread, served with the hand;
+  (2) the Boy: a bread, the swipe to the kitchen, the oven, the swipe back, serve; (3) the Kid: two coffees, serve
+  one, tap the machine, serve the next; (4) two apples: the kitchen tree twice, the coffee bags, back, serve. During
+  1-4 `OrderSystem.freezeTimer` holds the flowers and the day clock (`LevelManager.Update`). (5) `HandOver`: the
+  blocker lets taps through, the clock and flowers run, the banner "From now on the flowers fall", and after that
+  order closes "The faster you serve, the bigger the tip!"; then `tutorialSeen` is saved and the director is gone, so
+  customers 6-9 are a normal day 1 (11 s patience, `CustomerManager.SoftOpening`). `TutorialDirector.DemoRunning`
+  (chapter 2's demo only: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
+  still steers the taps: kitchen swipe, pull handle, kitchen arranging wait).
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
 - The first arrangement (day 2): the hint card and moving hand (`GamePhaseManager.HintDue`, `Utils/ArrangeLesson.cs`),
@@ -70,5 +80,5 @@ also sets the time scale to 1.
   (9-sliced, 200 ppu) with `note_tape` centred on top, Delius bold. It slides in on a tilt and settles with a little
   flutter (about 0.7 s) when it newly shows; new words on a note already up just change.
 - Day 3: the candy jar's gift when play begins (`Utils/CandyGift.cs`, `candyGiftSeen`).
-- While a `TutorialDirector` exists: no `dayStarted` analytics, no day clock (`dayClockDisabled`), the customer is
-  the Girl (`CustomerManager.SelectCustomerForLevel`).
+- While chapter 2's demo runs: no `dayStarted` analytics, no day clock (`dayClockDisabled`), the customer is the Girl
+  (`CustomerManager.SelectCustomerForLevel`). Day 1's soft opening: the Girl, the Boy and the Kid come first.

@@ -90,7 +90,7 @@ public class NightLight : MonoBehaviour
         lightX = cam.transform.position.x;
         // the tutorials play at night and show the light even before it is bought (owner, 27 November 2026: "for tutorial,
         // add the light"): it drops in once, TutorialDelay seconds after the scene starts, so it does not land on the first note
-        tutorial = FindObjectOfType<TutorialDirector>() != null;
+        tutorial = TutorialDirector.DemoRunning;   // not day 1's soft opening: a real day, the light only when bought
         var art = Owned || tutorial ? ArtFor(SessionManager.CurrentChapter) : null;
         if (art != null) BuildLight(art, cam);
         started = true; startedAt = Time.unscaledTime;
