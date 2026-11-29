@@ -90,3 +90,18 @@ ovens stay. Pieces can be dragged only while the table is being arranged (`Arran
 no tutorial). A place is the piece's foot as a share of the kitchen picture. The day's arrangement is kept in the
 static `working` and written to the save at Ready (`Commit` → `SessionData.kitchenPlaces`, `kitchenLayout` =
 `LayoutVersion`). A piece that overlaps or does not fit turns red; `AnyRed` keeps the day from starting.
+
+## Kitchen decorations (29 November 2026)
+
+`Kitchen/KitchenDecor.cs`. The owner sells the kitchen's decorations: "leave the egg basket in it, leave the awning in
+it. everything [else] strip out of kitchen. use the original art we have". On every kitchen load (`OvenKitchenBase`,
+after `KitchenWindow.Apply`) `KitchenDecor.Apply` swaps the scene's `bg` picture for `Resources/Kitchen/decor/bg_bare`
+(the artist's kitchen without ten things) and draws each owned set back over it, first child of `bg`, anchored as shares
+of the 1080 x 1920 picture: `set_top` (vase, plant pot, bunny plate), `set_rail` (hanging flowers, mitt, towel),
+`set_shelf` (jar, pump bottle, hen dish), `rug`. A kitchen with all four is pixel for pixel the old picture (within 9 of
+255; the rug's rim up to 47). A set bought since the last day wears NEW (`newThings` key `Decor:<name>`).
+Shop: four coin cards, all named "Decoration" with the words "For kitchen" (`ShopManager.EnsureKitchenDecorCards`):
+`KDecorTop` 450, `KDecorRail` 550, `KDecorShelf` 650, `KDecorRug` 250; card picture `Resources/Cookies/<name>`, else the
+set's own art. Save: `SessionData.kitchenDecor` (looks only; NOT `purchasedDecor`, which adds patience) and
+`kitchenDecorVersion`: a save from before this (version 0) with a finished day keeps all four; a new game has none.
+Art, places and proof: `Store/kitchen_decor_sets_2026-11-29` (`sets.json`, `notes.md`).

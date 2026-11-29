@@ -15,6 +15,11 @@ public class SessionData
     public List<string> purchasedFoodItems;
     public List<string> purchasedCharacters;
     public List<string> purchasedDecor;        // table decorations (new field, 16 October; old saves get an empty list)
+    // The kitchen's decorations (owner, 29 November 2026: sold in the coin shop, shown in the kitchen once bought;
+    // KitchenDecor). Looks only: not in purchasedDecor, which is counted for patience. kitchenDecorVersion 0 = a save
+    // from before they were sold: it keeps all of them, once (SessionManager load); a new game starts with none.
+    public List<string> kitchenDecor;
+    public int kitchenDecorVersion;
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
     // Menu book (owner, 14 October 2026): bought foods the player has switched on. A food is in play only when it is
@@ -540,6 +545,7 @@ public class SessionManager : MonoBehaviour
         var paidStars = currentSession != null ? currentSession.starsBought : 0;
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
+        currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -885,6 +891,13 @@ public class SessionManager : MonoBehaviour
                 if (currentSession.purchasedCharacters == null)
                     currentSession.purchasedCharacters = new List<string> { "Girl", "Boy", "Kid" };
                 if (currentSession.purchasedDecor == null) currentSession.purchasedDecor = new List<string>();
+                if (currentSession.kitchenDecor == null) currentSession.kitchenDecor = new List<string>();
+                if (currentSession.kitchenDecorVersion < 1)
+                {
+                    // a game begun before the kitchen's decorations were sold has always had them: it keeps them
+                    currentSession.kitchenDecorVersion = 1;
+                    if (currentSession.levelsCompleted >= 1) foreach (var d in KitchenDecor.Names) if (!currentSession.kitchenDecor.Contains(d)) currentSession.kitchenDecor.Add(d);
+                }
 
                 currentSession.SyncUpgradesFromLists();
                 // No cents at all (owner, 26 November 2026): a save from before can hold some; they are dropped once, here.
@@ -951,7 +964,9 @@ public class SessionManager : MonoBehaviour
 
     public bool IsDecorPurchased(string decorName)
     {
-        var s = GetCurrentSession(); return s != null && s.purchasedDecor != null && s.purchasedDecor.Contains(decorName);
+        var s = GetCurrentSession(); if (s == null) return false;
+        if (KitchenDecor.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
+        return s.purchasedDecor != null && s.purchasedDecor.Contains(decorName);
     }
 
     public void MarkTutorial2Seen() { if (currentSession == null) return; currentSession.tutorial2Seen = true; SaveSession(); }
@@ -1078,6 +1093,15 @@ public class SessionManager : MonoBehaviour
     public bool PurchaseDecor(string decorName)
     {
         if (currentSession == null) return false;
+        if (KitchenDecor.Is(decorName))
+        {
+            // a kitchen decoration: its own list (no patience), new in the kitchen until the next day starts
+            if (currentSession.kitchenDecor == null) currentSession.kitchenDecor = new List<string>();
+            if (currentSession.kitchenDecor.Contains(decorName)) return false;
+            currentSession.kitchenDecor.Add(decorName);
+            NoteNew("Decor:" + decorName);   // saves
+            return true;
+        }
         if (currentSession.purchasedDecor == null) currentSession.purchasedDecor = new List<string>();
         if (currentSession.purchasedDecor.Contains(decorName)) return false;
         currentSession.purchasedDecor.Add(decorName);

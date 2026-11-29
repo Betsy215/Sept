@@ -63,6 +63,7 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
 
         OvenAssigner.EnsureAssigned();   // owned and locked ovens, the note pictures (once per kitchen load)
         KitchenWindow.Apply();           // chapter 2: the beach through the window (16 October)
+        KitchenDecor.Apply();            // the bare kitchen and the decorations bought for it (29 November 2026)
         KitchenBlender.Apply();          // the blender as its own object, every chapter (17 October)
         KitchenWaffleMachine.Apply();    // chapter 2: the waffle machine that refills the cone holder (22 October)
         KitchenArrange.Apply();          // the movable pieces at their places (16 November 2026); after the blender exists

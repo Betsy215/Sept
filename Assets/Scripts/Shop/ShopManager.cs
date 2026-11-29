@@ -66,6 +66,7 @@ public class ShopManager : MonoBehaviour
         EnsureKitchenUpgradeCard();   // 15 stars: the kitchen cooks faster (owner, 19 November 2026)
         EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
         EnsureCoinStarCard();    // one star for 999 coins (owner, 19 November 2026)
+        EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
         EnsureTabs();            // Stars | Coins | $ (owner, 10 November 2026); Coins is the default
@@ -1189,6 +1190,36 @@ public class ShopManager : MonoBehaviour
         var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
         if (price != null) price.text = Money.Format(CoinStarPrice);
         if (!popupNames.ContainsKey(CoinStarCardName)) popupNames[CoinStarCardName] = "1 " + TextStars.Token;
+    }
+
+    // --- The kitchen's decorations (owner, 29 November 2026: "put kitchen decoration in coins shop. Use same name and
+    // text for them 'decoration' - 'For kitchen'"; 450 / 550 / 650 / 250): four cards cloned like the others. Bought
+    // through the Decor path (SessionManager.PurchaseDecor keeps them in their own list); shown by KitchenDecor.Apply.
+    private void EnsureKitchenDecorCards()
+    {
+        if (itemContainer == null || Resources.Load<Sprite>("Kitchen/decor/bg_bare") == null) return;   // no art in the build: nothing to sell
+        ShopItemController template = null;
+        foreach (var c in GetAllShopItems()) if (c != null && c.itemName == "Candies") { template = c; break; }
+        if (template == null) return;
+        foreach (var d in KitchenDecor.Defs)
+        {
+            var have = false; foreach (var c in GetAllShopItems()) if (c != null && c.itemName == d.name) { have = true; break; }
+            if (have) continue;
+            var go = Instantiate(template.gameObject, template.transform.parent);
+            go.name = d.name; go.SetActive(true);
+            var card = go.GetComponent<ShopItemController>();
+            card.itemName = d.name; card.itemType = ItemType.Decor; card.price = d.price; card.isPurchased = false;
+            card.upgradeFoodType = ""; card.specialNote = "";
+            card.popupInfoText = Money.Format(d.price) + "\n" + KitchenDecor.ShopWords;
+            card.purchaseButtonText = Money.Format(d.price);
+            var icon = Resources.Load<Sprite>("Cookies/" + d.name);
+            if (icon == null) icon = Resources.Load<Sprite>("Kitchen/decor/" + d.art);   // until its cookie picture is made: the set itself
+            var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
+            if (img != null && icon != null) { img.sprite = icon; img.preserveAspect = true; }
+            var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (price != null) price.text = Money.Format(d.price);
+            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = KitchenDecor.ShopName;
+        }
     }
 
     // --- The star shop's first card (owner, 14 November 2026): the yoga lady, 15 stars, "hire her to calm customers
