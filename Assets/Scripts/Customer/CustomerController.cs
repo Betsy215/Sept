@@ -62,15 +62,19 @@ public abstract class CustomerController : MonoBehaviour
         SetSpriteState(false);
     }
 
-    /// In a winter chapter both sprites swap to the winter outfit (Resources/Customers/Winter/{Name}_neutral and
-    /// {Name}_happy, Name = the class name without "Customer"; same faces, same size and feet point as the usual sprites).
-    /// A person without winter pictures keeps the usual ones.
+    /// Outfits per chapter: in chapter 2 (the beach) both sprites swap to the beach outfit (Resources/Customers/Beach,
+    /// owner, 29 November 2026: "push beach customer sprites"); in a winter chapter to the winter outfit
+    /// (Resources/Customers/Winter). Files are {Name}_neutral and {Name}_happy, Name = the class name without "Customer";
+    /// same faces, same size and feet point as the usual sprites. A person without outfit pictures keeps the usual ones.
+    public static readonly int[] BeachChapters = { 2 };
     private void WearWinterOutfit()
     {
-        if (!Chapter.IsWinter(SessionManager.CurrentChapter)) return;
+        int ch = SessionManager.CurrentChapter;
+        string set = Chapter.IsWinter(ch) ? "Winter" : System.Array.IndexOf(BeachChapters, ch) >= 0 ? "Beach" : null;
+        if (set == null) return;
         var name = GetType().Name.Replace("Customer", "");
-        var neutral = Resources.Load<Sprite>("Customers/Winter/" + name + "_neutral");
-        var happy = Resources.Load<Sprite>("Customers/Winter/" + name + "_happy");
+        var neutral = Resources.Load<Sprite>("Customers/" + set + "/" + name + "_neutral");
+        var happy = Resources.Load<Sprite>("Customers/" + set + "/" + name + "_happy");
         if (neutral == null || happy == null) return;
         if (sadSpriteRenderer != null) sadSpriteRenderer.sprite = neutral;
         if (happySpriteRenderer != null) happySpriteRenderer.sprite = happy;

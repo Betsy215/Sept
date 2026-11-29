@@ -629,6 +629,7 @@ public class LevelManager : MonoBehaviour
         dayTimeLeft = DayDuration;
         dayClockDisabled = TutorialDirector.IsDue2(SessionManager.Instance);   // the chapter 2 demo has no end of day; day 1's soft opening is a real day (its clock waits while the lesson freezes the orders)
         if (!dayClockDisabled) YogaHire.StartDay(this, orderSystem);   // the hired yoga lady, when bought in the star shop
+        if (!dayClockDisabled) DayBoard.Show(currentLevelIndex == 0);   // the start-of-day board: "Soft opening" on day 1, "We're open!" after (owner's pick 5, 29 November 2026)
 
         if (orderSystem != null)
         {

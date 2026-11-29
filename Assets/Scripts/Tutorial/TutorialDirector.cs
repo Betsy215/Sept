@@ -244,6 +244,7 @@ public class TutorialDirector : MonoBehaviour
 
         var apple = FindItem("Apple"); var bread = FindItem("Bread"); var coffee = FindItem("Coffee");
         SetCount(apple, 1); SetCount(bread, 1); SetCount(coffee, 1);          // one apple and one bread in the baskets, one coffee
+        while (DayBoard.Showing) yield return null;                           // the Soft opening board first (29 November 2026)
         CustomerManager.HoldArrivals = false;
 
         // 1. the Girl: an apple and a bread

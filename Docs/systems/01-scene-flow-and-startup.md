@@ -79,6 +79,13 @@ also sets the time scale to 1.
   kitchen) is the taped note (`Tutorial/TapedNote.cs`, owner 27 November 2026): `Resources/Tutorial/note_paper`
   (9-sliced, 200 ppu) with `note_tape` centred on top, Delius bold. It slides in on a tilt and settles with a little
   flutter (about 0.7 s) when it newly shows; new words on a note already up just change.
+- Every day's start (not chapter 2's demo): the start-of-day board, `LevelControl/DayBoard.cs` (owner's pick 5 "for now",
+  29 November 2026): a white cloud cookie on blue star ribbons drops in, bounces, sways and floats off (2.9 s, unscaled
+  time, never blocks a tap). Day 1 says "Soft opening" (its lesson waits for `DayBoard.Showing` to end), other days
+  "We're open!". Art `Resources/UI/DayBoard/board_*.png`, painted by `Store/ui/day_board_cloud_2026-11-28/game_board.py`.
+- Outfits per chapter (`CustomerController.WearWinterOutfit`): chapter 2 wears `Resources/Customers/Beach` (in the game
+  since 29 November 2026; installed by `Store/characters/summer_2026-11-26/install/install_beach.py`), winter chapters
+  (`Chapter.WinterChapters`, chapter 3) `Resources/Customers/Winter` (no files yet). Files `{Name}_neutral|_happy`.
 - Day 3: the candy jar's gift when play begins (`Utils/CandyGift.cs`, `candyGiftSeen`).
 - While chapter 2's demo runs: no `dayStarted` analytics, no day clock (`dayClockDisabled`), the customer is the Girl
   (`CustomerManager.SelectCustomerForLevel`). Day 1's soft opening: the Girl, the Boy and the Kid come first.
