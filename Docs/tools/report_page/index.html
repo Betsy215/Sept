@@ -80,7 +80,8 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Testing today:</b> build 2026.11.29 (1). In it: day 1 soft opening, start-of-day board 5, beach outfits in chapter 2, the 9 review fixes, everything on the MVP list.</p>
+<p><b>Test build 2026.11.29 (1)</b> is ready when you are. In it: day 1 soft opening, start-of-day board 5, beach outfits in chapter 2, the 9 review fixes, everything on the MVP list.</p>
+<p><b>Your 4 test notes:</b> 2, 3 and 4 are done (Current); the icon designs (1) are being made. The yoga answer is in Q&amp;A.</p>
 <p><b>What I see from your phone</b> is in Current, top. Notes you want fixed: tell me or drop screenshots in the bugs folder.</p>
 <p><b>Still yours to pick:</b> the handle (Q&amp;A), the board (5 is in for now), beach outfit notes, Chapter 3 designs (section 4).</p>
 </div>
@@ -93,6 +94,10 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card">
+<p style="margin-top:0"><b>Yoga coach in the star shop: locked until she is bought in the coin shop. Is that in this version?</b> <small>29 November</small></p>
+<p><b>Yes, already.</b> It is in the live version (2026.11.24) and in today's test build, since 20 November. Until you hire her for coins, her star card shows a padlock and a tap opens nothing; after that it opens.</p>
+</div>
 <div class="card">
 <p style="margin-top:0"><b>Should the table's handle be movable like the kitchen's?</b> <small>29 November</small></p>
 <p><b>It already is, since 19 November</b> (your ask then: "the kitchen pulling handle can be moved anytime, i like it, do that for the game scene handle too"). It is in the live game and in today's test build. I checked it in the editor: during a running day, a drag on the table handle moved it up.</p>
@@ -109,10 +114,32 @@ img.zoomable{cursor:zoom-in}
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
 <div class="card" id="test29">
-<p style="margin-top:0"><b>Your test today, read from your phone's data.</b> <small>29 November. I look at both places your phone reports to (TestFlight build and store copy) about once an hour and write what I see here. Events reach me 5 to 15 minutes late.</small></p>
+<p style="margin-top:0"><b>Your test today, read from your phone's data.</b> <small>29 November. Your phone is left out of all player numbers.</small></p>
 <!--TEST29-->
-<p><b>10:55 AM:</b> nothing from your phone yet.</p>
+<p><b>Store copy (2026.11.24), 10:49 to 11:01 AM:</b> new game, tutorial done in 1:26. Day 1: 3 stars, $291. Day 2: 3 stars, $547. Day 3: 2 stars, $409. Bought plates ($380), the coffee machine upgrade ($650), Yoga ($220), Juice ($110). One ad, when day 3 started, watched to the end.</p>
+<p><b>All as that version should behave.</b> Day 1 gave Opening day and Three stars together: the two diary pages of your note 2.</p>
+<p><b>Test build 2026.11.29 (1):</b> nothing from your phone yet; I keep looking about once an hour today.</p>
 <!--/TEST29-->
+</div>
+<div class="card">
+<p style="margin-top:0"><b>Test note 4: no ads between days, for now.</b> <small>29 November. On main; goes out with the next release.</small></p>
+<p><b>How:</b> one switch in the code, set to off. The ad code is untouched, so on again = one word and a release, and everything comes back as it was (first ad at day 3, 45 s apart).</p>
+<ul>
+<li><b>Stay:</b> the coin ad and the Daily Treats ad (players choose those).</li>
+<li><b>Remove Ads ($1.99) leaves the shop while the switch is off</b>, so nobody pays to remove ads that are not there. Anyone who bought it keeps it. The star pack stays.</li>
+<li><b>What I compare</b> (players new on the no-ads version against players new on 2026.11.24): how many reach day 2, day 3 and day 5; days played per player; closing the game within a minute of a day end; coin and treat ads watched; purchase tries.</li>
+<li><b>How long:</b> at 45 downloads a week, one week is about 40 players, enough only for a big difference. Two weeks reads better.</li>
+<li><b>What it costs:</b> all ads together made $0.60 in the last 7 days.</li>
+</ul>
+<figure><img src="test29/ads_off_shop.jpg" alt="The shop's money tab with the between-days ads off: only the 15 stars pack is on the page, the Remove Ads card is gone" style="max-height:420px"><figcaption>Shop, money tab with the switch off: the star pack only (editor; the price is the editor's test price).</figcaption></figure>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.adsoff29.good"> <span>Good</span></label></li><li><label><input type="checkbox" data-id="cur.adsoff29.keepra"> <span>Keep selling Remove Ads anyway</span></label></li><li><label><input type="checkbox" data-id="cur.adsoff29.remote"> <span><strong>Remote switch</strong> turn the ads on or off from Unity's website, no release needed (adds one Unity piece to the game; I would skip it at this size)</span></label></li></ul>
+</div>
+<div class="card">
+<p style="margin-top:0"><b>Test notes 2 and 3: diary pages show one by one, and nothing else takes a tap meanwhile.</b> <small>29 November. On main.</small></p>
+<p><b>Cause:</b> a tap sent the page away early, and the shop took taps before the first page and between two pages. So a tap on Continue cut page one short and left the shop before page two.</p>
+<p><b>Now:</b> every tap is held from the moment the shop opens until the last page is in the book. Each page stays its 3 seconds. Checked in the editor with two pages due and a tap on Continue twice a second: both pages showed, Continue worked only after (9.5 s for two pages).</p>
+<figure><img src="test29/diary_two_pages.jpg" alt="Three shop captures in a row: the Opening day diary page over the dimmed shop, then the Three stars page, then the shop clear with the Continue button" ><figcaption>Shop (editor): page one, page two, then the shop takes taps again.</figcaption></figure>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.diary29.good"> <span>Good</span></label></li><li><label><input type="checkbox" data-id="cur.diary29.shorter"> <span>Shorter (2 s a page)</span></label></li></ul>
 </div>
 <div class="card">
 <p style="margin-top:0"><b>Review of every change since release 2026.11.24: nothing breaks saves, purchases or money.</b> <small>29 November. Two separate reviewers read all 170 commits (44 scripts, the scenes, the art). A save from the live version loads as it is. The fixes below are in build 2026.11.29 (1); day 1 was replayed start to finish in the editor after them.</small></p>
@@ -261,6 +288,8 @@ img.zoomable{cursor:zoom-in}
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
 <ol>
+<li>No ads between days (switch off, for a week or more of data); Remove Ads leaves the shop meanwhile. Coin and treat ads stay.</li>
+<li>Diary pages: two earned together show one after the other; no taps until the show ends.</li>
 <li>Start-of-day board 5 (for now): "Soft opening" on day 1, "We're open!" on other days.</li>
 <li>Beach outfits in chapter 2: all seven customers, waiting and happy.</li>
 <li>Patience flowers: a used-up flower is gone, no faded ghost.</li>
