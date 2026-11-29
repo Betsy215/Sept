@@ -49,6 +49,13 @@ public class GamePhaseManager : MonoBehaviour
     private ArrangeHintAnim kitchenHint;
     private const string TableHint = "Drag to arrange your table", KitchenHint = "Drag to arrange your kitchen";   // the short, one-line words (owner, 19 November late: the two-line banner was too much)
     private bool tableDemoPlayed, kitchenDemoPlayed, lessonInKitchen;   // the lesson's moving hand plays once in each place
+    // The handle's lesson follows the item's in each place (owner, 29 November 2026: "we need give tutorial about moving
+    // the handles in kitchen and game scene ... mention about both you can move it anytime and what it does ... let's do
+    // both in day 2"): the note changes to these words and the hand slides the knob up and back, once in each place.
+    private const string TableHandleHint = "This handle opens the kitchen.\nDrag it up or down, any time",
+                         KitchenHandleHint = "This handle goes back to the table.\nDrag it up or down, any time";
+    private bool tableHandlePlayed, kitchenHandlePlayed, lessonIsHandle;
+    private Coroutine handleSoon;
 
     /// The arrangement's hint (the card and the hand moving an item): on the first arrangement a player meets, which is
     /// day 2, on the table and in the kitchen, and on no later day (owner, 19 November 2026: "let's show drag to
@@ -170,7 +177,14 @@ public class GamePhaseManager : MonoBehaviour
         var on = show && HintDue;
         // a running lesson belongs to the place and moment it began in; cut short by the menu book or by the other place
         // opening (not by the player's own touch), it plays again when its place is shown again
-        if (ArrangeLesson.Cancel()) { if (lessonInKitchen) kitchenDemoPlayed = false; else tableDemoPlayed = false; }
+        if (ArrangeLesson.Cancel())
+        {
+            if (lessonIsHandle) { if (lessonInKitchen) kitchenHandlePlayed = false; else tableHandlePlayed = false; }
+            else if (lessonInKitchen) kitchenDemoPlayed = false; else tableDemoPlayed = false;
+        }
+        if (handleSoon != null) { StopCoroutine(handleSoon); handleSoon = null; }
+        // every place a kitchen piece may stand is lit while the kitchen's lesson is up (owner, 29 November 2026)
+        KitchenArrange.ShowPlaces(on && inKitchen);
         if (kitchenHint != null && !(on && inKitchen)) { Destroy(kitchenHint.gameObject); kitchenHint = null; }
         if (tutorialPanel != null) tutorialPanel.SetActive(on);
         // the old lesson picture (a hand moving a bread basket) is gone; the banner stays, and the hand moves a real
@@ -197,7 +211,7 @@ public class GamePhaseManager : MonoBehaviour
             var machine = FindObjectOfType<CoffeeMachine>(); var cam = Camera.main;
             if (machine != null && cam != null)
             {
-                tableDemoPlayed = true; lessonInKitchen = false;
+                tableDemoPlayed = true; lessonInKitchen = false; lessonIsHandle = false;
                 var p = cam.WorldToScreenPoint(machine.transform.position);   // over to the open middle of the table and back
                 var to = cam.ScreenToWorldPoint(new Vector3(Mathf.Clamp(p.x + Screen.width * 0.25f, Screen.width * 0.2f, Screen.width * 0.75f), Mathf.Clamp(p.y + Screen.height * 0.14f, 0f, Screen.height * 0.45f), p.z));
                 ArrangeLesson.Play(machine.transform, to, cam, demoCanvas, handLook);
@@ -209,7 +223,7 @@ public class GamePhaseManager : MonoBehaviour
             if (scene.isLoaded) foreach (var rootGo in scene.GetRootGameObjects()) foreach (var t in rootGo.GetComponentsInChildren<Transform>(true)) { if (t.name == "coffee" && bags == null) bags = t; if (t.name == "bg" && bg == null) bg = t; }
             if (bags != null && bg != null && bags.gameObject.activeInHierarchy)
             {
-                kitchenDemoPlayed = true; lessonInKitchen = true;
+                kitchenDemoPlayed = true; lessonInKitchen = true; lessonIsHandle = false;
                 var brt = (RectTransform)bags; var bgrt = (RectTransform)bg; var c = new Vector3[4]; brt.GetWorldCorners(c);
                 var foot = (c[0] + c[3]) / 2f; var r = bgrt.rect;                // down onto the counter and back (the banner lies over the opening below)
                 var dest = bgrt.TransformPoint(new Vector3(r.xMin + 0.30f * r.width, r.yMin + 0.47f * r.height, 0f));
@@ -217,6 +231,28 @@ public class GamePhaseManager : MonoBehaviour
                 ArrangeLesson.Play(bags, bags.position + (dest - foot), kcam, demoCanvas, handLook);
             }
         }
+        if (!(inKitchen ? kitchenHandlePlayed : tableHandlePlayed)) handleSoon = StartCoroutine(HandleLessonSoon(inKitchen, demoCanvas, handLook));
+    }
+
+    /// The handle's turn: after the item's lesson (ended or cut short by the player's finger), once the screen has been
+    /// left alone for a moment. The note takes the handle's words (with the page sound), the hand slides the knob.
+    private IEnumerator HandleLessonSoon(bool kitchen, RectTransform demoCanvas, Image handLook)
+    {
+        yield return null;
+        var quiet = 0f;
+        while (ArrangeLesson.Running || quiet < 1.4f)
+        {
+            quiet = ArrangeLesson.Running || Input.GetMouseButton(0) || Input.touchCount > 0 ? 0f : quiet + Time.unscaledDeltaTime;
+            yield return null;
+        }
+        handleSoon = null;
+        if (!HintDue || inKitchen != kitchen) yield break;
+        var handle = PullHandle.For(kitchen); if (handle == null) yield break;
+        if (kitchen) kitchenHandlePlayed = true; else tableHandlePlayed = true;
+        lessonInKitchen = kitchen; lessonIsHandle = true;
+        if (tutorialText != null) tutorialText.text = kitchen ? KitchenHandleHint : TableHandleHint;
+        TapedNote.Flip();
+        ArrangeLesson.PlayHandle(handle, demoCanvas, handLook);
     }
 
     private TapedNote hintNote;

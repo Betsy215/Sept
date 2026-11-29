@@ -59,17 +59,28 @@ also sets the time scale to 1.
   `TutorialDirector.Begin` / `RunDay1`, a real day. One customer at a time on day 1 (always). The basket starts with one
   apple and one bread and one coffee (`RefillableItem.SetCount`). (1) the Girl: apple + bread, served with the hand;
   (2) the Boy: a bread, the swipe to the kitchen, the oven, the swipe back, serve; (3) the Kid: two coffees, serve
-  one, tap the machine, serve the next; (4) two apples: the kitchen tree twice, the coffee bags, back, serve. During
-  1-4 `OrderSystem.freezeTimer` holds the flowers and the day clock (`LevelManager.Update`). (5) `HandOver`: the
-  blocker lets taps through, the clock and flowers run, the banner "From now on the flowers fall", and after that
-  order closes "The faster you serve, the bigger the tip!"; then `tutorialSeen` is saved and the director is gone, so
+  one, tap the machine, serve the next; (4) two apples: every apple off the kitchen tree (four taps since 29 November
+  2026, then "All picked! New apples grow in a moment"), the coffee bags, back, serve. During
+  1-4 `OrderSystem.freezeTimer` holds the flowers and the day clock (`LevelManager.Update`). (5) patience and tips on
+  the fifth customer (29 November 2026, the owner missed the two passing banners): the clock runs only until her order
+  shows (`OrderSystem.AnyThinking`; the thinking dots need the clock), then it stands still with the hand on her
+  flowers and "These flowers show patience. Tap to go on"; a tap, `HandOver` (taps free, clock and flowers run,
+  `tutorialSeen` saved), "Serve before the last one falls!"; when the order closes the game stands still again
+  (`guiding`, `freezeTimer`, `CustomerManager.HoldArrivals`) for "Fast service, bigger tip! Tap to go on"; a tap, and
+  the director is gone, so
   customers 6-9 are a normal day 1 (11 s patience, `CustomerManager.SoftOpening`). `TutorialDirector.DemoRunning`
   (chapter 2's demo only: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
   still steers the taps: kitchen swipe, pull handle, kitchen arranging wait).
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
 - The first arrangement (day 2): the hint card and moving hand (`GamePhaseManager.HintDue`, `Utils/ArrangeLesson.cs`),
-  saved as `arrangeTutorialSeen`.
+  saved as `arrangeTutorialSeen`. Since 29 November 2026 each place has two parts: the item (coffee machine on the
+  table, coffee bags in the kitchen), then, once the screen has been left alone for 1.4 s, the handle
+  (`GamePhaseManager.HandleLessonSoon`, `ArrangeLesson.PlayHandle`, `PullHandle.LessonBegin/LessonAt/LessonEnd`): the
+  note changes to "This handle opens the kitchen. / goes back to the table. Drag it up or down, any time" and the hand
+  slides the knob up and back. In the kitchen every place a piece may stand is lit while the hint is up
+  (`KitchenArrange.ShowPlaces`: the counter and the four cabinets). Every taped note plays `UI/page_flip`
+  (`TapedNote.Flip`).
 - The first menu (day 2, when the menu book first opens): the banner "You can remove or add items to today's menu" under
   the paper and a hand that peels one sticker off to the strip and puts it back (pictures only, the save is untouched;
   `MenuBook.Lesson`). Due by `SessionManager.MenuTutorialDue`: `menuTutorialSeen` false, at most day 1 finished and the

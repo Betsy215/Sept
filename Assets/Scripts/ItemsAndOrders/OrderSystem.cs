@@ -929,6 +929,10 @@ public class OrderSystem : MonoBehaviour
 
     // For compatibility with existing code
     /// True while any customer has an open order
+    /// True while a customer at the table is still choosing (the hopping dots): the day 1 lesson waits for the order,
+    /// and its flowers, to show (29 November 2026).
+    public bool AnyThinking() { foreach (var o in orders) if (o.active && o.thinking) return true; return false; }
+
     public bool IsOrderActive()
     {
         return orders.Exists(o => o.active);

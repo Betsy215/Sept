@@ -319,16 +319,19 @@ public class TutorialDirector : MonoBehaviour
         yield return ToKitchen();
         var tree = FindInScene("KitchenScene", "apples");
         var apples = tree != null ? tree.GetComponentInChildren<AppleInKitchen>() : null;
-        for (var k = 0; k < 2 && tree != null && tree.activeInHierarchy; k++)
+        // every apple on the tree (owner, 29 November 2026: "the first time we show apple tutorial, let player pick all the
+        // apples off tree"; it was two taps): four taps fill the basket, then the tree is bare and the note says it grows back
+        for (var k = 0; k < AppleInKitchen.Full && tree != null && tree.activeInHierarchy && (k < 2 || AppleInKitchen.Count > 0); k++)
         {
             var trt = tree.GetComponent<RectTransform>();
-            Say(k == 0 ? "Apples grow here: tap to pick one" : "Tap again for one more");
+            if (k == 0) Say("Apples grow here: tap to pick one"); else if (k == 1) Say("Keep tapping: pick them all");
             yield return PointAtRect(trt);
             yield return WaitForTapOnRect(trt);
             if (apples == null || !apples.Take()) { var r = Refill(apple); if (r != null) r.IncreaseCount(1); }   // an empty tree never blocks the lesson
             HideHand();
-            yield return new WaitForSeconds(0.6f);
+            yield return new WaitForSeconds(0.45f);
         }
+        if (tree != null && tree.activeInHierarchy && AppleInKitchen.Count <= 0) { Say("All picked! New apples grow in a moment"); yield return new WaitForSeconds(1.8f); }
         var beans = FindInScene("KitchenScene", "coffee");
         var beansScript = beans != null ? beans.GetComponent<CoffeeInKitchen>() : null;
         if (beansScript != null && beans.activeInHierarchy)
@@ -348,15 +351,35 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitForSeconds(1f);
         captionBox.gameObject.SetActive(false);
 
-        // 5. normal speed: the day's clock and the flowers run; the player plays freely from here
-        HandOver();
+        // 5. patience and tips, taught on one customer (owner, 29 November 2026: "i don't see tutorial about speed and tips,
+        // mention that in day one in one customer": the two passing banners were easy to miss while serving). The fifth
+        // customer comes and the game still stands still: the hand shows her flowers, a tap goes on. She is served at
+        // normal speed. Then the game stands still once more for the tip; a tap, and day 1 is a normal day.
         yield return NextOrder();
-        Say("From now on the flowers fall: serve before they are gone!");
-        yield return new WaitForSeconds(4.5f);
-        captionBox.gameObject.SetActive(false);
+        // her flowers come with the order, after the thinking dots, and the dots only run with the clock: it runs for
+        // those two seconds (nothing can be tapped), then stands still again with the flowers up
+        orderSystem.freezeTimer = false;
+        for (var waited = 0f; waited < 5f && orderSystem.AnyThinking(); waited += Time.deltaTime) yield return null;
+        orderSystem.freezeTimer = true;
+        yield return new WaitForSeconds(0.4f);
+        PatienceMeter meter = null; foreach (var m in FindObjectsOfType<PatienceMeter>()) if (m.isActiveAndEnabled) meter = m;
+        Say("These flowers show patience.\nTap to go on");
+        if (meter != null)
+        {
+            yield return PointAtWorld(meter.transform.position);
+            // the flowers sit at the top of the screen: the hand comes from below, turned round (from above it would be off the edge)
+            hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
+        }
+        yield return WaitForTap(_ => true);
+        HandOver();                                                           // the clock and the flowers run, every tap is the player's
+        Say("Serve before the last one falls!");
         yield return new WaitUntil(() => !orderSystem.IsOrderActive());
-        Say("The faster you serve, the bigger the tip!");
-        yield return new WaitForSeconds(4f);
+        guiding = true; orderSystem.freezeTimer = true; CustomerManager.HoldArrivals = true;   // stand still for the tip
+        if (blocker != null) blocker.raycastTarget = true;
+        Say("Fast service, bigger tip!\nTap to go on");
+        yield return WaitForTap(_ => true);
+        CustomerManager.HoldArrivals = false;
+        HandOver();
 
         if (SessionManager.Instance != null) SessionManager.Instance.MarkTutorialSeen();
         AnalyticsLog.TutorialFinished(saidCount);
@@ -865,6 +888,7 @@ public class TutorialDirector : MonoBehaviour
         captionBox.sizeDelta = new Vector2(NoteWidth, NoteHeight1 + (lines - 1) * NoteLine);
         // the taped note slides in when it newly appears; a new line on a note already up just changes its words
         if (!wasShown && captionNote != null) captionNote.Appear();
+        else TapedNote.Flip();                                                       // new words on a note already up: the page sound too
     }
 
     /// The taped note's size (TapedNote, owner 27 November 2026): 900 x 170 of paper for one line, plus the shadow margin.

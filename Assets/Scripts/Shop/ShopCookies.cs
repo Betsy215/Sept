@@ -261,11 +261,11 @@ public static class ShopCookies
     /// label"): each page not shown yet, one after the other: it pops up alone over the dimmed shop, stays three
     /// seconds, flies small into the book's button, the book hops; after the last the book wears NEW. Run by the shop
     /// when it opens and after a purchase that earned a page. Unscaled time.
-    /// 29 November 2026 (owner's test: "when two diary events unlocked at same time, show both of them one by one" and
-    /// "don't allow other actions like continue, after the show is done ... we then allow the inputs to work"): a tap
-    /// used to send the page off early and the shop took taps before the first page and between two pages, so a tap on
-    /// Continue cut the first page short and left the shop before the second. Now one clear sheet over everything
-    /// (JournalShowBlock, its own canvas) takes every tap from the start to the end, and each page stays its three seconds.
+    /// 29 November 2026 (owner's test: "don't allow other actions like continue, after the show is done ... we then
+    /// allow the inputs to work"): a tap used to send the page off early and the shop took taps before the first page
+    /// and between two pages. Now one clear sheet over everything (JournalShowBlock, its own canvas) takes every tap
+    /// from the start to the end, and each page stays its three seconds. (Why only one of two pages showed after a
+    /// three-star first day was something else: SessionManager.RecordLevelStars.)
     public static IEnumerator ShowNewJournalPages(RectTransform root)
     {
         var sm = SessionManager.Instance;

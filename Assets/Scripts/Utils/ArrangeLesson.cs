@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public class ArrangeLesson : MonoBehaviour
 {
     private static ArrangeLesson running;
-    private Transform thing; private Vector3 from; private RectTransform hand;
+    private Transform thing; private Vector3 from; private RectTransform hand; private PullHandle handle;
 
     public static bool Running => running != null;
 
@@ -25,11 +25,22 @@ public class ArrangeLesson : MonoBehaviour
         running.StartCoroutine(running.Run(thing, to, cam, canvas, handLook));
     }
 
+    /// The handle's lesson (owner, 29 November 2026: "we need give tutorial about moving the handles in kitchen and game
+    /// scene"): the hand takes the knob, slides it along its edge and back, once. Ends like the other.
+    public static void PlayHandle(PullHandle handle, RectTransform canvas, Image handLook)
+    {
+        Cancel();
+        if (handle == null || handle.KnobRect == null || canvas == null || handLook == null) return;
+        running = new GameObject("ArrangeLesson").AddComponent<ArrangeLesson>();
+        running.StartCoroutine(running.RunHandle(handle, canvas, handLook));
+    }
+
     /// Ends a running lesson and puts its thing back. True when one was running (it had not finished).
     public static bool Cancel()
     {
         if (running == null) return false;
         var r = running; running = null;
+        if (r.handle != null) r.handle.LessonEnd();
         if (r.thing != null) { r.thing.position = r.from; var f = r.thing.GetComponent<DraggableFood>(); if (f != null) f.LessonHold(false); }
         if (r.hand != null) Destroy(r.hand.gameObject);
         Destroy(r.gameObject);
@@ -41,7 +52,7 @@ public class ArrangeLesson : MonoBehaviour
         if (Input.GetMouseButtonDown(0) || Input.touchCount > 0) Cancel();   // the player's own finger comes first
     }
 
-    private void OnDestroy() { if (running == this) { running = null; if (thing != null) { thing.position = from; var f = thing.GetComponent<DraggableFood>(); if (f != null) f.LessonHold(false); } if (hand != null) Destroy(hand.gameObject); } }
+    private void OnDestroy() { if (handle != null) handle.LessonEnd(); if (running == this) { running = null; if (thing != null) { thing.position = from; var f = thing.GetComponent<DraggableFood>(); if (f != null) f.LessonHold(false); } if (hand != null) Destroy(hand.gameObject); } }
 
     private IEnumerator Run(Transform target, Vector3 to, Camera cam, RectTransform canvas, Image handLook)
     {
@@ -73,6 +84,46 @@ public class ArrangeLesson : MonoBehaviour
             thing.position = b; follow();
             hand.localScale = Vector3.one;                            // let go
             yield return new WaitForSeconds(leg == 0 ? 0.9f : 0.4f);
+        }
+        Cancel();
+    }
+
+    private RectTransform MakeHand(RectTransform canvas, Image handLook)
+    {
+        var go = new GameObject("DemoHand", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        go.transform.SetParent(canvas, false); go.transform.SetAsLastSibling();
+        var h = (RectTransform)go.transform; h.anchorMin = h.anchorMax = new Vector2(0.5f, 0.5f);
+        var img = go.GetComponent<Image>(); img.sprite = handLook.sprite; img.preserveAspect = true; img.raycastTarget = false;
+        h.sizeDelta = handLook.rectTransform.rect.size * 1.6f; h.pivot = handLook.rectTransform.pivot; h.localRotation = handLook.rectTransform.localRotation;
+        return h;
+    }
+
+    private IEnumerator RunHandle(PullHandle target, RectTransform canvas, Image handLook)
+    {
+        handle = target; hand = MakeHand(canvas, handLook);
+        var root = canvas.GetComponentInParent<Canvas>(); root = root != null ? root.rootCanvas : null;
+        var uiCam = root != null && root.renderMode != RenderMode.ScreenSpaceOverlay ? root.worldCamera : null;
+        var knobCanvas = target.KnobRect.GetComponentInParent<Canvas>(); knobCanvas = knobCanvas != null ? knobCanvas.rootCanvas : null;
+        var knobCam = knobCanvas != null && knobCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? knobCanvas.worldCamera : null;
+        System.Action follow = () =>
+        {
+            if (hand == null || handle == null || handle.KnobRect == null) return;
+            var screen = RectTransformUtility.WorldToScreenPoint(knobCam, handle.KnobRect.position);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvas, screen, uiCam, out var local);
+            hand.anchoredPosition = local + new Vector2(40f, -30f);   // the finger on the knob
+        };
+        hand.gameObject.SetActive(false);
+        yield return new WaitForSeconds(0.7f);                        // the words are read first
+        handle.LessonBegin();
+        hand.gameObject.SetActive(true); follow();
+        yield return new WaitForSeconds(0.6f);
+        for (var leg = 0; leg < 2; leg++)
+        {
+            hand.localScale = Vector3.one * 0.92f;                    // pressed
+            for (var t = 0f; t < 1f; t += Time.deltaTime / 1.0f) { var k = Mathf.SmoothStep(0f, 1f, t); handle.LessonAt(leg == 0 ? k : 1f - k); follow(); yield return null; }
+            handle.LessonAt(leg == 0 ? 1f : 0f); follow();
+            hand.localScale = Vector3.one;                            // let go
+            yield return new WaitForSeconds(leg == 0 ? 0.8f : 0.5f);
         }
         Cancel();
     }

@@ -195,6 +195,57 @@ public static class KitchenArrange
         }
     }
 
+    /// The day 2 lesson lights every place a piece may stand (owner, 29 November 2026: "for arrangement tutorial in
+    /// kitchen, highlight all the placeable areas during that tutorial"): the counter's top and the four cabinets, soft
+    /// warm panels that breathe, drawn under the pieces. On while the kitchen's hint is up (GamePhaseManager.ShowHint).
+    public static void ShowPlaces(bool on)
+    {
+        var old = area != null ? area.Find("Places") : null;
+        if (!on || area == null) { if (old != null) Object.Destroy(old.gameObject); return; }
+        if (old != null) return;
+        var go = new GameObject("Places", typeof(RectTransform), typeof(CanvasGroup), typeof(KitchenPlacesGlow)); go.layer = area.gameObject.layer;
+        var root = (RectTransform)go.transform; root.SetParent(area, false); root.SetAsFirstSibling();
+        root.anchorMin = Vector2.zero; root.anchorMax = Vector2.one; root.offsetMin = Vector2.zero; root.offsetMax = Vector2.zero;
+        go.GetComponent<CanvasGroup>().blocksRaycasts = false; go.GetComponent<CanvasGroup>().interactable = false;
+        System.Action<float, float, float, float> panel = (x0, y0, x1, y1) =>
+        {
+            for (var layer = 0; layer < 2; layer++)          // a warm fill, then a bright rim so the place reads on light and dark wood alike
+            {
+                var p = new GameObject(layer == 0 ? "Place" : "PlaceRim", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)); p.layer = go.layer;
+                var rt = (RectTransform)p.transform; rt.SetParent(root, false);
+                rt.anchorMin = new Vector2(x0, y0); rt.anchorMax = new Vector2(x1, y1); rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+                var img = p.GetComponent<Image>(); img.sprite = SoftPanel(layer == 1); img.type = Image.Type.Sliced; img.raycastTarget = false;
+                img.color = layer == 0 ? new Color(1f, 0.90f, 0.40f, 0.62f) : new Color(1f, 0.98f, 0.80f, 1f);
+            }
+        };
+        panel(0.02f, TableLow - 0.012f, 0.98f, TableHigh + 0.012f);                                   // the counter's top
+        foreach (var c in Cabinets) panel(c.x0, c.floor - 0.006f, c.x1, c.top);                       // each cabinet, floor to ceiling
+    }
+
+    private static readonly Sprite[] softPanels = new Sprite[2];
+    /// A white rounded panel with a soft edge, or only its rim, made once (no picture file): 9-sliced, so any size keeps
+    /// its corners.
+    private static Sprite SoftPanel(bool rim)
+    {
+        var slot = rim ? 1 : 0; if (softPanels[slot] != null) return softPanels[slot];
+        const int n = 64; const float radius = 20f, feather = 4f, rimWide = 5f;
+        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+        var px = new Color32[n * n];
+        for (var y = 0; y < n; y++)
+            for (var x = 0; x < n; x++)
+            {
+                // distance inside a rounded rectangle
+                var dx = Mathf.Max(Mathf.Abs(x + 0.5f - n / 2f) - (n / 2f - radius), 0f); var dy = Mathf.Max(Mathf.Abs(y + 0.5f - n / 2f) - (n / 2f - radius), 0f);
+                var inside = radius - Mathf.Sqrt(dx * dx + dy * dy);
+                var a = Mathf.Clamp01(inside / feather);
+                if (rim) a *= Mathf.Clamp01((rimWide + feather - inside) / feather);      // nothing further in than the rim
+                px[y * n + x] = new Color(1f, 1f, 1f, a);
+            }
+        tex.SetPixels32(px); tex.Apply();
+        softPanels[slot] = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(26f, 26f, 26f, 26f));
+        return softPanels[slot];
+    }
+
     /// "NEW" on what was bought since the last day (owner, 18 November 2026): the food's own thing in the kitchen
     /// (juice, apples, cake, the choux board ...), the blender with the ice cream, a newly bought oven.
     private static void TagNew(Transform bg)
@@ -512,5 +563,16 @@ public class KitchenRedHint : MonoBehaviour
         var on = KitchenArrange.AnyRed && phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT;
         if (on) { var k = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 6f); image.color = Color.Lerp(Color.white, new Color(1f, 0.35f, 0.35f, 1f), k); shown = true; }
         else if (shown) { image.color = Color.white; shown = false; }
+    }
+}
+
+/// The lit places breathe (KitchenArrange.ShowPlaces).
+public class KitchenPlacesGlow : MonoBehaviour
+{
+    private CanvasGroup group;
+    private void Update()
+    {
+        if (group == null) group = GetComponent<CanvasGroup>();
+        if (group != null) group.alpha = 0.72f + 0.28f * Mathf.Sin(Time.unscaledTime * 3.2f);
     }
 }

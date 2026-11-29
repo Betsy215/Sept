@@ -69,8 +69,17 @@ public class TapedNote : MonoBehaviour
 
     /// Animation C: the note slides in from the left on a tilt and settles with a little paper flutter (a squash and
     /// two small wobbles), about 0.7 s. Call it after the note is placed; the place may still change while it plays.
+    /// The page sound of the journal, for a note that shows or changes its words (owner, 29 November 2026: "do we have
+    /// page flip sound effect for journal? use that for the tutorial notes too, each note play a sound").
+    public static void Flip()
+    {
+        var clip = Resources.Load<AudioClip>("UI/page_flip");
+        if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip);
+    }
+
     public void Appear()
     {
+        Flip();
         if (rt == null) rt = (RectTransform)transform;
         if (group == null) { group = GetComponent<CanvasGroup>(); if (group == null) group = gameObject.AddComponent<CanvasGroup>(); }
         if (!playing) { home = rt.anchoredPosition; baseScale = rt.localScale; }

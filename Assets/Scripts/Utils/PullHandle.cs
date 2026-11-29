@@ -112,7 +112,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
     private void LateUpdate()
     {
         // the player's own height, re-applied every frame: the canvas is not scaled yet when the handle is made
-        if (rt != null && !dragging && !float.IsNaN(savedWorldY))
+        if (rt != null && !dragging && !lesson && !float.IsNaN(savedWorldY))
         {
             if (!checkedAtStart && Time.timeSinceLevelLoad > 0.6f)
             {
@@ -134,7 +134,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
     {
         if (rt == null || inKitchen) return;
         if (phases == null) phases = FindObjectOfType<GamePhaseManager>();
-        var on = phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT && !pulling && !dragging && Time.timeScale != 0f;
+        var on = phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT && !pulling && !dragging && !lesson && Time.timeScale != 0f;
         if (on) { rt.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(Time.unscaledTime * WiggleSpeed) * WiggleDegrees); wiggling = true; }
         else if (wiggling) { rt.localRotation = Quaternion.identity; wiggling = false; }
     }
@@ -146,6 +146,32 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
     }
 
     private void OnDestroy() { if (stick != null) Destroy(stick.gameObject); if (tableHandle == this) tableHandle = null; }
+
+    // ---- the day 2 lesson (ArrangeLesson.PlayHandle, 29 November 2026: "we need give tutorial about moving the handles
+    // in kitchen and game scene"): a hand slides the knob along its edge and back. While it does, the knob's own height
+    // keeping and its wiggle wait; the lesson's end (or the player's touch) puts it back where it was.
+    private bool lesson; private float lessonFromY;
+    public RectTransform KnobRect => rt;
+    /// The table's handle (false) or the kitchen's (true), when it is on the screen.
+    public static PullHandle For(bool kitchen)
+    {
+        foreach (var h in FindObjectsOfType<PullHandle>()) if (h.inKitchen == kitchen && h.rt != null && h.isActiveAndEnabled) return h;
+        return null;
+    }
+    public void LessonBegin() { if (rt == null || lesson) return; lesson = true; lessonFromY = rt.anchoredPosition.y; rt.localRotation = Quaternion.identity; }
+    /// 0: where it was; 1: the lesson's far point (up its edge; down where there is no room above).
+    public void LessonAt(float k)
+    {
+        if (!lesson || rt == null) return;
+        Limits(out var lo, out var hi); var reach = 240f * unit;
+        var to = hi - lessonFromY >= reach * 0.5f ? Mathf.Min(hi, lessonFromY + reach) : Mathf.Max(lo, lessonFromY - reach);
+        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, Mathf.Lerp(lessonFromY, to, k)); hasRest = false; Follow();
+    }
+    public void LessonEnd()
+    {
+        if (!lesson) return; lesson = false;
+        if (rt != null) { rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, lessonFromY); hasRest = false; Follow(); }
+    }
 
     // ---- moving it up and down ------------------------------------------------------------------------------------
 

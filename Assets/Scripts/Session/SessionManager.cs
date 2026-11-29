@@ -759,9 +759,19 @@ public class SessionManager : MonoBehaviour
         if (currentSession.starBonusPaid == null) currentSession.starBonusPaid = new List<int>();
         while (currentSession.levelStars.Count <= levelIndex) currentSession.levelStars.Add(0);
         while (currentSession.starBonusPaid.Count <= levelIndex) currentSession.starBonusPaid.Add(0);
+        var hadThree = currentSession.levelStars.Contains(3);         // before today's result goes in
+        var firstFill = !currentSession.journalFilled;
         currentSession.levelStars[levelIndex] = Mathf.Max(currentSession.levelStars[levelIndex], stars);
         EarnJournal(JournalOpen, levelIndex + 1);                      // the journal: the first finished day, the first three stars
-        if (stars >= 3) EarnJournal(JournalStar3, levelIndex + 1);
+        if (stars >= 3)
+        {
+            // A save's first fill (FillJournal, run by the line above) reads today's stars too and files "three stars" as
+            // a page the save already had, so it never showed itself: three stars on the very first day gave two pages
+            // in the journal and only "Opening day" popped up (owner's test, 29 November 2026). When today is the first
+            // three-star day, that guess goes and the page is earned for real.
+            if (firstFill && !hadThree) currentSession.journal.RemoveAll(e => e.StartsWith(JournalStar3 + "|"));
+            EarnJournal(JournalStar3, levelIndex + 1);
+        }
         // a day that had the old three-star bonus (100) is fully paid
         var paid = currentSession.starBonusPaidDays.Contains(levelIndex) ? int.MaxValue / 2 : currentSession.starBonusPaid[levelIndex];
         var bonus = Mathf.Max(0, LevelManager.StarBonus(stars) - paid);

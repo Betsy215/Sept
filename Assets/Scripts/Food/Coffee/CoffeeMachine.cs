@@ -42,6 +42,9 @@ public class CoffeeMachine : MonoBehaviour, IDraggable, IUpgradeable, IPointerCl
     // frames (the first pour frame, each foam frame), so they can never run ahead of the picture; the steam waits a
     // moment more, until the wand is seen in the cup (owner, 14 November: "the foam sound needs a small delay").
     private const float FoamSoundDelay = 0.2f;
+    // Brew time (owner, 29 November 2026: "make coffee brew faster by 1 seconds"): the clips are 5 s (one cup) and 6.92 s
+    // (two cups); each is played that much faster (4 s and 5.92 s), so the cups and the sounds still follow the frames.
+    private const float OneCupClip = 5f, TwoCupClip = 6.9167f, BrewSecondsCut = 1f;
     private SpriteRenderer brewLight;
     private Coroutine brewFx;
 
@@ -125,6 +128,7 @@ public class CoffeeMachine : MonoBehaviour, IDraggable, IUpgradeable, IPointerCl
             animator.Rebind(); // force immediate reinitialization
             animator.SetInteger("BrewingLevel", activeBrewingLevel);
             animator.SetTrigger("StartBrewing");
+            var clip = activeBrewingLevel == 2 ? TwoCupClip : OneCupClip; animator.speed = clip / (clip - BrewSecondsCut);
             Debug.Log($"🟢 Animator triggered - BrewingLevel: {activeBrewingLevel}");
         }
         else
