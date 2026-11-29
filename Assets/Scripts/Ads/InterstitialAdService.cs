@@ -20,6 +20,14 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
 {
     public const string AdUnitId = "Interstitial_iOS";
 
+    /// The one switch for the between-days ad (owner, 29 November 2026: "remove intermediate day ads completely for
+    /// now starting next release, but only temporarily, we will turn it back on later ... run a version with no between
+    /// days ads and see the data for a while, at least a week or so"). false = no between-days ad is loaded or shown, and
+    /// the shop does not sell Remove Ads (RemoveAds.Available). Nothing else changed: set it back to true to turn the
+    /// ads on again exactly as they were (first ad when day 3 starts, 45 s apart, Remove Ads honoured). The treat and
+    /// coin ads (rewarded) do not look at this.
+    public static readonly bool BetweenDayAdsOn = false;
+
     /// Show an ad after every N completed levels. 1 = after every level.
     public static int ShowEveryNLevels = 1;
 
@@ -62,6 +70,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// Start loading an ad. Safe to call repeatedly; it waits for initialization.
     public void Preload()
     {
+        if (!BetweenDayAdsOn) return;     // switched off: nothing to load
         if (adReady || loading) return;
         StartCoroutine(LoadWhenInitialized());
     }
@@ -147,6 +156,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// </summary>
     public void ShowAfterLevelThen(Action continuation)
     {
+        if (!BetweenDayAdsOn) { continuation?.Invoke(); return; }   // the switch above
         // TestFlight builds show only test ads, which never count (sandbox receipt), so the between-level ad is
         // skipped there altogether (owner, 25 October 2026: "bypass the intermediate every level ads in TestFlight").
         // The rewarded coin ad is untouched. Store builds are unchanged.

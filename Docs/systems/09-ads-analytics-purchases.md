@@ -22,6 +22,11 @@ Test mode: the Inspector flag or `IsTestFlightBuild()` (a sandbox receipt, `Asse
 
 ## The between-days ad (`Ads/InterstitialAdService.cs`, unit `Interstitial_iOS`)
 
+**Switched OFF since 29 November 2026** (owner: a release with no between-days ad, for a week or more of data, then back
+on): `InterstitialAdService.BetweenDayAdsOn = false`. While false no interstitial is loaded or shown and the shop does
+not sell Remove Ads (`RemoveAds.Available`, `ShopManager.IsHeldBackCard`; an owner keeps it). Set it to `true` to restore
+everything below unchanged. Rewarded ads (coins, Daily Treats) ignore the switch.
+
 - **Where it shows:** only from `MapScreen.PlayDay`, after Play on a day card and before GameSceneOne, when
   `day >= MapScreen.FirstAdDay` (2: the third day of the game is the first that starts with an ad). Nothing shows
   after a day ends or around the shop.

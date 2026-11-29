@@ -23,7 +23,9 @@ public static class RemoveAds
     /// True when the App Store really offers the product (or it is already owned). The shop shows the $ tab, the card and
     /// the restore line only then, so a build is safe to ship before the product exists in App Store Connect (11 November
     /// 2026: the Paid Apps Agreement was not signed yet) and lights up by itself once it does.
-    public static bool Available => Owned || RemoveAdsStore.ProductAvailable;
+    /// 29 November 2026: and only while the between-days ad is switched on (InterstitialAdService.BetweenDayAdsOn);
+    /// with no such ad there is nothing to sell. Someone who already bought it keeps it.
+    public static bool Available => Owned || (InterstitialAdService.BetweenDayAdsOn && RemoveAdsStore.ProductAvailable);
 
     public static void Init() => RemoveAdsStore.Ensure();
     public static void Buy(Action<bool, string> done) => RemoveAdsStore.Ensure().Buy(done);
