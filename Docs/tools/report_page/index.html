@@ -73,20 +73,21 @@ img.zoomable{cursor:zoom-in}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">29 November. 2026.11.24 is live on the App Store; test build 2026.11.29 (0) is on its way to TestFlight.</p>
+<p class="sub">29 November. 2026.11.24 is live on the App Store; test build 2026.11.29 (1) is the one to test.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#ch3"><b>4</b>Chapter 3</a><a href="#mvp"><b>5</b>MVP</a><a href="#backlog"><b>6</b>Backlog</a><a href="#analysis"><b>7</b>Analysis</a><a href="#marketing"><b>8</b>Marketing</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><span id="saved"></span></nav>
 
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Test build 2026.11.29 (0):</b> uploading to TestFlight. In it: day 1 soft opening, start-of-day board 5, beach outfits in chapter 2, and everything on the MVP list.</p>
-<p><b>Yesterday's numbers</b> are in Analysis: 3 new players, nobody got 3 stars on day 1; one player opened Remove Ads and the star pack and cancelled both.</p>
+<p><b>Test build 2026.11.29 (1):</b> the one to test (uploading; build 0 is on TestFlight already, without the review fixes). In it: day 1 soft opening, start-of-day board 5, beach outfits in chapter 2, everything on the MVP list.</p>
+<p><b>Review since the release</b> (Current, top): nothing breaks saves, purchases or money; 9 things fixed; a list of every number that changed, for you to confirm.</p>
+<p><b>Yesterday's numbers</b> are in Analysis.</p>
 <p><b>Still yours to pick:</b> the board (5 is in for now), beach outfit notes, Chapter 3 designs (section 4).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p>Watching the upload. Reviewing every change since release 2026.11.24; findings go in Current.</p>
 <p>Beach necks and jaws with ChatGPT after 5:56 PM today.</p>
+<p>Waiting on your test notes.</p>
 </div>
 </div>
 
@@ -103,7 +104,41 @@ img.zoomable{cursor:zoom-in}
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
 <div class="card">
-<p style="margin-top:0"><b>Test build 2026.11.29 (0): board 5 and the beach outfits are in the game.</b> <small>29 November. Board 5 drops in at the start of every day: "Soft opening" on day 1 (the Girl walks up after it leaves), "We're open!" on other days. It never blocks a tap. In chapter 2 all seven customers wear the beach set: Girl with the sun hat, Boy with sunglasses, Kid outfit 2, Grandma outfit 1, and the happy poses with their gestures. Chapter 1 keeps the everyday clothes.</small></p>
+<p style="margin-top:0"><b>Review of every change since release 2026.11.24: nothing breaks saves, purchases or money.</b> <small>29 November. Two separate reviewers read all 170 commits (44 scripts, the scenes, the art). A save from the live version loads as it is. The fixes below are in build 2026.11.29 (1); day 1 was replayed start to finish in the editor after them.</small></p>
+<p><b>Fixed</b></p>
+<ul>
+<li><b>Day 1, flowers off the screen:</b> with one customer at a time, a tall customer's two-item bubble pushed the patience flowers past the top (the Girl's first order). The bubble now shrinks just enough to stay under the top of the screen and the notch.</li>
+<li><b>Last day of a chapter:</b> "Congrats! Chapter complete!" was written tilted across the money slips. The slips keep the money now; the title says CHAPTER 1 COMPLETE!</li>
+<li><b>Shop, first visit:</b> Remove Ads and the star pack showed "$1.99" / "$0.99" in every country until the second visit (the live build does this too). They now switch to the local price as soon as the store answers.</li>
+<li><b>Day 1, leaving during customer 5:</b> a restart or closing the app there replayed the whole lesson, with Continue grey. The lesson now counts as done when it hands over.</li>
+<li><b>Day 1, safety net:</b> the lesson blocks every tap; if a taught serve ever failed, the player would be stuck. It now fills the basket before each taught serve and lets go after 10 s.</li>
+<li><b>Day 3:</b> the "We're open!" board played hidden behind the candy gift card. No board on that visit.</li>
+<li><b>Day 1, the hen's stars:</b> it guessed too many stars while the lesson's customers were counted in the pace. The final stars were always right.</li>
+<li><b>Play and Continue:</b> a tap on the cookie's top edge pressed it but did not start.</li>
+<li><b>Night:</b> a small saving in the table dimming (less work four times a second).</li>
+</ul>
+<figure style="margin:8px 0"><img src="rev25/review29_bubble.jpg" alt="Day 1 after the fix: the Girl's two-item bubbles with all the flowers on screen" style="width:100%;max-height:none;height:auto"><figcaption>day 1 after the fix: the flowers stay on screen (the editor has no notch; on the phone the bubble sits lower and a little smaller)</figcaption></figure>
+<figure style="margin:8px 0"><img src="rev25/review29_lastday.jpg" alt="Chapter 1 last day card: Day 12 done, then the title changes to Chapter 1 complete with the slips intact" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>chapter 1's last day: the title changes, the slips stay</figcaption></figure>
+<p><b>Left as it is (small)</b></p>
+<ul>
+<li>Day 1: the Girl's bubble touches the pause button's edge when she stands on the right.</li>
+<li>Day 1: if you pause while the "flowers fall" banner is up, the banner shows over the pause panel.</li>
+<li>A live save loses its cents once (under $1): money is whole dollars now.</li>
+</ul>
+<p><b>Numbers that changed since the release</b> (please confirm these are all meant)</p>
+<ul>
+<li><b>Day 1:</b> one customer at a time; customers wait 11 s (was 7 s); the first three wait 14 s and order one thing (not during the lesson). This also applies when an old player replays day 1.</li>
+<li><b>Star bonus at day end:</b> $10 / $30 / $60 for 1 / 2 / 3 stars (was $100 for 3 stars only).</li>
+<li><b>Orders:</b> Chef always the day's largest; Kid like the Girl and Boy (was at least 4).</li>
+<li><b>Waffle:</b> 6 s (was 8 s). <b>Daily Treats:</b> 30, 50, 70, 150 (was 50, 50, 50, 150). <b>Candy jar:</b> no limit (was 9).</li>
+<li><b>Money:</b> whole dollars everywhere; tips rounded to dollars.</li>
+<li><b>Night:</b> the table is a touch darker for everyone; Night Light is a 3-star item.</li>
+<li><b>Order bubble:</b> smaller pictures, foods closer together. <b>Notification prompt:</b> off.</li>
+</ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.rev29.good"> <span>Numbers are all meant</span></label></li><li><label><input type="checkbox" data-id="cur.rev29.more"> <span>Changes (tell me)</span></label></li></ul>
+</div>
+<div class="card">
+<p style="margin-top:0"><b>Test build 2026.11.29: board 5 and the beach outfits are in the game.</b> <small>29 November. Board 5 drops in at the start of every day: "Soft opening" on day 1 (the Girl walks up after it leaves), "We're open!" on other days. It never blocks a tap. In chapter 2 all seven customers wear the beach set: Girl with the sun hat, Boy with sunglasses, Kid outfit 2, Grandma outfit 1, and the happy poses with their gestures. Chapter 1 keeps the everyday clothes.</small></p>
 <figure style="margin:8px 0"><img src="rev25/board5_game29.jpg" alt="Board 5 in the game: Soft opening dropping in on day 1, then the Girl; We're open over chapter 2 with Grandma in her beach outfit" style="width:100%;max-height:none;height:auto"><figcaption>day 1: board, board leaving, the Girl after it; chapter 2: "We're open!"</figcaption></figure>
 <figure style="margin:8px 0"><img src="rev25/beach_game29.jpg" alt="All seven customers in beach outfits in chapter 2, waiting and happy, shown small side by side" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>chapter 2, the seven beach outfits loaded in the game (lined up small for the picture): waiting, happy</figcaption></figure>
 </div>
