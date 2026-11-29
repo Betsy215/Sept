@@ -135,7 +135,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
 - **Flow:** MainMenu (scrolling iced-cookie background, `ScrollingBg`; cookie truck; Daily Treats) → Play/Continue →
   new game: chapter 1 day 1 as the soft opening (the tutorial inside the real day, `TutorialDirector.RunDay1`, 29
   November 2026; the old "Day 0" demo is gone) → day-end → Shop → Map →
-  tap a day → day card → Play → between-days interstitial (OFF since 29 November 2026, `InterstitialAdService.BetweenDayAdsOn`; when on: from day 3 on, `MapScreen.FirstAdDay`; Remove Ads, TestFlight
+  tap a day → day card → Play → between-days interstitial (from day 6 on since 29 November 2026, `MapScreen.FirstAdDay`; off switch `InterstitialAdService.BetweenDayAdsOn`; Remove Ads, TestFlight
   and a 45 s spacing skip it) → GameSceneOne: arrangement (none on day 1, `GamePhaseManager.SkipsArrangement`; day 2
   teaches it on the real coffee machine and coffee bags, `ArrangeLesson`), Ready, the day → day-end journal page
   (stars, sale, tips; the Cookie sprinkles celebration, `StarCelebration`) → Next → Shop → Next → Map. Pause Home →

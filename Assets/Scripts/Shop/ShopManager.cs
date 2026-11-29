@@ -155,6 +155,9 @@ public class ShopManager : MonoBehaviour
                 shopItem.UpdateAffordability(canAfford);
                 ShowCardLock(shopItem, IsLockedCard(shopItem));
             }
+        // a purchase can open a card on another tab (the yoga lady's star card once she is hired for coins): that tab
+        // wears NEW at once, not only after the next tab switch (owner's test, 29 November 2026)
+        if (tabButtons.Count > 0) PaintTabNews();
     }
 
     // Kept void for scene button bindings; the bool version drives the popup flow.

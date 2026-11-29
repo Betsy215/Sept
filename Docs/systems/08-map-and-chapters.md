@@ -39,7 +39,7 @@ Built in code in `Start` → `Build()` on its own canvas (1080 × 1920, match mo
   (day number in its chapter, stars, Play, Cancel). Today's card opens by itself once the map is up
   (`OpenTodaySoon`), after any pending day 9 moment.
 - **Play** (`PlayDay`): `SessionManager.SetCurrentLevel(day)`, music stops, then the between-days ad when
-  `day >= FirstAdDay` (2, a running index: no ad before the first two days of the game), then GameSceneOne. The
+  `day >= FirstAdDay` (5, a running index: no ad before the first five days of the game; 29 November 2026), then GameSceneOne. The
   `CameFromDay` branch above it is dead: nothing sets `CameFromDay` to true.
 - **Day 9** (`SpecialDay` = 8, chapter 1 only): `Day9Moments` runs from `Start` when something is pending:
   `StarGiftCard` when `Day9StarDue` (→ `GiveDay9Star`: one star in `starsGranted`, `day9StarGiven`), then
