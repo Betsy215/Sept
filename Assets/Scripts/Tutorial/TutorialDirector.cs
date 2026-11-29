@@ -366,11 +366,13 @@ public class TutorialDirector : MonoBehaviour
         Say("These flowers show patience.\nTap to go on");
         if (meter != null)
         {
+            meter.Flaunt = true;                                              // they hop and glow while they are explained
             yield return PointAtWorld(meter.transform.position);
             // the flowers sit at the top of the screen: the hand comes from below, turned round (from above it would be off the edge)
             hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
         }
         yield return WaitForTap(_ => true);
+        if (meter != null) meter.Flaunt = false;
         HandOver();                                                           // the clock and the flowers run, every tap is the player's
         Say("Serve before the last one falls!");
         yield return new WaitUntil(() => !orderSystem.IsOrderActive());

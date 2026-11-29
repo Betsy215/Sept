@@ -203,9 +203,53 @@ public class PatienceMeter : MonoBehaviour
     /// The size of one flower in world units, tip to tip (for a card's flower that flies onto the meter)
     public static float FlowerWorldSize(Sprite petal) => 2f * (0.115f + (petal != null ? petal.bounds.extents.y : 0.1f)) * Scale;
 
+    /// The day 1 lesson shows the flowers off while it explains patience (owner, 29 November 2026: "glow or highlight
+    /// or bounce the flowers when explaining about patience"): while this is on they hop one after the other, each
+    /// over a soft warm light. Off again: as they were.
+    public bool Flaunt;
+    private bool flaunting; private SpriteRenderer[] halos;
+    private static Sprite haloSprite;
+    private static Sprite Halo()
+    {
+        if (haloSprite != null) return haloSprite;
+        const int n = 64; var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+        var px = new Color32[n * n];
+        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
+        {
+            var d = Mathf.Sqrt((x + 0.5f - n / 2f) * (x + 0.5f - n / 2f) + (y + 0.5f - n / 2f) * (y + 0.5f - n / 2f)) / (n / 2f);
+            var a = Mathf.Clamp01(1f - d); px[y * n + x] = new Color(1f, 1f, 1f, a * a);   // bright in the middle, gone at the rim
+        }
+        tex.SetPixels32(px); tex.Apply();
+        haloSprite = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), n);
+        return haloSprite;
+    }
+
+    void ShowOff()
+    {
+        if (Flaunt && !flaunting)
+        {
+            flaunting = true; halos = new SpriteRenderer[flowers.Length];
+            for (var i = 0; i < flowers.Length; i++)
+            {
+                var h = new GameObject("Halo"); h.transform.SetParent(flowers[i].root, false); h.transform.localPosition = new Vector3(0f, 0.04f, 0f); h.transform.localScale = Vector3.one * 1.15f;
+                var sr = h.AddComponent<SpriteRenderer>(); sr.sprite = Halo(); sr.sortingOrder = 4;   // under the petals (5)
+                if (flowers[i].centre != null) sr.sortingLayerID = flowers[i].centre.sortingLayerID;
+                halos[i] = sr;
+            }
+        }
+        else if (!Flaunt && flaunting)
+        {
+            flaunting = false;
+            if (halos != null) foreach (var h in halos) if (h != null) Destroy(h.gameObject);
+            halos = null;
+            foreach (var f in flowers) if (f != null && f.head != null && f.fallStart < 0f) f.head.localPosition = new Vector3(0f, 0.04f, 0f);
+        }
+    }
+
     void Update()
     {
         if (order == null || !order.active) return;
+        ShowOff();
         sway += Time.deltaTime;
         for (var i = 0; i < flowers.Length; i++)
         {
@@ -233,6 +277,12 @@ public class PatienceMeter : MonoBehaviour
             {
                 f.bounce -= Time.deltaTime;
                 scale = 1f + 0.35f * Mathf.Sin(Mathf.Clamp01(f.bounce / 0.45f) * Mathf.PI);   // pop and settle
+            }
+            if (flaunting && s > 0.02f)
+            {
+                var hop = Mathf.Max(0f, Mathf.Sin(Time.unscaledTime * 6.5f - i * 1.15f));   // one after the other
+                scale *= 1f + 0.30f * hop; f.head.localPosition = new Vector3(0f, 0.04f + 0.13f * hop, 0f);
+                if (halos != null && halos[i] != null) halos[i].color = new Color(1f, 0.93f, 0.55f, 0.45f + 0.45f * hop);
             }
             f.head.localScale = Vector3.one * scale * Mathf.Lerp(0.8f, 1f, s);
 

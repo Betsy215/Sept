@@ -64,6 +64,15 @@ public static class ShopFlourish
             rt.anchoredPosition = new Vector2(-18f, -14f); rt.sizeDelta = new Vector2(132f, 50f);
             rt.localRotation = Quaternion.Euler(0f, 0f, 12f);
             var img = go.GetComponent<Image>(); img.sprite = null; img.color = new Color(0.87f, 0.30f, 0.32f); img.raycastTarget = false;
+            // the label's own picture, the same as everywhere else (NewTag): the gold tag since 29 November 2026 (owner:
+            // "use 5 for new label"); the red box with letters below is only the fallback when the picture is missing
+            var picture = Resources.Load<Sprite>("UI/new_tag");
+            if (picture != null)
+            {
+                img.sprite = picture; img.color = Color.white; img.preserveAspect = true;
+                rt.sizeDelta = new Vector2(140f, 140f * picture.rect.height / picture.rect.width);
+                tag = go.transform; tag.gameObject.SetActive(show); return;
+            }
             var lgo = new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
             lgo.transform.SetParent(go.transform, false);
             var lrt = lgo.GetComponent<RectTransform>(); lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one; lrt.offsetMin = lrt.offsetMax = Vector2.zero;
