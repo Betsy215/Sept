@@ -519,6 +519,9 @@ public class GamePhaseManager : MonoBehaviour
         // A second tap in the same frame (or a double-wired button) must not start play twice
         if (currentPhase == GamePhase.PLAYING) return;
         ArrangeLesson.Cancel();   // the lesson's thing goes back to its place before anything is saved
+        // Day 1 has no arranging: the default places go on here, when every food of the day is on the table (the phase's
+        // first start runs before they are, and its second start is skipped on day 1), and before the places are kept.
+        if (SkipsArrangement) ApplyDefaultPlaces();
 
         // Day 1 and the demos go straight into play. Otherwise both Ready buttons are needed: the first one tapped
         // leads to the other place, the second starts the day.
@@ -557,11 +560,47 @@ public class GamePhaseManager : MonoBehaviour
     /// <summary>
     /// Load saved food positions from SessionManager when entering arrangement phase
     /// </summary>
+    // New default places (owner, 29 November 2026: "for default items, apple, bread and coffee machine, put the items closer
+    // together on the table"): the scene had the apple basket alone in the far right corner. Now the bread stands close to
+    // the coffee station and the apple basket just above the bread; the cake, bought much later, takes the far corner
+    // its old place would now share with the apples. World places, used only for a food the save has no place for, and
+    // only where no other food stands (a game in progress may still have its apples in the corner).
+    private static readonly Dictionary<string, Vector2> DefaultPlaces = new Dictionary<string, Vector2>
+    {
+        { "Bread", new Vector2(1.25f, -3.99f) }, { "Apple", new Vector2(1.25f, -2.85f) }, { "Cake", new Vector2(1.50f, -0.95f) },
+    };
+
+    private void ApplyDefaultPlaces()
+    {
+        EnsureFoodItems(); if (allFoodItems == null) return;
+        var saved = SessionManager.Instance != null && SessionManager.Instance.HasSavedPositions() ? SessionManager.Instance.GetCurrentSession().savedFoodPositions : null;
+        foreach (var item in allFoodItems)
+        {
+            if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
+            if (!DefaultPlaces.TryGetValue(item.GetFoodType(), out var place)) continue;
+            if (saved != null && saved.Find(p => p.foodType == item.GetFoodType()) != null) continue;   // the player's own place
+            var drag = item.GetComponent<DraggableFood>(); if (drag == null) continue;
+            var taken = false;
+            foreach (var other in allFoodItems)
+            {
+                if (other == null || other == item || !other.gameObject.activeInHierarchy) continue;
+                var od = other.GetComponent<DraggableFood>(); if (od == null) continue;
+                var om = (Vector2)other.transform.position + od.CentreOffset; var mine = place + drag.CentreOffset;
+                if (Mathf.Abs(om.x - mine.x) < od.HalfSize.x + drag.HalfSize.x && Mathf.Abs(om.y - mine.y) < od.HalfSize.y + drag.HalfSize.y) { taken = true; break; }
+            }
+            if (taken) continue;
+            var to = new Vector3(place.x, place.y, item.transform.position.z);
+            if (tableLayer != null) to = tableLayer.ClampToTableBounds(to);
+            drag.SetRestPosition(to);
+        }
+    }
+
     private void LoadSavedFoodPositions()
     {
         if (SessionManager.Instance == null || !SessionManager.Instance.HasSavedPositions())
         {
             DebugLog("No saved positions found - using scene default positions");
+            ApplyDefaultPlaces();
             return;
         }
 
@@ -593,6 +632,7 @@ public class GamePhaseManager : MonoBehaviour
                     DebugLog($"Loaded saved position for {item.GetFoodType()}: ({savedPos.x:F2}, {savedPos.y:F2})");
                 }
             }
+        ApplyDefaultPlaces();   // a food bought since the places were kept
     }
 
     private void DebugLog(string message)

@@ -347,7 +347,7 @@ public class TutorialDirector : MonoBehaviour
         yield return BackToTable();
         while (Count(apple) < 2) { var r = Refill(apple); if (r == null) break; r.IncreaseCount(1); }   // never stuck
         yield return ServeStep("Tap the apple to serve it", apple);
-        yield return ServeStep("And the second apple", apple);
+        yield return ServeStep(null, apple);                                  // the second apple: the hand again, the same note (owner, 29 November 2026: remove the "And the second apple" banner)
         yield return new WaitForSeconds(1f);
         captionBox.gameObject.SetActive(false);
 
@@ -416,7 +416,7 @@ public class TutorialDirector : MonoBehaviour
     {
         if (item == null) yield break;
         if (Count(item) < 1) SetCount(item, 1);                               // never an empty basket under the hand (the taps are blocked: nothing else could fill it)
-        Say(text);
+        if (text != null) Say(text);
         yield return PointAtWorld(item.transform.position);
         yield return WaitForTapOnWorld(item.transform);
         Tap(item);
