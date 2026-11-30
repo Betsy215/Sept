@@ -55,7 +55,13 @@ also sets the time scale to 1.
 
 ## Tutorials
 
-- Chapter 1, a new player's day 1 (since 29 November 2026; it replaced the "day 0" demo): the soft opening,
+- **Chapter 1's tutorial is the "Day 0" demo again** (owner, 29 November 2026, night; `TutorialDirector.SoftOpening`
+  = false; `Begin` / `Run`): one customer (the Girl) before the first real day, a coffee and a bread; "These flowers show
+  patience. Tap to go on" (flowers hop and glow) and "Serve before the last one falls!"; the two serves; "Faster you
+  serve, more tips you earn!" (3.5 s); the coffee machine; the kitchen (oven, coffee bags, every apple off the tree,
+  the arrows on the other places); back; the end card (doily paper, Let's go and Replay cookies). No day clock, coins
+  given back, then the map and a normal day 1. The soft opening below stays in the code behind the switch.
+- (Switched off) Chapter 1, a new player's day 1 as the soft opening (29 November 2026),
   `TutorialDirector.Begin` / `RunDay1`, a real day. One customer at a time on day 1 (always). The basket starts with one
   apple and one bread and no coffee (`RefillableItem.SetCount`). The first six customers are set
   (`CustomerManager.Day1Line` / `SoftLine`, owner 29 November 2026): Girl, Boy, Kid, Girl, Boy, Kid. (1) the Girl:
@@ -69,7 +75,7 @@ also sets the time scale to 1.
   shows (`OrderSystem.AnyThinking`; the thinking dots need the clock), then it stands still with the hand on her
   flowers and "These flowers show patience. Tap to go on"; a tap, `HandOver` (taps free, clock and flowers run,
   `tutorialSeen` saved), "Serve before the last one falls!"; when the order closes the game stands still again
-  (`guiding`, `freezeTimer`, `CustomerManager.HoldArrivals`) for "Fast service, bigger tip! Tap to go on"; a tap, and
+  (`guiding`, `freezeTimer`, `CustomerManager.HoldArrivals`) for "Faster you serve, more tips you earn!" (3.5 s, no tap, since the owner's TestFlight note of 29 November 2026); then
   the director is gone, so
   customers 6-9 are a normal day 1 (11 s patience, `CustomerManager.SoftOpening`). `TutorialDirector.DemoRunning`
   (chapter 2's demo only: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that

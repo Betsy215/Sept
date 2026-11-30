@@ -130,7 +130,7 @@ public class LevelManager : MonoBehaviour
         // Level 0: a self-playing tutorial before the first real day (or a requested replay)
         CandyJar.Ensure();                                                              // the candy jar on the table's back band (owner, 26 October 2026)
         if (CandyGift.Due) CandyGift.HideJarForShow(FindObjectOfType<CandyJar>());     // day 3: it arrives when the day begins (24 November 2026)
-        if (currentLevelIndex == 0 && orderSystem != null) orderSystem.maxConcurrentOrders = 1;   // day 1: one customer at a time (owner, 28 November 2026)
+        if (currentLevelIndex == 0 && TutorialDirector.SoftOpening && orderSystem != null) orderSystem.maxConcurrentOrders = 1;   // the soft opening's day 1: one customer at a time (28 November 2026); off with the Day 0 demo back (29 November)
         if (currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance))   // a new player's day 1 is the soft opening (28 November 2026)
             gameObject.AddComponent<TutorialDirector>().Begin(this, gamePhaseManager, orderSystem, customerManager);
         else if (TutorialDirector.IsDue2(SessionManager.Instance))   // chapter 2, first day: the waffle machine, the blender, serving an ice cream (owner, 26 October 2026)
@@ -627,7 +627,7 @@ public class LevelManager : MonoBehaviour
         StartGameplayMusic();
         dayStarted = true;
         dayTimeLeft = DayDuration;
-        dayClockDisabled = TutorialDirector.IsDue2(SessionManager.Instance);   // the chapter 2 demo has no end of day; day 1's soft opening is a real day (its clock waits while the lesson freezes the orders)
+        dayClockDisabled = (!TutorialDirector.SoftOpening && currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance)) || TutorialDirector.IsDue2(SessionManager.Instance);   // the chapter 2 demo has no end of day; day 1's soft opening is a real day (its clock waits while the lesson freezes the orders)
         if (!dayClockDisabled) YogaHire.StartDay(this, orderSystem);   // the hired yoga lady, when bought in the star shop
         if (!dayClockDisabled && !CandyGift.Due) DayBoard.Show(currentLevelIndex == 0);   // the start-of-day board: "Soft opening" on day 1, "We're open!" after (owner's pick 5, 29 November 2026); not under day 3's candy gift card
 

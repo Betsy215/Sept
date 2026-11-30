@@ -133,8 +133,8 @@ Numbers players feel (sale prices, kitchen times, customers per day, day lengths
 Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it current when they change.
 
 - **Flow:** MainMenu (scrolling iced-cookie background, `ScrollingBg`; cookie truck; Daily Treats) → Play/Continue →
-  new game: chapter 1 day 1 as the soft opening (the tutorial inside the real day, `TutorialDirector.RunDay1`, 29
-  November 2026; the old "Day 0" demo is gone) → day-end → Shop → Map →
+  new game: the "Day 0" tutorial demo (`TutorialDirector.Run`; back since 29 November 2026 night, the soft opening
+  inside day 1 is switched off, `TutorialDirector.SoftOpening`) → Map → day 1 → day-end → Shop → Map →
   tap a day → day card → Play → between-days interstitial (from day 6 on since 29 November 2026, `MapScreen.FirstAdDay`; off switch `InterstitialAdService.BetweenDayAdsOn`; Remove Ads, TestFlight
   and a 45 s spacing skip it) → GameSceneOne: arrangement (none on day 1, `GamePhaseManager.SkipsArrangement`; day 2
   teaches it on the real coffee machine and coffee bags, `ArrangeLesson`), Ready, the day → day-end journal page

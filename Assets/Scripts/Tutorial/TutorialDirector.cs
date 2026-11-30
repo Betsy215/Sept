@@ -206,23 +206,203 @@ public class TutorialDirector : MonoBehaviour
     private System.Func<Vector2, bool> awaitingHit;
     private bool tapped;
 
+    /// Chapter 1's tutorial is the "Day 0" demo again (owner, 29 November 2026, night: "go back to regular tutorial we had
+    /// before ... let's keep the tutorial contents we added"): one customer before the first real day, the end card with
+    /// Let's go and Replay. true = the soft opening inside day 1 (RunDay1), which stays in the code.
+    public static readonly bool SoftOpening = false;
+
     public void Begin(LevelManager lm, GamePhaseManager gpm, OrderSystem os, CustomerManager cm)
     {
         levelManager = lm;
         phaseManager = gpm;
         orderSystem = os;
         customerManager = cm;
-        softDay = true;
-        CustomerManager.SoftLine = cm;                 // the day's first six customers come in a set order
-        if (os != null) os.maxConcurrentOrders = 1;   // day 1: one customer at a time (owner, 28 November 2026)
+        softDay = SoftOpening;
+        if (softDay) CustomerManager.SoftLine = cm;    // the day's first six customers come in a set order
+        if (os != null) os.maxConcurrentOrders = 1;   // one customer at a time: the demo's one customer, or all of the soft opening's day 1
         ReplayRequested = false;
-        CustomerManager.HoldArrivals = true;           // until the table is set for the lesson
+        if (!softDay && lm != null && lm.levelInfoText != null) lm.levelInfoText.text = "Day 0";   // the tutorial is day 0, not counted
+        CustomerManager.HoldArrivals = true;           // until the light is on (demo) or the table is set (soft opening)
         BuildUi();
         captionBox.gameObject.SetActive(false);        // no banner until the first order bubble shows
-        StartCoroutine(RunDay1());
+        StartCoroutine(softDay ? RunDay1() : Run());
     }
 
     #region Sequence
+
+    /// The "Day 0" demo: one customer (the Girl), a coffee and a bread; her flowers explained; serving; the tip; the coffee
+    /// machine; the kitchen (oven, coffee bags, every apple off the tree, a look at the other places); back; the end card.
+    private IEnumerator Run()
+    {
+        yield return null; // let every Start() finish
+
+        // Skip the arrangement phase; the demo starts straight into play
+        if (phaseManager.GetCurrentPhase() == GamePhase.ARRANGEMENT)
+            phaseManager.OnDoneButtonClicked();
+
+        orderSystem.freezeTimer = true; // the demo order must not expire while the captions play
+        orderSystem.forcedNextOrder = new List<string> { "Coffee", "Bread" };
+
+        // the opening (owner, 28 November 2026): the light drops in and comes on, then the customer walks up and thinks as
+        // in a real day, and the first banner shows with the order bubble
+        yield return LightFirst();
+        yield return new WaitUntil(() => customerManager.HasCustomerAtService());
+        yield return new WaitUntil(() => orderSystem.IsOrderActive());
+
+        Say("She wants a coffee and a bread");
+        yield return new WaitForSeconds(2.5f);
+
+        var bread = FindItem("Bread");
+        var coffee = FindItem("Coffee");
+
+        // patience, taught on her flowers (the content of 29 November 2026, kept from the soft opening): they hop and glow
+        // while the note explains them; a tap goes on
+        PatienceMeter meter = null; foreach (var pm in FindObjectsOfType<PatienceMeter>()) if (pm.isActiveAndEnabled) meter = pm;
+        if (meter != null)
+        {
+            Say("These flowers show patience.\nTap to go on");
+            meter.Flaunt = true;
+            yield return PointAtWorld(meter.transform.position);
+            // the flowers sit at the top of the screen: the hand comes from below, turned round
+            hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
+            yield return WaitForTap(_ => true);
+            meter.Flaunt = false;
+            HideHand(); hand.localRotation = Quaternion.identity;
+            Say("Serve before the last one falls!");
+            yield return new WaitForSeconds(2.2f);
+        }
+
+        Say("Tap the bread to serve it");
+        yield return PointAtWorld(bread.transform.position);
+        yield return WaitForTapOnWorld(bread.transform);
+        Tap(bread);
+        HideHand();
+        yield return new WaitForSeconds(0.8f);
+
+        Say("Now tap the coffee");
+        yield return PointAtWorld(coffee.transform.position);
+        yield return WaitForTapOnWorld(coffee.transform);
+        Tap(coffee);
+
+        // No more customers after this one; the current one still finishes its walk-out
+        customerManager.enabled = false;
+        orderSystem.freezeTimer = false;
+
+        HideHand();
+        // the owner's words (TestFlight note, 29 November 2026): it stays a few seconds and goes by itself
+        Say("Faster you serve,\nmore tips you earn!");
+        yield return new WaitForSeconds(3.5f);
+
+        var machine = FindObjectOfType<CoffeeMachine>();
+        if (machine != null)
+        {
+            Say("Coffee ran low? Tap the machine");
+            yield return PointAtWorld(machine.transform.position);
+            yield return WaitForTapOnWorld(machine.transform);
+            TapMachine(machine);
+            HideHand();
+            yield return new WaitForSeconds(2.5f);
+        }
+
+        // Arranging is taught here, as a moving demo (owner, 19 November 2026: "only shows these banner and animation in
+        // tutorial. add animation to demo it in tutorial, moving things"); the arrangement phase itself shows no hint
+        // (later the same day: "it's kind of confusing, player would think they can do that anytime ... take out the
+        // arrangement tutorial from the initial tutorial". The lesson is given on day 2, in the arranging time itself:
+        // GamePhaseManager.ShowHint and ArrangeLesson.)
+
+        var kitchenButton = GameObject.Find("KitchenButton");
+        if (kitchenButton != null && KitchenSceneManager.Instance != null)
+        {
+            // The kitchen is taught as a swipe (owner, 14 November 2026: "in tutorial, add a swipe arrow indication
+            // 'swipe to go to kitchen', when kitchen tutorial ends, also show swipe arrow 'swipe back to serve'").
+            // A tap on the truck still counts, so nobody is stuck.
+            Say("Swipe to go to kitchen");
+            yield return WaitForSwipe(1, kitchenButton.GetComponent<RectTransform>());
+            yield return KitchenSwipe.SlideOpen();
+            yield return new WaitUntil(() => SceneManager.GetSceneByName("KitchenScene").isLoaded);
+            var appleBasket = FindItem("Apple"); if (appleBasket != null) SetCount(appleBasket, 0);   // room in the basket for every apple of the tree (the table is out of sight here)
+            yield return new WaitForSeconds(0.8f);
+
+            var oven = GameObject.Find("oven2");
+            if (oven != null)
+            {
+                Say("Tap the oven to bake more bread");
+                yield return PointAtRect(oven.GetComponent<RectTransform>());
+                yield return WaitForTapOnRect(oven.GetComponent<RectTransform>());
+                var ovenScript = oven.GetComponent<OvenKitchenBase>();
+                if (ovenScript != null) ovenScript.OnPointerClick(EventFor(oven));
+                HideHand();
+                Say("Bread is baking");
+                yield return new WaitForSeconds(1.5f);
+
+                // While it bakes: the coffee bags refill the machine's beans (owner, 14 October)
+                var beans = FindInScene("KitchenScene", "coffee");
+                var beansScript = beans != null ? beans.GetComponent<CoffeeInKitchen>() : null;
+                var beansShown = false;
+                if (beansScript != null && beans.activeInHierarchy)
+                {
+                    Say("Machine out of beans? Tap the coffee bags");
+                    yield return PointAtRect(beans.GetComponent<RectTransform>());
+                    yield return WaitForTapOnRect(beans.GetComponent<RectTransform>());
+                    beansScript.OnPointerClick(EventFor(beans));
+                    HideHand();
+                    Say("Beans are full again");
+                    yield return new WaitForSeconds(1.5f);
+                    beansShown = true;
+                }
+
+                // The apple tree in the kitchen window: every apple of it (owner, 29 November 2026: "the first time we show
+                // apple tutorial, let player pick all the apples off tree"; it was one tap since 23 November)
+                var tree = FindInScene("KitchenScene", "apples");
+                var apples = tree != null ? tree.GetComponentInChildren<AppleInKitchen>() : null;
+                for (var k = 0; k < AppleInKitchen.Full && tree != null && tree.activeInHierarchy && (k < 2 || AppleInKitchen.Count > 0); k++)
+                {
+                    var trt = tree.GetComponent<RectTransform>();
+                    if (k == 0) Say("Apples grow here: tap to pick one"); else if (k == 1) Say("Keep tapping: pick them all");
+                    yield return PointAtRect(trt);
+                    yield return WaitForTapOnRect(trt);
+                    // into the basket when it has room; a full basket leaves the apple on the tree with a small pop, and the
+                    // tap still gets its sound
+                    if (apples != null && !apples.Take() && apples.interactSound != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(apples.interactSound);
+                    HideHand();
+                    yield return new WaitForSeconds(0.45f);
+                }
+                if (tree != null && tree.activeInHierarchy && AppleInKitchen.Count <= 0) { Say("All picked! New apples grow in a moment"); yield return new WaitForSeconds(1.8f); }
+
+                // While it bakes, point at every other kitchen section the player can unlock later
+                Say("More kitchen upgrades available as you progress!");
+                var sections = new List<RectTransform>();
+                // Slots rather than the items: unpurchased items are inactive, their slots are always there
+                foreach (var name in new[] { "windowleft", "cableft", "cabright", "coffee", "cutboard", "cake", "spot2", "spot3" })   // the board and the cake themselves: KitchenArrange moves them out of their old slots
+                {
+                    if (name == "cabright" && SessionManager.IsHeldBack("Cookies")) continue;   // the Cookies plate's slot, not in this release
+                    if (name == "coffee" && beansShown) continue;   // just taught; the bags are not an upgrade
+                    var go = FindInScene("KitchenScene", name);
+                    if (go != null) sections.Add(go.GetComponent<RectTransform>());
+                }
+                ShowArrowsAt(sections);
+                yield return new WaitForSeconds(2.5f);   // long enough to read: picking every apple can outlast the bake (29 November 2026)
+
+                // The real bake, however long this oven takes
+                while (ovenScript != null && ovenScript.IsBaking) yield return null;
+
+                HideExtraArrows();
+                Say("Ding! Fresh bread");
+                yield return new WaitForSeconds(2f);
+            }
+
+
+            HideHand();
+            Say("Swipe back to serve");
+            var closeButton = FindObjectOfType<CloseKitchenButton>();
+            yield return WaitForSwipe(-1, closeButton != null ? closeButton.GetComponent<RectTransform>() : null);
+            yield return KitchenSwipe.SlideClose();
+            yield return new WaitForSeconds(0.6f);
+        }
+
+        HideHand();
+        ShowEndCard();
+    }
 
     /// The soft opening (owner, 28 November 2026): "Put only one apple and one bread in basket, Girl comes in, orders an
     /// apple and a bread. Banner shows up for serving etc. The flowers are not going down for this customer ... Then next
@@ -382,8 +562,10 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitUntil(() => !orderSystem.IsOrderActive());
         guiding = true; orderSystem.freezeTimer = true; CustomerManager.HoldArrivals = true;   // stand still for the tip
         if (blocker != null) blocker.raycastTarget = true;
-        Say("Fast service, bigger tip!\nTap to go on");
-        yield return WaitForTap(_ => true);
+        // the owner's TestFlight note on build 4 (29 November 2026): "Change text to faster you serve, more tips you earn!
+        // Then keep this banner for a few seconds then dismiss automatically": no tap; the game stands still meanwhile
+        Say("Faster you serve,\nmore tips you earn!");
+        yield return new WaitForSeconds(3.5f);
         // 6. the Kid: an apple and a bread, a normal customer with no lesson (owner, 29 November 2026)
         orderSystem.forcedNextOrder = new List<string> { "Apple", "Bread" }; orderSystem.forcedNextThinks = true;
         CustomerManager.HoldArrivals = false;
