@@ -61,13 +61,14 @@ public class MapScreen : MonoBehaviour
         // today's day card opens by itself once the map is up (owner, 20 November 2026: "Show the day start panel
         // automatically when the level map shows up"); Cancel closes it and the map is there as before
         // not at day 9: the map shows first, the player taps the big star day themselves (owner, 20 November 2026)
-        if (pendingDay9Gift || pendingChapter2) StartCoroutine(Day9Moments());
+        if (pendingDay9Gift || pendingChapter2 || pendingStar2) StartCoroutine(Day9Moments());
         if (todayDay >= 0 && !skipAutoCard) StartCoroutine(OpenTodaySoon(todayDay));
     }
 
     // ---- day 9, the day that opens chapter 2 (owner, 20 November 2026) ----
     private const int SpecialDay = 8;                     // day 9's place in chapter 1
     private bool skipAutoCard, ceremonyRunning, pendingDay9Gift, pendingChapter2;
+    private bool pendingStar2;                            // chapter 2's star day (day 6) still owes its star (29 November 2026)
     private static bool starPageShown;
     private RectTransform day9Rect, truckRect; private Image arrowImage;
     private Vector2 curveA, curveB, curveC;               // the dotted line: from day 9, to the arrow, its bend
@@ -77,7 +78,7 @@ public class MapScreen : MonoBehaviour
 
     private void TapDay(int day, bool special)
     {
-        if (popup != null || leaving || ceremonyRunning || truckDriving || pendingDay9Gift || pendingChapter2) return;   // nor while day 9's moments wait (review, 24 November 2026)
+        if (popup != null || leaving || ceremonyRunning || truckDriving || pendingDay9Gift || pendingChapter2 || pendingStar2) return;   // nor while day 9's moments wait (review, 24 November 2026)
         var sm = SessionManager.Instance;
         if (special && sm != null && sm.Chapter2CeremonyDue) { StartCoroutine(Chapter2Ceremony()); return; }   // a fallback: it runs by itself now
         // the truck drives to the day that was picked, then its card opens (owner, 23 November 2026: "when i goes back and
@@ -218,14 +219,14 @@ public class MapScreen : MonoBehaviour
     {
         var shown = page; var drove = truckDriving;
         yield return new WaitForSeconds(0.45f);   // the map shows first, then the card
-        while (truckDriving || ceremonyRunning || pendingDay9Gift || pendingChapter2) yield return null;   // and the truck arrives first (owner, 23 November 2026: "once arrived, then show the day start panel automatically"); never over day 9's star scene
+        while (truckDriving || ceremonyRunning || pendingDay9Gift || pendingChapter2 || pendingStar2) yield return null;   // and the truck arrives first (owner, 23 November 2026: "once arrived, then show the day start panel automatically"); never over day 9's star scene
         if (drove) yield return new WaitForSecondsRealtime(0.3f);
         if (popup == null && !leaving && !ceremonyRunning && page == shown) OpenDay(day);   // not over another chapter's page, if the arrow was tapped meanwhile
     }
 
     private void ShowPage(int p)
     {
-        if (popup != null || leaving || ceremonyRunning || truckDriving || pendingDay9Gift || pendingChapter2) return;   // not while the truck drives: the old page's drive would end the new page's
+        if (popup != null || leaving || ceremonyRunning || truckDriving || pendingDay9Gift || pendingChapter2 || pendingStar2) return;   // not while the truck drives: the old page's drive would end the new page's
         page = Mathf.Clamp(p, 0, Chapter.Count - 1);
         if (canvasRect != null) Destroy(canvasRect.gameObject);
         Build();
@@ -278,12 +279,17 @@ public class MapScreen : MonoBehaviour
         skipAutoCard = false;
         pendingDay9Gift = hasSpecial && todayHere && sm != null && sm.Day9StarDue;
         pendingChapter2 = ceremonyDue && todayHere;
+        pendingStar2 = page == 1 && todayHere && sm != null && sm.Chapter2StarDue;
+        var starDay2 = page == 1 ? SessionManager.Chapter2StarDay - 1 : -1;   // chapter 2's star day's place on this page
         day9Rect = null; truckRect = null; arrowImage = null; curveDots.Clear();
         // the chapter's last three days are bonus days: hidden until the day before them is reached, then they appear
         // once with their animation (owner, 24 November 2026)
         var bonusFrom = Mathf.Max(0, Mathf.Min(days, Stars.Length) - BonusDays);
-        var bonusOpen = sm == null || completed >= bonusFrom - 1;
-        var revealNow = bonusOpen && sm != null && !sm.BonusShown(page + 1) && todayHere && !allDone && today == bonusFrom - 1;
+        // chapter 1: they appear when the day before them (day 9, the star day) is reached. Chapter 2 (owner, 29 November
+        // 2026: "hide them in map but only show when player finishes day 6"): when its star day, day 6, is finished.
+        var revealAt = page == 1 ? SessionManager.Chapter2StarDay : bonusFrom - 1;
+        var bonusOpen = sm == null || completed >= revealAt;
+        var revealNow = bonusOpen && sm != null && !sm.BonusShown(page + 1) && todayHere && !allDone && today == revealAt;
         if (bonusOpen && sm != null && !revealNow && !sm.BonusShown(page + 1)) sm.MarkBonusShown(page + 1);   // past it already: no show
         bonusLines.Clear(); bonusDots.Clear(); bonusDay = null;
 
@@ -311,9 +317,10 @@ public class MapScreen : MonoBehaviour
             var isToday = todayHere && !allDone && i == today;   // a page ahead of today has no today (21 October)
             var pos = P(Stars[i]);
             var special = hasSpecial && i == SpecialDay;
-            var size = special ? 190f : isToday ? 104f : 84f;
+            var star2 = i == starDay2;                              // chapter 2's star day: a star like day 9, a little smaller (its neighbours stand closer)
+            var size = special ? 190f : star2 ? 150f : isToday ? 104f : 84f;
             var dayStars = played && sm != null ? sm.GetLevelStars(first + i) : 0;
-            if (special)
+            if (special || star2)
             {
                 var halo = NewImage("Day9Glow", canvasRect, GlowSprite());
                 Place(halo.rectTransform, pos, new Vector2(size * 2.4f, size * 2.4f));
@@ -328,13 +335,14 @@ public class MapScreen : MonoBehaviour
                 glow.raycastTarget = false;
                 glow.gameObject.AddComponent<MapGlowPulse>();
             }
-            var dot = NewImage("Day" + (i + 1), canvasRect, special && starSprite != null ? starSprite : Load(isToday ? "day_today" : played ? "day_done" : "day_locked"));
+            var dot = NewImage("Day" + (i + 1), canvasRect, (special || star2) && starSprite != null ? starSprite : Load(isToday ? "day_today" : played ? "day_done" : "day_locked"));
             if (special) { dot.preserveAspect = true; day9Rect = dot.rectTransform; }
+            else if (star2) dot.preserveAspect = true;
             else if (played && dayStars >= 3) dot.color = new Color(1f, 0.98f, 0.9f);
             Place(dot.rectTransform, pos, new Vector2(size, size));
             if (isToday) { dot.gameObject.AddComponent<MapTodayBounce>(); GlowFx.Shine(dot); }   // today's circle bounces (owner, 13 October) and shines (C, 18 November 2026)
-            var label = NewText("Number", dot.rectTransform, (i + 1).ToString(),   /* the day inside this chapter: every chapter starts at 1 (23 November 2026) */ special ? 62f : isToday ? 38f : 30f,
-                special ? new Color(0.43f, 0.24f, 0.08f) : isToday ? new Color(1f, 0.98f, 0.92f) : played ? new Color(0.43f, 0.24f, 0.08f) : new Color(0.47f, 0.43f, 0.39f));
+            var label = NewText("Number", dot.rectTransform, (i + 1).ToString(),   /* the day inside this chapter: every chapter starts at 1 (23 November 2026) */ special ? 62f : star2 ? 50f : isToday ? 38f : 30f,
+                special || star2 ? new Color(0.43f, 0.24f, 0.08f) : isToday ? new Color(1f, 0.98f, 0.92f) : played ? new Color(0.43f, 0.24f, 0.08f) : new Color(0.47f, 0.43f, 0.39f));
             Stretch(label.rectTransform);
             label.rectTransform.offsetMax = new Vector2(0, 4f);
 
@@ -357,7 +365,7 @@ public class MapScreen : MonoBehaviour
                 if (!played && !isToday) dot.color = new Color(1f, 0.9f, 0.62f);
                 if (revealNow) { bonusDots.Add(dot.rectTransform); dot.rectTransform.localScale = Vector3.zero; }
             }
-            if (revealNow && i == bonusFrom - 1) bonusDay = dot.rectTransform;
+            if (revealNow && i == (page == 1 ? starDay2 : bonusFrom - 1)) bonusDay = dot.rectTransform;   // the star day announces them
             if (isToday) todayDay = first + i;
             if (played || isToday)
             {
@@ -535,11 +543,12 @@ public class MapScreen : MonoBehaviour
         while (truckDriving || ceremonyRunning) yield return null;
         yield return new WaitForSeconds(0.3f);
         if (pendingDay9Gift) { yield return StarGiftCard(); pendingDay9Gift = false; }
+        if (pendingStar2) { yield return StarGiftCard(true); pendingStar2 = false; }
         if (pendingChapter2 && page == 0) { yield return Chapter2Ceremony(); }
         pendingChapter2 = false;
     }
 
-    private System.Collections.IEnumerator StarGiftCard()
+    private System.Collections.IEnumerator StarGiftCard(bool chapter2 = false)
     {
         ceremonyRunning = true;
         var card = new GameObject("StarGift", typeof(RectTransform)); card.transform.SetParent(canvasRect, false);
@@ -566,7 +575,7 @@ public class MapScreen : MonoBehaviour
         for (var t = 0f; t < 1f; t += Time.deltaTime / 0.25f) { go.transform.localScale = Vector3.one * BackOut(Mathf.Clamp01(t)); yield return null; }
         var w = 0f; var auto = GiftAutoSeconds > 0f ? GiftAutoSeconds : float.MaxValue;
         while (!pressed && w < auto) { w += Time.deltaTime; star.transform.localScale = Vector3.one * (1f + 0.06f * Mathf.Sin(w * 4f)); yield return null; }
-        if (SessionManager.Instance != null) SessionManager.Instance.GiveDay9Star();
+        if (SessionManager.Instance != null) { if (chapter2) SessionManager.Instance.GiveChapter2Star(); else SessionManager.Instance.GiveDay9Star(); }
         // the paper goes; the star flies up and away (into the player's stars)
         var group = panel.gameObject.AddComponent<CanvasGroup>();
         star.transform.SetParent(cr, true); var from = star.rectTransform.anchoredPosition; var to = new Vector2(0f, canvasRect.rect.height * 0.5f - 200f);
@@ -586,6 +595,8 @@ public class MapScreen : MonoBehaviour
 
     // ---- bonus days (owner, 24 November 2026) ----
     private const int BonusDays = 3;
+    /// The last three days of the day's chapter
+    public static bool IsBonusDay(int day) { var c = Chapter.Of(day); return Chapter.DayInChapter(day) > Mathf.Min(Chapter.DaysIn(c), StarsOf(c - 1).Length) - BonusDays; }
     private readonly System.Collections.Generic.List<RectTransform> bonusLines = new System.Collections.Generic.List<RectTransform>();
     private readonly System.Collections.Generic.List<RectTransform> bonusDots = new System.Collections.Generic.List<RectTransform>();
     private RectTransform bonusDay;   // the day before them: it announces them
@@ -693,8 +704,17 @@ public class MapScreen : MonoBehaviour
         var title = NewText("DayTitle", board.rectTransform, "Day " + Chapter.DayInChapter(day), 110f, paper != null ? new Color(0.36f, 0.20f, 0.10f) : new Color(1f, 0.965f, 0.886f));
         if (paper == null) { title.outlineWidth = 0.3f; title.outlineColor = new Color32(110, 60, 20, 255); }
         title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-        title.rectTransform.anchoredPosition = new Vector2(0f, -250f + up);
+        // a bonus day says so under its number (owner, 29 November 2026: "For Bonus day show text "Bonus day!" on day start panel")
+        var bonus = IsBonusDay(day);
+        title.rectTransform.anchoredPosition = new Vector2(0f, -250f + up + (bonus ? 28f : 0f));
         title.rectTransform.sizeDelta = new Vector2(560f, 140f);
+        if (bonus)
+        {
+            var tag = NewText("BonusDay", board.rectTransform, "Bonus day!", 50f, new Color(0.83f, 0.52f, 0.08f));
+            tag.rectTransform.anchorMin = tag.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+            tag.rectTransform.anchoredPosition = new Vector2(0f, -322f + up); tag.rectTransform.sizeDelta = new Vector2(560f, 64f);
+            tag.alignment = TextAlignmentOptions.Center; tag.raycastTarget = false;
+        }
 
         var stars = SessionManager.Instance != null ? SessionManager.Instance.GetLevelStars(day) : 0;
         for (var k = 0; k < 3; k++)

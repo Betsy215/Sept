@@ -85,6 +85,7 @@ public class SessionData
     public List<int> chapterDone;
     public bool chapter2Claimed;   // day 9's star was taken on the map: chapter 2 is open
     public bool day9StarGiven;     // day 9's star came on its gift card when day 9 was reached (24 November 2026)
+    public bool chapter2StarGiven; // chapter 2's star day (day 6) gave its star on the gift card (29 November 2026)
     public bool chapter2MapSeen;   // chapter 2's map page had its first-time welcome (24 November 2026)
     public List<string> kitchenAutoPlaced;   // kitchen pieces that had their one look for a place on the table (review, 24 November 2026)
     // Chapters whose three bonus days were revealed on the map (24 November 2026); null in older saves
@@ -313,6 +314,16 @@ public class SessionManager : MonoBehaviour
         currentSession.kitchenAutoPlaced.Add(piece); SaveSession();
     }
     public void MarkChapter2MapSeen() { if (currentSession == null || currentSession.chapter2MapSeen) return; currentSession.chapter2MapSeen = true; SaveSession(); }
+    /// Chapter 2's star day (owner, 29 November 2026: "make day 6 in chapter 2 to be star reward day. Reward 1 star also
+    /// make the day icon to be star, same way as day 9 in chapter 1"): one star on the gift card when day 6 of chapter 2 is
+    /// reached (day 5 done), or the next time the chapter 2 map is seen by a player who is already past it.
+    public const int Chapter2StarDay = 6;
+    public bool Chapter2StarDue => currentSession != null && Chapter.Count >= 2 && !currentSession.chapter2StarGiven && ChaptersOpen >= 2 && DaysDoneIn(2) >= Chapter2StarDay - 1;
+    public void GiveChapter2Star()
+    {
+        if (currentSession == null || currentSession.chapter2StarGiven) return;
+        currentSession.chapter2StarGiven = true; currentSession.starsGranted += 1; SaveSession();
+    }
     public void GiveDay9Star()
     {
         if (currentSession == null || currentSession.day9StarGiven || currentSession.chapter2Claimed) return;

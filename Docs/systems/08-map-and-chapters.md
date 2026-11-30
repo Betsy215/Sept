@@ -48,6 +48,11 @@ Built in code in `Start` → `Build()` on its own canvas (1080 × 1920, match mo
 - **Chapter 2's first visit:** `Chapter2Welcome` when `Chapter2WelcomeDue` (→ `chapter2MapSeen`).
 - **Bonus days** (`BonusDays` = 3): a chapter's last three days are not drawn until the day before them is reached;
   then `RevealBonus` plays once and `MarkBonusShown(chapter)` saves it (`SessionData.bonusShown`).
+  Chapter 2 (29 November 2026): its bonus days (14 to 16) appear when its star day, day 6, is finished
+  (`SessionManager.Chapter2StarDay`). A bonus day's card says "Bonus day!" under the day (`MapScreen.IsBonusDay`).
+- **Chapter 2's star day** (29 November 2026): day 6 is drawn as a star (150 units, glow) like chapter 1's day 9; when
+  it is reached (day 5 done) the gift card gives one star once (`Chapter2StarDue`, `GiveChapter2Star`,
+  `SessionData.chapter2StarGiven`); a player already past it gets the star the next time the chapter 2 map shows.
 - **Arrows:** `ShowPage` rebuilds the canvas for another chapter; the next page is open when `ChaptersOpen` allows.
 - **Home:** `GoHome` → MainMenu.
 - The truck's last spot per page is static (`truckStoodAt`); `ForgetTruck()` is called by `StartNewSession`.
