@@ -565,9 +565,15 @@ public class GamePhaseManager : MonoBehaviour
     // the coffee station and the apple basket just above the bread; the cake, bought much later, takes the far corner
     // its old place would now share with the apples. World places, used only for a food the save has no place for, and
     // only where no other food stands (a game in progress may still have its apples in the corner).
+    // Same day, later ("move the three default items up on table, around the center"): the two baskets and the coffee
+    // station (FixedStation.DefaultLift) all went up by 0.9, so the group sits around the middle of the table; the cake
+    // now takes the free bottom right corner under the bread.
     private static readonly Dictionary<string, Vector2> DefaultPlaces = new Dictionary<string, Vector2>
     {
-        { "Bread", new Vector2(1.25f, -3.99f) }, { "Apple", new Vector2(1.25f, -2.85f) }, { "Cake", new Vector2(1.50f, -0.95f) },
+        // the apples a touch higher and to the right: the nearest place whose circle is clear of the lifted coffee cups
+        // (FixedStation.PushOthersOff would move them there anyway)
+        { "Bread", new Vector2(1.25f, -3.99f + FixedStation.DefaultLift) }, { "Apple", new Vector2(1.30f, -1.74f) },
+        { "Cake", new Vector2(1.50f, -4.05f) },
     };
 
     private void ApplyDefaultPlaces()

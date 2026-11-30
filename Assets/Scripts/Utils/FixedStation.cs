@@ -9,6 +9,10 @@ public static class FixedStation
     public const float MarginLeft = 0.22f;     // world units beyond the table's own padding
     public const float MarginBottom = 0.18f;
     public const float Gap = 0.18f;            // between the machine and the cups
+    /// A new game's coffee station stands this far above the bottom-left corner, about the middle of the table's height
+    /// (owner, 29 November 2026: "move the three default items up on table, around the center"). The bread and apple
+    /// baskets' default places (GamePhaseManager.DefaultPlaces) are lifted by the same amount. A saved spot wins.
+    public const float DefaultLift = 0.9f;
 
     /// True for the table objects that belong to the chapter's fixed food
     public static bool IsFixed(Component c)
@@ -83,6 +87,24 @@ public static class FixedStation
                     if (d != null) d.SetRestPosition(p); else t.position = p;
                 }
                 left += sx; right += sx; floorY += sy; top += sy;
+            }
+        }
+
+        // no saved spot (a new game): the coffee station starts around the middle of the table, not in the corner
+        var hasSpot = food != null && SessionManager.Instance != null && SessionManager.Instance.HasSavedPositions()
+            && SessionManager.Instance.GetCurrentSession().savedFoodPositions.Find(p => p.foodType == fixedFood) != null;
+        if (fixedFood == "Coffee" && !hasSpot)
+        {
+            var up = Mathf.Min(DefaultLift, bounds.max.y - 0.1f - top);
+            if (up > 0f)
+            {
+                foreach (var t in row)
+                {
+                    if (t == null) continue;
+                    var p = t.position + new Vector3(0f, up, 0f); var d = t.GetComponent<DraggableFood>();
+                    if (d != null) d.SetRestPosition(p); else t.position = p;
+                }
+                floorY += up; top += up;
             }
         }
 

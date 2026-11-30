@@ -35,6 +35,10 @@ public class CustomerManager : MonoBehaviour
     private readonly CustomerController[] slots = new CustomerController[2];
     private Transform[] spots;
     private int spawnedCount;                 // customers started this day (never more than ordersPerLevel)
+    /// Day 1's soft opening: who comes first, in order, and the manager of the day it applies to (set by TutorialDirector.Begin;
+    /// a reloaded scene has a new manager, so an old day's line never applies)
+    private static readonly string[] Day1Line = { "Girl", "Boy", "Kid", "Girl", "Boy", "Kid" };
+    public static CustomerManager SoftLine;
     private int currentLevelIndex = 0;
 
     // Baseline minimum order size from LevelData (applied to OrderSystem by LevelManager before OnLevelLoaded).
@@ -354,9 +358,12 @@ public class CustomerManager : MonoBehaviour
         // while a tutorial runs. The rule first covered all of day 1 and of chapter 2's first day, so every customer there
         // was the girl, two of her side by side (owner, 14 November: "all the orders are girl customer, why")
         // A new player's day 1 (the soft opening): the Girl, the Boy and the Kid come first (owner, 29 November 2026)
-        if (TutorialDirector.SoftDayRunning && spawnedCount < 3)
+        // and the same three again as the fourth, fifth and sixth (owner, 29 November 2026: "For 4th customer, make it girl
+        // again, 5th customer, make it boy ... 6th customer, make it kid"). The sixth comes after the lesson has ended, so
+        // the line belongs to this day's manager (SoftLine), not to the running lesson.
+        if ((TutorialDirector.SoftDayRunning || SoftLine == this) && spawnedCount < Day1Line.Length)
         {
-            var who = new[] { "Girl", "Boy", "Kid" }[spawnedCount];
+            var who = Day1Line[spawnedCount];
             var first = availableCustomers.Find(p => p.name.Replace("Customer", "").Replace("Prefab", "").Trim() == who);
             if (first != null) return first;
         }

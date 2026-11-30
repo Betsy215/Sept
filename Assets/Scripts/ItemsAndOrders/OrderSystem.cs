@@ -530,6 +530,8 @@ public class OrderSystem : MonoBehaviour
     /// When set, the next generated order uses exactly these food types (in this order) instead of a
     /// random pick, then clears itself. Used by the Level 0 tutorial to show a coffee and a bread.
     [System.NonSerialized] public List<string> forcedNextOrder;
+    /// The set order is a normal customer's (day 1's sixth, after the lesson): the thinking dots run as for any order
+    [System.NonSerialized] public bool forcedNextThinks;
     [System.NonSerialized] public string forcedIceCreamVariant;   // the chapter 2 tutorial's order: its ice cream's scoops and waffle (26 October 2026)
 
     /// While true the order countdown does not run (the tutorial holds the order open while it
@@ -557,6 +559,7 @@ public class OrderSystem : MonoBehaviour
         var s = slots[slot];
 
         var forcedOrder = forcedNextOrder != null && forcedNextOrder.Count > 0;
+        var forcedThinks = forcedNextThinks; forcedNextThinks = false;
         if (forcedNextOrder != null && forcedNextOrder.Count > 0)
         {
             var forced = forcedNextOrder;
@@ -583,7 +586,7 @@ public class OrderSystem : MonoBehaviour
         // The customer thinks first (owner, 20 November 2026: "Add a think time before customer order, show something
         // indicate thinking"; their pick 1, three hopping dots): the bubble opens with the dots, then the foods show and
         // patience starts. Not for the tutorial's set orders, which keep their own timing.
-        if (order.hadCustomer && !forcedOrder && ThinkSeconds > 0f) BeginThinking(order, s);
+        if (order.hadCustomer && (!forcedOrder || forcedThinks) && ThinkSeconds > 0f) BeginThinking(order, s);
         else PatienceMeter.Show(order, MeterPosition(s));
         Debug.Log($"New order in slot {slot} with {order.items.Count} items, timer {order.timer:F1}s, tip x{tipMultiplier}");
     }

@@ -213,6 +213,7 @@ public class TutorialDirector : MonoBehaviour
         orderSystem = os;
         customerManager = cm;
         softDay = true;
+        CustomerManager.SoftLine = cm;                 // the day's first six customers come in a set order
         if (os != null) os.maxConcurrentOrders = 1;   // day 1: one customer at a time (owner, 28 November 2026)
         ReplayRequested = false;
         CustomerManager.HoldArrivals = true;           // until the table is set for the lesson
@@ -232,7 +233,9 @@ public class TutorialDirector : MonoBehaviour
     /// apples, we give tutorial of how to pick apple, while in the kitchen, tell them how to refill coffee beans ... and go
     /// back to serve table. Next customer comes in, this is when the game goes back to normal speed, meaning the patience
     /// starts to count. When that happens, we show banner to introduce these, once this customer finishes the order, we
-    /// show a banner to explain the tip." The first three are the Girl, the Boy and the Kid (29 November); day 1 has one
+    /// show a banner to explain the tip." The first three are the Girl, the Boy and the Kid (29 November), and the same
+    /// three come again as the fourth (two apples), the fifth (an apple) and the sixth (an apple and a bread); the Kid
+    /// orders one coffee and the machine makes it (the owner's changes of 29 November, evening); day 1 has one
     /// customer at a time. The day's clock stands still while the order timer is frozen (LevelManager.Update), so the
     /// lesson costs no day time; the other day 1 customers (nine in all) come at the normal pace.
     private IEnumerator RunDay1()
@@ -243,7 +246,7 @@ public class TutorialDirector : MonoBehaviour
         yield return null; yield return null;                                 // the table's counts are set as the day starts
 
         var apple = FindItem("Apple"); var bread = FindItem("Bread"); var coffee = FindItem("Coffee");
-        SetCount(apple, 1); SetCount(bread, 1); SetCount(coffee, 1);          // one apple and one bread in the baskets, one coffee
+        SetCount(apple, 1); SetCount(bread, 1); SetCount(coffee, 0);          // one apple and one bread in the baskets, no coffee yet
         while (DayBoard.Showing) yield return null;                           // the Soft opening board first (29 November 2026)
         CustomerManager.HoldArrivals = false;
 
@@ -287,17 +290,16 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitForSeconds(1f);
         captionBox.gameObject.SetActive(false);
 
-        // 3. the Kid: two coffees; one is ready, the machine makes the next
-        orderSystem.forcedNextOrder = new List<string> { "Coffee", "Coffee" };
+        // 3. the Kid: one coffee, and none is ready: the machine makes it (owner, 29 November 2026: "let kid order just 1
+        // coffee, but keep the make coffee tutorial"; it was two coffees, one ready and one made)
+        orderSystem.forcedNextOrder = new List<string> { "Coffee" };
         yield return NextOrder();
-        Say("Two coffees!");
-        yield return new WaitForSeconds(2f);
-        if (Count(coffee) < 1) SetCount(coffee, 1);
-        yield return ServeStep("Coffee is ready here: tap it to serve", coffee);
+        Say("She wants a coffee, but none is ready");
+        yield return new WaitForSeconds(2.5f);
         var machine = FindObjectOfType<CoffeeMachine>();
-        if (machine != null)
+        if (machine != null && Count(coffee) < 1)
         {
-            Say("Out of coffee? Tap the machine to make more");
+            Say("Tap the machine to make coffee");
             yield return PointAtWorld(machine.transform.position);
             yield return WaitForTapOnWorld(machine.transform);
             TapMachine(machine);
@@ -311,7 +313,7 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitForSeconds(1f);
         captionBox.gameObject.SetActive(false);
 
-        // 4. two apples: picked from the tree in the kitchen; the coffee bags refill the machine's beans
+        // 4. the Girl again: two apples, picked from the tree in the kitchen; the coffee bags refill the machine's beans
         orderSystem.forcedNextOrder = new List<string> { "Apple", "Apple" };
         yield return NextOrder();
         Say("Two apples, but the basket is empty");
@@ -355,6 +357,8 @@ public class TutorialDirector : MonoBehaviour
         // mention that in day one in one customer": the two passing banners were easy to miss while serving). The fifth
         // customer comes and the game still stands still: the hand shows her flowers, a tap goes on. She is served at
         // normal speed. Then the game stands still once more for the tip; a tap, and day 1 is a normal day.
+        // The fifth is the Boy with one apple (owner, 29 November 2026).
+        orderSystem.forcedNextOrder = new List<string> { "Apple" };
         yield return NextOrder();
         // her flowers come with the order, after the thinking dots, and the dots only run with the clock: it runs for
         // those two seconds (nothing can be tapped), then stands still again with the flowers up
@@ -380,6 +384,8 @@ public class TutorialDirector : MonoBehaviour
         if (blocker != null) blocker.raycastTarget = true;
         Say("Fast service, bigger tip!\nTap to go on");
         yield return WaitForTap(_ => true);
+        // 6. the Kid: an apple and a bread, a normal customer with no lesson (owner, 29 November 2026)
+        orderSystem.forcedNextOrder = new List<string> { "Apple", "Bread" }; orderSystem.forcedNextThinks = true;
         CustomerManager.HoldArrivals = false;
         HandOver();
 
