@@ -57,12 +57,15 @@ also sets the time scale to 1.
 
 - Chapter 1, a new player's day 1 (since 29 November 2026; it replaced the "day 0" demo): the soft opening,
   `TutorialDirector.Begin` / `RunDay1`, a real day. One customer at a time on day 1 (always). The basket starts with one
-  apple and one bread and one coffee (`RefillableItem.SetCount`). (1) the Girl: apple + bread, served with the hand;
-  (2) the Boy: a bread, the swipe to the kitchen, the oven, the swipe back, serve; (3) the Kid: two coffees, serve
-  one, tap the machine, serve the next; (4) two apples: every apple off the kitchen tree (four taps since 29 November
+  apple and one bread and no coffee (`RefillableItem.SetCount`). The first six customers are set
+  (`CustomerManager.Day1Line` / `SoftLine`, owner 29 November 2026): Girl, Boy, Kid, Girl, Boy, Kid. (1) the Girl:
+  apple + bread, served with the hand; (2) the Boy: a bread, the swipe to the kitchen, the oven, the swipe back, serve;
+  (3) the Kid: one coffee and none ready: tap the machine, wait, serve; (4) the Girl, two apples: every apple off the
+  kitchen tree (four taps since 29 November
   2026, then "All picked! New apples grow in a moment"), the coffee bags, back, serve. During
   1-4 `OrderSystem.freezeTimer` holds the flowers and the day clock (`LevelManager.Update`). (5) patience and tips on
-  the fifth customer (29 November 2026, the owner missed the two passing banners): the clock runs only until her order
+  the fifth customer (the Boy, one apple; the sixth, the Kid, orders an apple and a bread with no lesson:
+  `OrderSystem.forcedNextOrder` + `forcedNextThinks`) (29 November 2026, the owner missed the two passing banners): the clock runs only until her order
   shows (`OrderSystem.AnyThinking`; the thinking dots need the clock), then it stands still with the hand on her
   flowers and "These flowers show patience. Tap to go on"; a tap, `HandOver` (taps free, clock and flowers run,
   `tutorialSeen` saved), "Serve before the last one falls!"; when the order closes the game stands still again
@@ -80,7 +83,10 @@ also sets the time scale to 1.
   note changes to "This handle opens the kitchen. / goes back to the table. Drag it up or down, any time" and the hand
   slides the knob up and back. In the kitchen every place a piece may stand is lit while the hint is up
   (`KitchenArrange.ShowPlaces`: the counter and the four cabinets). Every taped note plays `UI/page_flip`
-  (`TapedNote.Flip`).
+  (`TapedNote.Flip`). A settled note sways about its tape and a warm glow breathes under it (`TapedNote.Sway`, effect E,
+  owner 29 November 2026; the glow is a sibling picture `NoteGlow`, `Resources/Tutorial/note_glow`). A new game's
+  coffee station and baskets start around the middle of the table (`FixedStation.DefaultLift`,
+  `GamePhaseManager.DefaultPlaces`).
 - The first menu (day 2, when the menu book first opens): the banner "You can remove or add items to today's menu" under
   the paper and a hand that peels one sticker off to the strip and puts it back (pictures only, the save is untouched;
   `MenuBook.Lesson`). Due by `SessionManager.MenuTutorialDue`: `menuTutorialSeen` false, at most day 1 finished and the
