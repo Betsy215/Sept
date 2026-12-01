@@ -58,6 +58,12 @@ public static class KitchenArrange
         new Def { name = "mixer", foot = new Vector2(0.40f, 0.2906f), box = new Vector4(0.02f, 0.72f, 0.98f, 0.99f), fit = new Vector4(0.02f, 0.02f, 0.98f, 0.99f), size = new Vector2(123f * 1.22f, 173f * 1.22f) },   // 1.22 (was 1.12): "make the mixer set slightly larger" (owner, 23 November 2026)   // x1.12: "make the mixing set slightly larger" (owner, 21 November 2026, night)   // 21 November 2026 evening: the hand mixer (owner's body, the kitchen's whisk) resting in its empty bowl, running in the cream, the bowl with the basket's kind of shadow (353 x 499, compose_lean.py); bowl rim 106 units as before
         new Def { name = "juice",    foot = new Vector2(0.1662f, 0.1469f),box = new Vector4(0.15f, 0.30f, 0.85f, 0.98f),   fit = new Vector4(0.13f, 0.07f, 0.87f, 0.98f) },
     };
+    /// Each piece's own place as written above, before FirstCheck seats a piece elsewhere and writes that into def.foot
+    /// (the seat lasts for the app run): the fallback when the table has no free place (30 November 2026: a tray seated in
+    /// chapter 1 where chapter 2's blender stands was red with it on chapter 2's first morning, and the old fallback put
+    /// it back on the same seat).
+    private static readonly Dictionary<string, Vector2> Home = MakeHome();
+    private static Dictionary<string, Vector2> MakeHome() { var d = new Dictionary<string, Vector2>(); foreach (var x in Defs) d[x.name] = x.foot; return d; }
 
     /// Raised when the game's own places change: places kept under an older number are dropped once (2: 16 November 2026, the places above).
     public const int LayoutVersion = 2;
@@ -441,7 +447,8 @@ public static class KitchenArrange
             {
                 var p = Find(n);
                 if (p == null || !p.red || p.rt == null || !p.rt.gameObject.activeInHierarchy) continue;
-                if (FreeTableSpot(p, out var spot)) { p.def.foot = spot; working[n] = spot; Place(p, spot); Sort(); Check(); }
+                if (!FreeTableSpot(p, out var spot)) spot = Home[n];             // a full table: its own place under the counter
+                p.def.foot = spot; working[n] = spot; Place(p, spot); Sort(); Check();
             }
         if (AnyRed && fresh)
         {
