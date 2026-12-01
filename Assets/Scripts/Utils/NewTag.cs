@@ -14,7 +14,8 @@ public static class NewTag
     private static readonly List<GameObject> world = new List<GameObject>();
 
     /// On a UI thing: at its top right corner, tilted like the shop's.
-    public static void OnUI(RectTransform owner)
+    /// middle: the label sits in the middle of the thing (the kitchen's things); otherwise on its top right corner (buttons, tabs, arrows)
+    public static void OnUI(RectTransform owner, bool middle = false)
     {
         if (owner == null || Picture == null || owner.Find(Name) != null) return;
         var go = new GameObject(Name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(NewTagPulse));
@@ -23,15 +24,28 @@ public static class NewTag
         // on the painted part of the picture, not its frame (many pictures have wide empty margins)
         var c = GlowFx.UiContent(owner.GetComponent<Image>()); if (c.width <= 0f || c.height <= 0f) c = owner.rect;
         var w = Mathf.Clamp(Mathf.Min(c.width, c.height) * 0.62f, 84f, 140f);
-        // at the screen's right edge the label goes to the thing's top left instead, so it is never cut off
-        var canvas = owner.GetComponentInParent<Canvas>(); var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.rootCanvas.worldCamera : null;
-        var x0 = RectTransformUtility.WorldToScreenPoint(cam, owner.TransformPoint(new Vector3(c.xMin, c.yMax))).x; var x1 = RectTransformUtility.WorldToScreenPoint(cam, owner.TransformPoint(new Vector3(c.xMax, c.yMax))).x;
-        var perUnit = c.width > 0f ? (x1 - x0) / c.width : 1f;
-        var left = x1 + 0.2f * w * perUnit > Screen.width * 0.94f;   // the label's own right edge
-        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.sizeDelta = new Vector2(w, w * Picture.rect.height / Picture.rect.width);
-        rt.anchoredPosition = new Vector2(left ? c.xMin + w * 0.30f : c.xMax - w * 0.30f, c.yMax - w * 0.16f) - owner.rect.center;
-        rt.localRotation = Quaternion.Euler(0f, 0f, left ? -12f : 12f);
+        if (middle)
+        {
+            // in the middle of the thing (owner, 30 November 2026: "put the new label on the item instead of on the corners, you
+            // can put it in the middle of items"; it sat on the top right corner, where the cabinet-top decorations' label
+            // was off the screen)
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(w, w * Picture.rect.height / Picture.rect.width);
+            rt.anchoredPosition = c.center - owner.rect.center;
+            rt.localRotation = Quaternion.Euler(0f, 0f, 12f);
+        }
+        else
+        {
+            // at the screen's right edge the label goes to the thing's top left instead, so it is never cut off
+            var canvas = owner.GetComponentInParent<Canvas>(); var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.rootCanvas.worldCamera : null;
+            var x0 = RectTransformUtility.WorldToScreenPoint(cam, owner.TransformPoint(new Vector3(c.xMin, c.yMax))).x; var x1 = RectTransformUtility.WorldToScreenPoint(cam, owner.TransformPoint(new Vector3(c.xMax, c.yMax))).x;
+            var perUnit = c.width > 0f ? (x1 - x0) / c.width : 1f;
+            var left = x1 + 0.2f * w * perUnit > Screen.width * 0.94f;   // the label's own right edge
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(w, w * Picture.rect.height / Picture.rect.width);
+            rt.anchoredPosition = new Vector2(left ? c.xMin + w * 0.30f : c.xMax - w * 0.30f, c.yMax - w * 0.16f) - owner.rect.center;
+            rt.localRotation = Quaternion.Euler(0f, 0f, left ? -12f : 12f);
+        }
         var img = go.GetComponent<Image>(); img.sprite = Picture; img.raycastTarget = false;
     }
 

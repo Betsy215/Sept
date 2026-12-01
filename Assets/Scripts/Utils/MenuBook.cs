@@ -23,19 +23,10 @@ public class MenuBook : MonoBehaviour
     /// Larger on phones (owner, 24 November 2026: "the selection of available stickers on top is a little small, I forgot
     /// it sometimes, make it larger"); an iPad keeps 280, its open paper reaches up to the strip.
     private static bool BigCarousel => Screen.width > 0 && Screen.height / (float)Screen.width >= 1.7f;
-    /// Bigger again (owner, 24 November 2026: "make the menu selection on top even bigger"): as big as the room between
-    /// the top buttons and the open paper allows on this screen, at most 440, never under 280. Worked out from the
-    /// screen as the canvas scaler sees it (1080 x 1920, half width half height).
-    private static float CarouselSize
-    {
-        get
-        {
-            if (!BigCarousel || Screen.width <= 0) return CarouselSizeSmall;
-            var scale = Mathf.Sqrt(Screen.width / 1080f * (Screen.height / 1920f)); var canvasH = Screen.height / Mathf.Max(0.01f, scale);
-            var room = canvasH / 2f - CarouselTop - (-170f + 565f) - 30f;   // from under the top buttons down to the open paper's top
-            return Mathf.Clamp(room - 20f, CarouselSizeSmall, 440f);
-        }
-    }
+    /// 360 on phones (owner, 30 November 2026: "the menu section is too large now ... revert the second time size change,
+    /// so it is only slightly bigger"): the first enlargement of 24 November (280 to 360) stays, the second one of the
+    /// same day (as big as the screen allowed, up to 440) is undone. iPads keep 280.
+    private static float CarouselSize => BigCarousel ? 360f : CarouselSizeSmall;
     private const float FlySeconds = 0.38f;
     private const float CarouselTop = 170f;            // under the settings and pause buttons
     private static readonly Vector2 MiniSpot = new Vector2(0f, -328f);   // the small menu's centre: centred, under the top buttons

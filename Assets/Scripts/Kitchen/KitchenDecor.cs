@@ -60,7 +60,15 @@ public static class KitchenDecor
             rt.anchorMin = new Vector2(d.place.xMin / 1080f, 1f - d.place.yMax / 1920f); rt.anchorMax = new Vector2(d.place.xMax / 1080f, 1f - d.place.yMin / 1920f);
             rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
             var img = o.GetComponent<Image>(); img.sprite = sprite; img.raycastTarget = false;
-            if (sm.IsNewToArrange("Decor:" + d.name)) NewTag.OnUI(rt);
+            if (sm.IsNewToArrange("Decor:" + d.name))
+            {
+                NewTag.OnUI(rt, true);
+                GlowFx.New(img);                                                       // the new-thing glow, as on every other new kitchen thing (owner, 30 November 2026)
+                // the cabinet-top set lies at the very top of the kitchen picture, where a label on its top edge is off
+                // the screen on a phone: its label hangs from the set's lower edge instead (owner, 30 November 2026)
+                var tag = d.name == "KDecorTop" ? rt.Find("NewTag") as RectTransform : null;
+                if (tag != null) tag.anchoredPosition = new Vector2(tag.anchoredPosition.x, -rt.rect.height / 2f + tag.sizeDelta.y * 0.2f);
+            }
         }
     }
 }

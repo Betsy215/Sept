@@ -243,6 +243,12 @@ public class TutorialDirector : MonoBehaviour
         orderSystem.freezeTimer = true; // the demo order must not expire while the captions play
         orderSystem.forcedNextOrder = new List<string> { "Coffee", "Bread" };
 
+        // the tutorial opens under the start-of-day board, saying "Welcome!" (owner, 30 November 2026: "at the beginning of
+        // tutorial, use the day start banner show Welcome!"); the customer waits for it
+        DayBoard.Show("welcome");
+        yield return null;
+        while (DayBoard.Showing) yield return null;
+
         // the opening (owner, 28 November 2026): the light drops in and comes on, then the customer walks up and thinks as
         // in a real day, and the first banner shows with the order bubble
         yield return LightFirst();
@@ -254,23 +260,6 @@ public class TutorialDirector : MonoBehaviour
 
         var bread = FindItem("Bread");
         var coffee = FindItem("Coffee");
-
-        // patience, taught on her flowers (the content of 29 November 2026, kept from the soft opening): they hop and glow
-        // while the note explains them; a tap goes on
-        PatienceMeter meter = null; foreach (var pm in FindObjectsOfType<PatienceMeter>()) if (pm.isActiveAndEnabled) meter = pm;
-        if (meter != null)
-        {
-            Say("These flowers show patience.\nTap to go on");
-            meter.Flaunt = true;
-            yield return PointAtWorld(meter.transform.position);
-            // the flowers sit at the top of the screen: the hand comes from below, turned round
-            hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
-            yield return WaitForTap(_ => true);
-            meter.Flaunt = false;
-            HideHand(); hand.localRotation = Quaternion.identity;
-            Say("Serve before the last one falls!");
-            yield return new WaitForSeconds(2.2f);
-        }
 
         Say("Tap the bread to serve it");
         yield return PointAtWorld(bread.transform.position);
@@ -284,8 +273,9 @@ public class TutorialDirector : MonoBehaviour
         yield return WaitForTapOnWorld(coffee.transform);
         Tap(coffee);
 
-        // No more customers after this one; the current one still finishes its walk-out
-        customerManager.enabled = false;
+        // No customer comes while the rest is taught (this one still finishes its walk-out); one more comes at the end,
+        // for the flowers
+        CustomerManager.HoldArrivals = true;
         orderSystem.freezeTimer = false;
 
         HideHand();
@@ -320,7 +310,7 @@ public class TutorialDirector : MonoBehaviour
             yield return WaitForSwipe(1, kitchenButton.GetComponent<RectTransform>());
             yield return KitchenSwipe.SlideOpen();
             yield return new WaitUntil(() => SceneManager.GetSceneByName("KitchenScene").isLoaded);
-            var appleBasket = FindItem("Apple"); if (appleBasket != null) SetCount(appleBasket, 0);   // room in the basket for every apple of the tree (the table is out of sight here)
+            var appleBasket = FindItem("Apple"); if (appleBasket != null && Count(appleBasket) > 0) SetCount(appleBasket, Count(appleBasket) - 1);   // room in the basket for the apple that is picked (the table is out of sight here)
             yield return new WaitForSeconds(0.8f);
 
             var oven = GameObject.Find("oven2");
@@ -351,23 +341,21 @@ public class TutorialDirector : MonoBehaviour
                     beansShown = true;
                 }
 
-                // The apple tree in the kitchen window: every apple of it (owner, 29 November 2026: "the first time we show
-                // apple tutorial, let player pick all the apples off tree"; it was one tap since 23 November)
+                // The apple tree in the kitchen window: one apple picked (owner, 30 November 2026: "no need to wait for all
+                // apples picked, just one is fine"; it was every apple since 29 November)
                 var tree = FindInScene("KitchenScene", "apples");
-                var apples = tree != null ? tree.GetComponentInChildren<AppleInKitchen>() : null;
-                for (var k = 0; k < AppleInKitchen.Full && tree != null && tree.activeInHierarchy && (k < 2 || AppleInKitchen.Count > 0); k++)
+                if (tree != null && tree.activeInHierarchy)
                 {
-                    var trt = tree.GetComponent<RectTransform>();
-                    if (k == 0) Say("Apples grow here: tap to pick one"); else if (k == 1) Say("Keep tapping: pick them all");
+                    var trt = tree.GetComponent<RectTransform>(); var apples = tree.GetComponentInChildren<AppleInKitchen>();
+                    Say("Apples grow here: tap to pick one");
                     yield return PointAtRect(trt);
                     yield return WaitForTapOnRect(trt);
                     // into the basket when it has room; a full basket leaves the apple on the tree with a small pop, and the
                     // tap still gets its sound
                     if (apples != null && !apples.Take() && apples.interactSound != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(apples.interactSound);
                     HideHand();
-                    yield return new WaitForSeconds(0.45f);
+                    yield return new WaitForSeconds(0.8f);
                 }
-                if (tree != null && tree.activeInHierarchy && AppleInKitchen.Count <= 0) { Say("All picked! New apples grow in a moment"); yield return new WaitForSeconds(1.8f); }
 
                 // While it bakes, point at every other kitchen section the player can unlock later
                 Say("More kitchen upgrades available as you progress!");
@@ -399,6 +387,50 @@ public class TutorialDirector : MonoBehaviour
             yield return KitchenSwipe.SlideClose();
             yield return new WaitForSeconds(0.6f);
         }
+
+        // The flowers, at the end (owner, 30 November 2026: "put the patience flower tutorial at the end of tutorial"): one
+        // more customer comes for a fresh bread; her flowers hop and glow while the note explains them, a tap goes on, the
+        // hand shows the serve. The clock stands still, so nothing can be lost here.
+        HideHand();
+        captionBox.gameObject.SetActive(false);
+        var lastBread = FindItem("Bread");
+        if (lastBread != null && customerManager != null && customerManager.enabled)
+        {
+            if (Count(lastBread) < 1) SetCount(lastBread, 1);
+            orderSystem.freezeTimer = true;
+            orderSystem.forcedNextOrder = new List<string> { "Bread" };
+            CustomerManager.HoldArrivals = false;
+            var waited = 0f;
+            while (waited < 12f && !(customerManager.HasCustomerAtService() && orderSystem.IsOrderActive())) { waited += Time.deltaTime; yield return null; }
+            if (orderSystem.IsOrderActive())
+            {
+                CustomerManager.HoldArrivals = true;                                   // she is the last one
+                // patience, taught on her flowers (the content of 29 November 2026, kept from the soft opening): they hop and glow
+                // while the note explains them; a tap goes on
+                PatienceMeter meter = null; foreach (var pm in FindObjectsOfType<PatienceMeter>()) if (pm.isActiveAndEnabled) meter = pm;
+                if (meter != null)
+                {
+                    Say("These flowers show patience.\nTap to go on");
+                    meter.Flaunt = true;
+                    yield return PointAtWorld(meter.transform.position);
+                    // the flowers sit at the top of the screen: the hand comes from below, turned round
+                    hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
+                    yield return WaitForTap(_ => true);
+                    meter.Flaunt = false;
+                    HideHand(); hand.localRotation = Quaternion.identity;
+                    Say("Serve before the last one falls!");
+                }
+                if (meter == null) Say("Serve before the last one falls!");
+                yield return PointAtWorld(lastBread.transform.position);
+                yield return WaitForTapOnWorld(lastBread.transform);
+                Tap(lastBread);
+                HideHand();
+                yield return new WaitForSeconds(1.2f);
+            }
+            orderSystem.forcedNextOrder = null;
+        }
+        customerManager.enabled = false;                                               // no more customers
+        orderSystem.freezeTimer = false;
 
         HideHand();
         ShowEndCard();
@@ -1077,8 +1109,9 @@ public class TutorialDirector : MonoBehaviour
         var lines = Mathf.Max(1, caption.textInfo.lineCount);
         captionBox.sizeDelta = new Vector2(NoteWidth, NoteHeight1 + (lines - 1) * NoteLine);
         // the taped note slides in when it newly appears; a new line on a note already up just changes its words
+        // the page sound plays only then, with the slide (owner, 30 November 2026: "only when a note slides in"; on 29
+        // November it also played on every change of words)
         if (!wasShown && captionNote != null) captionNote.Appear();
-        else TapedNote.Flip();                                                       // new words on a note already up: the page sound too
     }
 
     /// The taped note's size (TapedNote, owner 27 November 2026): 900 x 170 of paper for one line, plus the shadow margin.

@@ -251,7 +251,6 @@ public class GamePhaseManager : MonoBehaviour
         if (kitchen) kitchenHandlePlayed = true; else tableHandlePlayed = true;
         lessonInKitchen = kitchen; lessonIsHandle = true;
         if (tutorialText != null) tutorialText.text = kitchen ? KitchenHandleHint : TableHandleHint;
-        TapedNote.Flip();
         ArrangeLesson.PlayHandle(handle, demoCanvas, handLook);
     }
 

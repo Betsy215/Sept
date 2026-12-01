@@ -16,9 +16,12 @@ public class DayBoard : MonoBehaviour
     const float PivotX = 509f, PivotY = 768f, RestY = 368f, Lift = 938f;   // game_board.json
     const float TF = 0.55f, TE = 2.20f, DIP = 0.14f, RISE = 0.55f;
 
-    public static void Show(bool softOpening)
+    public static void Show(bool softOpening) { Show(softOpening ? "soft_opening" : "were_open"); }
+
+    /// The board by its picture's name: "soft_opening", "were_open", or "welcome" (the tutorial's start; owner, 30 November 2026)
+    public static void Show(string key)
     {
-        var sprite = Resources.Load<Sprite>(softOpening ? "UI/DayBoard/board_soft_opening" : "UI/DayBoard/board_were_open");
+        var sprite = Resources.Load<Sprite>("UI/DayBoard/board_" + key);
         if (sprite == null) return;
         var go = new GameObject("DayBoard");
         var canvas = go.AddComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 40;
