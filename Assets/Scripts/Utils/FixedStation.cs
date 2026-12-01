@@ -93,7 +93,11 @@ public static class FixedStation
         // no saved spot (a new game): the coffee station starts around the middle of the table, not in the corner
         var hasSpot = food != null && SessionManager.Instance != null && SessionManager.Instance.HasSavedPositions()
             && SessionManager.Instance.GetCurrentSession().savedFoodPositions.Find(p => p.foodType == fixedFood) != null;
-        if (fixedFood == "Coffee" && !hasSpot)
+        // only while the game has no saved places at all: a save loses its coffee spot whenever a chapter 2 day is played
+        // (only that day's foods are kept), and such a player's station must not jump to the new place and push their
+        // other foods (review, 30 November 2026); it falls back to the corner, as in the live version
+        var noPlaces = SessionManager.Instance == null || !SessionManager.Instance.HasSavedPositions();
+        if (fixedFood == "Coffee" && !hasSpot && noPlaces)
         {
             var up = Mathf.Min(DefaultLift, bounds.max.y - 0.1f - top);
             if (up > 0f)

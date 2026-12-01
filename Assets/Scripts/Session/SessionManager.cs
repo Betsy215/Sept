@@ -907,7 +907,7 @@ public class SessionManager : MonoBehaviour
                 {
                     // a game begun before the kitchen's decorations were sold has always had them: it keeps them
                     currentSession.kitchenDecorVersion = 1;
-                    if (currentSession.levelsCompleted >= 1) foreach (var d in KitchenDecor.Names) if (!currentSession.kitchenDecor.Contains(d)) currentSession.kitchenDecor.Add(d);
+                    if (currentSession.levelsCompleted >= 1 || currentSession.tutorialSeen) foreach (var d in KitchenDecor.Names) if (!currentSession.kitchenDecor.Contains(d)) currentSession.kitchenDecor.Add(d);
                 }
 
                 currentSession.SyncUpgradesFromLists();

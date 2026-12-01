@@ -1271,6 +1271,9 @@ public class TutorialDirector : MonoBehaviour
         caption.fontSizeMin = 40f;
         // the taped note (owner, 27 November 2026): torn paper, the tape in the middle, Delius bold
         captionNote = TapedNote.Dress(box, caption, 60f); TapedNote.FitWords(caption.rectTransform);
+        // the note takes no taps of its own: a tap on it falls through to the Blocker under it, so "Tap to go on" also
+        // works on the note itself (review, 30 November 2026: the paper and its words swallowed the tap)
+        foreach (var g in captionBox.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
         captionBox.sizeDelta = new Vector2(NoteWidth, NoteHeight1);
 
         // Pointing arrow

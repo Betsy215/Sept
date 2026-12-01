@@ -311,7 +311,7 @@ public class ShopManager : MonoBehaviour
             purchaseConfirmationPopup.SetActive(false);
 
         // Show success feedback in the (always visible) score label
-        ShowPurchaseSuccessFeedback($"Purchased {item.itemName}!");
+        ShowPurchaseSuccessFeedback($"Purchased {DisplayName(item)}!");
         return true;
     }
 

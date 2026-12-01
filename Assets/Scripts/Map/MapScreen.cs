@@ -164,7 +164,7 @@ public class MapScreen : MonoBehaviour
     /// fine"); `days` = the last day once the chapter is done.
     private Vector2 Rest(int spot)
     {
-        var size = page == 0 && Chapter.Count >= 2 && spot == SpecialDay ? 190f : spot == truckToday ? 104f : 84f;   // the circle's size, as in Build
+        var size = page == 0 && Chapter.Count >= 2 && spot == SpecialDay ? 190f : page == 1 && spot == SessionManager.Chapter2StarDay - 1 ? 150f : spot == truckToday ? 104f : 84f;   // the circle's (or star's) size, as in Build
         return new Vector2(0f, size / 2f + TruckH * 0.34f);
     }
     private const float TruckH = 84f;   // was 120
@@ -230,6 +230,10 @@ public class MapScreen : MonoBehaviour
         page = Mathf.Clamp(p, 0, Chapter.Count - 1);
         if (canvasRect != null) Destroy(canvasRect.gameObject);
         Build();
+        // a page reached by the arrow owes the same moments as the page the map opens on: without this the flags set in
+        // Build were never cleared and the page took no taps (review, 30 November 2026: a save with five chapter 2 days
+        // done whose current day is in chapter 1 locked chapter 2's page)
+        if (pendingDay9Gift || pendingChapter2 || pendingStar2) StartCoroutine(Day9Moments());
     }
 
     private static Sprite Load(string n) => Resources.Load<Sprite>("Map/" + n);

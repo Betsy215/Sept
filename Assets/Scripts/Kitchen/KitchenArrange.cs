@@ -381,6 +381,7 @@ public static class KitchenArrange
         order.Sort((x, y) => working[y.def.name].y.CompareTo(working[x.def.name].y));
         for (var i = 0; i < order.Count; i++) order[i].rt.SetSiblingIndex(i);
         if (dragging != null && dragging.rt != null) dragging.rt.SetAsLastSibling();
+        var lit = area != null ? area.Find("Places") : null; if (lit != null) lit.SetAsFirstSibling();   // the lit places stay under the pieces (review, 30 November 2026)
     }
 
     /// One frame after the load, when the canvas has its size: the first check. An arrangement from the save that is

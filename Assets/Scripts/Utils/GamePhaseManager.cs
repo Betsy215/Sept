@@ -585,6 +585,9 @@ public class GamePhaseManager : MonoBehaviour
             if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
             if (!DefaultPlaces.TryGetValue(item.GetFoodType(), out var place)) continue;
             if (saved != null && saved.Find(p => p.foodType == item.GetFoodType()) != null) continue;   // the player's own place
+            // a game that has arranged its table keeps the scene places for foods it has none for (apples after a
+            // chapter 2 day): only the cake, bought later, still takes its new corner (review, 30 November 2026)
+            if (saved != null && item.GetFoodType() != "Cake") continue;
             var drag = item.GetComponent<DraggableFood>(); if (drag == null) continue;
             var taken = false;
             foreach (var other in allFoodItems)
