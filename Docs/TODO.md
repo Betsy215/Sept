@@ -91,3 +91,5 @@ The game is live and working. These were reviewed and the owner chose not to cha
 - [ ] Shop: tabs, NEW tags, eaten cookie, book (journal, staff, cookies); $ tab and Restore on device.
 - [ ] iPad and iPhone SE: hen, handle, pots and jar in line, nothing off screen.
 - [ ] Daily Treats pays on the next Continue; kill the app mid-chapter, reopen, Continue: map and stars right.
+
+- Kitchen, 30 November 2026 (play test): when the counter is full, the choux tray and the mixer fall back to their places in the opening under the counter, and those two places overlap each other (Def "chouxplate" foot 0.2861, "mixer" foot 0.40): both red until one is dragged. The common case (cake bought after the choux) is fixed in KitchenArrange.FirstCheck; this one needs the mixer's fallback moved right (about 0.45) and checked inside the opening.

@@ -432,6 +432,17 @@ public static class KitchenArrange
         }
         needSpot.Clear();
         Check();
+        // A thing that came into the kitchen later can stand where the game seated the choux tray or the mixer: the cake
+        // plate, bought after the choux, has its own fixed place right beside the tray's seat, and the morning after both
+        // were red and Ready did nothing until the player dragged one away (play test, 30 November 2026; the live version
+        // has it too). The game moves its own seated piece to a free place on the table instead.
+        if (AnyRed && fresh)
+            foreach (var n in new[] { "chouxplate", "mixer" })
+            {
+                var p = Find(n);
+                if (p == null || !p.red || p.rt == null || !p.rt.gameObject.activeInHierarchy) continue;
+                if (FreeTableSpot(p, out var spot)) { p.def.foot = spot; working[n] = spot; Place(p, spot); Sort(); Check(); }
+            }
         if (AnyRed && fresh)
         {
             foreach (var p in pieces) { working[p.def.name] = p.def.foot; Place(p, p.def.foot); }
