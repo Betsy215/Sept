@@ -39,6 +39,29 @@ public class SimpleScorePopup : MonoBehaviour
     /// Where the next receipt goes, on screen: the served customer's bubble (set by OrderSystem.CompleteOrder just before
     /// the points are awarded; used once). Unset: the old place in the middle.
     public static Vector2? NextAtScreen;
+    /// The tutorial's tip lesson (30 November 2026): the next receipt stays this many seconds longer (used once), and where
+    /// the receipt on screen is now, so the hand can point at its tips line and the note can sit right under it.
+    public static float HoldNext;
+    private float hold;
+    public static bool CurrentScreenRect(out Vector2 min, out Vector2 max)
+    {
+        min = max = Vector2.zero;
+        if (currentPopup == null || currentPopup.rectTransform == null) return false;
+        var canvas = currentPopup.GetComponentInParent<Canvas>();
+        var cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.rootCanvas.worldCamera : null;
+        var first = true; var corners = new Vector3[4];
+        foreach (var g in currentPopup.GetComponentsInChildren<UnityEngine.UI.Graphic>())
+        {
+            if (g.name == "TipTag" || g.transform.parent != null && g.transform.parent.name == "TipTag") continue;
+            g.rectTransform.GetWorldCorners(corners);
+            foreach (var c in corners)
+            {
+                var sp = RectTransformUtility.WorldToScreenPoint(cam, c);
+                if (first) { min = max = sp; first = false; } else { min = Vector2.Min(min, sp); max = Vector2.Max(max, sp); }
+            }
+        }
+        return !first;
+    }
     // Over the served customer it rises further and leaves sooner, so it is gone before the next customer orders there
     private const float RiseOverCustomer = 140f, StayOverCustomer = 1.1f;
 
@@ -176,6 +199,8 @@ public class SimpleScorePopup : MonoBehaviour
         var level = NextTip; NextTip = TipLevel.None;
         if (bonusPoints > 0 && level != TipLevel.None) { ColourTips(basePoints, bonusPoints, level); AddTipTag(level); }
 
+        hold = HoldNext; HoldNext = 0f;
+
         // Store starting position
         startPosition = rectTransform.anchoredPosition;
 
@@ -232,7 +257,7 @@ public class SimpleScorePopup : MonoBehaviour
     /// </summary>
     private IEnumerator AutoDisappearTimer()
     {
-        yield return new WaitForSeconds(stayDuration);
+        yield return new WaitForSeconds(stayDuration + hold);
 
         // Only disappear if we're still the current popup
         if (currentPopup == this)

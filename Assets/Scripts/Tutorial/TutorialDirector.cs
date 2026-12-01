@@ -271,6 +271,7 @@ public class TutorialDirector : MonoBehaviour
         Say("Now tap the coffee");
         yield return PointAtWorld(coffee.transform.position);
         yield return WaitForTapOnWorld(coffee.transform);
+        SimpleScorePopup.HoldNext = 4.5f;                                       // this order's receipt stays for the tip note
         Tap(coffee);
 
         // No customer comes while the rest is taught (this one still finishes its walk-out); one more comes at the end,
@@ -279,9 +280,29 @@ public class TutorialDirector : MonoBehaviour
         orderSystem.freezeTimer = false;
 
         HideHand();
-        // the owner's words (TestFlight note, 29 November 2026): it stays a few seconds and goes by itself
+        captionBox.gameObject.SetActive(false);
+        // The tip, on the receipt (owner, 30 November 2026: "show it when the customer's receipt shows up, use a hand icon
+        // to point to the receipt's tip area, show the banner right under the receipt"): the note slides in under the
+        // receipt, the hand points at its tips line from the left, 3.5 s, no tap.
+        Vector2 rmin, rmax; var seen = 0f;
+        while (!SimpleScorePopup.CurrentScreenRect(out rmin, out rmax) && seen < 2f) { seen += Time.deltaTime; yield return null; }
+        yield return new WaitForSeconds(0.55f);                                 // the receipt's own rise
         Say("Faster you serve,\nmore tips you earn!");
-        yield return new WaitForSeconds(3.5f);
+        if (SimpleScorePopup.CurrentScreenRect(out rmin, out rmax))
+        {
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2((rmin.x + rmax.x) / 2f, rmin.y), null, out var under);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2(rmin.x, rmin.y + (rmax.y - rmin.y) * 0.46f), null, out var tipsLeft);
+            captionBox.anchoredPosition = new Vector2(0f, Mathf.Min(under.y - canvasRect.rect.yMax + 6f, -260f));   // right under the receipt, never under the top buttons
+            hand.gameObject.SetActive(true);
+            if (pulse != null) { StopCoroutine(pulse); pulse = null; }
+            hand.localRotation = Quaternion.Euler(0f, 0f, 90f);                   // the hand points down as drawn: turned, it points right, at the tips line
+            for (var t = 0f; t < 3.5f; t += Time.deltaTime) { hand.anchoredPosition = tipsLeft + new Vector2(-(30f + 22f * Mathf.Sin(t * 6.5f)), 0f); yield return null; }
+            HideHand(); hand.localRotation = Quaternion.identity;
+        }
+        else yield return new WaitForSeconds(3.5f);
+        SimpleScorePopup.HoldNext = 0f;
+        captionBox.gameObject.SetActive(false);
+        yield return new WaitForSeconds(0.3f);
 
         var machine = FindObjectOfType<CoffeeMachine>();
         if (machine != null)
@@ -405,22 +426,17 @@ public class TutorialDirector : MonoBehaviour
             if (orderSystem.IsOrderActive())
             {
                 CustomerManager.HoldArrivals = true;                                   // she is the last one
-                // patience, taught on her flowers (the content of 29 November 2026, kept from the soft opening): they hop and glow
-                // while the note explains them; a tap goes on
+                // The flowers: a note shown a few seconds, no tap (owner, 30 November 2026: "These flowers show customer's
+                // patience level ... show it for a few seconds and don't wait for player click on"); they hop and glow
+                // meanwhile. Then the hand shows the serve.
                 PatienceMeter meter = null; foreach (var pm in FindObjectsOfType<PatienceMeter>()) if (pm.isActiveAndEnabled) meter = pm;
-                if (meter != null)
-                {
-                    Say("These flowers show patience.\nTap to go on");
-                    meter.Flaunt = true;
-                    yield return PointAtWorld(meter.transform.position);
-                    // the flowers sit at the top of the screen: the hand comes from below, turned round
-                    hand.localRotation = Quaternion.Euler(0f, 0f, 180f); handBase += new Vector2(0f, -150f); hand.anchoredPosition = handBase;
-                    yield return WaitForTap(_ => true);
-                    meter.Flaunt = false;
-                    HideHand(); hand.localRotation = Quaternion.identity;
-                    Say("Serve before the last one falls!");
-                }
-                if (meter == null) Say("Serve before the last one falls!");
+                Say("These flowers show\ncustomer's patience level");
+                if (meter != null) meter.Flaunt = true;
+                yield return new WaitForSeconds(3.8f);
+                if (meter != null) meter.Flaunt = false;
+                captionBox.gameObject.SetActive(false);
+                yield return new WaitForSeconds(0.25f);
+                Say("Tap the bread to serve it");
                 yield return PointAtWorld(lastBread.transform.position);
                 yield return WaitForTapOnWorld(lastBread.transform);
                 Tap(lastBread);
