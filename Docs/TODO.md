@@ -96,3 +96,14 @@ The game is live and working. These were reviewed and the owner chose not to cha
 
 - Table, chapter 2 (play test, 30 November 2026; same in the live version): a Coconut bought with a full menu (seven foods on) keeps its scene place (-1.53, -3.54) under the two-well ice cream station; `FixedStation.PushOthersOff` finds no place for it by its own measure, the table's Ready is greyed (overlap) and only the plate's left edge can be grabbed. The player gets out by dragging that edge or taking a food off the menu. Fix idea: let PushOthersOff fall back to the drag rule's free places, or draw an overlapping food above the station. Evidence: Assets/Screenshots/pt35_c2d02_table_overlap_first.png.
 - Kitchen, chapter 2 (play test, 30 November 2026): in build 2026.11.30 (3) a player who bought Choux then Cake in chapter 1 and never arranged meets a red blender and choux tray on chapter 2's first morning. FIXED ON MAIN after the submission (KitchenArrange: `Home`, the red seated tray goes to its own place under the counter when the table is full; checked in the editor), NOT in build (3). Left: in chapter 1 the tray is still seated on the blender's future place (the blender piece does not exist there), so chapter 2 moves it into the opening; and the mixer's fallback still overlaps the tray's.
+
+- Ideas kept from the report's Backlog (moved here 1 December 2026, when the owner asked for a report with only chapter 3 and the release):
+  - Sky cookie truck picture (icon 6): kept for another use
+  - Ask for a rating sooner: after the first 3-star day.
+  - Fewer early ads: none right after a 1- or 2-star day.
+  - Winter chapter on the App Store: feature request and an In-App Event.
+  - Search words: "cooking game", "bakery" in the subtitle; all 100 keyword letters.
+  - Rewarded ads players want: double coins at the day end, retry with extra time.
+  - More ad networks for better pay in Asia.
+  - Store page in Indonesian, Vietnamese and Thai.
+  - Short videos, a Reddit post and a press email at the winter launch.
