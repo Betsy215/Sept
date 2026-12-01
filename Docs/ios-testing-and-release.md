@@ -101,6 +101,12 @@ Pull a submitted version back for an edit: `PATCH reviewSubmissions/<id>` with `
 In-app purchases: Remove Ads (non-consumable, US$1.99) and 15 Stars (consumable, US$0.99) exist; `Docs/tools/asc_iap.py`
 made them. A new purchase goes in with a version through the web UI's draft submission.
 
+A rebuild for a release on a later day (owner, 1 December 2026): the build still takes ITS day's date, build 0
+(for example 2026.12.01 (0)). If the store version was created under an older date and is not submitted (or was pulled
+back), rename it first: `python3 -I Docs/tools/asc_release.py` cannot, `python3 -I Docs/tools/asc_rename_version.py
+<old> <new>` does; then attach the new build. (On 1 December 2026 build 2026.11.30 (4) was made instead; the owner let it
+pass once.)
+
 ## 3. Release checklist
 
 - [ ] Owner asked for the build; version is today's date, next free build number (`getver`)
