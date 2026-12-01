@@ -9,7 +9,7 @@ TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.ab
 A = "https://api.appstoreconnect.apple.com/v1"
 APP = "6755611355"; VERSION = "2026.11.30"
 SHOTS = "/Users/betzthebest/Desktop/Sept/Store/screenshots/final_r35"      # iphone-01..07, 1320 x 2868 (final_r35.py)
-VIDEO = "/Users/betzthebest/Desktop/Sept/Store/video/FoodTruckCafe_preview_r35b.mp4"   # 886 x 1920; r35.mp4 re-encoded to the preview spec (10 Mbps, 48 kHz, no B-frames) after Apple failed to process r35.mp4 (VIDEO_CLIP_PROCESSING_FAILED, 1 Dec 2026)
+VIDEO = "/Users/betzthebest/Desktop/Sept/Store/video/FoodTruckCafe_preview_r36.mp4"   # 886 x 1920 (cut_r36.py: a real chapter 1 night); r35.mp4 had been re-encoded to the preview spec (10 Mbps, 48 kHz, no B-frames) after Apple failed to process r35.mp4 (VIDEO_CLIP_PROCESSING_FAILED, 1 Dec 2026)
 
 
 def api(method, path, body=None):
