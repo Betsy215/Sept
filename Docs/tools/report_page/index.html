@@ -80,13 +80,11 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Release 2026.11.30 is with Apple</b> (submitted 30 November, 10:06 PM); it goes live by itself once approved.</p>
-<p><b>One thing for you:</b> the store header on the new version, on the day it goes live (release card, Current).</p>
-<p><b>One answer still open:</b> chapter 2's bonus days are 14 to 16; tick in Current if you meant 7 to 9.</p>
-<p><b>One decision:</b> the play test found a red kitchen morning in chapter 2 after the submission (release card, Current): leave the release in review, or pull it back for the fix.</p>
+<p><b>Release 2026.11.30</b> is with Apple (since 30 November, 10:06 PM). Three small questions on its card in Current, and the store header on the day it goes live.</p>
+<p><b>Players yesterday:</b> Analysis.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p><b>Watching:</b> Apple's review. The play-through test is done (release card) and the Visuals page has the release pictures.</p>
+<p><b>Watching:</b> Apple's review. <b>Ready for the next build:</b> the chapter 2 kitchen fix.</p>
 </div>
 </div>
 </div>
@@ -99,51 +97,17 @@ img.zoomable{cursor:zoom-in}
 <h2 id="current"><span class="n">3</span>Current</h2>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
-<div class="card" id="test29">
-<p style="margin-top:0"><b>Your test today, read from your phone's data.</b> <small>29 November. Your phone is left out of all player numbers.</small></p>
-<!--TEST29-->
-<p><b>Test build 2026.11.29 (4), from 6:28 PM:</b> new game, day 1 started; 27 lesson notes had arrived by 6:29:45 PM, the end of the day not yet at the 6:36 PM check.</p>
-<p><b>Test build 2026.11.29 (3), 3:54 to 3:57 PM:</b> new game. Day 1 with the new lesson: all 29 notes came up, finished in 1:47; 2 stars, $401. Nothing after day 1 yet.</p>
-<p><b>Store copy (2026.11.24), 10:49 to 11:05 AM:</b> new game, tutorial done in 1:26. Days 1 to 5: 3, 3, 2, 2, 2 stars; $291, $547, $409, $727, $863. Bought plates ($380), the coffee machine upgrade ($650), Yoga ($220), Juice ($110), Choux ($800), the oven upgrade ($500). Three ads, at the start of days 3, 4 and 5: the first watched, two skipped.</p>
-<p><b>All as that version should behave.</b> Day 1 gave Opening day and Three stars together: the two diary pages of your note 2.</p>
-<p><b>Test build 2026.11.29, 1:08 to 1:26 PM:</b> new game. Day 1 with the lesson: 3 stars, $468; all 27 lesson notes came up, the flowers and the tip ones too (as passing notes, which is why you missed them). Day 2: 3 stars, $514. Day 3: 2 stars, $544. Days 4 and 5: 0 stars, $128 and $460, which fits serving under half the customers (about 2 and 6 of 15); tell me if you were serving normally. Day 6 started, not finished. Bought plates ($380), the Night Light (3 stars), the coffee machine upgrade ($650). No ads, as on every test build.</p>
-<!--/TEST29-->
-</div>
-<div class="card" id="review30">
-<p style="margin-top:0"><b>Review of yesterday's changes: one real lock and seven smaller things, all fixed on main (not in build 5).</b> <small>30 November. Two separate reviewers read all 45 commits since the morning review of the 29th: every script change, each player flow from new game to chapter 2's map, and every new picture file. I checked each finding myself before fixing it.</small></p>
-<p><b>Fixed</b></p>
-<ul>
-<li><b>Chapter 2's map could lock (real):</b> a player from the live version with five or more chapter 2 days done, whose next day is in chapter 1, tapped the arrow to chapter 2 and nothing there took a tap any more. The page owed the new day 6 star and never showed its gift card. Now the gift card comes on that path too. Replayed in the editor: gift, one star, days open.</li>
-<li><b>"Tap to go on":</b> a tap on the note itself did nothing (builds 4 and 5); only a tap beside it worked. Now the note lets the tap through.</li>
-<li><b>App icon:</b> six small sizes (Settings, notifications, iPad search) still had the old icon. Replaced.</li>
-<li><b>Shop:</b> buying a decoration showed "Purchased KDecorTop!"; now "Purchased Decoration!".</li>
-<li><b>Table for existing players:</b> going from a chapter 2 day back to chapter 1 would have moved their coffee station to the new middle place and pushed their other foods. The new places now apply only to a game that has never arranged its table.</li>
-<li><b>Small:</b> the truck sat too low on chapter 2's star; the lit kitchen places drew over the pieces after the first drag; a live game with the tutorial done but no day finished keeps its kitchen decorations.</li>
-</ul>
-<p><b>Left as it is</b></p>
-<ul>
-<li>Day 1 still drops the "Soft opening" board, now that the tutorial is its own day again. Tick below if it should say "We're open!" like the other days.</li>
-<li>Two rare cosmetic things (NEW on a decoration inside chapter 2's tutorial kitchen; the handle knob jumps if pressed mid-lesson).</li>
-</ul>
-<p><b>Checked and fine:</b> saves from the live version load; stars and coins are given once; ads start at day 6; the diary; the tutorial switch (nothing of the day 1 lessons leaks in); the bonus days; the notes' sway and glow in all three places; the beach sprites keep their size and feet line.</p>
-<figure><img src="review30/map_fix.jpg" alt="Chapter 2's map reached by the arrow: the gift card with the star comes up, and after it a day card opens on a tap" style="max-height:460px"><figcaption>Map (editor): the gift card after the arrow, then a day opens again.</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.review30.seen"> <span><strong>Seen</strong></span></label></li><li><label><input type="checkbox" data-id="cur.review30.board"> <span><strong>Day 1 board</strong> "We're open!" on day 1 too</span></label></li></ul>
-</div>
 <div class="card" id="release30">
-<p style="margin-top:0"><b>Release 2026.11.30: submitted to Apple, waiting for review.</b> <small>Submitted 30 November, 10:06 PM, on your word ("submit this release and set it to release automatically"). It goes live by itself once Apple approves.</small></p>
+<p style="margin-top:0"><b>Release 2026.11.30 (build 3): with Apple, waiting for review.</b> <small>Submitted 30 November, 10:06 PM; it goes live by itself once approved. What's New (your words): New outfits for customers. New deco item for kitchen. UI changes and bug fixes.</small></p>
+<p><b>Open</b></p>
 <ul>
-<li><b>Build:</b> 2026.11.30 (3). Build (2) plus one kitchen fix from the play test: the morning after the Cake is bought by a player who owns the Choux, the cake plate and the choux tray both turned red and Ready did nothing until one was dragged away (the live version has this too). The game now moves the tray to a free place. Checked in the editor.</li>
-<li><b>What's New (your words):</b><br><i>New outfits for customers.<br>New deco item for kitchen.<br>UI changes and bug fixes.</i></li>
-<li><b>Screenshots:</b> the seven below, iPhone and iPad.</li>
-<li><b>Preview video:</b> new, 23.6 seconds; the frames are below.</li>
-<li><b>Store header (yours to do):</b> not set. The header does not carry over to a new version and has no API, and App Store Connect is signed out in Chrome. On the day 2026.11.30 goes live, on its version page: Header &gt; Browse Assets &gt; header_E3_upload.png &gt; Next &gt; Publish.</li>
-<li><b>Play-through test (editor), done:</b> a fresh game through the tutorial, all 12 days of chapter 1, chapter 2's opening and tutorial, and chapter 2 days 1 to 7. No errors. The coins add up every day; both star gifts came once each (day 9, and chapter 2's day 6); both bonus-day shows played; "Bonus day!" is on the day card; every decoration bought showed NEW and the glow the next morning. Not played: chapter 2 from day 8, ads and real purchases (not possible in the editor).</li>
-<li><b>Found by the play test after submitting (in the submitted build):</b> a player who bought the Choux and then the Cake in chapter 1, and never moved anything in the kitchen, meets two red pieces on chapter 2's first morning (the blender and the choux tray stand on each other); Ready is grey until one is dragged away. It is one drag, not a dead end. The live version has the same kind of red morning one step earlier (chapter 1, after buying the Cake), which build (3) fixed; so (3) is not worse than what players have now. <b>The fix is made and checked in the editor, on main</b> (chapter 2's first morning: nothing red, the tray moves to its place under the counter); it is not in the submitted build and needs a new one.</li>
-<li><b>Also found, older than this release (the live version has it):</b> in chapter 2, a Coconut bought while seven foods are on the menu lands under the ice cream station; the table's Ready is grey until its edge is dragged out or a food is taken off the menu. Not a reason to hold the release; it is on the fix list for the next one.</li>
-<li><b>To change a screenshot or the video now</b> the version has to be pulled back from review and submitted again.</li>
+<li><b>Store header:</b> not set yet. App Store Connect is signed in again in Chrome, and the page allows some edits while it waits for review, so the same header E3 can go on now: Header &gt; Browse Assets &gt; header_E3_upload.png &gt; Next. Otherwise on the day it goes live.</li>
+<li><b>Red kitchen morning in chapter 2 (in build 3):</b> a player who bought Choux then Cake and never arranged meets a red blender and choux tray on chapter 2's first morning; one drag clears it. The live version has the same kind of morning one step earlier. Fixed on main, for the next build. Leave the release in review, or pull it back for the fix?</li>
+<li><b>Chapter 2's bonus days</b> are 14 to 16. Did you mean 7 to 9?</li>
+<li><b>Tutorial's flowers note</b> sits up under the receipt's place and covers the customer's face for those 4 seconds. Lower?</li>
 </ul>
-
-<p><b>Store screenshots, iPhone: seven.</b> The level map picture is back with the caption "Unlock new chapters"; the first picture stays the day view. The captions are the taped note (your choice of 27 November). <b>Number 4 is retaken</b> as you asked: the mat and one decoration set (flowers, mitt and towel), both with NEW labels and the glow, not the full kitchen; its caption sits over the cabinets so the mat shows. The Decoration cards are in 5.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.release30.keep"> <span><strong>Kitchen</strong> leave in review, fix next release</span></label></li><li><label><input type="checkbox" data-id="cur.release30.pullfix"> <span><strong>Kitchen</strong> pull back and fix now</span></label></li><li><label><input type="checkbox" data-id="cur.bonus29.days789"> <span><strong>Bonus days</strong> should be 7, 8, 9</span></label></li><li><label><input type="checkbox" data-id="cur.tut30.lower"> <span><strong>Flowers note</strong> lower</span></label></li></ul>
+<p><b>What went to the store:</b> seven screenshots (iPhone, and the same seven on iPad) and the preview video.</p>
 <div style="display:flex;flex-wrap:wrap">
 <figure style="margin:6px;flex:0 0 230px"><img src="rel30/iphone-01.jpg" alt="Store screenshot 1. Serve quickly to earn tips (chapter 1 day)" style="max-height:none;height:auto;width:100%"><figcaption>1. Serve quickly to earn tips (chapter 1 day)</figcaption></figure>
 <figure style="margin:6px;flex:0 0 230px"><img src="rel30/iphone-02.jpg" alt="Store screenshot 2. Scoop ice cream on the beach (chapter 2 day)" style="max-height:none;height:auto;width:100%"><figcaption>2. Scoop ice cream on the beach (chapter 2 day)</figcaption></figure>
@@ -155,120 +119,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <figure><img src="rel30/ipad_all.jpg" alt="The same seven store screenshots in the iPad size, side by side" style="max-height:none;height:auto;width:100%"><figcaption>iPad set, the same seven.</figcaption></figure>
 <figure><img src="rel30/video_sheet.jpg" alt="Sixteen frames of the new preview video with their times: the We're open board dropping in, serving in chapter 1 by day, chapter 1 at night with a receipt, the kitchen while arranging with the mixer and baking tray, a decoration set and the mat with NEW labels and the cutting board being moved, the beach, the waffle bake, the shop and the journal" style="max-height:none;height:auto;width:100%"><figcaption>Preview video, frames in order: the day board (0 to 2 s), a chapter 1 day, chapter 1 at night, the kitchen arranging time (a piece is moved), the beach, the journal.</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.release30.seen"> <span><strong>Seen</strong></span></label></li><li><label><input type="checkbox" data-id="cur.release30.keep"> <span><strong>Red kitchen morning</strong> leave this release in review, fix it in the next one</span></label></li><li><label><input type="checkbox" data-id="cur.release30.pullfix"> <span><strong>Red kitchen morning</strong> pull back, fix, submit again (back of the queue)</span></label></li><li><label><input type="checkbox" data-id="cur.release30.pull"> <span><strong>Pull it back</strong> to change something else (tell me what)</span></label></li></ul>
-</div>
-<div class="card" id="tut30">
-<p style="margin-top:0"><b>The tutorial, step by step (in build 2026.11.30 (2)).</b> <small>30 November. Played in the editor; every picture is a real screen. "tap" = the game waits for the player there.</small></p>
-<figure style="margin:8px 0"><img src="tut30/steps_1.jpg" alt="Tutorial steps 1 to 6: the Welcome board; She wants a coffee and a bread; Tap the bread to serve it; Now tap the coffee; Faster you serve, more tips you earn; Coffee ran low, tap the machine" style="max-height:none;height:auto;width:100%"><figcaption>Steps 1 to 6</figcaption></figure>
-<figure style="margin:8px 0"><img src="tut30/steps_2.jpg" alt="Tutorial steps 7 to 12: Swipe to go to kitchen; Tap the oven to bake more bread; Bread is baking; Machine out of beans, tap the coffee bags; Beans are full again; Apples grow here, tap to pick one" style="max-height:none;height:auto;width:100%"><figcaption>Steps 7 to 12</figcaption></figure>
-<figure style="margin:8px 0"><img src="tut30/steps_3.jpg" alt="Tutorial steps 13 to 18: More kitchen upgrades available as you progress; Ding, fresh bread; Swipe back to serve; These flowers show customer's patience level; Tap the bread to serve it; the Ready to go card" style="max-height:none;height:auto;width:100%"><figcaption>Steps 13 to 18</figcaption></figure>
-<ul>
-<li><b>Start:</b> the day board drops in saying "Welcome!".</li>
-<li><b>Tip note (step 5):</b> "Faster you serve, more tips you earn!" slides in right under the first customer's receipt, the hand points at the tips line; about 3.5 seconds, no tap.</li>
-<li><b>Apples:</b> one pick, then on.</li>
-<li><b>Flowers (step 16), at the end:</b> one more customer comes for a fresh bread; "These flowers show customer's patience level" shows about 4 seconds up under the receipt's place, a hand points at the flowers, which hop; no tap. Then the hand shows the serve and the "Ready to go?" card follows. The second customer is my addition: the flowers need a customer to sit on. <b>To know:</b> up there the note covers her face for those seconds; tick below if it should sit lower.</li>
-<li><b>Page sound:</b> only when a note slides in.</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.tut30.good"> <span><strong>Good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.tut30.lower"> <span><strong>Flowers note</strong> lower, clear of her face</span></label></li><li><label><input type="checkbox" data-id="cur.tut30.change"> <span><strong>Change</strong> something else (tell me)</span></label></li></ul>
-</div>
-<div class="card" id="knew30">
-<p style="margin-top:0"><b>Kitchen: NEW label in the middle of each new thing, with the glow.</b> <small>30 November. In test build 2026.11.30 (0). Editor, a game that just bought all four decorations.</small></p>
-<ul>
-<li><b>Label:</b> in the middle of the thing, on every kitchen thing. The cabinet-top set's label hangs at its lower edge, so it is on the screen.</li>
-<li><b>Glow:</b> new decorations get the white glow and sparkles the other new kitchen things have.</li>
-<li><b>Menu:</b> the stickers to add, on top, are back to the first, smaller enlargement (360; the second one went up to 440).</li>
-</ul>
-<figure><img src="tut30/kitchen_new.jpg" alt="The kitchen with four new decoration sets, each with a red NEW label in its middle and a white glow: on the cabinet top, on the rail, on the shelf and on the rug" style="max-height:560px"><figcaption>Kitchen (editor): the four decoration sets, all new.</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.knew30.good"> <span><strong>Good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.knew30.change"> <span><strong>Change</strong> something (tell me)</span></label></li></ul>
-</div>
-<div class="card" id="beach30">
-<p style="margin-top:0"><b>Beach customers, all seven, as they are in the game now.</b> <small>30 November. Chapter 2's outfits. The Girl, Kid waiting and Grandma happy are the ones redone on the 29th.</small></p>
-<figure style="margin:8px 0"><img src="beach30/girl.jpg" alt="The beach Girl: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Girl: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/boy.jpg" alt="The beach Boy: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Boy: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/kid.jpg" alt="The beach Kid: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Kid: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/grandma.jpg" alt="The beach Grandma: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Grandma: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/chef.jpg" alt="The beach Chef: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Chef: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/yoga.jpg" alt="The beach Yoga lady: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Yoga lady: waiting, happy</figcaption></figure>
-<figure style="margin:8px 0"><img src="beach30/businessman.jpg" alt="The beach Businessman: waiting on the left, happy on the right, large" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>Businessman: waiting, happy</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.beach30.good"> <span><strong>Good</strong> all seven</span></label></li><li><label><input type="checkbox" data-id="cur.beach30.fix"> <span><strong>Fix</strong> something (tell me which)</span></label></li></ul>
-</div>
-<div class="card" id="bonus29">
-<p style="margin-top:0"><b>Bonus days and chapter 2's star day: built, on main (not in build 4).</b> <small>29 November, night. Checked on the map in the editor.</small></p>
-<ul>
-<li><b>"Bonus day!"</b> shows on the day start panel of every bonus day: days 10, 11, 12 in chapter 1; days 14, 15, 16 in chapter 2.</li>
-<li><b>Chapter 2, day 6</b> is a star day: drawn as a star like day 9, and it gives 1 star on the gift card when day 6 is reached. A player already past day 6 gets the star the next time they open the chapter 2 map.</li>
-<li><b>Chapter 2's bonus days</b> stay hidden until day 6 is finished, then appear with the "BONUS DAYS!" show.</li>
-<li><b>One thing to check:</b> chapter 2 has 16 days, so its last three are 14, 15, 16, and that is what I hid. If you meant days 7, 8, 9, tick below.</li>
-</ul>
-<figure><img src="bonus29/map.jpg" alt="Five map screens: the day 10 card with Bonus day under the title; chapter 2's gift card with a star; chapter 2's map with day 6 as a glowing star; the Bonus days banner after day 6; the map with days 14, 15, 16 shown with gold badges" style="max-height:none;height:auto;width:100%;max-width:900px"><figcaption>Map (editor): day 10's card; the star gift at chapter 2's day 6; day 6 as a star; the bonus days show after day 6; days 14 to 16 shown.</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.bonus29.good"> <span><strong>Good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.bonus29.days789"> <span><strong>Chapter 2</strong> the bonus days should be 7, 8, 9</span></label></li><li><label><input type="checkbox" data-id="cur.bonus29.other"> <span><strong>Other</strong> (tell me)</span></label></li></ul>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Review of every change since release 2026.11.24: nothing breaks saves, purchases or money.</b> <small>29 November. Two separate reviewers read all 170 commits (44 scripts, the scenes, the art). A save from the live version loads as it is. The fixes below are in build 2026.11.29 (1); day 1 was replayed start to finish in the editor after them.</small></p>
-<p><b>Fixed</b></p>
-<ul>
-<li><b>Day 1, flowers off the screen:</b> with one customer at a time, a tall customer's two-item bubble pushed the patience flowers past the top (the Girl's first order). The bubble now shrinks just enough to stay under the top of the screen and the notch.</li>
-<li><b>Last day of a chapter:</b> "Congrats! Chapter complete!" was written tilted across the money slips. The slips keep the money now; the title says CHAPTER 1 COMPLETE!</li>
-<li><b>Shop, first visit:</b> Remove Ads and the star pack showed "$1.99" / "$0.99" in every country until the second visit (the live build does this too). They now switch to the local price as soon as the store answers.</li>
-<li><b>Day 1, leaving during customer 5:</b> a restart or closing the app there replayed the whole lesson, with Continue grey. The lesson now counts as done when it hands over.</li>
-<li><b>Day 1, safety net:</b> the lesson blocks every tap; if a taught serve ever failed, the player would be stuck. It now fills the basket before each taught serve and lets go after 10 s.</li>
-<li><b>Day 3:</b> the "We're open!" board played hidden behind the candy gift card. No board on that visit.</li>
-<li><b>Day 1, the hen's stars:</b> it guessed too many stars while the lesson's customers were counted in the pace. The final stars were always right.</li>
-<li><b>Play and Continue:</b> a tap on the cookie's top edge pressed it but did not start.</li>
-<li><b>Night:</b> a small saving in the table dimming (less work four times a second).</li>
-</ul>
-<figure style="margin:8px 0"><img src="rev25/review29_bubble.jpg" alt="Day 1 after the fix: the Girl's two-item bubbles with all the flowers on screen" style="width:100%;max-height:none;height:auto"><figcaption>day 1 after the fix: the flowers stay on screen (the editor has no notch; on the phone the bubble sits lower and a little smaller)</figcaption></figure>
-<figure style="margin:8px 0"><img src="rev25/review29_lastday.jpg" alt="Chapter 1 last day card: Day 12 done, then the title changes to Chapter 1 complete with the slips intact" style="max-height:none;height:auto;width:100%;max-width:640px"><figcaption>chapter 1's last day: the title changes, the slips stay</figcaption></figure>
-<p><b>Left as it is (small)</b></p>
-<ul>
-<li>Day 1: the Girl's bubble touches the pause button's edge when she stands on the right.</li>
-<li>Day 1: if you pause while the "flowers fall" banner is up, the banner shows over the pause panel.</li>
-<li>A live save loses its cents once (under $1): money is whole dollars now.</li>
-</ul>
-<p><b>Numbers that changed since the release</b> (please confirm these are all meant)</p>
-<ul>
-<li><b>Day 1:</b> one customer at a time; customers wait 11 s (was 7 s); the first three wait 14 s and order one thing (not during the lesson). This also applies when an old player replays day 1.</li>
-<li><b>Star bonus at day end:</b> $10 / $30 / $60 for 1 / 2 / 3 stars (was $100 for 3 stars only).</li>
-<li><b>Orders:</b> Chef always the day's largest; Kid like the Girl and Boy (was at least 4).</li>
-<li><b>Waffle:</b> 6 s (was 8 s). <b>Daily Treats:</b> 30, 50, 70, 150 (was 50, 50, 50, 150). <b>Candy jar:</b> no limit (was 9).</li>
-<li><b>Money:</b> whole dollars everywhere; tips rounded to dollars.</li>
-<li><b>Night:</b> the table is a touch darker for everyone; Night Light is a 3-star item.</li>
-<li><b>Order bubble:</b> smaller pictures, foods closer together. <b>Notification prompt:</b> off.</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.rev29.good"> <span>Numbers are all meant</span></label></li><li><label><input type="checkbox" data-id="cur.rev29.more"> <span>Changes (tell me)</span></label></li></ul>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Test build 2026.11.29: board 5 and the beach outfits are in the game.</b> <small>29 November. Board 5 drops in at the start of every day: "Soft opening" on day 1 (the Girl walks up after it leaves), "We're open!" on other days. It never blocks a tap. In chapter 2 all seven customers wear the beach set: Girl with the sun hat, Boy with sunglasses, Kid outfit 2, Grandma outfit 1, and the happy poses with their gestures. Chapter 1 keeps the everyday clothes.</small></p>
-<figure style="margin:8px 0"><img src="rev25/board5_game29.jpg" alt="Board 5 in the game: Soft opening dropping in on day 1, then the Girl; We're open over chapter 2 with Grandma in her beach outfit" style="width:100%;max-height:none;height:auto"><figcaption>day 1: board, board leaving, the Girl after it; chapter 2: "We're open!"</figcaption></figure>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Day 1 soft opening: built and on main, for the next test build.</b> <small>A new player's day 1 is now the tutorial (the old "Day 0" demo is gone). One customer at a time on day 1. The basket starts with one apple and one bread. <b>1</b> Girl: apple and bread, flowers paused. <b>2</b> Boy: a bread; swipe to the kitchen, tap the oven, swipe back, serve. <b>3</b> Kid: two coffees; serve one, tap the machine, serve the next. <b>4</b> two apples; pick twice from the tree, tap the coffee bags, back, serve. Each step waits for the player; the day's clock stands still. <b>5</b> normal speed: "From now on the flowers fall", then after the order "The faster you serve, the bigger the tip!". Customers 6 to 9 are a normal day 1. Day 2's lessons (arranging, the menu) stay on day 2. Tested in the editor start to end: no errors, the day ends normally. One thing to know: the clock is 48 s from customer 5, so a slow player may see 7 or 8 customers instead of 9 (my test player never served after customer 4: 7 came). The old "More kitchen upgrades" arrows are not in day 1 any more.</small></p>
-<figure style="margin:8px 0"><img src="rev25/day1soft29.jpg" alt="The soft opening's steps in the game: serving, the kitchen, the oven, coffee, apples, coffee bags" style="width:100%;max-height:none;height:auto"><figcaption>every step that waits for a tap, in order</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.soft29.good"> <span>Looks good</span></label></li><li><label><input type="checkbox" data-id="cur.soft29.more"> <span>Changes (tell me)</span></label></li></ul>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Day 1 tips during play: ideas.</b> <small>Small taped-note banners at the top, the tutorial's look; each shows once, when its moment first happens, stays about 3 s and slides away. Play never stops. One at a time, at least 8 s apart, never over a tutorial step. The hand only where marked. Tick the ones you want (my pick: 1, 2, 3, 5, 6, 8).</small></p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="cur.tips28.flowers"> <span><strong>1. Patience flowers</strong>, first order of the day: "The flowers are her patience. Serve before they fall." The hand points at the flowers for a second.</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.hurry"> <span><strong>2. Last flower</strong>, the first time a customer is down to one flower: "Hurry, one flower left!"</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.stars"> <span><strong>3. Stars</strong>, after the first whole order: "Every whole order counts toward your stars." The star bar glows.</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.tips"> <span><strong>4. Tips</strong>, at the first tip: "Quick service, bigger tips."</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.two"> <span><strong>5. Two customers</strong>, when the second one arrives: "Two at once! Serve either one first."</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.bread"> <span><strong>6. Bread running low</strong>, 2 left: "Bread is running low. Swipe to the kitchen to bake." The hand points at the kitchen handle.</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.wrong"> <span><strong>7. Wrong item</strong>, the first tap on food nobody ordered: "Nobody ordered that one. Check the bubbles."</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.left"> <span><strong>8. A customer left</strong>, the first time one walks off: "She couldn't wait. Each customer served whole keeps your stars up."</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.hen"> <span><strong>9. The hen</strong>, after the first coins: "Your coins go into the hen."</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.end"> <span><strong>10. End of the day</strong>, when the last customers are in: "Last customers of the day!"</span></label></li>
-<li><label><input type="checkbox" data-id="cur.tips28.day2"> <span><strong>11. Keep some for day 2</strong>: any tip not seen on day 1 (its moment never came) can show on day 2 instead.</span></label></li>
-</ul>
-</div>
-<div class="card">
-<p style="margin-top:0"><b>Start-of-day board: the cloud (your pick b), seven versions.</b> <small><b>5 is in the game for now (29 November)</b>; the others stay here for your further work. A solid cookie now: no stretch, squash or wobble. It drifts down, bounces a little on its ribbons, sways gently and settles, then floats up and away (about 3 s). Day 1 "Soft opening", other days "We're open!".</small></p>
-<figure style="margin:8px 0"><img src="rev25/cloud28_overview.jpg" alt="Seven cloud boards 0 to 6 over chapter 1" style="width:100%;max-height:none;height:auto"><figcaption>0 b as it was, mint satin bows; 1 pink, pearls, gingham ribbons; 2 butter with a sun, coral bows with long tails; 3 mint with a piped rainbow, one yellow V ribbon; 4 lavender with raindrops and stars, cords with pompoms; 5 white with blue stars, ribbons with gold star charms; 6 peach with pearls, lace ribbons</figcaption></figure>
-<div class="two"><figure style="margin:8px 0"><img src="rev25/cloud28_0.gif" alt="Cloud board 0 animation" style="height:560px;max-height:560px;width:auto"><figcaption>0</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_1.gif" alt="Cloud board 1 animation" style="height:560px;max-height:560px;width:auto"><figcaption>1</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_2.gif" alt="Cloud board 2 animation" style="height:560px;max-height:560px;width:auto"><figcaption>2</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_3.gif" alt="Cloud board 3 animation" style="height:560px;max-height:560px;width:auto"><figcaption>3</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_4.gif" alt="Cloud board 4 animation" style="height:560px;max-height:560px;width:auto"><figcaption>4</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_5.gif" alt="Cloud board 5 animation" style="height:560px;max-height:560px;width:auto"><figcaption>5</figcaption></figure><figure style="margin:8px 0"><img src="rev25/cloud28_6.gif" alt="Cloud board 6 animation" style="height:560px;max-height:560px;width:auto"><figcaption>6</figcaption></figure></div>
-<p><b>Other days, "We're open!"</b> (chapter 2)</p>
-<figure style="margin:8px 0"><img src="rev25/cloud28_wereopen.jpg" alt="Seven cloud boards saying We're open over chapter 2" style="width:100%;max-height:none;height:auto"><figcaption>0 to 6</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.cloud28.0"> <span>0</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.1"> <span>1</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.2"> <span>2</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.3"> <span>3</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.4"> <span>4</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.5"> <span>5</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.6"> <span>6</span></label></li><li><label><input type="checkbox" data-id="cur.cloud28.change"> <span>Changes (tell me)</span></label></li></ul>
+<figure><img src="rel30/video_sheet.jpg" alt="Sixteen frames of the preview video with their times: the We're open board, chapter 1 by day and at night, the kitchen while arranging with a decoration set and the mat wearing NEW and a piece moved, the beach, the waffle bake, the shop and the journal" style="max-height:none;height:auto;width:100%"><figcaption>Preview video (23.6 s), frames in order.</figcaption></figure>
 </div>
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
@@ -344,63 +195,27 @@ img.zoomable{cursor:zoom-in}
 </div>
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
+<p><b>In review: 2026.11.30 (build 3)</b></p>
 <ol>
-<li>Beach Kid waiting: body redrawn clean.</li>
-<li>Beach Grandma happy: her right lens and side hair show in front of the brim.</li>
-<li>Tutorial: the Day 0 tutorial again; "Welcome!" board; the tip note ("Faster you serve, more tips you earn!"); one apple; the flowers lesson at the end on a second customer; page sound only when a note slides in.</li>
-<li>Kitchen: NEW label in the middle of new things; new decorations glow. Menu: the stickers to add back to 360.</li>
-<li>Review fixes: chapter 2 map lock, taps on the note, small icon sizes, decoration purchase message, table places for existing players.</li>
-<li>NEW label: red, design 2, big sparkles, 3D edge and shadow.</li>
-<li>Beach Girl, both: repainted clean, same full hair, smooth shoulders.</li>
-<li>Starting table: coffee station and baskets around the middle.</li>
-<li>Tutorial notes: waiting sway and glow (effect E).</li>
-<li>Decoration cards: cookie pictures (top 1, rail 1, shelf 1, mat 2).</li>
-<li>Beach Chef: the happy sprite's spoon.</li>
-<li>Kitchen decorations sold in the coin shop (450 / 550 / 650 / 250); a new game's kitchen starts bare, games in progress keep theirs.</li>
-<li>App icon: the cookie truck on the gingham cloth, red and white awning, gold star.</li>
-<li>Diary: "Three stars" pops up too after a three-star first day.</li>
-<li>Coffee brews 1 s faster (4 s; 5.9 s for two cups).</li>
-<li>Day 2 lessons: the handle on the table and in the kitchen; the kitchen's places lit.</li>
-<li>Handle cookies: chef's hat on cream, plate on light blue.</li>
-<li>Tutorial notes play the page sound.</li>
-<li>Ads between days start later: none on days 1 to 5, one at every day start from day 6 (was day 3).</li>
-<li>Shop: the star tab wears NEW right after Yoga is hired for coins.</li>
-<li>Diary pages: two earned together show one after the other; no taps until the show ends.</li>
-<li>Start-of-day board 5 (for now): "Soft opening" on day 1, "We're open!" on other days.</li>
-<li>Beach outfits in chapter 2: all seven customers, waiting and happy.</li>
-<li>Patience flowers: a used-up flower is gone, no faded ghost.</li>
-<li>Day 1 soft opening: the tutorial inside day 1 (Girl, Boy, Kid, then two apples, then normal speed with the patience and tip banners); one customer at a time on day 1; customers wait 11 s. The "Day 0" demo is gone.</li>
-<li>Kid and Chef: the smaller heads (Kid 85 %, Chef 88 % and slimmer) in the game too; the happy Kid's hair whole again.</li>
-<li>Night Light icon: the open-eye cookie bulb on the shop card (no ring knob), the sleepy one in the popup.</li>
-<li>Night Light: 3-star star-shop item, a light per chapter (mushroom, rattan; fairy lights for chapter 3), brightest in the middle of the table, nights a touch darker without it; the shades hang from their sleeves; the mushroom off is the same lamp unlit.</li>
-<li>Tutorials open with the light: it drops in and comes on, the customer walks up and thinks, the first banner shows with the order bubble.</li>
-<li>Customer clean-ups: Yoga's hair, the Girl's hair on both sides, the Chef's ear, the Boy's neck; the Businessman's right lens on its original circle, clear glass.</li>
-<li>Shop prices draw in every currency: ฿ and ₫ as "THB 39", "VND 25,000"; one line on the card; blue in the popup.</li>
-<li>Tablecloth far edge a: the cloth rolls away at the far edge, chapters 1 and 2 (3aa7b508).</li>
-<li>Remove Ads prices set 27 Nov (live now): US$1.99 base; Philippines ₱49, Indonesia Rp15,000, Vietnam 25,000₫, Malaysia RM4.90, Thailand ฿39; other countries Apple's automatic conversion.</li>
-<li>Day 9 gift card: A GIFT FOR YOU!, the star, Let's go; no other text.</li>
-<li>Menu stickers in the journal's font, prices bigger.</li>
-<li>Waffle machine 6 s.</li>
-<li>Kid orders like the Girl and Boy; Chef always orders the day's largest order.</li>
-<li>No notification prompt.</li>
-<li>Play can no longer wipe a save by a slipped or doubled tap.</li>
-<li>Money in whole dollars on every screen.</li>
-<li>Candy jar: no limit, a count card while arranging, Ready above the back row.</li>
-<li>Daily Treats: today's treat stays hidden until it flips; 30, 50, 70, then the gift 150; the row of four starts again after the gift.</li>
-<li>Ready: the same spot on the table and in the kitchen, a little higher and smaller.</li>
-<li>Order bubble: the glass bubble, smaller (the foods closer together, same size), the trail curving sideways, sitting right over the head.</li>
-<li>Star bonus at the day's end: 1 star $ 10, 2 stars $ 30, 3 stars $ 60 (was $ 100 for three stars only); a day pays up to its best.</li>
-<li>Day-end card: "Try again" under the replay cookie.</li>
-<li>Day-end card: taped slips, handwriting, coins into the hen, Today circled in red.</li>
-<li>Order bubble with the biscuit rim and piped icing (K3).</li>
-<li>Menu lesson: the first menu (day 2) shows how to take a sticker off and put it back.</li>
-<li>Tutorial banners are the taped note, sliding in.</li>
-<li>Boy: the dark line on his jaw removed.</li>
-<li>Tutorial: the order bubble sits over the customer.</li>
-<li>Tutorial note in butter yellow.</li>
-<li>Boy: the muddy strip under his chin removed.</li>
-<li>Customers: a thin soft contour instead of the dark glow (S2).</li>
-<li>The tutorial plays at night.</li>
+<li>Kitchen decorations in the coin shop (four sets: 450 / 550 / 650 / 250); a new game's kitchen starts bare; new kitchen things wear the red NEW label in their middle and glow.</li>
+<li>Beach outfits for all seven customers in chapter 2.</li>
+<li>Tutorial: the Day 0 tutorial at night, with the "Welcome!" board, the tip note on the first receipt, one apple, the patience note at the end. Notes are taped yellow paper; they slide in with the page sound and sway and glow while they wait.</li>
+<li>Day 2 lessons: the menu stickers, the handles on the table and in the kitchen, the kitchen's places lit.</li>
+<li>Start-of-day board ("Soft opening" on day 1, "We're open!" after); "Bonus day!" on bonus days' cards; chapter 2's day 6 is a star day; chapter 2's bonus days appear after day 6; the day 9 gift card.</li>
+<li>Night Light: a 3-star item, one light per chapter.</li>
+<li>Ads between days only from day 6.</li>
+<li>App icon: the cookie truck. NEW label: red with sparkles.</li>
+<li>Day end: taped slips, star bonus 10 / 30 / 60, "Try again".</li>
+<li>Order bubble: glass with a biscuit rim, smaller, over the head. Customers: a thin soft contour, smaller Kid and Chef heads, clean-ups.</li>
+<li>Diary: the three-star page on a first day; pages shown one at a time.</li>
+<li>Coffee 1 s faster, waffle machine 6 s; Kid and Chef order rules.</li>
+<li>Daily Treats 30, 50, 70, then the gift; candy jar without a limit; money in whole dollars; shop prices in every currency; no notification prompt.</li>
+<li>Starting table: coffee station and baskets together near the middle; the tablecloth rolls away at the far edge.</li>
+<li>Fixes: the chapter 2 map lock; the red kitchen morning after buying the Cake; a slipped tap can no longer wipe a save.</li>
+</ol>
+<p><b>On main, for the next build</b></p>
+<ol>
+<li>Kitchen: chapter 2's first morning no longer red after Choux then Cake.</li>
 </ol>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
@@ -421,23 +236,21 @@ img.zoomable{cursor:zoom-in}
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
 <div class="card">
-<p style="margin-top:0"><b>Yesterday, 29 November (Pacific).</b> <small>Unity Analytics and Unity Ads, read 30 November. Your phone is left out. All players on the store version 2026.11.24.</small></p>
-<p><b>Players</b>: 6 new, nobody returning.</p>
+<p style="margin-top:0"><b>Yesterday, 30 November (Pacific).</b> <small>Unity Analytics, Unity Ads and Apple, read 1 December. Your phone and Apple's two review runs of 2026.11.30 (10:12 PM, US) are left out. All players on the store version 2026.11.24.</small></p>
+<p><b>Players</b>: 3 new, 2 returning.</p>
 <ul>
-<li><b>Funnel:</b> 6 opened &rarr; 5 finished the tutorial &rarr; 4 finished day 1 &rarr; 1 finished day 2 &rarr; 1 reached day 5.</li>
-<li><b>Day 1 stars, first try:</b> 3, 2, 2, 2. One of four got 3 stars.</li>
-<li><b>Philippines (053d11), 2:03 AM:</b> day 1 at 3 stars ($431), bought Juice and plates, left from the shop.</li>
-<li><b>Vietnam (8850c7), 6:57 AM:</b> left the tutorial at step 10 of 15, in the kitchen, 30 seconds in.</li>
-<li><b>Vietnam (a7bdb5), 9:36 AM:</b> played the tutorial twice (Replay), then days 1 to 5 in 12 minutes: stars 2, 1, 2 (replayed day 3 for 3), 2, 2. Five buys (Candies, Juice, Grandma, the coffee machine upgrade, the oven). 3 between-days ads, all skipped. <b>Came back at 6:00 PM and started a new game</b>: tutorial again, days 1 and 2, bought Yoga and the oven. The data cannot say if that was a choice or a lost game.</li>
-<li><b>China (8627b4), 3:20 PM:</b> finished the tutorial, never started day 1.</li>
-<li><b>China (8db5e7), 3:31 PM:</b> day 1 at 2 stars, bought Yoga, left.</li>
-<li><b>US (fc1440), 8:34 PM:</b> day 1 at 2 stars, closed one second after the day end.</li>
+<li><b>New, funnel:</b> 3 opened &rarr; 2 finished the tutorial and day 1 &rarr; 1 finished day 2.</li>
+<li><b>Thailand (39ab49), 2:56 AM:</b> opened, nothing after.</li>
+<li><b>Uzbekistan (806f32), 9:19 AM:</b> days 1 and 2 at 3 stars, bought Juice and the Choux (800), left from the shop after day 2.</li>
+<li><b>China (98b139), 11:44 AM:</b> day 1 at 2 stars, closed right after the day end.</li>
+<li><b>Vietnam (5062fd, first seen 25 November), 12:03 to 12:40 PM:</b> a new game from the tutorial; day 1 three times at 2 stars, then 3; then days 2 to 10, all but one at 3 stars. <b>17 buys</b> (the oven twice, Chef, Cake, Yoga, Grandma, Cookies, the pots) and twice the 999-coin star card. 8 between-days ads: 1 watched, 7 skipped.</li>
+<li><b>Germany (05bfca, first seen 21 November), 12:54 to 4:15 PM, four visits:</b> also a new game from the tutorial; days 1 to 8, all at 2 stars except day 5 (3); 11 buys. <b>No between-days ad at all in 8 days</b>, where this version shows one from day 3: either Unity had no ad for them or the ads did not start. Worth watching.</li>
 </ul>
-<p><b>What it says:</b> the pattern holds. Most first tries at day 1 end at 2 stars, and two of those three players left right there. The one-customer-at-a-time day 1 was aimed at this; with the regular tutorial back, day 1 in build 5 is the live day 1 again (two customers at a time).</p>
-<p><b>Purchases</b>: none, and no purchase tries.</p>
-<p><b>Ads</b>: 3 between-days ads, all skipped. Unity Ads 29 November (UTC): <b>13 ads, $0.09</b>; that includes the 3 ads of your own store test. 7 days to 30 November: <b>$0.60</b>, 98 ads.</p>
-<p><b>Downloads</b>: not read. App Store Connect is signed out in Chrome; sign in there and I add the number.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="an.nov29.day1one"> <span><strong>Day 1</strong> one customer at a time, without the lessons</span></label></li><li><label><input type="checkbox" data-id="an.nov29.seen"> <span><strong>Seen</strong></span></label></li></ul>
+<p><b>What it says:</b> both returning players started a new game rather than going on. That can be their choice, but the live version also has the slipped tap on Play that can wipe a save (fixed in 2026.11.30). Day 1 first tries: 3, 2, 2, 2 stars; the player who was replaying day 1 for 3 stars then played on for nine days.</p>
+<p><b>Purchases</b>: none with money.</p>
+<p><b>Ads</b>: 8 between-days ads ended, 1 watched. Unity Ads 30 November (UTC): <b>12 ads, $0.05</b>. 7 days to 30 November: <b>$0.60</b>, 98 ads.</p>
+<p><b>Downloads (Apple, UTC)</b>: <b>46</b> in the 7 days to 30 November, 10 % fewer than the week before (51).</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="an.nov30.seen"> <span><strong>Seen</strong></span></label></li></ul>
 </div>
 
 <h2 id="marketing"><span class="n">8</span>Marketing</h2>
