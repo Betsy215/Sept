@@ -187,7 +187,25 @@ public static class FixedStation
                     it.transform.position = p;
                     if (!Touches(it.transform, Radius(it), fixedParts, live, it)) { best = p; bestD = d; }
                 }
-            var dest = best ?? start; var drag = it.GetComponent<DraggableFood>();
+            var drag = it.GetComponent<DraggableFood>();
+            // No place by the circle measure above (a big plate on a full table): the drag rule's own test, the same one
+            // that greys Ready, finds the free places a player could drag it to. A Coconut bought in chapter 2 with seven
+            // foods on stayed under the ice cream station and Ready stayed grey (play test, 30 November 2026; also live).
+            if (best == null && drag != null)
+            {
+                drag.RectBottom();                                                     // a fresh measure of its rectangle
+                var half = drag.HalfSize; var off = drag.CentreOffset;
+                for (var y = bounds.min.y + 0.3f; y <= bounds.max.y - 0.3f; y += 0.25f)
+                    for (var x = bounds.min.x + 0.3f; x <= bounds.max.x - 0.3f; x += 0.25f)
+                    {
+                        var p = new Vector3(x, y, start.z); var d = (p - start).sqrMagnitude; if (d >= bestD) continue;
+                        var c = new Vector2(x + off.x, y + off.y);
+                        if (c.x - half.x < bounds.min.x || c.x + half.x > bounds.max.x || c.y - half.y < bounds.min.y || c.y + half.y > bounds.max.y) continue;
+                        it.transform.position = p;
+                        if (!drag.HasOverlap()) { best = p; bestD = d; }
+                    }
+            }
+            var dest = best ?? start;
             if (drag != null) drag.SetRestPosition(dest); else it.transform.position = dest;
             if (best != null) Debug.Log($"FixedStation: moved {it.GetFoodType()} off the station to {best.Value}");
         }
