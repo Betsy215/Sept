@@ -520,7 +520,10 @@ public class GamePhaseManager : MonoBehaviour
         ArrangeLesson.Cancel();   // the lesson's thing goes back to its place before anything is saved
         // Day 1 has no arranging: the default places go on here, when every food of the day is on the table (the phase's
         // first start runs before they are, and its second start is skipped on day 1), and before the places are kept.
-        if (SkipsArrangement) ApplyDefaultPlaces();
+        // (30 November 2026: with the Day 0 tutorial back, day 1 already has saved places, the tutorial's; they were never
+        // put on the foods here, so day 1 showed the scene's old places and saved those. The saved places go on first, the
+        // defaults only where the save has none.)
+        if (SkipsArrangement) LoadSavedFoodPositions();
 
         // Day 1 and the demos go straight into play. Otherwise both Ready buttons are needed: the first one tapped
         // leads to the other place, the second starts the day.

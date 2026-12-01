@@ -230,8 +230,13 @@ public class TutorialDirector : MonoBehaviour
 
     #region Sequence
 
-    /// The "Day 0" demo: one customer (the Girl), a coffee and a bread; her flowers explained; serving; the tip; the coffee
-    /// machine; the kitchen (oven, coffee bags, every apple off the tree, a look at the other places); back; the end card.
+    private float underReceiptY;                      // where the tip note sat, right under the receipt (0 = not placed)
+    private const float FlowersHalfWidth = 140f;       // half the flower row, canvas units: the hand's tip stops beside it
+
+    /// The "Day 0" demo: the Welcome board; one customer (the Girl), a coffee and a bread; two guided serves; the tip note
+    /// under her receipt, the hand on its tips line; the coffee machine; the kitchen (oven, coffee bags, one apple off the
+    /// tree, a look at the other places); back; one more customer: the flowers note up under the receipt's place with a
+    /// hand beside the flowers, a few seconds, then she is served a fresh bread; the end card.
     private IEnumerator Run()
     {
         yield return null; // let every Start() finish
@@ -293,6 +298,7 @@ public class TutorialDirector : MonoBehaviour
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2((rmin.x + rmax.x) / 2f, rmin.y), null, out var under);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, new Vector2(rmin.x, rmin.y + (rmax.y - rmin.y) * 0.46f), null, out var tipsLeft);
             captionBox.anchoredPosition = new Vector2(0f, Mathf.Min(under.y - canvasRect.rect.yMax + 6f, -260f));   // right under the receipt, never under the top buttons
+            underReceiptY = captionBox.anchoredPosition.y;
             hand.gameObject.SetActive(true);
             if (pulse != null) { StopCoroutine(pulse); pulse = null; }
             hand.localRotation = Quaternion.Euler(0f, 0f, 90f);                   // the hand points down as drawn: turned, it points right, at the tips line
@@ -431,9 +437,24 @@ public class TutorialDirector : MonoBehaviour
                 // meanwhile. Then the hand shows the serve.
                 PatienceMeter meter = null; foreach (var pm in FindObjectsOfType<PatienceMeter>()) if (pm.isActiveAndEnabled) meter = pm;
                 Say("These flowers show\ncustomer's patience level");
-                if (meter != null) meter.Flaunt = true;
-                yield return new WaitForSeconds(3.8f);
-                if (meter != null) meter.Flaunt = false;
+                // up where the tip note was, under the place of the receipt, and a hand beside the flowers (owner, 30
+                // November 2026: "move patience flower tutorial banner up too, under the receipt, put a hand next to the
+                // flower during that")
+                if (underReceiptY < 0f) captionBox.anchoredPosition = new Vector2(0f, underReceiptY);
+                if (meter != null)
+                {
+                    meter.Flaunt = true;
+                    var cam = Camera.main;
+                    var fs = cam != null ? (Vector2)cam.WorldToScreenPoint(meter.transform.position) : new Vector2(Screen.width / 2f, Screen.height * 0.9f);
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, fs, null, out var flowers);
+                    hand.gameObject.SetActive(true);
+                    if (pulse != null) { StopCoroutine(pulse); pulse = null; }
+                    hand.localRotation = Quaternion.Euler(0f, 0f, 90f);           // pointing right, from the left of the flowers
+                    for (var t = 0f; t < 3.8f; t += Time.deltaTime) { hand.anchoredPosition = flowers + new Vector2(-(FlowersHalfWidth + 26f + 22f * Mathf.Sin(t * 6.5f)), 0f); yield return null; }
+                    HideHand(); hand.localRotation = Quaternion.identity;
+                    meter.Flaunt = false;
+                }
+                else yield return new WaitForSeconds(3.8f);
                 captionBox.gameObject.SetActive(false);
                 yield return new WaitForSeconds(0.25f);
                 Say("Tap the bread to serve it");
