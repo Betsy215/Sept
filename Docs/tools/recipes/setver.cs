@@ -2,6 +2,6 @@
 // Edit the two constants first. Version rule (owner, 18 November 2026): YYYY.MM.DD of the build day, build 0, 1, 2 within that day;
 // a version that went live closes its train, so the next test build takes the next day's date. Check with getver.cs.
 const string Version = "2026.11.30";
-const string Build = "3";
+const string Build = "4";
 UnityEditor.PlayerSettings.bundleVersion = Version; UnityEditor.PlayerSettings.iOS.buildNumber = Build; UnityEditor.AssetDatabase.SaveAssets();
 return UnityEditor.PlayerSettings.bundleVersion + " (" + UnityEditor.PlayerSettings.iOS.buildNumber + ")";
