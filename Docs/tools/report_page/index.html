@@ -96,14 +96,27 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
 <div class="card" id="qa1203ads">
-<p style="margin-top:0"><b>Q: The US player watched so many ads, why is the income so low?</b> <small>3 December, corrected</small></p>
+<p style="margin-top:0"><b>Q: The US player watched so many ads, why is the income so low? Was "2 of 13 watched, 11 skipped" right?</b> <small>3 December, checked in the code and in Unity's numbers by country</small></p>
+<p><b>Yes, the count is right.</b> The game logs an ad when Unity says it ended: watched to the end, or skipped. This player has 13 of those (2 watched, 11 skipped), and Unity counted exactly 13 US ads on 2 December. A skipped ad still counts and pays.</p>
+<p><b>You are right that US ads paid about 1 cent before.</b> Unity's numbers per US day:</p>
+<table style="border-collapse:collapse;font-size:14px;margin:6px 0">
+<tr><th style="text-align:left;padding:2px 12px 2px 0">Day</th><th style="text-align:left;padding:2px 12px 2px 0">US ads</th><th style="text-align:left;padding:2px 12px 2px 0">Paid</th><th style="text-align:left;padding:2px 0">Per ad</th></tr>
+<tr><td>18 Nov</td><td>4</td><td>$0.060</td><td>1.5 cents</td></tr>
+<tr><td>22 Nov</td><td>7</td><td>$0.121</td><td>1.7 cents</td></tr>
+<tr><td>24 Nov</td><td>11</td><td>$0.203</td><td>1.8 cents</td></tr>
+<tr><td>29 Nov</td><td>3</td><td>$0.086</td><td>2.9 cents</td></tr>
+<tr><td><b>2 Dec</b></td><td><b>13</b></td><td><b>$0.014</b></td><td><b>0.1 cent</b></td></tr>
+</table>
+<p>From 12 November to 2 December: 56 US ads paid $0.72, about 1.3 cents each. So 2 December alone paid about a tenth of the usual price.</p>
+<p><b>What changed in the game: nothing that touches the price.</b> The players were on 2026.11.30 (the US player, 5062fd and ae4a90) and 2026.11.24 (d14f1e). In 2026.11.30 the between-days ad plays when a day starts from day 6 on (in 2026.11.24 from day 3), at most one every 45 seconds, never with Remove Ads. The tracking question (allow tracking), the ad network list and the ad code are the same as in 2026.11.24.</p>
+<p><b>Likely reasons, most likely first:</b></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Yes, skipped ads still pay:</b> an ad counts as soon as it starts. We measured it on 25 November (3 skipped ads in one hour = 3 paid impressions). So all 13 of this player's ads were counted, the 11 skipped ones too. My first answer blamed the skipping; that was wrong.</li>
-<li><b>The real reason is the price per ad:</b> Unity paid about $3 per 1,000 ads this week ($0.26 for 83 ads) and about $1.60 per 1,000 on 2 December ($0.03 for 19 ads). One ad is worth well under a cent, so 13 ads come to about 2-4 cents.</li>
-<li><b>Why the price is that low:</b> a new game with few players and little history gets the cheapest ads; the price usually rises as the game gets more players and more ad history. Rewarded ads (watched by choice for coins) are usually priced higher, and this player never watched one.</li>
+<li><b>This player said no to tracking.</b> Without it, advertisers cannot target the ad and pay a fraction of the price. The game does not record the answer, so I cannot see it.</li>
+<li>Unity's revenue for the latest days is an estimate and is sometimes corrected later. I check 2 December again in two days.</li>
+<li>13 ads in 70 minutes to one person: some advertisers stop bidding after a few ads to the same person.</li>
 </ul>
-<p><b>What would raise it:</b> more players, more reasons to watch a rewarded ad (for example double the day's coins or a free candy), and the Remove Ads purchase.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.ads1203.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="qa.ads1203.ideas"> <span>Show me rewarded-ad ideas</span></label></li></ul>
+<p><b>Idea:</b> record the tracking answer with the ads start (one analytics field), so the next low day can be explained.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="qa.ads1203.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="qa.ads1203.att"> <span>Record the tracking answer</span></label></li><li><label><input type="checkbox" data-id="qa.ads1203.ideas"> <span>Show me rewarded-ad ideas</span></label></li></ul>
 </div>
 </div>
 
