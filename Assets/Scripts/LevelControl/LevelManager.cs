@@ -382,7 +382,12 @@ public class LevelManager : MonoBehaviour
         if (AudioManager.Instance != null)
             AudioManager.Instance.StopMusic();
 
-        SceneTransitionManager.Instance.TransitionToScene(SceneManager.GetActiveScene().name);
+        // Every replay shows the between-days ad first (owner, 3 December 2026: "every replay show a intermediate ad (same
+        // one for between days)"): Restart from the pause menu and the day-end card's Try again. Its own rules still hold:
+        // Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded. Never in a Day 0 tutorial.
+        var sceneName = SceneManager.GetActiveScene().name;
+        System.Action reload = () => SceneTransitionManager.Instance.TransitionToScene(sceneName);
+        if (InterstitialAdService.Instance != null && !TutorialDirector.DemoRunning) InterstitialAdService.Instance.ShowAfterLevelThen(reload); else reload();
     }
 
     public bool IsPaused()

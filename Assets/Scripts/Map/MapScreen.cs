@@ -794,8 +794,10 @@ public class MapScreen : MonoBehaviour
             // player start on a new day, right after they click the start button on the start day panel"; every day).
             // Its own pacing still applies: Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded.
             System.Action toDay = () => SceneTransitionManager.Instance.TransitionToScene("GameSceneOne");
-            // none before days 1 to 5: the first ad comes when day 6 is started (FirstAdDay)
-            if (InterstitialAdService.Instance != null && day >= FirstAdDay) InterstitialAdService.Instance.ShowAfterLevelThen(toDay); else toDay();
+            // none before days 1 to 5: the first ad comes when day 6 is started (FirstAdDay); a replay of a day already
+            // played shows it on any day (owner, 3 December 2026: "every replay show a intermediate ad (same one for between days)")
+            var chapter = Chapter.Of(day); var replay = sm != null && day - Chapter.FirstDay(chapter) < sm.DaysDoneIn(chapter);
+            if (InterstitialAdService.Instance != null && (day >= FirstAdDay || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay); else toDay();
         }
     }
 
