@@ -20,15 +20,15 @@ nine-card shop, a far smaller save and a Shop that led straight to the next day.
 - The same two numbers go to the receipt over the customer, to the wallet, and into `ScoreManager.PaidSaleToday` /
   `PaidTipsToday`; the day-end card's Order sale and Tips lines read those sums, so the card is the sum of the day's
   receipts. The level score (`GetCurrentScore`, analytics `dayEarnings`) keeps the full value on a replay.
-- Three stars pay `LevelManager.ThreeStarBonus` (100) once per day (`SessionManager.RecordLevelStars`,
-  `starBonusPaidDays`).
+- A star bonus of 10 / 30 / 60 for 1 / 2 / 3 stars (`LevelManager.StarBonus`, `ThreeStarBonus` = 60 since 26 November 2026), paid up to the
+  day's best: a better replay pays the difference (`SessionManager.RecordLevelStars`, `starBonusPaidDays`).
 - Restart restores the wallet to the snapshot taken at the day's start (`SnapshotScoreBeforeLevel`, memory only) and
   re-adds a three-star bonus already paid. The pause menu's Home (`GoToMap`) does not restore it.
 - No cents at all (owner, 26 November 2026): every amount that reaches the wallet is whole dollars (item prices,
   rounded tips and replay pay, the 100 bonus, Daily Treats, the coin ad's 50, shop prices). A save from before can
   hold cents: `LoadSession` floors `totalScore` once. The wallet is still a float that goes through
   `SessionManager.RoundToCents`; compare with `CanAfford`.
-- Every money text goes through `Money.Format` (`Utils/Money.cs`): "$ 1,814" (dollar sign, space, thousands comma;
+- Every money text goes through `Money.Format` (`Utils/Money.cs`): "$ 1814" (dollar sign, space, no comma;
   a part of a dollar is cut off, which only the day-end count-up has). Used by the hen (`MoneyFlipClock`), the
   receipt (`SimpleScorePopup`), the day-end card (`LevelManager`), the shop's EARNED line, its "Not enough points"
   message and the CoinStar card (`ShopManager`), and the map pill (`MapScreen`). Prices typed in `Shop.unity`
@@ -85,7 +85,7 @@ change. Fields, by group:
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
   Stars (paid with `BuyWithStars`); everything else → Coins. The $ tab shows only while the App Store offers a
   product (`DollarTabOffered`).
-- `TryPurchaseItem` for coins: checks (owned, upgrade maxed, locked, candy jar full, affordable), then pays first
+- `TryPurchaseItem` for coins: checks (owned, upgrade maxed, locked, affordable; candies have no cap since 26 November 2026), then pays first
   (`DeductScore`) and records (`PurchaseFoodItem`, `PurchaseCharacter`, `UpgradeFood`, `BuyCandies`,
   `BuyStarWithCoins`, `PurchaseDecor`); a failed record refunds. `ConfirmPurchase` logs `shopPurchase` on success.
 - Owned things leave the shop for the book (`IsOwned`, `LeavesShop`, `ShopCookies`); candies, the star pack and the

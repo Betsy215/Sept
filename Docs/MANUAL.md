@@ -116,7 +116,7 @@ the October notes moved to `Docs/history/`.
   fields, never rename them. Three Shop methods are wired in scenes (`LoadNextGameLevel`, `ConfirmPurchase`, `CancelPurchase`).
 - Input is EventSystem-based (3D BoxColliders plus a PhysicsRaycaster). No `OnMouse*`.
 - Money is whole dollars since 26 November 2026 (still a float through `SessionManager.RoundToCents`, `CanAfford`):
-  round anything new that reaches the wallet with `Money.Whole`, show every amount with `Money.Format` ("$ 1,814").
+  round anything new that reaches the wallet with `Money.Whole`, show every amount with `Money.Format` ("$ 1814": a space, no comma).
 - Most new UI is built at runtime in code (map, receipts, cards, tutorials, journal, gift cards); look for the builder
   class before searching the scene.
 - **Never edit a scene file on disk while the editor has it open** (a "modified externally" dialog blocks the bridge).
@@ -163,8 +163,8 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   level by flowers left: Perfect (green tag, the cha-ching), Nice (yellow), Just OK (grey) (`OrderSystem.ServedLevel`,
   sounds in `Resources/Audio/Orders`). Haptics on serve (`Haptics.cs`).
 - **Money:** sale price per item (ScoreManager points table; Mechanisms has the list) plus a tip of price x seconds
-  left x 10 % x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); three stars
-  pay $100 once per day (`ThreeStarBonus`). `SessionManager` holds the wallet; the hen board (`MoneyFlipClock`) counts it.
+  left x 10 % x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); a star bonus
+  of 10 / 30 / 60 for 1 / 2 / 3 stars, paid up to the day's best (a better replay pays the difference; `LevelManager.StarBonus`). `SessionManager` holds the wallet; the hen board (`MoneyFlipClock`) counts it.
 - **Stars:** from customers served whole, not money (`StarRule`, owner 14 November 2026): 3 = every customer, 2 = 80 %
   (`TwoStarPercent`, rounded to whole customers), 1 = more than half. The hen shows the projected end of the day.
   `LevelData.starThreshold1..3` are no longer read. Stars are also a currency: earned stars + bought (15 Stars, US$0.99)
@@ -214,7 +214,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   someone is hired), My cookies (owned things). A new page shows itself in the shop and flies into the book.
 - **Customers:** Girl, Boy, Kid, Grandma, Businessman, Chef, Yoga (`Assets/Scripts/Customer`); the repainted set of
   13 November 2026 (faces kept). The Girl is forced only while a tutorial runs.
-- **Daily Treats** (`DailyTreats.cs`, MainMenu): a four-day row on a mint card, 50 coins a day and a gift on day 4,
+- **Daily Treats** (`DailyTreats.cs`, MainMenu): a four-day row on a mint card, 30, 50 and 70 coins, then the 150 gift on day 4,
   paid into the next Continue or new game (`ftc.daily.*` PlayerPrefs), waits until the first tutorial is done; "One more
   treat" rewarded ad after collecting (`DailyTreatsAd`).
 - **UI look:** buttons are cookies that press down with a crunch (`CookiePress`), panels are paper (doily day card,

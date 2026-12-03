@@ -33,7 +33,7 @@ is index 12). Level13..16 exist but are not in the list.
    the clock is at 0 and there is no open order and no customer on screen; it is called from the clock, from
    `OnOrderClosed` and from `OnCustomerLeft`.
 5. `OnLevelComplete`: `SessionManager.OnLevelCompleted`, `StarProgressBar.CloseDay()`, `RecordLevelStars` (pays
-   `ThreeStarBonus` 100 once per day), `AnalyticsLog.DayFinished`, `KitchenDay.End()`, both systems disabled; 3 s later
+   star bonus 10 / 30 / 60, paid up to the day's best), `AnalyticsLog.DayFinished`, `KitchenDay.End()`, both systems disabled; 3 s later
    `ShowLevelCompletePopup` shows the day-end card and counts sale and tips into "Earned".
 
 `DayNightTint` reads the clock: dusk at 65 % of the day, night at 85 %.

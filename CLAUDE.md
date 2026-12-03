@@ -11,7 +11,7 @@ Unity 2022.3.50f1 2D portrait cafe game, live on the App Store (2026.11.30 build
 - Keep public method names stable. Only three are wired in scene YAML as Inspector `onClick` calls: `ShopManager.LoadNextGameLevel`, `ConfirmPurchase`, `CancelPurchase` (plus the Settings prefab's `Animator.SetTrigger("Show")`). Everything else (`LoadNextLevel`, `RestartLevel`, `GoToMainMenu`, `TogglePause`, `PurchaseItem`, `ToggleAudio`, `ToggleMusic`) is wired from code, but renaming still means updating those call sites.
 - Serialized field names on MonoBehaviours are also wired in scenes and prefabs; renaming one loses the reference. Add fields rather than rename.
 - Input goes through the EventSystem; no `OnMouse*` handlers.
-- Money is a float kept at whole cents through `SessionManager.RoundToCents`. Use `CanAfford` for comparisons.
+- Money is a float kept at whole DOLLARS since 26 November 2026 (no cents): round what reaches the wallet with `Money.Whole`, show it with `Money.Format` ("$ 1814", no comma). Use `CanAfford` for comparisons.
 - Food, character, and upgrade identifiers are strings matched across scripts and scene data. Grep before renaming.
 - Do not commit `Library/`, `Temp/`, `Builds/`, `IOS_Build/`, `.sln`, `.csproj`. `.gitignore` covers them.
 

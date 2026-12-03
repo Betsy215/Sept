@@ -13,7 +13,7 @@ Build order (`ProjectSettings/EditorBuildSettings.asset`): MainMenu, GameSceneOn
 | MainMenu | Play | `Buttons/ClickPlay.cs` `WaitForDelay`: `StartNewSession()`, then GameSceneOne when `TutorialDirector.IsDue` (true for a new session), else its `_sceneName` (Map in the scene) | GameSceneOne (tutorial) |
 | MainMenu | Continue | `Buttons/ClickContinue.cs`: `ContinueSession()`, `_sceneName` (Map in the scene) | Map |
 | GameSceneOne | Tutorial's Let's go | `TutorialDirector` (chapter 1): coins restored, `MarkTutorialSeen`, `KitchenDay.End()` | Map |
-| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the ad from day index 2 on (`FirstAdDay`) | GameSceneOne |
+| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 5 on (day 6, `FirstAdDay` = 5) | GameSceneOne |
 | Map | Home | `MapScreen.GoHome` | MainMenu |
 | GameSceneOne | Day-end card, Next | `LevelManager.LoadNextLevel` | Shop |
 | GameSceneOne | Day-end card or pause, Restart | `LevelManager.RestartLevel` (coins back to the day-start snapshot, the three-star bonus kept) | GameSceneOne |
@@ -58,7 +58,7 @@ also sets the time scale to 1.
 - **Chapter 1's tutorial is the "Day 0" demo again** (owner, 29 November 2026, night; `TutorialDirector.SoftOpening`
   = false; `Begin` / `Run`): one customer (the Girl) before the first real day, a coffee and a bread; "These flowers show
   patience. Tap to go on" (flowers hop and glow) and "Serve before the last one falls!"; the two serves; "Faster you
-  serve, more tips you earn!" (3.5 s); the coffee machine; the kitchen (oven, coffee bags, every apple off the tree,
+  serve, more tips you earn!" (3.5 s); the coffee machine; the kitchen (oven, coffee bags, one apple off the tree,
   the arrows on the other places); back; the end card (doily paper, Let's go and Replay cookies). No day clock, coins
   given back, then the map and a normal day 1. The soft opening below stays in the code behind the switch.
 - (Switched off) Chapter 1, a new player's day 1 as the soft opening (29 November 2026),
@@ -78,7 +78,7 @@ also sets the time scale to 1.
   (`guiding`, `freezeTimer`, `CustomerManager.HoldArrivals`) for "Faster you serve, more tips you earn!" (3.5 s, no tap, since the owner's TestFlight note of 29 November 2026); then
   the director is gone, so
   customers 6-9 are a normal day 1 (11 s patience, `CustomerManager.SoftOpening`). `TutorialDirector.DemoRunning`
-  (chapter 2's demo only: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
+  (any Day 0 demo, chapter 1's and chapter 2's: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
   still steers the taps: kitchen swipe, pull handle, kitchen arranging wait).
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
