@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// purchase, only after that, we display those in kitchen"; "leave the egg basket in it, leave the awning in it.
 /// everything [else] strip out of kitchen. use the original art we have. put 1 2 3 as a set in shop, and 4 5 6 as a
 /// set ... 7 8 9 as a set ... 12 in shop"; "put kitchen decoration in coins shop. Use same name and text for them
-/// 'decoration' - 'For kitchen'"; prices 450 / 550 / 650 / 250; "show new label when they are new in kitchen").
+/// 'decoration' - 'For kitchen'"; prices 450 / 550 / 650 / 250, each +100 on 3 December 2026 (owner: kitchen items cost 100 more): 550 / 650 / 750 / 350; "show new label when they are new in kitchen").
 ///
 /// The kitchen picture is the artist's own without those ten things (Resources/Kitchen/decor/bg_bare); each bought set
 /// is the artist's own pixels drawn back at its place (set_top, set_rail, set_shelf, rug), so a kitchen with all four
@@ -25,10 +25,10 @@ public static class KitchenDecor
     // the places are sets.json's (the overlay pictures are cropped to their things with 4 px of air)
     public static readonly Def[] Defs =
     {
-        new Def { name = "KDecorTop",   art = "set_top",   price = 450, place = new Rect(111f, 15f, 387f, 189f) },
-        new Def { name = "KDecorRail",  art = "set_rail",  price = 550, place = new Rect(555f, 40f, 439f, 244f) },
-        new Def { name = "KDecorShelf", art = "set_shelf", price = 650, place = new Rect(126f, 244f, 310f, 142f) },
-        new Def { name = "KDecorRug",   art = "rug",       price = 250, place = new Rect(323f, 1685f, 506f, 190f) },
+        new Def { name = "KDecorTop",   art = "set_top",   price = 550, place = new Rect(111f, 15f, 387f, 189f) },
+        new Def { name = "KDecorRail",  art = "set_rail",  price = 650, place = new Rect(555f, 40f, 439f, 244f) },
+        new Def { name = "KDecorShelf", art = "set_shelf", price = 750, place = new Rect(126f, 244f, 310f, 142f) },
+        new Def { name = "KDecorRug",   art = "rug",       price = 350, place = new Rect(323f, 1685f, 506f, 190f) },
     };
 
     public static readonly string[] Names = { "KDecorTop", "KDecorRail", "KDecorShelf", "KDecorRug" };
