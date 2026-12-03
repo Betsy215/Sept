@@ -482,6 +482,13 @@ public class MenuBook : MonoBehaviour
         lesson = null;
     }
 
+    /// TestFlight and editor only (TestTutorialSkip): the first-open lesson marked seen and put away.
+    public void SkipLessonForTest()
+    {
+        if (SessionManager.Instance != null) SessionManager.Instance.MarkMenuTutorialSeen();
+        EndLesson();
+    }
+
     /// Everything of the lesson away (a touch after the demo, Done, the day starting).
     private void EndLesson()
     {

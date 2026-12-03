@@ -1012,6 +1012,9 @@ public class TutorialDirector : MonoBehaviour
         endCard.SetActive(true);
     }
 
+    /// TestFlight and editor only (TestTutorialSkip): the whole demo skipped as if Let's go were pressed now.
+    public void SkipForTest() { StopAllCoroutines(); OnLetsGo(); }
+
     private void OnLetsGo()
     {
         if (chapter2)

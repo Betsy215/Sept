@@ -34,6 +34,32 @@ public static class DayLessons
     /// A lesson is running (holding the day).
     public static bool Running => DayLesson.Current != null;
 
+    /// TestFlight and editor only (TestTutorialSkip): every lesson of today marked seen, the running one ended
+    /// (the kitchen it may have opened is closed again).
+    public static void SkipTodayForTest()
+    {
+        var sm = SessionManager.Instance; if (sm == null) return;
+        var dayIndex = sm.GetCurrentLevelIndex();
+        foreach (var e in Table) if (Chapter.FirstDay(e.Chapter) + e.Day - 1 == dayIndex) sm.MarkLessonSeen(e.Id);
+        var running = DayLesson.Current;
+        if (running != null)
+        {
+            if (KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen) KitchenSceneManager.Instance.CloseKitchen();
+            Object.Destroy(running.gameObject);
+        }
+    }
+
+    /// Today has a one-time lesson still to come or running (for TestTutorialSkip).
+    public static bool DueToday()
+    {
+        var sm = SessionManager.Instance; if (sm == null) return false;
+        if (DayLesson.Current != null) return true;
+        var dayIndex = sm.GetCurrentLevelIndex();
+        foreach (var e in Table)
+            if (Chapter.FirstDay(e.Chapter) + e.Day - 1 == dayIndex && !sm.LessonSeen(e.Id) && sm.DaysDoneIn(e.Chapter) == e.Day - 1) return true;
+        return false;
+    }
+
     /// Called once when a day's play starts. Starts the day's lesson if one is due; otherwise does nothing.
     public static void OnPlayStart()
     {
