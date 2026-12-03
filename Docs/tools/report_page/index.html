@@ -95,6 +95,16 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qa1203skip">
+<p style="margin-top:0"><b>Q: On day 6 I left the game right after the ad started and came back; I see no way to skip without doing something on the ad. How does a player skip?</b> <small>3 December, from your test's data</small></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>A player skips only by tapping the ad's own Skip or ✕</b> (Unity shows it after a few seconds on most video ads). Leaving the app does not skip it. You are right: there is no other way.</li>
+<li><b>Your day 6 ad was not logged at all.</b> Your data: day 5 done 10:48, app left 10:52:16, back 10:52:20, day 6 started 11:05:42, and no ad event in between. When the app is left during an ad, Unity ends it as "failed" or not at all, and the game logs only "watched" or "skipped". So leaving never shows up as "skipped".</li>
+<li><b>So the US player's 11 "skipped" were real taps on Skip</b>, after the first seconds, and Unity counted all 13 ads.</li>
+<li><b>A gap to close:</b> the game does not log an ad that starts, fails or is cut off by leaving. I can add that (one event when the ad starts, one when it fails), so every ad is counted from our side.</li>
+</ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="qa.skip1203.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="qa.skip1203.log"> <span>Log every ad start and failure</span></label></li></ul>
+</div>
 <div class="card" id="qa1203ads">
 <p style="margin-top:0"><b>Q: The US player watched so many ads, why is the income so low? Was "2 of 13 watched, 11 skipped" right?</b> <small>3 December, checked in the code and in Unity's numbers by country</small></p>
 <p><b>Yes, the count is right.</b> The game logs an ad when Unity says it ended: watched to the end, or skipped. This player has 13 of those (2 watched, 11 skipped), and Unity counted exactly 13 US ads on 2 December. A skipped ad still counts and pays.</p>
