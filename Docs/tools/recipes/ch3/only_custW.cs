@@ -10,5 +10,5 @@ foreach (var r in UnityEngine.Object.FindObjectsOfType<Renderer>()) { if (!r.ena
   if (hide) { r.enabled = false; ids.Add(r.GetInstanceID().ToString()); } }
 var uiOff = new System.Collections.Generic.List<string>();
 foreach (var g in UnityEngine.Object.FindObjectsOfType<UnityEngine.UI.Graphic>()) if (g.enabled && (MODE == "cust" || g.transform == bg)) { g.enabled = false; uiOff.Add(g.GetInstanceID().ToString()); }
-System.IO.File.WriteAllText("/private/tmp/claude-501/-Users-betzthebest-Desktop-Sept/c05bd4d2-0273-4302-9b33-b11067dce214/scratchpad/cabin/lay/off_ids.txt", string.Join(",", ids) + "|" + string.Join(",", uiOff));
+System.IO.File.WriteAllText("/tmp/ch3_off_ids.txt", string.Join(",", ids) + "|" + string.Join(",", uiOff));
 return MODE + " hidden " + ids.Count + " ui " + uiOff.Count;
