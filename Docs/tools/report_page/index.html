@@ -87,7 +87,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Next:</b> chapter 3 room and layout from your ticks and board settings; winter outfits: first learning from the past customer rounds, then drafts.</p>
-<p><b>Watching:</b> how players do on 2026.11.30 (new tutorial) over the next days.</p>
+<p><b>Watching:</b> how players do on 2026.11.30 (new tutorial) over the next days. <b>Waiting on your ticks:</b> the game review (Current), winter sprites and the chapter 3 cards.</p>
 </div>
 </div>
 </div>
@@ -98,6 +98,29 @@ img.zoomable{cursor:zoom-in}
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
+<div class="card" id="rev1202">
+<p style="margin-top:0"><b>Game review, 2 December: code, play test, balance, art.</b> <small>On the live 2026.11.30. Full notes: Docs/review-2026-12-02-code.md and -playtest.md. Nothing changed in the game.</small></p>
+<p><b>Code:</b> no serious bug (no lost money, stars or progress, no stuck screen); the game compiles. Worth fixing:</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>C1</b> after an app restart the kitchen can put the choux tray and the mixer on top of each other: both red, Ready grey until you drag one away (live; found by reading the code, not seen in play yet).</li>
+<li><b>C2</b> on iPad the mixer fits no cabinet, so it is always red there.</li>
+<li><b>C3</b> a Coconut switched off in the menu and back on can land under the ice cream station.</li>
+<li>Small: chapter 2's tutorial is never logged as finished; every day 1 board still says "Soft opening".</li>
+</ul>
+<p><b>Play test:</b> a fresh game through all of chapter 1 and chapter 2 (fast player) and chapter 1 (slower player). No errors.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:0 0 620px;max-width:100%"><img src="rev1202/stars_ch1.jpg" alt="Chapter 1 stars per day: the fast player gets 3 every day, the slower player 2, 2, 2, then 1, and 0 on days 7 and 8" style="max-height:none;height:auto;width:100%"><figcaption>stars per day, chapter 1</figcaption></figure></div>
+<p><b>Balance:</b></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>B1 Days 2 to 4 get hard fast.</b> Patience drops from 11-14 s (day 1) to 7 s (day 2) while orders grow to 2, then 3-4 items by day 4. The slower player falls to 1 star on day 4 and 0 on days 7-8. Real players also leave on day 1-2. Idea: day 2 patience 9-10 s, day 3 8 s, or at most 3 items until day 6.</li>
+<li><b>B2 Coins have nothing to buy in chapter 2.</b> The fast player owned every card by chapter 2 day 2, then the wallet grew from $6,981 to $45,162. Idea: chapter 2 cards (beach decorations, upgrades).</li>
+<li><b>B3 Stars pile up:</b> after Yoga, the kitchen helper and the night light (by day 11) nothing else could be bought; 47 stars left unspent.</li>
+</ul>
+<p><b>Art:</b></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:0 0 300px;max-width:100%"><img src="rev1202/p08.jpg" alt="Shop header reads Earned: $ 535 after day 1, which is the wallet" style="max-height:none;height:auto;width:100%"><figcaption>A1 "Earned" is the wallet, not today</figcaption></figure><figure style="margin:0;flex:0 0 300px;max-width:100%"><img src="rev1202/p11.jpg" alt="Kitchen arranging: the Ready button sits over the egg basket" style="max-height:none;height:auto;width:100%"><figcaption>A2 Ready covers the eggs</figcaption></figure><figure style="margin:0;flex:0 0 220px;max-width:100%"><img src="rev1202/p18.jpg" alt="Shop at the end of chapter 1 with only five cards left and a lot of empty space" style="max-height:none;height:auto;width:100%"><figcaption>A3 the shop empties out</figcaption></figure></div>
+<p>Everything else looked clean: tutorial notes, maps, gift cards, menu book, chapter 2 tutorial, iPad.</p>
+<p><b>My picks:</b> C1 and B1 first (they touch every new player), then B2.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.rev1202.c1"> <span><strong>Fix C1</strong> kitchen overlap</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.c2"> <span><strong>Fix C2</strong> iPad mixer</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.c3"> <span><strong>Fix C3</strong> Coconut under the station</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.small"> <span><strong>Fix the small ones</strong> (log, Soft opening label)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b1"> <span><strong>B1</strong> make days 2-4 gentler (I show numbers first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b2"> <span><strong>B2</strong> chapter 2 shop cards (ideas first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b3"> <span><strong>B3</strong> more to spend stars on (ideas first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.a1"> <span><strong>A1</strong> show today's earnings instead of the wallet</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.a2"> <span><strong>A2</strong> move Ready off the eggs</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.seen"> <span>Seen, remove this</span></label></li></ul>
+</div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
 <div class="card" id="release30">
