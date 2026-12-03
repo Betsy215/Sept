@@ -410,6 +410,9 @@ public class GamePhaseManager : MonoBehaviour
         // Disable dragging
         DisableArrangementMode();
 
+        // a one-time lesson for this day holds the first customer before the day's systems start (DayLessons)
+        if (!TutorialDirector.DemoRunning) DayLessons.OnPlayStart();
+
         // Enable gameplay systems
         EnableGameplaySystems();
 

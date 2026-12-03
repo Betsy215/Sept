@@ -67,10 +67,14 @@ public static class CandyGift
         var col = jar.GetComponent<Collider>(); if (col != null) col.enabled = false;
     }
 
+    /// The gift's show is on the screen (a lesson after it waits: DayLessons).
+    public static bool Running { get; private set; }
+
     public static IEnumerator Run()
     {
         var jar = Object.FindObjectOfType<CandyJar>(); var s = S;
         if (jar == null || s == null) yield break;
+        Running = true;
         var before = s.candies;
         var paused = !PreviewMode; var oldScale = Time.timeScale; if (paused) Time.timeScale = 0f;
         var sr = jar.GetComponent<SpriteRenderer>(); var col = jar.GetComponent<Collider>();
@@ -88,6 +92,7 @@ public static class CandyGift
         SessionManager.Instance.MarkCandyGiftSeen();   // after the show: a show left half way comes again next time
         Object.Destroy(ui.gameObject);
         if (paused) { Time.timeScale = oldScale == 0f ? 1f : oldScale; KitchenClock.Resume(); }
+        Running = false;
     }
 
     /// The jar's picture only (nothing saved): the show counts the candies in

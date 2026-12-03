@@ -36,6 +36,9 @@ public class SessionData
     // The menu book's first-time lesson (owner, 26 November 2026: "You can remove or add items to today's menu", a sticker
     // taken off and put back). Old saves: false, but MenuTutorialDue also wants a player who has not met the menu yet.
     public bool menuTutorialSeen;
+    // One-time lessons by id (DayLessons, 3 December 2026: a lesson is shown once and its id kept here, so a new lesson
+    // needs no new field). Null in older saves: nothing seen yet.
+    public List<string> lessonsSeen;
     // "NEW" labels (owner, 18 November 2026). Keys are "Food:Juice", "Decor:PotFlowers", "Upgrade:Oven" ... (ShopManager.KeyOf).
     public List<string> newThings;             // bought since the last day started: labelled in the arrangement, table and kitchen
     public List<string> newInBook;             // bought since the cookie book was last opened: labelled on the book and inside it
@@ -1003,6 +1006,15 @@ public class SessionManager : MonoBehaviour
         }
     }
     public void MarkMenuTutorialSeen() { if (currentSession == null || currentSession.menuTutorialSeen) return; currentSession.menuTutorialSeen = true; SaveSession(); }
+
+    /// A one-time lesson (DayLessons) already shown in this game.
+    public bool LessonSeen(string id) => currentSession != null && currentSession.lessonsSeen != null && currentSession.lessonsSeen.Contains(id);
+    public void MarkLessonSeen(string id)
+    {
+        if (currentSession == null || string.IsNullOrEmpty(id) || LessonSeen(id)) return;
+        if (currentSession.lessonsSeen == null) currentSession.lessonsSeen = new List<string>();
+        currentSession.lessonsSeen.Add(id); SaveSession();
+    }
 
     /// Something was just bought: new on the cookie book, and new in the next arrangement.
     public void NoteNew(string key)
