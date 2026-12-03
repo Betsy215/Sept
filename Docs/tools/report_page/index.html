@@ -83,7 +83,7 @@ img.zoomable{cursor:zoom-in}
 <div class="grid">
 <div class="who p1"><h3>You</h3>
 <p><b>Today:</b> your test of the App Store version (checklist in Current). <b>Chapter 3:</b> tick the menu items, the proportion drafts, style and colours.</p>
-<p>Release 2026.11.30 is live.</p>
+<p>Release 2026.11.30 is live. The next one is in MVP; say when you want a test build.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Next:</b> chapter 3 room and layout from your ticks and board settings; winter outfits: first learning from the past customer rounds, then drafts.</p>
@@ -95,50 +95,6 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qa1203skip">
-<p style="margin-top:0"><b>Q: On day 6 I left the game right after the ad started and came back; I see no way to skip without doing something on the ad. How does a player skip?</b> <small>3 December, from your test's data</small></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>A player skips only by tapping the ad's own Skip or ✕</b> (Unity shows it after a few seconds on most video ads). Leaving the app does not skip it. You are right: there is no other way.</li>
-<li><b>Your day 6 ad was not logged at all.</b> Your data: day 5 done 10:48, app left 10:52:16, back 10:52:20, day 6 started 11:05:42, and no ad event in between. When the app is left during an ad, Unity ends it as "failed" or not at all, and the game logs only "watched" or "skipped". So leaving never shows up as "skipped".</li>
-<li><b>So the US player's 11 "skipped" were real taps on Skip</b>, after the first seconds, and Unity counted all 13 ads.</li>
-<li><b>A gap to close:</b> the game does not log an ad that starts, fails or is cut off by leaving. I can add that (one event when the ad starts, one when it fails), so every ad is counted from our side.</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.skip1203.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="qa.skip1203.log"> <span>Log every ad start and failure</span></label></li></ul>
-</div>
-<div class="card" id="qa1203ads">
-<p style="margin-top:0"><b>Q: The US player watched so many ads, why is the income so low? Was "2 of 13 watched, 11 skipped" right?</b> <small>3 December, checked in the code and in Unity's numbers by country</small></p>
-<p><b>Yes, the count is right.</b> The game logs an ad when Unity says it ended: watched to the end, or skipped. This player has 13 of those (2 watched, 11 skipped), and Unity counted exactly 13 US ads on 2 December. A skipped ad still counts and pays.</p>
-<p><b>You are right that US ads paid about 1 cent before.</b> Unity's numbers per US day:</p>
-<table style="border-collapse:collapse;font-size:14px;margin:6px 0">
-<tr><th style="text-align:left;padding:2px 12px 2px 0">Day</th><th style="text-align:left;padding:2px 12px 2px 0">US ads</th><th style="text-align:left;padding:2px 12px 2px 0">Paid</th><th style="text-align:left;padding:2px 0">Per ad</th></tr>
-<tr><td>18 Nov</td><td>4</td><td>$0.060</td><td>1.5 cents</td></tr>
-<tr><td>22 Nov</td><td>7</td><td>$0.121</td><td>1.7 cents</td></tr>
-<tr><td>24 Nov</td><td>11</td><td>$0.203</td><td>1.8 cents</td></tr>
-<tr><td>29 Nov</td><td>3</td><td>$0.086</td><td>2.9 cents</td></tr>
-<tr><td><b>2 Dec</b></td><td><b>13</b></td><td><b>$0.014</b></td><td><b>0.1 cent</b></td></tr>
-</table>
-<p>From 12 November to 2 December: 56 US ads paid $0.72, about 1.3 cents each. So 2 December alone paid about a tenth of the usual price.</p>
-<p><b>What changed in the game: nothing that touches the price.</b> The players were on 2026.11.30 (the US player, 5062fd and ae4a90) and 2026.11.24 (d14f1e). In 2026.11.30 the between-days ad plays when a day starts from day 6 on (in 2026.11.24 from day 3), at most one every 45 seconds, never with Remove Ads. The tracking question (allow tracking), the ad network list and the ad code are the same as in 2026.11.24.</p>
-<p><b>Likely reasons, most likely first:</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>This player said no to tracking.</b> Without it, advertisers cannot target the ad and pay a fraction of the price. The game does not record the answer, so I cannot see it.</li>
-<li>Unity's revenue for the latest days is an estimate and is sometimes corrected later. I check 2 December again in two days.</li>
-<li>13 ads in 70 minutes to one person: some advertisers stop bidding after a few ads to the same person.</li>
-</ul>
-<p><b>Checked hour by hour (US ads, Unity):</b></p>
-<table style="border-collapse:collapse;font-size:14px;margin:6px 0">
-<tr><th style="text-align:left;padding:2px 12px 2px 0">Hour (UTC)</th><th style="text-align:left;padding:2px 12px 2px 0">Who</th><th style="text-align:left;padding:2px 12px 2px 0">Ads</th><th style="text-align:left;padding:2px 0">Per ad</th></tr>
-<tr><td>21 Nov 22h</td><td>a US player</td><td>5</td><td>0.14 cent</td></tr>
-<tr><td>22 Nov 04h</td><td>another US player</td><td>7</td><td>1.7 cents</td></tr>
-<tr><td>24 Nov 18-20h</td><td>your phone</td><td>11</td><td>1.1-3.2 cents</td></tr>
-<tr><td>29 Nov 18-19h</td><td>your phone</td><td>3</td><td>2.4-3.8 cents</td></tr>
-<tr><td>2 Dec 17h</td><td>the US player (a40c24)</td><td>9</td><td>0.12 cent</td></tr>
-<tr><td>2 Dec 18h</td><td>the same player</td><td>4</td><td>0.07 cent</td></tr>
-</table>
-<p><b>What it shows:</b> the price was low from that player's very first ad, so it is not "too many ads". The price depends on the player, not on our game: some US players pay 1.7 cents an ad, others 0.1 cent from their first ad on. The most likely difference is the player's device, above all saying no to tracking, which leaves advertisers nothing to bid on. Your test today, with "Ask App Not to Track", tells us for sure: if your ads now pay about 0.1 cent, that is it.</p>
-<p><b>Idea:</b> record the tracking answer with the ads start (one analytics field), so we can see how many players say no.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.ads1203.seen"> <span>Seen, remove this</span></label></li><li><label><input type="checkbox" data-id="qa.ads1203.att"> <span>Record the tracking answer</span></label></li><li><label><input type="checkbox" data-id="qa.ads1203.ideas"> <span>Show me rewarded-ad ideas</span></label></li></ul>
-</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
@@ -155,17 +111,6 @@ img.zoomable{cursor:zoom-in}
 <li>Kitchen decorations and NEW labels; Daily Treats on the start menu.</li>
 </ol>
 <ul class="checks"><li><label><input type="checkbox" data-id="cur.test1203.ads"> <span>Ads: something wrong</span></label></li><li><label><input type="checkbox" data-id="cur.test1203.ch2d1"> <span>Chapter 2 day 1: something wrong</span></label></li><li><label><input type="checkbox" data-id="cur.test1203.kitchen"> <span>Kitchen red after reopening</span></label></li><li><label><input type="checkbox" data-id="cur.test1203.tut"> <span>Tutorial: something wrong</span></label></li><li><label><input type="checkbox" data-id="cur.test1203.other"> <span>Something else (tell me in chat)</span></label></li><li><label><input type="checkbox" data-id="cur.test1203.done"> <span>Finished testing</span></label></li></ul>
-</div>
-<div class="card" id="main1203">
-<p style="margin-top:0"><b>Done on main today, waiting for the next build</b> <small>3 December. Not in the App Store version you are testing.</small></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Smaller tips:</b> every tip is half (5 % instead of 10 %), once.</li>
-<li><b>Day 3 handle lesson:</b> before the first customer (after the candy gift) the table handle glows, the note says "You can move the handle anytime" and a hand slides it up and down; the kitchen opens by itself, its handle glows and slides the same way (no note); back to the table. Shown once per game. Built as a small one-time-lesson system, so later lessons are one line each.</li>
-<li><b>Every replay shows the between-days ad:</b> Restart, Try again, and a replay of an earlier day from the map. Still never with Remove Ads, at most one every 45 s.</li>
-<li><b>Prices:</b> Juice 110 → 210, Yoga 220 → 320, Grandma 380 → 580; kitchen items +100: oven 500 → 600, kitchen decorations 550 / 650 / 750 / 350. Card, popup and buy button all match.</li>
-</ul>
-<p><b>To know:</b> the coffee plate (380), the bigger coffee machine (650) and the ice cream flavours (900) are table upgrades, not kitchen ones, so I left them as they are.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.main1203.good"> <span><strong>All good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.main1203.table"> <span><strong>Raise the table upgrades +100 too</strong></span></label></li><li><label><input type="checkbox" data-id="cur.main1203.build"> <span><strong>Make a test build</strong></span></label></li></ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
@@ -193,29 +138,6 @@ img.zoomable{cursor:zoom-in}
 <p><b>Circled:</b> Boy 1, a brown speck from the coat's toggle right under the jaw. Kid 1, a white speck in the hair end (it is in her everyday sprite too); Kid 2, a bit of strap and hood lining under the hair end. All small; I clean them once you say the sprite is right.</p>
 <p><b>Chef and Yoga:</b> ChatGPT's picture limit ran out; it opens again tomorrow (3 December) at 5:59 PM.</p>
 <ul class="checks"><li><label><input type="checkbox" data-id="cur.win1202.boy"> <span><strong>Boy</strong> is right</span></label></li><li><label><input type="checkbox" data-id="cur.win1202.kid"> <span><strong>Kid</strong> is right</span></label></li><li><label><input type="checkbox" data-id="cur.win1202.businessman"> <span><strong>Businessman</strong> is right</span></label></li><li><label><input type="checkbox" data-id="cur.win1202.change"> <span>Change something (tell me which)</span></label></li></ul>
-</div>
-<div class="card" id="win1201">
-<p style="margin-top:0"><b>Winter outfits: what I learned from the past rounds, and the plan.</b> <small>1 December. Your designs from 27 November stay ("winter outfit looks good"). The cut set from 26 November needs a rebuild.</small></p>
-<p><b>What went wrong before</b> (everyday 10-13 Nov, beach 28-30 Nov, about 8 rounds):</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li>Faces changed whenever an AI redrew a head.</li>
-<li>Happy sprites reused the waiting body, so gestures were lost.</li>
-<li>Most rounds went into hand-patched joins at the neck, jaw, hair and hat brims, not into the designs.</li>
-<li>Approved sprites were touched again in later passes.</li>
-</ul>
-<p><b>Same problem in today's winter cut</b>, circled: five happy sprites lost their gesture (Boy, Kid, Businessman, Chef, Yoga).</p>
-<figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Girl.jpg" alt="Girl: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Girl</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Boy.jpg" alt="Boy: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Boy</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Kid.jpg" alt="Kid: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Kid</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Grandma.jpg" alt="Grandma: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Grandma</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Businessman.jpg" alt="Businessman: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Businessman</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Chef.jpg" alt="Chef: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Chef</figcaption></figure><figure class="big" style="margin:6px 0;max-width:760px"><img src="win1201/Yoga.jpg" alt="Yoga: everyday waiting and happy next to the winter waiting and happy cut on 26 November" style="max-height:none;height:auto;width:100%"><figcaption>Yoga</figcaption></figure>
-<p><b>The plan:</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>One person and one mood at a time.</b> Gemini edits the current everyday sprite and changes only the clothes; for a happy sprite it starts from the everyday happy one.</li>
-<li><b>Original face kept.</b> The original head is laid back on top and checked: 0 face pixels changed.</li>
-<li><b>No patching.</b> A patchy area goes back to Gemini instead of being patched by hand.</li>
-<li><b>No hats in the base set.</b> Scarves and collars hide the neck join; hats only as extras later.</li>
-<li><b>How I show them:</b> one large card per person: everyday and winter, waiting and happy, plus chapter 3 in the game (one customer, centred). Anything I see is circled first.</li>
-<li><b>Approved means frozen.</b> Ticks per person; an approved sprite is never touched again.</li>
-</ul>
-<p><b>First:</b> Boy happy as a pilot, to test the process before the other thirteen sprites.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1201.plan"> <span><strong>Plan is right</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1201.hats"> <span><strong>Add hats or earmuffs</strong> as extras later</span></label></li></ul>
 </div>
 <div class="card" id="c3menu">
 <p style="margin-top:0"><b>Chapter 3 menu: the same every day.</b> <small>1 December. Milk and cookies are yours; the rest are my ideas for a snowy cabin at Christmas. Each one plays differently: pour, bake, top, cut.</small></p>
@@ -356,7 +278,13 @@ draw();
 </div>
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
-<p>Release 2026.11.30 is in review; its contents are in the manual. Next build: the chapter 2 kitchen fix and whatever your TestFlight notes bring.</p>
+<p><b>Next release</b> (on main, approved 3 December, no build yet):</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li>Smaller tips: every tip is half.</li>
+<li>Day 3 lesson: the table and kitchen handles can be moved anytime.</li>
+<li>Every replay shows the between-days ad.</li>
+<li>Prices: Juice 210, Yoga 320, Grandma 580, oven 600, kitchen decorations 550 / 650 / 750 / 350.</li>
+</ul>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
 <p>Nothing here; earlier ideas are kept in the project's to-do list.</p>
