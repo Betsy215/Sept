@@ -11,7 +11,7 @@ nine-card shop, a far smaller save and a Shop that led straight to the next day.
   pays per scoop (`AwardItemPointsValue(food, scoops)`).
 - Tip, when an order is completed: `item points × seconds left × timeBonusMultiplier / 100 × customer tip
   multiplier`, rounded to the nearest whole dollar when earned (`Money.Whole`, a half goes up; it was cents until
-  26 November 2026); `timeBonusMultiplier` is 10 in the scene.
+  26 November 2026); `timeBonusMultiplier` is 5 in the scene (10 until 3 December 2026; the owner halved tips: "too much coin").
 - The wallet (`SessionData.totalScore`) is paid per order, not per item: on completion `Whole(items × payFactor) +
   Whole(tip × payFactor)`, on expiry `Whole(items served × payFactor)`, through `SessionManager.AddScoreImmediately`.
   `payFactor` is 0.5 on a replayed day (`LevelManager.ReplayPayFactor`), so the sale and the tip are each rounded to

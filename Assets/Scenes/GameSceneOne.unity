@@ -4914,7 +4914,7 @@ MonoBehaviour:
   levelManager: {fileID: 905501929}
   starProgressBar: {fileID: 1383608619}
   pointsPerItem: 0
-  timeBonusMultiplier: 10
+  timeBonusMultiplier: 5
   itemPoints:
   - itemType: Coffee
     points: 10

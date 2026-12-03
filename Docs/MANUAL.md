@@ -163,7 +163,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   level by flowers left: Perfect (green tag, the cha-ching), Nice (yellow), Just OK (grey) (`OrderSystem.ServedLevel`,
   sounds in `Resources/Audio/Orders`). Haptics on serve (`Haptics.cs`).
 - **Money:** sale price per item (ScoreManager points table; Mechanisms has the list) plus a tip of price x seconds
-  left x 10 % x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); a star bonus
+  left x 5 % (was 10 % until 3 December 2026: "too much coin") x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); a star bonus
   of 10 / 30 / 60 for 1 / 2 / 3 stars, paid up to the day's best (a better replay pays the difference; `LevelManager.StarBonus`). `SessionManager` holds the wallet; the hen board (`MoneyFlipClock`) counts it.
 - **Stars:** from customers served whole, not money (`StarRule`, owner 14 November 2026): 3 = every customer, 2 = 80 %
   (`TwoStarPercent`, rounded to whole customers), 1 = more than half. The hen shows the projected end of the day.
