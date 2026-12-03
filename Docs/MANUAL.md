@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 24 November 2026: the whole manual was refreshed against the code, the git log and the memory notes (sections 1 and 2 earlier the same day, sections 3 to 11 in the evening).
+Last updated 2 December 2026 (sections 1 and 10: release 2026.11.30 live, chapter 3 state). The whole manual was refreshed against the code on 24 November 2026.
 
 **Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
 the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
@@ -24,12 +24,12 @@ the October notes moved to `Docs/history/`.
 | Owner | Betsy (GitHub Betsy215, developer name BetzzzGame). Use they/them unless told otherwise |
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Repo | https://github.com/Betsy215/Sept (**public**: never commit keys, issuer ids or tokens), branch `main` |
-| Live | **2026.11.24 (build 1)**, live since 25 November 2026 (approved overnight, released by itself; the store header E3 was set again by hand that day: it does not carry over). Before it: 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, with the 15 Stars purchase), 26.11.21 (28, with Remove Ads US$1.99), 26.11.13 (24) |
-| In review | **2026.11.30 (build 4)**, submitted 1 December 2026, 10:54 PST (build 3 was submitted 30 November 22:06 and pulled back 1 December: the preview video had failed Apple's processing; build 4 adds the chapter 2 kitchen and Coconut fixes), automatic release after approval. What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." New in it: kitchen decorations sold for coins, beach outfits in chapter 2, the Day 0 tutorial with the Welcome board, tip note on the receipt and flowers note, red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon; screenshots `Store/screenshots/final_r35` (taped-note captions), Header E3 is set on this version (1 of 1 header asset, checked 1 December); check it on the go-live day. Preview `Store/video/FoodTruckCafe_preview_r36.mp4` (real night view). |
-| On main, in no build yet (26 November 2026) | Day 9 gift card without text; menu stickers in Delius with bigger prices; waffle machine 6 s; Kid orders like Girl and Boy, Chef the day's maximum; no notification prompt. The owner has not asked for a test build yet |
+| Live | **2026.11.30 (build 4)**, live since 2 December 2026 (auto release after approval; header E3 checked on the live version that day: "1 of 1 Header Asset"). What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." In it: kitchen decorations for coins, beach outfits in chapter 2, the Day 0 tutorial (Welcome board, tip note, flowers note), red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon, chapter 2 kitchen Home fallback and the Coconut drag-rule fix. Store set `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`. Before it: 2026.11.24 (1), 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, 15 Stars purchase), 26.11.21 (28, Remove Ads US$1.99), 26.11.13 (24) |
+| In review | nothing (2 December 2026) |
+| On main, in no build yet | nothing in code since build 4 (`d15c85d3`, 1 December 2026); later commits are report pages and docs only |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
 | Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it. No submission, release or store-text change without the owner's yes each time |
-| Next | The C chapter (chapter 3): art brainstorm since 24 November 2026 (indoor cabin cafe; winter and desert ideas; candy-pink corduroy cloth). Drafts in `Desktop/Sept/Store/cchapter_2026-11-24c`, shown in the report's Current section |
+| Next | **Chapter 3** (winter cabin cafe, the owner's focus): room art, layout and proportions, fixed menu, the new seated-customer play mode and winter outfits are all at the draft stage in the report's Chapter 3 section; nothing is built in code (`Chapter.Count` = 2, `Resources/Chapter3` holds only cloth_back.png). See section 10 |
 | Unity Ads | Dashboard project 568be95c, game id 6074412, placements `Interstitial_iOS` and `Rewarded_iOS`; TestFlight builds show test ads (sandbox receipt check) |
 
 ## 2. The owner's rules
@@ -292,17 +292,27 @@ owner's yes each time.
 See the report's Next and MVP and `Docs/TODO.md`. On 24 November 2026: 2026.11.24 (build 1) is in review and goes
 live by itself; the MVP list for the next release is empty.
 
-**C chapter (chapter 3).** The owner's main focus since 24 November 2026, at the art brainstorm stage: an indoor
-winter cabin cafe (shop page: the cabin big in front with the truck parked behind; game scene: the inside of a real
-cabin that reads like a dessert shop, a big window with winter outside, customers seated facing the viewer behind
-table cloths, the serving table a little smaller; candy-pink and white gingham cloth with the front drop). Winter is a
-must. Drafts and briefs: `Desktop/Sept/Store/cchapter_2026-11-24c` (`prompts.md`; earlier rounds in
-`cchapter_2026-11-21`, `-23`, `-24`, `-24b`); the owner's picks are ticks in the report's Current; detail and
-measurements in the memory note `cchapter-indoor-cafe`. **Nothing is built in code yet:** `Chapter.DaysPerChapter`
-holds two chapters and `Chapter.Count` is 2, there is no `Resources/Chapter3` and no level data for it. Building it
-means a third `DaysPerChapter` entry, its Level assets in `allLevels`, `Resources/Chapter3` art, a map page, and
-keeping it hidden behind `Chapter.Count` until release (plan, dates and the secret Day of the Dead chapter:
-`Docs/chapter3-and-secret-plan.md`; target mid-December 2026).
+**Chapter 3 (winter cabin cafe), state on 2 December 2026.** The owner's main focus. Everything is a draft in the
+report's Chapter 3 section with ticks; nothing is in code (`Chapter.DaysPerChapter` = {12, 16}, `Chapter.Count` = 2,
+`Resources/Chapter3` has only cloth_back.png). Decided so far (owner):
+- **Play mode:** a special chapter. One customer at a time orders, standing in the MIDDLE of the serve table (single
+  slot like the tutorial: full size, big bubble; 1.25 units lower than chapter 2 because the table is shorter, same cut
+  at the cloth). If a cafe table is free the customer sits there to eat and drink, then re-orders once or twice; with
+  no free table they leave right after ordering.
+- **Fixed menu every day:** milk and cookies (owner); my suggestions in the report (hot cocoa, yule log roll cake,
+  cinnamon rolls, cider, candy canes), ticks `cur.c3menu.*`. Milk uses the artist's unused carton and bottle.
+- **Room:** C3a, in the style of the report's `rev25/shop_17.jpg` and `c3_in_a/b.jpg` ("perfect"): window lined up
+  with the cubby top and bottom, no curtains or pole, whole glass, see-through cubby (no backboard), C2's braided mat
+  made bigger by ADDING rings (Gemini), serve table cloth P5b pink gingham (`Store/cchapter_2026-12-01_cabin/cloth_pinks`:
+  cloth_B, cloth_front_B, cloth_back_B). Colour designs h1-h5 and proportion drafts p1-p6 wait on ticks.
+- **Layout:** table sets at about 80 % (owner); the report's layout board (sliders, draggable sets) saves to the db doc
+  `layout/c3`; builders `Store/cchapter_2026-12-01_cabin/layout/build_board.py` and `proportions.py`.
+- **Winter outfits:** designs approved 27 November; the cut set needs a rebuild (happy gestures were lost). Process
+  and lessons: `Store/characters/winter_playbook.md` (read it before any customer sprite work).
+Building it in code means a third `DaysPerChapter` entry, its Level assets in `allLevels`, `Resources/Chapter3` art, a
+map page, the single-slot centred layout, the seating/re-order mechanic, the fixed menu, and keeping it hidden behind
+`Chapter.Count` until release (plan and the secret Day of the Dead chapter: `Docs/chapter3-and-secret-plan.md`;
+target mid-December 2026). Detail and paths: memory note `cchapter-indoor-cafe`.
 
 ## 11. Keeping this manual current
 

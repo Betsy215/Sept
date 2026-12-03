@@ -1,0 +1,4 @@
+var sb = new System.Text.StringBuilder(); var cam = Camera.main; sb.Append("cam y " + cam.transform.position.y + " size " + cam.orthographicSize + " aspect " + cam.aspect + "; ");
+var tl = UnityEngine.Object.FindObjectOfType<TableLayer>(); sb.Append("clothTop " + tl.tableClothSprite.bounds.max.y.ToString("F3") + "; ");
+var spots = GameObject.Find("CustomerSpots"); if (spots != null) foreach (Transform s in spots.transform) { sb.Append(s.name + " " + s.position + " kids " + s.childCount + "; "); foreach (Transform c in s) { var b = new Bounds(c.position, Vector3.zero); foreach (var r in c.GetComponentsInChildren<SpriteRenderer>()) if (r.enabled) b.Encapsulate(r.bounds); sb.Append(c.name + " scale " + c.localScale.x.ToString("F2") + " top " + b.max.y.ToString("F2") + " bot " + b.min.y.ToString("F2") + "; "); } }
+return sb.ToString();
