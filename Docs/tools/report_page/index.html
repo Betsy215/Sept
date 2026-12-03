@@ -87,7 +87,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Next:</b> chapter 3 room and layout from your ticks and board settings; winter outfits: first learning from the past customer rounds, then drafts.</p>
-<p><b>Next check:</b> chapter 2 day 1 on 2026.11.30 (a player restarted it nine times). <b>Watching:</b> how players do on 2026.11.30 (new tutorial) over the next days. <b>Waiting on your ticks:</b> the game review (Current), winter sprites and the chapter 3 cards.</p>
+<p><b>Next check:</b> chapter 2 day 1 on 2026.11.30 (a player restarted it nine times). <b>Watching:</b> how players do on 2026.11.30 (new tutorial) over the next days. <b>Waiting on your ticks:</b> too much coin (Current), winter sprites and the chapter 3 cards.</p>
 </div>
 </div>
 </div>
@@ -121,28 +121,26 @@ img.zoomable{cursor:zoom-in}
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
-<div class="card" id="rev1202">
-<p style="margin-top:0"><b>Game review, 2 December: code, play test, balance, art.</b> <small>On the live 2026.11.30. Full notes: Docs/review-2026-12-02-code.md and -playtest.md. Nothing changed in the game.</small></p>
-<p><b>Code:</b> no serious bug (no lost money, stars or progress, no stuck screen); the game compiles. Worth fixing:</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>C1</b> after an app restart the kitchen can put the choux tray and the mixer on top of each other: both red, Ready grey until you drag one away (live; found by reading the code, not seen in play yet).</li>
-<li><b>C2</b> on iPad the mixer fits no cabinet, so it is always red there.</li>
-<li><b>C3</b> a Coconut switched off in the menu and back on can land under the ice cream station.</li>
-<li>Small: chapter 2's tutorial is never logged as finished; every day 1 board still says "Soft opening".</li>
-</ul>
-<p><b>Play test:</b> a fresh game through all of chapter 1 and chapter 2 (fast player) and chapter 1 (slower player). No errors.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:0 0 620px;max-width:100%"><img src="rev1202/stars_ch1.jpg" alt="Chapter 1 stars per day: the fast player gets 3 every day, the slower player 2, 2, 2, then 1, and 0 on days 7 and 8" style="max-height:none;height:auto;width:100%"><figcaption>stars per day, chapter 1</figcaption></figure></div>
-<p><b>Balance:</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>B1 Days 2 to 4 get hard fast.</b> Patience drops from 11-14 s (day 1) to 7 s (day 2) while orders grow to 2, then 3-4 items by day 4. The slower player falls to 1 star on day 4 and 0 on days 7-8. Real players also leave on day 1-2. Idea: day 2 patience 9-10 s, day 3 8 s, or at most 3 items until day 6.</li>
-<li><b>B2 Coins have nothing to buy in chapter 2.</b> The fast player owned every card by chapter 2 day 2, then the wallet grew from $6,981 to $45,162. Idea: chapter 2 cards (beach decorations, upgrades).</li>
-<li><b>B3 Stars pile up:</b> after Yoga, the kitchen helper and the night light (by day 11) nothing else could be bought; 47 stars left unspent.</li>
-</ul>
-<p><b>Art:</b></p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><figure style="margin:0;flex:0 0 300px;max-width:100%"><img src="rev1202/p08.jpg" alt="Shop header reads Earned: $ 535 after day 1, which is the wallet" style="max-height:none;height:auto;width:100%"><figcaption>A1 "Earned" is the wallet, not today</figcaption></figure><figure style="margin:0;flex:0 0 300px;max-width:100%"><img src="rev1202/p11.jpg" alt="Kitchen arranging: the Ready button sits over the egg basket" style="max-height:none;height:auto;width:100%"><figcaption>A2 Ready covers the eggs</figcaption></figure><figure style="margin:0;flex:0 0 220px;max-width:100%"><img src="rev1202/p18.jpg" alt="Shop at the end of chapter 1 with only five cards left and a lot of empty space" style="max-height:none;height:auto;width:100%"><figcaption>A3 the shop empties out</figcaption></figure></div>
-<p>Everything else looked clean: tutorial notes, maps, gift cards, menu book, chapter 2 tutorial, iPad.</p>
-<p><b>My picks:</b> C1 and B1 first (they touch every new player), then B2.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.rev1202.c1"> <span><strong>Fix C1</strong> kitchen overlap</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.c2"> <span><strong>Fix C2</strong> iPad mixer</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.c3"> <span><strong>Fix C3</strong> Coconut under the station</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.small"> <span><strong>Fix the small ones</strong> (log, Soft opening label)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b1"> <span><strong>B1</strong> make days 2-4 gentler (I show numbers first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b2"> <span><strong>B2</strong> chapter 2 shop cards (ideas first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.b3"> <span><strong>B3</strong> more to spend stars on (ideas first)</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.a1"> <span><strong>A1</strong> show today's earnings instead of the wallet</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.a2"> <span><strong>A2</strong> move Ready off the eggs</span></label></li><li><label><input type="checkbox" data-id="cur.rev1202.seen"> <span>Seen, remove this</span></label></li></ul>
+<div class="card" id="coins1203">
+<p style="margin-top:0"><b>Too much coin: the numbers, and four ways to fix it.</b> <small>3 December. From the 2 December play test and the US player of 2 December.</small></p>
+<table style="border-collapse:collapse;font-size:14px;margin:6px 0">
+<tr><td style="padding:2px 14px 2px 0">Everything in the shop (20 coin cards)</td><td><b>$11,890</b></td></tr>
+<tr><td style="padding:2px 14px 2px 0">Slower player, all of chapter 1</td><td>$7,739 earned: about two thirds of the shop</td></tr>
+<tr><td style="padding:2px 14px 2px 0">Good player, all of chapter 1</td><td>$14,902: more than the whole shop</td></tr>
+<tr><td style="padding:2px 14px 2px 0">Good player, chapter 2</td><td>$42,350 more, with nothing left to buy (about $2,800 a day)</td></tr>
+<tr><td style="padding:2px 14px 2px 0">Where the money comes from</td><td>half sales, half tips ($27,865 / $27,857), star bonus 3 %</td></tr>
+</table>
+<p>The real US player of 2 December bought every card by chapter 2 day 2, then put the rest into 10 candy jars and 10 star packs.</p>
+<p><b>So chapter 1 is about right for a normal player; the surplus starts with a good player late in chapter 1 and is huge in chapter 2.</b></p>
+<p><b>Ways to fix it:</b></p>
+<ol style="margin:4px 0 6px 20px;padding:0">
+<li><b>Chapter 2 cards of its own</b>, priced for chapter 2's income: beach decorations for the truck and the kitchen, a sun umbrella, new staff, $1,500 to $4,000 each (about 6-8 cards = $15,000-20,000).</li>
+<li><b>Upgrades with levels</b> that can be bought again and again, getting dearer: faster oven, longer patience, bigger tips. A sink that never runs out.</li>
+<li><b>Smaller tips</b>: tips are half of all money; halving the tip rate takes about a quarter off every day's income (hurts the slower player too).</li>
+<li><b>Chapter 3 shop ready to take it</b>: the winter cabin's decorations and the cafe tables could cost coins, so chapter 2 savings carry over.</li>
+</ol>
+<p><b>My pick: 1 + 2.</b> Chapter 1 stays as it is (a normal player spends it all there), chapter 2 gets things worth saving for, and upgrade levels catch the very good players. Next step after your pick: a list of cards and prices for you to tick.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.coins.ch2cards"> <span><strong>1</strong> chapter 2 cards</span></label></li><li><label><input type="checkbox" data-id="cur.coins.levels"> <span><strong>2</strong> upgrades with levels</span></label></li><li><label><input type="checkbox" data-id="cur.coins.tips"> <span><strong>3</strong> smaller tips</span></label></li><li><label><input type="checkbox" data-id="cur.coins.ch3"> <span><strong>4</strong> chapter 3 shop</span></label></li><li><label><input type="checkbox" data-id="cur.coins.other"> <span>Something else (tell me)</span></label></li></ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->

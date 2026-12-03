@@ -1,3 +1,5 @@
+**Owner, 3 Dec 2026:** reviewed: "all those are fine"; nothing here is to be fixed unless the owner asks again.
+
 # Code review, 2 December 2026
 
 A read-only review of `main` at `96993e4a`, the day 2026.11.30 (build 4) went live. It covers the ~250 commits since

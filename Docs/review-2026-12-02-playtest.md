@@ -7,6 +7,8 @@ it was written from its saved data: `Store/review_2026-12-02/fast_table.md`, `no
 - **fast** (step 0.2 s, kitchen trip 2 s, coffee pre-brewed): near-perfect play, chapter 1 all 12 days + chapter 2 all 16.
 - **normal** (step 0.8 s, kitchen trip 5 s): a slower player, chapter 1 only (12 days).
 
+**Owner, 3 Dec 2026:** reviewed all findings: "all those are fine", nothing to fix, except **too much coin** (B2), which stays on the report (card coins1203) to be worked on.
+
 ## Errors
 No game exception or error in either run. The console only had the editor's network certificate warnings (Curl error
 60) and one MCP bridge websocket message, both editor-side. Fast run, chapter 2 day 4: 5 customers, 1 served, 0 stars
