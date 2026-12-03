@@ -78,7 +78,7 @@ also sets the time scale to 1.
   (`guiding`, `freezeTimer`, `CustomerManager.HoldArrivals`) for "Faster you serve, more tips you earn!" (3.5 s, no tap, since the owner's TestFlight note of 29 November 2026); then
   the director is gone, so
   customers 6-9 are a normal day 1 (11 s patience, `CustomerManager.SoftOpening`). `TutorialDirector.DemoRunning`
-  (any Day 0 demo, chapter 1's and chapter 2's: night, the light, no clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
+  (any Day 0 demo, chapter 1's and chapter 2's: no day clock, no dayStarted), `SoftDayRunning`, `Guiding` (any tutorial that
   still steers the taps: kitchen swipe, pull handle, kitchen arranging wait).
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
