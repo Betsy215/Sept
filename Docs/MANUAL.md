@@ -309,6 +309,9 @@ report's Chapter 3 section with ticks; nothing is in code (`Chapter.DaysPerChapt
   `layout/c3`; builders `Store/cchapter_2026-12-01_cabin/layout/build_board.py` and `proportions.py`.
 - **Winter outfits:** designs approved 27 November; the cut set needs a rebuild (happy gestures were lost). Process
   and lessons: `Store/characters/winter_playbook.md` (read it before any customer sprite work).
+- **Shop:** chapter 3 gets its own things to buy so the chapter 2 savings have a use (owner ticked "Keep coins as now",
+  4 December 2026, after the balance re-test: tips stay halved; a fast player still owns every card by chapter 2 day 2
+  and ends chapter 2 with about $30,000; `Docs/review-2026-12-02-playtest.md` B2).
 Building it in code means a third `DaysPerChapter` entry, its Level assets in `allLevels`, `Resources/Chapter3` art, a
 map page, the single-slot centred layout, the seating/re-order mechanic, the fixed menu, and keeping it hidden behind
 `Chapter.Count` until release (plan and the secret Day of the Dead chapter: `Docs/chapter3-and-secret-plan.md`;
