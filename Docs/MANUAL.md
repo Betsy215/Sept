@@ -168,7 +168,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
 - **Stars:** from customers served whole, not money (`StarRule`, owner 14 November 2026): 3 = every customer, 2 = 80 %
   (`TwoStarPercent`, rounded to whole customers), 1 = more than half. The hen shows the projected end of the day.
   `LevelData.starThreshold1..3` are no longer read. Stars are also a currency: earned stars + bought (15 Stars, US$0.99)
-  + granted (day 9) + bought with coins (1 star for 999) - spent (`SessionManager.StarsAvailable`).
+  + granted (day 9) + bought with coins (1 star for 2000; was 999 until 4 December 2026) - spent (`SessionManager.StarsAvailable`).
 - **Table:** cloth with a front drop into the bottom safe area (`TableLayer.UpdateClothFront`, `Resources/Table/cloth_front`,
   `Chapter2/cloth_front`; made by `Docs/tools/cloth_front.py`). The back band holds the fixed things aligned on one line
   (`TableBackRowAlign`): the pull handle to the kitchen (`PullHandle`, switch `KitchenButtonOverTable.Handle`; movable up

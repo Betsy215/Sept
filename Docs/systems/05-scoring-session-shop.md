@@ -81,7 +81,7 @@ change. Fields, by group:
 - Cards are `ShopItemController`s (`itemName`, `price`, `itemType` Food / Character / Upgrade / Decor,
   `upgradeFoodType`). Scene cards are `ShopItemPrefab` instances; `ShopManager.Start` also builds runtime cards by
   cloning the Candies card: Remove Ads, 15 Stars, the star cards (yoga lady, Chef and Dining table locked, Kitchen
-  upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 999).
+  upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 2000, was 999 until 4 December 2026).
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
   Stars (paid with `BuyWithStars`); everything else → Coins. The $ tab shows only while the App Store offers a
   product (`DollarTabOffered`).

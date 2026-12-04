@@ -65,7 +65,7 @@ public class ShopManager : MonoBehaviour
         EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "Coming soon", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // locked for now (owner, 20 November 2026)
         EnsureKitchenUpgradeCard();   // 15 stars: the kitchen cooks faster (owner, 19 November 2026)
         EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
-        EnsureCoinStarCard();    // one star for 999 coins (owner, 19 November 2026)
+        EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
@@ -1168,7 +1168,7 @@ public class ShopManager : MonoBehaviour
     // --- A star for coins (owner, 19 November 2026: "player can buy 1 star in shop using 1000 coin", then "actually, use
     // 999 coin"): a card on the coins tab, cloned like the others, bought as often as the coins allow. ---------------
     public const string CoinStarCardName = "CoinStar";   // not "Star...": names that start so belong to the star tab
-    public const int CoinStarPrice = 999;
+    public const int CoinStarPrice = 2000;   // owner, 4 December 2026: "change star price from 999 to 2000"
 
     private void EnsureCoinStarCard()
     {
