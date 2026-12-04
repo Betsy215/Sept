@@ -41,6 +41,12 @@ stopped; most likely a driver fault, not verified.
   then only gathered money: $6,981 → $45,162 by chapter 2 day 16 with only the 999 star pack and candies to buy. The
   slower player had bought nearly everything by the end of chapter 1 too (Cookies last). Ideas: chapter 2 cards
   (beach decorations, upgrades) or a higher chapter 2 price tier.
+  **Re-test 3 Dec 2026** (tips halved, `timeBonusMultiplier` 10 → 5; shop prices +100/+200, total $12,790; same
+  driver settings, data in `Store/review_2026-12-03/`): fast player chapter 1 $14,902 → $9,781, chapter 2 $42,350 →
+  $33,619, spare coins at the end of chapter 1 $5,412 → $1,441, end of chapter 2 $45,162 → $30,310; normal player
+  chapter 1 $7,739 → $5,870, owns every card by chapter 2 day 6, $17,718 spare at the end of chapter 2. Tips are now
+  20-33 % of the money (were 32-50 %). The fast player still owns everything by chapter 2 day 2, so chapter 2's idle
+  savings remain; recommendation on the report (card bal1203): keep tips, give chapter 3 things to buy.
 - **B3 Stars pile up.** 3 stars a day for a good player; after Yoga (15), Kitchen helper (15) and Night Light (3) by
   day 11 nothing else could be bought in this run (Table and Chef helpers stayed locked); 47 stars unspent at the end.
 - **B4 Perfect play stays 3 stars almost everywhere**, so the stars measure the slower player only: the ramp in B1 is
