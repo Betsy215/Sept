@@ -63,6 +63,21 @@ The page's markup: `<div class="card">`, `<figure><img ...><figcaption>`, `<ul c
 type="checkbox" data-id="..."> Label</label></li></ul>`. The page script saves ticks itself (it declares
 `{db:{}, user:{}}`).
 
+## Feedback boxes instead of "change" ticks (owner, 5 December 2026)
+
+Owner: "for change option, remove the checkbox, give a input area for my input, i will directly put my feedback there,
+and have a submit button next to the input." So:
+
+- Any option that asks the owner to tell me something ("Change something", "Change the words", "Other times", "tell me
+  which", "tell me in chat") is NEVER a checkbox. It is a feedback box:
+  `<li class="fb"><span class="fblab">Change something:</span><div class="fbrow"><textarea data-fb="cur.topic1205.change"
+  rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.topic1205.change">Submit</button>
+  </div><span class="fbsaved" data-fbsaved="cur.topic1205.change"></span></li>` inside the card's `ul.checks`.
+- Submit saves the text into `ticks/state` under the box's id (a string, not true/false) with `<id>@` = the time; the
+  page shows "sent <time>" and refills the box on the next load. Choices (pick 1, 2, 3, Good, Seen) stay checkboxes.
+- Every session: `db_get ticks/state` and look for string values as well as ticks; act on the text like a chat message
+  from the owner (quote it in the commit and memory), then answer on the card.
+
 ## Publishing
 
 - **The tick script saves only what was clicked** (4 December 2026): it re-reads `ticks/state` and writes the clicked ids on top. Before that it saved its whole in-memory copy, so a page left open undid any `db_write` I made after it loaded (the Q&A clear reset came back). After a `db_write`, read the doc again at the next session to confirm it held.

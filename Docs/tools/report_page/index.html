@@ -56,6 +56,14 @@ code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--sk
 .checks label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}
 .checks input{accent-color:var(--pink);width:18px;height:18px;margin:2px 0 0;flex:none}
 .checks b{display:inline-block;width:22px;color:var(--pink)}
+.checks li.fb{display:block;margin:6px 0}
+.fblab{display:block;font-size:15px;margin:0 0 3px 27px}
+.fbrow{display:flex;gap:8px;align-items:stretch;margin-left:27px}
+.fbrow textarea{flex:1;min-height:44px;font:15px/1.4 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 9px;resize:vertical}
+.fbrow textarea:focus{outline:none;border-color:var(--pink)}
+.fbrow button{font:700 14px Nunito,system-ui,sans-serif;color:#fff;background:var(--pink);border:0;border-radius:10px;padding:0 16px;cursor:pointer}
+.fbrow button:disabled{opacity:.5;cursor:default}
+.fbsaved{display:block;margin:2px 0 0 27px;font-size:13px;color:var(--soft)}
 #saved{margin-left:auto;align-self:center;font-size:13px;color:var(--soft)}
 h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 #ch3-sec img{height:auto!important;width:auto!important;max-height:300px!important;max-width:100%!important;cursor:zoom-in}
@@ -75,19 +83,19 @@ img.zoomable{cursor:zoom-in}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">29 November. 2026.11.24 is live on the App Store; test build 2026.11.29 (3) is on TestFlight.</p>
+<p class="sub">5 December. 2026.11.30 is live on the App Store; TestFlight 2026.12.03 (1). On main, not in a build yet: the items in MVP.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#ch3"><b>4</b>Chapter 3</a><a href="#mvp"><b>5</b>MVP</a><a href="#backlog"><b>6</b>Backlog</a><a href="#analysis"><b>7</b>Analysis</a><a href="#marketing"><b>8</b>Marketing</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><span id="saved"></span></nav>
 
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Today:</b> your test of the App Store version (checklist in Current). <b>Chapter 3:</b> tick the menu items, the proportion drafts, style and colours.</p>
-<p>Release 2026.11.30 is live. <b>TestFlight 2026.12.03 (1)</b> is ready: smaller tips, the day 3 handle lesson, an ad on every replay, new prices.</p>
+<p><b>To look at:</b> the blue room tries (Chapter 3), the store texts with changes in colour (Marketing), New game asking first (Current).</p>
+<p><b>New on the report:</b> where you want a change, write it in the box and press Submit instead of telling me in chat.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p><b>Next:</b> chapter 3 room and layout from your ticks; winter outfits: Chef and Yoga when ChatGPT allows again (tonight), then cleaning the ones you tick.</p>
-<p><b>Next check:</b> chapter 2 day 1 (players stop there) and the day 6 ad (a returning player fled it, Analysis). <b>Watching:</b> how players do on 2026.11.30 (new tutorial) over the next days. <b>Waiting on your ticks:</b> the blue room tries (Chapter 3), store page texts (Marketing), fix ideas (Current), the new wall, the window and cubby frames, all winter customers, sitting and eating (Chapter 3) and the chapter 3 cards.</p>
+<p><b>Next:</b> a TestFlight build with everything in MVP when you say so; the chapter 3 room from your blue-room pick; the last eating frames once the browser link to Gemini works.</p>
+<p><b>Watching:</b> chapter 2 day 1 and whether returning players come back after the first-day ad change ships.</p>
 </div>
 </div>
 </div>
@@ -100,54 +108,14 @@ img.zoomable{cursor:zoom-in}
 <p>Answered in <a href="#marketing">Marketing</a>, card "How to get the most out of the App Store texts" (kept there for good). In short: the name, subtitle and keywords are the only searched words, so never repeat a word across them; the first screenshot and the video decide most downloads; use the promotional text for news; add language pages for more keyword room; change one thing per release and measure.</p>
 <ul class="checks"><li><label><input type="checkbox" data-id="qa.aso1205.seen"> <span>Seen, remove this</span></label></li></ul>
 </div>
-<div class="card" id="qa1205name">
-<p style="margin-top:0"><b>"Why do you suggest a name change?"</b> <small>Asked 5 December.</small></p>
-<p><b>Only for search, and it is optional.</b> The App Store gives the most weight to words in the name, then the subtitle, then the hidden keywords. "Food Truck Cafe" alone only matches people who search "food truck" or "cafe". Adding ": Cozy Bakery" makes the game come up for "bakery" and "cozy" searches too, and frees the subtitle for other words.</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>What stays the same:</b> the name under the icon on the phone stays "Food Truck Cafe" (that one is set in the game, not on the store page), and the icon, ratings and players stay.</li>
-<li><b>Cost:</b> the store name changes only with a new version sent to Apple, and it reads a little longer.</li>
-<li><b>My honest view:</b> a small help, not a must. Keeping the name and only changing the subtitle and keywords gets most of the same gain; "Keep" is a fine choice.</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.name1205.seen"> <span>Seen, remove this</span></label></li></ul>
-</div>
-<div class="card" id="qa1205lost">
-<p style="margin-top:0"><b>"How could that player lose 5 days?"</b> <small>Asked 5 December (player 488062, US).</small></p>
-<p><b>They pressed Play instead of Continue.</b> The start menu has both: Continue carries on the saved game; Play starts a new game and writes over the save at once, with no question (the old two-tap "this erases your saved game" notice was taken out on 9 October).</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>26 November:</b> they finished day 5, so their next day was day 6, the first day with the between-days ad.</li>
-<li><b>4 December, evening (US time):</b> they opened the game 4 times in 2 minutes. Each time Unity showed one ad, and each time the game was closed while the ad played (no "watched" or "skipped" came back).</li>
-<li><b>Fifth opening:</b> the tutorial, then day 1, with no "new player" event. Same phone, a fresh game: only Play does that. The update did not wipe saves: the other returning players kept their days.</li>
-<li>We cannot tell if they pressed Play on purpose to get away from the ad or thought it meant "keep playing". They have now done the tutorial five times since 13 November.</li>
-</ul>
-<p><b>Done since:</b> no ad on the first day played after opening the app (built, in MVP). <b>Still open in Current:</b> Play asks before starting over (3a) or only Continue shows when there is a save (3b).</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.lost1205.seen"> <span>Seen, remove this</span></label></li></ul>
-</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
-<div class="card" id="beach1205b">
-<p style="margin-top:0"><b>Beach days: built on main, and the play test with them.</b> <small>5 December. Not in a build yet. Beach day 1: 58 s, a customer every 6 s, orders of 1-2 items; days 2-16: 75 s (were 95). Same two robot players as on 3 December, all 28 days.</small></p>
-<table style="border-collapse:collapse;font-size:14px;margin:4px 0 8px">
-<tr style="text-align:left"><th style="padding:2px 12px 2px 0"></th><th style="padding:2px 12px 2px 0">Before (95 s)</th><th style="padding:2px 12px 2px 0">Now</th></tr>
-<tr><td style="padding:2px 12px 2px 0">Beach day 1, fast player</td><td>13 customers, 2 missed, 2 stars</td><td><b>8 customers, none missed, 3 stars</b></td></tr>
-<tr><td style="padding:2px 12px 2px 0">Beach day 1, normal player</td><td>12 customers, 2 missed, 2 stars</td><td><b>9 customers, none missed, 3 stars</b></td></tr>
-<tr><td style="padding:2px 12px 2px 0">Customers on a later beach day</td><td>11-13</td><td>9-13</td></tr>
-<tr><td style="padding:2px 12px 2px 0">Chapter 2 earned, fast / normal</td><td>$ 33619 / $ 24558</td><td><b>$ 26048 / $ 17689</b> (-23 % / -28 %)</td></tr>
-<tr><td style="padding:2px 12px 2px 0">Spare coins at the end, fast / normal</td><td>$ 30310 / $ 17718</td><td><b>$ 24139 / $ 10548</b></td></tr>
-<tr><td style="padding:2px 12px 2px 0">Owns every coin card, fast / normal</td><td>beach day 2 / day 6</td><td>beach day 2 / <b>day 8</b></td></tr>
-</table>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>The first beach day is now easy</b> for both players: everyone served, 3 stars, while learning the new foods.</li>
-<li><b>Coins:</b> chapter 2 pays about a quarter less; a normal player needs two more days to buy everything. A good player still ends with plenty saved, which the chapter 3 shop can use.</li>
-<li>Stars over all beach days: fast 47 of 48, normal 34 of 48 (were 44 and 37; small differences between runs are normal).</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.beach1205b.good"> <span><strong>Good</strong>, keep these days</span></label></li><li><label><input type="checkbox" data-id="cur.beach1205b.change"> <span>Change the times (tell me in chat)</span></label></li></ul>
-</div>
 <div class="card" id="newgame1205">
 <p style="margin-top:0"><b>New game asks first: built on main.</b> <small>5 December, your words: "change play to new game on menu, if they have a game already, when click on new, show a pop up - start a new game?". Not in a build yet.</small></p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start"><figure class="big" style="margin:0;flex:0 0 260px"><img src="newgame1205/menu.jpg" alt="The start menu with the yellow cookie button now reading NEW GAME under Continue" style="max-height:none;height:auto;width:100%"><figcaption>the menu (caught while Continue fades in)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 260px"><img src="newgame1205/question.jpg" alt="The question: a taped paper note reading Start a new game? Your saved truck will be lost, with an X cookie on the left and a tick cookie on the right" style="max-height:none;height:auto;width:100%"><figcaption>the question (in my test the Daily Treats board was still open behind it)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 300px"><img src="newgame1205/cookie.png" alt="The old NEW cookie above the new NEW GAME cookie, same icing letters" style="max-height:none;height:auto;width:100%"><figcaption>the cookie: before and after</figcaption></figure></div>
 <ul style="margin:6px 0 6px 18px;padding:0"><li>The cookie now reads <b>NEW GAME</b>, painted in the same orange icing with a cream rim.</li><li>With a saved game, New game shows the taped note: <b>"Start a new game? Your saved truck will be lost."</b> ✗ keeps the game, ✓ starts over (the same two cookies and sides as the shop's buy question).</li><li>With no saved game, New game starts at once, as before. Tested in the editor: ✗ keeps all 28 days, ✓ starts the new game.</li></ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.newgame1205.good"> <span><strong>Good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.newgame1205.words"> <span>Change the words (tell me in chat)</span></label></li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.newgame1205.good"> <span><strong>Good</strong></span></label></li><li class="fb"><span class="fblab">Change the words:</span><div class="fbrow"><textarea data-fb="cur.newgame1205.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.newgame1205.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.newgame1205.words"></span></li></ul>
 </div>
 <div class="card" id="fix1205">
 <p style="margin-top:0"><b>Ideas for the three places players are lost.</b> <small>5 December. Tick the ones to build; nothing is changed yet.</small></p>
@@ -183,7 +151,7 @@ img.zoomable{cursor:zoom-in}
 <div style="display:flex;flex-wrap:wrap;gap:12px"><figure class="big" style="margin:0;flex:0 0 300px;max-width:100%"><img src="ch3blue/now.jpg" alt="Chapter 3 room, the room now" style="max-height:none;height:auto;width:100%"><figcaption><b>now</b> the room now</figcaption></figure><figure class="big" style="margin:0;flex:0 0 300px;max-width:100%"><img src="ch3blue/B1.jpg" alt="Chapter 3 room, close to your blue room" style="max-height:none;height:auto;width:100%"><figcaption><b>1</b> close to your blue room</figcaption></figure><figure class="big" style="margin:0;flex:0 0 300px;max-width:100%"><img src="ch3blue/B2.jpg" alt="Chapter 3 room, lighter, softer blue: the pink table and customers stand out most" style="max-height:none;height:auto;width:100%"><figcaption><b>2</b> lighter, softer blue: the pink table and customers stand out most</figcaption></figure><figure class="big" style="margin:0;flex:0 0 300px;max-width:100%"><img src="ch3blue/B3.jpg" alt="Chapter 3 room, blue print above a navy wainscot (my pick)" style="max-height:none;height:auto;width:100%"><figcaption><b>3</b> blue print above a navy wainscot (my pick)</figcaption></figure></div>
 <figure class="big" style="margin:10px 0 0;max-width:620px"><img src="ch3blue/closeups.jpg" alt="Full-size close-ups of the window, cubby and rug for now and versions 1 to 3" style="max-height:none;height:auto;width:100%"><figcaption>Close-ups, full size: window, cubby, rug</figcaption></figure>
 <p><b>My pick:</b> 3. <b>Not like your picture yet:</b> the rug is a long rectangle, not your rug's shape, and its snowflakes are simple stars, not knitted ones; the view outside is our old painting tinted blue, paler than yours; there is no lamp or candle, so the lower wall is cooler. Drawn by script; once you pick one, I can have Gemini repaint it for your picture's softer, hand-made look.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3blue.1"> <span><strong>1</strong> close to your room</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.2"> <span><strong>2</strong> lighter</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.3"> <span><strong>3</strong> navy wainscot</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.gemini"> <span><strong>Gemini repaint</strong> of the one I ticked</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.more"> <span>Change something (tell me in chat)</span></label></li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3blue.1"> <span><strong>1</strong> close to your room</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.2"> <span><strong>2</strong> lighter</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.3"> <span><strong>3</strong> navy wainscot</span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.gemini"> <span><strong>Gemini repaint</strong> of the one I ticked</span></label></li><li class="fb"><span class="fblab">Change something:</span><div class="fbrow"><textarea data-fb="cur.c3blue.more" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.c3blue.more">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3blue.more"></span></li></ul>
 </div>
 <div class="card" id="c3frame">
 <p style="margin-top:0"><b>Window frame and cubby frame, redrawn: five options.</b> <small>4 December. Shown on wall 5. One light for everything: from the upper left (window side) plus the warm string lights on top, so lit tops and left edges, shaded bottoms and right edges, soft shadows down-right on the wall and inside each shelf. Sizes and item places unchanged.</small></p>
@@ -209,7 +177,7 @@ img.zoomable{cursor:zoom-in}
 <div class="card" id="win1204">
 <p style="margin-top:0"><b>All winter customers.</b> <small>4 December. Top: waiting for their order. Bottom: happy. Boy, Kid and Businessman happy are the 2 December redo; Chef and Yoga happy are still the first round. 4 December: Grandma's red bag removed (both); the Girl's eye, eyebrow, smile and red hair tie gaps filled with her original pixels; Kid's eye edge too. Not in the game yet.</small></p>
 <figure class="big" style="margin:6px 0"><img src="win1204/all.jpg" alt="Seven winter customers in two rows: Boy in a navy puffer, Girl in an orange duffle coat, Kid in a lilac coat, Grandma in a cream cardigan and red plaid scarf, Chef in a cream puffer and red scarf with a wooden spoon, Businessman in a camel coat with a briefcase, Yoga in a lilac puffer with her mat; top row waiting, bottom row happy" style="max-height:none;height:auto;width:100%"><figcaption>Boy, Girl, Kid, Grandma, Chef, Businessman, Yoga</figcaption></figure>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1204.good"> <span><strong>All right</strong>, put them in chapter 3</span></label></li><li><label><input type="checkbox" data-id="cur.win1204.change"> <span>Change some (tell me which)</span></label></li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1204.good"> <span><strong>All right</strong>, put them in chapter 3</span></label></li><li class="fb"><span class="fblab">Change some:</span><div class="fbrow"><textarea data-fb="cur.win1204.change" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.win1204.change">Submit</button></div><span class="fbsaved" data-fbsaved="cur.win1204.change"></span></li></ul>
 </div>
 <div class="card" id="c3sit">
 <p style="margin-top:0"><b>Sitting at a café table, and eating.</b> <small>4 December. Winter outfits, their own happy faces (0 face pixels changed). The figure alone: the game sets them behind the café table, so mostly the top half shows. Bags, briefcase, spoon and mat are put down while they sit.</small></p>
@@ -217,7 +185,7 @@ img.zoomable{cursor:zoom-in}
 <p><b>Circled:</b> 2a Boy's neck is a bit long under his chin (redo next); 4a Grandma sits turned a little to the side. Fixed this afternoon: the Businessman's trousers are navy now, and the Chef's scarf line is gone.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end"><figure class="big" style="margin:0;flex:0 0 200px"><img src="win1204/girl_eat.gif" alt="The Girl sitting, picking up a cocoa mug and sipping, looping" style="max-height:none;height:auto;width:100%"><figcaption>Eating loop (Girl)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 200px"><img src="win1204/biz_eat.gif" alt="The Businessman sitting, picking up a cocoa mug and sipping, looping" style="max-height:none;height:auto;width:100%"><figcaption>Eating loop (Businessman)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 520px;max-width:100%"><img src="win1204/girl_eat_frames.jpg" alt="Three frames: resting, holding the mug, sipping" style="max-height:none;height:auto;width:100%"><figcaption>Frames: rest, mug held, sip</figcaption></figure></div>
 <p><b>Eating:</b> a cocoa mug for everyone (rest, hold, sip), the face unchanged; the mug stops just under the smile. Girl and Businessman done, Boy half done; Kid, Grandma, Chef and Yoga still to draw (the browser link to Gemini broke this afternoon).</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3sit.good"> <span><strong>Sitting is right</strong> (fix the circled spots)</span></label></li><li><label><input type="checkbox" data-id="cur.c3sit.change"> <span>Change some sitting poses (tell me which)</span></label></li><li><label><input type="checkbox" data-id="cur.c3sit.mug"> <span><strong>Cocoa mug</strong> eating is right</span></label></li><li><label><input type="checkbox" data-id="cur.c3sit.food"> <span><strong>Food instead</strong> (fork and cake)</span></label></li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3sit.good"> <span><strong>Sitting is right</strong> (fix the circled spots)</span></label></li><li class="fb"><span class="fblab">Change some sitting poses:</span><div class="fbrow"><textarea data-fb="cur.c3sit.change" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.c3sit.change">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3sit.change"></span></li><li><label><input type="checkbox" data-id="cur.c3sit.mug"> <span><strong>Cocoa mug</strong> eating is right</span></label></li><li><label><input type="checkbox" data-id="cur.c3sit.food"> <span><strong>Food instead</strong> (fork and cake)</span></label></li></ul>
 </div>
 <div class="card" id="c3menu">
 <p style="margin-top:0"><b>Chapter 3 menu: the same every day.</b> <small>1 December. Milk and cookies are yours; the rest are my ideas for a snowy cabin at Christmas. Each one plays differently: pour, bake, top, cut.</small></p>
@@ -466,7 +434,7 @@ Come back every day for a sweet little gift.
 
 Coming soon: a cozy winter chapter in a snowy cabin cafe!</span></div>
 <p><b>Also worth it:</b> the screenshots already show the beach, the menu, decorating, the shop, the journal and the map; the preview video (the first thing that plays on the page) shows only chapter 1, so a beach moment in it would show what is new. "Coming soon" lines only once the winter chapter has a date.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="mk.store1205.name"> <span><strong>Name</strong> with ": Cozy Bakery"</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.sub1"> <span><strong>Subtitle</strong> Cozy bakery &amp; cooking tycoon</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.sub2"> <span><strong>Subtitle</strong> Cute cooking &amp; time management</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.keys"> <span><strong>Keywords</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.promo"> <span><strong>Promotional text</strong> as suggested (can go live today, no review)</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.desc"> <span><strong>Description</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.new"> <span><strong>What's New</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.video"> <span><strong>Preview video</strong>: add a beach moment (make a draft)</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.edit"> <span>I will change some words (tell me in chat)</span></label></li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="mk.store1205.name"> <span><strong>Name</strong> with ": Cozy Bakery"</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.sub1"> <span><strong>Subtitle</strong> Cozy bakery &amp; cooking tycoon</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.sub2"> <span><strong>Subtitle</strong> Cute cooking &amp; time management</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.keys"> <span><strong>Keywords</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.promo"> <span><strong>Promotional text</strong> as suggested (can go live today, no review)</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.desc"> <span><strong>Description</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.new"> <span><strong>What's New</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205.video"> <span><strong>Preview video</strong>: add a beach moment (make a draft)</span></label></li><li class="fb"><span class="fblab">Change some words:</span><div class="fbrow"><textarea data-fb="mk.store1205.edit" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="mk.store1205.edit">Submit</button></div><span class="fbsaved" data-fbsaved="mk.store1205.edit"></span></li></ul>
 </div>
 
 
@@ -498,6 +466,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.style.di
     catch(e){ Object.assign(changed,mine); saved.textContent='tick not saved'; }
     busy=false; if(dirty) flush(); }
   for(const b of boxes) b.addEventListener('change',()=>{ const t=new Date().toISOString(); state[b.dataset.id]=b.checked; state[b.dataset.id+'@']=t; changed[b.dataset.id]=b.checked; changed[b.dataset.id+'@']=t; qaShow(); flush(); });
+  // Feedback boxes (owner, 5 December 2026: "for change option, remove the checkbox, give a input area for my input ...
+  // and have a submit button next to the input"): the text is saved in ticks/state under the box's id, with id@ = time.
+  const when=t=>t?new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  for(const ta of document.querySelectorAll('textarea[data-fb]')){
+    const id=ta.dataset.fb, btn=document.querySelector(`button[data-fbsend="${id}"]`), note=document.querySelector(`[data-fbsaved="${id}"]`);
+    if(typeof state[id]==='string'){ ta.value=state[id]; if(note) note.textContent='sent '+when(state[id+'@']); }
+    btn.addEventListener('click',()=>{ const v=ta.value.trim(); if(!v) return; const t=new Date().toISOString();
+      state[id]=v; state[id+'@']=t; changed[id]=v; changed[id+'@']=t; flush(); if(note) note.textContent='sent '+when(t); });
+  }
 })();
 </script>
 </body></html>
