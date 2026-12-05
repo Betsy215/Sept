@@ -4,8 +4,10 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
-/// Main-menu Play button. Starts a new session on one tap (the owner removed the
-/// two-tap "erases your saved game" notice on 9 October). Use Continue to resume.
+/// Main-menu New game button. With no saved game it starts a new session on one tap. With one, it first asks
+/// "Start a new game?" (owner, 5 December 2026: "change play to new game on menu, if they have a game already, when click
+/// on new, show a pop up - start a new game?"; a returning player had lost five days to one tap; the older two-tap
+/// notice was removed on 9 October). Use Continue to resume.
 /// </summary>
 public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
@@ -32,7 +34,22 @@ public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         return (eventData.position - eventData.pressPosition).magnitude <= Mathf.Max(20f, 0.02f * Screen.height);
     }
 
-    private void Awake() { MenuLaunchAccepted = false; }
+    private void Awake()
+    {
+        MenuLaunchAccepted = false;
+        // the cookie reads NEW GAME (was NEW); the scene still points at new.png, so it is swapped here
+        var cookie = Resources.Load<Sprite>("UI/cookie_newgame");
+        if (cookie != null) { _default = cookie; _pressed = cookie; if (_img != null) _img.sprite = cookie; }
+    }
+
+    /// A game worth keeping: the same rule that lights the Continue button.
+    private static bool HasSavedGame()
+    {
+        var sm = SessionManager.Instance;
+        if (sm == null || !sm.HasActiveSession()) return false;
+        var s = sm.GetCurrentSession();
+        return s != null && (s.tutorialSeen || s.levelsCompleted >= 1);
+    }
 
     private void OnDisable()
     {
@@ -54,6 +71,13 @@ public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (!ReleasedOver(this, eventData)) return;   // slid off the button: no new game
 
+        if (HasSavedGame()) { if (!NewGameConfirm.Showing) NewGameConfirm.Show(Launch); return; }   // ask first
+        Launch();
+    }
+
+    private void Launch()
+    {
+        if (launching || MenuLaunchAccepted) return;
         launching = true;
         MenuLaunchAccepted = true;
         StartCoroutine(WaitForDelay(2));

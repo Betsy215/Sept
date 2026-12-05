@@ -22,6 +22,7 @@ public class CookiePress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         { "up 1", Kind.Tap }, { "down 1", Kind.Tap }, { "arrow_right", Kind.Tap }, { "arrow_left", Kind.Tap },
         { "day_done", Kind.Tap }, { "day_today", Kind.Tap },
         { "cookie_letsgo", Kind.Go }, { "cookie_replay", Kind.Back },   // the tutorial's "Ready to go?" card (20 November 2026)
+        { "cookie_newgame", Kind.Go }, { "cookie_yes", Kind.Go }, { "cookie_no", Kind.Back },   // New game and its question (5 December 2026)
     };
     const float Shrink = 0.05f;      // pushed in: 5 % smaller
     const float Sink = 0.06f;        // and lower by 6 % of its height

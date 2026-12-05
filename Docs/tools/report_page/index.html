@@ -95,6 +95,16 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qa1205name">
+<p style="margin-top:0"><b>"Why do you suggest a name change?"</b> <small>Asked 5 December.</small></p>
+<p><b>Only for search, and it is optional.</b> The App Store gives the most weight to words in the name, then the subtitle, then the hidden keywords. "Food Truck Cafe" alone only matches people who search "food truck" or "cafe". Adding ": Cozy Bakery" makes the game come up for "bakery" and "cozy" searches too, and frees the subtitle for other words.</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>What stays the same:</b> the name under the icon on the phone stays "Food Truck Cafe" (that one is set in the game, not on the store page), and the icon, ratings and players stay.</li>
+<li><b>Cost:</b> the store name changes only with a new version sent to Apple, and it reads a little longer.</li>
+<li><b>My honest view:</b> a small help, not a must. Keeping the name and only changing the subtitle and keywords gets most of the same gain; "Keep" is a fine choice.</li>
+</ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="qa.name1205.seen"> <span>Seen, remove this</span></label></li></ul>
+</div>
 <div class="card" id="qa1205lost">
 <p style="margin-top:0"><b>"How could that player lose 5 days?"</b> <small>Asked 5 December (player 488062, US).</small></p>
 <p><b>They pressed Play instead of Continue.</b> The start menu has both: Continue carries on the saved game; Play starts a new game and writes over the save at once, with no question (the old two-tap "this erases your saved game" notice was taken out on 9 October).</p>
@@ -128,6 +138,12 @@ img.zoomable{cursor:zoom-in}
 </ul>
 <ul class="checks"><li><label><input type="checkbox" data-id="cur.beach1205b.good"> <span><strong>Good</strong>, keep these days</span></label></li><li><label><input type="checkbox" data-id="cur.beach1205b.change"> <span>Change the times (tell me in chat)</span></label></li></ul>
 </div>
+<div class="card" id="newgame1205">
+<p style="margin-top:0"><b>New game asks first: built on main.</b> <small>5 December, your words: "change play to new game on menu, if they have a game already, when click on new, show a pop up - start a new game?". Not in a build yet.</small></p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start"><figure class="big" style="margin:0;flex:0 0 260px"><img src="newgame1205/menu.jpg" alt="The start menu with the yellow cookie button now reading NEW GAME under Continue" style="max-height:none;height:auto;width:100%"><figcaption>the menu (caught while Continue fades in)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 260px"><img src="newgame1205/question.jpg" alt="The question: a taped paper note reading Start a new game? Your saved truck will be lost, with an X cookie on the left and a tick cookie on the right" style="max-height:none;height:auto;width:100%"><figcaption>the question (in my test the Daily Treats board was still open behind it)</figcaption></figure><figure class="big" style="margin:0;flex:0 0 300px"><img src="newgame1205/cookie.png" alt="The old NEW cookie above the new NEW GAME cookie, same icing letters" style="max-height:none;height:auto;width:100%"><figcaption>the cookie: before and after</figcaption></figure></div>
+<ul style="margin:6px 0 6px 18px;padding:0"><li>The cookie now reads <b>NEW GAME</b>, painted in the same orange icing with a cream rim.</li><li>With a saved game, New game shows the taped note: <b>"Start a new game? Your saved truck will be lost."</b> ✗ keeps the game, ✓ starts over (the same two cookies and sides as the shop's buy question).</li><li>With no saved game, New game starts at once, as before. Tested in the editor: ✗ keeps all 28 days, ✓ starts the new game.</li></ul>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.newgame1205.good"> <span><strong>Good</strong></span></label></li><li><label><input type="checkbox" data-id="cur.newgame1205.words"> <span>Change the words (tell me in chat)</span></label></li></ul>
+</div>
 <div class="card" id="fix1205">
 <p style="margin-top:0"><b>Ideas for the three places players are lost.</b> <small>5 December. Tick the ones to build; nothing is changed yet.</small></p>
 <p><b>1. Chapter 2 day 1</b> (4 of 9 players who reached it never finished it; one restarted it nine times, each within 30 seconds, another left 10 seconds in). The day is a big step up from chapter 1's last day: 95 seconds instead of 58, 14 customers instead of 11, three new things at once (coconut, waffle machine and blender, ice cream), straight after a tutorial that can be tapped through in 20 seconds.</p>
@@ -135,7 +151,7 @@ img.zoomable{cursor:zoom-in}
 <p><b>2. The day 6 ad</b> (a returning player opened the game four times and closed it during the ad each time). Today every app opening shows the ad on the first Play from day 6, because the 45-second gap starts fresh.</p>
 <ul class="checks"><li><b>2a</b> no ad on the first day played after opening the app: <b>built</b> on main 5 December.</li><li><label><input type="checkbox" data-id="cur.fix1205.adafter"> <span><strong>2b</strong> the ad after a finished day (before the shop) instead of before the next day</span></label></li><li><label><input type="checkbox" data-id="cur.fix1205.adnote"> <span><strong>2c</strong> a small "Short ad, thanks for supporting the truck!" card first, with the Remove Ads offer</span></label></li><li><label><input type="checkbox" data-id="cur.fix1205.ad9"> <span><strong>2d</strong> first ad from day 9 instead of day 6</span></label></li></ul>
 <p><b>3. Play starts over without asking</b> (that player lost 5 days; you removed the old two-tap notice on 9 October).</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.fix1205.playask"> <span><strong>3a</strong> when there is a save, Play asks "Start over? Your truck (day 5, $ 1234) will be lost" with Keep playing / Start over (my pick)</span></label></li><li><label><input type="checkbox" data-id="cur.fix1205.playhide"> <span><strong>3b</strong> when there is a save, show only Continue on the start menu; New game moves to the settings</span></label></li></ul>
+<ul class="checks"><li><b>3</b> New game asks first: <b>built</b> (card below).</li></ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
@@ -344,6 +360,7 @@ draw();
 <li>Prices: Juice 210, Yoga 320, Grandma 580, oven 600, kitchen decorations 550 / 650 / 750 / 350; a star costs 2000 coins (was 999).</li>
 <li>Beach days: day 1 58 s with small orders, days 2-16 75 s (were 95).</li>
 <li>No between-days ad on the first day played after opening the app.</li>
+<li>The menu's Play cookie reads NEW GAME and asks "Start a new game?" when there is a saved game.</li>
 </ul>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
