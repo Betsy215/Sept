@@ -47,6 +47,10 @@ stopped; most likely a driver fault, not verified.
   chapter 1 $7,739 → $5,870, owns every card by chapter 2 day 6, $17,718 spare at the end of chapter 2. Tips are now
   20-33 % of the money (were 32-50 %). The fast player still owns everything by chapter 2 day 2, so chapter 2's idle
   savings remain; recommendation on the report (card bal1203): keep tips, give chapter 3 things to buy.
+  **Re-test 5 Dec 2026** (beach day 1 58 s / 6 s / 1-2 items, beach days 2-16 75 s; data `Store/review_2026-12-05/`):
+  beach day 1 fast 8 customers 3 stars (was 13, 2 stars), normal 9, 3 stars (was 12, 2 stars); chapter 2 earned fast
+  $33,619 → $26,048, normal $24,558 → $17,689; spare at the end $30,310 → $24,139 / $17,718 → $10,548; every coin card
+  owned fast beach day 2 (same), normal day 6 → day 8.
 - **B3 Stars pile up.** 3 stars a day for a good player; after Yoga (15), Kitchen helper (15) and Night Light (3) by
   day 11 nothing else could be bought in this run (Table and Chef helpers stayed locked); 47 stars unspent at the end.
 - **B4 Perfect play stays 3 stars almost everywhere**, so the stars measure the slower player only: the ramp in B1 is
