@@ -33,6 +33,12 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// Never show two interstitials closer together than this, in real seconds.
     public static float MinSecondsBetweenAds = 45f;
 
+    /// A day has started since the app was opened (set by GamePhaseManager.StartPlayPhase). Until then no between-days
+    /// ad: the first day played after opening the app starts at once (owner, 5 December 2026, after a returning player
+    /// closed the app four times during the ad that met them on Play: "no ad on the first day played after opening the
+    /// app"). Static, so it is false again only when the app is opened fresh.
+    public static bool DayPlayedThisLaunch;
+
     private const float ShowTimeoutSeconds = 12f;
     private const float RetryDelaySeconds = 10f;      // after the first failed load; doubles up to MaxRetryDelaySeconds
     private const float MaxRetryDelaySeconds = 120f;
@@ -166,6 +172,12 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
             return;
         }
         if (RemoveAds.Owned) { continuation?.Invoke(); return; }   // Remove Ads bought (9 November 2026)
+        if (!DayPlayedThisLaunch)                                      // the first day after opening the app: no ad
+        {
+            Debug.Log("[Interstitial] first day since the app opened: ad skipped.");
+            continuation?.Invoke();
+            return;
+        }
         levelsSinceLastAd++;
 
         var due = levelsSinceLastAd >= Mathf.Max(1, ShowEveryNLevels);

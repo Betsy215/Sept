@@ -409,6 +409,7 @@ public class GamePhaseManager : MonoBehaviour
     {
         currentPhase = GamePhase.PLAYING;
         DebugLog("=== PLAY PHASE STARTED ===");
+        InterstitialAdService.DayPlayedThisLaunch = true;   // from now on the between-days ad may come (none before the first day of a launch)
         if (SessionManager.Instance != null && !TutorialDirector.DemoRunning)
             AnalyticsLog.DayStarted(SessionManager.Instance.GetCurrentLevelIndex());
 
