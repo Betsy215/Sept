@@ -116,6 +116,14 @@ img.zoomable{cursor:zoom-in}
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
+<div class="card" id="rv1205">
+<p style="margin-top:0"><b>Release check of everything since 2026.11.30: no blockers, four small fixes made.</b> <small>5 December. A separate code review of every change, plus editor tests. All on main.</small></p>
+<p><b>Checked and right:</b> prices on every card, pop-up and button (Juice 210, Yoga 320, Grandma 580, oven 600, decorations 550/650/750/350, star 2000); half tips; the 16 beach days (day 1 gentle, the rest 75 s); the ad on every replay; no ad on the first day after opening the app; the day 3 handle lesson (re-tested); New game asks first; old saves load; the "Skip tutorial" test button never shows in the App Store version.</p>
+<p><b>Fixed:</b></p>
+<ol style="margin:4px 0 6px 20px;padding:0"><li><b>Restart could start a frozen day</b> if the ad was slow and Pause was tapped behind it: the day now stays still until the reload (tested: Pause and a second Restart are ignored; after the ad the day runs normally).</li><li><b>Coins on Restart</b> are taken back only after the ad, so closing the app during that ad loses nothing.</li><li><b>Day 3 lesson safety limit:</b> if it ever got stuck it lets the day go after 45 seconds.</li><li><b>No kitchen swipes during the lesson</b>, so the player cannot pull the kitchen away while the lesson moves it.</li></ol>
+<p><b>For you:</b> Apple's reviewers use test accounts, so like the "Chapter 2 test" button (which passed every review) they will also see the red "Skip tutorial (test)" button. Players never see either. My pick: keep it.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.rv1205.keepskip"> <span><strong>Keep the test button</strong> for review</span></label></li><li><label><input type="checkbox" data-id="cur.rv1205.hideskip"> <span><strong>Take it out</strong> of this release (Apple reviews the same build TestFlight gets, so it cannot show for you and hide for them)</span></label></li><li><label><input type="checkbox" data-id="cur.rv1205.build"> <span><strong>Make TestFlight build 2026.12.05 (0)</strong> for my test before submitting</span></label></li></ul>
+</div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
 <div class="card" id="release30">
