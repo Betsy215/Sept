@@ -285,7 +285,7 @@ public class LevelManager : MonoBehaviour
 
     public void PauseGame()
     {
-        if (isPaused) return;
+        if (isPaused || restarting) return;
 
         // Ignore pause once the level-complete popup is up; otherwise a paused
         // timeScale can leak into the Shop scene through paths other than LoadNextLevel
@@ -348,14 +348,20 @@ public class LevelManager : MonoBehaviour
     // first play (levelsCompleted was already bumped by then). Set by RestartLevel, used once by LoadLevel.
     private static float restartPayFactor = -1f;
 
+    // A Restart is on its way (waiting for the between-days ad): the day stays frozen and Pause/Restart are ignored until
+    // the scene reloads (review, 5 December 2026: a pause tapped behind a slow ad left the reloaded day at timeScale 0).
+    private bool restarting;
+
     public void RestartLevel()
     {
+        if (restarting) return;
+        restarting = true;
         Debug.Log("RestartLevel called");
         if (!isLevelEnding) AnalyticsLog.DayLeft(currentLevelIndex, "restart");
         if (scoreManager != null) restartPayFactor = scoreManager.payFactor;
 
         // Universal restart method - handles both pause and level complete cases
-        Time.timeScale = 1f; KitchenClock.Resume(); KitchenDay.End();   // a restarted day starts with a clean kitchen
+        Time.timeScale = 0f; KitchenClock.Pause(); KitchenDay.End();    // frozen until the reload (the ad may take a moment)
         isPaused = false;
 
         // Clear score popup when restarting
@@ -369,14 +375,6 @@ public class LevelManager : MonoBehaviour
         if (popupCanvas != null)
             popupCanvas.SetActive(false);
 
-        if (SessionManager.Instance != null && SessionManager.Instance.HasActiveSession())
-        {
-            SessionManager.Instance.RestoreScoreToSnapshot();
-            // The three-star bonus is paid once and recorded; Restart must not take it back
-            if (threeStarBonusPaid > 0) SessionManager.Instance.AddScoreImmediately(threeStarBonusPaid);
-            SessionManager.Instance.SetCurrentLevel(currentLevelIndex);
-            Debug.Log($"RestartLevel: Reset session to level {currentLevelIndex}");
-        }
 
         // UPDATED: Stop existing music - let the restart handle music properly
         if (AudioManager.Instance != null)
@@ -386,7 +384,21 @@ public class LevelManager : MonoBehaviour
         // one for between days)"): Restart from the pause menu and the day-end card's Try again. Its own rules still hold:
         // Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded. Never in a Day 0 tutorial.
         var sceneName = SceneManager.GetActiveScene().name;
-        System.Action reload = () => SceneTransitionManager.Instance.TransitionToScene(sceneName);
+        var bonus = threeStarBonusPaid; var level = currentLevelIndex;
+        System.Action reload = () =>
+        {
+            // the day's coins are taken back only now, after the ad, so closing the app during the ad loses nothing
+            if (SessionManager.Instance != null && SessionManager.Instance.HasActiveSession())
+            {
+                SessionManager.Instance.RestoreScoreToSnapshot();
+                // The three-star bonus is paid once and recorded; Restart must not take it back
+                if (bonus > 0) SessionManager.Instance.AddScoreImmediately(bonus);
+                SessionManager.Instance.SetCurrentLevel(level);
+                Debug.Log($"RestartLevel: Reset session to level {level}");
+            }
+            Time.timeScale = 1f; KitchenClock.Resume();
+            SceneTransitionManager.Instance.TransitionToScene(sceneName);
+        };
         if (InterstitialAdService.Instance != null && !TutorialDirector.DemoRunning) InterstitialAdService.Instance.ShowAfterLevelThen(reload); else reload();
     }
 

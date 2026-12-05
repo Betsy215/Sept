@@ -103,7 +103,22 @@ public abstract class DayLesson : MonoBehaviour
         // after the day's own opening shows (day 3's candy gift card, the start-of-day board)
         var waited = 0f;
         while (waited < 120f && (CandyGift.Running || DayBoard.Showing)) { waited += Time.unscaledDeltaTime; yield return null; }
+        runStartedAt = Time.unscaledTime;
         yield return Run();
+        if (SessionManager.Instance != null) SessionManager.Instance.MarkLessonSeen(id);
+        Destroy(gameObject);
+    }
+
+    // A safety limit (review, 5 December 2026): if Run ever stops without finishing (an error), the lesson must not hold
+    // the day forever. Lessons last about ten seconds; after MaxRunSeconds it is marked seen and let go.
+    private const float MaxRunSeconds = 45f;
+    private float runStartedAt = -1f;
+
+    private void Update()
+    {
+        if (runStartedAt < 0f || Time.unscaledTime - runStartedAt < MaxRunSeconds) return;
+        Debug.LogWarning("[DayLesson] " + id + " ran too long: ended and the day let go.");
+        runStartedAt = -1f;
         if (SessionManager.Instance != null) SessionManager.Instance.MarkLessonSeen(id);
         Destroy(gameObject);
     }

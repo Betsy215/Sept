@@ -77,6 +77,7 @@ public class KitchenSwipe : MonoBehaviour
     {
         if (Time.timeScale == 0f) return false;
         if (TutorialDirector.Guiding) return false;
+        if (DayLessons.Running) return false;   // a day lesson moves the kitchen itself (review, 5 December 2026)
         var lm = FindObjectOfType<LevelManager>();
         if (lm == null || !lm.DayStarted) return false;
         if (lm.levelCompletePanel != null && lm.levelCompletePanel.activeInHierarchy) return false;

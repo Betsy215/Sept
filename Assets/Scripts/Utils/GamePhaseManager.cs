@@ -170,8 +170,6 @@ public class GamePhaseManager : MonoBehaviour
         OnDoneButtonClicked();
     }
 
-    /// The hint's card, words and moving hand: on while the tutorial's arrangement wants them (and `show`: the menu
-    /// book hides them while it is open). In the kitchen the words name the kitchen and the hand moves a kitchen thing.
     /// TestFlight and editor only (TestTutorialSkip): the arrangement lessons (hint, item and handle demos) marked seen and put away.
     public void SkipLessonsForTest()
     {
@@ -180,6 +178,8 @@ public class GamePhaseManager : MonoBehaviour
         ShowHint(false);
     }
 
+    /// The hint's card, words and moving hand: on while the tutorial's arrangement wants them (and `show`: the menu
+    /// book hides them while it is open). In the kitchen the words name the kitchen and the hand moves a kitchen thing.
     public void ShowHint(bool show)
     {
         var on = show && HintDue;
