@@ -71,6 +71,7 @@ public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (!ReleasedOver(this, eventData)) return;   // slid off the button: no new game
 
+        if (GameObject.Find("DailyTreatsCanvas") != null) return;   // the Daily Treats board is up: it comes first (its dim takes taps anyway)
         if (HasSavedGame()) { if (!NewGameConfirm.Showing) NewGameConfirm.Show(Launch); return; }   // ask first
         Launch();
     }
