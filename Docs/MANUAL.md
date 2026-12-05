@@ -151,8 +151,10 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   (`MapScreen.BonusDays`, `SessionData.bonusShown`). The map truck is the truck cookie, stands at the next day and
   drives to a tapped day before its card opens. Chapter 2's first day: its own tutorial (waffle machine, blender,
   ice cream) and the gift of a fourth patience flower; every ice cream that day is a waffle bowl of one or two scoops.
-- **Days:** a day lasts `dayDurationSeconds` (chapter 1: 48 s on days 1-2, 58 s from day 3; chapter 2: 95 s, set
-  24 November 2026). A customer sets off every `timeBetweenOrders` (4 s chapter 1, 5 s chapter 2), at most two waiting.
+- **Days:** a day lasts `dayDurationSeconds` (chapter 1: 48 s on days 1-2, 58 s from day 3; chapter 2: day 1 58 s with
+  1-2 items per order and a customer every 6 s, days 2-16 75 s; was 95 s for all until 5 December 2026: owner "a same
+  time for all of the days ... maybe shorter for first day", option A). A customer sets off every `timeBetweenOrders`
+  (4 s chapter 1, 5 s chapter 2, 6 s on its first day), at most two waiting.
   The day ends when the clock is out and no customer is left (`LevelManager.TryEndDay`); `ordersPerLevel` no longer
   ends a day. No countdown; `DayNightTint` goes to dusk at 65 % and night at 85 % of the clock (fireflies and lit truck
   windows at night). The day's end, Restart, Home and the shop's Next stop the whole kitchen (`KitchenDay.End`).
