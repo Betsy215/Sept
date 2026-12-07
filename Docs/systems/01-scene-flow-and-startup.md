@@ -13,7 +13,7 @@ Build order (`ProjectSettings/EditorBuildSettings.asset`): MainMenu, GameSceneOn
 | MainMenu | Play | `Buttons/ClickPlay.cs` `WaitForDelay`: `StartNewSession()`, then GameSceneOne when `TutorialDirector.IsDue` (true for a new session), else its `_sceneName` (Map in the scene) | GameSceneOne (tutorial) |
 | MainMenu | Continue | `Buttons/ClickContinue.cs`: `ContinueSession()`, `_sceneName` (Map in the scene) | Map |
 | GameSceneOne | Tutorial's Let's go | `TutorialDirector` (chapter 1): coins restored, `MarkTutorialSeen`, `KitchenDay.End()` | Map |
-| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 5 on (day 6, `FirstAdDay` = 5) | GameSceneOne |
+| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 3 on (day 4, `FirstAdDay` = 3 since 7 December 2026) | GameSceneOne |
 | Map | Home | `MapScreen.GoHome` | MainMenu |
 | GameSceneOne | Day-end card, Next | `LevelManager.LoadNextLevel` | Shop |
 | GameSceneOne | Day-end card or pause, Restart | `LevelManager.RestartLevel` (coins back to the day-start snapshot, the three-star bonus kept) | GameSceneOne |

@@ -770,9 +770,9 @@ public class MapScreen : MonoBehaviour
         popup = null;
     }
 
-    // day index of the first day that starts with an ad: day 6, so the first ad comes once day 5 is finished, then one
-    // at every day start (owner, 29 November 2026: "let's do every day after day 5 is finished"; it was day 3 since 24 November)
-    private const int FirstAdDay = 5;
+    // day index of the first day that starts with an ad: day 4, then one at every day start (owner, 7 December 2026:
+    // "i want to add between day ads starting day 4 instead of 6"; it was day 6 since 29 November, day 3 since 24 November)
+    private const int FirstAdDay = 3;
 
     private void PlayDay(int day)
     {
@@ -794,7 +794,7 @@ public class MapScreen : MonoBehaviour
             // player start on a new day, right after they click the start button on the start day panel"; every day).
             // Its own pacing still applies: Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded.
             System.Action toDay = () => SceneTransitionManager.Instance.TransitionToScene("GameSceneOne");
-            // none before days 1 to 5: the first ad comes when day 6 is started (FirstAdDay); a replay of a day already
+            // none before days 1 to 3: the first ad comes when day 4 is started (FirstAdDay); a replay of a day already
             // played shows it on any day (owner, 3 December 2026: "every replay show a intermediate ad (same one for between days)")
             var chapter = Chapter.Of(day); var replay = sm != null && day - Chapter.FirstDay(chapter) < sm.DaysDoneIn(chapter);
             if (InterstitialAdService.Instance != null && (day >= FirstAdDay || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay); else toDay();
