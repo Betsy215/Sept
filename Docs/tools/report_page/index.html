@@ -90,13 +90,12 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Nothing to do for the release:</b> 2026.12.07 is waiting for Apple's review and goes live by itself once approved.</p>
-<p><b>To look at:</b> the semi-clay customer tries (Current); the blue room tries (Chapter 3).</p>
-<p><b>Before 15 January 2027:</b> App Store Connect asks to update the age-rating answers (location sharing, dating) under App Information.</p>
+<p><b>Nothing waiting on you for the release:</b> 2026.12.07 is in Apple's review and goes live by itself.</p>
+<p><b>To look at when you like:</b> the blue room tries and the other drafts in Chapter 3.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p><b>Submitted 7 December, 11:10:</b> 2026.12.07 (0) with everything since 2026.11.30 (fairer coins and prices, gentler first beach day, ads from day 4, New game asks first, fixes) and your new store texts; the beach promotional text is already live. Header carried over.</p>
-<p><b>Next:</b> watch the review; on the live day check the header; the semi-clay Gemini tries; the chapter 3 room from your blue-room pick.</p>
+<p><b>Running now:</b> a full test run with a balance check (chapter 1 and all beach days, a fast and a normal player). The code scan is done: no blocker; one fix for the next build (after a reinstall, a Remove Ads buyer could get one ad on a restart before opening the shop).</p>
+<p><b>Next:</b> the test results here; on the live day, check the header; then Xcode 27 and a newer Unity before April (Apple's SDK warning).</p>
 </div>
 </div>
 </div>
@@ -104,74 +103,12 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qa1207name">
-<p style="margin-top:0"><b>"Isn't the name just the app name? If we change it, doesn't the app name change too?"</b> <small>Asked 7 December.</small></p>
-<p><b>Yes, the "Name" field is the app's name on the App Store</b>: the big title on its page and in search results. The subtitle is the grey line under it. Changing the Name field would change that title.</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>My suggestion now is to keep the name as it is</b> ("Food Truck Cafe"), so nothing changes there. The ": Cozy Bakery" idea was only an option, and I no longer suggest it: the subtitle and keywords do the search work.</li>
-<li><b>Two different names exist:</b> the App Store name (set in App Store Connect) and the name under the icon on the phone's home screen (set inside the game). Changing one does not change the other.</li>
-<li><b>Found while checking:</b> the name under the icon on the phone is <b>"FoodTruckCafe"</b>, written together with no spaces (the game's project name). It could read "Food Truck Cafe" with spaces in the next build: a one-line setting, no other effect.</li>
-</ul>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.name1207.spaces"> <span><strong>Yes, show "Food Truck Cafe"</strong> under the icon from the next build</span></label></li><li><label><input type="checkbox" data-id="qa.name1207.seen"> <span>Seen, remove this</span></label></li></ul>
-</div>
-<div class="card" id="qa1205fill">
-<p style="margin-top:0"><b>"Should we maximize the name (30), subtitle (30) and keywords (100)?"</b> <small>Asked 5 December.</small></p>
-<p><b>Keywords: yes, fill all 100. Subtitle: nearly full but readable. Name: no, keep it short and clear</b> (one or two true describing words at most; Apple can reject keyword-stuffed names). Kept in <a href="#marketing">Marketing</a>, in the App Store texts card.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.fill1205.seen"> <span>Seen, remove this</span></label></li></ul>
-</div>
-<div class="card" id="qa1205aso">
-<p style="margin-top:0"><b>"What is the best strategy to maximize the texts we put on the App Store?"</b> <small>Asked 5 December.</small></p>
-<p>Answered in <a href="#marketing">Marketing</a>, card "How to get the most out of the App Store texts" (kept there for good). In short: the name, subtitle and keywords are the only searched words, so never repeat a word across them; the first screenshot and the video decide most downloads; use the promotional text for news; add language pages for more keyword room; change one thing per release and measure.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.aso1205.seen"> <span>Seen, remove this</span></label></li></ul>
-</div>
+<p class="sub">Nothing new.</p>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
-<div class="card" id="style1207">
-<p style="margin-top:0"><b>Customers in a semi-realistic style: six ideas.</b> <small>7 December. Your words: "like cookie button, it is semi realistic looking ... but not cookie style". The cookie buttons look real because they are a real material in real light. The same trick for customers: each idea is a real handmade material, so it sits well next to the cookies and stays cute. </small></p>
-<div style="background:var(--mintbg);border-radius:12px;padding:10px 12px;margin:8px 0">
-<p style="margin:0 0 6px"><b>New, 7 December: semi clay (your words: "between clay and the current drawing so it's only semi clay").</b> Two ways to get there:</p>
-<p style="margin:4px 0"><b>Way 1, made in code (ready):</b> today's drawing kept, with clay volume and light added on top: each part rounded and lit from the upper left, a soft sheen, darker where parts meet, smoother texture at the higher steps. Her face and hands stay exactly as drawn, so this can be done for every customer and outfit without redrawing anything.</p>
-<figure class="big" style="margin:6px 0"><img src="style1207/semi_sheet.jpg" alt="The Girl today, then with light, half and more clay volume added in code, then the full clay sample" style="max-height:none;height:auto;width:100%"><figcaption>today, S1 light, S2 half, S3 more, and the full clay sample for comparison</figcaption></figure>
-<figure class="big" style="margin:6px 0;max-width:620px"><img src="style1207/semi_zoom.jpg" alt="Close-ups of the head: today, S1, S2, S3; the face is the same in all, the hair gets smoother and rounder" style="max-height:none;height:auto;width:100%"><figcaption>Close-ups: the face stays; hair and clothes get the clay roundness</figcaption></figure>
-<figure class="big" style="margin:6px 0"><img src="style1207/semi_ingame.jpg" alt="Each version standing at the chapter 3 serve table at game size" style="max-height:none;height:auto;width:100%"><figcaption>In the game at real size</figcaption></figure>
-<p style="margin:4px 0"><b>Way 2, redrawn by Gemini (this afternoon):</b> real in-between paintings (A light clay feel, B halfway, C mostly clay with today's face). Gemini's picture limit blocks it until about 1:15 PM; they come here after.</p>
-</div>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.style1207.s1"> <span><strong>S1</strong> light clay</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.s2"> <span><strong>S2</strong> half clay</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.s3"> <span><strong>S3</strong> more clay</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.wait"> <span><strong>Wait for Gemini's</strong> in-between paintings</span></label></li></ul>
-
-<ol style="margin:4px 0 6px 20px;padding:0">
-<li><b>Felt doll:</b> soft needle-felted wool, tiny fibres, a fuzzy warm edge. Cosy, matches a bakery, very soft at phone size.</li>
-<li><b>Clay figure:</b> handmade clay with faint fingerprints, rounded shapes, a stop-motion look. Reads clearly, lots of charm in faces.</li>
-<li><b>Vinyl toy figurine:</b> smooth soft-matte collectible figure, studio light, gentle shine. The cleanest and most "premium" look.</li>
-<li><b>Painted wooden toy:</b> carved wood with visible grain, hand-painted faces. Warm and simple; the stiffest in poses.</li>
-<li><b>Crochet doll:</b> yarn stitches, plush shapes. Very cute; the busiest texture next to the gingham cloth.</li>
-<li><b>Storybook realism:</b> realistic proportions and light, soft painterly finish. Closest to "semi-realistic" in the usual sense; the biggest change from today's faces.</li>
-</ol>
-<p><b>Samples (5-7 December, the Girl, same pose):</b> felt, clay, vinyl and crochet came out; wood (4) and storybook painting (6) are still to make (Gemini stopped answering after a few pictures; I try again later today).</p>
-<figure class="big" style="margin:6px 0"><img src="style1207/sheet.jpg" alt="The Girl today and as a needle-felted wool doll, a clay figure, a vinyl toy and a crochet doll, same pose with hands in pockets, orange top and grey plaid trousers" style="max-height:none;height:auto;width:100%"><figcaption>0 today, 1 felt, 2 clay, 3 vinyl, 5 crochet</figcaption></figure>
-<figure class="big" style="margin:6px 0"><img src="style1207/ingame.jpg" alt="Each version of the Girl standing at the chapter 3 serve table at game size, full screen above and a closer crop below" style="max-height:none;height:auto;width:100%"><figcaption>In the game at real size (chapter 3 room; the READY button painted out so she is not hidden)</figcaption></figure>
-<ul style="margin:4px 0 6px 18px;padding:0"><li><b>Felt:</b> a lovely real felt doll, but at game size the fuzz and darker colours look busy and greyish next to the painted room.</li><li><b>Clay:</b> the clearest at phone size, the truest colours, closest to today's shape; its soft sheen matches the cookie buttons without being a cookie.</li><li><b>Vinyl:</b> very polished and readable, but bigger head and shiny plastic: more "toy in a shop" than the painted backgrounds.</li><li><b>Crochet:</b> charming up close; at game size the stitches turn to noise and the top came out red, clashing a little with the pink cloth.</li><li><b>All four</b> change the face: today's lashed eyes become simple dot eyes and a small nose appears (that comes with each material).</li></ul>
-<p><b>My pick now: 2, clay.</b> Next step if you like it: the Boy and Grandma in clay too, so you see three different customers before deciding.</p>
-<p><b>Things to weigh:</b> every new style means redrawing all seven customers in three outfits (everyday, beach, winter) and both moods, plus sitting and eating, about 60 pictures; faces would be new, not today's. A good path: pick one or two, I make the Girl and one more customer in them, you judge in a game picture before anything else is redrawn.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.style1207.1"> <span><strong>1</strong> felt</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.2"> <span><strong>2</strong> clay</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.3"> <span><strong>3</strong> vinyl toy</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.4"> <span><strong>4</strong> wooden toy</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.5"> <span><strong>5</strong> crochet</span></label></li><li><label><input type="checkbox" data-id="cur.style1207.6"> <span><strong>6</strong> storybook realism</span></label></li><li class="fb"><span class="fblab">Other ideas or changes:</span><div class="fbrow"><textarea data-fb="cur.style1207.other" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.style1207.other">Submit</button></div><span class="fbsaved" data-fbsaved="cur.style1207.other"></span></li></ul>
-</div>
-<div class="card" id="rv1205">
-<p style="margin-top:0"><b>Release check of everything since 2026.11.30: no blockers, four small fixes made.</b> <b>Submitted as 2026.12.07 on 7 December; test button kept (your pick).</b> <small>5 December. A separate code review of every change, plus editor tests. All on main.</small></p>
-<p><b>Checked and right:</b> prices on every card, pop-up and button (Juice 210, Yoga 320, Grandma 580, oven 600, decorations 550/650/750/350, star 2000); half tips; the 16 beach days (day 1 gentle, the rest 75 s); the ad on every replay; no ad on the first day after opening the app; the day 3 handle lesson (re-tested); New game asks first; old saves load; the "Skip tutorial" test button never shows in the App Store version.</p>
-<p><b>Fixed:</b></p>
-<ol style="margin:4px 0 6px 20px;padding:0"><li><b>Restart could start a frozen day</b> if the ad was slow and Pause was tapped behind it: the day now stays still until the reload (tested: Pause and a second Restart are ignored; after the ad the day runs normally).</li><li><b>Coins on Restart</b> are taken back only after the ad, so closing the app during that ad loses nothing.</li><li><b>Day 3 lesson safety limit:</b> if it ever got stuck it lets the day go after 45 seconds.</li><li><b>No kitchen swipes during the lesson</b>, so the player cannot pull the kitchen away while the lesson moves it.</li></ol>
-<p><b>For you:</b> Apple's reviewers use test accounts, so like the "Chapter 2 test" button (which passed every review) they will also see the red "Skip tutorial (test)" button. Players never see either. My pick: keep it.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.rv1205.keepskip"> <span><strong>Keep the test button</strong> for review</span></label></li><li><label><input type="checkbox" data-id="cur.rv1205.hideskip"> <span><strong>Take it out</strong> of this release (Apple reviews the same build TestFlight gets, so it cannot show for you and hide for them)</span></label></li><li><label><input type="checkbox" data-id="cur.rv1205.build"> <span><strong>Make TestFlight build 2026.12.05 (0)</strong> for my test before submitting</span></label></li></ul>
-</div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <!--INPROGRESS-->
-<div class="card" id="release30">
-<p style="margin-top:0"><b>Release 2026.11.30 (build 4) is live.</b> <small>Apple approved it; it went out by itself (Ready for Distribution on 2 December).</small></p>
-<ul>
-<li>Build (4): everything from 30 November plus the chapter 2 kitchen fix and the Coconut fix.</li>
-<li>New video with the night view (processed by Apple), the seven screenshots, your What's New, header E3 (1 of 1 header asset).</li>
-</ul>
-</div>
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
 <p class="sub" style="margin:0 0 8px">Drafts, nothing in the game yet.</p>
@@ -362,19 +299,20 @@ draw();
 </div>
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
-<p><b>Next release</b> (approved 3 December): <b>TestFlight 2026.12.03 (0)</b> is ready to test.</p>
+<p><b>In review: 2026.12.07 (0)</b>, submitted 7 December; goes live by itself once Apple approves it.</p>
 <ul style="margin:4px 0 6px 18px;padding:0">
 <li>Smaller tips: every tip is half.</li>
+<li>Prices: Juice 210, Yoga 320, Grandma 580, oven 600, kitchen decorations 550 / 650 / 750 / 350; a star costs 2000 coins.</li>
+<li>Beach days: day 1 58 s with small orders, days 2-16 75 s.</li>
+<li>Between-day ads from day 4; none on the first day played after opening the app; every replay shows one.</li>
 <li>Day 3 lesson: the table and kitchen handles can be moved anytime.</li>
-<li>Every replay shows the between-days ad.</li>
-<li>Prices: Juice 210, Yoga 320, Grandma 580, oven 600, kitchen decorations 550 / 650 / 750 / 350; a star costs 2000 coins (was 999).</li>
-<li>Beach days: day 1 58 s with small orders, days 2-16 75 s (were 95).</li>
-<li>No between-days ad on the first day played after opening the app.</li>
-<li>The menu's Play cookie reads NEW GAME and asks "Start a new game?" when there is a saved game.</li>
+<li>The menu's NEW GAME cookie asks "Start a new game?" when there is a saved game.</li>
+<li>Store page: subtitle "Cozy Cooking &amp; Bakery Tycoon", new keywords, evergreen description with Hire Staff, beach promotional text (live already), What's New "Change game balance, update promotional texts."</li>
+<li>Age rating answers updated (no shared location, no dating): still 4+.</li>
 </ul>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
-<p>Nothing here; earlier ideas are kept in the project's to-do list.</p>
+<p>Customer art in a semi-realistic style (semi clay, felt, vinyl ...): samples made 7 December; you said "never mind", so it rests here.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
 <div class="card" id="an4wk">
@@ -457,44 +395,6 @@ draw();
 <ol style="margin:2px 0 6px 20px;padding:0"><li><b>Now, no review:</b> promotional text about the beach chapter.</li><li><b>Next release:</b> subtitle and keywords (card above), description additions.</li><li><b>Preview video</b> with a beach moment; first screenshot check.</li><li><b>Winter chapter launch:</b> an in-app event + promotional text + What's New.</li><li><b>Extra language pages</b> (English UK/Australia) for more keywords.</li><li><b>Measure</b> each step in App Store Connect (needs you signed in on this browser).</li></ol>
 <ul class="checks"><li><label><input type="checkbox" data-id="mk.aso1205.plan"> <span><strong>Follow this plan</strong>, one step per release, ask me before each store change</span></label></li><li><label><input type="checkbox" data-id="mk.aso1205.lang"> <span><strong>Make the extra language pages</strong> (show me the words first)</span></label></li><li><label><input type="checkbox" data-id="mk.aso1205.event"> <span><strong>Plan the winter in-app event</strong></span></label></li></ul>
 </div>
-<div class="card" id="mk1205">
-<p style="margin-top:0"><b>App Store page texts: what is there now, and my suggestions (with App Store best practice).</b> <small>Updated 5 December. Read from App Store Connect (version 2026.11.30, English US). Rules used: only the name, subtitle and keywords are searched; never repeat a word across them; fill the keywords, keep the subtitle readable and the name short; the first lines of the description and the screenshots decide most downloads. Nothing changes without your yes for each line.</small></p>
-<p style="margin:4px 0 8px"><span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">green = new</span> &nbsp; <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">red = taken out</span> &nbsp; plain = stays as it is.</p>
-<p style="margin:6px 0 4px"><b>How it would look on an iPhone</b> (a mock-up drawn with Apple's font, your icon and your real screenshots; Apple only shows the real page after the change, and on the page your preview video plays in the first screenshot's place):</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 10px"><figure class="big" style="margin:0;flex:0 0 470px;max-width:100%"><img src="store1205/now.jpg" alt="Mock-up of the App Store now: search result with subtitle Bake, serve and grow your cafe, and the game page with the old promotional text and description start" style="max-height:none;height:auto;width:100%"><figcaption><b>Now</b></figcaption></figure><figure class="big" style="margin:0;flex:0 0 470px;max-width:100%"><img src="store1205/new.jpg" alt="Mock-up of the App Store with the suggestions: subtitle Cozy Cooking and Bakery Tycoon, the beach chapter promotional text and the new first line of the description" style="max-height:none;height:auto;width:100%"><figcaption><b>Suggested</b></figcaption></figure></div>
-<div class="tw"><table style="font-size:14px"><tr><th style="text-align:left">Text</th><th style="text-align:left">Now → suggestion, and why</th></tr><tr><td style="padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap"><b>Name</b><br><small>30, searched most</small></td><td style="padding:5px 0;vertical-align:top">Food Truck Cafe<br><small><b>Keep, no change.</b> (This is the app's title on the App Store.) 15 of 30 is fine: a name should be easy to remember, and Apple can reject a name stuffed with search words. ("Food", "truck" and "cafe" are already searched from here.)</small></td></tr><tr><td style="padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap"><b>Subtitle</b><br><small>30, searched, shown under the name</small></td><td style="padding:5px 0;vertical-align:top"><span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">Bake, serve &amp; grow your cafe</span><br><span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">Cozy Cooking &amp; Bakery Tycoon</span><br><small>28 of 30. Four words people really search for in this kind of game (cozy, cooking, bakery, tycoon), none repeated from the name. "Cafe" in the old subtitle was wasted (it is in the name). Reads as a quick promise of what the game is.</small></td></tr><tr><td style="padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap"><b>Keywords</b><br><small>100, searched, hidden</small></td><td style="padding:5px 0;vertical-align:top">restaurant,kitchen,chef,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">coffee</span>,dessert,cake,pastry,diner,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">cute</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">sweet</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">waffle</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">ice</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">cream</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">time</span>,<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">management</span><br><small>taken out: <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">bakery</span> <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">time management</span> <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">coffee shop</span> <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">tycoon</span> <span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">cooking</span></small><br><small>100 of 100. Single words with commas and no spaces: Apple joins words across the name, subtitle and keywords, so "ice" + "cream" also finds "ice cream", "time" + "management" finds "time management", and "food truck cooking" works from name + subtitle. No word repeated from the name or subtitle; singular; no "game" or "app".</small></td></tr><tr><td style="padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap"><b>Promotional text</b><br><small>170, not searched, changes any time without review</small></td><td style="padding:5px 0;vertical-align:top"><span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">Run a tiny bakery truck: brew coffee, bake bread and cake, gather fresh ingredients, hire staff, upgrade your kitchen, grow your bakery along the way!</span><br><span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">Now open at the beach: crack coconuts, scoop ice cream and serve a sunny crowd! Bake, brew, hire staff, decorate your kitchen and grow your cozy food truck.</span><br><small>156 of 170 ("hire staff" added 7 December). The one place for current news (changes any time, no review): today's news is the beach; when the next place opens, this line changes to that, while the description stays the same.</small></td></tr><tr><td style="padding:5px 10px 5px 0;vertical-align:top;white-space:nowrap"><b>What's New</b><br><small>shown on the update page</small></td><td style="padding:5px 0;vertical-align:top"><span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px">New outfits for customers. New deco item for kitchen. UI changes and bug fixes.</span><br><span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">A gentler first beach day, a new tip on day 3, and New game now asks before starting over. Fairer coins: smaller tips and new shop prices. Bug fixes.</span><br><small>Players read the first line: lead with what they will feel, not "bug fixes".</small></td></tr></table></div>
-<p style="margin:10px 0 2px"><b>Description</b> (4000; not searched, read by people who open the page). Updated 7 December: evergreen, so it stays true as the game grows: no counts, no named places or items that would make today's content look like all there is, no "coming soon". Only the first 3 lines show before "more", so the first line says what you do in the game; then your text, word for word, with travelling to new places, decorating and Daily Treats added. 7 December: hiring staff has its own section, so it is not lost at the end of Shop &amp; Upgrade; it says only "hire staff", nothing about what they do, because more kinds of staff are coming (cooking, serving ...).</p><div style="white-space:pre-wrap;font:14px/1.5 Nunito,system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0">A cute, cheerful bakery on wheels!<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700"> Bake fresh treats, brew coffee and serve a crowd of hungry, happy customers.</span>
-
-Enjoy a fun mix of baking and time management. Run your very own food truck, serve customers from morning to night, and grow your bakery along the way!
-
-How to Play:
-Bake delicious treats in your mobile kitchen and serve them before your customers&#x27; patience daisies wilt. Arrange your table your way before each day. Earn coins to upgrade your equipment, unlock new recipes, and meet new customers!<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">
-
-Take Your Truck Places:
-As you play, drive your truck to new places, each with its own treats to make, new tools to master and new customers to meet.</span>
-
-Gather Fresh Ingredients:
-Pick fresh apples right from the trees, squeeze juice, use coffee beans, and prepare a variety of ingredients to keep your kitchen stocked and ready to go.
-
-Bake with Ovens:
-Unlock new ovens as you progress through the game. Match the right oven to each unique bakery item, and serve your treats fresh out of the heat.
-
-Serve the Customers:
-Meet a variety of customers, each with their own personality. Grandma tips double, the Chef orders big, the Yoga lady never hurries, and the Businessman tips triple but will not wait. Serve their orders quickly to keep them happy and earn tips.
-
-<span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">Hire Staff:</span>
-Hire staff with your stars to help keep every customer happy.
-
-Shop &amp; Upgrade:
-Use the money you earn after completing levels to buy new recipes, upgrade your kitchenware, <span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">decorate your kitchen, </span>and invite new regulars to your truck.<span style="background:#fde2e4;color:#a33a46;text-decoration:line-through;border-radius:4px;padding:0 2px"> Hire staff with your stars to help keep every customer happy.</span> <small>(moved up into Hire Staff)</small><span style="background:#d9f2e6;color:#1d6b46;border-radius:4px;padding:0 2px;font-weight:700">
-
-Daily Treats:
-Come back every day for a sweet little gift.</span></div>
-<p><b>Also on the page:</b> the screenshot captions already follow good practice (short, one idea each: "Serve quickly to earn tips", "Scoop ice cream on the beach" ...); keep them. The preview video plays first and shows only chapter 1: a beach moment there is the next biggest win. The in-app purchase names ("Remove Ads", "15 Stars") are searched too and are fine.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="mk.store1205b.sub"> <span><strong>Subtitle</strong> Cozy Cooking &amp; Bakery Tycoon</span></label></li><li><label><input type="checkbox" data-id="mk.store1205b.keys"> <span><strong>Keywords</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205b.promo"> <span><strong>Promotional text</strong> as suggested (can go live today, no review)</span></label></li><li><label><input type="checkbox" data-id="mk.store1205b.desc"> <span><strong>Description</strong> as suggested</span></label></li><li><label><input type="checkbox" data-id="mk.store1205b.new"> <span><strong>What's New</strong> as suggested (with the next release)</span></label></li><li><label><input type="checkbox" data-id="mk.store1205b.video"> <span><strong>Preview video</strong>: add a beach moment (make a draft)</span></label></li><li class="fb"><span class="fblab">Change some words:</span><div class="fbrow"><textarea data-fb="mk.store1205b.edit" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="mk.store1205b.edit">Submit</button></div><span class="fbsaved" data-fbsaved="mk.store1205b.edit"></span></li></ul>
-</div>
-
-
 <div id="lightbox"><img alt=""></div>
 <script>
 (function(){var lb=document.getElementById('lightbox'),li=lb.querySelector('img');
