@@ -89,6 +89,10 @@ public class LevelManager : MonoBehaviour
         // IMPORTANT: Ensure AudioManager exists (create if missing)
         EnsureAudioManagerExists();
 
+        // the store checks a Remove Ads purchase as soon as a day starts, not only when the first Shop opens: after a
+        // reinstall a buyer could otherwise get an ad on a day 1 Restart (code scan 7 December 2026, C1)
+        RemoveAds.Init();
+
         // DEBUG: bypass session level and jump to specific level
         if (debugMode)
         {

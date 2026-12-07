@@ -107,3 +107,4 @@ The game is live and working. These were reviewed and the owner chose not to cha
   - More ad networks for better pay in Asia.
   - Store page in Indonesian, Vietnamese and Thai.
   - Short videos, a Reddit post and a press email at the winter launch.
+- **P1 of review-2026-12-07-playtest.md (open):** after "Two more flavours" the wider ice cream station can cover the food next to it the next morning (red, Ready grey). `FixedStation.PushOthersOff` uses a circle test while Ready uses `DraggableFood.HasOverlap` (box); a first fix (also test HasOverlap) failed in the editor on 7 Dec 2026: `allFoodItems` is still null when PushOthersOff runs, and a later call found no free spot. Repro scripts: `Docs/tools/recipes/pt1207/p1_*`.
