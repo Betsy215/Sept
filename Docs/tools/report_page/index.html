@@ -90,12 +90,12 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Nothing waiting on you for the release:</b> 2026.12.07 is in Apple's review and goes live by itself.</p>
-<p><b>To look at when you like:</b> the blue room tries and the other drafts in Chapter 3.</p>
+<p><b>Test TestFlight build 2026.12.07 (2)</b> on your phone: the new Unity 6 + Xcode 27 version (card in Current).</p>
+<p><b>Nothing to do for the release:</b> 2026.12.07 (1) is in Apple's review and goes live by itself.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Resubmitted 7 December, about 2 PM:</b> 2026.12.07 (1) with the Remove Ads fix and your new store page; it goes live by itself after Apple approves it. Test run and code scan results are in Current.</p>
-<p><b>Next:</b> on the live day, check the header; after a week, the new analysis compared with the saved one; then Xcode 27 and a newer Unity before April (that stops Apple's SDK emails).</p>
+<p><b>Next:</b> on the live day, check the header; after a week, the new analysis compared with the saved one; Unity 6 + Xcode 27 goes into the release after this one, once you have tested build (2).</p>
 </div>
 </div>
 </div>
@@ -164,6 +164,20 @@ Come back every day for a sweet little gift.</td></tr>
 <li><label><input type="checkbox" data-id="cur.bal1207.b"> <span><strong>b</strong> at most 3 items per order on days 4-7 (4-item orders from day 8)</span></label></li>
 <li><label><input type="checkbox" data-id="cur.bal1207.keep"> <span><strong>Keep</strong> as it is</span></label></li>
 <li class="fb"><span class="fblab">Something else:</span><div class="fbrow"><textarea data-fb="cur.bal1207.other" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.bal1207.other">Submit</button></div><span class="fbsaved" data-fbsaved="cur.bal1207.other"></span></li>
+</ul>
+</div>
+<div class="card" id="sdk1207">
+<p style="margin-top:0"><b>Apple's SDK warning: the game now builds with Xcode 27 (iOS 27 SDK), on Unity 6.</b> <small>7 December. Apple requires this for uploads from April 2027.</small></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>Unity 6.3 LTS</b> (the free Unity with Apple's new app setup; Unity 2022 has it only on the paid Enterprise plan). The game opened and compiled in it with no errors; the ads, purchases and analytics parts moved to their Unity 6 versions.</li>
+<li><b>Xcode 27.2 on macOS 27</b>; some ad libraries had to be set to iOS 15 (Xcode 27's minimum, same as our game).</li>
+<li><b>TestFlight build 2026.12.07 (2)</b> is the Unity 6 + Xcode 27 version, for your test only. The release in review keeps build (1) from the old Unity.</li>
+<li>Kept on its own branch until you have tested it; the old Unity still works for any quick fix to the live game.</li>
+</ul>
+<p><b>To test on your phone (build 2):</b> start a new game and play a few days; buy something in the shop; open the $ tab (Remove Ads, 15 Stars show their prices); a between-day ad on day 4; Daily Treats; close and reopen the app (the game continues).</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.sdk1207.good"> <span><strong>Looks good</strong>: use Unity 6 + Xcode 27 from the next release</span></label></li>
+<li class="fb"><span class="fblab">Something is wrong:</span><div class="fbrow"><textarea data-fb="cur.sdk1207.issue" rows="2" placeholder="Write what happened"></textarea><button type="button" data-fbsend="cur.sdk1207.issue">Submit</button></div><span class="fbsaved" data-fbsaved="cur.sdk1207.issue"></span></li>
 </ul>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
