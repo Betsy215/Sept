@@ -133,7 +133,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="card" id="qa1208funnel">
 <p style="margin-top:0"><b>"Impressions, page views, conversions: which one drives the others, and how does our game do? What did the header, icon and texts do?"</b> <small>Asked 8 December.</small></p>
-<p>Answered in <a href="#marketing">Marketing</a>. In short: impressions are the root; ours come almost only from Apple's browse lists and jump on release days; the page converts a little below a typical game; the big gap is players not coming back after day 1. The icon and header show no clear lift yet; the texts are one day old.</p>
+<p>Answered in <a href="#marketing">Marketing</a>. In short: impressions are the root; ours come almost only from Apple's browse lists and jump on release days; the page converts a little below a typical game; the big gap is players not coming back after day 1. Counted per 1,000 impressions, the week with the header and the old icon was the best; since the new icon it is lower, which is worth a real test; the texts are one day old.</p>
 <ul class="checks"><li><label><input type="checkbox" data-id="qa.funnel1208.seen"> <span>Seen, remove this</span></label></li></ul>
 </div>
 </div>
@@ -445,32 +445,44 @@ draw();
 
 <h2 id="marketing"><span class="n">8</span>Marketing</h2>
 <div class="card" id="mkfunnel">
-<p style="margin-top:0"><b>The App Store funnel: what drives what, and how Food Truck Cafe does.</b> <small>8 December. Apple's numbers for 8 November to 7 December.</small></p>
-<p><b>The chain, top to bottom:</b></p>
-<ol class="plan">
-<li><b>Impressions</b> = how many people see the game's icon and name anywhere in the App Store (search results, lists, Today, Games). <b>This is the root.</b> Nothing below can be bigger than this. Driven by: search words and ranking, Apple's lists of new and updated games, being featured, links and ads from outside.</li>
-<li><b>Product page views</b> = how many of them tap to open the page. Driven by what shows in the list: <b>icon, name, subtitle, rating, first screenshots.</b></li>
-<li><b>Downloads</b> = how many then press Get. Driven by the page itself: <b>screenshots, video, header, description, ratings.</b> (Some press Get straight from a list without opening the page.) Apple's "conversion rate" = downloads out of impressions.</li>
-<li><b>After the download</b> (inside the game): opening it, finishing the tutorial, coming back the next day (retention). This decides ads and purchases, and Apple also ranks games higher when players keep them.</li>
-</ol>
-<p><b>Our numbers per day:</b></p>
+<p style="margin-top:0"><b>The App Store funnel, counted from impressions.</b> <small>Redone 8 December with impressions as the base. Apple's numbers plus the game's own player data, 8 November to 7 December (13,032 impressions).</small></p>
+<p><b>Out of every 1,000 people who see the game in the App Store:</b></p>
 <div class="tw"><table style="font-size:14px">
-<tr><th>Period</th><th class="n">Impressions</th><th class="n">Page views</th><th class="n">Downloads</th><th class="n">Open the page, of 100 who see it</th><th class="n">Download, of 100 who open it</th></tr>
-<tr><td>8-13 Nov, before the release run</td><td class="n">148</td><td class="n">20</td><td class="n">2.2</td><td class="n">13</td><td class="n">11</td></tr>
-<tr><td>14-25 Nov, six releases in 12 days</td><td class="n">761</td><td class="n">126</td><td class="n">8.7</td><td class="n">16</td><td class="n">7</td></tr>
-<tr><td>26 Nov-1 Dec, header on, old icon</td><td class="n">236</td><td class="n">61</td><td class="n">5.5</td><td class="n">26</td><td class="n">9</td></tr>
-<tr><td>2-7 Dec, new icon + header</td><td class="n">266</td><td class="n">57</td><td class="n">3.8</td><td class="n">21</td><td class="n">7</td></tr>
+<tr><th>Step</th><th class="n">People left</th><th>What decides this step</th></tr>
+<tr><td><b>See the icon and name</b> (impression)</td><td class="n">1,000</td><td>search words and ranking, Apple's lists of new and updated games, featuring</td></tr>
+<tr><td>Open the page</td><td class="n">179</td><td>icon, name, subtitle, rating, first screenshots</td></tr>
+<tr><td>Download</td><td class="n">13</td><td>the page: screenshots, video, header, description</td></tr>
+<tr><td>Open the game</td><td class="n">11</td><td></td></tr>
+<tr><td>Finish the tutorial</td><td class="n">7.7</td><td>the tutorial</td></tr>
+<tr><td>Finish day 1</td><td class="n">5.8</td><td>day 1</td></tr>
+<tr><td>Finish day 2</td><td class="n">3.1</td><td>a reason to go on</td></tr>
+<tr><td>Finish day 3</td><td class="n">1.6</td><td></td></tr>
+<tr><td>Reach day 6</td><td class="n">1.2</td><td></td></tr>
+</table></div>
+<p>1,000 impressions earn about <b>$0.20</b> in ads right now. We get about 210 impressions on a normal day.</p>
+<p><b>The same count for each period</b> (per 1,000 impressions):</p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>Period</th><th class="n">Impressions a day</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
+<tr><td>8-13 Nov: before the release run</td><td class="n">148</td><td class="n">133</td><td class="n">15</td><td class="n">3.4</td><td class="n">2.3</td></tr>
+<tr><td>14-25 Nov: six releases in 12 days</td><td class="n">761</td><td class="n">165</td><td class="n">11</td><td class="n">4.7</td><td class="n">2.4</td></tr>
+<tr><td>26 Nov-1 Dec: header on, old icon, no release</td><td class="n">236</td><td class="n">259</td><td class="n">23</td><td class="n">13</td><td class="n">7.1</td></tr>
+<tr><td>2-7 Dec: new icon + header</td><td class="n">266</td><td class="n">214</td><td class="n">14</td><td class="n">7.5</td><td class="n">3.8</td></tr>
+<tr class="sum"><td>All 30 days</td><td class="n">434</td><td class="n">179</td><td class="n">13</td><td class="n">5.8</td><td class="n">3.1</td></tr>
 </table></div>
 <p><b>What this says:</b></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Impressions come from releases, not search.</b> 73 of our 78 daily page views come from browsing Apple's lists, only 5 from search. Every release day is a spike (2 December: 550 impressions against about 210 on a normal day); the six releases in mid-November gave five times the impressions. Search is nearly untouched: that is exactly what the new subtitle and keywords aim at.</li>
-<li><b>Header (from about 25 November):</b> it sits on the page, so it can only change "download, of 100 who open it". That went 7 → 9, then back to 7. <b>No clear effect.</b></li>
-<li><b>New icon (2 December):</b> it shows in lists, so it would change "open the page". Leaving out the release day that stayed at 26 before and after; downloads were 3.8 a day against 5.5. With only 23 and 33 downloads in each period that difference is within chance. <b>No visible lift so far.</b></li>
-<li><b>New texts:</b> the promotional text went live on 7 December, the subtitle, keywords and description on 8 December. <b>Too early to read</b>; search changes take two to four weeks to show.</li>
-<li><b>Against other games</b> (Apple's benchmark, free simulation games with purchases, week of 9-15 November): our conversion rate is 1.25 %, between the lower quarter (0.84 %) and the middle (1.81 %): a little below typical. <b>Day-1 retention is 10 %, where the lower quarter starts at 26 % and the middle is 35 %.</b></li>
+<li><b>Not all impressions are worth the same.</b> During the release run impressions were five times higher, but each 1,000 gave only 11 downloads: people scrolling Apple's "updated" lists are less interested. In the quiet week after, each 1,000 gave 23.</li>
+<li><b>The week with the header and the OLD icon was the best per impression</b>: 23 downloads and 13 players finishing day 1 from every 1,000, well above every other period.</li>
+<li><b>Since the new icon (2 December) each 1,000 impressions gives 14 downloads, not 23.</b> Leaving out the release day it is 17. With 33 and 23 downloads in the two periods this is probably not just chance, but it is not proven: the two weeks also differ in other ways. It is worth a real test (below).</li>
+<li><b>Header:</b> it came with the best week, so it may help; it cannot be separated from the old icon in these numbers.</li>
+<li><b>New texts:</b> live since 7 and 8 December; nothing to read yet.</li>
+<li><b>Where the 1,000 are lost:</b> 821 never tap, 166 more leave the page without downloading, and of the 13 who download only 3 finish day 2. Apple's benchmark says the same: our downloads per impression are a little under a typical game (1.25 % against 1.81 %), our day-1 return is far under (10 % against 35 %).</li>
 </ul>
-<p><b>My read:</b> the store page is not the weak spot. The two things that would move the most: (1) more impressions, from search (the new words, give them a few weeks) and from a steady release rhythm; (2) keeping players past day 1, which is where 4 of 5 stopped again on 7 December. Chapter 3 helps the players who stay; a reason to play day 2 helps the many who leave.</p>
+<p><b>What would move the result most, in order:</b> (1) more impressions of the good kind: search, through the new subtitle and keywords; (2) the icon: find out which one really brings more taps and downloads; (3) a reason to play day 2.</p>
+<p><b>Icon test:</b> Apple can show the old icon to half of the visitors and the new one to the other half and count downloads for each (Product Page Optimization). It needs both icons inside one build, so it goes with the next release. My pick: do it.</p>
 <ul class="checks">
+<li><label><input type="checkbox" data-id="mk.funnel1208.icontest"> <span><strong>Test the icons</strong>: old against new, in the next release</span></label></li>
+<li><label><input type="checkbox" data-id="mk.funnel1208.oldicon"> <span><strong>Go back to the old icon</strong> without a test</span></label></li>
 <li><label><input type="checkbox" data-id="mk.funnel1208.day1"> <span><strong>Give me ideas</strong> for keeping players after day 1</span></label></li>
 <li><label><input type="checkbox" data-id="mk.funnel1208.seen"> <span>Seen, remove this</span></label></li>
 </ul>
