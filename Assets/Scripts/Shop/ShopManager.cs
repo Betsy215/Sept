@@ -1018,6 +1018,10 @@ public class ShopManager : MonoBehaviour
             var noteText = item.itemName == "Yoga" ? "Hire her later with stars" : item.specialNote;
             var hasNote = note != null && !string.IsNullOrWhiteSpace(noteText);
             if (note != null) { note.text = noteText ?? ""; note.gameObject.SetActive(hasNote); if (onPaper) note.color = new Color(0.22f, 0.50f, 0.32f); }   // green ink on the paper
+            // a customer's card wears "New customer!" beside the cookie, tilted like a remark written by hand (owner,
+            // 9 December 2026: "for new customer, in their shop panel, i want to show new customer"; place 4 of four)
+            var remark = EnsureRemarkLabel();
+            if (remark != null) { remark.gameObject.SetActive(item.itemType == ItemType.Character); remark.color = onPaper ? new Color(0.80f, 0.30f, 0.26f) : new Color(1f, 0.72f, 0.68f); }
             // fixed places (owner, 16 October): the price and a two-line description in one label, the one-line note
             // under it; every card's text was cut to fit, so nothing is measured and nothing can overlap
             var shift = 0f;
@@ -1062,6 +1066,21 @@ public class ShopManager : MonoBehaviour
         var key = item.itemName ?? "";
         if (popupNames.TryGetValue(key, out var byKey)) return byKey;
         return key.Length > 0 ? key : null;
+    }
+
+    private TextMeshProUGUI remarkLabel;
+    /// "New customer!" on a customer's card: a copy of the description label (its hand, its weight), two short lines to
+    /// the right of the cookie, tilted 12 degrees.
+    private TextMeshProUGUI EnsureRemarkLabel()
+    {
+        if (popupItemInfo == null) return null;
+        if (remarkLabel != null) return remarkLabel;
+        var go = Instantiate(popupItemInfo.gameObject, popupItemInfo.transform.parent); go.name = "PopupRemark";
+        remarkLabel = go.GetComponent<TextMeshProUGUI>();
+        remarkLabel.enableAutoSizing = false; remarkLabel.text = "New<br>customer!"; remarkLabel.fontSize = 54f; remarkLabel.margin = Vector4.zero;
+        remarkLabel.alignment = TextAlignmentOptions.Center; remarkLabel.lineSpacing = -30f; remarkLabel.characterSpacing = 0f; remarkLabel.raycastTarget = false;
+        var rt = remarkLabel.rectTransform; rt.sizeDelta = new Vector2(360f, 160f); rt.anchoredPosition = new Vector2(330f, 400f); rt.localRotation = Quaternion.Euler(0f, 0f, 12f);
+        return remarkLabel;
     }
 
     private TextMeshProUGUI noteLabel;

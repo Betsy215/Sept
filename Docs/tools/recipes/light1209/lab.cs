@@ -1,7 +1,7 @@
 // Night light lab (9 Dec 2026): editor preview only, run in play mode on a frozen night with the lamp lit. Hides
 // NightLight's own sheet / warm pool / air glow and builds a replacement from the numbers below. __X__ are filled by run.py.
 float DARK = __DARK__f, ITEMDARK = __ITEMDARK__f, RX = __RX__f, RY = __RY__f, CY = __CY__f, POW = __POW__f, WARM = __WARM__f;
-float BEAM = __BEAM__f, HALO = __HALO__f, CUSTDIM = __CUSTDIM__f, CUSTWARM = __CUSTWARM__f, SHADOW = __SHADOW__f, TOPGRAD = __TOPGRAD__f, FLOOR = __FLOOR__f, RESET = __RESET__f, EDGE = __EDGE__f;
+float BEAM = __BEAM__f, HALO = __HALO__f, CUSTDIM = __CUSTDIM__f, CUSTWARM = __CUSTWARM__f, SHADOW = __SHADOW__f, TOPGRAD = __TOPGRAD__f, FLOOR = __FLOOR__f, RESET = __RESET__f, EDGE = __EDGE__f, KEEPLAMP = __KEEPLAMP__f, CORE = __CORE__f, WR = __WR__f, WG = __WG__f, WB = __WB__f;
 var nl = UnityEngine.Object.FindObjectOfType<NightLight>(); if (nl == null) return "no NightLight";
 var FL = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
 var old = GameObject.Find("LightLab"); if (old != null) UnityEngine.Object.DestroyImmediate(old);
@@ -10,7 +10,7 @@ foreach (var c in UnityEngine.Object.FindObjectsOfType<CustomerController>()) pe
 var yoga = UnityEngine.Object.FindObjectOfType<YogaHire>(); if (yoga != null) foreach (var r in yoga.GetComponentsInChildren<SpriteRenderer>()) if (r.name == "Back" || r.name == "Front") people.Add(r);
 var blk0 = new MaterialPropertyBlock(); foreach (var r in people) { r.GetPropertyBlock(blk0); blk0.SetColor("_Color", Color.white); r.SetPropertyBlock(blk0); }
 nl.enabled = RESET > 0f;
-foreach (var n in new[] { "sheet", "warm", "air", "halo" }) { var r = typeof(NightLight).GetField(n, FL).GetValue(nl) as SpriteRenderer; if (r != null) r.enabled = RESET > 0f; }
+foreach (var n in new[] { "sheet", "warm", "air", "halo" }) { var r = typeof(NightLight).GetField(n, FL).GetValue(nl) as SpriteRenderer; if (r != null) r.enabled = RESET > 0f || (KEEPLAMP > 0f && (n == "halo" || n == "air")); }
 if (RESET > 0f) { typeof(NightLight).GetField("nextScan", FL).SetValue(nl, 0f); typeof(NightLight).GetField("lastK", FL).SetValue(nl, -1f); ((System.Collections.IDictionary)typeof(NightLight).GetField("tinted", FL).GetValue(nl)).Clear(); return "reset: the game's own light"; }
 var lab = new GameObject("LightLab").transform;
 var clothSr = GameObject.Find("TableCloth").GetComponent<SpriteRenderer>(); var cloth = clothSr.bounds; var clothTop = cloth.max.y;
@@ -19,11 +19,11 @@ var fixture = typeof(NightLight).GetField("fixture", FL).GetValue(nl) as SpriteR
 var lampX = fixture.bounds.center.x; var lampY = fixture.bounds.min.y + 0.12f;
 float px0 = clothSr.bounds.center.x, py0 = clothTop - CY * clothSr.bounds.size.y;
 var add = new Material(Shader.Find("Legacy Shaders/Particles/Additive"));
-var navy = new Color(0.05f, 0.06f, 0.20f); var warmC = new Color(1f, 0.72f, 0.40f); var nightTint = new Color(0.40f, 0.44f, 0.68f);
+var navy = new Color(0.05f, 0.06f, 0.20f); var warmC = new Color(WR, WG, WB); var nightTint = new Color(0.40f, 0.44f, 0.68f);
 System.Func<float, float, float> L = (x, y) =>
 {
     var dx = (x - px0) / RX; var dy = (y - py0) / RY; var d = Mathf.Sqrt(dx * dx + dy * dy);
-    var pool = Mathf.Exp(-Mathf.Pow(d, POW));
+    var pool = Mathf.Exp(-Mathf.Pow(d, POW)); if (CORE > 0f) pool = (1f - CORE) * pool + CORE * Mathf.Exp(-Mathf.Pow(d / 0.5f, 2f));
     if (TOPGRAD > 0f) { var t = Mathf.Clamp01((clothTop - y) / (cloth.size.y * TOPGRAD)); pool = Mathf.Max(pool, 0f) * 0f + (1f - Mathf.SmoothStep(0f, 1f, t)) * Mathf.Exp(-Mathf.Pow(Mathf.Abs(x - px0) / (RX * 1.6f), 2f)); }
     return Mathf.Clamp01(FLOOR + (1f - FLOOR) * pool);
 };
