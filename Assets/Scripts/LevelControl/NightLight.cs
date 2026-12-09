@@ -12,9 +12,16 @@ using UnityEngine;
 ///    lights"). The tutorials showed it too, bought or not, while they played at night (27 November to 9 December 2026; TutorialDirector.AtNight). It casts a warm pool on the tablecloth
 ///    only, brightest in the middle of the cloth and fading gradually out to its edges, with a small halo round the light;
 ///    the customers and the background are left as they are.
+/// The lit table since 9 December 2026 (owner: "it needs to be real light effect ... leave the lamp itself unchanged, we
+/// only need to change the light effect on table", their pick 12 of the second round of previews): once the lamp is on
+/// the night on the table deepens (DarkLit) and opens in a round pool under the lamp; the pool's light is ADDED to the
+/// cloth and the food (Resources/Lights/LightAdd.shader), not laid over them as a pale layer; a faint beam hangs in the
+/// air between the lamp and the pool; the customers stand in the night's shade with a little warm light on them. A night
+/// without the lamp is as before. Lab and previews: Docs/tools/recipes/light1209, Store/light_2026-12-09.
 /// Placement: the pendant's cord top sits just above the screen and the shade hangs 0.55 to 1.3 world units below the top
 /// edge, between the settings and pause buttons and above the order bubbles. Nothing here takes taps (sprites only, no
-/// colliders, no UI). Only the default sprite shader is used (normal blending), so it renders the same in an iOS build.
+/// colliders, no UI). The lamp and the night sheet use the default sprite shader; the pool, beam and customer glow use LightAdd
+/// (in Resources, so it is in every build; without it those three are simply left out).
 /// Night strength follows DayNightTint.CurrentStage (dusk 0.4, night 1); a day that starts already at night shows the light
 /// hanging and lit, without the drop. Built at runtime by LevelManager next to DayNightTint; the scene reload of a new
 /// day, a restart or the map removes it. Drafts and previews: Store/lamp_2026-11-26 (HangingLightPreview, editor only).
@@ -31,29 +38,40 @@ public class NightLight : MonoBehaviour
     private const float Dim = 0.24f;                 // the navy sheet's alpha over the cloth at full night (owner: "a tiny bit darker")
     // the pool's brightest point is the middle of the tablecloth, fading slowly out to its edges (owner, 27 November 2026:
     // "make the brightest part in the middle of the table ... brighter and more gradient")
-    private const float PoolRadius = 1.6f, Falloff = 1.3f, PoolLift = 0.9f;
-    private const float WarmPeak = 0.42f, AirPeak = 0.04f, HaloPeak = 0.22f;
-    private const float TopFade = 0.4f;              // the warm light fades in over this much below the cloth's back edge
+    // 9 December 2026: a round pool exp(-d^2) over an ellipse PoolRX x PoolRY, its middle PoolDown of the cloth below the
+    // cloth's back edge
+    private const float PoolRX = 2.3f, PoolRY = 1.9f, PoolDown = 0.40f;
+    private const float DarkLit = 0.55f;             // the navy over the cloth outside the pool once the lamp is on
+    private const float ItemDark = 0.75f;            // how far the things on the table go to LitTint outside the pool
+    private const float WarmPeak = 0.22f, BeamPeak = 0.16f, AirPeak = 0.04f, HaloPeak = 0.22f;   // WarmPeak and BeamPeak are added light
+    private const float CustomerDim = 0.7f, CustomerGlow = 0.10f;
+    private const float TopFade = 0.35f;             // the warm light fades in over this much below the cloth's back edge
     private const float TutorialDelay = 0.4f;        // the tutorial opens with the drop (28 November 2026; was 1.5 s, after the first note)
     private const float PendantDrop = 0.55f;         // the pendant's attach point rests this far below the screen's top edge
     private static readonly Color Navy = new Color(0.07f, 0.08f, 0.21f);
     private static readonly Color NightTint = new Color(0.58f, 0.60f, 0.74f);
-    private static readonly Color WarmColour = new Color(1f, 0.78f, 0.48f);
+    private static readonly Color LitTint = new Color(0.40f, 0.44f, 0.68f);
+    private static readonly Color CustomerTint = new Color(0.52f, 0.56f, 0.80f);
+    private static readonly Color WarmColour = new Color(1f, 0.78f, 0.48f);       // the glow in the air round the lamp (unchanged)
+    private static readonly Color PoolColour = new Color(1f, 0.72f, 0.40f);
+    private static readonly Color BeamColour = new Color(1f, 0.80f, 0.50f);
+    private static readonly Color CustomerGlowColour = new Color(1f, 0.74f, 0.42f);
     private static readonly Color HaloColour = new Color(1f, 0.86f, 0.58f);
     private static readonly Color CordColour = new Color(0.27f, 0.23f, 0.2f);
     // where the light's glow sits below the attach point, as a share of the painted height
     private static float LightAt(string art) => art == "mushroom" ? 0.8f : art == "rattan" ? 0.85f : 0.75f;
 
-    private SpriteRenderer sheet, warm, air, fixture, emit, cord, halo;
+    private SpriteRenderer sheet, warm, air, fixture, emit, cord, halo, beam, customerGlow;
+    private Material addMaterial;
     private Texture2D sheetTex;
     private Transform pivot;
     private Sprite off, on;
     private bool fairy, started, tutorial;
     private static int FoodLayer;
-    private float clothTop, poolX, poolY, rest, start, height, painted, lightX, startedAt, dropStart = -1f, lastLit = -1f, lastK, nextScan;
+    private float clothTop, poolX, poolY, rest, start, height, painted, lightX, startedAt, dropStart = -1f, lastLit = -1f, lastK, nextScan, scanLit = -1f;
     private Bounds cloth;
     private MaterialPropertyBlock block;
-    private readonly Dictionary<SpriteRenderer, float> tinted = new Dictionary<SpriteRenderer, float>();
+    private readonly Dictionary<SpriteRenderer, Color32> tinted = new Dictionary<SpriteRenderer, Color32>();
     private static Sprite glowSprite, cordSprite;
 
     /// The light has dropped in and is fully on (true too when this chapter has no light to show). The tutorial waits for
@@ -77,7 +95,7 @@ public class NightLight : MonoBehaviour
         if (frontSr != null) cloth.Encapsulate(frontSr.bounds);
         var back = GameObject.Find("ClothBack"); var backSr = back != null ? back.GetComponent<SpriteRenderer>() : null;   // the far edge's lip (TableLayer.AddBackEdge) dims with the cloth
         if (backSr != null) cloth.Encapsulate(backSr.bounds);
-        poolX = clothSr.bounds.center.x; poolY = clothSr.bounds.center.y;   // the middle of the cloth itself (not its front drop)
+        poolX = clothSr.bounds.center.x; poolY = clothTop - PoolDown * clothSr.bounds.size.y;   // on the cloth itself (not its front drop)
 
         sheet = MakeSr("NightSheet", transform, null, "Table", 2);   // over the cloth and its front drop, under everything on it
         sheet.transform.position = new Vector3(cloth.center.x, cloth.center.y, 0f);
@@ -106,20 +124,31 @@ public class NightLight : MonoBehaviour
         height = off.bounds.size.y;                  // the whole picture (pivot at the top: it hangs below its attach point)
         painted = fairy ? 0.69f : 0.75f;            // its painted part (Resources/Lights metas: ppu set so pendants are 0.75 tall, the string 3.0 wide)
 
-        // the warm pool, exactly over the cloth, fading in below its back edge
-        var tex = new Texture2D(48, 48, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-        var px = new Color[48 * 48];
-        for (var y = 0; y < 48; y++) for (var x = 0; x < 48; x++)
+        // the warm pool, exactly over the cloth, fading in below its back edge; its light is added
+        var addShader = Resources.Load<Shader>("Lights/LightAdd");
+        if (addShader != null) addMaterial = new Material(addShader);
+        if (addMaterial != null)
         {
-            var wx = cloth.min.x + (x + 0.5f) / 48f * cloth.size.x; var wy = cloth.min.y + (y + 0.5f) / 48f * cloth.size.y;
-            var fade = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((clothTop - wy) / TopFade));
-            px[y * 48 + x] = new Color(1f, 1f, 1f, Pool(wx, wy) * fade);
+            var tex = new Texture2D(64, 64, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            var px = new Color[64 * 64];
+            for (var y = 0; y < 64; y++) for (var x = 0; x < 64; x++)
+            {
+                var wx = cloth.min.x + (x + 0.5f) / 64f * cloth.size.x; var wy = cloth.min.y + (y + 0.5f) / 64f * cloth.size.y;
+                var fade = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((clothTop - wy) / TopFade));
+                px[y * 64 + x] = new Color(1f, 1f, 1f, Pool(wx, wy) * fade);
+            }
+            tex.SetPixels(px); tex.Apply();
+            warm = MakeSr("WarmPool", transform, Sprite.Create(tex, new Rect(0, 0, 64, 64), new Vector2(0.5f, 0.5f), 64f / cloth.size.y, 0, SpriteMeshType.FullRect), "FoodItems", 60);
+            warm.sharedMaterial = addMaterial;
+            warm.transform.position = new Vector3(cloth.center.x, cloth.center.y, 0f);
+            warm.transform.localScale = new Vector3(cloth.size.x / cloth.size.y, 1f, 1f);
+            warm.color = Clear(PoolColour);
+            // a little of the lamp's warmth on the customers behind the table
+            customerGlow = MakeSr("CustomerGlow", transform, GlowSprite(), "Default", 50);
+            customerGlow.sharedMaterial = addMaterial;
+            customerGlow.transform.position = new Vector3(lightX, clothTop + 0.9f, 0f);
+            customerGlow.transform.localScale = new Vector3(1.78f, 1.10f, 1f); customerGlow.color = Clear(CustomerGlowColour);
         }
-        tex.SetPixels(px); tex.Apply();
-        warm = MakeSr("WarmPool", transform, Sprite.Create(tex, new Rect(0, 0, 48, 48), new Vector2(0.5f, 0.5f), 48f / cloth.size.y, 0, SpriteMeshType.FullRect), "FoodItems", 60);
-        warm.transform.position = new Vector3(cloth.center.x, cloth.center.y, 0f);
-        warm.transform.localScale = new Vector3(cloth.size.x / cloth.size.y, 1f, 1f);
-        warm.color = Clear(WarmColour);
 
         var top = cam.transform.position.y + cam.orthographicSize;
         pivot = new GameObject("NightLightCord").transform; pivot.SetParent(transform, false);
@@ -141,8 +170,35 @@ public class NightLight : MonoBehaviour
         halo.transform.localScale = fairy ? new Vector3(1.5f, 0.35f, 1f) : new Vector3(0.5f, 0.5f, 1f);
         halo.color = Clear(HaloColour);
         if (emitSprite != null) { emit = MakeSr("LightOn", fixture.transform, emitSprite, "FoodItems", 72); emit.enabled = false; }
+        if (addMaterial != null && !fairy) BuildBeam(pivot.position.y - rest - height + BeamFromBottom);
         Place(start, 0f);
     }
+
+    private const float BeamFromBottom = 0.12f;      // the beam starts this far above the pendant's lower edge
+
+    /// The beam: a soft cone of added light from the pendant (lampY at rest) down to just under the pool's middle,
+    /// narrow at the lamp, as wide as the pool below, fading out toward the table.
+    private void BuildBeam(float lampY)
+    {
+        const int bw = 64, bh = 96; const float edge = 2.2f, topHalf = 0.16f;
+        var bottom = poolY + PoolRY * 0.15f; var bottomHalf = PoolRX * 1.05f; var length = lampY - bottom;
+        if (length <= 0.2f) return;
+        var tex = new Texture2D(bw, bh, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp }; var px = new Color[bw * bh];
+        for (var y = 0; y < bh; y++) for (var x = 0; x < bw; x++)
+        {
+            var v = (y + 0.5f) / bh; var half = Mathf.Lerp(bottomHalf, topHalf, v) / bottomHalf; var u = Mathf.Abs((x + 0.5f) / bw * 2f - 1f) / half;
+            var a = Mathf.Exp(-Mathf.Pow(u, edge) * 1.6f) * Mathf.Clamp01((1.3f - u) * 3f) * Mathf.SmoothStep(0f, 1f, v / 0.3f) * (0.45f + 0.55f * v);
+            px[y * bw + x] = new Color(1f, 1f, 1f, a);
+        }
+        tex.SetPixels(px); tex.Apply();
+        var ppu = bh / length;
+        beam = MakeSr("Beam", transform, Sprite.Create(tex, new Rect(0, 0, bw, bh), new Vector2(0.5f, 1f), ppu, 0, SpriteMeshType.FullRect), "FoodItems", 61);
+        beam.sharedMaterial = addMaterial;
+        beam.transform.localScale = new Vector3(2f * bottomHalf / (bw / ppu), 1f, 1f);
+        beam.color = Clear(BeamColour);
+    }
+
+    private void OnDestroy() { if (addMaterial != null) Destroy(addMaterial); }
 
     private static Color Clear(Color c) => new Color(c.r, c.g, c.b, 0f);
 
@@ -153,14 +209,13 @@ public class NightLight : MonoBehaviour
         return sr;
     }
 
-    /// The light's reach on the table: 1 in the middle of the cloth, fading smoothly toward its edges (exp(-Falloff d),
-    /// d in an ellipse 2.0 x 1.7 pool radii round the cloth's centre).
+    /// The light's reach on the table: 1 in the pool's middle, falling round and soft to its edge (exp(-d^2), d in the
+    /// ellipse PoolRX x PoolRY).
     private float Pool(float x, float y)
     {
-        var dx = (x - poolX) / (2.0f * PoolRadius); var dy = (y - poolY) / (1.7f * PoolRadius);
-        return Mathf.Exp(-Falloff * Mathf.Sqrt(dx * dx + dy * dy));
+        var dx = (x - poolX) / PoolRX; var dy = (y - poolY) / PoolRY;
+        return Mathf.Exp(-(dx * dx + dy * dy));
     }
-    private float Lift(float x, float y) => off == null ? 0f : Mathf.Clamp01(PoolLift * Pool(x, y));
 
     private void FillSheet(float lit)
     {
@@ -168,7 +223,8 @@ public class NightLight : MonoBehaviour
         for (var y = 0; y < 48; y++) for (var x = 0; x < 48; x++)
         {
             var wx = cloth.min.x + (x + 0.5f) / 48f * cloth.size.x; var wy = cloth.min.y + (y + 0.5f) / 48f * cloth.size.y;
-            px[y * 48 + x] = new Color(Navy.r, Navy.g, Navy.b, 1f - lit * Lift(wx, wy));
+            // no lamp, or not on yet: the same light dim everywhere; lit: a deeper night that opens in the pool
+            px[y * 48 + x] = new Color(Navy.r, Navy.g, Navy.b, lit <= 0f ? Dim : Mathf.Lerp(Dim, DarkLit * (1f - Pool(wx, wy)), lit));
         }
         sheetTex.SetPixels(px); sheetTex.Apply();
     }
@@ -223,31 +279,59 @@ public class NightLight : MonoBehaviour
             var dim = Mathf.Lerp(1f, 0.85f, k * (1f - lit));
             fixture.color = new Color(dim, dim, dim);
             if (cord != null) cord.color = CordColour * dim;
-            warm.color = new Color(WarmColour.r, WarmColour.g, WarmColour.b, WarmPeak * lit * k);
+            if (warm != null) warm.color = new Color(PoolColour.r, PoolColour.g, PoolColour.b, WarmPeak * lit * k);
+            if (customerGlow != null) customerGlow.color = new Color(CustomerGlowColour.r, CustomerGlowColour.g, CustomerGlowColour.b, CustomerGlow * lit * k);
+            if (beam != null)
+            {
+                var fb = fixture.bounds; beam.transform.position = new Vector3(fb.center.x, fb.min.y + BeamFromBottom, 0f);
+                beam.color = new Color(BeamColour.r, BeamColour.g, BeamColour.b, BeamPeak * lit * k);
+            }
             air.color = new Color(WarmColour.r, WarmColour.g, WarmColour.b, AirPeak * lit * k);
             halo.color = new Color(HaloColour.r, HaloColour.g, HaloColour.b, HaloPeak * lit * k);
         }
         if (Mathf.Abs(lit - lastLit) > 0.02f || (lit >= 1f && lastLit < 1f) || (lit <= 0f && lastLit > 0f)) { FillSheet(lit); lastLit = lit; }
-        sheet.color = new Color(1f, 1f, 1f, Dim * k);
+        sheet.color = new Color(1f, 1f, 1f, k);
 
         // the same dim on everything standing on the table (a property block, so the game's own colours stay untouched)
         if (k <= 0.001f && lastK <= 0.001f) return;
-        if (Time.unscaledTime < nextScan && Mathf.Abs(k - lastK) < 0.05f && DebugTime < 0f) return;
-        nextScan = Time.unscaledTime + 0.25f; lastK = k;
+        if (Time.unscaledTime < nextScan && Mathf.Abs(k - lastK) < 0.05f && Mathf.Approximately(lit, scanLit) && DebugTime < 0f) return;
+        nextScan = Time.unscaledTime + 0.25f; lastK = k; scanLit = lit;   // every frame while the lamp comes on, so the things on the table follow it smoothly
         if (block == null) block = new MaterialPropertyBlock();
         if (FoodLayer == 0) FoodLayer = SortingLayer.NameToID("FoodItems");
+        var unlit = Color.Lerp(Color.white, NightTint, k * Dim / 0.42f);
         foreach (var sr in FindObjectsOfType<SpriteRenderer>())
         {
             if (sr.sortingLayerID != FoodLayer || sr.transform.IsChildOf(transform)) continue;   // the id, not the name: the name makes a new string per sprite, four times a second
-            var bb = sr.bounds;
-            var d = k * (1f - lit * Lift(bb.center.x, bb.min.y + 0.15f * bb.size.y)) * Dim / 0.42f;
-            d = Mathf.Round(d * 50f) / 50f;
-            if (tinted.TryGetValue(sr, out var was) && Mathf.Approximately(was, d)) continue;
-            tinted[sr] = d;
-            sr.GetPropertyBlock(block);
-            block.SetColor("_Color", Color.Lerp(Color.white, NightTint, d));
-            sr.SetPropertyBlock(block);
+            var c = unlit;
+            if (lit > 0f) { var bb = sr.bounds; c = Color.Lerp(unlit, Color.Lerp(Color.white, LitTint, k * ItemDark * (1f - Pool(bb.center.x, bb.min.y + 0.15f * bb.size.y))), lit); }
+            Tint(sr, c);
         }
+        // the customers (and the hired yoga lady) stand in the night's shade once the lamp is on, less so near the lamp
+        if (fixture == null || (lit <= 0f && !shaded)) return;
+        shaded = lit > 0f;
+        foreach (var customer in FindObjectsOfType<CustomerController>()) foreach (var sr in customer.GetComponentsInChildren<SpriteRenderer>()) Shade(sr, k * lit);
+        var yoga = FindObjectOfType<YogaHire>();
+        if (yoga != null) foreach (var sr in yoga.GetComponentsInChildren<SpriteRenderer>()) if (sr.name == "Back" || sr.name == "Front") Shade(sr, k * lit);
+    }
+
+    private bool shaded;
+
+    private void Shade(SpriteRenderer sr, float amount)
+    {
+        if (sr.sprite == null) return;
+        var near = Mathf.Exp(-Mathf.Pow(Mathf.Abs(sr.bounds.center.x - lightX) / 1.8f, 2f));
+        Tint(sr, Color.Lerp(Color.white, CustomerTint, amount * CustomerDim * (1f - 0.55f * near)));
+    }
+
+    /// The tint as a property block, so the game's own colours stay untouched; set only when it changes.
+    private void Tint(SpriteRenderer sr, Color colour)
+    {
+        Color32 c = colour;
+        if (tinted.TryGetValue(sr, out var was) && was.r == c.r && was.g == c.g && was.b == c.b) return;
+        tinted[sr] = c;
+        sr.GetPropertyBlock(block);
+        block.SetColor("_Color", colour);
+        sr.SetPropertyBlock(block);
     }
 
     private void Place(float length, float swing)

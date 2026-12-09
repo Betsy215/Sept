@@ -1015,7 +1015,8 @@ public class ShopManager : MonoBehaviour
             var note = EnsureNoteLabel(chalk);
             // the yoga coach's card says she can be hired later (owner, 9 December 2026: "mention something like you can hire
             // her later after unlocking this customer"); her hire card in the star shop opens once she is a customer
-            var noteText = item.itemName == "Yoga" ? "Hire her later with stars" : item.specialNote;
+            // the chef's too (owner, 9 December 2026: "add a green note for chef too : Hire him later with stars")
+            var noteText = item.itemName == "Yoga" ? "Hire her later with stars" : item.itemName == "Chef" ? "Hire him later with stars" : item.specialNote;
             var hasNote = note != null && !string.IsNullOrWhiteSpace(noteText);
             if (note != null) { note.text = noteText ?? ""; note.gameObject.SetActive(hasNote); if (onPaper) note.color = new Color(0.22f, 0.50f, 0.32f); }   // green ink on the paper
             // a customer's card wears "New customer!" beside the cookie, tilted like a remark written by hand (owner,
