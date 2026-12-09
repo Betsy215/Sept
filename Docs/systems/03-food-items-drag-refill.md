@@ -61,7 +61,7 @@ or the ice cream station) is dragged and `StationGroup` moves the others with it
 ## Coffee: `Food/Coffee/*`
 
 `CoffeeMachine` (on the table, `IDraggable`, `IUpgradeable`): a tap brews when `BeanContainer` has beans; the brew
-animation's events (`OnFinish1Cup`, `OnFinish2Cup`, then `CompleteBrewing`) add cups to the `Coffee` item. Beans (max 6) are refilled by the
+animation's events (`OnFinish1Cup`, `OnFinish2Cup`, then `CompleteBrewing`) add cups to the `Coffee` item. Beans (max 5 brews since 9 December 2026, `BeanContainer.MaxBeanLevel`) are refilled by the
 coffee bags in the kitchen (`Food/FoodInKitchen/CoffeeInKitchen.cs`). Upgrade levels `Coffee` and `CoffeeMachine`
 come from the save (`SessionManager.GetFoodUpgradeLevel`) and are applied by `LevelManager.ApplyUpgradeLevels`
 through `IUpgradeable.SetUpgradeLevel`.
