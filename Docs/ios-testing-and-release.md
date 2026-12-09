@@ -5,7 +5,8 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
 
 | Item | Value |
 | --- | --- |
-| Unity | 2022.3.50f1, iOS target 15.0, iPhone and iPad, portrait |
+| Unity | 6.3 LTS (6000.3.30f1) since 9 December 2026 (2026.12.07 (1) and older were built with 2022.3.50f1), iOS target 15.0, iPhone and iPad, portrait |
+| Xcode | 27.2 on macOS 27 (iOS 27 SDK, which Apple requires for uploads from April 2027: ITMS-90725) |
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Exports, archives, logs | `Desktop/Sept/Builds/iOS-<ver>-<n>`, `Builds/archives/` (`FoodTruckCafe-<ver>-<n>.xcarchive`, `archive-*.log`, `upload-*.log`, `exportOptions-upload.plist`) |
 | API key | `~/.private_keys/AuthKey_<id>.p8` and `asc.json` (key id, issuer). **Never** copy them or their values into the repo (it is public) |
@@ -120,7 +121,14 @@ pass once.)
 
 - `Assets/Editor/IOSPostBuild.cs` writes `NSUserTrackingUsageDescription` and `ITSAppUsesNonExemptEncryption = NO`
   into Info.plist on every export; `Assets/Editor/CommandLineBuild.cs` is the batchmode entry.
-- Unity Ads 4.17 comes through CocoaPods; the archive uses `Unity-iPhone.xcworkspace`, never the `.xcodeproj`.
+- Unity Ads (package 4.19.0) comes through CocoaPods; the archive uses `Unity-iPhone.xcworkspace`, never the `.xcodeproj`.
+- Xcode 27 builds only iOS 15 and newer, and some ad pods still declare iOS 12 or 13 (the archive then fails with
+  "IPHONEOS_DEPLOYMENT_TARGET is set to 12.0"). `Assets/Editor/PodfileIos15.cs` adds a `post_install` block to the
+  exported Podfile that sets every pod to iOS 15, before `pod install` runs. If an export has no `Pods/` folder
+  (CocoaPods failed during the export, as on 7 December 2026 when the Xcode licence was not accepted yet), run
+  `pod install --repo-update` in the export folder once.
+- The first Unity 6 + Xcode 27 build was TestFlight 2026.12.07 (2) (7 December 2026, SDK iphoneos27.2): no
+  ITMS-90725 mail came for it. The exported Info.plist carries the UIScene manifest Xcode 27 needs.
 - Signing is automatic with team XY39924J9T. Errors from the Xcode UI era (March 2026): an unsigned target = automatic
   signing on all targets; "bundle version must be higher" = bump the build; Missing Compliance = the post-build key.
 - `Docs/tools/asc_fill.py` (texts, build, screenshots, preview, duo, status) is the older version filler; ids at the top.

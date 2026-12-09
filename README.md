@@ -1,6 +1,6 @@
 # FoodTruckCafe
 
-A portrait 2D cafe game for iPhone and iPad, built in Unity 2022.3.50f1. Customers walk up to a food truck, order one to four items, and the player taps the right food in time. Coins buy new foods, characters, and upgrades in the shop between levels. Monetised with Unity Ads (a rewarded "watch to earn coins" button in the shop).
+A portrait 2D cafe game for iPhone and iPad, built in Unity 6.3 LTS (6000.3.30f1). Customers walk up to a food truck, order one to four items, and the player taps the right food in time. Coins buy new foods, characters, and upgrades in the shop between levels. Monetised with Unity Ads (a rewarded "watch to earn coins" button in the shop).
 
 On the App Store since March 2026; the live version on 26 November 2026 is 2026.11.24 (two chapters: 12 days at the orchard, 16 at the beach). The current state is always in `Docs/MANUAL.md`, section 1.
 
@@ -19,7 +19,7 @@ On the App Store since March 2026; the live version on 26 November 2026 is 2026.
 
 ## Open and run
 
-1. Open `Desktop/Sept/FoodTruckCafe` from Unity Hub with 2022.3.50f1.
+1. Open `Desktop/Sept/FoodTruckCafe` from Unity Hub with 6000.3.30f1.
 2. Open `Assets/Scenes/MainMenu.unity` and press Play. The other scenes expect the persistent managers that MainMenu creates, so always start from MainMenu.
 
 ## Build for iOS

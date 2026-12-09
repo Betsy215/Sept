@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 8 December 2026 (section 1: 2026.12.07 (1) live; Unity 6 + Xcode 27 on branch sdk27-unity6). The whole manual was refreshed against the code on 24 November 2026.
+Last updated 9 December 2026 (section 1: main moved to Unity 6.3 + Xcode 27; 2026.12.07 (1) live). The whole manual was refreshed against the code on 24 November 2026.
 
 **Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
 the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
@@ -20,13 +20,13 @@ the October notes moved to `Docs/history/`.
 | Item | Value |
 | --- | --- |
 | Game | Food Truck Cafe, a portrait 2D bakery-truck game for iPhone and iPad |
-| Engine | Unity 2022.3.50f1, C#, Unity Ads 4.17 (iOS SDK 4.19), iOS target 15.0 |
+| Engine | Unity 6.3 LTS (6000.3.30f1) with Xcode 27.2 (iOS 27 SDK) since 9 December 2026; before that 2022.3.50f1. C#, Unity Ads package 4.19.0, iOS target 15.0 |
 | Owner | Betsy (GitHub Betsy215, developer name BetzzzGame). Use they/them unless told otherwise |
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Repo | https://github.com/Betsy215/Sept (**public**: never commit keys, issuer ids or tokens), branch `main` |
 | Live | **2026.12.07 (build 1)**, live since 8 December 2026 06:15 PST (auto release after approval; built with Unity 2022.3.50f1 / Xcode 26.3). In it since 2026.11.30: half tips and new prices (star 2000), beach days (day 1 58 s, the rest 75 s), no between-day ad on the first day after opening the app, ads from day 4 (was 6), ad on every replay, New game asks first, the day 3 handle lesson, release-review fixes, Remove Ads checked at day start. Store texts new with it: subtitle "Cozy Cooking & Bakery Tycoon", single-word keywords, evergreen description with a Hire Staff section (`Docs/tools/store_texts/description_2026-12-07.txt`), beach promo, What's New (owner): "Change game balance, update promotional texts." Header E3 showed "1 of 1 Header Asset" on the version before submission; NOT re-checked on the live day (owner, 8 December: "never miind"). Before it: **2026.11.30 (build 4)**, live since 2 December 2026 (auto release after approval; header E3 checked on the live version that day: "1 of 1 Header Asset"). What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." In it: kitchen decorations for coins, beach outfits in chapter 2, the Day 0 tutorial (Welcome board, tip note, flowers note), red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon, chapter 2 kitchen Home fallback and the Coconut drag-rule fix. Store set `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`. Before it: 2026.11.24 (1), 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, 15 Stars purchase), 26.11.21 (28, Remove Ads US$1.99), 26.11.13 (24) |
 | In review | nothing (8 December 2026) |
-| On main, in no build yet | nothing in code since 2026.12.07 (1). Branch `sdk27-unity6` (worktree `../FoodTruckCafe-unity6`): Unity 6.3 LTS + Xcode 27 (iOS 27 SDK), TestFlight 2026.12.07 (2) uploaded 7 December 2026, waits on the owner's phone test (report tick cur.sdk1207.good) before it is merged |
+| On main, in no build yet | No game code since 2026.12.07 (1). **Unity 6.3 LTS + Xcode 27 (iOS 27 SDK) is the build route from the next build on:** branch `sdk27-unity6` was merged into main on 9 December 2026 (merge 410c37b1), after the owner tested TestFlight 2026.12.07 (2) and ticked cur.sdk1207.good on 8 December. It brings the Unity 6 project settings, the package updates and `Assets/Editor/PodfileIos15.cs`. Open main only with 6000.3.30f1 now; opening it with 2022.3.50f1 would be a downgrade. The worktree `../FoodTruckCafe-unity6` and the branch are kept |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
 | Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it. No submission, release or store-text change without the owner's yes each time |
 | Next | **Chapter 3** (winter cabin cafe, the owner's focus): room art, layout and proportions, fixed menu, the new seated-customer play mode and winter outfits are all at the draft stage in the report's Chapter 3 section; nothing is built in code (`Chapter.Count` = 2, `Resources/Chapter3` holds only cloth_back.png). See section 10 |
@@ -230,7 +230,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
 
 ## 7. Driving the Unity editor
 
-- Open: `open -a /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app --args -projectPath <repo>`. The MCP for Unity
+- Open: `open -a /Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app --args -projectPath <repo>`. The MCP for Unity
   bridge (http://127.0.0.1:8080/mcp) starts on load (Auto-Start).
 - From the shell: `python3 Docs/tools/unity_mcp.py exec <file.cs>` (runs the file as a method body in the editor),
   `call <tool> '<json>'` (e.g. `call refresh_unity '{}'` after editing scripts, stop play first; `call manage_editor

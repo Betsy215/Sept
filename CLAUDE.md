@@ -1,6 +1,6 @@
 # FoodTruckCafe (Unity, iOS)
 
-Unity 2022.3.50f1 2D portrait cafe game, live on the App Store (2026.11.30 build 4, live since 2 December 2026). The current state is in `Docs/MANUAL.md` section 1. This folder is the only source of truth; the Xcode exports live in `../Builds` and are not committed. The owner's other game (Godot, at Desktop/Godot) is unrelated; never mix the two.
+Unity 6.3 LTS (6000.3.30f1) 2D portrait cafe game, live on the App Store (2026.12.07 build 1, live since 8 December 2026). The project moved from Unity 2022.3.50f1 to Unity 6.3 with Xcode 27 on 9 December 2026: open it only with 6000.3.30f1. The current state is in `Docs/MANUAL.md` section 1. This folder is the only source of truth; the Xcode exports live in `../Builds` and are not committed. The owner's other game (Godot, at Desktop/Godot) is unrelated; never mix the two.
 
 **Start every session by reading `Docs/MANUAL.md`**: state, the owner's rules, paths, and how each recurring job (play-testing through MCP, store screenshots and video, builds, App Store Connect) is done. Read `Docs/architecture.md` before touching gameplay code and `Docs/ios-testing-and-release.md` before anything build-related. Known issues and ideas are in `Docs/TODO.md`.
 
@@ -20,7 +20,7 @@ Unity 2022.3.50f1 2D portrait cafe game, live on the App Store (2026.11.30 build
 Unity writes a compiler response file with the exact references and defines. Rebuild the runtime assembly from the current sources with Unity's bundled csc:
 
 ```
-S=/tmp/ftc-check && mkdir -p $S && { grep -v '^"Assets/' Library/Bee/artifacts/900b0aEDbg.dag/Assembly-CSharp.rsp | grep -v '^-out:\|^-refout:'; echo "-out:\"$S/Assembly-CSharp.dll\""; find Assets -name "*.cs" -not -path "*/Editor/*" | sed 's/.*/"&"/'; } > $S/main.rsp && /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/NetCoreRuntime/dotnet /Applications/Unity/Hub/Editor/2022.3.50f1/Unity.app/Contents/DotNetSdkRoslyn/csc.dll @$S/main.rsp 2>&1 | grep "error CS"
+S=/tmp/ftc-check && mkdir -p $S && { grep -v '^"Assets/' Library/Bee/artifacts/900b0aEDbg.dag/Assembly-CSharp.rsp | grep -v '^-out:\|^-refout:'; echo "-out:\"$S/Assembly-CSharp.dll\""; find Assets -name "*.cs" -not -path "*/Editor/*" | sed 's/.*/"&"/'; } > $S/main.rsp && U=/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/Resources/Scripting && $U/NetCoreRuntime/dotnet $U/DotNetSdkRoslyn/csc.dll @$S/main.rsp 2>&1 | grep "error CS"
 ```
 
 No output means it compiles. If the `.dag` folder name differs, pick the newest one under `Library/Bee/artifacts`. Running Unity in `-batchmode` fails while the editor has the project open.
