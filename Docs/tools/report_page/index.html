@@ -90,12 +90,13 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> night light ideas (Current): tick the ones you like; room 7 in the game with eight matching cloths (Chapter 3): tick the cloth you like.</p>
+<p><b>Now:</b> night light ideas (Current): tick the ones you like; ads every day or later (Analysis): keep or go back; room 7 in the game with eight matching cloths (Chapter 3): tick the cloth you like.</p>
 <p><b>When you like:</b> the other Chapter 3 drafts; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.07 since 8 December, with the new store page.</p>
-<p><b>Next:</b> move the game to Unity 6 + Xcode 27 for every build (you ticked "Looks good"); keep watching the funnel numbers and redo them in a week or two; the ice cream station fix for the next release.</p>
+<p><b>Done today:</b> the project moved to Unity 6 + Xcode 27; tutorials back in daylight without music.</p>
+<p><b>Next:</b> Apple's numbers for 8 December when they appear; your game test; the funnel again in a week or two; the ice cream station fix for the next release.</p>
 </div>
 </div>
 </div>
@@ -103,7 +104,10 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<p class="sub">Nothing new.</p>
+<div class="card" id="qa1209ads">
+<p style="margin-top:0"><b>Q: We used to have ads every day and the data was not bad, right? Is it worth moving them?</b></p>
+<p style="margin-bottom:0">Right, it was not worse. With an ad after every day 49% went on after day 1; without the ad 53% to 57%, too close to tell apart with so few players. Ad income per 1,000 impressions was the same under all three rules, about $0.15. So it is not worth changing again in either direction. The table is in Analysis.</p>
+</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
@@ -113,8 +117,8 @@ img.zoomable{cursor:zoom-in}
 <p class="sub" style="margin-bottom:0">My picks: 2, 1 and 3 together change the most; 6 adds life for little work.</p>
 </div>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
-<p>Moving the game to Unity 6 + Xcode 27 for every build.</p>
-<p>Tutorial back to daytime (you asked on 9 December): for the next build.</p>
+<p>The project is on Unity 6 + Xcode 27 now (merged 9 December); the first build from it is still to make.</p>
+<p>Tutorials in daylight, with no lamp dropping in and no background music (you asked on 9 December): built, for the next build.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
@@ -324,6 +328,27 @@ draw();
 <p class="sub">Nothing here; ideas are kept in the project's to-do list.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
+<div class="card" id="anads1209">
+<p style="margin-top:0"><b>Ads after every day against ads from a later day.</b> <small>9 December. Players counted by the version they played, 28 October to today; your phones and Apple's review runs left out.</small></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>Went on to finish the next day</th><th class="n">Ad after every day<br><small>to 2026.11.23</small></th><th class="n">First ad at day 3<br><small>2026.11.24</small></th><th class="n">First ad at day 6<br><small>2026.11.30</small></th></tr>
+<tr><td>After day 1</td><td class="n">22 of 45 = 49%<br><small>ad</small></td><td class="n">13 of 23 = 57%<br><small>no ad</small></td><td class="n">9 of 17 = 53%<br><small>no ad</small></td></tr>
+<tr><td>After day 2</td><td class="n">11 of 21 = 52%<br><small>ad</small></td><td class="n">7 of 14 = 50%<br><small>ad</small></td><td class="n">5 of 9 = 56%<br><small>no ad</small></td></tr>
+<tr><td>After day 3</td><td class="n">8 of 11 = 73%<br><small>ad</small></td><td class="n">6 of 7 = 86%<br><small>ad</small></td><td class="n">4 of 5 = 80%<br><small>no ad</small></td></tr>
+<tr><td>Ad income per 1,000 impressions</td><td class="n">about $0.14</td><td class="n">about $0.16</td><td class="n">about $0.14</td></tr>
+</table></div>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>You remember right:</b> with an ad after every day the numbers were not worse. About half go on after day 1 and half again after day 2, with an ad in between or without.</li>
+<li><b>The money is the same too.</b> Most ad income comes from the few players who play many days, and they see an ad every day under all three rules.</li>
+<li><b>Going back to an ad after every day</b> would add about 4 cents per 1,000 impressions, about 30 cents a month now. This is my estimate, not a measurement.</li>
+<li><b>Limits:</b> few players, so a difference under about 15 points cannot be seen. Under the old rule the ad also failed to load at about a third of the day ends.</li>
+</ul>
+<p>My view: leave the first ad at day 4, as 2026.12.07 has it. Moving it earlier or later changes little; more players and longer play change the income.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="an.ads1209.keep"> <span><strong>Keep</strong> the first ad at day 4</span></label></li>
+<li><label><input type="checkbox" data-id="an.ads1209.everyday"> <span><strong>Go back</strong> to an ad after every day, in the next build</span></label></li>
+</ul>
+</div>
 <div class="card" id="an1208">
 <p style="margin-top:0"><b>Yesterday, 8 December: first day of 2026.12.07.</b> <small>Pacific day. Your phones are left out; they did not open the App Store copy.</small></p>
 <p><b>Impressions not out yet:</b> Apple's numbers end at 7 December today. So these are plain counts; I check again through the day and add the per 1,000 numbers when 8 December appears.</p>
