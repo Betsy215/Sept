@@ -8,7 +8,9 @@ public class BeanContainer : MonoBehaviour
     [Header("References")] [SerializeField]
     private SpriteRenderer spriteRenderer;
 
-    private const int MaxBeanLevel = 6;
+    // Brews from one fill of beans: 5 (owner, 9 December 2026: "the coffee beans brew too many times ... slightly adjust
+    // it"; it was 6). The six pictures are spread over the five steps, so a fresh fill still shows the full hopper.
+    private const int MaxBeanLevel = 5;
     private int currentBeanLevel = MaxBeanLevel;
 
     private void Start()
@@ -55,7 +57,7 @@ public class BeanContainer : MonoBehaviour
             {
                 // Show corresponding bean level sprite (array index = currentBeanLevel - 1).
                 // The scene wires 6 sprites; clamp so a shorter array never leaves a stale sprite.
-                var index = Mathf.Clamp(currentBeanLevel, 1, beanLevelSprites.Length) - 1;
+                var index = Mathf.Clamp(Mathf.CeilToInt(currentBeanLevel * beanLevelSprites.Length / (float)MaxBeanLevel), 1, beanLevelSprites.Length) - 1;
                 spriteRenderer.sprite = beanLevelSprites[index];
                 spriteRenderer.enabled = true;
             }

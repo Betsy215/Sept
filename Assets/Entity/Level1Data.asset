@@ -19,7 +19,7 @@ MonoBehaviour:
   timeBetweenOrders: 4
   dayDurationSeconds: 48
   minOrderItems: 1
-  maxOrderItems: 2
+  maxOrderItems: 3
   starThreshold1: 100
   starThreshold2: 160
   starThreshold3: 210

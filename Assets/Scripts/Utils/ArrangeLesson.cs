@@ -117,14 +117,15 @@ public class ArrangeLesson : MonoBehaviour
         handle.LessonBegin();
         hand.gameObject.SetActive(true); follow();
         yield return new WaitForSeconds(0.6f);
-        for (var leg = 0; leg < 2; leg++)
+        hand.localScale = Vector3.one * 0.92f;                        // pressed: one drag, up, down, back
+        foreach (var leg in PullHandle.LessonPath)
         {
-            hand.localScale = Vector3.one * 0.92f;                    // pressed
-            for (var t = 0f; t < 1f; t += Time.deltaTime / 1.0f) { var k = Mathf.SmoothStep(0f, 1f, t); handle.LessonAt(leg == 0 ? k : 1f - k); follow(); yield return null; }
-            handle.LessonAt(leg == 0 ? 1f : 0f); follow();
-            hand.localScale = Vector3.one;                            // let go
-            yield return new WaitForSeconds(leg == 0 ? 0.8f : 0.5f);
+            for (var t = 0f; t < 1f; t += Time.deltaTime / leg[2]) { handle.LessonAt(Mathf.Lerp(leg[0], leg[1], Mathf.SmoothStep(0f, 1f, t))); follow(); yield return null; }
+            handle.LessonAt(leg[1]); follow();
+            yield return new WaitForSeconds(0.15f);
         }
+        hand.localScale = Vector3.one;                                // let go
+        yield return new WaitForSeconds(0.5f);
         Cancel();
     }
 }

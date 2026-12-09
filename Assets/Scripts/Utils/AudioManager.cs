@@ -87,9 +87,15 @@ public class AudioManager : MonoBehaviour
         if (autoStartMainMenuMusic && scene.name == mainMenuSceneName) PlayMainMenuMusic();
     }
 
+    /// The whole game's loudness, music and every sound together (owner, 9 December 2026: "adjust the volume of the game
+    /// including everything to be slightly lower", it was too loud beside a podcast). 1 = as loud as before. Ads play
+    /// their own sound outside the game and are not changed by this.
+    public const float MasterVolume = 0.6f;
+
     private void InitializeAudioManager()
     {
         Debug.Log("AudioManager: Initializing...");
+        AudioListener.volume = MasterVolume;
 
         if (musicSource == null)
         {

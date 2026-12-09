@@ -25,6 +25,7 @@ public static class ShopGlass
     public class Parts
     {
         public Image[] pills = new Image[3];   // the tabs' glass buttons, in the tabs' order
+        public Image[] shadows = new Image[3]; // the open button's shadow, behind it
         public float barBottom;   // the tab row's lower edge (the cards' upper edge), measured from the group's middle
     }
 
@@ -61,18 +62,21 @@ public static class ShopGlass
         {
             var pill = NewImage("GlassTab" + i, group, fill, new Color(1f, 1f, 1f, ClosedFill)); pill.type = Image.Type.Sliced; pill.pixelsPerUnitMultiplier = pillM;
             Box(pill.rectTransform, 0f, parts.barBottom + BarHeight * 0.5f - 3f, 200f, PillHeight);
+            // the open button's shadow: the button's own shape, behind it (owner, 9 December 2026: "the white color doesn't
+            // match the shape of the tab": the shadow was drawn in front with tighter corners, so a band crossed the top
+            // of the white and square ends stuck out under its round ones)
             if (shadow != null)
             {
-                var ps = NewImage("Shadow", pill.rectTransform, shadow, Color.white); ps.type = Image.Type.Sliced; ps.pixelsPerUnitMultiplier = pillM * 1.6f;
-                var pad = 40f / (pillM * 1.6f); ps.rectTransform.anchorMin = Vector2.zero; ps.rectTransform.anchorMax = Vector2.one;
-                ps.rectTransform.offsetMin = new Vector2(-pad, -pad / 0.8f - 5f); ps.rectTransform.offsetMax = new Vector2(pad, pad / 0.8f - 5f);
+                var ps = NewImage("GlassTabShadow" + i, group, shadow, Color.white); ps.type = Image.Type.Sliced; ps.pixelsPerUnitMultiplier = pillM;
+                Box(ps.rectTransform, 0f, parts.barBottom + BarHeight * 0.5f - 3f - ShadowDrop, 200f + 2f * ShadowPad(pillM), PillHeight + 2f * ShadowPad(pillM) / 0.8f);
+                parts.shadows[i] = ps;
             }
             var pr = NewImage("Rim", pill.rectTransform, rim, Color.white); pr.type = Image.Type.Sliced; pr.pixelsPerUnitMultiplier = pillM; Stretch(pr.rectTransform);
             parts.pills[i] = pill;
         }
 
         // back to front in the group: the shadow, the glass, the tabs' buttons, then the cards' window, the rim and the tabs
-        for (var i = parts.pills.Length - 1; i >= 0; i--) parts.pills[i].transform.SetAsFirstSibling();
+        for (var i = parts.pills.Length - 1; i >= 0; i--) { parts.pills[i].transform.SetAsFirstSibling(); if (parts.shadows[i] != null) parts.shadows[i].transform.SetAsFirstSibling(); }
         pane.transform.SetAsFirstSibling();
         if (shadow != null)
         {
@@ -84,13 +88,21 @@ public static class ShopGlass
 
     /// Places one tab's glass button (x and width of the tab's cell in the group's units) and fills it white when the
     /// tab is the open one.
+    private const float ShadowDrop = 4f;                             // the shadow lies this far under its button
+    private static float ShadowPad(float multiplier) => 40f / multiplier;   // the shadow picture's soft edge (40 pixels a side) in the group's units
+
     public static void PaintTab(Parts parts, int index, float x, float width, bool open, bool visible)
     {
         if (parts == null || index < 0 || index >= parts.pills.Length || parts.pills[index] == null) return;
-        var pill = parts.pills[index]; pill.gameObject.SetActive(visible); if (!visible) return;
+        var pill = parts.pills[index]; pill.gameObject.SetActive(visible); if (!visible) { if (parts.shadows[index] != null) parts.shadows[index].gameObject.SetActive(false); return; }
         var rt = pill.rectTransform; rt.anchoredPosition = new Vector2(x, rt.anchoredPosition.y); rt.sizeDelta = new Vector2(width - 36f, rt.sizeDelta.y);
         pill.color = new Color(1f, 1f, 1f, open ? OpenFill : ClosedFill);
-        var sh = rt.Find("Shadow"); if (sh != null) sh.gameObject.SetActive(open);
+        var sh = parts.shadows[index];
+        if (sh != null)
+        {
+            sh.gameObject.SetActive(open); var pad = ShadowPad(CornerPx / (PillHeight * 0.5f));
+            sh.rectTransform.anchoredPosition = new Vector2(x, rt.anchoredPosition.y - ShadowDrop); sh.rectTransform.sizeDelta = new Vector2(rt.sizeDelta.x + 2f * pad, rt.sizeDelta.y + 2f * pad / 0.8f);
+        }
     }
 
     // ---- pieces ----

@@ -159,14 +159,17 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
         return null;
     }
     public void LessonBegin() { if (rt == null || lesson) return; lesson = true; lessonFromY = rt.anchoredPosition.y; rt.localRotation = Quaternion.identity; }
-    /// 0: where it was; 1: the lesson's far point (up its edge; down where there is no room above).
+    /// 0: where it was; 1: the lesson's top point, up its edge; -1: its bottom point, the same way down (owner, 9 December
+    /// 2026: "the animation should show move up and down not just up"). Each stops at the edge's own end.
     public void LessonAt(float k)
     {
         if (!lesson || rt == null) return;
         Limits(out var lo, out var hi); var reach = 240f * unit;
-        var to = hi - lessonFromY >= reach * 0.5f ? Mathf.Min(hi, lessonFromY + reach) : Mathf.Max(lo, lessonFromY - reach);
-        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, Mathf.Lerp(lessonFromY, to, k)); hasRest = false; Follow();
+        var to = k >= 0f ? Mathf.Min(hi, lessonFromY + reach) : Mathf.Max(lo, lessonFromY - reach);
+        rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, Mathf.Lerp(lessonFromY, to, Mathf.Abs(k))); hasRest = false; Follow();
     }
+    /// The lesson's path, one drag: up, down past where it was, back. Each leg: from, to, seconds.
+    public static readonly float[][] LessonPath = { new[] { 0f, 1f, 0.8f }, new[] { 1f, -1f, 1.3f }, new[] { -1f, 0f, 0.8f } };
     public void LessonEnd()
     {
         if (!lesson) return; lesson = false;

@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// Chapter 1 day 3, before the first customer (owner, 3 December 2026: "add a tutorial to mention you can move the handle
 /// anytime ... highlight the handle and show an animation of moving the handle up and down. And then go to kitchen,
 /// highlight and move the handle up and down, no banner needed here. Then go back to game play."):
-///  1. the table's handle glows, the note says so, a hand slides the knob up and back down;
+///  1. the table's handle glows, the note says so, a hand slides the knob up, down past where it was, and back;
 ///  2. the kitchen slides open by itself; its handle glows and the hand slides it the same way, no note;
 ///  3. the kitchen slides shut and the day goes on.
 /// Taps are held for its ten seconds or so. Started and ended by <see cref="DayLessons"/>.
@@ -56,17 +56,18 @@ public class HandleLesson : DayLesson
         handle.LessonBegin();
         hand.gameObject.SetActive(true); Follow(handle);
         yield return new WaitForSecondsRealtime(0.4f);
-        for (var leg = 0; leg < 2; leg++)
+        hand.localScale = Vector3.one * 0.92f;                           // pressed: one drag, up, down, back
+        foreach (var leg in PullHandle.LessonPath)
         {
-            hand.localScale = Vector3.one * 0.92f;                       // pressed
-            for (var t = 0f; t < 1f; t += Time.unscaledDeltaTime / 1.0f)
+            for (var t = 0f; t < 1f; t += Time.unscaledDeltaTime / leg[2])
             {
-                var k = Mathf.SmoothStep(0f, 1f, t); handle.LessonAt(leg == 0 ? k : 1f - k); Follow(handle); yield return null;
+                handle.LessonAt(Mathf.Lerp(leg[0], leg[1], Mathf.SmoothStep(0f, 1f, t))); Follow(handle); yield return null;
             }
-            handle.LessonAt(leg == 0 ? 1f : 0f); Follow(handle);
-            hand.localScale = Vector3.one;                               // let go
-            yield return new WaitForSecondsRealtime(leg == 0 ? 0.5f : 0.3f);
+            handle.LessonAt(leg[1]); Follow(handle);
+            yield return new WaitForSecondsRealtime(0.15f);
         }
+        hand.localScale = Vector3.one;                                   // let go
+        yield return new WaitForSecondsRealtime(0.3f);
         hand.gameObject.SetActive(false);
         LetGo();
     }

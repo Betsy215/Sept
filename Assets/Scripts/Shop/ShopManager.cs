@@ -1013,8 +1013,11 @@ public class ShopManager : MonoBehaviour
             popupItemInfo.margin = Vector4.zero;                                                               // the scene's right margin pushed the texts left
             var mat = popupItemInfo.fontMaterial; if (mat != null && mat.HasProperty("_FaceDilate")) mat.SetFloat("_FaceDilate", 0.08f);
             var note = EnsureNoteLabel(chalk);
-            var hasNote = note != null && !string.IsNullOrWhiteSpace(item.specialNote);
-            if (note != null) { note.text = item.specialNote ?? ""; note.gameObject.SetActive(hasNote); if (onPaper) note.color = new Color(0.22f, 0.50f, 0.32f); }   // green ink on the paper
+            // the yoga coach's card says she can be hired later (owner, 9 December 2026: "mention something like you can hire
+            // her later after unlocking this customer"); her hire card in the star shop opens once she is a customer
+            var noteText = item.itemName == "Yoga" ? "Hire her later with stars" : item.specialNote;
+            var hasNote = note != null && !string.IsNullOrWhiteSpace(noteText);
+            if (note != null) { note.text = noteText ?? ""; note.gameObject.SetActive(hasNote); if (onPaper) note.color = new Color(0.22f, 0.50f, 0.32f); }   // green ink on the paper
             // fixed places (owner, 16 October): the price and a two-line description in one label, the one-line note
             // under it; every card's text was cut to fit, so nothing is measured and nothing can overlap
             var shift = 0f;
