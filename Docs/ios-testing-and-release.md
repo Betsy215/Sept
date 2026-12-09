@@ -37,7 +37,9 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
 4. **Reset the export's change to ProjectSettings**: the export writes an entry into `preloadedAssets:` in
    `ProjectSettings/ProjectSettings.asset`. Set that line back to `  preloadedAssets: []` by hand. **Never**
    `git checkout ProjectSettings/ProjectSettings.asset`: it reverts the version too (the comment inside
-   `test_build.sh` still suggests the checkout; ignore it).
+   `test_build.sh` still suggests the checkout; ignore it). Since Unity 6 the export also flips
+   `enableFrameTimingStats` to 1 in the same file and may touch `ProjectSettings/VersionControlSettings.asset`: set
+   the first back to 0 by hand and `git checkout` the second (first seen 9 December 2026).
 5. **Commit and push**: `Version <ver> (<n>), test build: <what is in it>`, then `git push origin main`.
 6. **Processing**: Apple mails "ready to test" in 5 to 20 minutes, or poll
    `GET /v1/builds?filter[app]=6755611355&sort=-uploadedDate` (token from `python3 Docs/tools/asc_token.py`;
