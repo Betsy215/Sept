@@ -355,7 +355,7 @@ public class AudioManager : MonoBehaviour
                     PlayLevelCompleteMusic();
                     break;
                 default:
-                    if (musicSource != null && musicSource.clip != null)
+                    if (musicSource != null && musicSource.clip != null && !TutorialDirector.DemoRunning)   // music switched back on inside a tutorial: it stays silent (9 December 2026)
                     {
                         musicSource.Play();
                         Debug.Log($"AudioManager: Resumed music - {musicSource.clip.name}");

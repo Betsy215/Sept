@@ -631,14 +631,22 @@ public class LevelManager : MonoBehaviour
         if (!gamePhaseManager.SkipsArrangement) StartArrangementMusic();   // day 1 goes straight to play and its music (owner, 31 October 2026)
     }
 
+    /// This scene is a tutorial (chapter 1's Day 0 demo or chapter 2's first-day demo). The level starts before the
+    /// TutorialDirector is added, so the "is due" checks are asked too (the same ones that add it in Start).
+    private bool TutorialDay => TutorialDirector.DemoRunning
+        || (!TutorialDirector.SoftOpening && currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance))
+        || TutorialDirector.IsDue2(SessionManager.Instance);
+
     private void StartArrangementMusic()
     {
+        if (TutorialDay) return;   // the tutorials play without background music (owner, 9 December 2026)
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayArrangementMusic();
     }
 
     private void StartGameplayMusic()
     {
+        if (TutorialDay) return;   // the tutorials play without background music (owner, 9 December 2026)
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayGameplayMusic();
     }

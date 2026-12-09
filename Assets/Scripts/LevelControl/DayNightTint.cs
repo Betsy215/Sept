@@ -56,6 +56,7 @@ public class DayNightTint : MonoBehaviour
     /// The tutorials play at night (owner, 27 November 2026: "I want tutorial to be at night"): from the first frame to the
     /// end card, with no dusk change on the way; real days keep their own progression (each load starts at day).
     /// LevelManager adds the tutorial before the tint, so it is found here.
+    /// Since 9 December 2026 the tutorials are back in daylight from start to end (TutorialDirector.AtNight = false).
     private TutorialDirector tutorial;
 
     public void Begin(OrderSystem os)
@@ -63,7 +64,7 @@ public class DayNightTint : MonoBehaviour
         CurrentStage = 0f;
         orderSystem = os;
         tutorial = TutorialDirector.DemoRunning ? FindObjectOfType<TutorialDirector>() : null;   // the demo plays at night; day 1's soft opening is a day
-        if (tutorial != null) { stage = 2f; CurrentStage = 2f; }
+        if (tutorial != null && TutorialDirector.AtNight) { stage = 2f; CurrentStage = 2f; }
 
         var canvasGo = GameObject.Find("Canvas");
         var bg = canvasGo != null ? canvasGo.transform.Find("bg") : null;
@@ -220,7 +221,7 @@ public class DayNightTint : MonoBehaviour
     private int WantedStage()
     {
         if (ForceStage >= 0f) return Mathf.RoundToInt(ForceStage);
-        if (tutorial != null) return 2;   // the tutorial's night
+        if (tutorial != null) return TutorialDirector.AtNight ? 2 : 0;   // the tutorial's night; since 9 December 2026 daylight from start to end
         // Timed days (13 October): dusk at 65% of the day, night at 85%
         if (levelManager == null) levelManager = FindObjectOfType<LevelManager>();
         if (levelManager != null && levelManager.DayStarted && levelManager.DayDuration > 0f)

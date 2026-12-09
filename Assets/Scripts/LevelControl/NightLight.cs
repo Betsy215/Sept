@@ -9,7 +9,7 @@ using UnityEngine;
 ///    Once bought, each night a light drops from the top centre of the screen on its cord, with one small bounce and a
 ///    swing, flickers on and fades in: chapter 1 a red mushroom pendant, chapter 2 a woven rattan dome, chapter 3 a string
 ///    of fairy lights (owner: "For chapter 1 use the mushroom light, Chapter 2 use the rattan dome, Chapter 3 use fairy
-///    lights"). The tutorials, which play at night, show it too, bought or not. It casts a warm pool on the tablecloth
+///    lights"). The tutorials showed it too, bought or not, while they played at night (27 November to 9 December 2026; TutorialDirector.AtNight). It casts a warm pool on the tablecloth
 ///    only, brightest in the middle of the cloth and fading gradually out to its edges, with a small halo round the light;
 ///    the customers and the background are left as they are.
 /// Placement: the pendant's cord top sits just above the screen and the shade hangs 0.55 to 1.3 world units below the top
@@ -91,7 +91,7 @@ public class NightLight : MonoBehaviour
         lightX = cam.transform.position.x;
         // the tutorials play at night and show the light even before it is bought (owner, 27 November 2026: "for tutorial,
         // add the light"): it drops in once, TutorialDelay seconds after the scene starts, so it does not land on the first note
-        tutorial = TutorialDirector.DemoRunning;   // not day 1's soft opening: a real day, the light only when bought
+        tutorial = TutorialDirector.AtNight && TutorialDirector.DemoRunning;   // not day 1's soft opening: a real day, the light only when bought
         var art = Owned || tutorial ? ArtFor(SessionManager.CurrentChapter) : null;
         if (art != null) BuildLight(art, cam);
         started = true; startedAt = Time.unscaledTime;

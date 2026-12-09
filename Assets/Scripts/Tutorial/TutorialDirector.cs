@@ -31,7 +31,12 @@ public class TutorialDirector : MonoBehaviour
     private bool softDay;                  // this run is chapter 1's day 1 soft opening, a real day (not a demo)
     private bool guiding = true;           // the tutorial still steers every tap; false once the soft opening hands the day over (customer 5)
 
-    /// A director that is a demo (chapter 2's first day), not the soft opening: night, the light, no day clock, no analytics day
+    /// The tutorials play by day again, with no night light dropping in and no background music (owner, 9 December 2026:
+    /// "put tutorial back in day time mode", "play no bgm during tutorial"). true = the night of 27 November 2026 back
+    /// (DayNightTint, NightLight and LightFirst read this); the music is LevelManager's and AudioManager's own check.
+    public static readonly bool AtNight = false;
+
+    /// A director that is a demo (chapter 2's first day), not the soft opening: no day clock, no analytics day, no music
     public static bool DemoRunning { get { var t = FindObjectOfType<TutorialDirector>(); return t != null && !t.softDay; } }
     /// The soft opening of chapter 1's day 1 is running (its scripted customers or its last banners)
     public static bool SoftDayRunning { get { var t = FindObjectOfType<TutorialDirector>(); return t != null && t.softDay; } }
@@ -952,7 +957,7 @@ public class TutorialDirector : MonoBehaviour
     /// beat, then let the customer come.
     private IEnumerator LightFirst()
     {
-        var light = FindObjectOfType<NightLight>(); var t0 = Time.unscaledTime;
+        var light = AtNight ? FindObjectOfType<NightLight>() : null; var t0 = Time.unscaledTime;   // by day there is no light to wait for
         while (light != null && light.isActiveAndEnabled && !light.LightOn && Time.unscaledTime - t0 < 6f) yield return null;
         yield return new WaitForSecondsRealtime(0.4f);
         CustomerManager.HoldArrivals = false;
