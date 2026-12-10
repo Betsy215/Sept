@@ -29,7 +29,8 @@ at either end of its edge moves on the side with room: full reach, back, half, b
 top, middle and bottom; the bottom had the same still legs before); the four doc points at
 the end fixed (`systems/01`, `systems/06`, `mechanisms.html`, the `NightLight.cs` header comment). The IAP 5 and
 hot-phone frame-rate notes went to `Docs/TODO.md`. R13 fixed too: `OrderSystem.GiveFlowerToLowest` refuses when every
-open order is full, so the jar shakes and keeps the candy (tested in the editor).
+open order is full, so the jar shakes and keeps the candy (tested in the editor). R6 / C2 fixed: `InterstitialAdService.ShownWatchdog`
+runs the continuation 90 s after the ad started when no end callback came (tested in the editor by reflection).
 
 ## New findings (changes since 2026.12.07 (1))
 

@@ -40,6 +40,9 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     public static bool DayPlayedThisLaunch;
 
     private const float ShowTimeoutSeconds = 12f;
+    /// An ad that started but never reported its end (review R6 / C2: the day stayed frozen, Restart too, until the app
+    /// was closed): after this long the game goes on under it. Longer than any interstitial with its end card.
+    private const float ShownTimeoutSeconds = 90f;
     private const float RetryDelaySeconds = 10f;      // after the first failed load; doubles up to MaxRetryDelaySeconds
     private const float MaxRetryDelaySeconds = 120f;
     private const float LoadTimeoutSeconds = 30f;     // a load that never answers counts as failed
@@ -208,12 +211,25 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
 
     public void OnUnityAdsShowStart(string adUnitId)
     {
-        // The ad is on screen; the watchdog is no longer needed. Completion or failure will follow.
+        // The ad is on screen; the start watchdog is no longer needed. Completion or failure should follow; if neither
+        // ever comes, the long watchdog lets the game go on (10 December 2026).
         if (watchdog != null)
         {
             StopCoroutine(watchdog);
             watchdog = null;
         }
+        if (pendingContinuation != null) watchdog = StartCoroutine(ShownWatchdog());
+    }
+
+    private IEnumerator ShownWatchdog()
+    {
+        yield return new WaitForSecondsRealtime(ShownTimeoutSeconds);
+        watchdog = null;
+        Debug.LogWarning("[Interstitial] The ad never reported its end; continuing.");
+        // no Preload here: the ad may still be up; the next due day loads one (ShowAfterLevelThen)
+        var continuation = pendingContinuation;
+        pendingContinuation = null;
+        continuation?.Invoke();
     }
 
     public void OnUnityAdsShowClick(string adUnitId)

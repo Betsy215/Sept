@@ -35,7 +35,9 @@ says day 3 or day 6 elsewhere, read day 4.
   load); or one is already showing. Otherwise it shows the ad and runs the continuation when the ad completes, is
   skipped or fails.
 - Watchdog: if `OnUnityAdsShowStart` has not arrived 12 s after `Show`, the continuation runs anyway. Once the ad has
-  started there is no timeout (review item R6).
+  started, a second watchdog runs the continuation 90 s later if neither complete nor failure ever arrives
+  (`ShownWatchdog`, 10 December 2026, review R6 / C2: the day and Restart stayed frozen); it skips `Preload`, since
+  the ad may still be up. `Finish` and the watchdogs run the continuation only once.
 - Loading: `Preload()` after Unity Ads starts, after every ad and when the app comes back; a failed load is retried
   after 10, 20, 40, 80 s, then every 120 s; a load with no answer in 30 s counts as failed.
 
