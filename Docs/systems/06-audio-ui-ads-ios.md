@@ -35,6 +35,15 @@ and version sections are out of date.)
   `PauseButton`, `SettingButton` are the older scene buttons. `Utils/Haptics.cs` (with `Assets/Plugins/iOS/Haptics.mm`)
   does the taps on a serve.
 - `Utils/SafeAreaFitter.cs` exists for safe-area layouts; `Utils/TableLayer.cs` handles the table's own safe area.
+- The red NEW label (`Utils/NewTag.cs`, `Resources/UI/new_tag`): `NewTag.OnUI(rect, middle)` on buttons, tabs, arrows
+  (top right corner) and kitchen pieces (middle, since 30 November 2026); `NewTag.OnWorld` on the table's sprites during
+  arranging (`GamePhaseManager`, cleared with `NewTag.ClearWorld`). What is new is kept in the save
+  (`SessionManager.NoteNew`, `IsNewInBook`, `IsNewToArrange`).
+- Two "Preview" classes are the live looks, not drafts: the day-end card plays `LevelControl/DayEndPreview.cs` style 5
+  (`DayEndPreview.PreviewStyle`, the owner's pick E of 27 November 2026; 0 would be the old count-down) and the Daily
+  Treats card plays `DailyTreats/DailyTreatsPreview.cs` style 3 (`DailyTreats.PreviewStyle`, Spotlight and trail). Edit
+  those files to change those cards. `TableLampPreview` and `HangingLightPreview` are editor-only drafts (whole file
+  `UNITY_EDITOR`); the night light in the game is `LevelControl/NightLight.cs`.
 
 ## Scene fades (`SceneTransition/SceneTransitionManager.cs`)
 

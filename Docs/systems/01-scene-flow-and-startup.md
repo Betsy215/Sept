@@ -105,10 +105,21 @@ also sets the time scale to 1.
 - Every day's start (not chapter 2's demo): the start-of-day board, `LevelControl/DayBoard.cs` (owner's pick 5 "for now",
   29 November 2026): a white cloud cookie on blue star ribbons drops in, bounces, sways and floats off (2.9 s, unscaled
   time, never blocks a tap). Day 1 says "Soft opening" (its lesson waits for `DayBoard.Showing` to end), other days
-  "We're open!". Art `Resources/UI/DayBoard/board_*.png`, painted by `Store/ui/day_board_cloud_2026-11-28/game_board.py`.
+  "We're open!"; the Day 0 tutorial opens under a "Welcome!" board (`DayBoard.Show("welcome")`, owner 30 November 2026). Art `Resources/UI/DayBoard/board_*.png`, painted by `Store/ui/day_board_cloud_2026-11-28/game_board.py`.
 - Outfits per chapter (`CustomerController.WearWinterOutfit`): chapter 2 wears `Resources/Customers/Beach` (in the game
   since 29 November 2026; installed by `Store/characters/summer_2026-11-26/install/install_beach.py`), winter chapters
   (`Chapter.WinterChapters`, chapter 3) `Resources/Customers/Winter` (no files yet). Files `{Name}_neutral|_happy`.
 - Day 3: the candy jar's gift when play begins (`Utils/CandyGift.cs`, `candyGiftSeen`).
+- One-time day lessons (`Tutorial/DayLessons.cs`, owner 3 December 2026): one table row per lesson (id, chapter, day,
+  class); `GamePhaseManager.StartPlayPhase` calls `DayLessons.OnPlayStart` (not while a Day 0 demo runs), which starts a
+  due lesson after the candy gift and the day board are gone. The lesson holds the day (no customer, clock and patience
+  wait), is saved in `SessionData.lessonsSeen` when it ends, and lets go after a safety limit; only the first time a day
+  is reached. Today one lesson: chapter 1 day 3, `Tutorial/HandleLesson.cs` (the table's handle glows and a hand slides
+  it; the kitchen opens by itself and its handle is shown the same way, no note; the kitchen closes). `KitchenSwipe`
+  ignores swipes while `DayLessons.Running`. A new day lesson = one row there and one small `DayLesson` class.
+- TestFlight and editor only: a "Skip tutorial" button at the top of a day that has a tutorial to come or running
+  (`Tutorial/TestTutorialSkip.cs`, owner 3 December 2026). It skips the Day 0 demo and chapter 2's first-day demo as if
+  Let's go were pressed, marks day 2's arrangement and menu lessons and any day lesson seen. `TestTutorialSkip.Allowed`
+  is the editor or `AdsInitializer.IsTestFlightBuild()`, so a store build never creates it.
 - While chapter 2's demo runs: no `dayStarted` analytics, no day clock (`dayClockDisabled`), the customer is the Girl
   (`CustomerManager.SelectCustomerForLevel`). Day 1's soft opening: the Girl, the Boy and the Kid come first.

@@ -61,9 +61,9 @@ change. Fields, by group:
 | --- | --- |
 | Progress | `totalScore`, `currentLevel` (running day index), `levelsCompleted` (unbroken run from day 1), `chapterDone` (days done per chapter), `levelStars`, `starBonusPaidDays`, `isActive`, `sessionStartTime` |
 | Owned | `purchasedFoodItems` (starts Bread, Coffee, Apple), `purchasedCharacters` (starts Girl, Boy, Kid), `purchasedDecor`, `foodUpgradeKeys` + `foodUpgradeValues` (the upgrade dictionary: Coffee, CoffeeMachine, Oven, IceCream), `candies` |
-| Menu and places | `enabledFoodItems`, `savedFoodPositions`, `menuStickerPositions`, `kitchenPlaces`, `kitchenLayout`, `handleTableY/KitchenY`, `handleTableSet/KitchenSet`, `kitchenAutoPlaced` |
+| Menu and places | `enabledFoodItems`, `savedFoodPositions`, `menuStickerPositions`, `kitchenPlaces`, `kitchenLayout`, `handleTableY/KitchenY`, `handleTableSet/KitchenSet`, `kitchenAutoPlaced`, `kitchenDecor` + `kitchenDecorVersion` (the kitchen decorations shown, looks only; a new game starts bare at version 1) |
 | Stars as currency | `starItems`, `starsSpent`, `starsBought`, `starsGranted`, `starsFromCoins` |
-| Seen flags | `tutorialSeen`, `tutorial2Seen`, `chapter2GiftSeen`, `arrangeTutorialSeen`, `menuTutorialSeen`, `candyGiftSeen`, `chapter2Claimed`, `day9StarGiven`, `chapter2MapSeen`, `bonusShown` |
+| Seen flags | `tutorialSeen`, `tutorial2Seen`, `chapter2GiftSeen`, `arrangeTutorialSeen`, `menuTutorialSeen`, `candyGiftSeen`, `chapter2Claimed`, `day9StarGiven`, `chapter2StarGiven` (chapter 2's day 6 star), `chapter2MapSeen`, `bonusShown`, `lessonsSeen` (ids of the one-time day lessons, `DayLessons`) |
 | NEW tags and journal | `newThings`, `newInBook`, `journal`, `journalNew`, `journalFilled`, `journalShown` |
 
 - Old saves: `LoadSession` fills missing lists, switches every bought food on when `enabledFoodItems` is missing and
