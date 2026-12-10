@@ -169,12 +169,17 @@ public static class FixedStation
         var bounds = table.InteractiveBounds; if (bounds.size.x <= 0f) return;
         var live = new System.Collections.Generic.List<ServeableItem>();
         foreach (var it in items) if (it != null && it.gameObject.activeInHierarchy) live.Add(it);
+        // fresh boxes first: this runs before the drag code measures the day's items, so a station that grew overnight
+        // ("Two more flavours") was still measured at its old width and the food beside it stayed under it, red, Ready
+        // grey (review P1, 7 December 2026; fixed 10 December)
+        foreach (var it in live) { var dd = it.GetComponent<DraggableFood>(); if (dd != null) dd.RectBottom(); }
         var machine = fixedFood == "Coffee" ? Object.FindObjectOfType<CoffeeMachine>() : null;
         var fixedParts = new System.Collections.Generic.List<Component>();
         foreach (var it in live) if (it.GetFoodType() == fixedFood) fixedParts.Add(it);
         if (machine != null) fixedParts.Add(machine);
         var tray = GameObject.Find("FixedStation"); if (tray != null && tray.activeInHierarchy) fixedParts.Add(tray.transform);
         if (fixedParts.Count == 0) return;
+        var stuck = false;
         foreach (var it in live)
         {
             if (it.GetFoodType() == fixedFood) continue;
@@ -202,13 +207,55 @@ public static class FixedStation
                         var c = new Vector2(x + off.x, y + off.y);
                         if (c.x - half.x < bounds.min.x || c.x + half.x > bounds.max.x || c.y - half.y < bounds.min.y || c.y + half.y > bounds.max.y) continue;
                         it.transform.position = p;
-                        if (!drag.HasOverlap()) { best = p; bestD = d; }
+                        // the box test itself: the drag code's HasOverlap has no list of foods yet at this point and
+                        // passed every place (10 December 2026)
+                        if (BoxClear(it, drag, fixedParts, live)) { best = p; bestD = d; }
                     }
             }
             var dest = best ?? start;
             if (drag != null) drag.SetRestPosition(dest); else it.transform.position = dest;
             if (best != null) Debug.Log($"FixedStation: moved {it.GetFoodType()} off the station to {best.Value}");
+            else stuck = true;
         }
+        if (stuck) Repack(bounds, fixedFood, fixedParts, live);
+    }
+
+    /// No free place for a food on the station (review P1, 7 December 2026: "Two more flavours" makes the station as wide
+    /// as the table, and a full table had no gap left for the food it now covered): every movable food is placed again,
+    /// the biggest first, each at the free place nearest its own. If even that leaves one without a place, all stay where
+    /// they were (red, as before).
+    static void Repack(Bounds bounds, string fixedFood, System.Collections.Generic.List<Component> fixedParts, System.Collections.Generic.List<ServeableItem> live)
+    {
+        var movable = new System.Collections.Generic.List<ServeableItem>();
+        foreach (var it in live) if (it.GetFoodType() != fixedFood && it.GetComponent<DraggableFood>() != null) movable.Add(it);
+        float Area(ServeableItem it) { var h = it.GetComponent<DraggableFood>().HalfSize; return h.x * h.y; }
+        movable.Sort((a, b) => Area(b).CompareTo(Area(a)));
+        var was = new System.Collections.Generic.Dictionary<ServeableItem, Vector3>();
+        foreach (var it in movable) { was[it] = it.transform.position; it.transform.position += Vector3.up * 1000f; }   // off the table while the others are placed
+        var placed = new System.Collections.Generic.Dictionary<ServeableItem, Vector3>();
+        foreach (var it in movable)
+        {
+            var drag = it.GetComponent<DraggableFood>(); var start = was[it]; var half = drag.HalfSize; var off = drag.CentreOffset;
+            Vector3? best = null; var bestD = float.MaxValue;
+            for (var y = bounds.min.y + 0.3f; y <= bounds.max.y - 0.3f; y += 0.25f)
+                for (var x = bounds.min.x + 0.3f; x <= bounds.max.x - 0.3f; x += 0.25f)
+                {
+                    var p = new Vector3(x, y, start.z); var d = (p - start).sqrMagnitude; if (d >= bestD) continue;
+                    var c = new Vector2(x + off.x, y + off.y);
+                    if (c.x - half.x < bounds.min.x || c.x + half.x > bounds.max.x || c.y - half.y < bounds.min.y || c.y + half.y > bounds.max.y) continue;
+                    it.transform.position = p;
+                    if (BoxClear(it, drag, fixedParts, live)) { best = p; bestD = d; }
+                }
+            if (best == null)
+            {
+                foreach (var m in movable) m.transform.position = was[m];
+                Debug.Log($"FixedStation: no room for {it.GetFoodType()} even after re-placing the table; left as it was");
+                return;
+            }
+            it.transform.position = best.Value; placed[it] = best.Value;
+        }
+        foreach (var kv in placed) kv.Key.GetComponent<DraggableFood>().SetRestPosition(kv.Value);
+        Debug.Log($"FixedStation: re-placed {placed.Count} foods to clear the station");
     }
 
     static float Radius(Component c)
@@ -239,6 +286,22 @@ public static class FixedStation
         var ha = Half(self); var hb = Half(other); var oa = Off(self); var ob = Off(other);
         var dx = Mathf.Abs(t.position.x + oa.x - (other.transform.position.x + ob.x)); var dy = Mathf.Abs(t.position.y + oa.y - (other.transform.position.y + ob.y));
         return dx < ha.x + hb.x + 0.05f && dy < ha.y + hb.y + 0.05f;
+    }
+
+    /// The drag rule's box test without the drag code's food list: clear of every other food's box, of the fixed parts
+    /// that are not foods (the coffee machine) and of the table's pull handle.
+    static bool BoxClear(ServeableItem self, DraggableFood drag, System.Collections.Generic.List<Component> fixedParts, System.Collections.Generic.List<ServeableItem> live)
+    {
+        foreach (var o in live) if (o != self && o.GetFoodType() != null && Overlaps(self.transform, self, o)) return false;
+        var h = drag.HalfSize; var c = (Vector2)self.transform.position + drag.CentreOffset;
+        foreach (var p in fixedParts)
+        {
+            if (p is ServeableItem) continue;
+            var sr = p.GetComponent<SpriteRenderer>(); if (sr == null || sr.sprite == null) continue;
+            var b = sr.bounds;
+            if (Mathf.Abs(c.x - b.center.x) < h.x + b.extents.x && Mathf.Abs(c.y - b.center.y) < h.y + b.extents.y) return false;
+        }
+        return !PullHandle.TableOverlaps(c, h);
     }
 
     static bool Circle(Bounds b, Vector3 c, float r)

@@ -48,6 +48,10 @@ Sizes the cloth to the camera and safe area once at start, defines the drag boun
 `GamePhaseManager.StartArrangementPhase` calls `FixedStation.Place` (machine and cups in a row on a tray, bottom
 left) and `PushOthersOff`. The station moves as one piece: the handle (`FixedStation.IsHandle`: the coffee machine,
 or the ice cream station) is dragged and `StationGroup` moves the others with it.
+`PushOthersOff` moves any food that touches the station to the nearest free place (fresh boxes first, the same
+rectangle test as a drag). When a food has no free place (a full table after "Two more flavours" makes the ice cream
+station as wide as the table), `Repack` places every movable food again, the biggest first, each at the free place
+nearest its own, or leaves them all as they were if that fails too (10 December 2026).
 
 ## Stock: `Refill/RefillableItem.cs`, `Refill/RefillSystem.cs`
 

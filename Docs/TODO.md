@@ -20,7 +20,7 @@ left over in the code and the store. Done items are removed (git history and `Do
   Xcode step may force IAP 5 (a different API: `RemoveAds`, `RemoveAdsStore`). Plan the move before it is forced.
 - [ ] **Hot phones:** Unity 6's `adjustIOSFPSUsingThermalState` (on) drops to 30 / 15 fps when the phone is hot.
   Smoothness only; check once on a warm device.
-- [ ] **Ice cream station overlap** (P1 from the owner's test notes, for the next release).
+- [x] **Ice cream station overlap** (P1): FIXED ON MAIN 10 December 2026, in no build yet (see Known issues).
 - [ ] **Funnel again** after 2026.12.07 / 2026.12.09 have been live 1-2 weeks (report Analysis, real numbers and per
   1,000 impressions, Apple's UTC days).
 - [ ] **Privacy label**: App Privacy should list Usage Data / Product Interaction (not linked, not tracking) for Unity
@@ -121,7 +121,7 @@ The game is live and working. These were reviewed and the owner chose not to cha
   - More ad networks for better pay in Asia.
   - Store page in Indonesian, Vietnamese and Thai.
   - Short videos, a Reddit post and a press email at the winter launch.
-- **P1 of review-2026-12-07-playtest.md (open):** after "Two more flavours" the wider ice cream station can cover the food next to it the next morning (red, Ready grey). `FixedStation.PushOthersOff` uses a circle test while Ready uses `DraggableFood.HasOverlap` (box); a first fix (also test HasOverlap) failed in the editor on 7 Dec 2026: `allFoodItems` is still null when PushOthersOff runs, and a later call found no free spot. Repro scripts: `Docs/tools/recipes/pt1207/p1_*`.
+- **P1 of review-2026-12-07-playtest.md: FIXED ON MAIN 10 December 2026.** After "Two more flavours" the station is as wide as the table; a full table then had no free place for the food it covered (checked: 0 of 156 places), and `PushOthersOff` read stale boxes and a drag test with no food list. Now `FixedStation.PushOthersOff` measures fresh boxes, its fallback uses its own box test (`BoxClear`), and when a food still has no place `Repack` places every movable food again, biggest first, each at the free place nearest its own (or leaves all as they were). Editor re-test with `Docs/tools/recipes/pt1207/p1_run.sh`: before the upgrade unchanged; after it no red, Ready on, the Cake above the waffle machine, the bread basket a row up.
 - **Owner's decisions, 8 December 2026 (report ticks):** balance of chapter 1 days 6-10 (B1 of review-2026-12-07-playtest.md): **keep as it is** (cur.bal1207.keep). Unity 6 + Xcode 27 TestFlight build 2026.12.07 (2): **looks good, use it from the next release** (cur.sdk1207.good): merge branch `sdk27-unity6` into main.
 - **Open, from the 8 December funnel analysis** (report Marketing card mkfunnel, numbers in Docs/history/report_analysis_marketing_2026-12-07.html): icon test old vs new with Apple's Product Page Optimization (both icons in one build; ticks mk.funnel1208.icontest / .oldicon, not answered yet); ideas for keeping players after day 1 (mk.funnel1208.day1).
 - **Parked 7 December 2026:** semi-realistic customer art (semi clay etc.); the owner said "never mind". Samples in ../Store/characters/style_2026-12-07.
