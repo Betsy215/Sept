@@ -16,6 +16,10 @@ and version sections are out of date.)
   `autoStartMainMenuMusic`), `LevelManager` (`PlayArrangementMusic`, `PlayGameplayMusic`, `PlayLevelCompleteMusic`;
   pause stops the music and resume restarts the phase's music), `ShopManager.Start` (`PlayShopMusic`). Scene exits
   call `StopMusic()`.
+- The tutorial days (Day 0 and chapter 2's first-day demo) play no background music (`LevelManager`, `if (TutorialDay)
+  return;`, owner 9 December 2026).
+- The whole game's loudness: `AudioManager.MasterVolume` = 0.6, set on `AudioListener.volume` at start (owner 9 December
+  2026, "slightly lower"; 1 = as before). Ads play outside it.
 - One-shot sounds go through `PlaySFX(clip)`; newer features load their clips by name from `Resources/Audio`,
   `Resources/Kitchen` and `Resources/UI`.
 - The sound and music switches are saved by `Buttons/SettingsButtonsController.cs` in PlayerPrefs `GlobalAudioState`

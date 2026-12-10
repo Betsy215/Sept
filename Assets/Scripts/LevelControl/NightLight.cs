@@ -11,7 +11,7 @@ using UnityEngine;
 ///    of fairy lights (owner: "For chapter 1 use the mushroom light, Chapter 2 use the rattan dome, Chapter 3 use fairy
 ///    lights"). The tutorials showed it too, bought or not, while they played at night (27 November to 9 December 2026; TutorialDirector.AtNight). It casts a warm pool on the tablecloth
 ///    only, brightest in the middle of the cloth and fading gradually out to its edges, with a small halo round the light;
-///    the customers and the background are left as they are.
+///    the background is left as it is (the customers too until 9 December; since then they stand in the night's shade, below).
 /// The lit table since 9 December 2026 (owner: "it needs to be real light effect ... leave the lamp itself unchanged, we
 /// only need to change the light effect on table", their pick 12 of the second round of previews): once the lamp is on
 /// the night on the table deepens (DarkLit) and opens in a round pool under the lamp; the pool's light is ADDED to the
