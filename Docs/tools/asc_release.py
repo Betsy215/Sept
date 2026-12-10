@@ -20,7 +20,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "Change game balance, update promotional texts."   # 2026.12.07: the owner's words of 7 December 2026
+WHATS_NEW = "Update visual and light effect."   # 2026.12.09: the owner's words of 9 December 2026 (report box qa.ship1209.words: ship with this text : "update visual and light effect"; capital and full stop mine)
+WHATS_NEW_2026_12_07 = "Change game balance, update promotional texts."   # 2026.12.07: the owner's words of 7 December 2026
 WHATS_NEW_2026_11_30 = "New outfits for customers.\nNew deco item for kitchen.\nUI changes and bug fixes."   # 2026.11.30: the owner's words of 30 November 2026
 WHATS_NEW_2026_11_24 = "Bonus days;\nNew stamps on receipt;\nAdd table drops;\nCandy jar from day 3;\nCandy and the yoga lady fill flowers to full;\nUnlock chapter2 on day9;\nTune day lengths;\nResize menu stickers;\nBug fixes."   # 2026.11.24: the owner's words of 24 November 2026
 WHATS_NEW_2026_11_23 = "New kitchen flow for baking.\nAdd more kitchen equipments.\nGift for chapter2.\nChapter1 day9 rewards.\nSpeed indicator on receipts."   # 2026.11.23: the owner's words of 23 November 2026 ("What's new: ...")
