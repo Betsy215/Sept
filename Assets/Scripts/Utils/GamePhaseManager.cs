@@ -136,16 +136,14 @@ public class GamePhaseManager : MonoBehaviour
         ShowHint(true);
 
         LoadSavedFoodPositions();
+        // every other food starts with its whole box inside the drag area, as a drag keeps it; saved and scene places
+        // were checked by the centre only, so a box could start in the phone's home bar gap (owner, 23 November 2026).
+        // Done before the push-off too, so the push-off clears what this nudge makes: a newly bought Cake in its default
+        // corner was nudged up onto the Bread at its default place, red with Ready grey (play test, 10 December 2026)
+        KeepBoxesOnTable();
         FixedStation.Place(tableLayer, allFoodItems);   // the chapter's fixed food on its station, bottom left (owner, 16 October)
         FixedStation.PushOthersOff(tableLayer, allFoodItems);   // nothing may sit on the station (owner, 18 October)
-        // every other food starts with its whole box inside the drag area, as a drag keeps it; saved and scene places
-        // were checked by the centre only, so a box could start in the phone's home bar gap (owner, 23 November 2026)
-        if (allFoodItems != null)
-            foreach (var item in allFoodItems)
-            {
-                if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
-                var drag = item.GetComponent<DraggableFood>(); if (drag != null) drag.KeepRectOnTable();
-            }
+        KeepBoxesOnTable();
         EnableArrangementMode();
         DisableGameplaySystems();
         arrangmentUI.gameObject.SetActive(true);
@@ -615,6 +613,16 @@ public class GamePhaseManager : MonoBehaviour
             var to = new Vector3(place.x, place.y, item.transform.position.z);
             if (tableLayer != null) to = tableLayer.ClampToTableBounds(to);
             drag.SetRestPosition(to);
+        }
+    }
+
+    private void KeepBoxesOnTable()
+    {
+        if (allFoodItems == null) return;
+        foreach (var item in allFoodItems)
+        {
+            if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
+            var drag = item.GetComponent<DraggableFood>(); if (drag != null) drag.KeepRectOnTable();
         }
     }
 

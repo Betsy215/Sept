@@ -51,7 +51,9 @@ or the ice cream station) is dragged and `StationGroup` moves the others with it
 `PushOthersOff` moves any food that touches the station to the nearest free place (fresh boxes first, the same
 rectangle test as a drag). When a food has no free place (a full table after "Two more flavours" makes the ice cream
 station as wide as the table), `Repack` places every movable food again, the biggest first, each at the free place
-nearest its own, or leaves them all as they were if that fails too (10 December 2026).
+nearest its own, or leaves them all as they were if that fails too (10 December 2026). Every food's box is kept
+inside the drag area before the push-off and again after it (`GamePhaseManager.KeepBoxesOnTable`), so the push-off
+clears an overlap the nudge makes (a new Cake nudged onto the Bread, 10 December 2026).
 
 ## Stock: `Refill/RefillableItem.cs`, `Refill/RefillSystem.cs`
 

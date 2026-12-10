@@ -215,7 +215,7 @@ public static class FixedStation
             var dest = best ?? start;
             if (drag != null) drag.SetRestPosition(dest); else it.transform.position = dest;
             if (best != null) Debug.Log($"FixedStation: moved {it.GetFoodType()} off the station to {best.Value}");
-            else stuck = true;
+            else if (drag != null) { stuck = true; Debug.Log($"FixedStation: no free place for {it.GetFoodType()} at {start}"); }
         }
         if (stuck) Repack(bounds, fixedFood, fixedParts, live);
     }
@@ -255,7 +255,7 @@ public static class FixedStation
             it.transform.position = best.Value; placed[it] = best.Value;
         }
         foreach (var kv in placed) kv.Key.GetComponent<DraggableFood>().SetRestPosition(kv.Value);
-        Debug.Log($"FixedStation: re-placed {placed.Count} foods to clear the station");
+        Debug.Log($"FixedStation: re-placed {placed.Count} of {movable.Count} foods to clear the station");
     }
 
     static float Radius(Component c)
