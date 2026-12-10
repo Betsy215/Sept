@@ -90,12 +90,12 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> yesterday's numbers are in Analysis: 9 downloads, the best day per 1,000 so far. Q&amp;A: where the download number comes from, and one question (an iPad at 10:05). The new chapter 3 room (Chapter 3): two blues, tick one.</p>
+<p><b>Now:</b> yesterday's numbers are in Analysis: 9 downloads, the best day per 1,000 so far. Q&amp;A: where the download number comes from. The new chapter 3 room (Chapter 3): two blues, tick one.</p>
 <p><b>When you like:</b> room 7's cloths and the other Chapter 3 cards; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.07 since 8 December, with the new store page. <b>In review:</b> 2026.12.09 (build 1), submitted 9 December 4:15 pm; it releases by itself once Apple approves. What's New: "Update visual and light effect." The header is on it.</p>
-<p><b>Done today:</b> the analysis of 9 December (Analysis).</p>
+<p><b>Done today:</b> the analysis of 9 December, on Apple's day; real numbers added beside the per-1,000 ones on both Analysis cards.</p>
 <p><b>Next:</b> Apple's review of 2026.12.09; your game test; the funnel again in a week or two; the ice cream station fix for the next release.</p>
 </div>
 </div>
@@ -113,13 +113,6 @@ img.zoomable{cursor:zoom-in}
 </ul>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="qa.dl1210.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qaipad1210">
-<p style="margin-top:0"><b>Was the iPad at 10:05 am yesterday yours?</b> A US iPad started a new game, finished the tutorial in a minute and stopped, while you were testing on your phone. I count it as a player for now; the per-1,000 table stays the same either way.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="qa.ipad1210.mine"> <span><strong>Mine</strong>: take it out</span></label></li>
-<li><label><input type="checkbox" data-id="qa.ipad1210.notmine"> <span><strong>Not mine</strong></span></label></li>
 </ul>
 </div>
 </div>
@@ -283,13 +276,14 @@ draw();
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
 <div class="card" id="an1209">
 <p style="margin-top:0"><b>Yesterday, 9 December: second day of 2026.12.07.</b> <small>Apple's day: 8 December 4 pm to 9 December 4 pm Pacific, for Apple's numbers and for the players. Your own test is left out.</small></p>
-<p><b>Of every 1,000 who saw the game on 9 December:</b> 201 opened the page, 31 downloaded, 20 finished day 1, 10 finished day 2. <small>Apple: 293 impressions, 59 page opens, 9 first downloads.</small></p>
+<p><b>9 December in real numbers:</b> 293 saw the game, 59 opened the page, 9 downloaded, 6 finished day 1, 3 finished day 2. <small>Per 1,000 who saw it: 201, 31, 20, 10.</small></p>
+<p style="margin:6px 0 2px"><small>Real numbers; in brackets per 1,000 who saw the game.</small></p>
 <div class="tw"><table style="font-size:14px">
-<tr><th>Per 1,000 impressions</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
-<tr><td>9 December</td><td class="n">201</td><td class="n">31</td><td class="n">20</td><td class="n">10</td></tr>
-<tr><td>8 December</td><td class="n">116</td><td class="n">9.8</td><td class="n">8.1</td><td class="n">1.6</td></tr>
-<tr><td>8 and 9 Dec together</td><td class="n">143</td><td class="n">17</td><td class="n">12</td><td class="n">4.4</td></tr>
-<tr><td>2-7 Dec, for comparison</td><td class="n">214</td><td class="n">14</td><td class="n">7.5</td><td class="n">3.8</td></tr>
+<tr><th></th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
+<tr><td>9 December</td><td class="n">293</td><td class="n">59 <small>(201)</small></td><td class="n">9 <small>(31)</small></td><td class="n">6 <small>(20)</small></td><td class="n">3 <small>(10)</small></td></tr>
+<tr><td>8 December</td><td class="n">614</td><td class="n">71 <small>(116)</small></td><td class="n">6 <small>(9.8)</small></td><td class="n">5 <small>(8.1)</small></td><td class="n">1 <small>(1.6)</small></td></tr>
+<tr><td>8 and 9 Dec together</td><td class="n">907</td><td class="n">130 <small>(143)</small></td><td class="n">15 <small>(17)</small></td><td class="n">11 <small>(12)</small></td><td class="n">4 <small>(4.4)</small></td></tr>
+<tr><td>2-7 Dec, six days</td><td class="n">1,597</td><td class="n">342 <small>(214)</small></td><td class="n">23 <small>(14)</small></td><td class="n">12 <small>(7.5)</small></td><td class="n">6 <small>(3.8)</small></td></tr>
 </table></div>
 <p>The best day for downloads so far (31 per 1,000; the best week had 23), but that is 9 downloads on one day. The two days together: fewer open the page than the week before, a few more download and finish day 1.</p>
 <div class="tw"><table style="font-size:14px">
@@ -308,19 +302,20 @@ draw();
 <p style="margin-bottom:0">Eight players a day are still too few to judge the new version.</p>
 </div>
 <div class="card" id="anfunnel">
-<p style="margin-top:0"><b>The funnel, counted from impressions.</b> <small>8 November to 7 December, 13,032 impressions. Every later analysis is counted the same way: per 1,000 people who see the game in the App Store.</small></p>
-<p><b>Of every 1,000 who see the game:</b> 179 open the page, 13 download, 5.8 finish day 1, 3.1 finish day 2, 1.2 reach day 6. They earn about $0.20 in ads.</p>
+<p style="margin-top:0"><b>The funnel, counted from impressions.</b> <small>8 November to 7 December. Every analysis shows the real numbers and, to leave marketing out, the same per 1,000 people who see the game in the App Store.</small></p>
+<p><b>In these 30 days 13,032 saw the game:</b> 2,332 opened the page, 173 downloaded, 76 finished day 1, 40 finished day 2, about 16 reached day 6. Ads earned about $2.60. <small>Per 1,000 who saw it: 179, 13, 5.8, 3.1, 1.2, and about $0.20.</small></p>
+<p style="margin:6px 0 2px"><small>Real numbers; in brackets per 1,000 who saw the game.</small></p>
 <div class="tw"><table style="font-size:14px">
-<tr><th>Period (per 1,000 impressions)</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
-<tr><td>8-13 Nov: before the release run</td><td class="n">133</td><td class="n">15</td><td class="n">3.4</td><td class="n">2.3</td></tr>
-<tr><td>14-25 Nov: six releases in 12 days</td><td class="n">165</td><td class="n">11</td><td class="n">4.7</td><td class="n">2.4</td></tr>
-<tr><td>26 Nov-1 Dec: header on, old icon</td><td class="n">259</td><td class="n">23</td><td class="n">13</td><td class="n">7.1</td></tr>
-<tr><td>2-7 Dec: new icon + header</td><td class="n">214</td><td class="n">14</td><td class="n">7.5</td><td class="n">3.8</td></tr>
+<tr><th>Period</th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
+<tr><td>8-13 Nov: before the release run</td><td class="n">886</td><td class="n">118 <small>(133)</small></td><td class="n">13 <small>(15)</small></td><td class="n">3 <small>(3.4)</small></td><td class="n">2 <small>(2.3)</small></td></tr>
+<tr><td>14-25 Nov: six releases in 12 days</td><td class="n">9,135</td><td class="n">1,506 <small>(165)</small></td><td class="n">104 <small>(11)</small></td><td class="n">43 <small>(4.7)</small></td><td class="n">22 <small>(2.4)</small></td></tr>
+<tr><td>26 Nov-1 Dec: header on, old icon</td><td class="n">1,414</td><td class="n">366 <small>(259)</small></td><td class="n">33 <small>(23)</small></td><td class="n">18 <small>(13)</small></td><td class="n">10 <small>(7.1)</small></td></tr>
+<tr><td>2-7 Dec: new icon + header</td><td class="n">1,597</td><td class="n">342 <small>(214)</small></td><td class="n">23 <small>(14)</small></td><td class="n">12 <small>(7.5)</small></td><td class="n">6 <small>(3.8)</small></td></tr>
 </table></div>
 <ul style="margin:4px 0 6px 18px;padding:0">
 <li><b>Best week:</b> header on with the old icon. Since the new icon, downloads per 1,000 fell from 23 to 14; likely real, not proven.</li>
 <li><b>Release days</b> bring many impressions but weaker ones (11 downloads per 1,000).</li>
-<li><b>Biggest loss inside the game:</b> of 13 who download, only 3 finish day 2.</li>
+<li><b>Biggest loss inside the game:</b> of 173 who downloaded, only 40 finished day 2.</li>
 <li><b>New texts</b> (live 7 and 8 December): too early to read.</li>
 </ul>
 <ul class="checks">
