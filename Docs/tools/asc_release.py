@@ -100,7 +100,9 @@ if __name__ == "__main__":
     ver = find_version(v)
 
     if what == "status":
-        print("version", v, ":", "none" if not ver else f"{ver['id']} {ver['attributes']['appVersionState']} build {((ver.get('relationships') or {}).get('build', {}).get('data') or {}).get('id', 'none')}")
+        # The list call's fields[] filter drops the build link, so ask the version for its build (10 Dec 2026: it printed "build none" for an attached build)
+        att = (api("GET", q(f"/appStoreVersions/{ver['id']}/build?fields[builds]=version")).get("data") or {}) if ver else {}
+        print("version", v, ":", "none" if not ver else f"{ver['id']} {ver['attributes']['appVersionState']} attached build {(att.get('attributes') or {}).get('version', 'none')} {att.get('id', '')}")
         for b in builds_of(v):
             print("  build", *b)
         if ver:
