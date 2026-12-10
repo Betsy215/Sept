@@ -1,6 +1,6 @@
 # Architecture
 
-Last verified against the code: 26 November 2026.
+Last verified against the code: 26 November 2026; flow and menu lines corrected 10 December 2026.
 
 How the game is put together. The state, the owner's rules and the features in plain words are in `MANUAL.md`
 (section 6); numbers players feel are on the report's Mechanisms page. This file and `systems/*.md` say where the
@@ -11,9 +11,9 @@ code for each thing is. Paths are under `Assets/Scripts` unless they start with 
 Five scenes in the build (`ProjectSettings/EditorBuildSettings.asset`): MainMenu, GameSceneOne, Shop, KitchenScene, Map.
 
 ```
-MainMenu ──Play (always a new game)──▶ GameSceneOne as the tutorial ──Let's go──▶ Map
+MainMenu ──New game (asks first if a save exists)──▶ GameSceneOne as the tutorial ──Let's go──▶ Map
 MainMenu ──Continue──▶ Map
-Map ──tap a day, Play on its card──▶ (between-days ad, from the third day on) ──▶ GameSceneOne
+Map ──tap a day, Play on its card──▶ (between-days ad: starting day 4 or later, any replay; never the first day after the app opens) ──▶ GameSceneOne
 GameSceneOne ──day-end card, Next──▶ Shop ──Next──▶ Map
 GameSceneOne ──pause, Home──▶ Map            Map ──Home──▶ MainMenu
 GameSceneOne ⇄ KitchenScene (loaded additively over the table, unloaded on close)
@@ -21,7 +21,8 @@ GameSceneOne ⇄ KitchenScene (loaded additively over the table, unloaded on clo
 
 - **MainMenu** holds `SessionManager`, the `AudioManager` prefab, `AdsInitializer`, `DailyTreats` and `TransitionSetup`
   (which creates `SceneTransitionManager`). Play (`Buttons/ClickPlay.cs`) acts on pointer-up, waits 2 s, calls
-  `StartNewSession()` (the old save is replaced, no confirm) and opens GameSceneOne, where the tutorial runs.
+  `StartNewSession()` and opens GameSceneOne, where the tutorial runs. With a save (tutorial seen or a day finished)
+  it first asks (`Buttons/NewGameConfirm.cs`, since 3 December 2026); No only closes the question.
   Continue (`Buttons/ClickContinue.cs`) is enabled once the tutorial was seen or a day is finished; it opens Map.
   Both act only when the finger lifts over the button, and share one guard (`ClickPlay.MenuLaunchAccepted`): once
   either is accepted the other ignores taps until the scene has changed (review R3, 26 November 2026).

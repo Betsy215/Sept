@@ -79,13 +79,14 @@ price in `price`; Remove Ads and 15 Stars purchases are not logged; an ad that f
 ## Purchases (`Purchases/RemoveAds.cs`, Unity IAP)
 
 - Products: `com.BetzzzGame.FoodTruckCafe.removeads` (non-consumable) and `...stars15` (consumable, `StarPack.Stars` 15).
-- **Unity IAP starts only in the Shop scene:** `RemoveAds.Init()` is called from `ShopManager.EnsureRemoveAdsCard` and
-  `EnsureStarPackCard`; it creates the persistent `RemoveAdsStore`, which waits up to 10 s for Unity Services and
-  calls `UnityPurchasing.Initialize`.
+- **Unity IAP starts when a day starts and in the Shop:** `RemoveAds.Init()` is called from `LevelManager.Start`
+  (since 2026.12.07 (1), code scan C1 of 7 December 2026) and from `ShopManager.EnsureRemoveAdsCard` and
+  `EnsureStarPackCard`; it is idempotent, creates the persistent `RemoveAdsStore`, which waits up to 10 s for Unity
+  Services and calls `UnityPurchasing.Initialize`.
 - Remove Ads ownership is the PlayerPrefs flag `ftc_ads_removed` (`RemoveAds.Owned`), set by `ProcessPurchase` or, in
-  `OnInitialized`, when the product has a receipt. After a reinstall the flag is therefore rebuilt only once a shop
-  has been opened. This is safe only because no ad shows before the first shop visit; moving the first ad earlier
-  would break it.
+  `OnInitialized`, when the product has a receipt. After a reinstall the flag is rebuilt as soon as the first day
+  starts (the store answers within seconds). Only a Restart in the first seconds of that day could still
+  show an ad before the answer.
 - 15 Stars: `ProcessPurchase` adds the stars (`SessionManager.AddBoughtStars`), then stores the transaction id in
   `ftc_starpack_done` (the last 20) so a repeated delivery is not paid twice; with no active session it returns
   `Pending` and the store delivers again later.

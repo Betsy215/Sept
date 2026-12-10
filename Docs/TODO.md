@@ -1,16 +1,25 @@
 # TODO
 
-Open items as of 24 November 2026. The report's Next and MVP hold the owner's current asks; this file holds what is
+Open items as of 10 December 2026. The report's Next and Chapter 3 hold the owner's current asks; this file holds what is
 left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **2026.11.24 (build 1) in review** (AFTER_APPROVAL): watch `asc_release.py 2026.11.24 status`; once live, the next
-  test build takes the next day's date. Update MANUAL section 1.
-- [ ] **C chapter (chapter 3) art brainstorm**: read the ticks in the report's Current, then the ChatGPT restyles in
-  `Store/cchapter_2026-11-24c/prompts.md` (MANUAL section 10, memory note `cchapter-indoor-cafe`). Nothing in code yet.
-- [ ] **Privacy label**: confirm with the owner that App Privacy lists Usage Data / Product Interaction (not linked, not
-  tracking) for Unity Analytics (in the game since 16 October 2026; no API, the owner sets it in App Store Connect).
+- [ ] **2026.12.09 (build 1) in review** (submitted 9 December 2026 16:15 PST, AFTER_APPROVAL): watch
+  `asc_release.py 2026.12.09 status`. On the live day: check "1 of 1 Header Asset" on the live version page (re-pick
+  `header_E3_upload.png` and Publish if empty), update MANUAL section 1 and the report's Live line; the 2026.12.09
+  train then closes (next build takes the next day's date).
+- [ ] **Chapter 3 (winter cabin)**: room art (report card c3r10, ticks `cur.c3r10.*`; room 7 cloths `cur.r7cloth.*`; the
+  blue-palette rooms of 10 December), winter outfits redesign for Girl, Boy, Kid, Grandma, Chef (owner 10 December:
+  Yoga and Businessman stay), seated and eating sprites, fixed menu (`cur.c3menu.*`). Nothing is built in code yet
+  (`Chapter.Count` = 2). MANUAL section 10, memory note `cchapter-indoor-cafe`.
+- [ ] **Code scan of 7 December** (`Docs/review-2026-12-07-code.md`): C2-C6 and R6, R13, R15 still open (minor); the
+  10 December scan (`Docs/review-2026-12-10-code.md`) rechecks them.
+- [ ] **Ice cream station overlap** (P1 from the owner's test notes, for the next release).
+- [ ] **Funnel again** after 2026.12.07 / 2026.12.09 have been live 1-2 weeks (report Analysis, real numbers and per
+  1,000 impressions, Apple's UTC days).
+- [ ] **Privacy label**: App Privacy should list Usage Data / Product Interaction (not linked, not tracking) for Unity
+  Analytics (in the game since 16 October 2026); no API, the owner sets it in App Store Connect. Not confirmed yet.
 
 ## Ideas, not started (owner's backlog)
 
