@@ -31,6 +31,11 @@ the end fixed (`systems/01`, `systems/06`, `mechanisms.html`, the `NightLight.cs
 hot-phone frame-rate notes went to `Docs/TODO.md`. R13 fixed too: `OrderSystem.GiveFlowerToLowest` refuses when every
 open order is full, so the jar shakes and keeps the candy (tested in the editor). R6 / C2 fixed: `InterstitialAdService.ShownWatchdog`
 runs the continuation 90 s after the ad started when no end callback came (tested in the editor by reflection).
+Full play test after the fixes (`driver_pt1207.py`, fast player, fresh game, chapter 1 days 1-12 and chapter 2 days
+1-16; logs `Captures/pt1207/pt_fix1210*`): run 1 found a new Cake nudged onto the Bread (fixed, `KeepBoxesOnTable`);
+run 2: 28 of 28 days, 26 with 3 stars and 2 with 2, no exceptions, the only arrival overlap is the known driver artefact
+on chapter 1 day 2 (the arranging lesson ended mid-carry, 7 December review). The station after "Two more flavours"
+arrives clear (it was red in the 7 December run).
 
 ## New findings (changes since 2026.12.07 (1))
 
