@@ -698,12 +698,13 @@ public class OrderSystem : MonoBehaviour
     /// Gives the order back the time of the flower that was draining: its timer moves up to the next flower
     /// boundary (never above the full time), and the meter pops that flower back to full
     /// The candy jar's gift (owner, 26 October 2026): the open order with the least time left gets one whole flower of
-    /// time back (never above full) and its meter pops; false when no order is open
+    /// time back (never above full) and its meter pops; false when no order is open or every open order is full
     public bool GiveFlowerToLowest()
     {
         ActiveOrder low = null; var lowest = float.MaxValue;
         foreach (var o in orders) { if (!o.active || o.displayTime <= 0f) continue; var k = o.timer / o.displayTime; if (k < lowest) { lowest = k; low = o; } }
         if (low == null) return false;
+        if (lowest >= 0.999f) return false;   // every customer is full: the jar shakes and keeps its candy (review R13, 10 December 2026)
         var before = low.timer;
         low.timer = low.displayTime;   // all flowers back (owner, 24 November 2026: "candy make the lowest customer to full"; was one flower)
         PatienceMeter.OnItemServed(low);
