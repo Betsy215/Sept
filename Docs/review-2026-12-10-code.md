@@ -24,8 +24,9 @@ in the code but not reproduced, with the reason given.
 tutorials with no music, five brews and the harder days 1 and 2 hold up on the normal paths. The one new finding is
 cosmetic.
 
-**Acted on the same day (10 December 2026, main, after the review):** D1 fixed in `PullHandle.LessonBegin` (a knob with
-little room above goes down first; compiled, not yet seen in play: the next TestFlight build); the four doc points at
+**Acted on the same day (10 December 2026, main, after the review):** D1 fixed in `PullHandle.LessonBegin/LessonAt` (a knob
+at either end of its edge moves on the side with room: full reach, back, half, back; stepped in the editor from the
+top, middle and bottom; the bottom had the same still legs before); the four doc points at
 the end fixed (`systems/01`, `systems/06`, `mechanisms.html`, the `NightLight.cs` header comment). The IAP 5 and
 hot-phone frame-rate notes went to `Docs/TODO.md`.
 

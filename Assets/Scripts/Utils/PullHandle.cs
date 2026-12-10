@@ -150,7 +150,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
     // ---- the day 2 lesson (ArrangeLesson.PlayHandle, 29 November 2026: "we need give tutorial about moving the handles
     // in kitchen and game scene"): a hand slides the knob along its edge and back. While it does, the knob's own height
     // keeping and its wiggle wait; the lesson's end (or the player's touch) puts it back where it was.
-    private bool lesson; private float lessonFromY, lessonDir = 1f;
+    private bool lesson, lessonOneSided; private float lessonFromY, lessonDir = 1f;
     public RectTransform KnobRect => rt;
     /// The table's handle (false) or the kitchen's (true), when it is on the screen.
     public static PullHandle For(bool kitchen)
@@ -161,16 +161,23 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
     public void LessonBegin()
     {
         if (rt == null || lesson) return; lesson = true; lessonFromY = rt.anchoredPosition.y; rt.localRotation = Quaternion.identity;
-        // a knob left near the top has no room to go up first: the lesson goes down first instead (review D1, 10 December
-        // 2026: at the very top the first 0.8 s leg moved nothing)
-        Limits(out var lo, out var hi); lessonDir = hi - lessonFromY < 60f * unit && lessonFromY - lo > hi - lessonFromY ? -1f : 1f;
+        // a knob left at an end of its edge has room on one side only: the whole lesson moves on that side (review D1,
+        // 10 December 2026: at the very top the first 0.8 s leg moved nothing, at the very bottom the last two)
+        Limits(out var lo, out var hi); var up = hi - lessonFromY; var down = lessonFromY - lo; var little = 60f * unit;
+        lessonOneSided = (up < little && down > up) || (down < little && up > down); lessonDir = lessonOneSided && down > up ? -1f : 1f;
     }
     /// 0: where it was; 1: the lesson's top point, up its edge; -1: its bottom point, the same way down (owner, 9 December
     /// 2026: "the animation should show move up and down not just up"). Each stops at the edge's own end.
     public void LessonAt(float k)
     {
         if (!lesson || rt == null) return;
-        Limits(out var lo, out var hi); var reach = 240f * unit; k *= lessonDir;
+        Limits(out var lo, out var hi); var reach = 240f * unit;
+        if (lessonOneSided)
+        {
+            // one side only: 1 = a full reach into the room, -1 = half of it, 0 = where it was; every leg moves
+            var y = Mathf.Clamp(lessonFromY + lessonDir * reach * (k >= 0f ? k : -0.5f * k), lo, hi);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y); hasRest = false; Follow(); return;
+        }
         var to = k >= 0f ? Mathf.Min(hi, lessonFromY + reach) : Mathf.Max(lo, lessonFromY - reach);
         rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, Mathf.Lerp(lessonFromY, to, Mathf.Abs(k))); hasRest = false; Follow();
     }

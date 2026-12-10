@@ -14,7 +14,7 @@ left over in the code and the store. Done items are removed (git history and `Do
   Yoga and Businessman stay), seated and eating sprites, fixed menu (`cur.c3menu.*`). Nothing is built in code yet
   (`Chapter.Count` = 2). MANUAL section 10, memory note `cchapter-indoor-cafe`.
 - [ ] **Code scans** (`Docs/review-2026-12-07-code.md`, `Docs/review-2026-12-10-code.md`): C2-C6 and R6, R13, R15
-  still open (minor, unchanged files). 10 December: no blocker; D1 (handle lesson at the top) fixed on main, in no build
+  still open (minor, unchanged files). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, in no build
   yet.
 - [ ] **Unity IAP 4 is unsupported since 8 June 2026** (Package Manager log, 4.15.1). It works today; a later Unity or
   Xcode step may force IAP 5 (a different API: `RemoveAds`, `RemoveAdsStore`). Plan the move before it is forced.
