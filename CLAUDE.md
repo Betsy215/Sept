@@ -1,6 +1,6 @@
 # FoodTruckCafe (Unity, iOS)
 
-Unity 6.3 LTS (6000.3.30f1) 2D portrait cafe game, live on the App Store (2026.12.07 build 1, live since 8 December 2026). The project moved from Unity 2022.3.50f1 to Unity 6.3 with Xcode 27 on 9 December 2026: open it only with 6000.3.30f1. The current state is in `Docs/MANUAL.md` section 1. This folder is the only source of truth; the Xcode exports live in `../Builds` and are not committed. The owner's other game (Godot, at Desktop/Godot) is unrelated; never mix the two.
+Unity 6.3 LTS (6000.3.30f1) 2D portrait cafe game, live on the App Store (2026.12.09 build 1, live since 10 December 2026). The project moved from Unity 2022.3.50f1 to Unity 6.3 with Xcode 27 on 9 December 2026: open it only with 6000.3.30f1. The current state is in `Docs/MANUAL.md` section 1. This folder is the only source of truth; the Xcode exports live in `../Builds` and are not committed. The owner's other game (Godot, at Desktop/Godot) is unrelated; never mix the two.
 
 **Start every session by reading `Docs/MANUAL.md`**: state, the owner's rules, paths, and how each recurring job (play-testing through MCP, store screenshots and video, builds, App Store Connect) is done. Read `Docs/architecture.md` before touching gameplay code and `Docs/ios-testing-and-release.md` before anything build-related. Known issues and ideas are in `Docs/TODO.md`.
 
