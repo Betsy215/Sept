@@ -8,8 +8,9 @@ using UnityEngine;
 /// <summary>
 /// Player analytics through Unity Analytics (owner, 16 October 2026: see how long people play and where they stop).
 /// Unity records sessions on its own (start, length, new player, device). The game adds a few events of its own:
-/// tutorialStep, tutorialFinished, dayStarted, dayFinished, dayLeft, shopPurchase, adWatched. Their schemas live in
-/// the Unity dashboard's Event Manager; an event or parameter not defined there is dropped by Unity.
+/// tutorialStep, tutorialFinished, dayStarted, dayFinished, dayLeft, shopPurchase, adWatched, adsStarted, adSlot,
+/// adProblem. Their schemas live in the Unity dashboard's Event Manager; an event or parameter not defined there is
+/// dropped by Unity (adsStarted was dropped for three weeks that way: define the schema BEFORE the build ships).
 /// Store builds report to the "production" environment; the editor and TestFlight builds to "development", so our
 /// own testing never mixes with real players. Nothing here may ever break the game: every call is guarded.
 /// </summary>
@@ -100,4 +101,29 @@ public static class AnalyticsLog
     /// in the data how often the start needs a retry). Needs the event "adsStarted" (tries: integer, seconds: integer)
     /// in the dashboard's Event Manager; until it is defined there Unity drops it, which harms nothing.
     public static void AdsStarted(int tries, float seconds) => Record("adsStarted", ("tries", tries), ("seconds", Mathf.RoundToInt(seconds)));
+
+    // ---- why a play brought no ad (owner, 11 December 2026: "handle the logging more properly so we can know the
+    // reasons, when we see plays but no ads income"; a player had finished all 28 days without one ad and the data
+    // could not say why) ----
+
+    /// The phone reports a network (Wi-Fi or mobile data). False = offline: no ad can load, and events upload later.
+    public static bool Online => Application.internetReachability != NetworkReachability.NotReachable;
+
+    /// One between-days ad chance and what became of it; exactly one per chance (see InterstitialAdService for the
+    /// results). `place`: dayStart, restart, afterDay. `reason`: Unity Ads' own error name when there is one.
+    public static void AdSlot(string place, int levelIndex, string result, string reason = "", string detail = "") =>
+        Record("adSlot", ("adType", "interstitial"), ("place", place ?? ""), ("day", Day(levelIndex)), ("result", result ?? ""),
+            ("reason", reason ?? ""), ("detail", Short(detail)), ("online", Online));
+
+    private static readonly HashSet<string> ProblemsSent = new HashSet<string>();
+
+    /// Unity Ads refused something: its start (adType "ads", stage "start"), an ad's load or an ad's show. Sent once
+    /// per launch for each (adType, stage, reason), so a retry loop cannot flood the data.
+    public static void AdProblem(string adType, string stage, string reason, string detail = "")
+    {
+        try { if (!ProblemsSent.Add(adType + "/" + stage + "/" + reason)) return; } catch (Exception) { return; }
+        Record("adProblem", ("adType", adType ?? ""), ("stage", stage ?? ""), ("reason", reason ?? ""), ("detail", Short(detail)), ("online", Online));
+    }
+
+    private static string Short(string s) => string.IsNullOrEmpty(s) ? "" : s.Length <= 120 ? s : s.Substring(0, 120);
 }

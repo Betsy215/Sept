@@ -108,6 +108,7 @@ public class RewardedAdButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsS
     {
         if (adUnitId != _adUnitId) return;
         Debug.LogWarning($"[RewardedAdButton] Load failed: {error} - {message}. Retrying in {_nextRetryDelay:F0}s.");
+        AnalyticsLog.AdProblem("rewarded", "load", error.ToString(), message);   // once per launch per reason
         SetButtonReady(false);
 
         if (_loadRoutine != null) StopCoroutine(_loadRoutine);
@@ -157,6 +158,7 @@ public class RewardedAdButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsS
     {
         if (adUnitId != _adUnitId) return;
         Debug.LogWarning($"[RewardedAdButton] Show failed: {error} - {message}");
+        AnalyticsLog.AdProblem("rewarded", "show", error.ToString(), message);
         if (_infoLabel != null) _infoLabel.text = "The ad couldn't play. Try again.";
         LoadAd();
     }

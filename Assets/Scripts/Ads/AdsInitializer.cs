@@ -140,7 +140,7 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
         while (!Advertisement.isInitialized)
         {
             var now = Time.realtimeSinceStartup;
-            if (trying && now - tryStartedAt > TryTimeout) { trying = false; Failed("no answer"); }
+            if (trying && now - tryStartedAt > TryTimeout) { trying = false; Failed("NO_ANSWER", ""); }
             // no network: the try waits for it (a try then only fails), but never longer than a minute, in case the
             // phone reports no network wrongly; the very first try always goes
             var offline = Application.internetReachability == NetworkReachability.NotReachable && tries > 0 && now - lastTryAt < 60f;
@@ -148,7 +148,7 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
             {
                 trying = true; tryStartedAt = lastTryAt = now; tries++;
                 try { Advertisement.Initialize(gameId, testMode, listener); }
-                catch (System.Exception ex) { trying = false; Failed(ex.Message); }
+                catch (System.Exception ex) { trying = false; Failed("EXCEPTION", ex.Message); }
             }
             yield return new WaitForSecondsRealtime(1f);
         }
@@ -156,8 +156,15 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
         Announce();                                        // also when the start succeeded without its callback reaching us
     }
 
-    private static void Failed(string why)
+    /// Why Unity Ads' last start failed, in Unity's own words (AD_BLOCKER_DETECTED, INTERNAL_ERROR, INVALID_ARGUMENT;
+    /// NO_ANSWER and EXCEPTION are ours); empty while no start has failed. Read by the between-days ad's log.
+    public static string LastStartError { get; private set; } = "";
+
+    private static void Failed(string reason, string message)
     {
+        var why = string.IsNullOrEmpty(message) ? reason : reason + " - " + message;
+        LastStartError = reason;
+        AnalyticsLog.AdProblem("ads", "start", reason, message);   // once per launch per reason
         failures++;
         var wait = blocker ? 300f : failures == 1 ? 5f : failures == 2 ? 15f : failures == 3 ? 30f : failures == 4 ? 60f : 120f;
         nextTryAt = Time.realtimeSinceStartup + wait;
@@ -181,7 +188,7 @@ public class AdsInitializer : MonoBehaviour, IUnityAdsInitializationListener
         public void OnInitializationFailed(UnityAdsInitializationError error, string message)
         {
             blocker = error == UnityAdsInitializationError.AD_BLOCKER_DETECTED;
-            trying = false; Failed(error + " - " + message);
+            trying = false; Failed(error.ToString(), message);
         }
     }
 

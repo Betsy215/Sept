@@ -786,7 +786,7 @@ public class MapScreen : MonoBehaviour
         {
             // After a finished day: the ad, then the Shop; the Shop's Next starts the chosen day
             CameFromDay = false;
-            InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"));
+            InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
         }
         else
         {
@@ -797,7 +797,8 @@ public class MapScreen : MonoBehaviour
             // none before days 1 to 3: the first ad comes when day 4 is started (FirstAdDay); a replay of a day already
             // played shows it on any day (owner, 3 December 2026: "every replay show a intermediate ad (same one for between days)")
             var chapter = Chapter.Of(day); var replay = sm != null && day - Chapter.FirstDay(chapter) < sm.DaysDoneIn(chapter);
-            if (InterstitialAdService.Instance != null && (day >= FirstAdDay || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay); else toDay();
+            if (InterstitialAdService.Instance != null && (day >= FirstAdDay || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day);
+            else { InterstitialAdService.LogSkipped("dayStart", day, "earlyDay"); toDay(); }   // logged too, so every day start has its ad chance in the data
         }
     }
 

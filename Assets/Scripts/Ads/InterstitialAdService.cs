@@ -72,6 +72,8 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     private float lastAdShownAt = -999f;
     private Action pendingContinuation;
     private Coroutine watchdog;
+    private string lastLoadError = "", lastLoadMessage = "";   // why the last load failed, in Unity Ads' words; empty after a good load
+    private bool slotOpen; private string slotPlace = ""; private int slotDay;   // an ad was asked to show and its chance is not logged yet
 
     #region Loading
 
@@ -112,6 +114,8 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
         if (loading && id == loadId)
         {
             loading = false;
+            lastLoadError = "NO_ANSWER"; lastLoadMessage = "";
+            AnalyticsLog.AdProblem("interstitial", "load", lastLoadError);
             Debug.LogWarning("[Interstitial] Load did not answer in time.");
             StartCoroutine(RetryLoad());
         }
@@ -123,6 +127,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
         loading = false;
         adReady = true;
         loadFailures = 0;
+        lastLoadError = lastLoadMessage = "";
         Debug.Log("[Interstitial] Ad ready.");
     }
 
@@ -132,6 +137,8 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
         loading = false;
         adReady = false;
         loadId++;                         // this load is answered: its timeout has nothing to do
+        lastLoadError = error.ToString(); lastLoadMessage = message ?? "";
+        AnalyticsLog.AdProblem("interstitial", "load", lastLoadError, lastLoadMessage);
         Debug.LogWarning($"[Interstitial] Load failed: {error} - {message}.");
         StartCoroutine(RetryLoad());
     }
@@ -161,23 +168,37 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// <summary>
     /// Called when a level is completed and the player moves on. Shows an ad if one is due and
     /// ready, then runs <paramref name="continuation"/>. Otherwise runs it immediately.
+    ///
+    /// Every call is one ad chance and logs exactly one "adSlot" event with its result (11 December 2026), so the data
+    /// says why a play brought no ad:
+    ///   shown                     the ad came on screen (Unity Ads counts an impression)
+    ///   testBuild, removeAds, firstDay, earlyDay, tooSoon, busy     no ad by the game's own rules
+    ///   offline                   no ad loaded and the phone has no network
+    ///   notStarted                Unity Ads has not started (reason: its start error, AD_BLOCKER_DETECTED among them)
+    ///   loading                   an ad was asked for and has not arrived yet
+    ///   loadFailed                Unity Ads gave no ad (reason: NO_FILL, TIMEOUT, ...)
+    ///   showFailed, noCallback    an ad was ready and did not come up
+    /// `place` says where the chance was (dayStart, restart, afterDay), `levelIndex` the day it belongs to.
     /// </summary>
-    public void ShowAfterLevelThen(Action continuation)
+    public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1)
     {
         if (!BetweenDayAdsOn) { continuation?.Invoke(); return; }   // the switch above
+        if (levelIndex < 0 && SessionManager.Instance != null) levelIndex = SessionManager.Instance.GetCurrentLevelIndex();
         // TestFlight builds show only test ads, which never count (sandbox receipt), so the between-level ad is
         // skipped there altogether (owner, 25 October 2026: "bypass the intermediate every level ads in TestFlight").
         // The rewarded coin ad is untouched. Store builds are unchanged.
         if (AdsInitializer.IsTestFlightBuild())
         {
             Debug.Log("[Interstitial] TestFlight build: between-level ad skipped.");
+            AnalyticsLog.AdSlot(place, levelIndex, "testBuild");
             continuation?.Invoke();
             return;
         }
-        if (RemoveAds.Owned) { continuation?.Invoke(); return; }   // Remove Ads bought (9 November 2026)
+        if (RemoveAds.Owned) { AnalyticsLog.AdSlot(place, levelIndex, "removeAds"); continuation?.Invoke(); return; }   // Remove Ads bought (9 November 2026)
         if (!DayPlayedThisLaunch)                                      // the first day after opening the app: no ad
         {
             Debug.Log("[Interstitial] first day since the app opened: ad skipped.");
+            AnalyticsLog.AdSlot(place, levelIndex, "firstDay");
             continuation?.Invoke();
             return;
         }
@@ -189,6 +210,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
         if (!due || !spaced || !adReady || pendingContinuation != null)
         {
             if (due && !adReady) Preload();
+            LogNoAd(place, levelIndex, due && spaced);
             continuation?.Invoke();
             return;
         }
@@ -197,20 +219,49 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
         adReady = false;
         levelsSinceLastAd = 0;
         lastAdShownAt = Time.realtimeSinceStartup;
+        slotOpen = true; slotPlace = place; slotDay = levelIndex;
 
         watchdog = StartCoroutine(Watchdog());
         Advertisement.Show(AdUnitId, this);
+    }
+
+    /// A chance with no ad at the game's own choice, decided outside this class (the map: days before the first ad day).
+    public static void LogSkipped(string place, int levelIndex, string result)
+    {
+        if (!BetweenDayAdsOn) return;
+        AnalyticsLog.AdSlot(place, levelIndex, result);
+    }
+
+    /// The chance passed without an ad: the game's own pacing first (no ad was wanted), then why none was ready.
+    private void LogNoAd(string place, int levelIndex, bool wanted)
+    {
+        if (!wanted) { AnalyticsLog.AdSlot(place, levelIndex, "tooSoon"); return; }
+        if (pendingContinuation != null) { AnalyticsLog.AdSlot(place, levelIndex, "busy"); return; }
+        if (!AnalyticsLog.Online) AnalyticsLog.AdSlot(place, levelIndex, "offline", lastLoadError);
+        else if (!Advertisement.isInitialized) AnalyticsLog.AdSlot(place, levelIndex, "notStarted", AdsInitializer.LastStartError);
+        else if (string.IsNullOrEmpty(lastLoadError)) AnalyticsLog.AdSlot(place, levelIndex, "loading");
+        else AnalyticsLog.AdSlot(place, levelIndex, "loadFailed", lastLoadError, lastLoadMessage);
+    }
+
+    /// The open chance (an ad was asked to show) gets its one result.
+    private void CloseSlot(string result, string reason = "", string detail = "")
+    {
+        if (!slotOpen) return;
+        slotOpen = false;
+        AnalyticsLog.AdSlot(slotPlace, slotDay, result, reason, detail);
     }
 
     private IEnumerator Watchdog()
     {
         yield return new WaitForSecondsRealtime(ShowTimeoutSeconds);
         Debug.LogWarning("[Interstitial] No show callback in time; continuing without the ad.");
+        CloseSlot("noCallback");
         Finish();
     }
 
     public void OnUnityAdsShowStart(string adUnitId)
     {
+        if (adUnitId == AdUnitId) CloseSlot("shown");
         // The ad is on screen; the start watchdog is no longer needed. Completion or failure should follow; if neither
         // ever comes, the long watchdog lets the game go on (10 December 2026).
         if (watchdog != null)
@@ -239,6 +290,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     public void OnUnityAdsShowComplete(string adUnitId, UnityAdsShowCompletionState state)
     {
         if (adUnitId != AdUnitId) return;
+        CloseSlot("shown");   // an ad that ended without its start being reported was still shown
         AnalyticsLog.AdWatched("interstitial", state == UnityAdsShowCompletionState.COMPLETED);
         Finish();
     }
@@ -247,6 +299,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     {
         if (adUnitId != AdUnitId) return;
         Debug.LogWarning($"[Interstitial] Show failed: {error} - {message}");
+        CloseSlot("showFailed", error.ToString(), message);
         Finish();
     }
 
