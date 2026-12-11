@@ -95,7 +95,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm (Apple approved it, it released by itself); the header is on it. What's New: "Update visual and light effect."</p>
-<p><b>Done today (11 December):</b> analysis of 10 December (real numbers + per 1,000); 2026.12.09 is live and its header checked.</p>
+<p><b>Done today (11 December):</b> analysis of 10 December (real numbers + per 1,000); 2026.12.09 is live and its header checked. Answered in Q&amp;A: why the German player brought no ad money and was not made to update.</p>
 <p><b>Code scan</b> of everything since the live build: nothing urgent for 2026.12.09. One small fix on main: if a handle sat at the very top or bottom, its lesson's hand pressed and nothing moved for a moment; now it always moves. Also fixed: after "Two more flavours" the wider ice cream station no longer leaves a food red under it the next morning (the table makes room by itself; tested in the editor). And a candy is no longer used up on a customer whose flowers are already full: the jar shakes and keeps it. And a rare ad that never says it closed no longer freezes the day: the game goes on after 90 seconds. Found by a full play test today: a newly bought Cake could start the next morning red on top of the Bread; fixed too. All five go in the next build. Note: the Chef card says "Hire him later with stars" (your words) while his star shop card still says "Coming soon".</p>
 <p><b>Next:</b> the funnel again in a week or two; the five fixes go in the next build.</p>
 </div>
@@ -105,6 +105,20 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qade1211">
+<p style="margin-top:0"><b>The German player who finished the game: no ad money?</b> None. Unity logged no ad for this player, and Unity Ads got no ad request at all from Germany on 9-10 December. Their version, 2026.11.24, shows an ad before every day from day 3, and other players on it saw 41, so this player should have seen about 25.</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>Most likely an ad blocker</b> on the phone, for example a blocking DNS or VPN app. It stops the ad server while the game's play data still gets through. Apple shows no in-app purchase in 90 days, so it was probably not Remove Ads. Neither can be proven from our data.</li>
+<li>The game handles it as it should: no ad, the day just starts.</li>
+</ul>
+<p><b>Why wasn't the update forced?</b> The game has no update check, and Apple never forces updates. The iPhone updates apps by itself only if automatic updates are on, and then usually overnight on Wi-Fi. This player started on 9 December, two days after 2026.12.07 came out, and simply had not updated yet. Old versions keep working.</p>
+<p>A check could be added: at start, compare with the App Store's version and show "A new version is ready" with Update and Later (a soft prompt, never a lock; nothing when offline). It only reaches players once they have a version that includes it. It is a new feature, so only if you want it.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.de1211.seen"> <span><strong>Seen</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.de1211.soft"> <span><strong>Add the soft update prompt</strong> (Update / Later) in the next build</span></label></li>
+<li><label><input type="checkbox" data-id="qa.de1211.no"> <span><strong>No update prompt</strong></span></label></li>
+</ul>
+</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
@@ -300,7 +314,7 @@ draw();
 <ul style="margin:4px 0 6px 18px;padding:0">
 <li><b>New players (2):</b> Vietnam finished the tutorial, got two stars on day 1, played it again for three, then three stars on day 2; watched seven ads, bought the juice and an upgrade; has not come back yet. Taiwan left at tutorial step 4 within a minute.</li>
 <li><b>Came back:</b> a player from 8 December (China) finished day 3 and bought the oven; a player from 9 December (Indonesia) opened the game twice but played no day.</li>
-<li><b>First player to finish the whole game:</b> Germany, playing since 21 November and still on the old 2026.11.24. On 10 December played days 13 to 28 in 51 minutes, mostly three stars, so all of chapters 1 and 2. Back again today, replaying early days.</li>
+<li><b>First player to finish the whole game:</b> Germany, playing since 21 November and still on the old 2026.11.24. On 10 December played days 13 to 28 in 51 minutes, mostly three stars, so all of chapters 1 and 2. Back again today, replaying early days. No ads were shown to this player at all (see Q&amp;A).</li>
 <li><b>Ads:</b> 8 ads, about $0.01, all from the Vietnam player.</li>
 <li><b>2026.12.09 went live</b> on 10 December at 12:25 pm; the header is on it. First players on it today: Cambodia, China and Saudi Arabia (that one finished day 1).</li>
 </ul>
