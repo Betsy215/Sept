@@ -107,7 +107,7 @@ img.zoomable{cursor:zoom-in}
 <div id="qa-body">
 <div class="card" id="qaoff1211">
 <p style="margin-top:0"><b>Correction: the game does have an update card</b> (since 2026.11.24, so this player has it). My earlier answer was wrong. It asks Apple at start and blocks the game with UPDATE when the store version has been out 36 hours. It shows nothing when the phone is offline, so offline play is never blocked.</p>
-<p><b>What really happened: the German player was offline.</b> Every event from 9, 10 and 11 December reached Unity in one batch on 11 December at 12:37 UTC. So the phone had no internet while playing days 1 to 28.</p>
+<p><b>What really happened: the German player was almost certainly offline.</b> Every event from 9, 10 and 11 December reached Unity in one batch on 11 December at 12:37 UTC, so for 40 hours the game could not reach Unity. The device is an iPad Pro 11" (2018), and many of those are Wi-Fi only. The other possibility is a blocker that stopped Unity's servers and was switched off on 11 December. That is less likely: a blocker does not stop Apple, so the update card would have blocked the game on 10 December, and it didn't.</p>
 <ul style="margin:4px 0 6px 18px;padding:0">
 <li><b>No ads:</b> an ad needs the internet. So it was not an ad blocker.</li>
 <li><b>No update card:</b> offline, the game cannot ask Apple. When the phone came online (11 December, 12:32 UTC), 2026.12.09 had been out only 16 hours, under the 36-hour wait.</li>
@@ -116,7 +116,16 @@ img.zoomable{cursor:zoom-in}
 </ul>
 <p><b>Telling offline and ad blockers apart:</b></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Offline, already measurable:</b> late uploads. Since 27 November, 41 of 193 finished days (21 %) were played offline, by 3 of 46 players. Those days can never show an ad.</li>
+<li><b>How offline is measured:</b> each event carries two times, when it happened on the phone and when it reached Unity. Online, it arrives within 5 minutes; offline, the game keeps it and sends it later. Since 27 November, 152 of 193 finished days arrived within 5 minutes and 41 arrived more than 2 hours late. None fell in between, so the split is clean.</li>
+<li><b>Who played offline</b> (finished days since 27 November):
+<div class="tw"><table style="font-size:14px">
+<tr><th>Player</th><th>Country</th><th>Version</th><th class="n">Days</th><th class="n">Offline</th><th class="n">Longest delay</th><th>When</th></tr>
+<tr><td>0ce198</td><td>DE</td><td>2026.11.24</td><td class="n">36</td><td class="n">34</td><td class="n">40 h</td><td>9-11 Dec</td></tr>
+<tr><td>05bfca</td><td>DE</td><td>2026.11.24</td><td class="n">8</td><td class="n">6</td><td class="n">3.2 h</td><td>30 Nov</td></tr>
+<tr><td>e3fd4f</td><td>CN</td><td>2026.11.30</td><td class="n">3</td><td class="n">1</td><td class="n">5.6 h</td><td>8-10 Dec</td></tr>
+<tr><td>Other 43 players</td><td></td><td></td><td class="n">146</td><td class="n">0</td><td></td><td></td></tr>
+</table></div>
+So it is 3 players, and mostly this one. Short trips offline (under 2 hours) are not counted.</li>
 <li><b>Ads not starting:</b> the game already sends "adsStarted" when ads are ready, but Unity throws it away because the event was never created in Unity's Event Manager. Creating it there needs no build; then any online player with days but no "adsStarted" is an ad blocker or an ad failure.</li>
 <li><b>The reason itself:</b> Unity Ads reports "ad blocker detected" when it fails to start. Today the game only writes this to the phone's log. A small "adsFailed" event with the reason would show it (next build).</li>
 </ul>
