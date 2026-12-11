@@ -115,6 +115,12 @@ public static class AnalyticsLog
         Record("adSlot", ("adType", "interstitial"), ("place", place ?? ""), ("day", Day(levelIndex)), ("result", result ?? ""),
             ("reason", reason ?? ""), ("detail", Short(detail)), ("online", Online));
 
+    /// A coin ad or a treat ad came on screen (the player asked for it). Logged at the ad's START like the between-days
+    /// "shown", because Unity Ads counts its impressions there: adWatched comes only when an ad ends, and a quarter of
+    /// Unity's impressions never reached it (27 November to 11 December 2026: 109 impressions, 83 adWatched).
+    public static void AdShown(string adType, string place) =>
+        Record("adSlot", ("adType", adType ?? ""), ("place", place ?? ""), ("result", "shown"), ("online", Online));
+
     private static readonly HashSet<string> ProblemsSent = new HashSet<string>();
 
     /// Unity Ads refused something: its start (adType "ads", stage "start"), an ad's load or an ad's show. Sent once

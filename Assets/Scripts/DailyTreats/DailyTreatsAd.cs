@@ -105,7 +105,7 @@ public class DailyTreatsAd : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShow
 
     public void OnUnityAdsAdLoaded(string id) { if (id == AdUnitId) { loading = false; adReady = true; } }
     public void OnUnityAdsFailedToLoad(string id, UnityAdsLoadError e, string m) { if (id == AdUnitId) { loading = false; adReady = false; AnalyticsLog.AdProblem("dailyTreat", "load", e.ToString(), m); } }
-    public void OnUnityAdsShowStart(string id) { }
+    public void OnUnityAdsShowStart(string id) { if (id == AdUnitId) AnalyticsLog.AdShown("dailyTreat", "treats"); }   // on screen: Unity Ads counts its impression here
     public void OnUnityAdsShowClick(string id) { }
     public void OnUnityAdsShowFailure(string id, UnityAdsShowError e, string m) { if (id == AdUnitId) { AnalyticsLog.AdProblem("dailyTreat", "show", e.ToString(), m); showing = false; Preload(); } }
 

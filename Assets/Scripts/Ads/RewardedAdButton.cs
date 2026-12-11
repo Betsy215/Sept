@@ -165,6 +165,7 @@ public class RewardedAdButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsS
 
     public void OnUnityAdsShowStart(string adUnitId)
     {
+        if (adUnitId == _adUnitId) AnalyticsLog.AdShown("rewarded", "shop");   // the ad is on screen: Unity Ads counts its impression here
     }
 
     public void OnUnityAdsShowClick(string adUnitId)
