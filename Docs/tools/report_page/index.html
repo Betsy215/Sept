@@ -83,21 +83,22 @@ img.zoomable{cursor:zoom-in}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">5 December. 2026.11.30 is live on the App Store; TestFlight 2026.12.03 (1). On main, not in a build yet: the items in MVP.</p>
+<p class="sub">11 December. 2026.12.09 (build 1) is live on the App Store. On main, not in a build yet: five small fixes and the ad logging.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#ch3"><b>4</b>Chapter 3</a><a href="#mvp"><b>5</b>MVP</a><a href="#backlog"><b>6</b>Backlog</a><a href="#analysis"><b>7</b>Analysis</a><a href="#marketing"><b>8</b>Marketing</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><span id="saved"></span></nav>
 
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now (Chapter 3):</b> new winter outfits for five customers, tick the good ones; cabin rooms in the blue room's colours, pick one. Room 10 in two blues is still there too.</p>
-<p><b>When you like:</b> room 7's cloths and the other Chapter 3 cards; the icon test choice on the funnel card (Analysis).</p>
+<p><b>Now:</b> the ad logging answer (Q&amp;A, top) and what the new checks found (Analysis, top).</p>
+<p><b>Chapter 3:</b> new winter outfits for five customers, tick the good ones; cabin rooms in the blue room's colours, pick one. Room 10 in two blues is still there too.</p>
+<p><b>When you like:</b> the two update card options (Q&amp;A); room 7's cloths and the other Chapter 3 cards; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm (Apple approved it, it released by itself); the header is on it. What's New: "Update visual and light effect."</p>
-<p><b>Done today (11 December):</b> analysis of 10 December (real numbers + per 1,000); 2026.12.09 is live and its header checked. Answered in Q&amp;A: the German player was offline, which is why there were no ads and no update card (my first answer was wrong: the game does have an update card).</p>
-<p><b>Code scan</b> of everything since the live build: nothing urgent for 2026.12.09. One small fix on main: if a handle sat at the very top or bottom, its lesson's hand pressed and nothing moved for a moment; now it always moves. Also fixed: after "Two more flavours" the wider ice cream station no longer leaves a food red under it the next morning (the table makes room by itself; tested in the editor). And a candy is no longer used up on a customer whose flowers are already full: the jar shakes and keeps it. And a rare ad that never says it closed no longer freezes the day: the game goes on after 90 seconds. Found by a full play test today: a newly bought Cake could start the next morning red on top of the Bread; fixed too. All five go in the next build. Note: the Chef card says "Hire him later with stars" (your words) while his star shop card still says "Coming soon".</p>
-<p><b>Next:</b> the funnel again in a week or two; the five fixes go in the next build.</p>
+<p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
+<p><b>Done today (11 December):</b> the game now logs why each ad chance passed without an ad, and every ad when it starts; Unity's dashboard takes the new events (tested from the editor); ten checks run with every analysis from now on and report what does not fit. First run is in Analysis. Earlier today: analysis of 10 December; the German player was offline (Q&amp;A).</p>
+<p><b>On main for the next build (six):</b> the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread. No build until you ask.</p>
+<p><b>Next:</b> the checks with every analysis; the funnel again in a week or two.</p>
 </div>
 </div>
 </div>
@@ -105,6 +106,34 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qalog1211">
+<p style="margin-top:0"><b>Ad logging and the checks: done, in the next build.</b> <small>Your ask of 11 December: know the reason when there are plays and no ad income, and catch it without you asking.</small></p>
+<p><b>1. The game writes down every ad chance and what became of it.</b></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>What the game logs</th><th>Meaning</th></tr>
+<tr><td>shown</td><td>The ad came on screen. Logged when it starts, so it counts even if the player closes the app. Coin and treat ads too.</td></tr>
+<tr><td>early day, first day after opening, under 45 seconds, Remove Ads</td><td>No ad by our own rules.</td></tr>
+<tr><td>offline</td><td>The phone had no internet.</td></tr>
+<tr><td>ads not started</td><td>Unity Ads never started; with Unity's reason, for example "ad blocker detected".</td></tr>
+<tr><td>loading, load failed</td><td>No ad was ready; with Unity's reason, for example "no fill" (Unity had no ad for that country).</td></tr>
+<tr><td>show failed</td><td>An ad was ready and did not come up.</td></tr>
+</table></div>
+<p><b>2. Unity's dashboard takes the new events.</b> Tested from the editor: they arrive, all fields filled. "adsStarted", which Unity had been throwing away for three weeks, now counts for the live builds too.</p>
+<p><b>3. Ten checks run with every analysis.</b> What does not fit goes on the analysis card with its reason:</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li>players who reached ad days and saw few or no ads;</li>
+<li>why each ad chance passed; anything Unity Ads refused;</li>
+<li>ads in the game against Unity's own count and income, by day and country;</li>
+<li>offline players; old versions still played after the update card was due;</li>
+<li>events Unity threw away; downloads against new players; players closing the app on an ad.</li>
+</ul>
+<p style="margin-bottom:4px"><b>4. First run:</b> in Analysis, top card. Old builds cannot give the exact reason; from the next build on they can.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.log1211.seen"> <span><strong>Seen</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.log1211.build"> <span><strong>Make a TestFlight build</strong> with the six changes now</span></label></li>
+<li class="fb"><span class="fblab">What to change:</span><div class="fbrow"><textarea data-fb="qa.log1211.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="qa.log1211.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.log1211.words"></span></li>
+</ul>
+</div>
 <div class="card" id="qaoff1211">
 <p style="margin-top:0"><b>Correction: the game does have an update card</b> (since 2026.11.24, so this player has it). My earlier answer was wrong. It asks Apple at start and blocks the game with UPDATE when the store version has been out 36 hours. It shows nothing when the phone is offline, so offline play is never blocked.</p>
 <p><b>What really happened: the German player was almost certainly offline.</b> Every event from 9, 10 and 11 December reached Unity in one batch on 11 December at 12:37 UTC, so for 40 hours the game could not reach Unity. The device is an iPad Pro 11" (2018), and many of those are Wi-Fi only. The other possibility is a blocker that stopped Unity's servers and was switched off on 11 December. That is less likely: a blocker does not stop Apple, so the update card would have blocked the game on 10 December, and it didn't.</p>
@@ -126,13 +155,10 @@ img.zoomable{cursor:zoom-in}
 <tr><td>Other 43 players</td><td></td><td></td><td class="n">146</td><td class="n">0</td><td></td><td></td></tr>
 </table></div>
 So it is 3 players, and mostly this one. Short trips offline (under 2 hours) are not counted.</li>
-<li><b>Ads not starting:</b> the game already sends "adsStarted" when ads are ready, but Unity throws it away because the event was never created in Unity's Event Manager. Creating it there needs no build; then any online player with days but no "adsStarted" is an ad blocker or an ad failure.</li>
-<li><b>The reason itself:</b> Unity Ads reports "ad blocker detected" when it fails to start. Today the game only writes this to the phone's log. A small "adsFailed" event with the reason would show it (next build).</li>
+<li><b>Ad blockers and other failures:</b> the game now logs them with Unity's own reason (card above).</li>
 </ul>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="qa.off1211.seen"> <span><strong>Seen</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.off1211.event"> <span><strong>Create "adsStarted" in Unity's Event Manager</strong> (dashboard only, no build)</span></label></li>
-<li><label><input type="checkbox" data-id="qa.off1211.fail"> <span><strong>Add the "adsFailed" event</strong> with the reason, in the next build</span></label></li>
 <li><label><input type="checkbox" data-id="qa.off1211.recheck"> <span><strong>Update card: ask Apple again</strong> when the phone comes back online (next build)</span></label></li>
 <li><label><input type="checkbox" data-id="qa.off1211.hours"> <span><strong>Update card: wait 12 hours</strong> after a release instead of 36 (next build)</span></label></li>
 </ul>
@@ -310,12 +336,54 @@ draw();
 </div>
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
-<p><b>Live: 2026.12.07</b>, on the App Store since 8 December.</p>
+<p><b>Live: 2026.12.09 (build 1)</b>, on the App Store since 10 December.</p>
+<p><b>Next build, on main:</b></p>
+<ol style="margin:4px 0 6px 20px;padding:0">
+<li>Ad logging: why each ad chance passed, every ad when it starts, Unity's reasons.</li>
+<li>The handle lesson always moves the handle.</li>
+<li>The wider ice cream station no longer leaves a food red the next morning.</li>
+<li>A candy is not used up on a customer whose flowers are full.</li>
+<li>An ad that never closes: the game goes on after 90 seconds.</li>
+<li>A newly bought Cake no longer starts red on the Bread.</li>
+</ol>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
 <p class="sub">Nothing here; ideas are kept in the project's to-do list.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
+<div class="card" id="anchk1211">
+<p style="margin-top:0"><b>The checks, first run: 27 November to 11 December.</b> <small>Versions 2026.11.24 and later; your phone and Apple's review left out of the player numbers.</small></p>
+<p><b>In short:</b> offline play explains most missing ads. A quarter of the ads Unity counted were closed by the player quitting the app, and the rule of 5 December ended that. Nothing points to an ad blocker.</p>
+<p style="margin:6px 0 2px"><b>Ad chances against ads shown</b> <small>(between-days ads)</small></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>Version</th><th class="n">Players</th><th class="n">Day starts</th><th class="n">Ad chances</th><th class="n">Offline</th><th class="n">Shown</th><th class="n">Coin and treat ads</th></tr>
+<tr><td>2026.11.24</td><td class="n">22</td><td class="n">122</td><td class="n">84</td><td class="n">38</td><td class="n">40</td><td class="n">0</td></tr>
+<tr><td>2026.11.30</td><td class="n">22</td><td class="n">86</td><td class="n">32</td><td class="n">0</td><td class="n">24</td><td class="n">5</td></tr>
+<tr><td>2026.12.07</td><td class="n">8</td><td class="n">13</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">7</td></tr>
+<tr><td>2026.12.09</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+</table></div>
+<p style="margin:6px 0 2px"><b>What the checks flagged</b></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>Two players with ad chances and no ads, both offline:</b> Germany 0ce198 (33 chances) and Germany 05bfca (6). See Q&amp;A.</li>
+<li><b>One online player missed 11 of 24 ads</b> (Vietnam 5062fd, 2026.11.30): on 2 December they restarted day 13 again and again within seconds, and the next ad was not loaded for about five minutes. Everyone else missed one at most: online, 65 of 79 ad chances showed an ad.</li>
+<li><b>Unity counted 109 ads, the game logged 83.</b> The other 26 are almost all ads the player got away from by closing the app: Unity counts an ad when it starts, the game logged it only when it ended. Example: US player, 5 December, opened the game four times, closed it inside 45 seconds each time; Unity shows four ads, the game none. This is the player who then pressed Play and lost five days. Fixed in the logging (next build).</li>
+<li><b>Closing the app on an ad</b> (a launch closed and reopened within 10 seconds): 18 of 29 players on 2026.11.24, 5 of 30 on 2026.11.30, <b>none of 16 on 2026.12.07</b>, none of 3 on 2026.12.09. Your rule "no ad on the first day after opening" stopped it.</li>
+<li><b>The price of that rule:</b> on 2026.12.07, 13 day starts gave 1 between-days ad chance; most ads there are now coin and treat ads (7 against 1).</li>
+<li><b>"adsStarted" was thrown away by Unity for three weeks</b> (never created on the dashboard). Created today.</li>
+<li><b>Clear:</b> old versions (the update card works; one offline player is behind), day starts against day ends, no other event refused.</li>
+</ul>
+<p style="margin:6px 0 2px"><b>Unity Ads' own numbers, 27 November to 11 December</b> <small>(includes your store-build tests: 5 ads)</small></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>Country</th><th class="n">Ad requests</th><th class="n">Ads shown</th><th class="n">Logged in the game</th><th class="n">Income</th><th class="n">Per 1,000 ads</th></tr>
+<tr><td>United States</td><td class="n">234</td><td class="n">25</td><td class="n">19</td><td class="n">$0.25</td><td class="n">$9.84</td></tr>
+<tr><td>Vietnam</td><td class="n">209</td><td class="n">49</td><td class="n">44</td><td class="n">$0.04</td><td class="n">$0.78</td></tr>
+<tr><td>Philippines</td><td class="n">62</td><td class="n">10</td><td class="n">7</td><td class="n">$0.04</td><td class="n">$4.40</td></tr>
+<tr><td>Malaysia</td><td class="n">53</td><td class="n">14</td><td class="n">10</td><td class="n">$0.16</td><td class="n">$11.50</td></tr>
+<tr><td>Other countries</td><td class="n">70</td><td class="n">11</td><td class="n">3</td><td class="n">$0.08</td><td class="n">$6.91</td></tr>
+<tr><td><b>All</b></td><td class="n">628</td><td class="n">109</td><td class="n">83</td><td class="n">$0.57</td><td class="n">$5.18</td></tr>
+</table></div>
+<p style="margin-bottom:0">Vietnam gave almost half the ads and 7 % of the income. The exact reason behind each missed ad (no fill, slow load, blocker) is not in the old builds; it comes with the next build.</p>
+</div>
 <div class="card" id="an1210">
 <p style="margin-top:0"><b>Yesterday, 10 December: third day of 2026.12.07.</b> <small>Apple's day: 9 December 4 pm to 10 December 4 pm Pacific, for Apple's numbers and for the players. Your own test and Apple's review are left out.</small></p>
 <p><b>10 December in real numbers:</b> 362 saw the game, 53 opened the page, 2 downloaded, 1 finished day 1, 1 finished day 2. <small>Per 1,000 who saw it: 146, 5.5, 2.8, 2.8.</small></p>
