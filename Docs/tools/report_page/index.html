@@ -95,7 +95,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm (Apple approved it, it released by itself); the header is on it. What's New: "Update visual and light effect."</p>
-<p><b>Done today (11 December):</b> analysis of 10 December (real numbers + per 1,000); 2026.12.09 is live and its header checked. Answered in Q&amp;A: why the German player brought no ad money and was not made to update.</p>
+<p><b>Done today (11 December):</b> analysis of 10 December (real numbers + per 1,000); 2026.12.09 is live and its header checked. Answered in Q&amp;A: the German player was offline, which is why there were no ads and no update card (my first answer was wrong: the game does have an update card).</p>
 <p><b>Code scan</b> of everything since the live build: nothing urgent for 2026.12.09. One small fix on main: if a handle sat at the very top or bottom, its lesson's hand pressed and nothing moved for a moment; now it always moves. Also fixed: after "Two more flavours" the wider ice cream station no longer leaves a food red under it the next morning (the table makes room by itself; tested in the editor). And a candy is no longer used up on a customer whose flowers are already full: the jar shakes and keeps it. And a rare ad that never says it closed no longer freezes the day: the game goes on after 90 seconds. Found by a full play test today: a newly bought Cake could start the next morning red on top of the Bread; fixed too. All five go in the next build. Note: the Chef card says "Hire him later with stars" (your words) while his star shop card still says "Coming soon".</p>
 <p><b>Next:</b> the funnel again in a week or two; the five fixes go in the next build.</p>
 </div>
@@ -105,37 +105,27 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qabad1211">
-<p style="margin-top:0"><b>Why was 10 December so bad?</b> It wasn't really. It looks bad next to 9 December, and 9 December was the unusual day.</p>
-<div class="tw"><table style="font-size:14px">
-<tr><th></th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Of the page openers, download</th></tr>
-<tr><td>Usual day (2-7 Dec average)</td><td class="n">266</td><td class="n">57</td><td class="n">3.8</td><td class="n">6.7 %</td></tr>
-<tr><td>8 December</td><td class="n">614</td><td class="n">71</td><td class="n">6</td><td class="n">8.5 %</td></tr>
-<tr><td>9 December</td><td class="n">293</td><td class="n">59</td><td class="n">9</td><td class="n">15 %</td></tr>
-<tr><td>10 December</td><td class="n">362</td><td class="n">53</td><td class="n">2</td><td class="n">3.8 %</td></tr>
-</table></div>
+<div class="card" id="qaoff1211">
+<p style="margin-top:0"><b>Correction: the game does have an update card</b> (since 2026.11.24, so this player has it). My earlier answer was wrong. It asks Apple at start and blocks the game with UPDATE when the store version has been out 36 hours. It shows nothing when the phone is offline, so offline play is never blocked.</p>
+<p><b>What really happened: the German player was offline.</b> Every event from 9, 10 and 11 December reached Unity in one batch on 11 December at 12:37 UTC. So the phone had no internet while playing days 1 to 28.</p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>The top of the funnel was normal:</b> more people than usual saw the game (362 against 266), and about the usual number opened the page (53 against 57).</li>
-<li><b>Only the last step dropped:</b> at the usual rate, 53 page openers give about 3.6 downloads. Getting 2 or fewer happens about one day in three by chance, so it is ordinary.</li>
-<li><b>9 December was the lucky one:</b> 9 downloads from 59 page openers happens about one day in fifty.</li>
-<li>With only 2 to 9 downloads a day, single days jump around a lot. Read weeks, not days. The three days since the new store page (8-10 Dec) total 17 downloads, the same rate as the week before.</li>
+<li><b>No ads:</b> an ad needs the internet. So it was not an ad blocker.</li>
+<li><b>No update card:</b> offline, the game cannot ask Apple. When the phone came online (11 December, 12:32 UTC), 2026.12.09 had been out only 16 hours, under the 36-hour wait.</li>
+<li><b>The card does work:</b> one player on 2026.11.30 was on 2026.12.07 five hours after the card was due.</li>
+<li><b>Releasing every two days hides it:</b> each new version restarts the 36 hours, so the card was due only from 10 December 02:15 to 20:25 UTC.</li>
+</ul>
+<p><b>Telling offline and ad blockers apart:</b></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>Offline, already measurable:</b> late uploads. Since 27 November, 41 of 193 finished days (21 %) were played offline, by 3 of 46 players. Those days can never show an ad.</li>
+<li><b>Ads not starting:</b> the game already sends "adsStarted" when ads are ready, but Unity throws it away because the event was never created in Unity's Event Manager. Creating it there needs no build; then any online player with days but no "adsStarted" is an ad blocker or an ad failure.</li>
+<li><b>The reason itself:</b> Unity Ads reports "ad blocker detected" when it fails to start. Today the game only writes this to the phone's log. A small "adsFailed" event with the reason would show it (next build).</li>
 </ul>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.bad1211.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qade1211">
-<p style="margin-top:0"><b>The German player who finished the game: no ad money?</b> None. Unity logged no ad for this player, and Unity Ads got no ad request at all from Germany on 9-10 December. Their version, 2026.11.24, shows an ad before every day from day 3, and other players on it saw 41, so this player should have seen about 25.</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Most likely an ad blocker</b> on the phone, for example a blocking DNS or VPN app. It stops the ad server while the game's play data still gets through. Apple shows no in-app purchase in 90 days, so it was probably not Remove Ads. Neither can be proven from our data.</li>
-<li>The game handles it as it should: no ad, the day just starts.</li>
-</ul>
-<p><b>Why wasn't the update forced?</b> The game has no update check, and Apple never forces updates. The iPhone updates apps by itself only if automatic updates are on, and then usually overnight on Wi-Fi. This player started on 9 December, two days after 2026.12.07 came out, and simply had not updated yet. Old versions keep working.</p>
-<p>A check could be added: at start, compare with the App Store's version and show "A new version is ready" with Update and Later (a soft prompt, never a lock; nothing when offline). It only reaches players once they have a version that includes it. It is a new feature, so only if you want it.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="qa.de1211.seen"> <span><strong>Seen</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.de1211.soft"> <span><strong>Add the soft update prompt</strong> (Update / Later) in the next build</span></label></li>
-<li><label><input type="checkbox" data-id="qa.de1211.no"> <span><strong>No update prompt</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.off1211.seen"> <span><strong>Seen</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.off1211.event"> <span><strong>Create "adsStarted" in Unity's Event Manager</strong> (dashboard only, no build)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.off1211.fail"> <span><strong>Add the "adsFailed" event</strong> with the reason, in the next build</span></label></li>
+<li><label><input type="checkbox" data-id="qa.off1211.recheck"> <span><strong>Update card: ask Apple again</strong> when the phone comes back online (next build)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.off1211.hours"> <span><strong>Update card: wait 12 hours</strong> after a release instead of 36 (next build)</span></label></li>
 </ul>
 </div>
 </div>
@@ -333,7 +323,7 @@ draw();
 <ul style="margin:4px 0 6px 18px;padding:0">
 <li><b>New players (2):</b> Vietnam finished the tutorial, got two stars on day 1, played it again for three, then three stars on day 2; watched seven ads, bought the juice and an upgrade; has not come back yet. Taiwan left at tutorial step 4 within a minute.</li>
 <li><b>Came back:</b> a player from 8 December (China) finished day 3 and bought the oven; a player from 9 December (Indonesia) opened the game twice but played no day.</li>
-<li><b>First player to finish the whole game:</b> Germany, playing since 21 November and still on the old 2026.11.24. On 10 December played days 13 to 28 in 51 minutes, mostly three stars, so all of chapters 1 and 2. Back again today, replaying early days. No ads were shown to this player at all (see Q&amp;A).</li>
+<li><b>First player to finish the whole game:</b> Germany, playing since 21 November and still on the old 2026.11.24. On 10 December played days 13 to 28 in 51 minutes, mostly three stars, so all of chapters 1 and 2. Back again today, replaying early days. No ads were shown to this player at all: the phone was offline (see Q&amp;A).</li>
 <li><b>Ads:</b> 8 ads, about $0.01, all from the Vietnam player.</li>
 <li><b>2026.12.09 went live</b> on 10 December at 12:25 pm; the header is on it. First players on it today: Cambodia, China and Saudi Arabia (that one finished day 1).</li>
 </ul>
