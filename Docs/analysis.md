@@ -1,0 +1,70 @@
+# The analysis routine
+
+How every "analysis" for the owner is made, and the checks that run with it. Written 11 December 2026, after a
+player finished all 28 days without one ad and the owner had to notice it and ask why (owner: "i want you to catch
+these mismatch during analysis instead of me noticing and asking").
+
+**The rule: every analysis runs every check below, and anything a check flags goes on the analysis card with its
+reason, in the same turn.** A number that does not fit (plays with no ads, ads with no income, an old version still
+played, events Unity refused) is reported before the owner sees it. If the reason cannot be proven, say what is known
+and what would prove it.
+
+Before answering "does the game do X": grep the code and `Docs/MANUAL.md`. On 11 December I answered "the game has no
+update check" from memory; `UpdateGate.cs` had been in every build since 2026.11.24.
+
+## Sources
+
+| What | Where | Notes |
+| --- | --- | --- |
+| Impressions, page views, downloads | App Store Connect, Analytics, Metrics (`appstoreconnect.apple.com/apps/6755611355/analytics/metrics`) | Days are UTC. The API key cannot read analytics; read the page in Chrome. If signed out, ask the owner to log in |
+| What players did | Unity Analytics, SQL Data Explorer, table `EVENTS` (production environment) | `Docs/tools/analysis/explorer_helper.js` + `checks.sql` |
+| Ad requests, impressions, revenue | Unity Ads, Reporting (`.../monetization/reporting`) | Days are UTC. Recipe below |
+| Events Unity refused | Unity Analytics, Event Manager (production) | Banner "Events failed to import" and the Invalid Events column |
+
+Days are UTC everywhere; count players on the same UTC day as Apple's numbers. Every table shows the real counts
+AND the rate per 1,000 impressions (owner, 10 December 2026).
+
+Devices left out of player numbers (first six characters of USER_ID): the owner `ec14c6`, `85d598`; the editor
+`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`. Unity Ads' report cannot
+leave them out, so check C4 keeps them in.
+
+## The checks
+
+Run them with `python3 Docs/tools/analysis/build_checks.py <first day> > run.js`, paste `run.js` into the SQL Data
+Explorer page (after `explorer_helper.js`), read each with `__f('C1')` ... `__f('C10')` (C8 and C9 are read on the dashboards, not by a query).
+
+| Check | Question | Flag when | What it usually means |
+| --- | --- | --- | --- |
+| **C1** ad chances against ads shown, per player | Did every player who reached ad days see ads? | a player with 2 or more ad chances saw under half, or missed 2 or more while online | `offline` (events arrived hours late): no ad possible. Online and missed: no ad was loaded (no fill, slow network) or quick restarts inside the 45-second rule; look at the player's timeline |
+| **C2** `adSlot` by result | Why did each ad chance pass without an ad? (builds after 2026.12.09) | any `offline`, `notStarted`, `loading`, `loadFailed`, `showFailed`, `noCallback`; say how many chances and players each | `notStarted` + `AD_BLOCKER_DETECTED` = an ad blocker. `loadFailed` + `NO_FILL` = Unity had no ad for that country. Many `firstDay` / `earlyDay` = the game's own rules leave few chances (tell the owner the share) |
+| **C3** `adProblem` and `adsStarted` | Did Unity Ads refuse to start, load or show? | any `adProblem`; `adsStarted` with `tries` above 1; players with day starts and no `adsStarted` while online | Unity Ads' own reason is in `reason` / `detail` |
+| **C4** ads in the game against Unity Ads' report, per day and country | Does Unity count what the game showed, and pay for it? | game `started` and Unity impressions differ by more than 2 a day (old builds: Unity up to a quarter higher is normal, they only log an ad's end); a country with impressions and revenue 0; many requests with few impressions | Unity lower than the game: impressions not counted (invalid traffic, test mode). Revenue 0: low-paying country. Requests without impressions: no fill |
+| **C5** offline play | Who played without internet? | any player with finished days that arrived more than 2 hours late | Those days can show no ad and no update card |
+| **C6** old versions | Is anyone online on an old version more than 36 hours after the newest release went live? | such a player exists | The update card (`UpdateGate`) should have stopped them: check the release times (each release restarts the 36 hours), then the card itself |
+| **C7** the funnel's own sanity | Do day starts, day ends and launches fit together? | more day ends than starts on a day; launches with no events after | Lost events or a new code path that skips a log |
+| **C8** Event Manager | Is Unity dropping any event? | the "Events failed to import" banner, or Invalid Events above 0 for a custom event | A schema or parameter is missing on the dashboard (adsStarted, 23 November to 11 December 2026) |
+| **C9** downloads against new players | Do Apple's downloads show up as new players? | Unity `newPlayer` under half of Apple's first-time downloads over a week | Downloads never opened, or analytics not starting |
+| **C10** closing the app to get away from an ad | Do players quit when an ad comes up? | any launch on the newest version that ends and is opened again within 10 seconds | An ad comes too early after opening the app. Old builds: 18 of 29 players on 2026.11.24 did it; none on 2026.12.07, where the first day after opening has no ad |
+
+What the checks found on their first run (27 November to 11 December 2026): two players with ad chances and no ads,
+both offline (0ce198 DE, 33 chances; 05bfca DE, 6); one online player (5062fd VN) with 24 chances and 13 ads, the
+rest lost to quick restarts of one day and an ad that was not loaded; 109 Unity impressions against 83 logged ads:
+the 26 others are almost all ads the player got away from by closing the app (the ad started, so Unity counts it; it never
+ended, so no `adWatched`; e.g. 488062, US, 5 December: four launches closed inside 45 seconds, four impressions);
+`adsStarted` dropped for three weeks (no schema). Under the rules of 2026.12.07
+(ads from day 4, none on the first day after opening the app) 13 day starts gave 1 ad chance.
+
+## Unity Ads' numbers by day and country
+
+Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1` (same hook as the helper, test
+`/stats\/v1/`), tick a metric off and on so the page sends its request, then re-POST the captured **metrics** request
+(the one whose body has `metrics`, never the `report-configs` one, which saves the owner's report settings) with
+`{metrics:['requests/network','impressions/network','revenue/network'], groupBy:['day','country'], start, end, strictTimeRange:true}`.
+The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) and the three metrics.
+
+## The card
+
+- Lead with one line: is the day normal, and against what (a usual day = the last full week's average).
+- The funnel table: impressions, page views, downloads, new players, day 1 finished; real numbers and per 1,000.
+- A **Checks** line: "all ten clear", or one bullet per flag with the reason and what is being done.
+- Single days swing a lot at 2 to 9 downloads a day: compare weeks before calling a day good or bad.

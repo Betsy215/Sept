@@ -99,6 +99,7 @@ the October notes moved to `Docs/history/`.
 | `CLAUDE.md` | Always loaded. Coding rules and the offline compile command |
 | `Docs/ios-testing-and-release.md` | **The release guide**: test builds, TestFlight, store releases, store assets, upload errors |
 | `Docs/tools/report_page/README.md` | **The report guide**: the page's source, sections, ticks and the update recipe |
+| `Docs/analysis.md` | **The analysis routine**: sources, the ten checks that run with every analysis (plays without ads, ads without income, old versions, dropped events), the Unity Ads recipe; queries in `Docs/tools/analysis/` |
 | `Docs/art-style.md` | **The art style guide**: the game's looks and how new art is made and briefed |
 | `Docs/architecture.md` | Before touching gameplay code: scenes and flow, objects that outlive a scene, which script does what, where to change things (verified 26 November 2026) |
 | `Docs/systems/*.md` | Before changing one system; short notes verified against the code on 26 November 2026 (index in `Docs/systems/README.md`): 01 scene flow and startup, 02 days/orders/customers, 03 food/drag/stock, 04 kitchen, 05 money/stars/save/shop, 06 audio/UI/fades/iOS settings, 07 identifiers and PlayerPrefs keys, 08 map and chapters, 09 ads/analytics/purchases. Correct the note in the same commit as the code |

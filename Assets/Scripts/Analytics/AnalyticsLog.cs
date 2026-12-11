@@ -111,15 +111,23 @@ public static class AnalyticsLog
 
     /// One between-days ad chance and what became of it; exactly one per chance (see InterstitialAdService for the
     /// results). `place`: dayStart, restart, afterDay. `reason`: Unity Ads' own error name when there is one.
-    public static void AdSlot(string place, int levelIndex, string result, string reason = "", string detail = "") =>
+    /// "shown" is uploaded at once: players close the app to get away from an ad (27 November to 11 December 2026:
+    /// Unity Ads counted 109 impressions, the game logged 83 ad ends), and an event still waiting would go with it.
+    public static void AdSlot(string place, int levelIndex, string result, string reason = "", string detail = "")
+    {
         Record("adSlot", ("adType", "interstitial"), ("place", place ?? ""), ("day", Day(levelIndex)), ("result", result ?? ""),
             ("reason", reason ?? ""), ("detail", Short(detail)), ("online", Online));
+        if (result == "shown") Send();
+    }
 
     /// A coin ad or a treat ad came on screen (the player asked for it). Logged at the ad's START like the between-days
-    /// "shown", because Unity Ads counts its impressions there: adWatched comes only when an ad ends, and a quarter of
-    /// Unity's impressions never reached it (27 November to 11 December 2026: 109 impressions, 83 adWatched).
-    public static void AdShown(string adType, string place) =>
-        Record("adSlot", ("adType", adType ?? ""), ("place", place ?? ""), ("result", "shown"), ("online", Online));
+    /// "shown", because Unity Ads counts its impressions there; adWatched comes only when an ad ends.
+    public static void AdShown(string adType, string place)
+    {
+        Record("adSlot", ("adType", adType ?? ""), ("place", place ?? ""), ("day", 0), ("result", "shown"),
+            ("reason", ""), ("detail", ""), ("online", Online));
+        Send();
+    }
 
     private static readonly HashSet<string> ProblemsSent = new HashSet<string>();
 

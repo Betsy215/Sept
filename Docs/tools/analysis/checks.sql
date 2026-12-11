@@ -108,3 +108,17 @@ select EVENT_DATE d, count_if(EVENT_NAME='newPlayer') new_players, count_if(EVEN
        count_if(EVENT_NAME='dayStarted') day_starts, count_if(EVENT_NAME='dayFinished') day_ends,
        count_if(EVENT_NAME='dayLeft') day_left, count(distinct USER_ID) players
 from EVENTS where EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED group by 1 order by 1;
+
+-- [C10] Players who close the app to get away from an ad: a launch that ends and is opened again within 10 seconds.
+--       27 November to 11 December 2026: 18 of 29 players on 2026.11.24, 5 of 30 on 2026.11.30, none of 16 on 2026.12.07
+--       (the first day after opening the app has no ad since then). Any on a newer version = an ad comes too early again.
+--       These ads count at Unity (the ad started) and have no adWatched (it never ended).
+with e as (
+  select USER_ID u, EVENT_NAME n, EVENT_TIMESTAMP t, EVENT_JSON:sessionID::string s, CLIENT_VERSION v
+  from EVENTS where EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED),
+ss as (select u, s, max(v) v, min(t) t0, max(t) t1 from e group by 1,2),
+nx as (select ss.*, lead(t0) over (partition by u order by t0) next_t0 from ss)
+select v, count(*) launches, count_if(next_t0 is not null and datediff('second', t1, next_t0) <= 10) closed_and_reopened,
+       count(distinct iff(next_t0 is not null and datediff('second', t1, next_t0) <= 10, u, null)) players_who_did,
+       count(distinct u) players
+from nx group by 1 order by 1;

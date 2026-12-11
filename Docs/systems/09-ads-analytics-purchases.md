@@ -30,7 +30,7 @@ says day 3 or day 6 elsewhere, read day 4.
 - **Where it shows:** only from `MapScreen.PlayDay`, after Play on a day card and before GameSceneOne, when
   `day >= MapScreen.FirstAdDay` (3: the fourth day of the game is the first that starts with an ad). Nothing shows
   after a day ends or around the shop.
-- `ShowAfterLevelThen(continuation)` runs the continuation at once, with no ad, when: the build is a TestFlight
+- `ShowAfterLevelThen(continuation, place, levelIndex)` logs one `adSlot` event for every call (see Analytics) and runs the continuation at once, with no ad, when: the build is a TestFlight
   build; `RemoveAds.Owned`; fewer than `MinSecondsBetweenAds` (45 s) since the last ad; no ad is loaded (it starts a
   load); or one is already showing. Otherwise it shows the ad and runs the continuation when the ad completes, is
   skipped or fails.
@@ -70,13 +70,44 @@ From the build after 2026.11.24 the tutorials open without the "A customer walks
 | `dayLeft` | `day`, `reason` (`restart` or `menu`) | `LevelManager.RestartLevel`, `GoToMainMenu`, only before the day has ended | yes |
 | `shopPurchase` | `itemName`, `price` | `ShopManager.ConfirmPurchase` on success | yes |
 | `adWatched` | `adType` (`interstitial`, `rewarded`, `dailyTreat`), `completed` (bool) | the three ad scripts' show-complete callbacks | no |
-| `adsStarted` | `tries`, `seconds` | `AdsInitializer.Announce` | no |
+| `adsStarted` | `tries`, `seconds` | `AdsInitializer.Announce` (its schema was missing on the dashboard until 11 December 2026, so Unity dropped it for three weeks) | no |
+| `adSlot` | `adType`, `place`, `day`, `result`, `reason`, `detail`, `online` (bool) | `InterstitialAdService.ShowAfterLevelThen`: exactly one per between-days ad chance; also `MapScreen.PlayDay` (`earlyDay`) and the coin and treat ads when they come on screen (`AnalyticsLog.AdShown`, result `shown`) | no |
+| `adProblem` | `adType` (`ads`, `interstitial`, `rewarded`, `dailyTreat`), `stage` (`start`, `load`, `show`), `reason` (Unity Ads' error name), `detail` (its message, 120 characters), `online` | `AdsInitializer.Failed`, the three ad scripts' load and show failures; once per launch for each (adType, stage, reason) | no |
+
+**Why a play brought no ad (`adSlot`, 11 December 2026, in builds after 2026.12.09).** `result` is one of:
+
+| `result` | Meaning | Lost income? |
+| --- | --- | --- |
+| `shown` | the ad came on screen (`OnUnityAdsShowStart`; Unity Ads counts an impression there) | no |
+| `earlyDay` | a first play of days 1 to 3 (`MapScreen.FirstAdDay`) | by design |
+| `firstDay` | the first day after opening the app (`DayPlayedThisLaunch`) | by design |
+| `tooSoon` | under 45 s since the last ad (`MinSecondsBetweenAds`) | by design |
+| `removeAds` | Remove Ads is owned | by design |
+| `testBuild` | TestFlight build (development data only) | by design |
+| `busy` | an ad is already up | by design |
+| `offline` | no ad loaded and the phone reports no network | yes |
+| `notStarted` | Unity Ads has not started; `reason` = its start error (`AD_BLOCKER_DETECTED`, `INTERNAL_ERROR`, `NO_ANSWER`) | yes |
+| `loading` | an ad was asked for and has not arrived yet | yes |
+| `loadFailed` | Unity Ads gave no ad; `reason` = `NO_FILL`, `TIMEOUT`, `NO_ANSWER`, ... | yes |
+| `showFailed`, `noCallback` | an ad was ready and did not come up | yes |
+
+`place` is `dayStart`, `restart` or `afterDay` (between days), `shop` (coin ad), `treats` (treat ad). `online` is
+`Application.internetReachability != NotReachable` (`AnalyticsLog.Online`). Offline events are kept by Unity's SDK
+and uploaded later, so an offline day shows as events that arrive hours late (`collectInsertedTimestamp` against
+`eventTimestamp`). How these are read: `Docs/analysis.md`.
+
+**A new event or parameter:** create it in the Event Manager in BOTH environments before the build ships (Add New,
+Custom Parameter, then Custom Event with "Copy event to other environments" = development and "Enable event"
+ticked), then send one from the editor and look for it under Event Browser, Valid Events (development).
 
 `day` is the running day index + 1 (chapter 2's first day is 13), not the per-chapter number the player sees.
 
 Known gaps, as the code stands: the pause menu's Home (`LevelManager.GoToMap`) records no `dayLeft`;
 `dayEarnings` is `ScoreManager.GetCurrentScore()` before the replay factor; star-tab buys are logged with their star
-price in `price`; Remove Ads and 15 Stars purchases are not logged; an ad that fails to show records nothing.
+price in `price`; Remove Ads and 15 Stars purchases are not logged. `adWatched` is sent only when an ad ends, and players close the
+app to get away from an ad, so about a quarter of Unity Ads' impressions never reach it (27 November to 11 December
+2026: 109 impressions, 83 `adWatched`); count ads by `adSlot` with `result = shown` in builds that have it (sent and
+uploaded when the ad starts).
 
 ## Purchases (`Purchases/RemoveAds.cs`, Unity IAP)
 
