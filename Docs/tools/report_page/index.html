@@ -90,14 +90,14 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> TestFlight 2026.12.11 (0) with the six changes is ready to test. The TMP Importer window: fixed, one question in Q&amp;A. Candy effect: pick in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
+<p><b>Now:</b> TestFlight 2026.12.11 (0) with the six changes is ready to test. Candy effect: seven demo clips in Q&amp;A, pick one. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
 <p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Done today (11 December):</b> your ticks read: TestFlight build 2026.12.11 (0) made, uploaded 4:30 pm, processed by Apple 4:33 pm. Candy: what happens now and four ways to make it obvious (Q&amp;A). Winter: the Boy kept; three new sets where nobody shares a piece (Chapter 3). Earlier: ad logging and the ten analysis checks (first run in Analysis).</p>
+<p><b>Done today (11 December):</b> your ticks read: the TMP examples folder is out of the project (in the Mac's Trash); the candy effects built and filmed (Q&amp;A). TestFlight build 2026.12.11 (0) made, uploaded 4:30 pm. Winter: the Boy kept; three new sets where nobody shares a piece (Chapter 3). Ad logging and the ten analysis checks (first run in Analysis).</p>
 <p><b>In the TestFlight build:</b> the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread.</p>
-<p><b>Next:</b> build the candy effect you pick and show a clip; cut the winter outfits you pick into sprites (original faces, happy poses, outline).</p>
+<p><b>Next:</b> switch on the candy effect you pick, for the next test build; cut the winter outfits you pick into sprites (original faces, happy poses, outline).</p>
 </div>
 </div>
 </div>
@@ -105,38 +105,24 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qatmp1211">
-<p style="margin-top:0"><b>Why the TMP Importer window kept opening in Unity: fixed.</b></p>
-<p>Unity 6 needs newer TextMesh Pro files than Unity 2022. The new ones were in the project folder but never saved to git. Each time I saved work to git, the old files came back for a second and Unity, seeing them change, opened the importer. The new files are saved to git now, so it should stay closed. Nothing in the game changes: the builds already used the new files.</p>
-<p><b>One thing left:</b> at 4:32 pm "Import TMP Examples &amp; Extras" was pressed in that window. It added a folder of Unity's sample fonts and scenes (6 MB) to the project. It is not in today's TestFlight build, but it would go into the next one. The game does not use it.</p>
+<div class="card" id="qacandy1211b">
+<p style="margin-top:0"><b>Candy effects: the demos.</b> Each clip is the real game, with sound: one tap on the jar, the Boy on the right gets the candy.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"><div><div style="font-size:13px;margin:0 0 3px"><b>Now (in the game today)</b></div><video src="candy1211/c0_now.mp4" poster="candy1211/c0_now.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>1 The candy flies</b></div><video src="candy1211/c1_fly.mp4" poster="candy1211/c1_fly.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>2 The customer reacts</b></div><video src="candy1211/c2_react.mp4" poster="candy1211/c2_react.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>3 Flowers one by one</b></div><video src="candy1211/c3_bloom.mp4" poster="candy1211/c3_bloom.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>4 Candy burst</b></div><video src="candy1211/c4_burst.mp4" poster="candy1211/c4_burst.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>5 = 1 + 2 + 3 together</b></div><video src="candy1211/c5_123.mp4" poster="candy1211/c5_123.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div><div><div style="font-size:13px;margin:0 0 3px"><b>6 = all four together</b></div><video src="candy1211/c6_all.mp4" poster="candy1211/c6_all.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div></div>
+<ul style="margin:8px 0 6px 18px;padding:0">
+<li><b>1</b> a candy arcs from the jar to the mouth; the flowers fill when it lands.</li>
+<li><b>2</b> happy face, two small hops, three hearts.</li>
+<li><b>3</b> the flowers come back left to right, each pop a note higher.</li>
+<li><b>4</b> a ring of pink, yellow and mint sparkles.</li>
+</ul>
+<p style="margin-bottom:4px"><b>My pick: 5.</b> The effects are in the project but switched off: the game plays as today until you pick. The hearts and sparkles are drawn by code; say if you want them painted.</p>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.tmp1211.remove"> <span><strong>Remove the examples folder</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.tmp1211.keep"> <span><strong>Keep it</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qacandy1211">
-<p style="margin-top:0"><b>Candy: what happens now, and how to make it obvious.</b></p>
-<p><b>Now, on a tap on the jar:</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li>the jar pops a little (a fifth of a second) and shows one candy less; a chewing sound;</li>
-<li>the customer with the fewest flowers left gets all flowers back, but only <b>one</b> flower bounces, with six small sparks and a pop sound;</li>
-<li>nothing travels from the jar to the customer, and the customer's face does not change. With two or three customers you cannot tell who got it.</li>
-</ul>
-<p><b>Four ways to change it</b> (they combine):</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>1 The candy flies.</b> A candy jumps out of the jar and arcs to the customer's mouth in about half a second; the flowers fill when it lands.</li>
-<li><b>2 The customer reacts.</b> Happy face and a small hop for a second; two or three hearts float up.</li>
-<li><b>3 Flowers bloom one by one.</b> Each flower pops back in turn, left to right, each with its sparks and a rising pop.</li>
-<li><b>4 A candy-coloured burst.</b> A ring of pink, yellow and mint sparkles around the customer.</li>
-</ul>
-<p style="margin-bottom:4px"><b>My pick: 1 + 2 + 3.</b> You see where the candy goes, who got it, and what it did. I show you a clip before it goes in a build.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="qa.candy1211.pick"> <span><strong>Build 1 + 2 + 3</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.candy1211.1"> <span><strong>1</strong> candy flies</span></label></li>
-<li><label><input type="checkbox" data-id="qa.candy1211.2"> <span><strong>2</strong> customer reacts</span></label></li>
-<li><label><input type="checkbox" data-id="qa.candy1211.3"> <span><strong>3</strong> flowers one by one</span></label></li>
-<li><label><input type="checkbox" data-id="qa.candy1211.4"> <span><strong>4</strong> candy burst</span></label></li>
-<li class="fb"><span class="fblab">Something else:</span><div class="fbrow"><textarea data-fb="qa.candy1211.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="qa.candy1211.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.candy1211.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.5"> <span><strong>5</strong> (1 + 2 + 3)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.6"> <span><strong>6</strong> (all four)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.1"> <span><strong>1</strong> candy flies</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.2"> <span><strong>2</strong> customer reacts</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.3"> <span><strong>3</strong> flowers one by one</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211b.4"> <span><strong>4</strong> candy burst</span></label></li>
+<li class="fb"><span class="fblab">Change something (speed, size, hearts, sound):</span><div class="fbrow"><textarea data-fb="qa.candy1211b.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="qa.candy1211b.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.candy1211b.words"></span></li>
 </ul>
 </div>
 </div>

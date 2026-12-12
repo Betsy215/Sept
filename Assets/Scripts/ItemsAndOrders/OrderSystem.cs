@@ -712,6 +712,26 @@ public class OrderSystem : MonoBehaviour
         return true;
     }
 
+    /// The same pick as GiveFlowerToLowest, without giving yet: the candy's new effects (CandyEffect, 11 December 2026)
+    /// first fly a candy to this customer. Null when no order is open or every open order is full.
+    public ActiveOrder LowestForCandy()
+    {
+        ActiveOrder low = null; var lowest = float.MaxValue;
+        foreach (var o in orders) { if (!o.active || o.displayTime <= 0f) continue; var k = o.timer / o.displayTime; if (k < lowest) { lowest = k; low = o; } }
+        return low != null && lowest < 0.999f ? low : null;
+    }
+
+    /// The candy lands: all flowers back for this order; `oneByOne` lets the meter bloom them one after another
+    public bool GiveCandyTo(ActiveOrder o, bool oneByOne)
+    {
+        if (o == null || !o.active || o.displayTime <= 0f) return false;
+        var before = o.timer;
+        o.timer = o.displayTime;
+        if (oneByOne) PatienceMeter.BloomOneByOne(o);
+        else { PatienceMeter.OnItemServed(o); if (o.timer > before + 0.01f) PlayFlowerPop(); }
+        return true;
+    }
+
     /// Chapter 2's gift handed to the customer who is waiting (TutorialDirector.FlowerGift, 21 November 2026): the open
     /// order gets a fourth flower as long as each of its three, full, and its meter grows by one.
     public ActiveOrder FirstOpenOrder() { foreach (var o in orders) if (o.active) return o; return null; }

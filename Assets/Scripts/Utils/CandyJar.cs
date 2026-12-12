@@ -72,11 +72,27 @@ public class CandyJar : MonoBehaviour, IPointerClickHandler
         Tap();
     }
 
+    /// What a fed candy shows (owner, 11 December 2026: "a more obvious effect once we feed customer a candy"), added up:
+    /// 1 the candy flies to the customer, 2 the customer smiles and hops with hearts, 4 the flowers bloom one by one,
+    /// 8 a candy-coloured burst. 0 = as shipped (the jar pops, one flower bounces). See CandyEffect.
+    public static int Effect = 0;
+
     /// One candy to the customer lowest on patience: a whole flower of time back; nothing to give or no customer: a shake
     public bool Tap()
     {
         if (Time.timeScale == 0f) return false;
         if (orderSystem == null) orderSystem = FindObjectOfType<OrderSystem>();
+        if (Effect != 0)
+        {
+            var order = orderSystem != null ? orderSystem.LowestForCandy() : null;
+            if (Candies <= 0 || order == null) { Reject(); return false; }
+            SessionManager.Instance.UseCandy(); Refresh();
+            StartCoroutine(Pop(transform));
+            var chew = Resources.Load<AudioClip>("Decor/candy_chew"); if (chew == null) chew = Resources.Load<AudioClip>("Decor/candy_give");
+            if (chew != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(chew);
+            StartCoroutine(CandyEffect.Run(this, orderSystem, order, Effect));
+            return true;
+        }
         if (Candies <= 0 || orderSystem == null || !orderSystem.GiveFlowerToLowest()) { Reject(); return false; }
         SessionManager.Instance.UseCandy(); Refresh();
         StartCoroutine(Pop(transform));
