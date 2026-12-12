@@ -90,12 +90,12 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> TestFlight 2026.12.11 (0) with the six changes (Apple is processing it; ready in 5 to 20 minutes). Candy effect: pick in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
+<p><b>Now:</b> TestFlight 2026.12.11 (0) with the six changes is ready to test. The TMP Importer window: fixed, one question in Q&amp;A. Candy effect: pick in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
 <p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Done today (11 December):</b> your ticks read: TestFlight build 2026.12.11 (0) made and uploaded 4:30 pm. Candy: what happens now and four ways to make it obvious (Q&amp;A). Winter: the Boy kept; three new sets where nobody shares a piece (Chapter 3). Earlier: ad logging and the ten analysis checks (first run in Analysis).</p>
+<p><b>Done today (11 December):</b> your ticks read: TestFlight build 2026.12.11 (0) made, uploaded 4:30 pm, processed by Apple 4:33 pm. Candy: what happens now and four ways to make it obvious (Q&amp;A). Winter: the Boy kept; three new sets where nobody shares a piece (Chapter 3). Earlier: ad logging and the ten analysis checks (first run in Analysis).</p>
 <p><b>In the TestFlight build:</b> the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread.</p>
 <p><b>Next:</b> build the candy effect you pick and show a clip; cut the winter outfits you pick into sprites (original faces, happy poses, outline).</p>
 </div>
@@ -105,6 +105,15 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qatmp1211">
+<p style="margin-top:0"><b>Why the TMP Importer window kept opening in Unity: fixed.</b></p>
+<p>Unity 6 needs newer TextMesh Pro files than Unity 2022. The new ones were in the project folder but never saved to git. Each time I saved work to git, the old files came back for a second and Unity, seeing them change, opened the importer. The new files are saved to git now, so it should stay closed. Nothing in the game changes: the builds already used the new files.</p>
+<p><b>One thing left:</b> at 4:32 pm "Import TMP Examples &amp; Extras" was pressed in that window. It added a folder of Unity's sample fonts and scenes (6 MB) to the project. It is not in today's TestFlight build, but it would go into the next one. The game does not use it.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.tmp1211.remove"> <span><strong>Remove the examples folder</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.tmp1211.keep"> <span><strong>Keep it</strong></span></label></li>
+</ul>
+</div>
 <div class="card" id="qacandy1211">
 <p style="margin-top:0"><b>Candy: what happens now, and how to make it obvious.</b></p>
 <p><b>Now, on a tap on the jar:</b></p>
