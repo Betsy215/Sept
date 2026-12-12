@@ -68,6 +68,12 @@ Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1`
 `{metrics:['requests/network','impressions/network','revenue/network'], groupBy:['day','country'], start, end, strictTimeRange:true}`.
 The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) and the three metrics.
 
+## The record
+
+After every analysis, in the same turn, add it to `Docs/analysis-log.md` (owner, 12 December 2026: "keep a well
+documented record about our analysis, so we can keep monitoring and improving the game"): a dated entry, the new
+rows in its tables, and findings and open questions added, updated or closed. The report shows the newest card only.
+
 ## The card
 
 - Lead with one line: is the day normal, and against what (a usual day = the last full week's average).

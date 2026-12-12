@@ -1,0 +1,246 @@
+# Analysis record
+
+The standing record of what the numbers have shown, so the game can be watched and improved over time.
+Started 12 December 2026 (owner: "keep a well documented record about our analysis, so we can keep monitoring and
+improving the game"). How an analysis is made, and the ten checks, are in `Docs/analysis.md`.
+
+**Keeping it:** after every analysis, in the same turn: (1) add a dated entry in section 7, (2) add the day or week
+to the tables in section 3, (3) add, update or close findings in section 4 and questions in section 5.
+Numbers are never rewritten silently: a corrected number gets a note saying what it was and why it changed.
+The report's Analysis section shows only the newest card; when the owner clears it, the cards go to `Docs/history/`
+and this file stays the record.
+
+## 1. How to read the numbers
+
+| Word in tables | Exactly |
+| --- | --- |
+| Saw the game | App Store Connect, Metrics, **Impressions (Unique Devices)** |
+| Opened the page | **Product Page Views (Unique Devices)** |
+| Downloaded | **First-Time Downloads** (no redownloads, no updates) |
+| New players | Unity Analytics `newPlayer` events of that day (a few first launches send none; noted where known) |
+| Finished day N | Of that day's new players, how many **ever** finished day N. Recent days still grow for a few days |
+| Per 1,000 | Per 1,000 who saw the game. The owner's base for every comparison since 8 December 2026 |
+| Ads shown, income | Unity Ads' own report. It cannot leave the owner's store-build tests out |
+
+- **Days are UTC days** at Apple, Unity Analytics and Unity Ads: a "day" runs 4 pm to 4 pm Pacific.
+- **Left out of player numbers:** the owner `ec14c6`, `85d598`; the editor `4cc8b6`; Apple's review `a443a7`,
+  `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`.
+- **Country:** Unity's country is where the phone is (its network); Apple's is the account's store. A "China" player
+  is usually a person in China with another country's Apple account. China mainland is off sale since 18 November.
+- **Small numbers:** 2 to 9 downloads a day. One day proves nothing; compare weeks.
+
+## 2. What changed when
+
+Needed to read every table: a jump or a drop is usually one of these.
+
+| When (Pacific) | What |
+| --- | --- |
+| 13 Nov 2026 | 26.11.13 live |
+| 14 to 25 Nov | Six releases in 12 days (26.11.21 with Remove Ads, 26.11.22 with 15 Stars, 26.11.18, 26.11.20, 2026.11.24): many impressions, weak ones |
+| 18 Nov | China mainland taken off sale |
+| 24 Nov | **2026.11.24**: update card (`UpdateGate`, due 36 hours after a release); the between-days ad moved to the start of the day, from day 3. Header picture published on the store page that evening |
+| 2 Dec | **2026.11.30** live (release-day spike: 550 saw the game): new icon (cookie truck); between-days ads from day 6 |
+| 8 Dec, 6:15 am | **2026.12.07** live: new store texts (subtitle, keywords, description, promotional text); half tips and new prices; ads from day 4 or any replay, **never on the first day after opening the app** |
+| 10 Dec, 12:25 pm | **2026.12.09** live: Unity 6 build; customer outline, night light, chef's note, "New customer!" cards |
+| 11 Dec | `adsStarted` created on Unity's dashboard (it had been thrown away since 2026.11.24); arrives from 1:33 pm |
+| 11 and 12 Dec | TestFlight only: 2026.12.11 (0) and 2026.12.12 (0) with the ad reason logging (`adSlot`, `adProblem`), five fixes, candy effect 5. **Not on the store**: the store has no ad reasons yet |
+
+The rating question is asked once, in the first shop after day 3 (`RatingPrompt`).
+
+## 3. Tables to keep up
+
+### 3.1 The store funnel by period
+
+Real numbers; in brackets per 1,000 who saw the game.
+
+| Period | Saw the game | Opened the page | Downloaded | Finished day 1 | Finished day 2 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8-13 Nov: before the release run | 886 | 118 (133) | 13 (15) | 3 (3.4) | 2 (2.3) |
+| 14-25 Nov: six releases in 12 days | 9,135 | 1,506 (165) | 104 (11) | 43 (4.7) | 22 (2.4) |
+| 26 Nov-1 Dec: header on, old icon | 1,414 | 366 (259) | 33 (23) | 18 (13) | 10 (7.1) |
+| 2-7 Dec: new icon + header | 1,597 | 342 (214) | 23 (14) | 12 (7.5) | 6 (3.8) |
+| 4-10 Dec: seven days (2026.11.30, then 12.07, 12.09) | 2,109 | 399 (189) | 33 (16) | 22 (10) | 11 (5.2) |
+| **8 Nov-7 Dec: 30 days** | 13,032 | 2,332 (179) | 173 (13) | 76 (5.8) | 40 (3.1) |
+
+Further down the same 30 days, per 1,000: 11 open the game, 7.7 finish the tutorial, 1.6 finish day 3, 1.2 reach
+day 6; ads about $0.20 (about $2.60 in all).
+
+Against Apple's benchmarks (read 8 December): page-to-download 1.25 %, between the 25th (0.84 %) and the 50th
+percentile (1.81 %); day-1 retention 10 % against 25.6 % at the 25th percentile.
+Where page views come from (30 days to 7 December): Browse about 73 a day, Search about 5.
+
+### 3.2 Day by day
+
+| Day (UTC) | Saw | Page | Downloads | New players | Finished day 1 | Finished day 2 | Ads shown (Unity) | Income | Note |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 2 Dec | 550 | 66 | 5 | | | | | | 2026.11.30 release day |
+| 3 Dec | 208 | 60 | 2 | 1 | 0 | 0 | | | |
+| 4 Dec | 225 | 56 | 3 | 4 | 3 | 1 | 4 | $0.092 | |
+| 5 Dec | 229 | 56 | 4 | 2 | 2 | 2 | 5 | $0.053 | US player closed four ads by quitting |
+| 6 Dec | 200 | 52 | 4 | 6 | 4 | 2 | 6 | $0.007 | |
+| 7 Dec | 185 | 52 | 5 | 7 | 1 | 0 | 3 | $0.046 | |
+| 8 Dec | 614 | 71 | 6 | 8 | 5 | 2 | 3 | $0.039 | 2026.12.07 release day |
+| 9 Dec | 293 | 59 | 9 | 8 | 6 | 3 | 3 | $0.030 | best day of the week |
+| 10 Dec | 363 | 53 | 2 | 1 (2 by first launch) | 1 | 1 | 8 | $0.009 | 2026.12.09 live at 20:25 UTC |
+| 11 Dec | 301 | 45 | 4 | 4 | 1 | 0 | 1 | $0.002 | first full day of 2026.12.09 |
+
+Read 12 December 2026. Cohort columns for the last three days can still grow.
+A usual day (4-10 December): 301 saw the game, 57 opened the page, 4.7 downloaded, 3.1 finished day 1, 1.6
+finished day 2; about 5 ads and $0.04.
+
+### 3.3 Week by week, how new players do
+
+Read 5 December (from the baseline saved 7 December); the last week has 5 days.
+
+| Week | New players | Finished tutorial | Finished day 1 | Reached day 3 | Ad income |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 9-15 Nov | 29 | ? | ? | ? | $0.18 |
+| 16-22 Nov | 46 | 63 % | 48 % | 9 % | $0.57 |
+| 23-29 Nov | 43 | 74 % | 63 % | 26 % | $0.57 |
+| 30 Nov-4 Dec | 18 | 78 % | 44 % | 11 % | $0.28 |
+
+### 3.4 Where new players stop, by version
+
+New players since 27 November, read 12 December. A player counts once, at the furthest point reached.
+
+| Version | New players | Opened only | Left in the tutorial | Tutorial done, no day | Day 1 started, not finished | Finished day 1 | Finished day 2 | Finished day 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026.11.24 | 24 | 1 | 4 | 1 | 2 | 16 (67 %) | 7 | 4 |
+| 2026.11.30 | 25 | 1 | 4 | 2 | 2 | 16 (64 %) | 8 | 5 |
+| 2026.12.07 | 14 | 1 | 5 | 1 | 0 | 7 (50 %) | 4 | 1 |
+| 2026.12.09 (two days) | 5 | 1 | 1 | 1 | 0 | 2 (40 %) | 0 | 0 |
+
+The tutorial has 16 steps and takes about one minute; day 1 takes about one minute.
+
+### 3.5 Ads
+
+Between-days ad chances against ads shown, 27 November to 11 December:
+
+| Version | Players | Day starts | Ad chances | Of these offline | Shown | Coin and treat ads |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2026.11.24 | 22 | 122 | 84 | 38 | 40 | 0 |
+| 2026.11.30 | 22 | 86 | 32 | 0 | 24 | 5 |
+| 2026.12.07 | 8 | 13 | 1 | 0 | 1 | 7 |
+| 2026.12.09 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+Unity Ads' own numbers, 27 November to 11 December (with the owner's store-build tests, 5 ads):
+
+| Country | Ad requests | Ads shown | Logged in the game | Income | Per 1,000 ads |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| United States | 234 | 25 | 19 | $0.25 | $9.84 |
+| Vietnam | 209 | 49 | 44 | $0.04 | $0.78 |
+| Philippines | 62 | 10 | 7 | $0.04 | $4.40 |
+| Malaysia | 53 | 14 | 10 | $0.16 | $11.50 |
+| Other countries | 70 | 11 | 3 | $0.08 | $6.91 |
+| **All** | 628 | 109 | 83 | $0.57 | $5.18 |
+
+Share of ads watched to the end: 73 % the week before 24 November, then 27 % and 19 % after the ad moved to the
+start of the day (read 5 December).
+
+## 4. Findings
+
+Status words: **open** (still true, nothing done), **acted** (a change shipped; watch its effect), **closed**.
+
+| # | Finding | Evidence | Status |
+| --- | --- | --- | --- |
+| F1 | **The store decides most of it: few people see the game, and what they see comes from release days.** Impressions come mostly from Browse, and spike on release days with weaker visitors | 14-25 Nov: 9,135 saw it, 11 downloads per 1,000, against 23 in the calm week after. 2 Dec 550 and 8 Dec 614 against about 220 on the days around | open |
+| F2 | **Downloads per 1,000 fell after the new icon** (23 to 14). Likely real, not proven (z about 1.8) | 26 Nov-1 Dec against 2-7 Dec, table 3.1 | open: the owner's choice between an icon test, the old icon, or leaving it (ticks `mk.funnel1208.*`) |
+| F3 | **The biggest loss inside the game is right after day 1.** Of 173 downloads, 76 finished day 1 and 40 day 2; day-1 retention 10 % against 25.6 % at Apple's 25th percentile | Table 3.1; benchmarks | open: the owner may ask for ideas (`mk.funnel1208.day1`) |
+| F4 | **About a third of new players leave before finishing day 1, on every version** | Table 3.4: 33 %, 36 %, 50 %, 60 % (the last two on 14 and 5 players) | watching: is 2026.12.07 / 12.09 really worse, or small numbers? |
+| F5 | **Players closed the app to get away from the between-days ad** when it came right after opening the game. One lost five days by pressing Play afterwards | 18 of 29 players on 2026.11.24, 5 of 30 on 2026.11.30 closed and reopened within 10 seconds; US player 488062, 5 December | acted in 2026.12.07 (no ad on the first day after opening): 0 of 16 there, 0 real cases on 2026.12.09. Play now asks before erasing |
+| F6 | **The price of F5's rule: almost no between-days ad chances** | 2026.12.07: 13 day starts gave 1 chance; most ads are now coin and treat ads (7 against 1) | open: income per player to be compared once 2026.12.07 and later have a few weeks |
+| F7 | **Unity counts more ads than the game logged** (109 against 83): an ad counts at Unity when it starts, the game logged only its end | 27 Nov-11 Dec; the 26 others are almost all ads ended by quitting the app | acted: ad starts are logged in the TestFlight builds; closes when a store build has it |
+| F8 | **Offline play explains most "ad chances without ads"** | 41 of 193 finished days arrived more than 2 hours late, from 3 of 46 players; Germany 0ce198: 33 chances, 32 offline | closed as a cause; the same player stays under F9 |
+| F9 | **One player online and still without ads: Unity Ads did not start on that device** (ad blocker or filtered network likely) | Germany 0ce198, 11 December: online, one ad chance, no ad, no ad request from Germany at Unity that day | open: the reason logging will say why once that player updates |
+| F10 | **Players in China get no ads at all** | Three players from China, 8-12 December; no ad request from China at Unity all week (the same was seen 18 November) | closed: Unity Ads does not reach phones there; China is off sale |
+| F11 | **Vietnam gives almost half the ads and 7 % of the income** | Table 3.5: 49 of 109 ads, $0.04 of $0.57 | open (nothing to do in the game) |
+| F12 | **Fewer ads are watched to the end since the ad sits at the start of the day** | 73 % before 24 November, 27 % and 19 % after | open |
+| F13 | **Chapter 2 day 1 lost players** | 4 of 9 who reached it stopped there (read 5 December) | acted in 2026.12.07 (chapter 2 day 1 made shorter); not measured again yet |
+| F14 | **`adsStarted` was thrown away by Unity for three weeks** (never created on the dashboard) | Event Manager banner, 11 December | closed 11 December; check C8 watches for the next one |
+| F15 | **The new players match Apple's downloads** | 4-10 December: 36 new players against 33 first-time downloads and 3 redownloads | closed (check C9) |
+| F16 | **The players who come play well** | 5-6 December: all 7 who started day 1 got three stars; Malaysia 55e1dc played days 1-7 and watched every ad | background |
+| F17 | **A check can be wrong after a new engine version** | 12 December: "closing the app on an ad" showed 4 cases on 2026.12.09; the Unity 6 build changes its session number seconds after opening. Counted by app openings: 1 restart, no ad involved | closed: query corrected (`checks.sql` C10) |
+| F18 | **Daily ad income swings between $0 and $0.09, and depends on one or two players a day** | 10-12 December: $0.009, $0.002, $0 (8 ads in Vietnam, 1 in Saudi Arabia, none) against $0.04 a day on 4-9 December (about four ads a day in Malaysia, the US, the Philippines, about 1 cent each). Nothing broken: only one player reached an ad moment, and the returning players were Germany (F9) and China (F10) | watching: weekly income per player past day 3 (see F6) |
+
+## 5. Open questions, and what would answer them
+
+| Question | What to look at | When |
+| --- | --- | --- |
+| Do new players do worse on 2026.12.09 (Unity 6)? | Table 3.4 for 2026.12.09 once it has 15 or more new players; Apple's Usage, Crashes | every analysis until answered |
+| Did the new store texts (8 December) change who opens the page and who downloads? | Page views and downloads per 1,000, two calm weeks after 8 December against 26 Nov-7 Dec; leave release days out | from about 22 December |
+| Old icon or new icon? | Apple's product page test (both icons must be in the build), or two calm weeks each | on the owner's tick |
+| How much income did "no ad on the first day after opening" cost, and what did it save in players? | Ads and income per player who reached day 4, by version; players lost on ad days | when 2026.12.07 and later have about 30 players past day 4 |
+| Why does each ad chance pass without an ad? | `adSlot` by result and reason (check C2), `adProblem` (C3) | as soon as a store build carries the logging |
+| Does anyone stay on an old version while online? | Check C6: each release restarts the 36 hours, so with a release every two days the update card is almost never due | every analysis |
+| Did the shorter chapter 2 day 1 help? | Players who reach chapter 2 day 1 and finish it, 2026.12.07 and later | when 10 or more have reached it |
+
+## 6. What the owner decided from the numbers
+
+| When | Decision | Result so far |
+| --- | --- | --- |
+| 18 Nov | China mainland off sale (no ads reach phones there; purchases need an approval number) | The stuck review was approved minutes later |
+| 24 Nov | Between-days ad moved to the start of the day | Fewer ads watched to the end (F12); players quitting on the ad (F5) |
+| 29 Nov, 7 Dec | First between-days ad on day 6, then day 4 | See F6 |
+| 5 to 7 Dec | No ad on the first day after opening the app; Play asks before erasing a saved game | Quitting on the ad stopped (F5) |
+| 7 Dec | New store texts; rating question kept after day 3 | Too early (section 5) |
+| 8 Dec | Every comparison is counted per 1,000 who saw the game | In use |
+| 10 Dec | Real numbers always beside the per-1,000 numbers; days are UTC | In use |
+| 11 Dec | Every analysis runs the ten checks and reports what does not fit, unasked | `Docs/analysis.md` |
+| 11 Dec | Log why each ad chance passed (`adSlot`, `adProblem`); create `adsStarted` | In TestFlight, not on the store |
+| 12 Dec | Keep this record | This file |
+
+## 7. Entries
+
+Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 12 December 2026: yesterday, 11 December (first full day of 2026.12.09)
+
+- **Store:** 301 saw the game, 45 opened the page (150 per 1,000), 4 downloaded (13). A normal day.
+- **Game:** 4 new players, all on 2026.12.09, none stayed longer than two minutes: Cambodia b06663 left before the
+  first tutorial step; China 5d37c5 at step 13 of 16; Saudi Arabia 4c26df did the tutorial and day 1 (two stars);
+  New Zealand 8ef650 finished the tutorial and left before day 1. Germany 0ce198 came back, online, replayed days 2
+  and 3. Apple shows no crash.
+- **Ads:** the game logged none; Unity 6 requests, 1 ad (Saudi Arabia), $0.002. Most likely the coin video in the
+  shop after day 1, ended by quitting; the store build cannot prove it.
+- **Checks:** C10 false alarm found and corrected (F17); Germany online without an ad (F9); China without ad
+  requests (F10); a US player (9cb49f) opened the four-week-old 26.11.13 for the first time on 12 December (that
+  version has no update card). Clear: C5, C7, C8, C9; C2 has no data until a store build has the logging.
+- **Owner asked the same day why Unity's income was very low three days running** (10-12 December): F18. Answer card
+  `qarev1212` in the report's Q&A.
+- **Owner cleared the report's Analysis section and asked for this record.** The open icon and day-1 choice moved to
+  the report's Marketing section (card `mkicon`, ticks `mk.funnel1208.*`).
+- Cards: `Docs/history/report_analysis_2026-12-12.html`.
+
+### 11 December 2026: the checks, first run (27 November to 11 December) and 10 December
+
+- The ten checks were written after Germany 0ce198 finished all 28 days without one ad and the owner had to ask why.
+  Findings F5 to F8, F11, F14 and tables 3.5.
+- 10 December: 363 saw the game, 53 opened the page, 2 downloaded. New: Vietnam e77557 (tutorial, days 1 and 2,
+  seven ads, bought the juice and an upgrade), Taiwan b1fac7 (left at tutorial step 4). Germany 0ce198 played days
+  13 to 28 in 51 minutes: the first player to finish the whole game.
+- Cards: `Docs/history/report_analysis_2026-12-12.html`.
+
+### 8 to 10 December 2026: the funnel from impressions; first days of 2026.12.07
+
+- The 30-day funnel (table 3.1), sources and benchmarks; findings F1 to F3. The owner set the per-1,000 base.
+- 8 December (release day): 614 saw the game, 71 opened the page, 6 downloaded; 9 December: 293, 59, 9.
+- The day rule: Apple's days are UTC; the 8 and 9 December cards were corrected for it on 10 December.
+- Cards: end of `Docs/history/report_analysis_marketing_2026-12-07.html`.
+
+### 5 to 7 December 2026: four weeks, and the baseline before 2026.12.07
+
+- "Fewer people, but not worse players": new players fell by half from 26 November (7 a day to 4); those who come
+  play as well or better (table 3.3). Findings F12, F13, F16.
+- Baseline saved for the before and after of the new store texts and balance:
+  `Docs/history/report_analysis_marketing_2026-12-07.html` (also the App Store text strategy).
+
+## 8. Players worth remembering
+
+| Player | Country | Why |
+| --- | --- | --- |
+| 0ce198 | Germany | Since 21 November, still on 2026.11.24. First to finish all 28 days (10 December). Mostly offline; no ad ever (F8, F9) |
+| 488062 | United States | 5 December: closed four ads by quitting, then pressed Play and lost five days (F5) |
+| 5062fd | Vietnam | 2026.11.30: restarted day 13 again and again; 13 of 24 ads shown |
+| 55e1dc | Malaysia | 5-6 December: days 1 to 7, 13 buys, watched all four ads (F16) |
+| e77557 | Vietnam | 10 December: seven ads in one sitting, about one cent in all (F11) |
+| 31d01d, e3fd4f, 5d37c5 | China | Play without ads (F10) |

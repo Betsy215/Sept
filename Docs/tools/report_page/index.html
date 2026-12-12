@@ -90,14 +90,14 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> try candy effect 5 in TestFlight 2026.12.12 (0), then tick the candy card in Current. Yesterday's numbers are in Analysis; the China answer is in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
-<p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon test choice on the funnel card (Analysis).</p>
+<p><b>Now:</b> nothing needed this weekend. The answer on Unity's low income is in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
+<p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon choice (Marketing).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Done today (12 December):</b> test build 2026.12.12 (0) with candy effect 5 is in TestFlight since 11:40 am (it ran when the Mac was unlocked). Analysis of 11 December with the ten checks.</p>
+<p><b>Done today (12 December):</b> test build 2026.12.12 (0) with candy effect 5 is in TestFlight since 11:40 am; you ticked the effect Good. Analysis of 11 December. Analysis cleared; the full record is now kept in the project (Docs/analysis-log.md).</p>
 <p><b>In TestFlight 2026.12.12 (0):</b> candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread.</p>
-<p><b>Next:</b> cut the winter outfits you pick into sprites (original faces, happy poses, outline); watch how new players do on 2026.12.09 over the next days.</p>
+<p><b>Next:</b> no changes and no release this weekend. Weekend analysis: Saturday's numbers on Sunday about noon, Sunday's and the weekend summary on Monday about noon (Apple's numbers come a day late).</p>
 </div>
 </div>
 </div>
@@ -105,16 +105,25 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qachina1212">
-<p style="margin-top:0"><b>Why is there a new player from China? Is the game still in the China store?</b></p>
-<p><b>No, it is not in the China store.</b> Checked at Apple on 12 December: China mainland is off ("cannot sell"), as you set it on 18 November. The other 174 countries are on, with Hong Kong, Taiwan and Macau among them.</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>"China" in the player numbers is where the phone is,</b> read from its internet connection. Apple's store country comes from the Apple account. A person in China with an Apple account from another country (Hong Kong, Taiwan, the US) can download the game and shows as China in the game's numbers.</li>
-<li><b>People who downloaded before 18 November</b> keep the game and can open it again or download it again.</li>
-<li>Nothing to fix. These players get no ads (Unity Ads does not reach phones in China), so they bring no ad income either way.</li>
+<div class="card" id="qarev1212">
+<p style="margin-top:0"><b>Why is Unity's income so low three days in a row, even today?</b></p>
+<p><b>Nothing is broken. Almost nobody reached a point where an ad can show, and the ads that showed were in a country that pays very little.</b></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>Day (4 pm to 4 pm)</th><th class="n">Players</th><th class="n">Days finished</th><th class="n">Ads shown</th><th class="n">Income</th><th>Who</th></tr>
+<tr><td>10 December</td><td class="n">6</td><td class="n">26</td><td class="n">8</td><td class="n">$0.009</td><td>All 8 ads in Vietnam, about 0.1 cent each. 16 of the days were the German player, who gets no ads</td></tr>
+<tr><td>11 December</td><td class="n">5</td><td class="n">3</td><td class="n">1</td><td class="n">$0.002</td><td>Four new players left within two minutes; the German player again</td></tr>
+<tr><td>12 December, so far</td><td class="n">3</td><td class="n">2</td><td class="n">0</td><td class="n">$0</td><td>One new player (Germany) finished day 1; one from China finished day 2; one left in the tutorial</td></tr>
+<tr><td>4-9 December, a day on average</td><td class="n">7</td><td class="n">11</td><td class="n">4</td><td class="n">$0.04</td><td>Ads in Malaysia, the US and the Philippines (about 1 cent each)</td></tr>
+</table></div>
+<ul style="margin:6px 0 6px 18px;padding:0">
+<li><b>Few ad moments.</b> A between-days ad needs a player past day 3 who plays a second day in one sitting (your rules of 7 December). New players who leave on day 1 never get there. In these three days one player did: Vietnam.</li>
+<li><b>Where the ad shows decides the pay.</b> One ad in the US or Malaysia pays about 1 cent, in Vietnam 0.1 cent. A normal day's $0.04 is about four ads in the better countries.</li>
+<li><b>The two players who came back most cannot get ads:</b> Germany (Unity Ads does not start on that phone) and China (Unity Ads does not reach phones there).</li>
+<li><b>The ad system works on the new version:</b> it starts within three seconds, and Unity receives ad requests from every new player's country except China.</li>
 </ul>
+<p style="margin-bottom:4px">At 2 to 9 downloads a day, income swings between $0 and $0.09 from day to day. I watch it in the weekend analysis.</p>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.china1212.seen"> <span><strong>Seen</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.rev1212.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 </div>
@@ -123,19 +132,6 @@ img.zoomable{cursor:zoom-in}
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
 <p><b>TestFlight 2026.12.12 (0)</b>, uploaded 12 December 11:40 am: candy effect 5 and the six changes listed in MVP. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
-<div class="card" id="candyfx1211">
-<p style="margin-top:0"><b>Candy effect 5, built.</b> Shorter than the demo so play is never held up:</p>
-<div style="max-width:280px"><video src="candy1211/c7_final.mp4" poster="candy1211/c7_final.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video></div>
-<ul style="margin:8px 0 6px 18px;padding:0">
-<li>The customer gets the time back <b>at the tap</b>. The pictures come after and take about one second (candy flight a third of a second, a flower every tenth, smile and hop under a second).</li>
-<li>Nothing waits for it: you can serve, drag and tap during it. Two quick taps feed two customers; a tap with everyone full keeps the candy.</li>
-</ul>
-<p style="margin-bottom:4px"><b>In TestFlight 2026.12.12 (0)</b> since 12 December 11:40 am.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="cur.candyfx.good"> <span><strong>Good</strong></span></label></li>
-<li class="fb"><span class="fblab">Change something:</span><div class="fbrow"><textarea data-fb="cur.candyfx.change" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.candyfx.change">Submit</button></div><span class="fbsaved" data-fbsaved="cur.candyfx.change"></span></li>
-</ul>
-</div>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
@@ -347,97 +343,17 @@ draw();
 <p class="sub">Nothing here; ideas are kept in the project's to-do list.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
-<div class="card" id="an1211">
-<p style="margin-top:0"><b>Yesterday, 11 December: first full day of 2026.12.09.</b> <small>Apple's day: 10 December 4 pm to 11 December 4 pm Pacific, for Apple's numbers and for the players. Your own test and Apple's review are left out.</small></p>
-<p><b>In short:</b> a normal day at the store, a weak day in the game. 4 downloaded (a usual day: about 5), but only 1 of the 4 new players finished day 1, and nobody played longer than three minutes.</p>
-<p><b>11 December in real numbers:</b> 301 saw the game, 45 opened the page, 4 downloaded, 1 finished day 1, none finished day 2. <small>Per 1,000 who saw it: 150, 13, 3.3, 0.</small></p>
-<p style="margin:6px 0 2px"><small>Real numbers; in brackets per 1,000 who saw the game.</small></p>
-<div class="tw"><table style="font-size:14px">
-<tr><th></th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
-<tr><td>11 December</td><td class="n">301</td><td class="n">45 <small>(150)</small></td><td class="n">4 <small>(13)</small></td><td class="n">1 <small>(3.3)</small></td><td class="n">0 <small>(0)</small></td></tr>
-<tr><td>10 December</td><td class="n">363</td><td class="n">53 <small>(146)</small></td><td class="n">2 <small>(5.5)</small></td><td class="n">1 <small>(2.8)</small></td><td class="n">1 <small>(2.8)</small></td></tr>
-<tr><td>9 December</td><td class="n">293</td><td class="n">59 <small>(201)</small></td><td class="n">9 <small>(31)</small></td><td class="n">6 <small>(20)</small></td><td class="n">3 <small>(10)</small></td></tr>
-<tr><td>4-10 Dec, a day on average</td><td class="n">301</td><td class="n">57 <small>(189)</small></td><td class="n">4.7 <small>(16)</small></td><td class="n">3.1 <small>(10)</small></td><td class="n">1.6 <small>(5.2)</small></td></tr>
-<tr><td>4-10 Dec, seven days</td><td class="n">2,109</td><td class="n">399 <small>(189)</small></td><td class="n">33 <small>(16)</small></td><td class="n">22 <small>(10)</small></td><td class="n">11 <small>(5.2)</small></td></tr>
-</table></div>
-<p style="margin:6px 0 2px"><b>The five players</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>New (4), all on 2026.12.09:</b> Cambodia opened the game and left before the first tutorial step. China left at tutorial step 13 of 16, after 45 seconds. Saudi Arabia did the tutorial and day 1 (two stars) in two minutes, then left. New Zealand finished the tutorial in one minute and left before day 1.</li>
-<li><b>Came back (1):</b> Germany, the player who finished the whole game, still on 2026.11.24: replayed days 2 and 3 in three minutes, online this time.</li>
-<li><b>Is it the new version?</b> Nothing points to it. Apple shows no crash, and tutorial and day 1 log as before. Leaving before the end of day 1 is common on every version: 8 of 24 new players on 2026.11.24, 9 of 25 on 2026.11.30, 7 of 14 on 2026.12.07, 3 of 5 so far on 2026.12.09. Four players are too few to judge; I watch the next days.</li>
-<li><b>Ads:</b> the game logged none; Unity counted 1 ad (Saudi Arabia) and $0.002. A usual day: about 5 ads and $0.04.</li>
-</ul>
-<p style="margin:6px 0 2px"><b>Checks</b> <small>(all ten, on 4 to 12 December)</small></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>False alarm, fixed:</b> the check "closing the app on an ad" showed 4 cases on 2026.12.09. They were a counting error of mine: the new build changes its session number a few seconds after opening. Counted by app openings there is one restart (China, 12 December, before any day, no ad involved). The check is corrected.</li>
-<li><b>Germany, online and still no ad:</b> one ad chance on 11 December, no ad, and Unity got no ad request from Germany that day. So Unity Ads did not start on this device: an ad blocker or a filtered network is likely. The old build cannot say more.</li>
-<li><b>One ad Unity counted and the game did not</b> (Saudi Arabia): an ad that started and never ended. Most likely the coin video in the shop after day 1, ended by closing the app; it is that player's last sign. The store build does not log ad starts yet; the TestFlight build does.</li>
-<li><b>China gets no ads at all:</b> three players from China played this week, and Unity received no ad request from China. Unity Ads does not start there; nothing in the game to fix.</li>
-<li><b>One very old version:</b> a US player opened 26.11.13 for the first time on 12 December and left in the tutorial. That version has no update card.</li>
-<li><b>Clear:</b> no new offline play; day starts against day ends; no event refused ("adsStarted" arrives since 11 December 1:33 pm); new players match Apple's downloads (36 against 33 first-time and 3 redownloads, 4 to 10 December). The ad reasons are only in TestFlight builds, so no data there yet.</li>
-</ul>
-<p style="margin-bottom:0">One day with 4 downloads says little; the seven-day line is the better guide.</p>
-</div>
-<div class="card" id="anchk1211">
-<p style="margin-top:0"><b>The checks, first run: 27 November to 11 December.</b> <small>Versions 2026.11.24 and later; your phone and Apple's review left out of the player numbers.</small></p>
-<p><b>In short:</b> offline play explains most missing ads. A quarter of the ads Unity counted were closed by the player quitting the app, and the rule of 5 December ended that. Nothing points to an ad blocker.</p>
-<p style="margin:6px 0 2px"><b>Ad chances against ads shown</b> <small>(between-days ads)</small></p>
-<div class="tw"><table style="font-size:14px">
-<tr><th>Version</th><th class="n">Players</th><th class="n">Day starts</th><th class="n">Ad chances</th><th class="n">Offline</th><th class="n">Shown</th><th class="n">Coin and treat ads</th></tr>
-<tr><td>2026.11.24</td><td class="n">22</td><td class="n">122</td><td class="n">84</td><td class="n">38</td><td class="n">40</td><td class="n">0</td></tr>
-<tr><td>2026.11.30</td><td class="n">22</td><td class="n">86</td><td class="n">32</td><td class="n">0</td><td class="n">24</td><td class="n">5</td></tr>
-<tr><td>2026.12.07</td><td class="n">8</td><td class="n">13</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">7</td></tr>
-<tr><td>2026.12.09</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
-</table></div>
-<p style="margin:6px 0 2px"><b>What the checks flagged</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Two players with ad chances and no ads, both offline:</b> Germany 0ce198 (33 chances) and Germany 05bfca (6). See Q&amp;A.</li>
-<li><b>One online player missed 11 of 24 ads</b> (Vietnam 5062fd, 2026.11.30): on 2 December they restarted day 13 again and again within seconds, and the next ad was not loaded for about five minutes. Everyone else missed one at most: online, 65 of 79 ad chances showed an ad.</li>
-<li><b>Unity counted 109 ads, the game logged 83.</b> The other 26 are almost all ads the player got away from by closing the app: Unity counts an ad when it starts, the game logged it only when it ended. Example: US player, 5 December, opened the game four times, closed it inside 45 seconds each time; Unity shows four ads, the game none. This is the player who then pressed Play and lost five days. Fixed in the logging (next build).</li>
-<li><b>Closing the app on an ad</b> (a launch closed and reopened within 10 seconds): 18 of 29 players on 2026.11.24, 5 of 30 on 2026.11.30, <b>none of 16 on 2026.12.07</b>, none of 3 on 2026.12.09. Your rule "no ad on the first day after opening" stopped it.</li>
-<li><b>The price of that rule:</b> on 2026.12.07, 13 day starts gave 1 between-days ad chance; most ads there are now coin and treat ads (7 against 1).</li>
-<li><b>"adsStarted" was thrown away by Unity for three weeks</b> (never created on the dashboard). Created today.</li>
-<li><b>Clear:</b> old versions (the update card works; one offline player is behind), day starts against day ends, no other event refused.</li>
-</ul>
-<p style="margin:6px 0 2px"><b>Unity Ads' own numbers, 27 November to 11 December</b> <small>(includes your store-build tests: 5 ads)</small></p>
-<div class="tw"><table style="font-size:14px">
-<tr><th>Country</th><th class="n">Ad requests</th><th class="n">Ads shown</th><th class="n">Logged in the game</th><th class="n">Income</th><th class="n">Per 1,000 ads</th></tr>
-<tr><td>United States</td><td class="n">234</td><td class="n">25</td><td class="n">19</td><td class="n">$0.25</td><td class="n">$9.84</td></tr>
-<tr><td>Vietnam</td><td class="n">209</td><td class="n">49</td><td class="n">44</td><td class="n">$0.04</td><td class="n">$0.78</td></tr>
-<tr><td>Philippines</td><td class="n">62</td><td class="n">10</td><td class="n">7</td><td class="n">$0.04</td><td class="n">$4.40</td></tr>
-<tr><td>Malaysia</td><td class="n">53</td><td class="n">14</td><td class="n">10</td><td class="n">$0.16</td><td class="n">$11.50</td></tr>
-<tr><td>Other countries</td><td class="n">70</td><td class="n">11</td><td class="n">3</td><td class="n">$0.08</td><td class="n">$6.91</td></tr>
-<tr><td><b>All</b></td><td class="n">628</td><td class="n">109</td><td class="n">83</td><td class="n">$0.57</td><td class="n">$5.18</td></tr>
-</table></div>
-<p style="margin-bottom:0">Vietnam gave almost half the ads and 7 % of the income. The exact reason behind each missed ad (no fill, slow load, blocker) is not in the old builds; it comes with the next build.</p>
-</div>
-<div class="card" id="anfunnel">
-<p style="margin-top:0"><b>The funnel, counted from impressions.</b> <small>8 November to 7 December. Every analysis shows the real numbers and, to leave marketing out, the same per 1,000 people who see the game in the App Store.</small></p>
-<p><b>In these 30 days 13,032 saw the game:</b> 2,332 opened the page, 173 downloaded, 76 finished day 1, 40 finished day 2, about 16 reached day 6. Ads earned about $2.60. <small>Per 1,000 who saw it: 179, 13, 5.8, 3.1, 1.2, and about $0.20.</small></p>
-<p style="margin:6px 0 2px"><small>Real numbers; in brackets per 1,000 who saw the game.</small></p>
-<div class="tw"><table style="font-size:14px">
-<tr><th>Period</th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
-<tr><td>8-13 Nov: before the release run</td><td class="n">886</td><td class="n">118 <small>(133)</small></td><td class="n">13 <small>(15)</small></td><td class="n">3 <small>(3.4)</small></td><td class="n">2 <small>(2.3)</small></td></tr>
-<tr><td>14-25 Nov: six releases in 12 days</td><td class="n">9,135</td><td class="n">1,506 <small>(165)</small></td><td class="n">104 <small>(11)</small></td><td class="n">43 <small>(4.7)</small></td><td class="n">22 <small>(2.4)</small></td></tr>
-<tr><td>26 Nov-1 Dec: header on, old icon</td><td class="n">1,414</td><td class="n">366 <small>(259)</small></td><td class="n">33 <small>(23)</small></td><td class="n">18 <small>(13)</small></td><td class="n">10 <small>(7.1)</small></td></tr>
-<tr><td>2-7 Dec: new icon + header</td><td class="n">1,597</td><td class="n">342 <small>(214)</small></td><td class="n">23 <small>(14)</small></td><td class="n">12 <small>(7.5)</small></td><td class="n">6 <small>(3.8)</small></td></tr>
-</table></div>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>Best week:</b> header on with the old icon. Since the new icon, downloads per 1,000 fell from 23 to 14; likely real, not proven.</li>
-<li><b>Release days</b> bring many impressions but weaker ones (11 downloads per 1,000).</li>
-<li><b>Biggest loss inside the game:</b> of 173 who downloaded, only 40 finished day 2.</li>
-<li><b>New texts</b> (live 7 and 8 December): too early to read.</li>
-</ul>
+<p class="sub">Cleared 12 December. The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md; each new analysis is added there and its card shown here.</p>
+
+<h2 id="marketing"><span class="n">8</span>Marketing</h2>
+<div class="card" id="mkicon">
+<p style="margin-top:0"><b>Still open: the icon, and keeping players after day 1.</b> Downloads per 1,000 who saw the game fell from 23 to 14 after the new icon (26 November-1 December against 2-7 December); likely real, not proven. Of 173 who downloaded in 30 days, 76 finished day 1 and 40 finished day 2.</p>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="mk.funnel1208.icontest"> <span><strong>Test the icons</strong>: old against new, in the next release</span></label></li>
 <li><label><input type="checkbox" data-id="mk.funnel1208.oldicon"> <span><strong>Go back to the old icon</strong> without a test</span></label></li>
 <li><label><input type="checkbox" data-id="mk.funnel1208.day1"> <span><strong>Give me ideas</strong> for keeping players after day 1</span></label></li>
 </ul>
 </div>
-<p class="sub">Next update: once 2026.12.07 has been live for one to two weeks.</p>
-
-<h2 id="marketing"><span class="n">8</span>Marketing</h2>
-<p class="sub">Nothing here; the funnel summary is in Analysis.</p>
 
 
 <div id="lightbox"><img alt=""></div>
