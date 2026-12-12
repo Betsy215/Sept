@@ -90,15 +90,14 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> the ad logging answer (Q&amp;A, top) and what the new checks found (Analysis, top).</p>
-<p><b>Chapter 3:</b> new winter outfits for five customers, tick the good ones; cabin rooms in the blue room's colours, pick one. Room 10 in two blues is still there too.</p>
-<p><b>When you like:</b> the two update card options (Q&amp;A); room 7's cloths and the other Chapter 3 cards; the icon test choice on the funnel card (Analysis).</p>
+<p><b>Now:</b> TestFlight 2026.12.11 (0) with the six changes (Apple is processing it; ready in 5 to 20 minutes). Candy effect: pick in Q&amp;A. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
+<p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon test choice on the funnel card (Analysis).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Done today (11 December):</b> the game now logs why each ad chance passed without an ad, and every ad when it starts; Unity's dashboard takes the new events (tested from the editor); ten checks run with every analysis from now on and report what does not fit. First run is in Analysis. Earlier today: analysis of 10 December; the German player was offline (Q&amp;A).</p>
-<p><b>On main for the next build (six):</b> the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread. No build until you ask.</p>
-<p><b>Next:</b> the checks with every analysis; the funnel again in a week or two.</p>
+<p><b>Done today (11 December):</b> your ticks read: TestFlight build 2026.12.11 (0) made and uploaded 4:30 pm. Candy: what happens now and four ways to make it obvious (Q&amp;A). Winter: the Boy kept; three new sets where nobody shares a piece (Chapter 3). Earlier: ad logging and the ten analysis checks (first run in Analysis).</p>
+<p><b>In the TestFlight build:</b> the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread.</p>
+<p><b>Next:</b> build the candy effect you pick and show a clip; cut the winter outfits you pick into sprites (original faces, happy poses, outline).</p>
 </div>
 </div>
 </div>
@@ -106,67 +105,36 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qalog1211">
-<p style="margin-top:0"><b>Ad logging and the checks: done, in the next build.</b> <small>Your ask of 11 December: know the reason when there are plays and no ad income, and catch it without you asking.</small></p>
-<p><b>1. The game writes down every ad chance and what became of it.</b></p>
-<div class="tw"><table style="font-size:14px">
-<tr><th>What the game logs</th><th>Meaning</th></tr>
-<tr><td>shown</td><td>The ad came on screen. Logged when it starts, so it counts even if the player closes the app. Coin and treat ads too.</td></tr>
-<tr><td>early day, first day after opening, under 45 seconds, Remove Ads</td><td>No ad by our own rules.</td></tr>
-<tr><td>offline</td><td>The phone had no internet.</td></tr>
-<tr><td>ads not started</td><td>Unity Ads never started; with Unity's reason, for example "ad blocker detected".</td></tr>
-<tr><td>loading, load failed</td><td>No ad was ready; with Unity's reason, for example "no fill" (Unity had no ad for that country).</td></tr>
-<tr><td>show failed</td><td>An ad was ready and did not come up.</td></tr>
-</table></div>
-<p><b>2. Unity's dashboard takes the new events.</b> Tested from the editor: they arrive, all fields filled. "adsStarted", which Unity had been throwing away for three weeks, now counts for the live builds too.</p>
-<p><b>3. Ten checks run with every analysis.</b> What does not fit goes on the analysis card with its reason:</p>
+<div class="card" id="qacandy1211">
+<p style="margin-top:0"><b>Candy: what happens now, and how to make it obvious.</b></p>
+<p><b>Now, on a tap on the jar:</b></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li>players who reached ad days and saw few or no ads;</li>
-<li>why each ad chance passed; anything Unity Ads refused;</li>
-<li>ads in the game against Unity's own count and income, by day and country;</li>
-<li>offline players; old versions still played after the update card was due;</li>
-<li>events Unity threw away; downloads against new players; players closing the app on an ad.</li>
+<li>the jar pops a little (a fifth of a second) and shows one candy less; a chewing sound;</li>
+<li>the customer with the fewest flowers left gets all flowers back, but only <b>one</b> flower bounces, with six small sparks and a pop sound;</li>
+<li>nothing travels from the jar to the customer, and the customer's face does not change. With two or three customers you cannot tell who got it.</li>
 </ul>
-<p style="margin-bottom:4px"><b>4. First run:</b> in Analysis, top card. Old builds cannot give the exact reason; from the next build on they can.</p>
+<p><b>Four ways to change it</b> (they combine):</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>1 The candy flies.</b> A candy jumps out of the jar and arcs to the customer's mouth in about half a second; the flowers fill when it lands.</li>
+<li><b>2 The customer reacts.</b> Happy face and a small hop for a second; two or three hearts float up.</li>
+<li><b>3 Flowers bloom one by one.</b> Each flower pops back in turn, left to right, each with its sparks and a rising pop.</li>
+<li><b>4 A candy-coloured burst.</b> A ring of pink, yellow and mint sparkles around the customer.</li>
+</ul>
+<p style="margin-bottom:4px"><b>My pick: 1 + 2 + 3.</b> You see where the candy goes, who got it, and what it did. I show you a clip before it goes in a build.</p>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.log1211.seen"> <span><strong>Seen</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.log1211.build"> <span><strong>Make a TestFlight build</strong> with the six changes now</span></label></li>
-<li class="fb"><span class="fblab">What to change:</span><div class="fbrow"><textarea data-fb="qa.log1211.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="qa.log1211.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.log1211.words"></span></li>
-</ul>
-</div>
-<div class="card" id="qaoff1211">
-<p style="margin-top:0"><b>Correction: the game does have an update card</b> (since 2026.11.24, so this player has it). My earlier answer was wrong. It asks Apple at start and blocks the game with UPDATE when the store version has been out 36 hours. It shows nothing when the phone is offline, so offline play is never blocked.</p>
-<p><b>What really happened: the German player was almost certainly offline.</b> Every event from 9, 10 and 11 December reached Unity in one batch on 11 December at 12:37 UTC, so for 40 hours the game could not reach Unity. The device is an iPad Pro 11" (2018), and many of those are Wi-Fi only. The other possibility is a blocker that stopped Unity's servers and was switched off on 11 December. That is less likely: a blocker does not stop Apple, so the update card would have blocked the game on 10 December, and it didn't.</p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>No ads:</b> an ad needs the internet. So it was not an ad blocker.</li>
-<li><b>No update card:</b> offline, the game cannot ask Apple. When the phone came online (11 December, 12:32 UTC), 2026.12.09 had been out only 16 hours, under the 36-hour wait.</li>
-<li><b>The card does work:</b> one player on 2026.11.30 was on 2026.12.07 five hours after the card was due.</li>
-<li><b>Releasing every two days hides it:</b> each new version restarts the 36 hours, so the card was due only from 10 December 02:15 to 20:25 UTC.</li>
-</ul>
-<p><b>Telling offline and ad blockers apart:</b></p>
-<ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>How offline is measured:</b> each event carries two times, when it happened on the phone and when it reached Unity. Online, it arrives within 5 minutes; offline, the game keeps it and sends it later. Since 27 November, 152 of 193 finished days arrived within 5 minutes and 41 arrived more than 2 hours late. None fell in between, so the split is clean.</li>
-<li><b>Who played offline</b> (finished days since 27 November):
-<div class="tw"><table style="font-size:14px">
-<tr><th>Player</th><th>Country</th><th>Version</th><th class="n">Days</th><th class="n">Offline</th><th class="n">Longest delay</th><th>When</th></tr>
-<tr><td>0ce198</td><td>DE</td><td>2026.11.24</td><td class="n">36</td><td class="n">34</td><td class="n">40 h</td><td>9-11 Dec</td></tr>
-<tr><td>05bfca</td><td>DE</td><td>2026.11.24</td><td class="n">8</td><td class="n">6</td><td class="n">3.2 h</td><td>30 Nov</td></tr>
-<tr><td>e3fd4f</td><td>CN</td><td>2026.11.30</td><td class="n">3</td><td class="n">1</td><td class="n">5.6 h</td><td>8-10 Dec</td></tr>
-<tr><td>Other 43 players</td><td></td><td></td><td class="n">146</td><td class="n">0</td><td></td><td></td></tr>
-</table></div>
-So it is 3 players, and mostly this one. Short trips offline (under 2 hours) are not counted.</li>
-<li><b>Ad blockers and other failures:</b> the game now logs them with Unity's own reason (card above).</li>
-</ul>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="qa.off1211.seen"> <span><strong>Seen</strong></span></label></li>
-<li><label><input type="checkbox" data-id="qa.off1211.recheck"> <span><strong>Update card: ask Apple again</strong> when the phone comes back online (next build)</span></label></li>
-<li><label><input type="checkbox" data-id="qa.off1211.hours"> <span><strong>Update card: wait 12 hours</strong> after a release instead of 36 (next build)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211.pick"> <span><strong>Build 1 + 2 + 3</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211.1"> <span><strong>1</strong> candy flies</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211.2"> <span><strong>2</strong> customer reacts</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211.3"> <span><strong>3</strong> flowers one by one</span></label></li>
+<li><label><input type="checkbox" data-id="qa.candy1211.4"> <span><strong>4</strong> candy burst</span></label></li>
+<li class="fb"><span class="fblab">Something else:</span><div class="fbrow"><textarea data-fb="qa.candy1211.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="qa.candy1211.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.candy1211.words"></span></li>
 </ul>
 </div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
+<p><b>TestFlight 2026.12.11 (0)</b>, uploaded 11 December 4:30 pm: the six changes listed in MVP. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
@@ -211,12 +179,39 @@ So it is 3 players, and mostly this one. Short trips offline (under 2 hours) are
 <p><b>My picks:</b> 6 and 1. 6 joins both of your pictures (the blue with daisies, the pink gingham) and is as bright as chapters 1 and 2; 1 is the closest to your blue room. <b>To know:</b> the wall is taller here than in the game now (about half the room, not a third), and no shelf is placed for the flower pots, candy jar and hen yet. The room you pick gets repainted to the game's layout. You can also mix: a window from one, a rug from another.</p>
 <ul class="checks"><li><label><input type="checkbox" data-id="cur.c3insp.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.3"> <span><strong>3</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.4"> <span><strong>4</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.5"> <span><strong>5</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.6"> <span><strong>6</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.7"> <span><strong>7</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.8"> <span><strong>8</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.9"> <span><strong>9</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.10"> <span><strong>10</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3insp.more"> <span><strong>More rooms</strong> like the ones I ticked</span></label></li><li class="fb"><span class="fblab">What I like, what to mix or change:</span><div class="fbrow"><textarea data-fb="cur.c3insp.words" rows="2" placeholder="For example: window of 7, rug of 1, wall of 6"></textarea><button type="button" data-fbsend="cur.c3insp.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3insp.words"></span></li></ul>
 </div>
-<div class="card" id="win1210">
-<p style="margin-top:0"><b>New winter outfits: cuter, more modern.</b> <small>10 December, ChatGPT. Yoga and Businessman keep theirs (your words). These are the designs; once you pick, each sprite gets its original face and hair pixels back, every gap checked on a dark background, and the brown outline.</small></p>
-<figure class="big" style="margin:6px 0"><img src="win1210/wait.jpg" alt="Five customers waiting, in new winter outfits: Girl in a butter-yellow cropped puffer, plaid mini skirt and leg warmers; Boy in a green and cream fleece with headphones and beige cargo trousers; Kid in a pink teddy coat with mittens on a string and lilac boots; Grandma in a sage quilted coat over a mustard knit dress; Chef in a red quilted vest over his whites with a cream cable scarf" style="max-height:none;height:auto;width:100%"><figcaption>Waiting</figcaption></figure>
-<figure class="big" style="margin:6px 0"><img src="win1210/happy.jpg" alt="The same five in the same outfits, happy poses: Girl smiling, Boy with hands at his chest, Kid with arms open and one foot up, Grandma looking up smiling, Chef waving" style="max-height:none;height:auto;width:100%"><figcaption>Happy</figcaption></figure>
-<p><b>Seen:</b> the Boy's happy hands hold his headphones instead of a fist pose; I fix that in the sprite step.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1210.girl"> <span><strong>1 Girl</strong> good</span></label></li><li><label><input type="checkbox" data-id="cur.win1210.boy"> <span><strong>2 Boy</strong> good</span></label></li><li><label><input type="checkbox" data-id="cur.win1210.kid"> <span><strong>3 Kid</strong> good</span></label></li><li><label><input type="checkbox" data-id="cur.win1210.grandma"> <span><strong>4 Grandma</strong> good</span></label></li><li><label><input type="checkbox" data-id="cur.win1210.chef"> <span><strong>5 Chef</strong> good</span></label></li><li class="fb"><span class="fblab">Change some:</span><div class="fbrow"><textarea data-fb="cur.win1210.change" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.win1210.change">Submit</button></div><span class="fbsaved" data-fbsaved="cur.win1210.change"></span></li></ul>
+<div class="card" id="win1211">
+<p style="margin-top:0"><b>Winter outfits: three new styles each, nothing shared.</b> <small>11 December. The Boy keeps his (your words). In each set no two people share a coat, colour, scarf, shoes or bag, and nothing repeats what the Boy, the Yoga lady or the Businessman wear. 1 and 2 ChatGPT, 3 Gemini.</small></p>
+<figure style="margin:6px 0"><img src="win1211/boy.jpg" alt="The Boy's approved winter outfit, waiting and happy: green and cream fleece, headphones, beige cargo trousers, cream sneakers" style="max-height:260px"><figcaption>Boy: approved</figcaption></figure>
+<p style="margin:10px 0 4px"><b>Girl</b></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/girl_1.jpg" alt="Girl in an open cherry-red duffle coat, cream turtleneck, plaid skirt, black tights, black Mary Janes, canvas tote with cherries" style="max-height:none;width:100%"><figcaption>1 red duffle coat, cherry tote</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/girl_2.jpg" alt="Girl in a light denim jacket with a cream teddy collar, mustard striped sweater, wide brown corduroy trousers, checkerboard slip-ons, silver bag" style="max-height:none;width:100%"><figcaption>2 denim teddy jacket, corduroys</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/girl_3.jpg" alt="Girl in a pink varsity jacket with white sleeves over a grey hoodie, dark pleated skirt, white knee socks, black loafers, belt bag with a teddy" style="max-height:none;width:100%"><figcaption>3 pink varsity jacket, pleated skirt</figcaption></figure>
+</div>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1211.girl.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.girl.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.girl.3"> <span><strong>3</strong></span></label></li></ul>
+<p style="margin:10px 0 4px"><b>Kid</b></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/kid_1.jpg" alt="Kid in sky-blue dungarees with yellow stars over a rainbow sweater, yellow rubber boots, small brown bag" style="max-height:none;width:100%"><figcaption>1 star dungarees, yellow boots</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/kid_2.jpg" alt="Kid in a mustard toggle coat, red and white striped tights, red rubber boots, a fox backpack" style="max-height:none;width:100%"><figcaption>2 mustard toggle coat, fox backpack</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/kid_3.jpg" alt="Kid in a red snowflake sweater under a denim pinafore, green tights, sheepskin boots, rainbow pom-pom scarf" style="max-height:none;width:100%"><figcaption>3 snowflake sweater, rainbow scarf</figcaption></figure>
+</div>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1211.kid.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.kid.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.kid.3"> <span><strong>3</strong></span></label></li></ul>
+<p style="margin:10px 0 4px"><b>Grandma</b></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/grandma_1.jpg" alt="Grandma in a plum knitted cape over a rose floral dress, mustard gloves, burgundy boots, a wicker basket" style="max-height:none;width:100%"><figcaption>1 plum cape, floral dress, basket</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/grandma_2.jpg" alt="Grandma in a long teal coat with a grey fur collar, a silk kerchief, a flowered carpet bag, black boots" style="max-height:none;width:100%"><figcaption>2 teal coat, silk kerchief</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/grandma_3.jpg" alt="Grandma in a navy quilted vest over a Fair Isle cardigan, olive tweed skirt, green wellingtons, lilac gloves, a string bag with a baguette" style="max-height:none;width:100%"><figcaption>3 quilted vest, wellingtons</figcaption></figure>
+</div>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1211.grandma.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.grandma.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.grandma.3"> <span><strong>3</strong></span></label></li></ul>
+<p style="margin:10px 0 4px"><b>Chef</b></p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/chef_1.jpg" alt="Chef in whites with a green knitted snood, charcoal quilted apron, grey fingerless gloves, striped socks in black clogs" style="max-height:none;width:100%"><figcaption>1 green snood, quilted apron</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/chef_2.jpg" alt="Chef in whites with an open burgundy cardigan, a striped tea towel on his shoulder, houndstooth trousers, brown clogs" style="max-height:none;width:100%"><figcaption>2 burgundy cardigan, houndstooth</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 200px;max-width:100%"><img src="win1211/chef_3.jpg" alt="Chef in whites with a mustard knit vest, red polka-dot neckerchief, denim apron, black work boots" style="max-height:none;width:100%"><figcaption>3 mustard vest, dotted neckerchief</figcaption></figure>
+</div>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.win1211.chef.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.chef.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.win1211.chef.3"> <span><strong>3</strong></span></label></li></ul>
+<p><small>Mix freely; if two picks clash (the red and the mustard toggle coats), I change one. Happy poses, original faces and the outline come after your picks. ChatGPT's free pictures ran out after two sets; more tomorrow after 4:19 pm if none fits.</small></p>
+<ul class="checks"><li class="fb"><span class="fblab">What to change:</span><div class="fbrow"><textarea data-fb="cur.win1211.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.win1211.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.win1211.words"></span></li></ul>
 </div>
 <div class="card" id="win1204">
 <p style="margin-top:0"><b>All winter customers.</b> <small>4 December. Top: waiting for their order. Bottom: happy. Boy, Kid and Businessman happy are the 2 December redo; Chef and Yoga happy are still the first round. 4 December: Grandma's red bag removed (both); the Girl's eye, eyebrow, smile and red hair tie gaps filled with her original pixels; Kid's eye edge too. Not in the game yet.</small></p>
@@ -337,7 +332,7 @@ draw();
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
 <p><b>Live: 2026.12.09 (build 1)</b>, on the App Store since 10 December.</p>
-<p><b>Next build, on main:</b></p>
+<p><b>In TestFlight 2026.12.11 (0), not on the store yet:</b></p>
 <ol style="margin:4px 0 6px 20px;padding:0">
 <li>Ad logging: why each ad chance passed, every ad when it starts, Unity's reasons.</li>
 <li>The handle lesson always moves the handle.</li>
