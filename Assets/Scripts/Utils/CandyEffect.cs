@@ -9,20 +9,22 @@ using UnityEngine;
 public static class CandyEffect
 {
     public const int Fly = 1, React = 2, Bloom = 4, Burst = 8;
-    public static float FlySeconds = 0.5f, HappySeconds = 1.1f, HopHeight = 0.22f;
+    // Short on purpose (owner, 11 December 2026: "make sure its short enough so doesn't impact game play"): about a
+    // second in all, nothing waits for it, and the order's time is given at the tap, before any of it shows.
+    public static float FlySeconds = 0.35f, BloomStep = 0.1f, HappySeconds = 0.8f, HopHeight = 0.2f, HopSeconds = 0.4f;
 
     public static IEnumerator Run(CandyJar jar, OrderSystem orders, OrderSystem.ActiveOrder order, int parts)
     {
         var layer = jar.GetComponent<SpriteRenderer>().sortingLayerID;
+        // The time first, in the tap's own frame: play never waits for the pictures, and a second tap goes to the next
+        // customer in need. The flowers that were not whole keep their picture until the candy lands.
+        PatienceMeter.HoldFlowers(order, FlySeconds + 0.5f);
+        orders.GiveCandyTime(order);
         if ((parts & Fly) != 0) yield return FlyCandy(jar.transform.position + Vector3.up * 0.2f, order, layer);
-        if (!order.active)
-        {
-            // the customer left while the candy was in the air: the next one in need gets it, or it goes back in the jar
-            order = orders != null ? orders.LowestForCandy() : null;
-            if (order == null) { if (SessionManager.Instance != null) SessionManager.Instance.SetCandies(SessionManager.Instance.Candies + 1); if (jar != null) jar.Refresh(); yield break; }
-        }
-        orders.GiveCandyTo(order, (parts & Bloom) != 0);
         if (jar == null) yield break;
+        if (!order.active) yield break;   // served meanwhile: the order's flowers are gone with it, nothing left to show
+        if ((parts & Bloom) != 0) PatienceMeter.BloomOneByOne(order);
+        else { PatienceMeter.ReleaseFlowers(order); orders.CandyPop(); }
         if ((parts & Burst) != 0) jar.StartCoroutine(Sparks(Middle(order), layer));
         if ((parts & React) != 0 && order.customer != null) jar.StartCoroutine(Happy(jar, order, layer));
     }
@@ -87,7 +89,7 @@ public static class CandyEffect
         if (delay > 0f) yield return new WaitForSeconds(delay);
         var g = new GameObject("CandyHeart"); var sr = g.AddComponent<SpriteRenderer>();
         sr.sprite = HeartSprite(); sr.sortingLayerID = layer; sr.sortingOrder = 61;
-        var t = 0f; const float life = 0.95f;
+        var t = 0f; const float life = 0.8f;
         while (t < life)
         {
             t += Time.deltaTime; var k = t / life;
@@ -208,9 +210,10 @@ public class CandyHop : MonoBehaviour
             if (waiting) customer.SetSpriteState(false);   // served meanwhile: the customer's own happy face stays
             t = -1f; return;
         }
-        if (t < 0.5f)
+        if (t < CandyEffect.HopSeconds)
         {
-            added = Vector3.up * Mathf.Abs(Mathf.Sin(t / 0.25f * Mathf.PI)) * CandyEffect.HopHeight * (t < 0.25f ? 1f : 0.5f);   // two hops, the second smaller
+            var half = CandyEffect.HopSeconds * 0.5f;
+            added = Vector3.up * Mathf.Abs(Mathf.Sin(t / half * Mathf.PI)) * CandyEffect.HopHeight * (t < half ? 1f : 0.5f);   // two hops, the second smaller
             transform.position += added; wrote = transform.position;
         }
     }

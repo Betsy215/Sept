@@ -25,8 +25,14 @@ CLIPS = {   # scratch name: (report name, sounds (clip, at, pitch))
     "combo": ("c5_123",   [(chew, T0, 1)] + climb(T0 + 0.5)),
     "all":   ("c6_all",   [(chew, T0, 1)] + climb(T0 + 0.5)),
 }
+# the picked effect as built (5, shortened: fly 0.35 s, a flower every 0.1 s); `python candy_effect_videos.py final` makes only this one
+FINAL = {"final": ("c7_final", [(chew, T0, 1)] + [(POP, T0 + 0.35 + 0.1 * i, 1 + 0.18 * i) for i in range(3)])}
+import sys
+if len(sys.argv) > 1 and sys.argv[1] == "final": CLIPS = FINAL
 for name, (out, sounds) in CLIPS.items():
-    fr = sorted(glob.glob(f"{SP}/candyclips/{name}/f*.png")); d = f"{SP}/candyframes/{name}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+    fr = sorted(glob.glob(f"{SP}/candyclips/{name}/f*.png"));
+    first = int(os.path.basename(fr[0])[1:6]); sounds = [(snd, at - first / FPS, pitch) for snd, at, pitch in sounds]   # the recorder can miss its first frames
+    d = f"{SP}/candyframes/{name}"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     for i, f in enumerate(fr): Image.open(f).convert("RGB").crop((0, 240, 1320, 1800)).resize((528, 624), Image.LANCZOS).save(f"{d}/{i:03d}.png")
     audio = np.zeros(int(SR * (len(fr) / FPS + 0.6)), np.float32)
     for snd, at, pitch in sounds:
@@ -36,5 +42,5 @@ for name, (out, sounds) in CLIPS.items():
     mp4 = REPORT + out + ".mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", f"{d}/%03d.png", "-i", f"{d}/audio.wav", "-vf", "tpad=stop_mode=clone:stop_duration=0.6",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "25", "-preset", "slow", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", "-shortest", mp4], check=True)
-    Image.open(f"{d}/{34 if name in ('now', 'react', 'burst', 'bloom') else 42:03d}.png").save(REPORT + out + ".jpg", quality=82)
+    Image.open(f"{d}/{26 if name == 'final' else 34 if name in ('now', 'react', 'burst', 'bloom') else 42:03d}.png").save(REPORT + out + ".jpg", quality=82)
     print(out, len(fr), os.path.getsize(mp4) // 1024, "KB")

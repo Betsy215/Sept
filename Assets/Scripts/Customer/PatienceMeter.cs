@@ -115,11 +115,29 @@ public class PatienceMeter : MonoBehaviour
         if (order != null && meters.TryGetValue(order, out var m) && m != null) m.Refill();
     }
 
-    /// A candy (CandyEffect, 11 December 2026): the flowers come back one after another, left to right, each with its
-    /// bounce, its sparks and a pop that climbs. The order's time is already full when this is called.
+    float holdUntil;
+
+    /// A candy is on its way (CandyEffect, 11 December 2026). The order's time is given at the tap; the flowers that are
+    /// not whole keep their picture for at most `seconds`, until the candy lands (BloomOneByOne or ReleaseFlowers).
+    public static void HoldFlowers(OrderSystem.ActiveOrder order, float seconds)
+    {
+        if (order == null || !meters.TryGetValue(order, out var m) || m == null) return;
+        m.holdUntil = Time.time + seconds;
+        foreach (var f in m.flowers) if (f.shown < 0.98f) f.hold = true;
+    }
+
+    /// The held flowers come back one after another, left to right, each with its bounce, its sparks and a pop that climbs
     public static void BloomOneByOne(OrderSystem.ActiveOrder order)
     {
-        if (order != null && meters.TryGetValue(order, out var m) && m != null) m.StartCoroutine(m.Bloom());
+        if (order != null && meters.TryGetValue(order, out var m) && m != null) { m.holdUntil = Time.time + 1f; m.StartCoroutine(m.Bloom()); }
+    }
+
+    /// The held flowers come back together (the shipped look: one bounces)
+    public static void ReleaseFlowers(OrderSystem.ActiveOrder order)
+    {
+        if (order == null || !meters.TryGetValue(order, out var m) || m == null) return;
+        foreach (var f in m.flowers) f.hold = false;
+        m.Refill();
     }
 
     /// Where an order's flower row is (the candy's effects aim near it when there is no customer picture)
@@ -132,7 +150,6 @@ public class PatienceMeter : MonoBehaviour
 
     System.Collections.IEnumerator Bloom()
     {
-        foreach (var f in flowers) if (f.shown < 0.98f) f.hold = true;
         var step = 0;
         for (var i = 0; i < flowers.Length; i++)
         {
@@ -141,7 +158,7 @@ public class PatienceMeter : MonoBehaviour
             f.hold = false; f.shown = Mathf.Max(f.shown, 0.6f); f.bounce = 0.45f;
             StartCoroutine(Sparkle(f.root.position));
             CandyEffect.Pop(1f + 0.18f * step); step++;
-            yield return new WaitForSeconds(0.17f);
+            yield return new WaitForSeconds(CandyEffect.BloomStep);
         }
     }
 
@@ -287,6 +304,7 @@ public class PatienceMeter : MonoBehaviour
             var f = flowers[i];
             var target = Fill(order, i, flowers.Length);
             // the picture eases toward the real fill: a slow wilt, a quick fill-up
+            if (f.hold && Time.time > holdUntil) f.hold = false;   // never stuck: the picture catches up by itself
             if (!f.hold) f.shown = target > f.shown ? Mathf.MoveTowards(f.shown, target, Time.deltaTime * 3f) : Mathf.MoveTowards(f.shown, target, Time.deltaTime * 1.2f);
             var s = f.shown;
             if (s > 0.02f) { f.gone = false; f.fallStart = -1f; }

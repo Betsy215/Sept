@@ -74,8 +74,9 @@ public class CandyJar : MonoBehaviour, IPointerClickHandler
 
     /// What a fed candy shows (owner, 11 December 2026: "a more obvious effect once we feed customer a candy"), added up:
     /// 1 the candy flies to the customer, 2 the customer smiles and hops with hearts, 4 the flowers bloom one by one,
-    /// 8 a candy-coloured burst. 0 = as shipped (the jar pops, one flower bounces). See CandyEffect.
-    public static int Effect = 0;
+    /// 8 a candy-coloured burst. 0 = as shipped until 2026.12.09 (the jar pops, one flower bounces). See CandyEffect.
+    /// The owner's pick from the demo clips, 11 December 2026: "use 5" = 1 + 2 + 4.
+    public static int Effect = CandyEffect.Fly | CandyEffect.React | CandyEffect.Bloom;
 
     /// One candy to the customer lowest on patience: a whole flower of time back; nothing to give or no customer: a shake
     public bool Tap()

@@ -721,16 +721,15 @@ public class OrderSystem : MonoBehaviour
         return low != null && lowest < 0.999f ? low : null;
     }
 
-    /// The candy lands: all flowers back for this order; `oneByOne` lets the meter bloom them one after another
-    public bool GiveCandyTo(ActiveOrder o, bool oneByOne)
+    /// A candy's time, given at the tap (the pictures follow, see CandyEffect): the order's timer is full again
+    public bool GiveCandyTime(ActiveOrder o)
     {
         if (o == null || !o.active || o.displayTime <= 0f) return false;
-        var before = o.timer;
         o.timer = o.displayTime;
-        if (oneByOne) PatienceMeter.BloomOneByOne(o);
-        else { PatienceMeter.OnItemServed(o); if (o.timer > before + 0.01f) PlayFlowerPop(); }
         return true;
     }
+
+    public void CandyPop() { PlayFlowerPop(); }
 
     /// Chapter 2's gift handed to the customer who is waiting (TutorialDirector.FlowerGift, 21 November 2026): the open
     /// order gets a fourth flower as long as each of its three, full, and its meter grows by one.
