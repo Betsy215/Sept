@@ -55,6 +55,12 @@ A day that was already finished pays `ReplayPayFactor` 0.5 of its order money (`
   `customersServed++`. `ExpireOrder` (timer at 0): the points of what was served are still paid, no tip,
   `customersLost++` (and `customersLostPartly` when something was served).
 - Patience flowers: `Customer/PatienceMeter.cs`, `BaseFlowers` 3, `Chapter2Flowers` 4.
+- Candy (`Utils/CandyJar.cs`, a tap on the jar): the open order lowest on patience gets its full time back, in the
+  tap's own frame (`OrderSystem.LowestForCandy`, `GiveCandyTime`). What shows is `Utils/CandyEffect.cs`, parts added up
+  in `CandyJar.Effect`; since 11 December 2026 the owner's pick 1 + 2 + 4: a candy flies to the customer (0.35 s),
+  the flowers that were held (`PatienceMeter.HoldFlowers`) bloom one by one with a climbing pop (`BloomOneByOne`),
+  the customer wears the happy face and hops with three hearts (`CandyHop`, in LateUpdate because the Animator writes
+  the customer's position every frame). About a second, nothing waits for it. 0 = the old look (one flower bounces).
 
 ## Customers (`Customer/CustomerManager.cs`)
 

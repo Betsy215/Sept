@@ -29,11 +29,6 @@ left over in the code and the store. Done items are removed (git history and `Do
 
 ## Ideas, not started (owner's backlog)
 
-- **Candy effect, built and switched off** (11 December 2026; owner: "a more obvious effect once we feed customer a
-  candy"): `Utils/CandyEffect.cs`, switch `CandyJar.Effect` (0 = as shipped; add 1 the candy flies, 2 the customer
-  reacts, 4 flowers one by one, 8 candy burst). Demo clips on the report (`report_page/candy1211`, made by
-  `Docs/tools/candy_effect_videos.py`); the owner picks with ticks `qa.candy1211b.*`. Set the picked sum as the default,
-  nothing else. The hearts and sparkles are drawn in code.
 - **Update card, two ideas** (11 December 2026, shown on the report, not picked): ask Apple again when the phone comes back online (today `UpdateGate` asks once per launch, so a player who starts offline is never asked); wait 12 hours after a release instead of 36 (`HoursOnStore`; with a release every two days the card is rarely due).
 - [ ] Shop item: a clock on the table's back band that shows the day's time left (owner, 17 October 2026).
 - [ ] Roll cake (owner's spec of 15 November 2026: the oven bakes a roll, a tap cuts a slice, serve cut slices; memory
