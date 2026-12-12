@@ -54,6 +54,12 @@ ended, so no `adWatched`; e.g. 488062, US, 5 December: four launches closed insi
 `adsStarted` dropped for three weeks (no schema). Under the rules of 2026.12.07
 (ads from day 4, none on the first day after opening the app) 13 day starts gave 1 ad chance.
 
+Second run, 12 December 2026 (for 11 December): C10 flagged 2026.12.09 falsely, because the Unity 6 build changes the
+`sessionID` a few seconds after the launch; the query now counts by `gameStarted`. Unity Ads' report has no request
+from China in a week in which three Chinese players played: Unity Ads does not start there. The report's cards count
+"saw the game" and "opened the page" in Apple's **Unique Devices** metrics (Impressions (Unique Devices), Product
+Page Views (Unique Devices)), downloads in First-Time Downloads; also read Usage, Crashes after a new version.
+
 ## Unity Ads' numbers by day and country
 
 Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1` (same hook as the helper, test
