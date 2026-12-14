@@ -90,14 +90,14 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Now:</b> nothing needed this weekend. Why Unity shows 0 income is answered in Q&amp;A; Saturday's numbers are in Analysis. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
+<p><b>Now:</b> log in to App Store Connect in Chrome: it signed out, and Apple's store numbers for 13 December wait for it. The new analysis plan (Mondays and Thursdays) is in Q&amp;A; yesterday's numbers are in Analysis. Winter outfits: three new styles each for Girl, Kid, Grandma and Chef, in Chapter 3.</p>
 <p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths; the icon choice (Marketing).</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Done today (13 December):</b> analysis of 12 December, with the income answer. <b>12 December:</b> test build 2026.12.12 (0) with candy effect 5 in TestFlight; Analysis cleared, the record is kept in the project (Docs/analysis-log.md).</p>
+<p><b>Done today (14 December):</b> the analysis plan, set to run on its own every Monday and Thursday; analysis of 13 December and the last four days (players and ads; Apple's numbers after your login). <b>13 December:</b> analysis of 12 December, with the income answer.</p>
 <p><b>In TestFlight 2026.12.12 (0):</b> candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread.</p>
-<p><b>Next:</b> no changes and no release this weekend. Sunday's numbers and the weekend summary come on Monday about noon (Apple's numbers come a day late).</p>
+<p><b>Next:</b> I try App Store Connect again at about 12:40 pm and 4 pm today and add the store numbers. Next analysis: Thursday 17 December about noon (Monday to Wednesday).</p>
 </div>
 </div>
 </div>
@@ -105,6 +105,28 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qaplan1214">
+<p style="margin-top:0"><b>How does the analysis run from now on?</b></p>
+<p><b>Twice a week, on its own: Monday and Thursday about noon. Each report covers three or four days and compares them with the days before and with the week before.</b></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th>When</th><th>Covers</th></tr>
+<tr><td>Monday, about noon</td><td>Thursday to Sunday (4 days)</td></tr>
+<tr><td>Thursday, about noon</td><td>Monday to Wednesday (3 days)</td></tr>
+<tr><td>First Monday of a month</td><td>also the month against the month before</td></tr>
+</table></div>
+<ul style="margin:6px 0 6px 18px;padding:0">
+<li><b>What each report shows</b> (one card in Analysis, replacing the last): the period against the one before, and the last 7 days against the 7 before: saw the game, opened the page, downloaded, new players, finished day 1, came back the next day, ads, income. Real numbers and per 1,000. Then where new players stop by version, the ten checks, and at most three things worth doing.</li>
+<li><b>Why three or four days:</b> one day has 2 to 9 downloads. Three or four days have about 15 new players, a week about 35. The 7-day comparison always holds every weekday once.</li>
+<li><b>In between:</b> no daily analysis. A problem (ads stopped, events refused, crashes, players stuck on an old version) is caught by the checks at the next report, at most four days later. Ask any time for an extra one.</li>
+<li><b>After a release:</b> the first report with three full days of the new version compares it with the version before.</li>
+<li><b>What it needs:</b> this Claude session left open on the Mac, and Chrome signed in to App Store Connect and Unity. If one is signed out, Next says so and the store numbers wait for your login. The schedule lasts 30 days at a time; its last run renews it.</li>
+<li><b>Kept:</b> every report goes into the record (Docs/analysis-log.md).</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.plan1214.seen"> <span><strong>Seen</strong></span></label></li>
+<li class="fb"><span class="fblab">Change the plan:</span><div class="fbrow"><textarea data-fb="qa.plan1214.words" rows="2" placeholder="For example: once a week, other days, other numbers"></textarea><button type="button" data-fbsend="qa.plan1214.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.plan1214.words"></span></li>
+</ul>
+</div>
 <div class="card" id="qarev1213">
 <p style="margin-top:0"><b>Why does Unity show 0 income for 10 and 11 December?</b></p>
 <p><b>It is under one cent a day, which Unity shows as 0. Nothing is broken: on those days no player who can get ads played far enough to get them.</b></p>
@@ -345,45 +367,63 @@ draw();
 <p class="sub">Nothing here; ideas are kept in the project's to-do list.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
-<p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here.</p>
-<div class="card" id="an1212">
-<p style="margin-top:0"><b>Yesterday, 12 December (Saturday's first half).</b> <small>Apple's day: 11 December 4 pm to 12 December 4 pm Pacific, for Apple's numbers and for the players. Your own test and Apple's review are left out.</small></p>
-<p><b>In short:</b> a quiet day. Fewer people saw the game than on any day this month (184; a usual day: about 300), 2 downloaded, 3 played, no ad was shown.</p>
-<p><b>12 December in real numbers:</b> 184 saw the game, 36 opened the page, 2 downloaded, 1 finished day 1, none finished day 2. <small>Per 1,000 who saw it: 196, 11, 5.4, 0.</small></p>
+<p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every Monday and Thursday.</p>
+<div class="card" id="an1213">
+<p style="margin-top:0"><b>13 December, and the last four days (10 to 13 December).</b> <small>First report in the new rhythm. Apple's days run 4 pm to 4 pm Pacific. Your own test and Apple's review are left out.</small></p>
+<p><b>In short:</b> yesterday was the busiest day since 9 December and the best income day since 4 December: 7 played, 6 of them new, 4 finished day 1; 14 ads, $0.079, most of it from one US player. <b>Apple's store numbers for 13 December are missing: App Store Connect is signed out.</b></p>
 <p style="margin:6px 0 2px"><small>Real numbers; in brackets per 1,000 who saw the game.</small></p>
 <div class="tw"><table style="font-size:14px">
-<tr><th></th><th class="n">Saw the game</th><th class="n">Open the page</th><th class="n">Download</th><th class="n">Finish day 1</th><th class="n">Finish day 2</th></tr>
-<tr><td>12 December</td><td class="n">184</td><td class="n">36 <small>(196)</small></td><td class="n">2 <small>(11)</small></td><td class="n">1 <small>(5.4)</small></td><td class="n">0 <small>(0)</small></td></tr>
-<tr><td>11 December</td><td class="n">301</td><td class="n">45 <small>(150)</small></td><td class="n">4 <small>(13)</small></td><td class="n">1 <small>(3.3)</small></td><td class="n">0 <small>(0)</small></td></tr>
-<tr><td>10 December</td><td class="n">365</td><td class="n">53 <small>(145)</small></td><td class="n">2 <small>(5.5)</small></td><td class="n">1 <small>(2.7)</small></td><td class="n">1 <small>(2.7)</small></td></tr>
-<tr><td>6-12 Dec, a day on average</td><td class="n">306</td><td class="n">53 <small>(172)</small></td><td class="n">4.6 <small>(15)</small></td><td class="n">2.7 <small>(8.9)</small></td><td class="n">1.1 <small>(3.7)</small></td></tr>
-<tr><td>6-12 Dec, seven days</td><td class="n">2,142</td><td class="n">368 <small>(172)</small></td><td class="n">32 <small>(15)</small></td><td class="n">19 <small>(8.9)</small></td><td class="n">8 <small>(3.7)</small></td></tr>
+<tr><th></th><th class="n">Saw the game</th><th class="n">Opened the page</th><th class="n">Downloaded</th><th class="n">New players</th><th class="n">Finished day 1</th><th class="n">Ads shown</th><th class="n">Income</th></tr>
+<tr><td><b>13 December</b></td><td class="n" colspan="3">after your login</td><td class="n">6</td><td class="n">4</td><td class="n">14</td><td class="n">$0.079</td></tr>
+<tr><td>12 December</td><td class="n">184</td><td class="n">36 <small>(196)</small></td><td class="n">2 <small>(11)</small></td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td class="n">$0</td></tr>
+<tr><td>11 December</td><td class="n">301</td><td class="n">45 <small>(150)</small></td><td class="n">4 <small>(13)</small></td><td class="n">4</td><td class="n">1</td><td class="n">1</td><td class="n">$0.002</td></tr>
+<tr><td>10 December</td><td class="n">365</td><td class="n">53 <small>(145)</small></td><td class="n">2 <small>(5.5)</small></td><td class="n">1</td><td class="n">1</td><td class="n">8</td><td class="n">$0.009</td></tr>
+<tr><td><b>These four days</b></td><td class="n">850 <small>in three</small></td><td class="n">134 <small>(158)</small></td><td class="n">8 <small>(9.4)</small></td><td class="n">13</td><td class="n">7</td><td class="n">23</td><td class="n">$0.09</td></tr>
+<tr><td>The three days before <small>(7 to 9 December, with a release day)</small></td><td class="n">1,092</td><td class="n">182 <small>(167)</small></td><td class="n">20 <small>(18)</small></td><td class="n">23</td><td class="n">12</td><td class="n">9</td><td class="n">$0.12</td></tr>
 </table></div>
-<p style="margin:6px 0 2px"><b>The three players</b></p>
+<p style="margin:8px 0 2px"><b>The last seven days against the seven before</b> <small>(players and ads; the store side comes after the login)</small></p>
+<div class="tw"><table style="font-size:14px">
+<tr><th></th><th class="n">7 to 13 December</th><th class="n">30 November to 6 December</th></tr>
+<tr><td>New players</td><td class="n">36</td><td class="n">27</td></tr>
+<tr><td>Finished day 1</td><td class="n">19 <small>(53 %)</small></td><td class="n">15 <small>(56 %)</small></td></tr>
+<tr><td>Finished day 2</td><td class="n">10</td><td class="n">7</td></tr>
+<tr><td>Finished day 3</td><td class="n">5</td><td class="n">3</td></tr>
+<tr><td>Reached day 4</td><td class="n">1</td><td class="n">3</td></tr>
+<tr><td>Came back the next day</td><td class="n">4</td><td class="n">4</td></tr>
+<tr><td>Ads shown</td><td class="n">32</td><td class="n">50</td></tr>
+<tr><td>Income</td><td class="n">$0.20</td><td class="n">$0.31</td></tr>
+</table></div>
+<p style="margin:8px 0 2px"><b>Yesterday's seven players</b></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>New (2):</b> Germany, on 2026.12.09: tutorial, day 1 with three stars, left in the middle of day 2 after three minutes. United States, on the four-week-old 26.11.13: left at tutorial step 3.</li>
-<li><b>Came back (1):</b> China, now on 2026.12.09: finished day 2 in five minutes.</li>
-<li><b>Ads:</b> none shown, $0. Unity got 6 ad requests (Germany 4, US 2). Nobody was on day 4 or later, and nobody chose a coin video. The income answer is in Q&amp;A.</li>
-<li><b>Today so far</b> (since 4 pm Saturday): 4 new players, three from Indonesia and one from China; 3 finished day 1, 2 day 2, 1 day 3; 6 ads, $0.005.</li>
+<li><b>United States, new:</b> tutorial and days 1 to 3 in two sittings. Started day 2 five times and day 3 twice; every restart or replay brought the ad between days. 7 ads (5 between days, 2 chosen), $0.062.</li>
+<li><b>Indonesia, 3 new:</b> one finished days 1 to 3, with two chosen ads and a buy. One finished days 1 and 2, with one chosen ad and a buy, and came back today. One left at tutorial step 9. Unity counts 6 ads there, $0.005.</li>
+<li><b>China, new:</b> finished day 1, came back today for day 2. No ads (known).</li>
+<li><b>United States, new:</b> left at tutorial step 7.</li>
+<li><b>United Kingdom:</b> opened the game for a minute. Unity counts one ad there, $0.012.</li>
+<li><b>Today so far</b> (since 4 pm Sunday): 4 players. New: Philippines finished day 1, Vietnam left at tutorial step 4. Back: China, Indonesia.</li>
 </ul>
-<p style="margin:6px 0 2px"><b>Is the new version losing players?</b> No sign of it, with nine players so far.</p>
+<p style="margin:6px 0 2px"><b>Where new players stop, by version</b></p>
 <div class="tw"><table style="font-size:14px">
 <tr><th>Version</th><th class="n">New players</th><th class="n">Left before day 1 ended</th><th class="n">Finished day 1</th><th class="n">Finished day 2</th><th class="n">Finished day 3</th><th class="n">Reached day 4</th></tr>
 <tr><td>2026.11.24</td><td class="n">24</td><td class="n">8</td><td class="n">16 <small>(67 %)</small></td><td class="n">7</td><td class="n">4</td><td class="n">4</td></tr>
-<tr><td>2026.11.30</td><td class="n">25</td><td class="n">9</td><td class="n">16 <small>(64 %)</small></td><td class="n">8</td><td class="n">5</td><td class="n">3</td></tr>
+<tr><td>2026.11.30</td><td class="n">25</td><td class="n">9</td><td class="n">16 <small>(64 %)</small></td><td class="n">8</td><td class="n">5</td><td class="n">4</td></tr>
 <tr><td>2026.12.07</td><td class="n">14</td><td class="n">7</td><td class="n">7 <small>(50 %)</small></td><td class="n">4</td><td class="n">1</td><td class="n">0</td></tr>
-<tr><td>2026.12.09 <small>(three days)</small></td><td class="n">9</td><td class="n">4</td><td class="n">5 <small>(56 %)</small></td><td class="n">2</td><td class="n">1</td><td class="n">0</td></tr>
+<tr><td>2026.12.09 <small>(four days)</small></td><td class="n">13</td><td class="n">6</td><td class="n">7 <small>(54 %)</small></td><td class="n">4</td><td class="n">2</td><td class="n">0</td></tr>
 </table></div>
-<p style="margin:6px 0 2px"><b>Checks</b> <small>(all ten, on 5 to 13 December)</small></p>
+<p style="margin:6px 0 2px"><b>Checks</b> <small>(all ten, on 6 to 14 December)</small></p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li><b>New: no new player of the last two versions has reached an ad between days.</b> 23 new players since 8 December, none on day 4 yet. This is why income is so low (Q&amp;A).</li>
-<li><b>Few come back:</b> 2 of 23 new players (8 to 12 December) opened the game again the next day; before that 4 of 24 (2 to 7 December) and 3 of 23 (27 November to 1 December).</li>
-<li><b>China gets no ads</b> (known): two more players from China, no ad start, no ad request.</li>
-<li><b>To check tomorrow:</b> today Unity counts 6 ads in Indonesia and the game logged 3 ended. The other 3 are most likely videos closed early; the day is not over.</li>
-<li><b>Clear:</b> no crash at Apple; no offline play; nobody online on an old version past the update card's 36 hours; day starts against day ends; no event refused; new players match downloads (36 against 32, 6 to 12 December); one quick restart (China, known, no ad). The ad reasons are only in TestFlight builds.</li>
+<li><b>New: a replayed day brings ads before day 4.</b> The US player's five ads between days were the first on 2026.12.09, and all five chances were shown. One evening gave $0.062; the three days before gave $0.011 together.</li>
+<li><b>Unity counts 4 ads the game did not log</b> (Indonesia 3, United Kingdom 1; United States 7 against 7). They started and were closed before the end; the store version logs only an ad's end. The test build's logging would show each one.</li>
+<li><b>Still nobody on day 4:</b> 27 new players on the two newest versions, 3 finished day 3, none started day 4.</li>
+<li><b>Clear:</b> no offline play; only 2026.12.09 has been played since 12 December; day starts against day ends; no event refused; ads started at the first try on all 10 phones outside China; two quick reopens, no ad involved. Crashes, and downloads against new players: after the login.</li>
+</ul>
+<p style="margin:6px 0 2px"><b>Worth doing</b></p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li><b>The loss after day 1 stays the main point:</b> it is what keeps both players and income low. Ideas for it wait on your tick in Marketing.</li>
+<li><b>The ad logging is only in the test build 2026.12.12.</b> On the store it would explain every ad chance that passes without an ad. It goes there only on your yes.</li>
 </ul>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="an.1212.seen"> <span><strong>Seen</strong></span></label></li>
+<li><label><input type="checkbox" data-id="an.1213.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 

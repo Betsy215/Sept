@@ -99,7 +99,7 @@ the October notes moved to `Docs/history/`.
 | `CLAUDE.md` | Always loaded. Coding rules and the offline compile command |
 | `Docs/ios-testing-and-release.md` | **The release guide**: test builds, TestFlight, store releases, store assets, upload errors |
 | `Docs/tools/report_page/README.md` | **The report guide**: the page's source, sections, ticks and the update recipe |
-| `Docs/analysis.md` | **The analysis routine**: sources, the ten checks that run with every analysis (plays without ads, ads without income, old versions, dropped events), the Unity Ads recipe; queries in `Docs/tools/analysis/` |
+| `Docs/analysis.md` | **The analysis routine**: sources, the ten checks that run with every analysis (plays without ads, ads without income, old versions, dropped events), the Unity Ads recipe; **the schedule** (owner, 14 December 2026: a report every Monday and Thursday about noon, run by a recurring job in the Claude session; a new session re-creates the job if `CronList` does not show it); queries in `Docs/tools/analysis/` (`checks.sql`, `period.sql`) |
 | `Docs/analysis-log.md` | **The analysis record** (owner, 12 December 2026): definitions, what changed when, the tables kept up after every analysis (store funnel, day by day, drop-off by version, ads), numbered findings with status, open questions, decisions. Add to it after every analysis; cleared report cards go to `Docs/history/` |
 | `Docs/art-style.md` | **The art style guide**: the game's looks and how new art is made and briefed |
 | `Docs/architecture.md` | Before touching gameplay code: scenes and flow, objects that outlive a scene, which script does what, where to change things (verified 26 November 2026) |

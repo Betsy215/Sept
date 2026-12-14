@@ -68,6 +68,39 @@ Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1`
 `{metrics:['requests/network','impressions/network','revenue/network'], groupBy:['day','country'], start, end, strictTimeRange:true}`.
 The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) and the three metrics.
 
+## The schedule
+
+Since 14 December 2026 the analysis is no longer made every day (owner: "in stead of doing analysis everyday, let's
+do it maybe every few days to see a more meaningful result ... do it automatically and report it to me recurringly").
+
+| When (Pacific) | Covers (UTC days) |
+| --- | --- |
+| Monday, about noon | Thursday to Sunday (4 days) |
+| Thursday, about noon | Monday to Wednesday (3 days) |
+| First Monday of a month | also the month against the month before |
+
+- **How it runs:** a recurring job in the Claude session (`CronCreate`, cron `7 12 * * 1,4`; its prompt names this
+  section). Such jobs live only in the open session and end after 30 days: the last run creates the job again, and
+  **every new session checks `CronList` and creates it again if it is missing**, then makes up a missed report.
+- **It needs** Chrome signed in to App Store Connect and Unity. Signed out: write that on the report's Next (the
+  owner logs in; never type a password), report what Unity gives, and add Apple's numbers when the login is back.
+- **Each report is ONE card** in the report's Analysis section, replacing the last, and an entry in the record:
+  1. One line: better, the same or worse than the period before, and why.
+  2. The days of the period, the period's total, and the period before: saw the game, opened the page, downloaded,
+     new players, finished day 1, ads shown, income (real numbers and per 1,000).
+  3. The last 7 days against the 7 before (every weekday once on each side), with reached day 4 and came back the
+     next day.
+  4. Where new players stop, by version (table 3.4 of the record).
+  5. The ten checks: flags with their reason; one line for what is clear.
+  6. "Worth doing": at most three points. No game change without the owner's tick or ask.
+- **Queries:** `Docs/tools/analysis/period.sql` (P1 per day, P2 cohorts by first day, P3 by version, P4 players on
+  day 4 or later, P5 every player of every day, P6 ad events one by one), built with
+  `python3 Docs/tools/analysis/build_checks.py period.sql <first day> [P1 ...]`; the checks as before.
+- **Between reports:** nothing, unless the owner asks. A release gets its before and after in the first report
+  that has three full days of the new version.
+- The SQL Data Explorer's editor is empty on opening: type `select 1` and click Run once so the helper can copy the
+  request; leaving the page then needs `force` (the "unsaved changes" dialog is about that query).
+
 ## The record
 
 After every analysis, in the same turn, add it to `Docs/analysis-log.md` (owner, 12 December 2026: "keep a well
@@ -76,6 +109,7 @@ rows in its tables, and findings and open questions added, updated or closed. Th
 
 ## The card
 
+- A scheduled report follows "The schedule" above; the points below hold for it and for a single day asked for in between.
 - Lead with one line: is the day normal, and against what (a usual day = the last full week's average).
 - The funnel table: impressions, page views, downloads, new players, day 1 finished; real numbers and per 1,000.
 - A **Checks** line: "all ten clear", or one bullet per flag with the reason and what is being done.
