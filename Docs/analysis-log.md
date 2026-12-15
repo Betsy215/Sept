@@ -258,7 +258,7 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   (Thursday to Sunday) and Thursday (Monday to Wednesday) about noon; plan card `qaplan1214` in the report's Q&A
   with a box for changes. The owner then asked for yesterday's day as well.
 - **Store: Apple's numbers for 13 December are missing.** App Store Connect was signed out in Chrome at 9:40 am
-  Pacific; the owner is asked on Next to log in. To add: the 13 Dec row of 3.2, the row 7-13 Dec of 3.1, crashes,
+  Pacific; the owner is asked on Next to log in. Second try at 4:05 pm Pacific: still the login page. To add: the 13 Dec row of 3.2, the row 7-13 Dec of 3.1, crashes,
   check C9. 10-12 December: 850 saw the game, 134 opened the page (158 per 1,000), 8 downloaded (9.4).
 - **13 December, game:** 7 players, 6 new, 4 finished day 1. US 444ae2: tutorial, days 1 to 3, day 2 started five
   times and day 3 twice, 7 ads (F20). Indonesia d14f20 (days 1 to 3, two chosen ads, a buy), 857d13 (days 1 and 2,
