@@ -4,7 +4,8 @@ using UnityEditor.Callbacks;
 using UnityEditor.iOS.Xcode;
 
 /// <summary>
-/// Runs after every iOS export and patches the generated Info.plist.
+/// Runs after every iOS export: patches the generated Info.plist and the Xcode project,
+/// and adds the second app icon (AddAlternateIcon).
 /// Without NSUserTrackingUsageDescription, iOS silently skips the App Tracking
 /// Transparency prompt that AdsInitializer requests, and Unity Ads gets no tracking consent.
 /// </summary>
