@@ -118,6 +118,7 @@ pass once.)
 - [ ] Build `VALID`, owner tested it on TestFlight
 - [ ] Owner's yes for the release, their What's New words in `asc_release.py`
 - [ ] `create`, `build <n>`, (`auto`), `submit`; status watched; MANUAL section 1 and the report updated
+- [ ] First release with the second icon (see 5): after it is live, set up the product page test in App Store Connect
 
 ## 4. Background
 
@@ -135,3 +136,26 @@ pass once.)
   signing on all targets; "bundle version must be higher" = bump the build; Missing Compliance = the post-build key.
 - `Docs/tools/asc_fill.py` (texts, build, screenshots, preview, duo, status) is the older version filler; ids at the top.
 - `Docs/tools/preview_cut.py` composes preview videos (frames from `Assets/Editor/PreviewRecorder.cs`).
+
+## 5. Second icon and Apple's product page test (owner's decision, 16 December 2026)
+
+The owner wants both icons in the next release and Apple's product page test between them: the live icon (cookie truck
+on red gingham, Player Settings, `Assets/Images/icon.png`) and the banked one (cookie truck on a sky with clouds,
+`IOSAltIcons/AppIconSky.png`, from `Store/icon_2026-11-29/gemini/k6b.png`; 1024 x 1024, no alpha).
+
+- `IOSPostBuild.AddAlternateIcon` copies the picture into the export as `Images.xcassets/AppIconSky.appiconset` and sets
+  `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` and `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconSky`
+  on the Unity-iPhone target. Checked on 16 December 2026 with `xcrun actool` on a copy of the 2026.12.12 (0) catalog:
+  the partial Info.plist lists `AppIconSky` under `CFBundleAlternateIcons` for iPhone and iPad. Not yet checked in a
+  real archive: after the next export, look for `CFBundleAlternateIcons` in the archived app's Info.plist.
+- The game never switches its own icon (no `setAlternateIconName`); the second icon is only there for the store test.
+- Apple's rules (developer.apple.com, read 16 December 2026): the test icon must be in the binary that is live on the
+  store; one test at a time, up to three treatments, up to 90 days; you set the share of visitors who see a treatment;
+  treatments with new screenshots or previews go through App Review without a new version; results in App Analytics
+  (impressions, conversion rate, improvement, confidence), Apple asks for 90 % confidence before deciding. Apple does
+  NOT switch anything on its own. Applying a treatment copies only its screenshots and previews to the store page;
+  a winning ICON becomes the store icon only when the next app version ships it as the default icon.
+- So after the test: if the sky icon wins, run `Store/icon_2026-11-29/install_icon.py` with it for the next release
+  and keep the gingham one as the alternate (swap the file in `IOSAltIcons/`, rename the set if wanted).
+- Setting up the test is a change on the store page: it needs the owner's yes at that time, like every store change.
+

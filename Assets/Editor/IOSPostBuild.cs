@@ -39,8 +39,34 @@ public static class IOSPostBuild
         proj.ReadFromFile(pbxPath);
         foreach (var guid in new[] { proj.GetUnityFrameworkTargetGuid(), proj.GetUnityMainTargetGuid() })
             proj.SetBuildProperty(guid, "ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES", "NO");
+        AddAlternateIcon(proj, pathToBuiltProject);
         proj.WriteToFile(pbxPath);
         UnityEngine.Debug.Log("[IOSPostBuild] Set ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO on UnityFramework and Unity-iPhone");
+    }
+
+    // A second app icon inside the build (owner, 16 December 2026), for App Store Connect's product page test:
+    // Apple can only test an icon that is already in the published binary's asset catalog. The default icon stays
+    // the one from Player Settings; the game never switches icons itself. Source: IOSAltIcons/AppIconSky.png in the
+    // project root (1024 x 1024, no alpha). Xcode makes every size from the single 1024 picture.
+    private const string AltIconName = "AppIconSky";
+
+    private static void AddAlternateIcon(PBXProject proj, string pathToBuiltProject)
+    {
+        var src = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "..", "IOSAltIcons", AltIconName + ".png"));
+        if (!System.IO.File.Exists(src))
+        {
+            UnityEngine.Debug.LogWarning("[IOSPostBuild] No alternate icon at " + src + ": the build has one icon only");
+            return;
+        }
+        var set = System.IO.Path.Combine(pathToBuiltProject, "Unity-iPhone", "Images.xcassets", AltIconName + ".appiconset");
+        System.IO.Directory.CreateDirectory(set);
+        System.IO.File.Copy(src, System.IO.Path.Combine(set, AltIconName + ".png"), true);
+        System.IO.File.WriteAllText(System.IO.Path.Combine(set, "Contents.json"),
+            "{\"images\":[{\"filename\":\"" + AltIconName + ".png\",\"idiom\":\"universal\",\"platform\":\"ios\",\"size\":\"1024x1024\"}],\"info\":{\"author\":\"xcode\",\"version\":1}}");
+        var main = proj.GetUnityMainTargetGuid();
+        proj.SetBuildProperty(main, "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS", "YES");
+        proj.SetBuildProperty(main, "ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES", AltIconName);
+        UnityEngine.Debug.Log("[IOSPostBuild] Added the alternate app icon " + AltIconName + " to Images.xcassets");
     }
 }
 #endif
