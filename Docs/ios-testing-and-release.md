@@ -141,7 +141,8 @@ pass once.)
 
 The owner wants both icons in the next release and Apple's product page test between them: the live icon (cookie truck
 on red gingham, Player Settings, `Assets/Images/icon.png`) and the banked one (cookie truck on a sky with clouds,
-`IOSAltIcons/AppIconSky.png`, from `Store/icon_2026-11-29/gemini/k6b.png`; 1024 x 1024, no alpha).
+`IOSAltIcons/AppIconSky.png`, from `Store/icon_2026-11-29/gemini/k6b.png` plus the two counter apples of the live icon,
+owner's ask of 16 December, `Store/icon_2026-11-29/sky_apples.py`; 1024 x 1024, no alpha).
 
 - `IOSPostBuild.AddAlternateIcon` copies the picture into the export as `Images.xcassets/AppIconSky.appiconset` and sets
   `ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES` and `ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconSky`
