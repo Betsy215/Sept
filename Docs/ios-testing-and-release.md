@@ -159,4 +159,9 @@ owner's ask of 16 December, `Store/icon_2026-11-29/sky_apples.py`; 1024 x 1024, 
 - So after the test: if the sky icon wins, run `Store/icon_2026-11-29/install_icon.py` with it for the next release
   and keep the gingham one as the alternate (swap the file in `IOSAltIcons/`, rename the set if wanted).
 - Setting up the test is a change on the store page: it needs the owner's yes at that time, like every store change.
-
+- 16 December 2026, the owner widened the test: a second treatment with the old red strip pictures, found complete:
+  `Store/screenshots/final_r33` (seven iPhone, seven iPad; on the store 23 to 30 November) and
+  `Store/video/FoodTruckCafe_preview_r31.mp4` (886 x 1920, 28.8 s). Proposed: A as now (gingham icon, `final_r35`,
+  preview r36), B sky icon only, C red strip screenshots and video only. Icon, screenshots and video all changed with
+  2026.11.30 (live 2 December), so the fall from 23 to 14 downloads per 1,000 cannot be pinned on the icon alone.
+  The owner's choice (one test after the release, or the pictures test first) is on the report: `qa.test1216.*`.
