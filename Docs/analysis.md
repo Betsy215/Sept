@@ -62,6 +62,12 @@ Page Views (Unique Devices)), downloads in First-Time Downloads; also read Usage
 
 ## Unity Ads' numbers by day and country
 
+**Since December 2026 the dashboard is "Monetization" (`/monetization-v2/reporting/performance`) and the recipe below
+no longer fires.** Read the table view (Last 7 days, Daily) with `get_page_text`; for countries tick Country under
+Dimensions, expand a day's row, then untick Country again (the view is saved). Apple: the App Store Connect tab can
+POST `/analytics/api/v1/data/timeseries` itself (see the record, entry of 17 December 2026).
+
+
 Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1` (same hook as the helper, test
 `/stats\/v1/`), tick a metric off and on so the page sends its request, then re-POST the captured **metrics** request
 (the one whose body has `metrics`, never the `report-configs` one, which saves the owner's report settings) with
