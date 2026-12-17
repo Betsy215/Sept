@@ -52,7 +52,10 @@ public static class Chapter
     /// winter chapters, chapter 3 (c chapter) is a winter chapter"). PreviewWinter puts them on anywhere, for editor captures.
     public static readonly int[] WinterChapters = { 3 };
     public static bool PreviewWinter;
-    public static bool IsWinter(int chapter) => PreviewWinter || System.Array.IndexOf(WinterChapters, chapter) >= 0;
+    /// The holiday season (owner, 17 December 2026: "wrap up the winter customer sprites, apply ... ship it"): in December
+    /// and January chapter 1 wears the winter outfits too (device date); chapter 2 keeps the beach outfits.
+    public static bool HolidaySeason { get { var m = System.DateTime.Now.Month; return m == 12 || m == 1; } }
+    public static bool IsWinter(int chapter) => PreviewWinter || System.Array.IndexOf(WinterChapters, chapter) >= 0 || (chapter == 1 && HolidaySeason);
 
     /// Chapter art from Resources/Chapter{n}/name, or null in chapter 1 (keep the scene's own art).
     public static T Art<T>(int chapter, string name) where T : Object
