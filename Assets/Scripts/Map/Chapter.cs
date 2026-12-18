@@ -23,8 +23,10 @@ public static class Chapter
     private static readonly int[] LevelSlot = { 0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
     public static int LevelSlotOf(int dayIndex) => LevelSlot[Mathf.Clamp(dayIndex, 0, LevelSlot.Length - 1)];
     /// The share of an order's money a chapter pays (owner, 18 December 2026: "let's make chapter 2 earns less then":
-    /// its days are longer and busier, and paid about twice what is left to buy). Set from the robot play test.
-    public static readonly float[] PayFactors = { 1f, 0.55f };
+    /// its days are longer and busier, and paid about twice what is left to buy). Set from the robot play test of
+    /// 18 December (slower player): at 0.55 a chapter 2 day still paid more than a chapter 1 day ($ 691 against $ 575)
+    /// and the whole shop was bought by chapter 2's day 7 with $ 2,887 over; 0.40 gives about $ 500 a day.
+    public static readonly float[] PayFactors = { 1f, 0.40f };
     public static float PayFactor(int chapter) => PayFactors[Mathf.Clamp(chapter - 1, 0, PayFactors.Length - 1)];
     public static int Count = 2;                   // chapter 2 is on since 18 October 2026 (the owner: release with chapter 2); a field so a recipe can still flip it
 
