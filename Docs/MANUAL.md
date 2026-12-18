@@ -17,6 +17,17 @@ the October notes moved to `Docs/history/`.
 
 ## 1. State of the project
 
+**THIS BRANCH (`worktree-recipe-flow`, 18 December 2026) differs from the live game. Not merged, in no build.** Until
+it is merged, sections 6 and the systems docs describe `main`; what this branch changes is written in three places:
+
+- `Docs/recipe-flow-plan.md`: recipes unlock by day with a recipe card (no recipe cards in the shop), both chapters
+  7 + 3 days (`Chapter.DaysPerChapter = {10, 10}`, old saves migrated once by `SessionManager.MigrateToRecipeFlow`),
+  Bread/Coffee/Apple chapter 1 only, menu book look-only, chapter 2 pays 40 % (`Chapter.PayFactors`), and the
+  **game map** (`MapScreen` region "the game map": chapters as places, chapter 2 opens with 10 stars). Day indexes
+  change meaning: chapter 2 starts at index 10 (was 12), so analysis queries by day need the app version.
+- `Docs/chapter3-prototype.md`: the chapter 3 play prototype (`Chapter3Proto`, test builds only).
+- Robot play tests of this branch: `Docs/tools/autoplay/driver_pt1218.py` + `analyze_pt1218.py`; results in the plan's log.
+
 | Item | Value |
 | --- | --- |
 | Game | Food Truck Cafe, a portrait 2D bakery-truck game for iPhone and iPad |
