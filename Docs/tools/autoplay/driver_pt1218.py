@@ -97,7 +97,7 @@ def tutorial(tag, limit=200):
 
 def map_visit(tag):
     """the real Map scene: lets the gift card, the bonus days and chapter 2's opening play; photographs them"""
-    log(ex('SceneTransitionManager.Instance.TransitionToScene("Map"); return "to map";')); time.sleep(4.5)
+    log(ex('MapScreen.EnterChapter = true; SceneTransitionManager.Instance.TransitionToScene("Map"); return "to map";')); time.sleep(4.5)
     t0 = time.time(); quiet = 0; last = ""; gift_shot = banner_shot = False
     while time.time() - t0 < 60:
         r = exf(A + "mapvisit.cs", PRESS="false")

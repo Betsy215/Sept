@@ -978,7 +978,7 @@ public class LevelManager : MonoBehaviour
             AudioManager.Instance.StopMusic();
         Time.timeScale = 1f; KitchenClock.Resume(); KitchenDay.End();   // the pause menu's Home leaves the day: the kitchen stops too (scan, 23 November 2026)
         isPaused = false;
-        MapScreen.CameFromDay = false;
+        MapScreen.CameFromDay = false; MapScreen.EnterChapter = true;
         SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName);
     }
 

@@ -519,6 +519,7 @@ public class ShopManager : MonoBehaviour
         // the day itself starts its own music
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
         MapScreen.CameFromDay = false;
+        MapScreen.EnterChapter = true;   // straight to the chapter's days and the next day's card, not the game map
         SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName);
     }
 

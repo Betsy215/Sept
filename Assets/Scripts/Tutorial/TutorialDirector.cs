@@ -1041,6 +1041,7 @@ public class TutorialDirector : MonoBehaviour
         KitchenDay.End();   // the demo's coffee bags, apples and ovens do not carry into day 1 (every day starts with the kitchen reset)
         Time.timeScale = 1f;
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
+        MapScreen.EnterChapter = true;   // straight to chapter 1's days and day 1's card, not the game map
         if (SceneTransitionManager.Instance != null)
             SceneTransitionManager.Instance.TransitionToScene(MapScene);
         else

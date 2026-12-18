@@ -57,6 +57,10 @@ public class MapScreen : MonoBehaviour
         // since chapter 2 opens after day 9 (20 November 2026)
         var on0 = sm0 != null ? Chapter.Of(sm0.GetCurrentLevelIndex()) : 1;
         page = Mathf.Clamp(Mathf.Min(on0, SessionManager.ChaptersOpen) - 1, 0, Chapter.Count - 1);
+        // The game map first (owner, 18 December 2026), unless the player was sent straight to a chapter's days (after a
+        // day and the shop, after the tutorial) and that chapter still has a day to play.
+        var enter = EnterChapter; EnterChapter = false;
+        if (!enter || (sm0 != null && sm0.DaysDoneIn(page + 1) >= Chapter.DaysIn(page + 1))) { BuildWorld(); return; }
         // day 9's star still waits: chapter 1's page first, once per run of the game, whatever day the player is on; after
         // that the map opens on the player's own chapter again (23 November 2026)
         if (sm0 != null && sm0.Chapter2CeremonyDue && !starPageShown) { starPageShown = true; page = 0; }
@@ -237,6 +241,239 @@ public class MapScreen : MonoBehaviour
         // Build were never cleared and the page took no taps (review, 30 November 2026: a save with five chapter 2 days
         // done whose current day is in chapter 1 locked chapter 2's page)
         if (pendingDay9Gift || pendingChapter2 || pendingStar2) StartCoroutine(Day9Moments());
+    }
+
+    // ---- the game map (owner, 18 December 2026: "I want to add a map for the game ... each chapter is a location on
+    // the map, and when click into that location, we then go inside that chapter instead of a sequential map ... each
+    // chapter to have its kind of own landscape that looks like that chapter, and the truck drives between ... add the
+    // unlock button on the map and use stars to unlock chapter"). One screen with a place per chapter; a tap on an open
+    // place drives the truck there and shows that chapter's days (the pages above). Chapter 2 is unlocked here with
+    // stars. The art is a placeholder (Resources/Map/world_*.png, Docs/tools/worldart.py) until the owner picks one.
+    /// Set by whoever sends the player straight to a chapter's days; read once when the scene opens.
+    public static bool EnterChapter;
+    private const bool ChapterArrows = false;
+    private bool world;
+    private static int worldTruckAt = -1;                 // the chapter (from 1) whose place the truck stands at; -1: not yet
+    /// The places' centres in the 1080x1920 design space (origin top left), chapter 1 first; and how many are drawn.
+    private static readonly Vector2[] WorldSpots = { new Vector2(394f, 1500f), new Vector2(704f, 1000f), new Vector2(394f, 500f) };
+    private static readonly string[] WorldNames = { "CHAPTER 1", "CHAPTER 2", "CHAPTER 3" };
+    private static Vector2 W(Vector2 design) => new Vector2(design.x - 540f, 960f - design.y);
+    private static Vector2 WorldTruckRest(int chapter) => W(WorldSpots[chapter - 1]) + new Vector2(-150f, -210f);
+    private static bool ChapterIsOpen(int chapter) => chapter <= Chapter.Count && chapter <= SessionManager.ChaptersOpen;
+    public bool ShowingWorld => world;
+
+    private RectTransform NewCanvas()
+    {
+        var go = new GameObject("MapCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        go.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+        var scaler = go.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; scaler.referenceResolution = new Vector2(1080, 1920);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        return go.GetComponent<RectTransform>();
+    }
+
+    /// The button on a chapter's page that leads out to the game map: left edge, half way down.
+    private void BackToWorldButton()
+    {
+        var back = NewImage("ToGameMap", canvasRect, Load("arrow_left"));
+        back.rectTransform.anchorMin = back.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+        back.rectTransform.pivot = new Vector2(0f, 0.5f);
+        back.rectTransform.anchoredPosition = new Vector2(-10f, -260f);
+        back.SetNativeSize();
+        var bb = back.gameObject.AddComponent<Button>(); bb.transition = Selectable.Transition.None; bb.onClick.AddListener(ShowWorld);
+        // something waits out there: chapter 2 can be unlocked, or is open and not played yet
+        var sm = SessionManager.Instance;
+        if (sm != null && page == 0 && Chapter.Count >= 2 && (sm.CanUnlockChapter2 || (SessionManager.ChaptersOpen >= 2 && sm.DaysDoneIn(2) == 0))) { NewTag.OnUI(back.rectTransform); GlowFx.Shine(back); }
+    }
+
+    public void ShowWorld()
+    {
+        if (popup != null || leaving || ceremonyRunning || truckDriving || pendingDay9Gift || pendingChapter2 || pendingStar2) return;
+        if (canvasRect != null) Destroy(canvasRect.gameObject);
+        BuildWorld();
+    }
+
+    private void BuildWorld()
+    {
+        world = true; todayDay = -1; truckRect = null; day9Rect = null; arrowImage = null; curveDots.Clear();
+        canvasRect = NewCanvas();
+        var bg = NewImage("Background", canvasRect, Load("world_bg") ?? Load("bg_ch1"));
+        bg.rectTransform.anchorMin = bg.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        var fit = bg.gameObject.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        fit.aspectRatio = bg.sprite != null ? bg.sprite.rect.width / bg.sprite.rect.height : 0.5625f;
+        bg.raycastTarget = false;
+        var sm = SessionManager.Instance; var ink = new Color(0.36f, 0.20f, 0.09f);
+        var places = Mathf.Min(WorldSpots.Length, Mathf.Max(Chapter.Count, 2) + 1);   // every chapter that is on, and the one after it as "coming soon"
+        var nowChapter = Mathf.Clamp(sm != null ? Chapter.Of(sm.GetCurrentLevelIndex()) : 1, 1, Mathf.Max(1, SessionManager.ChaptersOpen));
+        if (worldTruckAt < 1 || !ChapterIsOpen(worldTruckAt)) worldTruckAt = nowChapter;
+
+        // the road: dots from place to place, bright between open places
+        for (var c = 1; c < places; c++)
+        {
+            Vector2 a = W(WorldSpots[c - 1]), b = W(WorldSpots[c]); var bend = (a + b) * 0.5f + new Vector2(c % 2 == 1 ? 150f : -150f, 0f);
+            var n = Mathf.Max(8, Mathf.RoundToInt(Vector2.Distance(a, b) / 40f)); var open = ChapterIsOpen(c + 1);
+            for (var i = 1; i < n; i++)
+            {
+                var k = i / (float)n; var p = (1f - k) * (1f - k) * a + 2f * (1f - k) * k * bend + k * k * b;
+                var dot = NewImage("RoadDot", canvasRect, Load("day_done")); dot.raycastTarget = false;
+                Place(dot.rectTransform, p, new Vector2(22f, 22f)); dot.color = open ? new Color(0.86f, 0.52f, 0.22f, 1f) : new Color(0.62f, 0.52f, 0.40f, 0.55f);
+            }
+        }
+
+        // the places
+        for (var c = 1; c <= places; c++)
+        {
+            var chapter = c; var at = W(WorldSpots[c - 1]); var exists = c <= Chapter.Count; var open = ChapterIsOpen(c);
+            var pic = NewImage("Place" + c, canvasRect, Load("world_ch" + c) ?? Load("day_paper"));
+            Place(pic.rectTransform, at, new Vector2(620f, 620f * (pic.sprite != null ? pic.sprite.rect.height / pic.sprite.rect.width : 0.78f)));
+            if (!open) pic.color = exists ? new Color(0.72f, 0.72f, 0.72f, 1f) : new Color(0.62f, 0.62f, 0.66f, 0.92f);
+            var btn = pic.gameObject.AddComponent<Button>(); btn.transition = Selectable.Transition.None; btn.onClick.AddListener(() => TapPlace(chapter));
+            var name = NewText("Name", pic.rectTransform, WorldNames[c - 1], 58f, new Color(1f, 0.97f, 0.9f));
+            name.outlineWidth = 0.3f; name.outlineColor = new Color32(110, 60, 20, 255); name.alignment = TextAlignmentOptions.Center;
+            Place(name.rectTransform, new Vector2(0f, pic.rectTransform.sizeDelta.y * 0.5f - 6f), new Vector2(600f, 80f));
+            if (open)
+            {
+                // the chapter's stars so far, under its place
+                var got = 0; var first = Chapter.FirstDay(c); for (var d = 0; d < Chapter.DaysIn(c); d++) got += sm != null ? sm.GetLevelStars(first + d) : 0;
+                var star = NewImage("Star", pic.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(50f, -pic.rectTransform.sizeDelta.y * 0.5f + 14f), new Vector2(52f, 52f));   // right of the truck's place
+                var count = NewText("Stars", pic.rectTransform, got + " / " + Chapter.DaysIn(c) * 3, 44f, ink); count.alignment = TextAlignmentOptions.Left;
+                Place(count.rectTransform, new Vector2(190f, -pic.rectTransform.sizeDelta.y * 0.5f + 14f), new Vector2(200f, 60f));
+                if (sm != null && sm.DaysDoneIn(c) == 0 && c > 1) { NewTag.OnUI(pic.rectTransform); }   // open and not played yet
+                if (c == nowChapter && sm != null && sm.DaysDoneIn(c) < Chapter.DaysIn(c)) pic.gameObject.AddComponent<MapPlacePulse>();   // where today's day is
+            }
+            else if (exists)
+            {
+                // locked: a padlock and its price in stars; the price shines once the player has the stars
+                var lockPic = NewImage("Lock", pic.rectTransform, Load("lock_yellow")); lockPic.raycastTarget = false; Place(lockPic.rectTransform, new Vector2(0f, 20f), new Vector2(150f, 150f));
+                var pill = NewImage("Price", pic.rectTransform, Load("pill")); pill.raycastTarget = false; Place(pill.rectTransform, new Vector2(0f, -pic.rectTransform.sizeDelta.y * 0.5f + 20f), new Vector2(250f, 88f));
+                var ps = NewImage("Star", pill.rectTransform, starSprite); ps.raycastTarget = false; Place(ps.rectTransform, new Vector2(-52f, 2f), new Vector2(56f, 56f));
+                var pt = NewText("Amount", pill.rectTransform, SessionManager.Chapter2StarPrice.ToString(), 50f, ink); pt.alignment = TextAlignmentOptions.Center; Place(pt.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f));
+                if (sm != null && sm.CanUnlockChapter2) { GlowFx.Shine(pill); pic.gameObject.AddComponent<MapPlacePulse>(); }
+            }
+            else
+            {
+                var soon = NewText("Soon", pic.rectTransform, "COMING SOON", 50f, new Color(1f, 0.97f, 0.9f));
+                soon.outlineWidth = 0.3f; soon.outlineColor = new Color32(70, 70, 90, 255); soon.alignment = TextAlignmentOptions.Center;
+                Place(soon.rectTransform, new Vector2(0f, 0f), new Vector2(600f, 80f));
+            }
+        }
+
+        // the truck, at the place it last stood
+        if (truckSprite != null)
+        {
+            var truck = NewImage("Truck", canvasRect, truckSprite); truckRect = truck.rectTransform; truck.raycastTarget = false;
+            var h = 150f; Place(truck.rectTransform, WorldTruckRest(worldTruckAt), new Vector2(h * truckSprite.rect.width / truckSprite.rect.height, h));
+        }
+
+        // title, the player's stars and coins, home
+        var title = NewText("Title", canvasRect, "GAME MAP", 96f, new Color(1f, 0.97f, 0.9f));
+        title.outlineWidth = 0.3f; title.outlineColor = new Color32(110, 60, 20, 255); title.alignment = TextAlignmentOptions.Center;
+        title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f); title.rectTransform.pivot = new Vector2(0.5f, 1f);
+        title.rectTransform.anchoredPosition = new Vector2(0f, -170f); title.rectTransform.sizeDelta = new Vector2(900f, 130f);
+        var pillC = NewImage("Coins", canvasRect, Load("pill")); pillC.raycastTarget = false;
+        pillC.rectTransform.anchorMin = pillC.rectTransform.anchorMax = new Vector2(0f, 0f); pillC.rectTransform.pivot = new Vector2(0f, 0f);
+        pillC.rectTransform.anchoredPosition = new Vector2(36f, 130f); pillC.rectTransform.sizeDelta = new Vector2(300f, 100f);
+        var coins = NewText("Amount", pillC.rectTransform, Money.Format(sm != null ? sm.GetTotalScore() : 0f), 52f, new Color(0.43f, 0.24f, 0.08f)); Stretch(coins.rectTransform);
+        var pillS = NewImage("StarsHave", canvasRect, Load("pill")); pillS.raycastTarget = false;
+        pillS.rectTransform.anchorMin = pillS.rectTransform.anchorMax = new Vector2(0f, 0f); pillS.rectTransform.pivot = new Vector2(0f, 0f);
+        pillS.rectTransform.anchoredPosition = new Vector2(360f, 130f); pillS.rectTransform.sizeDelta = new Vector2(230f, 100f);
+        var sIcon = NewImage("Star", pillS.rectTransform, starSprite); sIcon.raycastTarget = false; Place(sIcon.rectTransform, new Vector2(-56f, 2f), new Vector2(60f, 60f));
+        var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f));
+        var home = NewImage("Home", canvasRect, homeSprite);
+        home.rectTransform.anchorMin = home.rectTransform.anchorMax = new Vector2(1f, 0f); home.rectTransform.pivot = new Vector2(1f, 0f);
+        home.rectTransform.anchoredPosition = new Vector2(-36f, 120f); home.rectTransform.sizeDelta = new Vector2(130f, 130f);
+        home.gameObject.AddComponent<Button>().onClick.AddListener(GoHome);
+    }
+
+    /// A tap on a place: an open chapter is driven to and entered; a locked one shows its unlock card; the one that is
+    /// not made yet does nothing.
+    public void TapPlace(int chapter)
+    {
+        if (!world || popup != null || leaving || truckDriving || ceremonyRunning) return;
+        if (chapter > Chapter.Count) return;
+        if (!ChapterIsOpen(chapter)) { OpenUnlockCard(chapter); return; }
+        StartCoroutine(DriveToPlace(chapter));
+    }
+
+    private System.Collections.IEnumerator DriveToPlace(int chapter)
+    {
+        truckDriving = true;
+        if (truckRect != null && worldTruckAt != chapter && worldTruckAt >= 1)
+        {
+            // along the road, place by place
+            var path = new List<Vector2>(); var step = chapter > worldTruckAt ? 1 : -1;
+            for (var c = worldTruckAt; c != chapter; c += step)
+            {
+                Vector2 a = WorldTruckRest(c), b = WorldTruckRest(c + step); var lo = Mathf.Min(c, c + step);
+                var bend = (a + b) * 0.5f + new Vector2(lo % 2 == 1 ? 150f : -150f, 0f);
+                for (var i = (path.Count == 0 ? 0 : 1); i <= 10; i++) { var k = i / 10f; path.Add((1f - k) * (1f - k) * a + 2f * (1f - k) * k * bend + k * k * b); }
+            }
+            yield return Drive(truckRect, path, Vector2.zero, Vector2.zero, 0f);
+            yield return new WaitForSecondsRealtime(0.15f);
+        }
+        truckDriving = false; worldTruckAt = chapter; world = false;
+        page = chapter - 1;
+        if (canvasRect != null) Destroy(canvasRect.gameObject);
+        Build();
+        if (pendingDay9Gift || pendingChapter2 || pendingStar2) StartCoroutine(Day9Moments());
+        if (todayDay >= 0 && !skipAutoCard) StartCoroutine(OpenTodaySoon(todayDay));
+    }
+
+    /// The unlock card of a locked chapter: its price in stars, the stars the player has, Yes and No (or just a close
+    /// when the stars are not there yet).
+    private void OpenUnlockCard(int chapter)
+    {
+        if (popup != null || leaving) return;
+        var sm = SessionManager.Instance; if (sm == null) return;
+        popup = new GameObject("UnlockCard", typeof(RectTransform)); var root = popup.GetComponent<RectTransform>(); root.SetParent(canvasRect, false); Stretch(root);
+        var dim = NewImage("Dim", root, null); dim.color = new Color(0.08f, 0.06f, 0.12f, 0.6f); Stretch(dim.rectTransform);
+        var panel = NewImage("Panel", root, Load("day_paper")); panel.preserveAspect = false; Place(panel.rectTransform, new Vector2(0f, 40f), new Vector2(780f, 820f));
+        var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter2; var have = sm.StarsAvailable; var price = SessionManager.Chapter2StarPrice;
+        var title = NewText("Title", panel.rectTransform, WorldNames[chapter - 1], 84f, ink); title.alignment = TextAlignmentOptions.Center; Place(title.rectTransform, new Vector2(0f, 262f), new Vector2(700f, 120f));
+        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-90f, 92f), new Vector2(170f, 170f));
+        var amount = NewText("Price", panel.rectTransform, price.ToString(), 150f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(110f, 92f), new Vector2(240f, 180f));
+        var line = NewText("Line", panel.rectTransform, can ? "Unlock with " + price + " stars?" : "You have " + have + " of " + price + " stars", 50f, new Color(0.47f, 0.31f, 0.20f));
+        line.alignment = TextAlignmentOptions.Center; Place(line.rectTransform, new Vector2(0f, -70f), new Vector2(700f, 80f));
+        if (!can)
+        {
+            var hint = NewText("Hint", panel.rectTransform, "Earn stars by serving every customer", 36f, new Color(0.47f, 0.31f, 0.20f)); hint.alignment = TextAlignmentOptions.Center; Place(hint.rectTransform, new Vector2(0f, -134f), new Vector2(700f, 60f));
+        }
+        void Cookie(string sprite, float x, UnityEngine.Events.UnityAction act)
+        {
+            var b = NewImage(sprite, panel.rectTransform, Resources.Load<Sprite>("UI/" + sprite)); Place(b.rectTransform, new Vector2(x, -262f), new Vector2(300f, 108f));
+            b.gameObject.AddComponent<Button>().onClick.AddListener(act);
+        }
+        if (can) { Cookie("cookie_yes", -165f, () => { CloseDay(); StartCoroutine(UnlockShow(chapter)); }); Cookie("cookie_no", 165f, CloseDay); }
+        else Cookie("cookie_no", 0f, CloseDay);
+    }
+
+    /// The stars are paid, the place wakes up: its padlock pops away, a chime and sparkles, then the map is drawn again
+    /// with the place open (NEW on it).
+    private System.Collections.IEnumerator UnlockShow(int chapter)
+    {
+        var sm = SessionManager.Instance; if (sm == null || !sm.UnlockChapter2WithStars()) yield break;
+        ceremonyRunning = true;
+        var place = canvasRect.Find("Place" + chapter) as RectTransform; var lockPic = place != null ? place.Find("Lock") as RectTransform : null;
+        PlayChime("chime_fin3"); Haptics.Tap();
+        var sparks = new System.Collections.Generic.List<(RectTransform rt, Vector2 v)>(); var centre = place != null ? place.anchoredPosition : Vector2.zero;
+        for (var i = 0; i < 20; i++)
+        {
+            var sp = NewImage("Spark", canvasRect, starSprite); sp.raycastTarget = false; var a = i / 20f * Mathf.PI * 2f;
+            Place(sp.rectTransform, centre, new Vector2(40f, 40f)); sparks.Add((sp.rectTransform, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(300f, 560f)));
+        }
+        var pic = place != null ? place.GetComponent<Image>() : null; var from = pic != null ? pic.color : Color.white;
+        for (var t = 0f; t < 0.9f; t += Time.deltaTime)
+        {
+            var k = t / 0.9f;
+            if (lockPic != null) { lockPic.localScale = Vector3.one * (1f + 0.6f * k); var li = lockPic.GetComponent<Image>(); li.color = new Color(1f, 1f, 1f, 1f - k); lockPic.localRotation = Quaternion.Euler(0f, 0f, 40f * k); }
+            if (pic != null) pic.color = Color.Lerp(from, Color.white, k);
+            if (place != null) place.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(k * Mathf.PI));
+            foreach (var s in sparks) if (s.rt != null) { s.rt.anchoredPosition = centre + s.v * (1f - (1f - k) * (1f - k)); s.rt.localScale = Vector3.one * (1f - 0.6f * k); s.rt.localRotation = Quaternion.Euler(0f, 0f, 300f * k); s.rt.GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f - Mathf.Clamp01((k - 0.5f) / 0.5f)); }
+            yield return null;
+        }
+        ceremonyRunning = false;
+        if (canvasRect != null) Destroy(canvasRect.gameObject);
+        BuildWorld();
     }
 
     private static Sprite Load(string n) => Resources.Load<Sprite>("Map/" + n);
@@ -421,7 +658,11 @@ public class MapScreen : MonoBehaviour
         // The next chapter's arrow: locked while there is no next chapter to show, a button once there is
         // (21 October) and only once every day of this page is done: before that a new player could open chapter 2 and play day 17 first
         // (20 November 2026, owner: chapter 2 opens when day 9 is finished; the player chooses when to go)
+        // Since 18 December 2026 the chapters are places on the game map: no arrow to the next chapter, no dotted line
+        // from the star day, no arrow back; one button leads out to the game map (BackToWorld below).
         var nextOpen = page + 1 < Chapter.Count && SessionManager.ChaptersOpen >= page + 2;
+        BackToWorldButton();
+        if (ChapterArrows) {
         var arrow = NewImage(nextOpen ? "NextChapter" : "NextChapterLocked", canvasRect, Load(nextOpen ? "arrow_right" : "arrow_right_locked"));
         arrow.rectTransform.anchorMin = arrow.rectTransform.anchorMax = new Vector2(1f, 0.5f);
         arrow.rectTransform.pivot = new Vector2(1f, 0.5f);
@@ -454,6 +695,7 @@ public class MapScreen : MonoBehaviour
             back.rectTransform.anchoredPosition = new Vector2(-10f, -260f);
             back.SetNativeSize();
             var bb = back.gameObject.AddComponent<Button>(); bb.transition = Selectable.Transition.None; bb.onClick.AddListener(() => ShowPage(page - 1));
+        }
         }
 
         // Coins and home, along the bottom
@@ -886,4 +1128,11 @@ public class MapGlowPulse : MonoBehaviour
         var c = img.color; c.a = 0.75f + 0.2f * Mathf.Sin(t * 5f); img.color = c;
         transform.localScale = Vector3.one * (1f + 0.04f * Mathf.Sin(t * 5f));
     }
+}
+
+/// A place on the game map that wants a tap (today's chapter, a chapter that can be unlocked): a slow breath.
+public class MapPlacePulse : MonoBehaviour
+{
+    private float t;
+    private void Update() { t += Time.unscaledDeltaTime; transform.localScale = Vector3.one * (1f + 0.035f * Mathf.Sin(t * 3f)); }
 }

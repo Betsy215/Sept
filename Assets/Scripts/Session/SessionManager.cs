@@ -312,7 +312,20 @@ public class SessionManager : MonoBehaviour
     }
     /// Day 9 reached (day 8 done) and its star not given yet (owner, 24 November 2026: "after finish day 8, day 9 should
     /// give a star automatically using the gift card modal"); it used to wait for a tap on day 9 after day 9 was played.
-    public bool Day9StarDue => currentSession != null && Chapter.Count >= 2 && !currentSession.day9StarGiven && !currentSession.chapter2Claimed && DaysDoneIn(1) >= Chapter2OpensAfterDays - 1;
+    public bool Day9StarDue => currentSession != null && Chapter.Count >= 2 && !currentSession.day9StarGiven && DaysDoneIn(1) >= Chapter2OpensAfterDays - 1;   // whether chapter 2 is open or not (it opens with stars on the game map since 18 December 2026)
+
+    /// Chapter 2 opens on the game map, with stars (owner, 18 December 2026: "we can add the unlock button on the map
+    /// and use stars to unlock chapter instead of waiting for a certain day to be reached in the previous chapter").
+    /// The stars are spent like the star shop's. A chapter whose every day is done still opens the next by itself
+    /// (ChaptersStarted), so nobody is ever stuck.
+    public const int Chapter2StarPrice = 10;
+    public bool CanUnlockChapter2 => currentSession != null && Chapter.Count >= 2 && ChaptersOpen < 2 && StarsAvailable >= Chapter2StarPrice;
+    public bool UnlockChapter2WithStars()
+    {
+        if (!CanUnlockChapter2) return false;
+        currentSession.starsSpent += Chapter2StarPrice; currentSession.chapter2Claimed = true; SaveSession();
+        return true;
+    }
     /// Chapter 2's map page shown for the first time, before any chapter 2 day is played (owner, 24 November 2026)
     public bool Chapter2WelcomeDue => currentSession != null && !currentSession.chapter2MapSeen && DaysDoneIn(2) == 0;
     public bool KitchenAutoPlaced(string piece) => currentSession != null && currentSession.kitchenAutoPlaced != null && currentSession.kitchenAutoPlaced.Contains(piece);
@@ -335,10 +348,12 @@ public class SessionManager : MonoBehaviour
     }
     public void GiveDay9Star()
     {
-        if (currentSession == null || currentSession.day9StarGiven || currentSession.chapter2Claimed) return;
+        if (currentSession == null || currentSession.day9StarGiven) return;
         currentSession.day9StarGiven = true; currentSession.starsGranted += 1; SaveSession();
     }
-    public bool Chapter2CeremonyDue => currentSession != null && Chapter.Count >= 2 && !currentSession.chapter2Claimed && DaysDoneIn(1) >= Chapter2OpensAfterDays;
+    /// Never since 18 December 2026: chapter 2 no longer opens by a scene after a day; it opens on the game map with
+    /// stars (UnlockChapter2WithStars). The older rule: chapter 2 not claimed and the main days done.
+    public bool Chapter2CeremonyDue => false;
     /// The star is the player's and chapter 2 is open (saved at once, so leaving mid-scene loses nothing).
     public void ClaimChapter2()
     {
@@ -473,6 +488,10 @@ public class SessionManager : MonoBehaviour
             var ovens = 0; foreach (var f in s.purchasedFoodItems ?? new List<string>()) if (StationOf(f) == "Oven") ovens++;
             s.foodUpgradeLevels["Oven"] = Mathf.Clamp(ovens, 1, 3);
         }
+        // whoever had finished the old main days had earned chapter 2 under the old rule (its opening scene on the map,
+        // with a star): it is open for them, star included, without paying stars on the game map
+        if (d1 >= old1 - Chapter.BonusDays && !s.chapter2Claimed) { s.chapter2Claimed = true; if (!s.day9StarGiven) { s.day9StarGiven = true; s.starsGranted += 1; } }
+        else if (s.chapter2Claimed) s.day9StarGiven = true;   // chapter 2 was opened before the gift star existed: no gift now (as before)
         // the ice cream's card is not for a player who has already sold some
         if (d2 > 0) { if (s.recipeCardsSeen == null) s.recipeCardsSeen = new List<string>(); if (!s.recipeCardsSeen.Contains("IceCream")) s.recipeCardsSeen.Add("IceCream"); }
         Debug.Log($"Save moved to chapters of 10 days: chapter 1 {d1} -> {n1} days done, chapter 2 {d2} -> {n2}, next day index {s.currentLevel}, stars {had} ({kept} on days)");
