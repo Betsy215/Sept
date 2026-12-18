@@ -185,10 +185,20 @@ public static class FixedStation
             if (it.GetFoodType() == fixedFood) continue;
             if (!Touches(it.transform, Radius(it), fixedParts, live, it)) continue;
             var start = it.transform.position; Vector3? best = null; var bestD = float.MaxValue;
+            // A place where the food's rectangle hangs over the table's edge is no place: the clamp that follows
+            // (KeepBoxesOnTable) slid the food back in, onto its neighbour, and nothing looked again. The Choux was
+            // sent to the left edge every morning and slid back beside the Juice until the two touched: both red, Ready
+            // grey, on chapter 2's first day (robot run, 18 December 2026). The second search below already had this test.
+            var fit = it.GetComponent<DraggableFood>(); if (fit != null) fit.RectBottom();
             for (var y = bounds.min.y + 0.3f; y <= bounds.max.y - 0.3f; y += 0.25f)
                 for (var x = bounds.min.x + 0.3f; x <= bounds.max.x - 0.3f; x += 0.25f)
                 {
                     var p = new Vector3(x, y, start.z); var d = (p - start).sqrMagnitude; if (d >= bestD) continue;
+                    if (fit != null)
+                    {
+                        var fc = new Vector2(x + fit.CentreOffset.x, y + fit.CentreOffset.y); var fh = fit.HalfSize;
+                        if (fc.x - fh.x < bounds.min.x || fc.x + fh.x > bounds.max.x || fc.y - fh.y < bounds.min.y || fc.y + fh.y > bounds.max.y) continue;
+                    }
                     it.transform.position = p;
                     if (!Touches(it.transform, Radius(it), fixedParts, live, it)) { best = p; bestD = d; }
                 }
