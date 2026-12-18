@@ -22,7 +22,7 @@ Test mode: the Inspector flag or `IsTestFlightBuild()` (a sandbox receipt, `Asse
 
 ## The between-days ad (`Ads/InterstitialAdService.cs`, unit `Interstitial_iOS`)
 
-**7 December 2026 (owner):** the first between-days ad comes when day 4 starts (`MapScreen.FirstAdDay = 3`, "i want to
+**18 December 2026 (owner):** the first between-days ad comes when day 2 starts (`MapScreen.FirstAdDay = 1`, "we used to show ads every day right after day 1 ... if no impact, let's add it back"; the analysis of 18 December found no link between the ad days and how far players go). **7 December 2026 (owner):** the first between-days ad comes when day 4 starts (`MapScreen.FirstAdDay = 3`, "i want to
 add between day ads starting day 4 instead of 6"; it was day 6 from 29 November, day 3 before). One switch turns the ad off altogether: `InterstitialAdService.BetweenDayAdsOn`
 (true now; false = nothing loaded or shown and Remove Ads leaves the shop, `RemoveAds.Available`). Where a line below
 says day 3 or day 6 elsewhere, read day 4.

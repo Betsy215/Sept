@@ -22,7 +22,8 @@ x as (
 st as (select *, row_number() over (partition by u, s order by t) k from x where n = 'dayStarted'),
 slot as (
   select *, iff(lag > 120, 1, 0) off,
-    case when v >= '2026.12.07' then iff(k > 1 and (d >= 4 or d <= donemax), 1, 0)
+    case when v > '2026.12.17' then iff(k > 1 and (d >= 2 or d <= donemax), 1, 0)
+         when v >= '2026.12.07' then iff(k > 1 and (d >= 4 or d <= donemax), 1, 0)
          when v >= '2026.11.30' then iff(d >= 6, 1, 0)
          else iff(d >= 3, 1, 0) end elig
   from st

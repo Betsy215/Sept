@@ -116,18 +116,17 @@ img.zoomable{cursor:zoom-in}
 <tr><td>Before 2026.12.07 (20 Nov-7 Dec)</td><td>58</td><td>21</td><td>16</td><td>15</td><td>9</td></tr>
 <tr><td>2026.12.07 and 2026.12.09 (8-17 Dec)</td><td>21</td><td>8</td><td>4</td><td>1</td><td>0</td></tr></table>
 <p><b>Up to day 3 nothing changed</b> (about 37 % of players finish day 3 in both). <b>The wall is day 4:</b> before, 15 of 16 players who finished day 4 went on to day 5; now 1 of 4. That gap is too big to be chance (about 1 in 100).</p>
-<p><b>Why, in order of how sure I am:</b></p>
+<p><b>Why:</b></p>
 <ol>
 <li><b>Fewer players reach the store.</b> Apple shows the game about half as often as in late November (new players a week 43-52, now about 20). About 1 new player in 10 used to go past day 8, so at 20 a week we would expect about 2 a week; there have been none in two weeks, so fewer players alone does not explain it.</li>
-<li><b>They stop exactly when the next ad is due.</b> Since 2026.12.07 the ad before a day comes from day 4 (it was day 6 in 2026.11.30) and on every replay. Players who stopped at day 3 or 4 finished a day, spent 15-60 seconds in the shop and closed the app: the moment the next day&rsquo;s ad plays. On 14 December Unity even counted an ad the game never saw end, from a player who closed the app that minute. Not proven yet: the store build cannot log an ad that is closed by quitting. <b>2026.12.17 logs every ad chance</b>, so a week after it is live I can say for sure.</li>
-<li><b>Less money from day 3 on.</b> 2026.12.07 halved tips and raised prices: day 4 now pays about 570 coins (was 770), day 5 about 510 (was 880). Day 3 is harder too: 1 in 3 players ends it with 1 star (was 1 in 6). Fewer upgrades, so the days feel slower.</li>
+<li><b>Not the ads (your point, checked).</b> Before 24 November an ad came after every day from day 1, and long players watched 4 to 14 ads each. Under 2026.11.24, the most ads per day played (0.8), all 5 players who finished day 3 went on to day 5. <b>Done on your word:</b> the ad before every day is back from day 2 (no ad on the first day after opening the app, at least 45 seconds apart, as now). It goes into the next build, not 2026.12.17, which is in review.</li>
+<li><b>Less money from day 3 on: now the main suspect.</b> 2026.12.07 halved tips and raised prices: day 4 now pays about 570 coins (was 770), day 5 about 510 (was 880). Day 3 is harder too: 1 in 3 players ends it with 1 star (was 1 in 6). Fewer upgrades, so the days feel slower.</li>
 </ol>
 <p>Not the cause: the rating prompt after day 3 (in since 19 November, when deep players still came) and Unity 6 (2026.12.09 players do as well as 2026.12.07 ones up to day 3).</p>
-<p><b>My pick:</b> start the first between-days ad at day 6 again, as in 2026.11.30, the version with the most long players. Keep the replay ad. I would not change tips before the ad data of 2026.12.17 is in.</p>
+<p><b>My pick:</b> give back the tips from day 3 on (the 2026.11.30 amounts) in the same next build, and keep the new prices.</p>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.deep1218.day6"> <span>First between-days ad at day 6 again (next build)</span></label></li>
-<li><label><input type="checkbox" data-id="qa.deep1218.wait"> <span>Wait for the ad data of 2026.12.17 first</span></label></li>
-<li><label><input type="checkbox" data-id="qa.deep1218.tips"> <span>Also give back more tips</span></label></li>
+<li><label><input type="checkbox" data-id="qa.deep1218.tips"> <span>Give back the tips from day 3 on</span></label></li>
+<li><label><input type="checkbox" data-id="qa.deep1218.wait"> <span>Keep tips; wait for more players first</span></label></li>
 <li><div class="fbrow"><textarea data-fb="qa.deep1218.words" rows="2" placeholder="Something else"></textarea><button type="button" data-fbsend="qa.deep1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.deep1218.words"></span></li>
 <li><label><input type="checkbox" data-id="qa.deep1218.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>

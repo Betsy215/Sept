@@ -299,6 +299,13 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   Dec). Players who stopped at day 3-4 on 2026.12.09 (488062, d14f20, d6cb8b, b4dec5, 66e0d1, e3fd4f) closed the app
   15-60 s after a day's end, when the next day's ad (from day 4) is due; unproven until 2026.12.17's `adSlot`. Rating
   prompt (since 19 Nov) ruled out. Offered: first between-days ad back to day 6; wait for the ad data; tips.
+- **Owner: "we used to show ads every day right after day 1 ... if no impact, let's add it back".** Checked: players who
+  finished day 3, by version, finished day 5 / day 8, buys by day 3, between-days ads per finished day: before 24 Nov
+  (ad after every day) 15 -> 11 / 9, 1.4, 0.24; 2026.11.24 (from day 3) 5 -> 5 / 2, 1.6, 0.80; 2026.11.30 (from day 6)
+  5 -> 2 / 1, 3.8, 0.39; 2026.12.07+ (from day 4, half tips) 7 -> 1 / 0, 1.1, 0.56. No link between ad days and depth;
+  the ad hypothesis is dropped. Done on main: `MapScreen.FirstAdDay` = 1 (ad before every day from day 2; the first
+  day after opening and the 45 s spacing stay); check C1 counts day 2 on for builds after 2026.12.17. Tips are the
+  main suspect now; card offers giving back tips from day 3.
 - Card: `an1218` in the report's Analysis (carries the open replay-ads choice `an.1217.keep` / `an.1217.space`).
 
 ### 17 December 2026: Monday to Wednesday (14 to 16 December), asked by the owner at 9 am
