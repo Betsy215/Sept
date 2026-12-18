@@ -96,7 +96,7 @@ img.zoomable{cursor:zoom-in}
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
 <p><b>For you:</b> Q&amp;A, top: the chapter 3 test is built (pictures, how it plays; tick if you want it on TestFlight) and the game map is built (pictures).</p>
-<p><b>Now:</b> the perfect-player robot is playing both chapters on the new flow with chapter 2 at 40&nbsp;%. Slower player&rsquo;s money table and a fixed table fault are in Current.</p>
+<p><b>Now:</b> both robots have played the new flow; the money table against your wishes is in Current (one wish does not fit: perfect play earns much more, not slightly more). A last run confirms the slower player at chapter 2&rsquo;s 40&nbsp;%.</p>
 <p><b>Done today (18 December):</b> analysis of 17 December (Analysis). Why long players stopped: since 2026.12.07 they stop at day 4; ads are not the reason. On your word the ad before each day starts at day 2 again (in the code, for the next build).</p>
 <p><b>Store test, decided (your tick):</b> one test, three versions, once 2026.12.17 is live. A as now; B the sky icon; C the red strip screenshots and video of November. I ask your yes before it starts.</p>
 <p><b>In 2026.12.17 (0):</b> winter customers in chapter 1 (December, January); candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread; the second icon for the store test.</p>
@@ -143,10 +143,11 @@ img.zoomable{cursor:zoom-in}
 <ul>
 <li><b>Flow:</b> from the main menu you land on the game map. After a day and the shop you land on the chapter&rsquo;s days as before, with the next day&rsquo;s card.</li>
 <li><b>Chapter 2:</b> 10 stars on the map. The slower robot had 10 stars after day 5, a perfect player after day 4. The scene after day 7 that opened chapter 2 is gone; day 7 still gives its gift star. Players who had already earned chapter 2 keep it.</li>
-<li><b>Each chapter&rsquo;s stars</b> show under its place (fixed since picture 1: the count now stands clear of the truck).</li>
-<li><b>Pictures:</b> placeholder cut from the game&rsquo;s own backgrounds. Three drafts of a real map (ChatGPT, Gemini, mine) come next for your pick.</li>
+<li><b>Each chapter&rsquo;s stars</b> show under its place.</li>
+<li><b>Pictures:</b> placeholder cut from the game&rsquo;s own backgrounds. For the real map I paint a draft; tick below if ChatGPT and Gemini should draw one each too, as for earlier art.</li>
 </ul>
 <ul class="checks">
+<li><label><input type="checkbox" data-id="qa.map1218.drafts"> <span><strong>Ask ChatGPT and Gemini for map drafts too</strong></span></label></li>
 <li><div class="fbrow"><textarea data-fb="qa.map1218.words" rows="2" placeholder="Another star price, other places, anything else"></textarea><button type="button" data-fbsend="qa.map1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map1218.words"></span></li>
 <li><label><input type="checkbox" data-id="qa.map1218.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
@@ -159,7 +160,7 @@ img.zoomable{cursor:zoom-in}
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
 <div class="card" id="curflow">
-<p style="margin-top:0"><b>New game flow: built; the slower robot has played both chapters.</b> <small>18 December. On its own branch; in no build yet. The perfect player is playing now.</small></p>
+<p style="margin-top:0"><b>New game flow: built and played through by both robots.</b> <small>18 December. On its own branch; in no build yet. Both robots have played both chapters.</small></p>
 <div class="two">
 <figure><img src="flow1218/card_juice.jpg" alt=""><figcaption>1. Day 2 starts: the card (real game).</figcaption></figure>
 <figure><img src="flow1218/after_card.jpg" alt=""><figcaption>2. After Let&rsquo;s go: the juice is on the table, marked NEW.</figcaption></figure>
@@ -173,14 +174,20 @@ img.zoomable{cursor:zoom-in}
 <li><b>Menu card:</b> stays small under the top buttons, a tap opens it. It no longer opens by itself, since there is nothing to choose.</li>
 <li><b>Chapter 2 earns less: now 40&nbsp;%</b> (was 55&nbsp;%). At 55&nbsp;% a chapter 2 day still paid more than a chapter 1 day. The stickers still show the full price ($ 20 for a juice that pays $ 8); the other way is full prices and fewer customers per day.</li>
 </ul>
-<p><b>Money, slower player (robot, misses about one customer in four).</b></p>
-<table><tr><th></th><th>Earned</th><th>What it bought</th></tr>
-<tr><td>Chapter 1, days 1 to 7</td><td>$ 3,795</td><td>Yoga, coffee plates, kitchen rug, Grandma, a plant, two ovens ($ 3,280)</td></tr>
-<tr><td>Chapter 1, all ten days</td><td>$ 5,753</td><td>also the coffee machine, a second kitchen piece, the Chef</td></tr>
-<tr><td>Your chapter 1 list</td><td>$ 3,330</td><td>coffee machine, coffee plates, Yoga, a plant, one kitchen piece, one oven, one more customer: affordable after day 7 (the robot chose a second oven first)</td></tr>
-<tr><td>Chapter 2 at 55&nbsp;%, ten days</td><td>$ 6,914</td><td>everything in the shop by day 7, $ 2,887 left over: too much</td></tr>
-<tr><td>Chapter 2 at 40&nbsp;% (set now)</td><td>about $ 5,000</td><td>everything by about day 9, about $ 1,000 left (to be confirmed by the next run)</td></tr>
+<p><b>Money, two robots.</b> Slower: misses about one customer in four, two stars a day. Perfect: serves everyone, three stars every day.</p>
+<table><tr><th></th><th>Slower player</th><th>Perfect player</th></tr>
+<tr><td>Chapter 1, days 1 to 7</td><td>$ 3,795</td><td>$ 6,039</td></tr>
+<tr><td>Chapter 1, all ten days</td><td>$ 5,753</td><td>$ 9,779</td></tr>
+<tr><td>Chapter 2, ten days</td><td>about $ 5,000 at 40&nbsp;% (measured $ 6,914 at 55&nbsp;%; a run at 40&nbsp;% is playing)</td><td>$ 6,702 at 40&nbsp;%</td></tr>
+<tr><td>Both chapters</td><td>about $ 10,750</td><td>$ 16,481</td></tr>
 </table>
+<table><tr><th>Your wish</th><th>What the robots show</th></tr>
+<tr><td>Chapter 1, playing pretty well: coffee machine, coffee plates, Yoga, a plant, a kitchen piece or two, an extra oven, one more customer ($ 3,330 to $ 3,880)</td><td><b>Fits.</b> The slower player has $ 3,795 after day 7 and $ 5,753 after the bonus days.</td></tr>
+<tr><td>Playing really well: slightly more</td><td><b>Does not fit: much more.</b> The perfect player has bought your list plus the second oven, the Chef and two more kitchen pieces by day 7, and all of the shop but one customer by the end of chapter 1. Perfect play earns 1.6 to 1.7 times the slower play (more customers come, bigger tips, the three-star bonus).</td></tr>
+<tr><td>After chapter 2: pretty much everything</td><td><b>Fits for the slower player</b> (everything, the last piece late in chapter 2). The perfect player owns everything after chapter 2&rsquo;s day 1 and ends with $ 6,700 unspent.</td></tr>
+<tr><td>Chapter 2 earns less</td><td><b>Fits at 40&nbsp;%:</b> perfect player $ 670 a day against $ 978 in chapter 1.</td></tr>
+</table>
+<p><b>My call:</b> keep it so. The pretty-well player is the one your list was written for, and it fits. If the perfect player should be held closer, the lever is the extra pay of perfect play (tips and the three-star bonus) in chapter 1, or more to buy; say so in the box and I tune it.</p>
 <p><b>Found and fixed:</b> on chapter 2&rsquo;s first morning the juice and the choux stood red and Ready was grey until one was dragged. An old fault, not from the new flow: a food moved away from the ice cream station could be sent over the table&rsquo;s edge and slide back onto its neighbour. Fixed and checked on the same table.</p>
 <div class="two">
 <figure><img src="flow1218/c2_morning_red.jpg" alt=""><figcaption>5. Before: choux and juice red, Ready grey.</figcaption></figure>
@@ -192,7 +199,7 @@ img.zoomable{cursor:zoom-in}
 <li><div class="fbrow"><textarea data-fb="cur.flow1218.words" rows="2" placeholder="Card look or words, how chapter 2 earns less, anything else"></textarea><button type="button" data-fbsend="cur.flow1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.flow1218.words"></span></li>
 </ul>
 </div>
-<p><b>Next in line:</b> the perfect player&rsquo;s money table; three map drafts for your pick; your notes on the chapter 3 test.</p>
+<p><b>Next in line:</b> the real map picture; your notes on the chapter 3 test; the game&rsquo;s documents for the new flow.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
