@@ -1,0 +1,70 @@
+# Recipes unlock by day: plan and progress
+
+The owner's decision of 18 December 2026 (chat). Read this first when resuming the work; tick the steps as they land.
+The work lives on the branch `worktree-recipe-flow` (worktree `.claude/worktrees/recipe-flow`) until it is merged into
+main for the play test in Unity. Nothing here goes to TestFlight or the store without the owner's yes.
+
+## What the owner decided
+
+- "instead of using money to buy everything, i want recipes ... being unlocked along the game, and other things are
+  being purchased"; "let's unlock item in the beginning of a day, show a new recipe card - a new UI we need to build".
+- Chapter 1 (7 + 3 days): Bread, Coffee, Apple from the start, **chapter 1 only**; day 2 Juice, day 4 Choux, day 7 Cake.
+- Chapter 2 (7 + 3 days): Juice, Choux, Cake come along; day 1 Ice cream, day 3 Coconut, day 5 Cookies; Ice cream and
+  Coconut chapter 2 only.
+- The kitchen hides or shows a food's things by chapter.
+- No more choosing foods on the menu ("oven item will never exceeds three"); a menu card stays to look at while arranging.
+- Money, chapter 1, "if they play pretty well": coffee machine upgrade, coffee plates upgrade, Yoga, one plant, one or
+  two kitchen decorations, at least one extra oven, one more customer; "if play really good, should unlock slightly
+  more". After chapter 2 "pretty much everything".
+- Settled the same day: nothing affordable after day 1 is fine (Yoga stays $320); "let's make chapter 2 earns less";
+  bonus days stay as the reward; the star gift moves to the last main day; existing players keep coins, stars and
+  everything bought; foods switched off come back on; every food must fit the table.
+
+## Stage 2: the game map (owner, 18 December 2026, later)
+
+"I want to add a map for the game ... each chapter is a location on the map, and when click into that location, we then
+go inside that chapter instead of a sequential map ... player be able to play different levels in different chapter
+and the items they purchase helps out different chapters too ... Let's call this game map. I want each chapter to have
+its kind of own landscape that looks like that chapter, and the truck drives between ... instead of unlocking chapter 2
+later in chapter one, we would need to move this chapter a little forward, or we can add the unlock button on the map
+and use stars to unlock chapter".
+
+My picks (told to the owner, on the report card `qamap`, box `qa.map1218.words`):
+- Flow: main menu -> game map (locations: picnic park = chapter 1, beach = chapter 2, a closed winter cabin = chapter
+  3 "coming soon") -> tap a location, the truck drives there -> that chapter's own day list (today's map, one chapter).
+- Chapter 2 opens with an unlock button on the map, paid with stars: 10 stars (my pick). It replaces "chapter 2 opens
+  after day N" and the chapter 2 ceremony; chapter 1 needs no unlock.
+- Recipes stay tied to their chapter's days; a chapter shows the common recipes the player already has.
+- Art: three drafts of the game map (ChatGPT, Gemini, mine) for the owner's pick; code is built on a placeholder.
+- The robot play test covers both orders (chapter 1 first; hopping to chapter 2 early).
+
+Steps: G1 [ ] GameMap screen (locations, lock/unlock with stars, truck drive); G2 [ ] chapter day list per location
+(MapScreen for one chapter); G3 [ ] chapter 2 unlock moved from days to stars, ceremony and day-N star gift reworked;
+G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep it open.
+
+## Numbers behind it (play test of 3 December, `Store/review_2026-12-03`)
+
+- Chapter 1 list: $3,330 (one decoration) to $3,880 (two) at today's prices. Income days 1-7: slower player $3,170,
+  perfect $5,000; with three more days $4,760 / $8,010. So chapter 1 prices and pay stay.
+- Chapter 2: about $5,900 left to buy after the list; ten days paid roughly $11,000 to $16,000. Needs a pay factor;
+  first guess 0.65, set by the robot run.
+
+## Steps
+
+1. [ ] `Chapter.DaysPerChapter` {10, 10}; chapter 2 opens after day 7; the 20 day assets chosen and re-spread;
+       gift stars, bonus days, lessons, candy day checked.
+2. [ ] Save migration: old day indexes (12 + 16) to new (10 + 10); stars and bonus-paid lists remapped; coins, stars,
+       purchases untouched; a save version field.
+3. [ ] Recipe grants at the start of a day (`RecipeUnlocks`), with the "New recipe!" card; recipes of passed days
+       granted on load.
+4. [ ] Shop: Juice, Choux, Cake, Cookies, Coconut cards gone.
+5. [ ] Bread chapter 1 only; kitchen pieces checked in both chapters.
+6. [ ] Menu: no switching; menu card to look at in arrangement; menu lesson removed; all owned foods on.
+7. [ ] Chapter 2 pay factor.
+8. [ ] Table fit: every food of a chapter on the table with all upgrades, both chapters.
+9. [ ] Robot play test of both chapters; money table on the report; tune.
+10. [ ] Docs (MANUAL, systems, Mechanisms page), analysis checks (day numbers changed meaning from this version on).
+
+## Log
+
+- 18 Dec 2026: plan written; code map requested. Game map added as stage 2 the same afternoon.

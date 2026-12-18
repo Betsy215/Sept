@@ -95,7 +95,7 @@ img.zoomable{cursor:zoom-in}
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Now:</b> building the new game flow (recipes by day, chapters of 7 + 3 days, no menu choosing, chapter 2 earns less). Details in Current.</p>
+<p><b>Now:</b> building the new game flow (recipes by day, chapters of 7 + 3 days, no menu choosing, chapter 2 earns less), then the game map. Details in Current; the map plan is in Q&amp;A.</p>
 <p><b>Done today (18 December):</b> analysis of 17 December (Analysis). Why long players stopped: since 2026.12.07 they stop at day 4; ads are not the reason. On your word the ad before each day starts at day 2 again (in the code, for the next build).</p>
 <p><b>Store test, decided (your tick):</b> one test, three versions, once 2026.12.17 is live. A as now; B the sky icon; C the red strip screenshots and video of November. I ask your yes before it starts.</p>
 <p><b>In 2026.12.17 (0):</b> winter customers in chapter 1 (December, January); candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread; the second icon for the store test.</p>
@@ -107,6 +107,20 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qamap">
+<p style="margin-top:0"><b>The game map: each chapter a place, the truck drives between them. Yes; here is how I build it.</b> <small>18 December. Added to the new game flow as its second part.</small></p>
+<ul>
+<li><b>Flow:</b> main menu, then the game map. Tap a place, the truck drives there, and that chapter&rsquo;s own days open (today&rsquo;s day map, one chapter at a time).</li>
+<li><b>Places:</b> the picnic park (chapter 1), the beach (chapter 2), and a closed winter cabin for chapter 3 (&ldquo;coming soon&rdquo;).</li>
+<li><b>Opening chapter 2: with stars, on the map.</b> Of your two ways I take the unlock button: <b>10 stars</b>. A perfect player has them after day 4, a slower one around day 7. No more waiting for a certain day, and no chapter 2 ceremony.</li>
+<li><b>What carries over:</b> customers, ovens, plants and kitchen decoration already work in every chapter. Coffee upgrades stay chapter 1, ice cream flavours chapter 2. Recipes arrive on their own chapter&rsquo;s days.</li>
+<li><b>Pictures:</b> you get three drafts of the map to pick from (ChatGPT, Gemini, mine). I build on a placeholder until you pick.</li>
+</ul>
+<ul class="checks">
+<li><div class="fbrow"><textarea data-fb="qa.map1218.words" rows="2" placeholder="Another star price, other places, anything else"></textarea><button type="button" data-fbsend="qa.map1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map1218.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.map1218.seen"> <span><strong>Seen</strong></span></label></li>
+</ul>
+</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
@@ -114,7 +128,7 @@ img.zoomable{cursor:zoom-in}
 <p><b>2026.12.17 (0) waits for Apple&rsquo;s review</b> (submitted 17 December 4:23 pm, goes live by itself once approved): the winter customers in chapter 1, candy effect 5, the six changes listed in MVP and the second icon. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
-<p><b>Building: the new game flow (your yes of 18 December).</b> Recipes arrive with a &ldquo;New recipe!&rdquo; card at the start of a day: chapter 1 day 2 Juice, day 4 Choux, day 7 Cake; chapter 2 day 1 Ice cream, day 3 Coconut, day 5 Cookies. Both chapters 7 + 3 days. Bread, Coffee, Apple in chapter 1 only; Ice cream, Coconut in chapter 2 only; the kitchen follows. No more choosing foods; the menu card stays to look at. Shop prices stay; chapter 2 earns less. Before any build goes out you get the recipe card to look at and a robot play test of both chapters with its money table.</p>
+<p><b>Building: the new game flow (your yes of 18 December).</b> Recipes arrive with a &ldquo;New recipe!&rdquo; card at the start of a day: chapter 1 day 2 Juice, day 4 Choux, day 7 Cake; chapter 2 day 1 Ice cream, day 3 Coconut, day 5 Cookies. Both chapters 7 + 3 days. Bread, Coffee, Apple in chapter 1 only; Ice cream, Coconut in chapter 2 only; the kitchen follows. No more choosing foods; the menu card stays to look at. Shop prices stay; chapter 2 earns less. <b>Second part, the game map:</b> each chapter a place on one map, the truck drives between them, chapter 2 opens there with stars (Q&amp;A). Before any build goes out you get the recipe card to look at and a robot play test of both chapters with its money table.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
