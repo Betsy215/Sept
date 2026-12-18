@@ -17,6 +17,8 @@ using UnityEngine.UI;
 public class MenuBook : MonoBehaviour
 {
     private const int SortOrder = 40;                  // under the tutorial canvas (50), over the arrangement UI (0)
+    /// The menu only shows what is sold today; no food is switched on or off (owner, 18 December 2026).
+    public const bool LookOnly = true;
     private const float AutoOpenDelay = 0.6f;          // seconds after the arrangement starts (was 2: owner, 14 November 2026, "open faster with less delay")
     private const float StickerSize = 225f;            // on the paper
     private const float CarouselSizeSmall = 280f;      // doubled (owner, 16 October: the icons were too small)
@@ -68,7 +70,10 @@ public class MenuBook : MonoBehaviour
         font = Resources.Load<TMP_FontAsset>("Fonts & Materials/beachday SDF");
         BuildCanvas();
         BuildButton();
-        StartCoroutine(AutoOpen());
+        // The menu is a card to look at since 18 December 2026 (owner: "we shouldn't need the function of customize
+        // menu ... let's remove that function. but still keep a menu card so player can see it during arrangment"):
+        // every food the player has is on it, nothing is switched, so it no longer opens by itself (AutoOpen); it
+        // stays small under the top buttons and a tap opens it. The stickers can still be moved about on the paper.
     }
 
     private bool Arranging => phaseManager != null && phaseManager.GetCurrentPhase() == GamePhase.ARRANGEMENT
@@ -177,8 +182,7 @@ public class MenuBook : MonoBehaviour
         crt.anchoredPosition = to; crt.localScale = Vector3.one; crt.localRotation = Quaternion.identity;
         open = true;
         ShowMini(false);
-        carousel.SetActive(true);
-        StartCoroutine(Pop(carousel.transform, 0.85f));
+        // no carousel of switched-off foods any more (18 December 2026): nothing is switched off
         animating = false; busy = false; motion = null;
         if (SessionManager.Instance != null && SessionManager.Instance.MenuTutorialDue) lesson = StartCoroutine(Lesson());
     }
@@ -274,6 +278,7 @@ public class MenuBook : MonoBehaviour
 
     private bool Apply(string foodType)
     {
+        if (LookOnly) return false;
         var sm = SessionManager.Instance; if (sm == null) return false;
         var ok = sm.SetFoodEnabled(foodType, !sm.IsFoodItemEnabled(foodType));
         if (ok && levelManager != null) levelManager.ReapplyServeableItems();
@@ -283,7 +288,7 @@ public class MenuBook : MonoBehaviour
     /// A tap on a sticker: peel it off the paper or stick it on, with the flight in between.
     private void OnStickerTapped(string food, RectTransform from)
     {
-        if (busy) return;
+        if (busy || LookOnly) return;
         var sm = SessionManager.Instance; if (sm == null) return;
         var on = sm.IsFoodItemEnabled(food);
         string why;
@@ -720,6 +725,7 @@ public class MenuBook : MonoBehaviour
             {
                 // Another chapter's food (the apple on a beach day): greyed in the carousel, never on the paper, no tap.
                 // The save keeps it as it was, so it comes back by itself on its own chapter's days (owner, 16 October).
+                if (LookOnly) continue;   // not shown at all now that there is no carousel (18 December 2026)
                 offCount++;
                 var st = MakeSticker(food, carouselContent, CarouselSize, true);
                 st.localRotation = Quaternion.Euler(0, 0, (StableHash(food) % 9 - 4) * 1.5f);
@@ -740,7 +746,7 @@ public class MenuBook : MonoBehaviour
                 if (hasSpot) { x = spot.x; y = spot.y; }   // where the player left it
                 st.anchoredPosition = new Vector2(x, y); st.localRotation = Quaternion.Euler(0, 0, rot);
                 st.gameObject.AddComponent<StickerDrag>().Init(this, food, board);
-                if (!SessionManager.IsFixedFood(food)) AddCross(st, food);   // the chapter's fixed food has no cross: it stays (owner, 16 October)
+                if (!LookOnly && !SessionManager.IsFixedFood(food)) AddCross(st, food);   // the chapter's fixed food has no cross: it stays (owner, 16 October)
                 placed[food] = st;
                 if (food == hidden) st.GetComponent<Image>().color = new Color(1, 1, 1, 0);
             }
