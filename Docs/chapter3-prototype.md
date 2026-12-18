@@ -1,0 +1,48 @@
+# Chapter 3 play prototype (test builds only)
+
+Owner, 18 December 2026: "let's prototype and build out chapter 3 in a test build so we can first test out the game play
+flow ... we don't have to worry about the design for this test build. I just want to test the play."
+
+## What it is
+
+One self-contained test screen, `Assets/Scripts/Chapter3/Chapter3Proto.cs`, opened by the **Chapter 3 test** button on the
+main menu (editor, development and TestFlight builds only: `Chapter3TestButton`, same gate as the chapter 2 test button).
+It is a UI overlay on the main menu scene. It uses nothing of the real game's day: no save, no wallet, no level data, no
+OrderSystem, no CustomerManager. `Chapter.Count` stays 2. Store builds never show the button.
+
+Art is placeholder, painted by `Docs/tools/c3art.py` into `Assets/Resources/Chapter3/proto` (re-run: `python3
+Docs/tools/c3art.py Assets/Resources/Chapter3/proto`, about three minutes).
+
+## The play (the owner's words and report answers `qa.c3p.*`)
+
+- **Customers.** One standing customer in the middle of the serve table. Served in full and a table free: they sit,
+  enjoy it (`EatSeconds`), order once more from the table (one thing), then leave. Two table sets. Customers walk in at a
+  fixed interval (`SpawnGap`) whenever the standing spot is free. A customer whose patience ends leaves and is not
+  "served in full".
+- **Cookies.** Any oven (kitchen, two of them) bakes the same batch of 4 (`BatchSize`), shared over the shapes open that
+  day: 2 shapes 2+2, 3 shapes 2+1+1 (the double turns), 4 shapes one each. Baked cookies appear by themselves on small
+  stacked trays on the serve table, one tray per shape (up to `TrayCap`).
+- **Decorating.** A tap on a tray puts a cookie on the decorating tray (seen flat, two places). Tools are picked by a tap
+  and stay picked: three piping bags (white, pink, chocolate) and the sprinkles jar. A tap on a cookie with the picked
+  tool does the cookie's next step: first cream, second cream (must be another colour), sprinkles. A tap on a finished
+  cookie sends it to the serve plate (three places, tilted view). A tap on the plate sends it to the oldest order that
+  asks for exactly that cookie (shape + both creams); a cookie nobody ordered shakes and waits. The trash can is a tool
+  too: pick it, tap a cookie on the tray or the plate.
+- **Drinks.** Milk bottle and cocoa jug on the table, four serves each (`DrinkServes`); a tap serves the oldest order
+  that wants one; empty: tap the big one in the kitchen.
+- **Day.** `GuestsPerDay` customers; stars by the game's rule (3 = all served in full, 2 = 80 %, 1 = more than half).
+  The start card asks how many shapes (2, 3 or 4), since shapes will unlock along the days.
+
+Every number is a public static at the top of the class.
+
+## Testing it without hands
+
+`execute_code` recipe (kept in this doc's history: job tmp `c3.cs`): `Chapter3Proto.Open(); Chapter3Proto.Instance.BeginDay(2)`,
+then the public taps `TapTray(i)`, `TapTool(t)` (0-2 bags, 3 jar, 4 trash), `TapBoard(slot)`, `TapPlate(slot)`,
+`TapDrink(1|2)`, `TapOven(i)`, `TapBig(1|2)`, `ShowKitchen(bool)`; `State()` returns everything on one line.
+
+## Not in it yet (on purpose)
+
+Real customers/orders code, the shop, money into the wallet, tutorial, sounds of its own, real art, the kitchen swipe,
+more than one decoration, days and unlocks. When the play is right, the real build goes through OrderSystem and
+CustomerManager (hook points are listed in memory note cchapter-indoor-cafe and `Docs/chapter3-and-secret-plan.md`).
