@@ -102,7 +102,7 @@ public abstract class DayLesson : MonoBehaviour
         yield return null;
         // after the day's own opening shows (day 3's candy gift card, the start-of-day board)
         var waited = 0f;
-        while (waited < 120f && (CandyGift.Running || DayBoard.Showing)) { waited += Time.unscaledDeltaTime; yield return null; }
+        while (waited < 120f && (CandyGift.Running || DayBoard.Showing || RecipeCard.Running)) { waited += Time.unscaledDeltaTime; yield return null; }
         runStartedAt = Time.unscaledTime;
         yield return Run();
         if (SessionManager.Instance != null) SessionManager.Instance.MarkLessonSeen(id);

@@ -1,0 +1,150 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// The "New recipe!" card (owner, 18 December 2026: "let's unlock item in the beginning of a day, show a new recipe
+/// card - a new UI we need to build"). Recipes are not bought any more; each comes with a day of its chapter
+/// (SessionManager.RecipeDays). When such a day starts, LevelManager calls Prepare before the day is set up, so the
+/// food is already on the table and in the kitchen, and then Run shows one card per recipe over the arrangement; the
+/// day waits (time stands still) until Let's go. Built in code like the candy gift card (CandyGift), same paper.
+public static class RecipeCard
+{
+    /// Recipes given at this day's start, waiting for their card.
+    public static readonly List<string> Pending = new List<string>();
+    /// A card is on the screen (the menu book, the lessons and the chapter 2 demo wait for it).
+    public static bool Running { get; private set; }
+    /// Robot play tests and recordings: Let's go presses itself.
+    public static bool AutoClose;
+    /// Recordings: game time, no pause.
+    public static bool PreviewMode;
+    /// How many cards were shown since start-up (for the play-test drivers).
+    public static int Shown;
+
+    private static readonly Dictionary<string, string> Names = new Dictionary<string, string>
+    {
+        { "Juice", "Juice" }, { "Choux", "Choux" }, { "Cake", "Strawberry cake" },
+        { "IceCream", "Ice cream" }, { "Coconut", "Coconut" }, { "Cookies", "Cookies" },
+    };
+    public static string NameOf(string food) => food != null && Names.TryGetValue(food, out var n) ? n : food;
+    public const string Words = "Now on your menu!";
+
+    /// Gives the recipes that come with this day and lines up their cards. Before the day's objects are set up.
+    public static void Prepare(int dayIndex)
+    {
+        Pending.Clear();
+        var sm = SessionManager.Instance; if (sm == null || !sm.HasActiveSession()) return;
+        foreach (var food in sm.RecipesDueAt(dayIndex)) { sm.GrantRecipe(food); Pending.Add(food); }
+    }
+
+    public static bool Due => Pending.Count > 0;
+
+    private static float Dt => PreviewMode ? Time.deltaTime : Time.unscaledDeltaTime;
+    private static float Back(float k) { const float c = 1.7f; k -= 1f; return 1f + (c + 1f) * k * k * k + c * k * k; }
+
+    public static IEnumerator Run()
+    {
+        if (Pending.Count == 0 || Running) yield break;
+        Running = true;
+        var foods = new List<string>(Pending); Pending.Clear();
+        var paused = !PreviewMode; var oldScale = Time.timeScale; if (paused) { Time.timeScale = 0f; KitchenClock.Pause(); }
+        var ui = Overlay();
+        var dim = Img("Dim", ui, null, new Color(0f, 0f, 0f, 0f)); Stretch(dim.rectTransform); dim.raycastTarget = true;   // nothing under the card takes a tap
+        for (var i = 0; i < foods.Count; i++) yield return Card(ui, dim, foods[i], i == 0, paused);
+        Object.Destroy(ui.gameObject);
+        if (paused) { Time.timeScale = oldScale == 0f ? 1f : oldScale; KitchenClock.Resume(); }
+        Running = false;
+    }
+
+    private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)
+    {
+        var panel = Img("Panel", ui, Resources.Load<Sprite>("Map/day_paper"), Color.white); panel.rectTransform.sizeDelta = new Vector2(780f, 860f);
+        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
+        var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
+        var pic = Img("Food", panel.rectTransform, Resources.Load<Sprite>("UI/stickers/" + food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, 80f), new Vector2(330f, 330f));
+        var name = Txt("Name", panel.rectTransform, Title(), 60f, Ink, NameOf(food)); Place(name.rectTransform, new Vector2(0f, -128f), new Vector2(700f, 90f)); name.alpha = 0f;
+        var line = Txt("Line", panel.rectTransform, Hand(), 40f, Soft, Words); Place(line.rectTransform, new Vector2(0f, -196f), new Vector2(680f, 70f)); line.alpha = 0f;
+        var go = Img("LetsGo", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_letsgo"), Color.white); go.preserveAspect = true; Place(go.rectTransform, new Vector2(0f, -300f), new Vector2(340f, 122f));
+        var pressed = false; go.gameObject.AddComponent<Button>().onClick.AddListener(() => pressed = true); go.transform.localScale = Vector3.zero;
+        pic.transform.localScale = Vector3.zero; glow.transform.localScale = Vector3.zero; panel.transform.localScale = Vector3.one * 0.6f;
+
+        // the paper comes up
+        for (var t = 0f; t < 1f; t += Dt / 0.28f)
+        {
+            var k = Mathf.Clamp01(t); if (first) dim.color = new Color(0f, 0f, 0f, 0.55f * k);
+            panel.transform.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, Back(k)); Hold(paused); yield return null;
+        }
+        panel.transform.localScale = Vector3.one; dim.color = new Color(0f, 0f, 0f, 0.55f);
+        Sound("Audio/flower_pop");
+        // the food pops out of a glow, then its name and the line
+        for (var t = 0f; t < 1f; t += Dt / 0.42f)
+        {
+            var k = Mathf.Clamp01(t); pic.transform.localScale = Vector3.one * Back(k); glow.transform.localScale = Vector3.one * Mathf.SmoothStep(0f, 1f, k); Hold(paused); yield return null;
+        }
+        pic.transform.localScale = Vector3.one; glow.transform.localScale = Vector3.one;
+        for (var t = 0f; t < 1f; t += Dt / 0.25f) { var k = Mathf.Clamp01(t); name.alpha = k; line.alpha = k; go.transform.localScale = Vector3.one * Back(k); Hold(paused); yield return null; }
+        name.alpha = 1f; line.alpha = 1f; go.transform.localScale = Vector3.one;
+        Shown++;
+
+        // waits for Let's go: the glow breathes, the food rocks a little
+        var clock = 0f;
+        while (!pressed)
+        {
+            clock += Dt;
+            glow.transform.localScale = Vector3.one * (1f + 0.06f * Mathf.Sin(clock * 2.4f));
+            pic.transform.localRotation = Quaternion.Euler(0f, 0f, 4f * Mathf.Sin(clock * 1.7f));
+            if (AutoClose && clock > 0.4f) pressed = true;
+            Hold(paused); yield return null;
+        }
+        Sound("UI/button_crunch_go");
+        for (var t = 0f; t < 1f; t += Dt / 0.16f) { var k = Mathf.Clamp01(t); panel.transform.localScale = Vector3.one * (1f - 0.4f * k); var c = panel.color; c.a = 1f - k; panel.color = c; Hold(paused); yield return null; }
+        Object.Destroy(panel.gameObject);
+    }
+
+    /// Time stays still under the card whatever else starts up in the same frames.
+    private static void Hold(bool paused) { if (paused && Time.timeScale != 0f) Time.timeScale = 0f; }
+
+    private static void Sound(string path)
+    {
+        var c = Resources.Load<AudioClip>(path); if (c != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(c);
+    }
+
+    private static readonly Color Ink = new Color(0.36f, 0.20f, 0.09f), Soft = new Color(0.47f, 0.31f, 0.20f);
+    private static TMP_FontAsset Title() => Resources.Load<TMP_FontAsset>("Fonts & Materials/beachday SDF");
+    private static TMP_FontAsset Hand() { var f = Resources.Load<TMP_FontAsset>("Fonts & Materials/Delius SDF"); return f != null ? f : Title(); }
+
+    private static RectTransform Overlay()
+    {
+        var go = new GameObject("RecipeCard", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var c = go.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 900;
+        var sc = go.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080f, 1920f); sc.matchWidthOrHeight = 0.5f;
+        return (RectTransform)go.transform;
+    }
+
+    private static Sprite softGlow;
+    private static Sprite SoftGlow()
+    {
+        if (softGlow != null) return softGlow;
+        const int n = 64; var tex = new Texture2D(n, n, TextureFormat.RGBA32, false); var px = new Color[n * n];
+        for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
+        {
+            float u = (x + 0.5f) / n * 2f - 1f, v = (y + 0.5f) / n * 2f - 1f; var a = Mathf.Clamp01(1f - Mathf.Sqrt(u * u + v * v)); px[y * n + x] = new Color(1f, 1f, 1f, a * a);
+        }
+        tex.SetPixels(px); tex.Apply(); return softGlow = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+    }
+
+    private static Image Img(string name, RectTransform parent, Sprite sprite, Color colour)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(Image)); go.transform.SetParent(parent, false);
+        var img = go.GetComponent<Image>(); img.sprite = sprite; img.color = colour; img.raycastTarget = name == "LetsGo"; return img;
+    }
+    private static TextMeshProUGUI Txt(string name, RectTransform parent, TMP_FontAsset font, float size, Color colour, string words)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI)); go.transform.SetParent(parent, false);
+        var t = go.GetComponent<TextMeshProUGUI>(); if (font != null) t.font = font; t.fontSize = size; t.color = colour; t.text = words;
+        t.alignment = TextAlignmentOptions.Center; t.raycastTarget = false; t.enableWordWrapping = true; return t;
+    }
+    private static void Place(RectTransform rt, Vector2 pos, Vector2 size) { rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.anchoredPosition = pos; rt.sizeDelta = size; }
+    private static void Stretch(RectTransform rt) { rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero; }
+}

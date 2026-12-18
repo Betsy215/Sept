@@ -79,7 +79,7 @@ public class MenuBook : MonoBehaviour
         var t = 0f;
         while (t < AutoOpenDelay)
         {
-            if (Arranging) t += Dt; else t = 0f;
+            if (Arranging && !RecipeCard.Running) t += Dt; else t = 0f;   // after the "New recipe!" card
             yield return null;
         }
         if (!autoOpened && Arranging) Open();

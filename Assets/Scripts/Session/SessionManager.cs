@@ -20,6 +20,10 @@ public class SessionData
     // from before they were sold: it keeps all of them, once (SessionManager load); a new game starts with none.
     public List<string> kitchenDecor;
     public int kitchenDecorVersion;
+    // 0 = a save from before 18 December 2026 (chapters of 12 and 16 days, recipes bought in the shop); 1 = chapters of
+    // 10 days, recipes come with their day (SessionManager.MigrateToRecipeFlow runs once on an older save)
+    public int flowVersion;
+    public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
     // Menu book (owner, 14 October 2026): bought foods the player has switched on. A food is in play only when it is
@@ -268,7 +272,8 @@ public class SessionManager : MonoBehaviour
     /// (MenuBook.PaperColour). Cookies were held back on 13 October and are a plain chapter 1 buy since 14 October.
     public static readonly Dictionary<string, int> FoodChapter = new Dictionary<string, int>
     {
-        { "Apple", 1 }, { "Coffee", 1 }, { "IceCream", 2 }, { "Coconut", 2 }   // Coconut: bought with chapter 2 (UnlockChapter) and, since only the chapter 2 kitchen has the palm to pick from, played on chapter 2 days only (21 October)
+        { "Apple", 1 }, { "Coffee", 1 }, { "Bread", 1 },   // Bread too since 18 December 2026 (owner: "bread, coffee, apples - make these three only for chapter 1")
+        { "IceCream", 2 }, { "Coconut", 2 }   // Coconut: bought with chapter 2 (UnlockChapter) and, since only the chapter 2 kitchen has the palm to pick from, played on chapter 2 days only (21 October)
     };
     public static readonly string[] HeldBackFoods = { };   // kept for older callers; FoodChapter decides
     /// 0 for a common food, else the one chapter it belongs to.
@@ -286,7 +291,8 @@ public class SessionManager : MonoBehaviour
     public static int ChaptersStarted => Mathf.Clamp(Instance != null && (Instance.DaysDoneIn(2) > 0 || Instance.DaysDoneIn(1) >= Chapter.DaysIn(1)) ? 2 : 1, 1, Mathf.Max(1, Chapter.Count));
     /// Chapter 2 opens once day 9 is finished (owner, 20 November 2026: "I want chapter to be unlocked when day 9 is
     /// finished in chapter 1"); it opens on the map, when day 9's star is taken (ClaimChapter2); the shop's chapter locks follow. Days 10 to 12 stay playable.
-    public const int Chapter2OpensAfterDays = 9;
+    /// After day 7 since 18 December 2026 (chapters of 7 + 3 days): the last main day. The names below still say "day 9".
+    public const int Chapter2OpensAfterDays = 7;
     public static int ChaptersOpen => Mathf.Clamp(Mathf.Max(ChaptersStarted, Instance != null && Instance.currentSession != null && Instance.currentSession.chapter2Claimed ? 2 : 1), 1, Mathf.Max(1, Chapter.Count));
     /// Day 9 is finished and its star has not been taken on the map yet: the map plays the little scene that opens
     /// chapter 2 (owner, 20 November 2026: a tap on day 9, "a star show up and flies up (reward player a star ...), and
@@ -359,6 +365,121 @@ public class SessionManager : MonoBehaviour
     public static string LockReason(string key) =>
         key == StarChefName || key == StarTableName ? "Coming soon" : key == YogaHire.ItemName ? "Hire her as a customer first" : "Opens with chapter 2";
 
+    #region RECIPES BY DAY (owner, 18 December 2026)
+
+    /// Recipes are not bought any more: each comes with a day of its chapter, on a "New recipe!" card when that day
+    /// starts (owner, 18 December 2026: "let's unlock item in the beginning of a day, show a new recipe card ... at day
+    /// 2, unlock juice, at day 4 unlock choux, at day 7 unlock cake ... chapter 2, at day 1, ice cream, at day 3
+    /// coconut, at day 5 cookies"). Bread, Coffee and Apple are there from the start. The ice cream needs no purchase
+    /// (chapter 2's fixed food); it is listed for its card.
+    public static readonly (int chapter, int day, string food)[] RecipeDays =
+    {
+        (1, 2, "Juice"), (1, 4, "Choux"), (1, 7, "Cake"),
+        (2, 1, "IceCream"), (2, 3, "Coconut"), (2, 5, "Cookies"),
+    };
+    /// True for a food that comes with a day (its shop card is gone: ShopManager.RemovedCards).
+    public static bool IsRecipeByDay(string food) { foreach (var r in RecipeDays) if (r.food == food) return true; return false; }
+
+    private bool RecipeHeld(string food) =>
+        currentSession != null && ((currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Contains(food))
+                                   || (currentSession.recipeCardsSeen != null && currentSession.recipeCardsSeen.Contains(food)));
+
+    /// The recipes that arrive when this day starts: every recipe of the day's chapter whose day has come and that the
+    /// player does not have yet (so a save from before gets the ones it never bought, on its next day there).
+    public List<string> RecipesDueAt(int dayIndex)
+    {
+        var due = new List<string>(); if (currentSession == null) return due;
+        var ch = Chapter.Of(dayIndex); var day = Chapter.DayInChapter(dayIndex);
+        foreach (var r in RecipeDays) if (r.chapter == ch && r.day <= day && !RecipeHeld(r.food)) due.Add(r.food);
+        return due;
+    }
+
+    /// Gives a recipe: bought (unless it is a chapter's fixed food), marked as carded, new in the next arrangement.
+    public void GrantRecipe(string food, bool markNew = true)
+    {
+        if (currentSession == null || string.IsNullOrEmpty(food)) return;
+        if (currentSession.recipeCardsSeen == null) currentSession.recipeCardsSeen = new List<string>();
+        if (!currentSession.recipeCardsSeen.Contains(food)) currentSession.recipeCardsSeen.Add(food);
+        if (currentSession.purchasedFoodItems == null) currentSession.purchasedFoodItems = new List<string>();
+        var fixedFood = false; foreach (var kv in FixedFood) if (kv.Value == food) fixedFood = true;
+        if (!fixedFood && !currentSession.purchasedFoodItems.Contains(food))
+        {
+            currentSession.purchasedFoodItems.Add(food);
+            OnFoodItemPurchased?.Invoke(food);
+        }
+        if (markNew) NoteNew("Food:" + food); else SaveSession();
+    }
+
+    /// A recipe whose day is already finished is the player's, card or not (a save from before 18 December 2026 that
+    /// is past the day; also any save the card missed). Silent: no card, the food just wears NEW in the arrangement.
+    private void GrantPassedRecipes()
+    {
+        if (currentSession == null) return;
+        foreach (var r in RecipeDays)
+            if (DaysDoneIn(r.chapter) >= r.day && !RecipeHeld(r.food)) GrantRecipe(r.food, r.food != "IceCream");
+    }
+
+    /// Once, for a save from before 18 December 2026: its day indexes count chapters of 12 and 16 days; they become
+    /// 10 and 10. A chapter's main days went from 9 (13 in chapter 2) to 7, so whoever had finished the old main days
+    /// has finished the new ones, and the three bonus days map one to one. Coins, purchases and stars are kept: the
+    /// stars of days that no longer exist become spendable gift stars.
+    private static int NewDone(int chapter, int oldDone)
+    {
+        var oldMain = Chapter.OldDaysPerChapter[chapter - 1] - Chapter.BonusDays; var main = Chapter.MainDaysIn(chapter);
+        return oldDone <= main ? oldDone : oldDone <= oldMain ? main : main + (oldDone - oldMain);
+    }
+    /// The old day index a new day index took its place from (-1: none).
+    private static int OldDayOf(int newDay)
+    {
+        var ch = Chapter.Of(newDay); var inCh = newDay - Chapter.FirstDay(ch);   // 0-based
+        var oldFirst = 0; for (var c = 1; c < ch; c++) oldFirst += Chapter.OldDaysPerChapter[c - 1];
+        var main = Chapter.MainDaysIn(ch); var oldMain = Chapter.OldDaysPerChapter[ch - 1] - Chapter.BonusDays;
+        return oldFirst + (inCh < main ? inCh : oldMain + (inCh - main));
+    }
+    private void MigrateToRecipeFlow()
+    {
+        var s = currentSession; if (s == null || s.flowVersion >= 1) return;
+        s.flowVersion = 1;
+        const int old1 = 12, old2 = 16;
+        int Own(int i) => s.chapterDone != null && i < s.chapterDone.Count ? s.chapterDone[i] : 0;
+        var d1 = Mathf.Clamp(Mathf.Max(s.levelsCompleted, Own(0)), 0, old1);
+        var d2 = Mathf.Clamp(Mathf.Max(s.levelsCompleted - old1, Own(1)), 0, old2);
+        var wasInChapter2 = s.currentLevel >= old1;
+        int n1 = NewDone(1, d1), n2 = NewDone(2, d2);
+
+        // stars and the star bonus paid, day by day
+        var oldStars = s.levelStars ?? new List<int>(); var oldPaid = s.starBonusPaid ?? new List<int>(); var oldPaidDays = s.starBonusPaidDays ?? new List<int>();
+        var total = Chapter.DaysPerChapter[0] + Chapter.DaysPerChapter[1];
+        var stars = new List<int>(); var paid = new List<int>(); var paidDays = new List<int>(); var kept = 0; var had = 0;
+        foreach (var v in oldStars) had += v;
+        for (var d = 0; d < total; d++)
+        {
+            var o = OldDayOf(d);
+            var st = o >= 0 && o < oldStars.Count ? oldStars[o] : 0; stars.Add(st); kept += st;
+            paid.Add(o >= 0 && o < oldPaid.Count ? oldPaid[o] : 0);
+            if (oldPaidDays.Contains(o)) paidDays.Add(d);
+        }
+        while (stars.Count > 0 && stars[stars.Count - 1] == 0 && paid[paid.Count - 1] == 0) { stars.RemoveAt(stars.Count - 1); paid.RemoveAt(paid.Count - 1); }
+        s.levelStars = stars; s.starBonusPaid = paid; s.starBonusPaidDays = paidDays;
+        s.starsGranted += Mathf.Max(0, had - kept);   // the stars of the days that are gone stay spendable
+
+        s.chapterDone = new List<int> { n1, n2 };
+        s.levelsCompleted = n1 + (n1 >= Chapter.DaysPerChapter[0] ? n2 : 0);
+        s.currentLevel = wasInChapter2 ? Chapter.DaysPerChapter[0] + Mathf.Min(n2, Chapter.DaysPerChapter[1] - 1) : Mathf.Min(n1, Chapter.DaysPerChapter[0] - 1);
+
+        // the ovens a save has are settled before any recipe is given (a save with no "Oven" level counts its oven foods)
+        if (s.foodUpgradeLevels != null && !s.foodUpgradeLevels.ContainsKey("Oven"))
+        {
+            var ovens = 0; foreach (var f in s.purchasedFoodItems ?? new List<string>()) if (StationOf(f) == "Oven") ovens++;
+            s.foodUpgradeLevels["Oven"] = Mathf.Clamp(ovens, 1, 3);
+        }
+        // the ice cream's card is not for a player who has already sold some
+        if (d2 > 0) { if (s.recipeCardsSeen == null) s.recipeCardsSeen = new List<string>(); if (!s.recipeCardsSeen.Contains("IceCream")) s.recipeCardsSeen.Add("IceCream"); }
+        Debug.Log($"Save moved to chapters of 10 days: chapter 1 {d1} -> {n1} days done, chapter 2 {d2} -> {n2}, next day index {s.currentLevel}, stars {had} ({kept} on days)");
+    }
+
+    #endregion
+
     /// Chapter of the day being played (always 1 while Chapter.Count is 1).
     public static int CurrentChapter =>
         Mathf.Clamp(Chapter.Of(Instance != null ? Instance.GetCurrentLevelIndex() : 0), 1, Chapter.Count);
@@ -390,12 +511,10 @@ public class SessionManager : MonoBehaviour
     }
 
     /// Switched on in the menu book (bought or not). No session: everything is on.
-    public bool IsFoodItemEnabled(string foodType)
-    {
-        if (IsFixedFood(foodType) && IsFoodItemPurchased(foodType)) return true;   // the chapter's fixed food is always on
-        if (string.IsNullOrEmpty(foodType)) return true;
-        var list = EnabledList(); return list == null || list.Contains(foodType);
-    }
+    /// Since 18 December 2026 always true: the menu is not chosen any more (owner: "we shouldn't need the function of
+    /// customize menu, since oven item will never exceeds three, let's remove that function"); every food the player
+    /// has is in play on its chapter's days. The save's enabledFoodItems list is kept but no longer read here.
+    public bool IsFoodItemEnabled(string foodType) => true;
 
     /// The one rule: a food is in play (table, kitchen, orders) when it is bought and switched on.
     public bool IsFoodItemActive(string foodType) => IsFoodItemPurchased(foodType) && IsFoodItemEnabled(foodType) && IsFoodInSeason(foodType);
@@ -560,6 +679,7 @@ public class SessionManager : MonoBehaviour
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
         currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
+        currentSession.flowVersion = 1;
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -936,6 +1056,13 @@ public class SessionManager : MonoBehaviour
                     currentSession.savedFoodPositions = new List<SessionData.FoodItemPosition>();
                     Debug.Log("Initialized savedFoodPositions for legacy session");
                 }
+                // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
+                // every recipe whose day is already finished is the player's
+                var moved = currentSession.flowVersion < 1;
+                MigrateToRecipeFlow();
+                var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
+                GrantPassedRecipes();
+                if (moved || (currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Count != before)) SaveSession();
             }
             catch (Exception e)
             {
@@ -993,18 +1120,7 @@ public class SessionManager : MonoBehaviour
     /// The menu lesson, on the first menu a player meets: day 2 (day 1 has no arrangement, so no menu). A save from before
     /// the lesson has no flag, so it also needs a player who has finished at most day 1 and never touched the menu
     /// (every bought food on, no sticker moved): someone who has used the menu is not taught it.
-    public bool MenuTutorialDue
-    {
-        get
-        {
-            var s = currentSession;
-            if (s == null || !s.isActive || s.menuTutorialSeen || s.levelsCompleted > 1) return false;
-            if (s.menuStickerPositions != null && s.menuStickerPositions.Count > 0) return false;
-            if (s.purchasedFoodItems != null && s.enabledFoodItems != null)
-                foreach (var f in s.purchasedFoodItems) if (IsFoodInSeason(f) && !s.enabledFoodItems.Contains(f)) return false;
-            return true;
-        }
-    }
+    public bool MenuTutorialDue => false;   // no menu to choose since 18 December 2026, so no lesson (it taught taking a food off and adding it back)
     public void MarkMenuTutorialSeen() { if (currentSession == null || currentSession.menuTutorialSeen) return; currentSession.menuTutorialSeen = true; SaveSession(); }
 
     /// A one-time lesson (DayLessons) already shown in this game.

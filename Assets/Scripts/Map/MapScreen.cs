@@ -23,20 +23,23 @@ public class MapScreen : MonoBehaviour
     public Sprite truckSprite, boardSprite, starSprite, darkStarSprite, homeSprite;
 
     // Scorpio in the 1080x1920 design space (origin top left): claws top right, tail curling bottom left.
-    // Twelve days since 25 October 2026 (owner): the 16-star layout thinned to 12 along the same curve
+    // Ten days since 18 December 2026 (owner: chapters of 7 + 3 days): seven main days spaced evenly along the old
+    // curve (which had nine), ending on the star day's old place, then the three bonus days where they were.
+    // (Twelve days from 25 October 2026 until then: 640,730 760,570 880,435 965,530 800,710 700,830 615,950 535,1120 480,1330 + the same three.)
     private static readonly Vector2[] Stars =
     {
-        new Vector2(640, 730), new Vector2(760, 570), new Vector2(880, 435),
-        new Vector2(965, 530), new Vector2(800, 710), new Vector2(700, 830), new Vector2(615, 950),
-        new Vector2(535, 1120), new Vector2(480, 1330), new Vector2(380, 1510),
-        new Vector2(230, 1520), new Vector2(165, 1400)
+        new Vector2(640, 730), new Vector2(789, 538), new Vector2(951, 514), new Vector2(815, 694),
+        new Vector2(662, 883), new Vector2(546, 1096), new Vector2(480, 1330),
+        new Vector2(380, 1510), new Vector2(230, 1520), new Vector2(165, 1400)
     };
 
     // Chapter 2's constellation (16 October: Cancer, the crab, until the owner picks; Store/chapter2/map/map_ideas.py),
-    // already in the 1080x1920 design space, drawn without the chapter 1 enlargement
+    // already in the 1080x1920 design space, drawn without the chapter 1 enlargement. Ten days since 18 December 2026:
+    // every second one of the old thirteen main days (the corners stay), then the first three old bonus places.
     private static readonly Vector2[] StarsCh2 =
     {
-        new Vector2(300, 1480), new Vector2(390, 1380), new Vector2(470, 1260), new Vector2(520, 1130), new Vector2(560, 1000), new Vector2(600, 880), new Vector2(660, 770), new Vector2(760, 700), new Vector2(860, 650), new Vector2(760, 560), new Vector2(650, 520), new Vector2(560, 450), new Vector2(480, 560), new Vector2(420, 680), new Vector2(360, 800), new Vector2(300, 920)
+        new Vector2(300, 1480), new Vector2(470, 1260), new Vector2(560, 1000), new Vector2(660, 770), new Vector2(860, 650), new Vector2(650, 520), new Vector2(480, 560),
+        new Vector2(420, 680), new Vector2(360, 800), new Vector2(300, 920)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : StarsCh2;
 
@@ -66,7 +69,7 @@ public class MapScreen : MonoBehaviour
     }
 
     // ---- day 9, the day that opens chapter 2 (owner, 20 November 2026) ----
-    private const int SpecialDay = 8;                     // day 9's place in chapter 1
+    private const int SpecialDay = SessionManager.Chapter2OpensAfterDays - 1;   // the star day's place in chapter 1: its last main day (day 7 since 18 December 2026; day 9 before, and the names here still say day 9)
     private bool skipAutoCard, ceremonyRunning, pendingDay9Gift, pendingChapter2;
     private bool pendingStar2;                            // chapter 2's star day (day 6) still owes its star (29 November 2026)
     private static bool starPageShown;
@@ -267,7 +270,7 @@ public class MapScreen : MonoBehaviour
 
         var sm = SessionManager.Instance;
         var Stars = StarsOf(page);
-        var days = Chapter.DaysIn(page + 1);                     // this chapter's days (12 in chapter 1, 16 in chapter 2)
+        var days = Chapter.DaysIn(page + 1);                     // this chapter's days (10 each since 18 December 2026)
         var first = Chapter.FirstDay(page + 1);                   // this page's first day index
         var completed = sm != null ? sm.DaysDoneIn(page + 1) : 0;   // days done on this page
         var todayHere = sm == null || page + 1 <= SessionManager.ChaptersOpen;   // every open chapter has its own next day

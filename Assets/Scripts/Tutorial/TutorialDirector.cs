@@ -81,6 +81,7 @@ public class TutorialDirector : MonoBehaviour
     private IEnumerator Run2()
     {
         yield return null;
+        while (RecipeCard.Running) yield return null;   // chapter 2's "New recipe!" card for the ice cream comes first (18 December 2026)
         if (phaseManager.GetCurrentPhase() == GamePhase.ARRANGEMENT) phaseManager.OnDoneButtonClicked();   // like chapter 1's demo: straight into play
         var station = FindObjectOfType<IceCreamStation>();
         if (station == null) { CustomerManager.HoldArrivals = false; Finish2(); yield break; }

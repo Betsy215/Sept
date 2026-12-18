@@ -82,7 +82,7 @@ public class LevelManager : MonoBehaviour
     /// (SessionManager.RecordLevelStars).
     public static int StarBonus(int stars) => stars >= 3 ? ThreeStarBonus : stars == 2 ? 30 : stars == 1 ? 10 : 0;
     private int threeStarBonusPaid;
-    private int LastDayIndex => Mathf.Min(allLevels.Length, Chapter.TotalDays) - 1;
+    private int LastDayIndex => Chapter.TotalDays - 1;   // allLevels holds more days than are played (Chapter.LevelSlotOf picks them)
 
     private void Start()
     {
@@ -113,6 +113,7 @@ public class LevelManager : MonoBehaviour
             if (SessionManager.Instance.HasActiveSession())
             {
                 var savedLevel = Mathf.Min(SessionManager.Instance.GetCurrentLevelIndex(), LastDayIndex);
+                RecipeCard.Prepare(savedLevel);   // the recipes that come with this day are the player's before the table and the kitchen are set up (18 December 2026)
                 Debug.Log($"🔄 Continuing from saved session - Level {savedLevel + 1}");
                 LoadLevel(savedLevel);
             }
@@ -139,6 +140,8 @@ public class LevelManager : MonoBehaviour
             gameObject.AddComponent<TutorialDirector>().Begin(this, gamePhaseManager, orderSystem, customerManager);
         else if (TutorialDirector.IsDue2(SessionManager.Instance))   // chapter 2, first day: the waffle machine, the blender, serving an ice cream (owner, 26 October 2026)
             gameObject.AddComponent<TutorialDirector>().Begin2(this, gamePhaseManager, orderSystem, customerManager);
+
+        if (RecipeCard.Due) StartCoroutine(RecipeCard.Run());   // "New recipe!": the day waits under the card (owner, 18 December 2026)
 
         // The menu book during the arrangement phase, on every normal day (owner, 14 October)
         if (!(currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance)) && !TutorialDirector.IsDue2(SessionManager.Instance) && gamePhaseManager != null)
@@ -428,13 +431,14 @@ public class LevelManager : MonoBehaviour
     {
         HideLevelCompletePopup();
 
-        if (levelIndex >= 0 && levelIndex < allLevels.Length)
+        if (levelIndex >= 0 && levelIndex <= LastDayIndex && Chapter.LevelSlotOf(levelIndex) < allLevels.Length)
         {
             currentLevelIndex = levelIndex;
-            currentLevelData = allLevels[levelIndex];
-            // A day already finished pays half its order money on a replay (stars and the three-star bonus are unchanged)
+            currentLevelData = allLevels[Chapter.LevelSlotOf(levelIndex)];
+            // A day already finished pays half its order money on a replay (stars and the three-star bonus are unchanged);
+            // a chapter has its own share on top (Chapter.PayFactor: chapter 2 pays less since 18 December 2026)
             scoreManager.payFactor = restartPayFactor > 0f ? restartPayFactor
-                : SessionManager.Instance != null && SessionManager.Instance.IsDayDone(levelIndex) ? ReplayPayFactor : 1f;
+                : (SessionManager.Instance != null && SessionManager.Instance.IsDayDone(levelIndex) ? ReplayPayFactor : 1f) * Chapter.PayFactor(Chapter.Of(levelIndex));
             restartPayFactor = -1f;
             scoreManager.starProgressBar.Initialize(currentLevelData);
             ApplyLevelSettings();
@@ -445,7 +449,7 @@ public class LevelManager : MonoBehaviour
             Debug.Log("All levels completed!");
             // Saves from before the final-day fix can point one past the last level.
             // Treat that as the final day so the popup shows the finished state and Main Menu.
-            currentLevelIndex = allLevels.Length - 1;
+            currentLevelIndex = LastDayIndex;
             OnAllLevelsComplete();
         }
     }

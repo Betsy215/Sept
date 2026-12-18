@@ -2,15 +2,30 @@ using UnityEngine;
 
 /// <summary>
 /// Chapters and their days (chapter 2, the beach, is on since 18 October 2026; plan in Docs/history/chapter2-plan_2026-10-14.md).
-/// Chapter 1 has 12 days since 25 October 2026 (owner: "reduce the days in level 1 to be 12 days"), chapter 2 keeps 16,
-/// so the days are per chapter here and every chapter sum goes through FirstDay / DaysIn / TotalDays.
+/// Both chapters have 10 days since 18 December 2026 (7 main + 3 bonus; 12 and 16 before),
+/// and the days are per chapter here and every chapter sum goes through FirstDay / DaysIn / TotalDays.
 /// No save field: the chapter comes from the day index and levelsCompleted the save already has.
 /// Art() returns null in chapter 1 so the scenes keep their own art.
 /// </summary>
 public static class Chapter
 {
-    /// Days per chapter, chapter 1 first. The scene's LevelManager.allLevels holds the days in this order.
-    public static readonly int[] DaysPerChapter = { 12, 16 };
+    /// Days per chapter, chapter 1 first: 7 main days and 3 bonus days each (owner, 18 December 2026: "change chapter 1
+    /// from 10 + 3 days to 7+3 days ... change chapter 2 to 7+3 days as well"; they were 12 and 16, with 9 and 13 main days).
+    public static readonly int[] DaysPerChapter = { 10, 10 };
+    /// The chapters' lengths before 18 December 2026: what an older save's day indexes count in (SessionManager's migration).
+    public static readonly int[] OldDaysPerChapter = { 12, 16 };
+    /// Bonus days at a chapter's end (the map hides them until the last main day is reached).
+    public const int BonusDays = 3;
+    public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDays;
+    /// The scene's LevelManager.allLevels still holds the 28 old days (Level1-12, then Level17-32). A day plays the old
+    /// day at this place in that list: chapter 1 keeps days 1-7 and takes the three hardest (old 10-12) as its bonus
+    /// days; chapter 2 keeps its first ten (they differ only on day 1).
+    private static readonly int[] LevelSlot = { 0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
+    public static int LevelSlotOf(int dayIndex) => LevelSlot[Mathf.Clamp(dayIndex, 0, LevelSlot.Length - 1)];
+    /// The share of an order's money a chapter pays (owner, 18 December 2026: "let's make chapter 2 earns less then":
+    /// its days are longer and busier, and paid about twice what is left to buy). Set from the robot play test.
+    public static readonly float[] PayFactors = { 1f, 0.55f };
+    public static float PayFactor(int chapter) => PayFactors[Mathf.Clamp(chapter - 1, 0, PayFactors.Length - 1)];
     public static int Count = 2;                   // chapter 2 is on since 18 October 2026 (the owner: release with chapter 2); a field so a recipe can still flip it
 
     /// Days in a chapter (1-based).
@@ -41,7 +56,7 @@ public static class Chapter
     /// The day's number inside its own chapter, from 1: what the player sees (owner, 23 November 2026: "we will have more
     /// chapters, i don't want to keep counting days ... reset this every chapter, so day 1 of chapter 2 shows day 1 in
     /// day modals. but in our storage, we can store however is the best way"). The save, the stars list and the
-    /// analytics keep the one running day index (chapter 2's first day is index 12); only what is shown restarts.
+    /// analytics keep the one running day index (chapter 2's first day is index 10; it was 12 before 18 December 2026); only what is shown restarts.
     /// An index past the last day (the save's next day once every day is done) counts as the last day.
     public static int DayInChapter(int dayIndex) { var c = Of(dayIndex); return Mathf.Clamp(Mathf.Max(0, dayIndex) - FirstDay(c), 0, DaysIn(c) - 1) + 1; }
 

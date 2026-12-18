@@ -622,7 +622,9 @@ public class ShopManager : MonoBehaviour
     }
 
     /// Cards that left the shop for good: Apple is owned from the start (owner, 25 October 2026: apple, bread and coffee as the three default items)
-    private static readonly string[] RemovedCards = { "Apple" };
+    /// The recipes left on 18 December 2026: they come with their day on a "New recipe!" card (SessionManager.RecipeDays),
+    /// "and other things are being purchased" (owner). Their cookies stay in the book once the recipe is the player's.
+    private static readonly string[] RemovedCards = { "Apple", "Juice", "Choux", "Cake", "Cookies", "Coconut" };
     private static bool IsHeldBackCard(ShopItemController card) =>
         card != null && (SessionManager.IsHeldBack(card.itemName?.Trim()) || SessionManager.IsHeldBack(card.upgradeFoodType?.Trim()) || SessionManager.IsHeldBack(card.gameObject.name)
                          || (card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
