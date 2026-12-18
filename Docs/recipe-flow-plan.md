@@ -95,3 +95,20 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   `restore_pt.cs` in edit mode before using the main editor's saved game again.
 - The editor recompiles during play (setting 0, auto refresh on): do not edit C# in the worktree while a robot run plays.
 
+## Log, 18 December, evening
+
+- Slower robot (tag `normal`) played both chapters: chapter 1 $ 3,795 (days 1-7), $ 5,753 (ten days); chapter 2 at 0.55
+  $ 6,914, everything bought by its day 7 with $ 2,887 over. `Chapter.PayFactors[1]` set to 0.40. Perfect player (tag
+  `fast`) started on 0.40.
+- Verified in that run: ten-day maps, day-7 gift star, bonus days reveal, six recipe cards on their days, chapter 2
+  without bread/coffee/apple.
+- Table fault found and fixed (`FixedStation.PushOthersOff`): a food moved off the fixed station could be placed over
+  the table's edge; the clamp slid it back onto its neighbour (Juice + Choux red on chapter 2 day 1). Old fault, also
+  on main. Still open (TODO): saved food positions include the wiggle offset (`GamePhaseManager` Ready), a drift of
+  about 0.01 a day.
+- Stage 2, the game map, built: see `MapScreen` region "the game map". From the menu the game map; after a day the
+  chapter's days (`MapScreen.EnterChapter`). Chapter 2: 10 stars (`SessionManager.UnlockChapter2WithStars`). Tested by
+  hand in the second editor (locked, too few stars, unlock, drive, chapter 2 page). Placeholder art.
+- Chapter 3 play prototype built: `Docs/chapter3-prototype.md`.
+- Still to do: perfect player's table on the report; three map drafts; docs (MANUAL, systems, Mechanisms page);
+  analysis checks for the new day indexes; kitchen pieces per chapter; restore the old saved game for the main editor.

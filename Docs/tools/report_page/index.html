@@ -90,12 +90,13 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>First:</b> in Chapter 3, at the top: new tree and ginger person designs (cream, then jar decorations): tick the ones you like. The cookie chapter drafts (layout, how a cookie is made, wrong cookies, drinks) still wait for your picks. In Analysis: one choice on replay ads (tick).</p>
+<p><b>First:</b> Q&amp;A, top: the chapter 3 test and the game map, both built. Then Current: the new flow&rsquo;s money table. Still open: tree and ginger person designs (Chapter 3, top); one choice on replay ads (Analysis).</p>
 <p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
-<p><b>Now:</b> three things on one test branch. The new game flow is built; the robot (slower player) has played chapter 1: $ 3,795 in the seven main days, $ 5,753 in all ten, against $ 3,330 for your chapter 1 list. Chapter 2 is playing. The game map is written and waits for the robot to finish. The chapter 3 test is written on your answers (Q&amp;A, top) and gets its first run next.</p>
+<p><b>For you:</b> Q&amp;A, top: the chapter 3 test is built (pictures, how it plays; tick if you want it on TestFlight) and the game map is built (pictures).</p>
+<p><b>Now:</b> the perfect-player robot is playing both chapters on the new flow with chapter 2 at 40&nbsp;%. Slower player&rsquo;s money table and a fixed table fault are in Current.</p>
 <p><b>Done today (18 December):</b> analysis of 17 December (Analysis). Why long players stopped: since 2026.12.07 they stop at day 4; ads are not the reason. On your word the ad before each day starts at day 2 again (in the code, for the next build).</p>
 <p><b>Store test, decided (your tick):</b> one test, three versions, once 2026.12.17 is live. A as now; B the sky icon; C the red strip screenshots and video of November. I ask your yes before it starts.</p>
 <p><b>In 2026.12.17 (0):</b> winter customers in chapter 1 (December, January); candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread; the second icon for the store test.</p>
@@ -108,28 +109,42 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
 <div class="card" id="qac3proto">
-<p style="margin-top:0"><b>Chapter 3 test: your answers, as I build them.</b> <small>18 December. Your earlier chapter 3 messages are all kept, nothing was lost with the session.</small></p>
+<p style="margin-top:0"><b>Chapter 3 test: built and playable in the editor.</b> <small>18 December. A test screen of its own behind a &ldquo;Chapter 3 test&rdquo; button on the main menu (test builds only). Placeholder pictures, as you said: this is for the play. A robot played a whole day on it: 8 of 8 customers served, every step worked.</small></p>
+<div class="two">
+<figure><img src="c3p1218/1_play.jpg" alt=""><figcaption>1. A day with four shapes. Trays top left, serve plate, milk and cocoa. Below: the decorating tray seen flat with two cookies in work, then the three bags, the sprinkles, the trash can. The pink bag is picked.</figcaption></figure>
+<figure><img src="c3p1218/2_guests.jpg" alt=""><figcaption>2. One customer at the counter, two at the tables. The left one has finished eating and orders again.</figcaption></figure>
+<figure><img src="c3p1218/3_kitchen.jpg" alt=""><figcaption>3. The kitchen: two ovens (a batch of 4 in 8 seconds, it lands on the trays by itself), the big milk and cocoa.</figcaption></figure>
+<figure><img src="c3p1218/4_end.jpg" alt=""><figcaption>4. Day end.</figcaption></figure>
+</div>
 <table><tr><th>You wrote</th><th>What the test does</th></tr>
 <tr><td>Exact cookie</td><td>The bubble shows the exact cookie: shape, first cream, second cream, sprinkles. Only that one is accepted.</td></tr>
-<tr><td>A cookie nobody ordered waits; the serve plate holds several; a trash can like the ice cream&rsquo;s</td><td>It stays on the plate (three places). A trash can stands with the tools: pick it, tap a cookie on the plate or on the decorating tray.</td></tr>
-<tr><td>Customers walk in at a fixed interval, like the other chapters</td><td>One walks up every 10 seconds whenever the standing spot is free; a seated customer does not hold the next one back.</td></tr>
-<tr><td>One batch gives 4 cookies, shared over the shapes; shapes unlock along the days</td><td>2 shapes: 2 + 2. 3 shapes: 2 + 1 + 1, the double turning. 4 shapes: one each. The test asks at the start how many shapes (2, 3 or 4).</td></tr>
-<tr><td>Drinks like the juice: a bottle on the table with 4 serves, a bigger one in the kitchen</td><td>Milk bottle and cocoa jug on the table, 4 serves each; a tap on the big one in the kitchen refills.</td></tr>
+<tr><td>A cookie nobody ordered waits; trash can like the ice cream&rsquo;s</td><td>It stays on the plate (three places). Pick the trash can, tap a cookie on the plate or on the decorating tray.</td></tr>
+<tr><td>Customers at a fixed interval</td><td>One walks up every 10 seconds whenever the counter is free; seated customers do not hold the next one back.</td></tr>
+<tr><td>A batch gives 4, shared over the shapes</td><td>2 shapes: 2 + 2. 3 shapes: 2 + 1 + 1, the double turning. 4 shapes: one each. The start asks how many shapes (2, 3 or 4).</td></tr>
+<tr><td>Drinks like the juice, 4 serves</td><td>Milk bottle and cocoa jug on the table, 4 serves each; the big one in the kitchen refills.</td></tr>
 </table>
-<p><b>My own picks where you left it to me.</b> Three creams (white, pink, chocolate), one bag each, and one sprinkles jar. A bag is picked by a tap and stays picked, so you tap bag, cookie, cookie. The first cream covers the cookie, the second pipes a line and dots, then sprinkles. Tools sit in a row under the decorating tray, nearest the thumbs. Pictures follow here once it runs.</p>
+<p><b>How a cookie is made:</b> tap a tray, the cookie lies on the decorating tray. Tap a bag (it stays picked), tap the cookie: first cream. Another bag, tap: second cream (the same colour twice is refused). Sprinkles jar, tap. Tap the finished cookie: serve plate. Tap it there: it goes to the customer who ordered it. Nine taps a cookie; two cookies can be in work at once.</p>
+<p><b>Numbers, all easy to change:</b> 8 customers a day; 55 seconds of patience at the counter (+12 per extra thing), 45 at a table; 10 seconds of eating; cookie $ 14, drink $ 8, tip up to 30 %. First order 1 or 2 cookies and maybe a drink; table order one thing.</p>
 <ul class="checks">
-<li><p>Anything read wrong:</p><div class="fbrow"><textarea data-fb="qa.c3p.fix" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="qa.c3p.fix">Submit</button></div><span class="fbsaved" data-fbsaved="qa.c3p.fix"></span></li>
+<li><label><input type="checkbox" data-id="qa.c3p.build"> <span><strong>Make a TestFlight build so I can play it</strong> (it also carries the new recipe flow and the game map; your TestFlight saved game moves to the 10-day chapters)</span></label></li>
+<li><div class="fbrow"><textarea data-fb="qa.c3p.fix" rows="2" placeholder="What to change in the play"></textarea><button type="button" data-fbsend="qa.c3p.fix">Submit</button></div><span class="fbsaved" data-fbsaved="qa.c3p.fix"></span></li>
 <li><label><input type="checkbox" data-id="qa.c3p.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 <div class="card" id="qamap">
-<p style="margin-top:0"><b>The game map: each chapter a place, the truck drives between them. Yes; here is how I build it.</b> <small>18 December. Added to the new game flow as its second part.</small></p>
+<p style="margin-top:0"><b>The game map: built, on placeholder pictures.</b> <small>18 December. Tested in the editor: locked, too few stars, unlock, drive, chapter 2&rsquo;s days.</small></p>
+<div class="two">
+<figure><img src="map1218/1_map.jpg" alt=""><figcaption>1. The game map after three days. Chapter 2 is locked at 10 stars; chapter 3 says coming soon.</figcaption></figure>
+<figure><img src="map1218/2_card_few.jpg" alt=""><figcaption>2. A tap on chapter 2 with too few stars.</figcaption></figure>
+<figure><img src="map1218/3_card_can.jpg" alt=""><figcaption>3. With enough stars: yes or no.</figcaption></figure>
+<figure><img src="map1218/4_unlocked.jpg" alt=""><figcaption>4. Unlocked: 10 stars paid, NEW on the beach.</figcaption></figure>
+<figure><img src="map1218/5_chapter2.jpg" alt=""><figcaption>5. A tap on the beach: the truck drives there and chapter 2&rsquo;s days open. The arrow on the left leads back to the game map.</figcaption></figure>
+</div>
 <ul>
-<li><b>Flow:</b> main menu, then the game map. Tap a place, the truck drives there, and that chapter&rsquo;s own days open (today&rsquo;s day map, one chapter at a time).</li>
-<li><b>Places:</b> the picnic park (chapter 1), the beach (chapter 2), and a closed winter cabin for chapter 3 (&ldquo;coming soon&rdquo;).</li>
-<li><b>Opening chapter 2: with stars, on the map.</b> Of your two ways I take the unlock button: <b>10 stars</b>. A perfect player has them after day 4, a slower one around day 7. No more waiting for a certain day, and no chapter 2 ceremony.</li>
-<li><b>What carries over:</b> customers, ovens, plants and kitchen decoration already work in every chapter. Coffee upgrades stay chapter 1, ice cream flavours chapter 2. Recipes arrive on their own chapter&rsquo;s days.</li>
-<li><b>Pictures:</b> you get three drafts of the map to pick from (ChatGPT, Gemini, mine). I build on a placeholder until you pick.</li>
+<li><b>Flow:</b> from the main menu you land on the game map. After a day and the shop you land on the chapter&rsquo;s days as before, with the next day&rsquo;s card.</li>
+<li><b>Chapter 2:</b> 10 stars on the map. The slower robot had 10 stars after day 5, a perfect player after day 4. The scene after day 7 that opened chapter 2 is gone; day 7 still gives its gift star. Players who had already earned chapter 2 keep it.</li>
+<li><b>Each chapter&rsquo;s stars</b> show under its place (fixed since picture 1: the count now stands clear of the truck).</li>
+<li><b>Pictures:</b> placeholder cut from the game&rsquo;s own backgrounds. Three drafts of a real map (ChatGPT, Gemini, mine) come next for your pick.</li>
 </ul>
 <ul class="checks">
 <li><div class="fbrow"><textarea data-fb="qa.map1218.words" rows="2" placeholder="Another star price, other places, anything else"></textarea><button type="button" data-fbsend="qa.map1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map1218.words"></span></li>
@@ -144,7 +159,7 @@ img.zoomable{cursor:zoom-in}
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
 <div class="card" id="curflow">
-<p style="margin-top:0"><b>New game flow: first part built, the robot is playing it now.</b> <small>18 December. On its own branch; in no build yet.</small></p>
+<p style="margin-top:0"><b>New game flow: built; the slower robot has played both chapters.</b> <small>18 December. On its own branch; in no build yet. The perfect player is playing now.</small></p>
 <div class="two">
 <figure><img src="flow1218/card_juice.jpg" alt=""><figcaption>1. Day 2 starts: the card (real game).</figcaption></figure>
 <figure><img src="flow1218/after_card.jpg" alt=""><figcaption>2. After Let&rsquo;s go: the juice is on the table, marked NEW.</figcaption></figure>
@@ -156,14 +171,28 @@ img.zoomable{cursor:zoom-in}
 <li><b>Days:</b> both chapters 7 + 3. Chapter 2 opens after day 7 until the game map takes that over.</li>
 <li><b>Players who already play:</b> coins, stars and everything bought stay; stars from days that no longer exist stay spendable; recipes of days already passed are theirs. Tested on six made-up saves.</li>
 <li><b>Menu card:</b> stays small under the top buttons, a tap opens it. It no longer opens by itself, since there is nothing to choose.</li>
-<li><b>Chapter 2 earns less:</b> every order there pays 55&nbsp;%. The number is set after the robot&rsquo;s run. The stickers still show the full price ($ 20 for a juice that pays $ 11); the other way is full prices and fewer customers per day.</li>
+<li><b>Chapter 2 earns less: now 40&nbsp;%</b> (was 55&nbsp;%). At 55&nbsp;% a chapter 2 day still paid more than a chapter 1 day. The stickers still show the full price ($ 20 for a juice that pays $ 8); the other way is full prices and fewer customers per day.</li>
 </ul>
+<p><b>Money, slower player (robot, misses about one customer in four).</b></p>
+<table><tr><th></th><th>Earned</th><th>What it bought</th></tr>
+<tr><td>Chapter 1, days 1 to 7</td><td>$ 3,795</td><td>Yoga, coffee plates, kitchen rug, Grandma, a plant, two ovens ($ 3,280)</td></tr>
+<tr><td>Chapter 1, all ten days</td><td>$ 5,753</td><td>also the coffee machine, a second kitchen piece, the Chef</td></tr>
+<tr><td>Your chapter 1 list</td><td>$ 3,330</td><td>coffee machine, coffee plates, Yoga, a plant, one kitchen piece, one oven, one more customer: affordable after day 7 (the robot chose a second oven first)</td></tr>
+<tr><td>Chapter 2 at 55&nbsp;%, ten days</td><td>$ 6,914</td><td>everything in the shop by day 7, $ 2,887 left over: too much</td></tr>
+<tr><td>Chapter 2 at 40&nbsp;% (set now)</td><td>about $ 5,000</td><td>everything by about day 9, about $ 1,000 left (to be confirmed by the next run)</td></tr>
+</table>
+<p><b>Found and fixed:</b> on chapter 2&rsquo;s first morning the juice and the choux stood red and Ready was grey until one was dragged. An old fault, not from the new flow: a food moved away from the ice cream station could be sent over the table&rsquo;s edge and slide back onto its neighbour. Fixed and checked on the same table.</p>
+<div class="two">
+<figure><img src="flow1218/c2_morning_red.jpg" alt=""><figcaption>5. Before: choux and juice red, Ready grey.</figcaption></figure>
+<figure><img src="flow1218/c2_morning_fixed.jpg" alt=""><figcaption>6. After the fix, same saved places.</figcaption></figure>
+</div>
+<p><b>Checked in the run:</b> the ten-day maps, the gift star on day 7, the bonus days appearing, all six recipe cards on their days, no bread, coffee or apples in chapter 2.</p>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="cur.flow1218.card"> <span><strong>Card good</strong></span></label></li>
 <li><div class="fbrow"><textarea data-fb="cur.flow1218.words" rows="2" placeholder="Card look or words, how chapter 2 earns less, anything else"></textarea><button type="button" data-fbsend="cur.flow1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.flow1218.words"></span></li>
 </ul>
 </div>
-<p><b>Next in line:</b> the game map (plan in Q&amp;A), then the chapter 3 test build (questions in Q&amp;A).</p>
+<p><b>Next in line:</b> the perfect player&rsquo;s money table; three map drafts for your pick; your notes on the chapter 3 test.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
