@@ -10,6 +10,8 @@ python3 -I asc_release.py <version> promo-live        set PROMO_TEXT on the live
 python3 -I asc_release.py <version> auto              release by itself once approved (AFTER_APPROVAL; owner's yes, 24 November 2026)
 python3 -I asc_release.py <version> submit            create the review submission with the version and submit it
 python3 -I asc_release.py <version> release           release an approved version (PENDING_DEVELOPER_RELEASE) to the store
+python3 -I asc_release.py <version> cancel            pull the version's waiting review submission (it becomes DEVELOPER_REJECTED; owner's yes)
+python3 -I asc_release.py <version> rename <new>      give a not-yet-live version record a new version string (texts, header, screenshots stay)
 
 Screenshots and previews are copied by App Store Connect from the previous version when a version is created;
 use asc_fill.py to replace them. The privacy label has no API. The token helper is asc_token.py beside this file."""
@@ -20,7 +22,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "Bug fixing."   # 2026.12.16: the owner's words of 17 December 2026 (chat: what's new "bug fixing"; capital and full stop mine)
+WHATS_NEW = "Winter outfits for customers.\nBug fixing."   # 2026.12.17: built from the owner's own words (30 Nov "New outfits for customers.", 17 Dec "bug fixing"; chat 17 Dec: "wrap up the winter customer sprites, apply ... ship it")
+WHATS_NEW_2026_12_16 = "Bug fixing."   # 2026.12.16: the owner's words of 17 December 2026 (chat: what's new "bug fixing"; capital and full stop mine)
 WHATS_NEW_2026_12_09 = "Update visual and light effect."   # 2026.12.09: the owner's words of 9 December 2026 (report box qa.ship1209.words: ship with this text : "update visual and light effect"; capital and full stop mine)
 WHATS_NEW_2026_12_07 = "Change game balance, update promotional texts."   # 2026.12.07: the owner's words of 7 December 2026
 WHATS_NEW_2026_11_30 = "New outfits for customers.\nNew deco item for kitchen.\nUI changes and bug fixes."   # 2026.11.30: the owner's words of 30 November 2026
@@ -184,6 +187,20 @@ if __name__ == "__main__":
         api("PATCH", f"/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})
         print("submitted", v)
         print("When it goes live: check the live version page shows 1 of 1 Header Asset, else pick header_E3 again and Publish")
+
+    elif what == "cancel":
+        # 17 Dec 2026: 2026.12.16 was pulled from review so one build with the winter outfits could replace it
+        subs = api("GET", q(f"/apps/{APP}/reviewSubmissions?filter[platform]=IOS&filter[state]=WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES"))["data"]
+        if not subs: raise SystemExit("no waiting review submission")
+        for sub in subs:
+            api("PATCH", f"/reviewSubmissions/{sub['id']}", {"data": {"type": "reviewSubmissions", "id": sub["id"], "attributes": {"canceled": True}}})
+            print("review submission canceled", sub["id"], sub["attributes"].get("state"))
+
+    elif what == "rename":
+        if not ver: raise SystemExit(f"{v} does not exist")
+        new = sys.argv[3]
+        api("PATCH", f"/appStoreVersions/{ver['id']}", {"data": {"type": "appStoreVersions", "id": ver["id"], "attributes": {"versionString": new}}})
+        print("renamed", v, "->", new, ver["id"])
 
     elif what == "release":
         if not ver: raise SystemExit(f"{v} does not exist")
