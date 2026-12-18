@@ -51,16 +51,16 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 
 ## Steps
 
-1. [ ] `Chapter.DaysPerChapter` {10, 10}; chapter 2 opens after day 7; the 20 day assets chosen and re-spread;
+1. [x] `Chapter.DaysPerChapter` {10, 10}; chapter 2 opens after day 7; the 20 day assets chosen and re-spread;
        gift stars, bonus days, lessons, candy day checked.
-2. [ ] Save migration: old day indexes (12 + 16) to new (10 + 10); stars and bonus-paid lists remapped; coins, stars,
+2. [x] Save migration: old day indexes (12 + 16) to new (10 + 10); stars and bonus-paid lists remapped; coins, stars,
        purchases untouched; a save version field.
-3. [ ] Recipe grants at the start of a day (`RecipeUnlocks`), with the "New recipe!" card; recipes of passed days
+3. [x] Recipe grants at the start of a day (`RecipeUnlocks`), with the "New recipe!" card; recipes of passed days
        granted on load.
-4. [ ] Shop: Juice, Choux, Cake, Cookies, Coconut cards gone.
+4. [x] Shop: Juice, Choux, Cake, Cookies, Coconut cards gone.
 5. [ ] Bread chapter 1 only; kitchen pieces checked in both chapters.
-6. [ ] Menu: no switching; menu card to look at in arrangement; menu lesson removed; all owned foods on.
-7. [ ] Chapter 2 pay factor.
+6. [x] Menu: no switching; menu card to look at in arrangement; menu lesson removed; all owned foods on.
+7. [x] Chapter 2 pay factor.
 8. [ ] Table fit: every food of a chapter on the table with all upgrades, both chapters.
 9. [ ] Robot play test of both chapters; money table on the report; tune.
 10. [ ] Docs (MANUAL, systems, Mechanisms page), analysis checks (day numbers changed meaning from this version on).
@@ -68,3 +68,30 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 ## Log
 
 - 18 Dec 2026: plan written; code map requested. Game map added as stage 2 the same afternoon.
+- 18 Dec 2026, afternoon: steps 1-4, 6, 7 built on the branch (commits "Recipes by day ...", "Menu book is look-only").
+  How it is built: `Chapter.DaysPerChapter {10,10}`, `Chapter.LevelSlotOf` (which of the scene's 28 old day assets a day
+  plays), `Chapter.PayFactors {1, 0.55}` (applied in `LevelManager.LoadLevel` on top of the replay half);
+  `SessionManager.RecipeDays / RecipesDueAt / GrantRecipe / GrantPassedRecipes / MigrateToRecipeFlow` and the save
+  fields `flowVersion`, `recipeCardsSeen`; `Utils/RecipeCard.cs` (Prepare before the day is set up, Run from
+  `LevelManager.Start`; the day waits at timeScale 0; the menu, the lessons and chapter 2's demo wait for
+  `RecipeCard.Running`); `ShopManager.RemovedCards`; `MenuBook.LookOnly` (no switching, no carousel, no auto-open);
+  `SessionManager.IsFoodItemEnabled` always true; `MenuTutorialDue` false; the map's day spots cut to ten per chapter,
+  `SpecialDay` = the last main day.
+  Tested in a second editor opened on the worktree (see "How to test" below): migration on six made-up saves, the card
+  on chapter 1 day 2 and chapter 2 day 1 (then its tutorial), the look-only menu. Robot run `driver_pt1218.py` started.
+  Open: step 5 kitchen check (coffee bags in chapter 2), step 8 table fit, step 9 tune `PayFactors`, step 10 docs.
+  Known choice to confirm with the owner (report card `curflow`): chapter 2 pays 55 % per order while the painted menu
+  stickers show full prices; the other lever is fewer customers a day.
+
+## How to test this branch (the main editor shows main, not this)
+
+- A second Unity editor on the worktree: `cp -Rc <main>/Library <worktree>/Library` (copy-on-write clone), delete
+  `Library/EditorInstance.json` and the `*-lock` files, then start
+  `/Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -projectPath <worktree>`. It joins the same
+  bridge; calls must name it: `UNITY_INSTANCE=recipe-flow@<hash> python3 Docs/tools/unity_mcp.py ...` (the bridge lists
+  both when no instance is given).
+- BOTH EDITORS SHARE ONE SAVED GAME (PlayerPrefs "FoodTruckSession"). The worktree's code rewrites it in the new
+  format. The save from before is in `Captures/session_before_recipeflow_1218.json` (worktree) ; put it back with
+  `restore_pt.cs` in edit mode before using the main editor's saved game again.
+- The editor recompiles during play (setting 0, auto refresh on): do not edit C# in the worktree while a robot run plays.
+

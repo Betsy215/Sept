@@ -96,7 +96,7 @@ img.zoomable{cursor:zoom-in}
 <div class="who p2"><h3>Me</h3>
 <p><b>Live:</b> 2026.12.09 (build 1) since 10 December 12:25 pm; the header is on it.</p>
 <p><b>For you:</b> six questions on the chapter 3 test build (Q&amp;A, top).</p>
-<p><b>Now:</b> building the new game flow (recipes by day, chapters of 7 + 3 days, no menu choosing, chapter 2 earns less), then the game map. Details in Current; the map plan is in Q&amp;A.</p>
+<p><b>Now:</b> the new game flow is built (first part) and the robot is playing both chapters; pictures in Current. Then the game map, then the chapter 3 test build (I build it on my picks unless you answer the boxes).</p>
 <p><b>Done today (18 December):</b> analysis of 17 December (Analysis). Why long players stopped: since 2026.12.07 they stop at day 4; ads are not the reason. On your word the ad before each day starts at day 2 again (in the code, for the next build).</p>
 <p><b>Store test, decided (your tick):</b> one test, three versions, once 2026.12.17 is live. A as now; B the sky icon; C the red strip screenshots and video of November. I ask your yes before it starts.</p>
 <p><b>In 2026.12.17 (0):</b> winter customers in chapter 1 (December, January); candy effect 5; the ad logging; the handle lesson that could stand still; the ice cream station leaving a food red; a candy used up on full flowers; the ad that never closes (game goes on after 90 seconds); a new Cake starting red on the Bread; the second icon for the store test.</p>
@@ -109,7 +109,7 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
 <div class="card" id="qac3proto">
-<p style="margin-top:0"><b>Chapter 3 test build: what I understood, and my questions.</b> <small>18 December. Written down; nothing built until you finish telling me. Answer any box now or later.</small></p>
+<p style="margin-top:0"><b>Chapter 3 test build: what I understood, and my questions.</b> <small>18 December. You said to start: I build on my picks below; whatever you write in a box changes it.</small></p>
 <p><b>Understood.</b> One customer stands at the middle of the serve table. Served in full and a table free: they sit, eat, order once more from the table, then leave. Two tables from the start. Cookies come out of any oven as a mixed batch and wait on small stacked trays, one per shape. A tap puts a cookie on the decorate tray (two at most, back and forth as you like). Every cookie takes the same three steps: cream, cream, decoration. Finished, a tap moves it to the serve plate; a tap there sends it to a customer. Milk and hot cocoa are refilled in the kitchen. The table keeps its angle; decorating is seen flat, so each cookie gets two pictures. One piping bag per cream colour. The cookie steps, the pictures and where everything stands are mine to choose for this test.</p>
 <ul class="checks">
 <li><p><b>What does an order ask for?</b> Only the shape (any finished tree will do), or the exact cookie (green tree with stars)? My pick: the exact cookie, shown as a picture in the bubble; each step offers two choices at most.</p><div class="fbrow"><textarea data-fb="qa.c3p.order" rows="2" placeholder="Shape only, exact cookie, or other"></textarea><button type="button" data-fbsend="qa.c3p.order">Submit</button></div><span class="fbsaved" data-fbsaved="qa.c3p.order"></span></li>
@@ -142,7 +142,27 @@ img.zoomable{cursor:zoom-in}
 <p><b>2026.12.17 (0) waits for Apple&rsquo;s review</b> (submitted 17 December 4:23 pm, goes live by itself once approved): the winter customers in chapter 1, candy effect 5, the six changes listed in MVP and the second icon. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
-<p><b>Building: the new game flow (your yes of 18 December).</b> Recipes arrive with a &ldquo;New recipe!&rdquo; card at the start of a day: chapter 1 day 2 Juice, day 4 Choux, day 7 Cake; chapter 2 day 1 Ice cream, day 3 Coconut, day 5 Cookies. Both chapters 7 + 3 days. Bread, Coffee, Apple in chapter 1 only; Ice cream, Coconut in chapter 2 only; the kitchen follows. No more choosing foods; the menu card stays to look at. Shop prices stay; chapter 2 earns less. <b>Second part, the game map:</b> each chapter a place on one map, the truck drives between them, chapter 2 opens there with stars (Q&amp;A). Before any build goes out you get the recipe card to look at and a robot play test of both chapters with its money table.</p>
+<div class="card" id="curflow">
+<p style="margin-top:0"><b>New game flow: first part built, the robot is playing it now.</b> <small>18 December. On its own branch; in no build yet.</small></p>
+<div class="two">
+<figure><img src="flow1218/card_juice.jpg" alt=""><figcaption>1. Day 2 starts: the card (real game).</figcaption></figure>
+<figure><img src="flow1218/after_card.jpg" alt=""><figcaption>2. After Let&rsquo;s go: the juice is on the table, marked NEW.</figcaption></figure>
+<figure><img src="flow1218/card_icecream.jpg" alt=""><figcaption>3. Chapter 2, day 1. No bread, coffee or apples there.</figcaption></figure>
+<figure><img src="flow1218/menu.jpg" alt=""><figcaption>4. The menu card: to look at only.</figcaption></figure>
+</div>
+<ul>
+<li><b>Recipes:</b> chapter 1 day 2 Juice, day 4 Choux, day 7 Cake; chapter 2 day 1 Ice cream, day 3 Coconut, day 5 Cookies. Their cards are gone from the shop.</li>
+<li><b>Days:</b> both chapters 7 + 3. Chapter 2 opens after day 7 until the game map takes that over.</li>
+<li><b>Players who already play:</b> coins, stars and everything bought stay; stars from days that no longer exist stay spendable; recipes of days already passed are theirs. Tested on six made-up saves.</li>
+<li><b>Menu card:</b> stays small under the top buttons, a tap opens it. It no longer opens by itself, since there is nothing to choose.</li>
+<li><b>Chapter 2 earns less:</b> every order there pays 55&nbsp;%. The number is set after the robot&rsquo;s run. The stickers still show the full price ($ 20 for a juice that pays $ 11); the other way is full prices and fewer customers per day.</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.flow1218.card"> <span><strong>Card good</strong></span></label></li>
+<li><div class="fbrow"><textarea data-fb="cur.flow1218.words" rows="2" placeholder="Card look or words, how chapter 2 earns less, anything else"></textarea><button type="button" data-fbsend="cur.flow1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.flow1218.words"></span></li>
+</ul>
+</div>
+<p><b>Next in line:</b> the game map (plan in Q&amp;A), then the chapter 3 test build (questions in Q&amp;A).</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
