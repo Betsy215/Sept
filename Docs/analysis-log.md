@@ -94,6 +94,7 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 14 Dec | 145 | 31 | 4 | 4 | 2 | 0 | 2 | $0.003 | fewest who saw the game since November; Unity 2 ads (VN, ID), none logged |
 | 15 Dec | 151 | 31 | 2 | 2 | 2 | 2 | 22 | $0.081 | US 3ee971: days 1-7, 19 day starts, 17 between-days ads (F23); Philippines 66e0d1 played offline |
 | 16 Dec | 163 | 28 | 2 | 1 | 1 | 1 | 2 | $0.005 | Vietnam b4dec5 reached day 4 on its first day |
+| 17 Dec | ? | ? | ? | 2 | 2 | 2 | 3 | $0.022 | Apple's numbers wait for a login. Malaysia 8f458a: tutorial and days 1-4 in 26 minutes. Apple reviewer aec58c (2026.12.16) left out |
 
 Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC). Cohort columns for the last three days can still grow.
 A usual day (10-16 December): 212 saw the game, 38 opened the page, 3.1 downloaded, 1.7 finished day 1; 7 ads and $0.026.
@@ -193,6 +194,7 @@ the game logged to the end. Read 13 December.
 | 14 Dec | 6 | 0 | 0 | | 0 | 0 | $0.003 |
 | 15 Dec | 3 | 1 | 8 | US | 17 | 2 | $0.081 |
 | 16 Dec | 2 | 2 | 2 | PH, VN | 0 | 2 | $0.005 |
+| 17 Dec | 3 | 1 | 1 | MY | 1 | 1 | $0.022 |
 
 13 December: the 5 between-days ads went to one player on days 2 and 3 (US 444ae2): a day started again brings the
 ad, whatever the day (F20).
@@ -267,6 +269,27 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 ## 7. Entries
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 18 December 2026: yesterday, 17 December, asked by the owner
+
+- **One line:** a normal day: 2 new players (usual 2.9), both finished day 1 (usual 1.7), one reached day 4 on its
+  first visit; Unity 3 ads, $0.022 (usual 7 and $0.026).
+- **Store:** App Store Connect was signed out in Chrome (login page, `authResult=FAILED`); Apple's rows and check C9
+  wait for the owner's login, then are added here and on the card.
+- **Game:** Malaysia 8f458a: tutorial, days 1-4 in 26 minutes (03:58-04:24 UTC), 2 shop buys, 1 between-days ad, 1
+  coin/treat ad. China dbd845: days 1-2 (11:00-11:04). Vietnam 1e7626 (new on 14-16 Dec) back, started day 2, did
+  not finish it. 18 December so far: Vietnam c17af1 new, left at tutorial step 14.
+- **Apple's reviewers found in the data:** aec58c (US, 2026.12.16, 17 Dec 17:15 UTC, 7 minutes after that
+  submission) and 1ba4a8 (US, 2026.12.17, 18 Dec 02:32 UTC); both stop at tutorial step 2 and log `adsStarted`. Both
+  added to the excluded devices (`checks.sql`, `build_checks.py`, `Docs/analysis.md`). P2 had counted 3 new players
+  on 17 December; the real count is 2.
+- **Checks (17 December on):** C1 clear. C2 no rows (no store build with `adSlot` yet; 2026.12.17 has it). C3 clear
+  (`adsStarted` one try each). C4 Unity 3 impressions, 16 requests, $0.022; game 2 ads logged (MY): inside 2. C5 clear.
+  C6 clear (2026.12.09 plus the reviewers' builds). C7 clear (7 starts, 6 ends, a day left open by 1e7626). C8 clear
+  (no banner, Invalid Events 0). C9 waits for Apple. C10 clear.
+- **Unity Ads, 11-17 Dec against 4-10 Dec:** $0.19 against $0.27 (-31 %), requests 188 (+21 %), impressions 44
+  (+38 %), eCPM $4.35 (-50 %): more ads, cheaper countries.
+- Card: `an1218` in the report's Analysis (carries the open replay-ads choice `an.1217.keep` / `an.1217.space`).
 
 ### 17 December 2026: Monday to Wednesday (14 to 16 December), asked by the owner at 9 am
 

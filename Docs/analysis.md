@@ -25,7 +25,7 @@ Days are UTC everywhere; count players on the same UTC day as Apple's numbers. E
 AND the rate per 1,000 impressions (owner, 10 December 2026).
 
 Devices left out of player numbers (first six characters of USER_ID): the owner `ec14c6`, `85d598`; the editor
-`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`. Unity Ads' report cannot
+`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec). Unity Ads' report cannot
 leave them out, so check C4 keeps them in.
 
 ## The checks
