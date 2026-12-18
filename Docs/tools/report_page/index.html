@@ -90,7 +90,7 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>First:</b> in Chapter 3, at the top: new tree and ginger person designs (cream, then jar decorations): tick the ones you like. The cookie chapter drafts (layout, how a cookie is made, wrong cookies, drinks) still wait for your picks. In Analysis: one choice on replay ads (tick). <b>App Store Connect has signed out in Chrome:</b> please log in once, so I can add Apple&rsquo;s numbers to the 17 December analysis.</p>
+<p><b>First:</b> in Chapter 3, at the top: new tree and ginger person designs (cream, then jar decorations): tick the ones you like. The cookie chapter drafts (layout, how a cookie is made, wrong cookies, drinks) still wait for your picks. In Analysis: one choice on replay ads (tick). In Q&amp;A: why long players stopped (one tick).</p>
 <p><b>When you like:</b> cabin rooms in the blue room's colours; room 10 in two blues; room 7's cloths.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
@@ -109,11 +109,34 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qadeep">
+<p style="margin-top:0"><b>&ldquo;There used to be players who finished the whole game or more than 10 days. Why not anymore?&rdquo;</b> <small>18 December. All players since 31 October.</small></p>
+<p><b>The numbers:</b> 12 players finished day 8 or later (two finished all 28 days). All of them started between 31 October and 2 December, on versions up to 2026.11.30. Nobody who started on 2026.12.07 or 2026.12.09 has passed day 7.</p>
+<table><tr><th>Players who finished</th><th>day 1</th><th>day 3</th><th>day 4</th><th>day 5</th><th>day 8</th></tr>
+<tr><td>Before 2026.12.07 (20 Nov-7 Dec)</td><td>58</td><td>21</td><td>16</td><td>15</td><td>9</td></tr>
+<tr><td>2026.12.07 and 2026.12.09 (8-17 Dec)</td><td>21</td><td>8</td><td>4</td><td>1</td><td>0</td></tr></table>
+<p><b>Up to day 3 nothing changed</b> (about 37 % of players finish day 3 in both). <b>The wall is day 4:</b> before, 15 of 16 players who finished day 4 went on to day 5; now 1 of 4. That gap is too big to be chance (about 1 in 100).</p>
+<p><b>Why, in order of how sure I am:</b></p>
+<ol>
+<li><b>Fewer players reach the store.</b> Apple shows the game about half as often as in late November (new players a week 43-52, now about 20). About 1 new player in 10 used to go past day 8, so at 20 a week we would expect about 2 a week; there have been none in two weeks, so fewer players alone does not explain it.</li>
+<li><b>They stop exactly when the next ad is due.</b> Since 2026.12.07 the ad before a day comes from day 4 (it was day 6 in 2026.11.30) and on every replay. Players who stopped at day 3 or 4 finished a day, spent 15-60 seconds in the shop and closed the app: the moment the next day&rsquo;s ad plays. On 14 December Unity even counted an ad the game never saw end, from a player who closed the app that minute. Not proven yet: the store build cannot log an ad that is closed by quitting. <b>2026.12.17 logs every ad chance</b>, so a week after it is live I can say for sure.</li>
+<li><b>Less money from day 3 on.</b> 2026.12.07 halved tips and raised prices: day 4 now pays about 570 coins (was 770), day 5 about 510 (was 880). Day 3 is harder too: 1 in 3 players ends it with 1 star (was 1 in 6). Fewer upgrades, so the days feel slower.</li>
+</ol>
+<p>Not the cause: the rating prompt after day 3 (in since 19 November, when deep players still came) and Unity 6 (2026.12.09 players do as well as 2026.12.07 ones up to day 3).</p>
+<p><b>My pick:</b> start the first between-days ad at day 6 again, as in 2026.11.30, the version with the most long players. Keep the replay ad. I would not change tips before the ad data of 2026.12.17 is in.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.deep1218.day6"> <span>First between-days ad at day 6 again (next build)</span></label></li>
+<li><label><input type="checkbox" data-id="qa.deep1218.wait"> <span>Wait for the ad data of 2026.12.17 first</span></label></li>
+<li><label><input type="checkbox" data-id="qa.deep1218.tips"> <span>Also give back more tips</span></label></li>
+<li><div class="fbrow"><textarea data-fb="qa.deep1218.words" rows="2" placeholder="Something else"></textarea><button type="button" data-fbsend="qa.deep1218.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.deep1218.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.deep1218.seen"> <span><strong>Seen</strong></span></label></li>
+</ul>
+</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <p class="sub" style="margin:16px 0 8px"><b>In progress</b></p>
-<p><b>2026.12.16 (0) waits for Apple&rsquo;s review</b> (submitted 17 December 9:08 am, goes live by itself once approved): candy effect 5, the six changes listed in MVP and the second icon. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
+<p><b>2026.12.17 (0) waits for Apple&rsquo;s review</b> (submitted 17 December 4:23 pm, goes live by itself once approved): the winter customers in chapter 1, candy effect 5, the six changes listed in MVP and the second icon. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>2026.12.09 (build 1) is live since 10 December 12:25 pm: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
 <!--INPROGRESS-->
@@ -399,19 +422,19 @@ draw();
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
 <p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every Monday and Thursday.</p>
 <div class="card" id="an1218">
-<p style="margin-top:0"><b>17 December: a normal day. 2 new players, both finished day 1; a Malaysian player went straight to day 4.</b> <small>18 December, asked by you. UTC day. A usual day = 10 to 16 December. Apple&rsquo;s rows wait for your login to App Store Connect.</small></p>
+<p style="margin-top:0"><b>17 December: a normal day, slightly better than usual per 1,000 who saw the game. 2 new players, both finished day 1; a Malaysian player went straight to day 4.</b> <small>18 December, asked by you. UTC day. A usual day = 10 to 16 December. In brackets: per 1,000 who saw the game. No crashes.</small></p>
 <table><tr><th></th><th>17 Dec</th><th>A usual day</th></tr>
-<tr><td>Saw the game</td><td>(login)</td><td>212</td></tr>
-<tr><td>Opened the page</td><td>(login)</td><td>38</td></tr>
-<tr><td>Downloaded</td><td>(login)</td><td>3.1</td></tr>
-<tr><td>New players</td><td>2</td><td>2.9</td></tr>
-<tr><td>Finished day 1</td><td>2</td><td>1.7</td></tr>
+<tr><td>Saw the game</td><td>149</td><td>212</td></tr>
+<tr><td>Opened the page</td><td>32 (215)</td><td>38 (179)</td></tr>
+<tr><td>Downloaded</td><td>4 (27)</td><td>3.1 (15)</td></tr>
+<tr><td>New players</td><td>2 (13)</td><td>2.9 (14)</td></tr>
+<tr><td>Finished day 1</td><td>2 (13)</td><td>1.7 (8)</td></tr>
 <tr><td>Reached day 4</td><td>1</td><td>0.4</td></tr>
 <tr><td>Ads shown (Unity)</td><td>3</td><td>7</td></tr>
-<tr><td>Income</td><td>$0.022</td><td>$0.026</td></tr></table>
+<tr><td>Income</td><td>$0.022 ($0.15)</td><td>$0.026 ($0.12)</td></tr></table>
 <p><b>Who played:</b> Malaysia: tutorial and days 1 to 4 in 26 minutes, bought 2 things, watched one ad between days and one coin ad. China: days 1 and 2 in one short visit. A Vietnamese player from 14 December came back and started day 2.</p>
 <p><b>Apple&rsquo;s reviewers:</b> two of Unity&rsquo;s &ldquo;new players&rdquo; were Apple testing 2026.12.16 (17 December) and 2026.12.17 (18 December); both stop at tutorial step 2, as reviewers do. They are now left out of every count. 2026.12.17 is still waiting for review.</p>
-<p><b>Checks:</b> all ten clear (Apple&rsquo;s downloads against new players waits for the login). Unity counted 3 ads, the game logged 2: inside the usual gap. No offline play, no old versions, nobody closed the app to escape an ad.</p>
+<p><b>Checks:</b> all ten clear. Unity counted 3 ads, the game logged 2: inside the usual gap. No offline play, no old versions, nobody closed the app to escape an ad.</p>
 <p><b>Still open from 17 December, replay ads:</b> one US player replayed days 1 to 3 and got 17 ads in one hour. Choose one:</p>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="an.1217.keep"> <span>Replay ads: keep as they are</span></label></li>

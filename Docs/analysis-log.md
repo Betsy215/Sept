@@ -94,7 +94,7 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 14 Dec | 145 | 31 | 4 | 4 | 2 | 0 | 2 | $0.003 | fewest who saw the game since November; Unity 2 ads (VN, ID), none logged |
 | 15 Dec | 151 | 31 | 2 | 2 | 2 | 2 | 22 | $0.081 | US 3ee971: days 1-7, 19 day starts, 17 between-days ads (F23); Philippines 66e0d1 played offline |
 | 16 Dec | 163 | 28 | 2 | 1 | 1 | 1 | 2 | $0.005 | Vietnam b4dec5 reached day 4 on its first day |
-| 17 Dec | ? | ? | ? | 2 | 2 | 2 | 3 | $0.022 | Apple's numbers wait for a login. Malaysia 8f458a: tutorial and days 1-4 in 26 minutes. Apple reviewer aec58c (2026.12.16) left out |
+| 17 Dec | 149 | 32 | 4 | 2 | 2 | 2 | 3 | $0.022 | Apple read 18 Dec. Malaysia 8f458a: tutorial and days 1-4 in 26 minutes. Apple reviewer aec58c (2026.12.16) left out |
 
 Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC). Cohort columns for the last three days can still grow.
 A usual day (10-16 December): 212 saw the game, 38 opened the page, 3.1 downloaded, 1.7 finished day 1; 7 ads and $0.026.
@@ -274,8 +274,8 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
 
 - **One line:** a normal day: 2 new players (usual 2.9), both finished day 1 (usual 1.7), one reached day 4 on its
   first visit; Unity 3 ads, $0.022 (usual 7 and $0.026).
-- **Store:** App Store Connect was signed out in Chrome (login page, `authResult=FAILED`); Apple's rows and check C9
-  wait for the owner's login, then are added here and on the card.
+- **Store (Apple, read after the owner's login):** 149 saw the game, 32 opened the page (215 per 1,000; usual 179), 4
+  downloaded (27; usual 15), no crashes. C9: 4 downloads, 2 new players (one day; fine).
 - **Game:** Malaysia 8f458a: tutorial, days 1-4 in 26 minutes (03:58-04:24 UTC), 2 shop buys, 1 between-days ad, 1
   coin/treat ad. China dbd845: days 1-2 (11:00-11:04). Vietnam 1e7626 (new on 14-16 Dec) back, started day 2, did
   not finish it. 18 December so far: Vietnam c17af1 new, left at tutorial step 14.
@@ -289,6 +289,16 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   (no banner, Invalid Events 0). C9 waits for Apple. C10 clear.
 - **Unity Ads, 11-17 Dec against 4-10 Dec:** $0.19 against $0.27 (-31 %), requests 188 (+21 %), impressions 44
   (+38 %), eCPM $4.35 (-50 %): more ads, cheaper countries.
+- **Owner's question the same day: "there used to be players who finish all the game or more than 10 levels, why not
+  anymore"** (Q&A card `qadeep`, ticks `qa.deep1218.*`). 12 players ever finished day 8+ (03f864 US 16, e74e52 JP 20,
+  263916 ID 17, 0ce198 DE 28, 05bfca DE 8, 2131ab US 28, 425b7c PH 12, 599414 ID 18, 5062fd VN 12, 3d8e9c MY 13, 376dfc
+  VN 12, a40c24 US 19), first days 31 Oct-2 Dec, versions 26.10.26-2026.11.30; mostly in one or two long sittings.
+  Finished day 1/3/4/5/8, distinct players, before 2026.12.07 (20 Nov on): 58/21/16/15/9; 2026.12.07+: 21/8/4/1/0.
+  Day 4 to day 5: 15 of 16 against 1 of 4 (Fisher about 0.01). Day earnings 2026.12.07+ against before: day 3 414/632,
+  day 4 572/767, day 5 509/876; day 3 one-star ends 4/12 against 5/29. New players by week: 52, 43, 27, 36, 10 (to 17
+  Dec). Players who stopped at day 3-4 on 2026.12.09 (488062, d14f20, d6cb8b, b4dec5, 66e0d1, e3fd4f) closed the app
+  15-60 s after a day's end, when the next day's ad (from day 4) is due; unproven until 2026.12.17's `adSlot`. Rating
+  prompt (since 19 Nov) ruled out. Offered: first between-days ad back to day 6; wait for the ad data; tips.
 - Card: `an1218` in the report's Analysis (carries the open replay-ads choice `an.1217.keep` / `an.1217.space`).
 
 ### 17 December 2026: Monday to Wednesday (14 to 16 December), asked by the owner at 9 am
