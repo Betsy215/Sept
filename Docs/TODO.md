@@ -62,6 +62,10 @@ left over in the code and the store. Done items are removed (git history and `Do
   - The ringer switch mutes the game (Ambient audio session). Standard for casual games.
   - Editor only: "AudioManager: Cannot play music. Clip: False" once at menu start; Unity Ads shows a Placeholder ad.
 
+- **Saved food places drift by the wiggle (found 18 December 2026, not fixed).** Ready saves each food's place while
+  it still wiggles (`GamePhaseManager.OnDoneButtonClicked` saves before `StopWiggle`), so a place moves by up to about
+  0.01 units a day. Harmless so far; the fix is to stop the wiggle before saving.
+
 ## Leave alone (owner's decision, 7 October 2026)
 
 The game is live and working. These were reviewed and the owner chose not to change them. Do not "fix" them.

@@ -36,7 +36,9 @@ public static class KitchenBlender
         // no ice cream, no blender (owner, 15 November 2026: "without ice cream purchase, the blender should not be
         // there"); the kitchen picture itself no longer has one painted in (Store/kitchen_blender_patch_2026-11-15)
         var sm = SessionManager.Instance;
-        if (sm != null && sm.HasActiveSession() && !sm.IsFoodItemPurchased("IceCream")) return;
+        // and none outside the ice cream's chapter (owner, 18 December 2026: ice cream "only for chapter 2", "hide or show
+        // these items in kitchen based on chapters"): Active = bought and in this chapter
+        if (sm != null && sm.HasActiveSession() && !sm.IsFoodItemActive("IceCream")) return;
         var body = Resources.Load<Sprite>("Kitchen/blender"); if (body == null) return;
         Transform bg = null;
         foreach (var canvas in Object.FindObjectsOfType<Canvas>())

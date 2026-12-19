@@ -58,7 +58,8 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 3. [x] Recipe grants at the start of a day (`RecipeUnlocks`), with the "New recipe!" card; recipes of passed days
        granted on load.
 4. [x] Shop: Juice, Choux, Cake, Cookies, Coconut cards gone.
-5. [ ] Bread chapter 1 only; kitchen pieces checked in both chapters.
+5. [x] Bread chapter 1 only; kitchen pieces checked in both chapters (18 December: coffee bags hide outside chapter 1,
+   `CoffeeInKitchen.Start`; the blender hides outside chapter 2, `KitchenBlender.Apply` asks `IsFoodItemActive`).
 6. [x] Menu: no switching; menu card to look at in arrangement; menu lesson removed; all owned foods on.
 7. [x] Chapter 2 pay factor.
 8. [ ] Table fit: every food of a chapter on the table with all upgrades, both chapters.
@@ -112,3 +113,8 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 - Chapter 3 play prototype built: `Docs/chapter3-prototype.md`.
 - Still to do: perfect player's table on the report; three map drafts; docs (MANUAL, systems, Mechanisms page);
   analysis checks for the new day indexes; kitchen pieces per chapter; restore the old saved game for the main editor.
+- Later the same evening: perfect robot (tag `fast`, pay 0.40) chapter 1 $ 6,039 / $ 9,779, chapter 2 $ 6,702; slower robot
+  again (tag `normal40`) chapter 1 $ 3,455 / $ 5,506, chapter 2 $ 4,928, the last shop piece after chapter 2 day 9, $ 654
+  left. All three runs clean. Game map: back to the map and the chapter 1 tap tested; migration re-run on the six made-up
+  saves with the new chapter 2 rule (stars kept, +1 gift star where chapter 2 was earned without it). The main editor's
+  old-format saved game was put back (`Captures/session_before_recipeflow_1218.json`).

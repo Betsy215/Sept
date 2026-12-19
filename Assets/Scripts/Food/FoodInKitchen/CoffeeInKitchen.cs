@@ -20,6 +20,14 @@ public class CoffeeInKitchen : MonoBehaviour, IPointerClickHandler
         originalScale = transform.localScale;
     }
 
+    // Coffee is a chapter 1 food: no bags in another chapter's kitchen (owner, 18 December 2026: "we also need to hide
+    // or show these items in kitchen based on chapters"). Fails open without a session, like KitchenFoodGate.
+    private void Start()
+    {
+        var sm = SessionManager.Instance;
+        if (sm != null && sm.HasActiveSession() && !sm.IsFoodItemActive("Coffee")) gameObject.SetActive(false);
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
         if (Time.timeScale == 0f) return; // paused: UI taps still arrive, gameplay must not
