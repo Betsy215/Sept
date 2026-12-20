@@ -109,14 +109,15 @@ public class SimpleScorePopup : MonoBehaviour
     /// see-through in each), so the yellow can carry its own brown rim: plain yellow does not read on the white paper.
     private void ColourTips(float basePoints, float bonusPoints, TipLevel level)
     {
-        var total = " " + Money.Format(basePoints); var tips = " Tips: " + Money.Format(bonusPoints);
-        textComponent.text = total + "\n<alpha=#00>" + tips;
+        // one line, "Tip: $ 5", when the food itself paid nothing (Pay.TipsOnly, 20 December 2026)
+        var one = basePoints <= 0f; var total = one ? "" : " " + Money.Format(basePoints) + "\n"; var tips = (one ? " Tip: " : " Tips: ") + Money.Format(bonusPoints);
+        textComponent.text = total + "<alpha=#00>" + tips;
         var go = new GameObject("TipsLine", typeof(RectTransform)); go.transform.SetParent(textComponent.transform.parent, false);
         var rt = (RectTransform)go.transform; var from = textComponent.rectTransform;
         rt.anchorMin = from.anchorMin; rt.anchorMax = from.anchorMax; rt.offsetMin = from.offsetMin; rt.offsetMax = from.offsetMax; rt.anchoredPosition = from.anchoredPosition;
         var line = go.AddComponent<TextMeshProUGUI>();
         line.font = textComponent.font; line.fontSize = textComponent.fontSize; line.fontStyle = textComponent.fontStyle; line.alignment = textComponent.alignment; line.raycastTarget = false;
-        line.text = "<alpha=#00>" + total + "\n<alpha=#FF>" + tips;
+        line.text = "<alpha=#00>" + total + "<alpha=#FF>" + tips;
         line.color = level == TipLevel.Perfect ? TipGreen : level == TipLevel.Nice ? TipYellow : TipGrey;
         if (level == TipLevel.Nice) line.fontMaterial.SetColor(ShaderUtilities.ID_OutlineColor, TipYellowDark);   // its own copy of the material
     }
@@ -184,7 +185,7 @@ public class SimpleScorePopup : MonoBehaviour
         if (bonusPoints > 0)
         {
             // Whole dollars in the one money look (26 November 2026); the amounts come rounded from ScoreManager
-            popupText = " " + Money.Format(basePoints) + "\n Tips: " + Money.Format(bonusPoints);
+            popupText = basePoints > 0f ? " " + Money.Format(basePoints) + "\n Tips: " + Money.Format(bonusPoints) : " Tip: " + Money.Format(bonusPoints);
             textColor = new Color(0.09f, 0.06f, 0.04f);   // money: black letters, cream rim from the font material (owner, 16 October)
         }
         else

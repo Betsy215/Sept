@@ -65,6 +65,8 @@ public class DayEndPreview : MonoBehaviour
     public static int StarsToday = 3;
     private static string StarsLabel => StarsToday == 1 ? "1 star" : StarsToday + " stars";
 
+    /// The first money row's words: the day's pay since 20 December 2026 (Pay.TipsOnly), the order sale before.
+    public static string SaleWords => Pay.TipsOnly ? "Day's pay" : "Order sale";
     public static IEnumerator Play(LevelManager lm, Coroutine stars, float sale, float tips, float bonus, float wallet)
     {
         var p = Prepare(lm, sale, tips, bonus, wallet);
@@ -123,7 +125,7 @@ public class DayEndPreview : MonoBehaviour
         p.sale.transform.localScale = p.tip.transform.localScale = Vector3.one;
         if (p.hen != null) p.hen.gameObject.SetActive(false);
         yield return new WaitForSeconds(1f);
-        yield return lm.StartCoroutine(lm.AnimateFullTransfer(p.sale, p.total, "Order Sale:", "Earned:", sale, wallet - tips - bonus));
+        yield return lm.StartCoroutine(lm.AnimateFullTransfer(p.sale, p.total, SaleWords + ":", "Earned:", sale, wallet - tips - bonus));
         yield return new WaitForSeconds(1f);
         yield return lm.StartCoroutine(lm.AnimateFullTransfer(p.tip, p.total, "Tips:", "Earned:", tips, wallet - bonus));
         if (bonus > 0) LevelManager.SetMoneyLine(p.total, "Earned:", Money.Format(wallet));
@@ -148,7 +150,7 @@ public class DayEndPreview : MonoBehaviour
             l.transform.localScale = Vector3.one; l.transform.localRotation = Quaternion.identity; l.gameObject.SetActive(true);
         }
         p.total.color = totalColor; p.total.transform.localScale = Vector3.one;
-        LevelManager.SetMoneyLine(p.sale, "Today Sale:", Money.Format(sale));
+        LevelManager.SetMoneyLine(p.sale, SaleWords + ":", Money.Format(sale));
         LevelManager.SetMoneyLine(p.tip, "Tips Earned:", Money.Format(tips));
         p.shown = Mathf.Max(0f, wallet - sale - tips - bonus);
         LevelManager.SetMoneyLine(p.total, "Earned:", Money.Format(p.shown));
@@ -288,7 +290,7 @@ public class DayEndPreview : MonoBehaviour
         paper.anchoredPosition = Vector2.zero;
         // pieces of the receipt picture (958 x 1042): the torn top with its dashes, plain paper, the dash line, the torn bottom
         float topH = 120f * k, dashH = 28f * k, botH = 82f * k;
-        var lines = new List<(string words, string money, float size)> { ("Order sale", Money.Format(saleAmt), 44f), ("Tips", Money.Format(tipAmt), 44f) };
+        var lines = new List<(string words, string money, float size)> { (SaleWords, Money.Format(saleAmt), 44f), ("Tips", Money.Format(tipAmt), 44f) };
         if (bonusAmt > 0) lines.Add((StarsLabel, "+" + Money.Format(bonusAmt), 44f));
         const float lineH = 54f, todayH = 78f;
         var y = topH - 12f;
@@ -362,7 +364,7 @@ public class DayEndPreview : MonoBehaviour
         var hand = Resources.Load<TMP_FontAsset>("Fonts & Materials/Delius SDF");
         var todayLine = Instantiate(tip.gameObject, tip.transform.parent).GetComponent<TextMeshProUGUI>();
         todayLine.name = "TodayLine"; todayLine.transform.SetParent(root, true);
-        var rows = new List<(TextMeshProUGUI l, string words, string money, float y)> { (sale, "Order sale", Money.Format(saleAmt), SaleY), (tip, "Tips", Money.Format(tipAmt), TipY) };
+        var rows = new List<(TextMeshProUGUI l, string words, string money, float y)> { (sale, SaleWords, Money.Format(saleAmt), SaleY), (tip, "Tips", Money.Format(tipAmt), TipY) };
         if (bonusAmt > 0) rows.Add((bonusLine, StarsLabel, "+" + Money.Format(bonusAmt), BonusY));
         foreach (var r in rows) { Hand(r.l, hand, r.words, r.money, RowSize); r.l.maxVisibleCharacters = 0; }
         const float TodayY = 178f;
@@ -414,7 +416,7 @@ public class DayEndPreview : MonoBehaviour
         var todayLine = Instantiate(tip.gameObject, tip.transform.parent).GetComponent<TextMeshProUGUI>();
         todayLine.name = "TodayLine"; todayLine.transform.SetParent(root, true);
         var rows = new List<(TextMeshProUGUI l, string words, string money, float y, float amount, Color c, float tilt)>
-            { (sale, "Order sale", Money.Format(saleAmt), SaleY, saleAmt, Mint, 1.2f), (tip, "Tips", Money.Format(tipAmt), TipY, tipAmt, Yellow, -1.1f) };
+            { (sale, SaleWords, Money.Format(saleAmt), SaleY, saleAmt, Mint, 1.2f), (tip, "Tips", Money.Format(tipAmt), TipY, tipAmt, Yellow, -1.1f) };
         if (bonusAmt > 0) rows.Add((bonusLine, StarsLabel, "+" + Money.Format(bonusAmt), BonusY, bonusAmt, Pinkish, 0.9f));
         var layer = new GameObject("DayEndSlips", typeof(RectTransform)).GetComponent<RectTransform>();
         layer.SetParent(sale.transform.parent, false); layer.anchorMin = Vector2.zero; layer.anchorMax = Vector2.one; layer.offsetMin = layer.offsetMax = Vector2.zero;

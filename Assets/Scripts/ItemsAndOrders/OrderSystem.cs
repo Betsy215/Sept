@@ -817,7 +817,7 @@ public class OrderSystem : MonoBehaviour
         if (scoreManager != null)
         {
             SimpleScorePopup.PendingTip = tipLevel;
-            scoreManager.AwardOrderCompletionBonus(order.timer, order.basePoints, order.tipMultiplier);
+            scoreManager.AwardOrderCompletionBonus(order.timer, order.displayTime, order.basePoints, order.tipMultiplier);
             SimpleScorePopup.PendingTip = SimpleScorePopup.TipLevel.None;
         }
 

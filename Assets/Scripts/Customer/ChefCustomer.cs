@@ -12,6 +12,7 @@ public class ChefCustomer : CustomerController
     public override float PatienceLevel => patienceLevel;
     public override string[] PreferredFoods => preferredFoods;
     public override float OrderDelay => orderDelay;
+    public override float TipMultiplier => 2f;   // since 20 December 2026: food pays nothing, so the big order's worth is a double tip
     public override int MinOrderItems => 99;   // clamped to the day's maximum by CustomerManager.ClampMinOrderItems
 
     protected override void Awake()

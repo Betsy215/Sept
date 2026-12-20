@@ -1194,7 +1194,7 @@ public class ShopManager : MonoBehaviour
     // --- A star for coins (owner, 19 November 2026: "player can buy 1 star in shop using 1000 coin", then "actually, use
     // 999 coin"): a card on the coins tab, cloned like the others, bought as often as the coins allow. ---------------
     public const string CoinStarCardName = "CoinStar";   // not "Star...": names that start so belong to the star tab
-    public const int CoinStarPrice = 2000;   // owner, 4 December 2026: "change star price from 999 to 2000"
+    public const int CoinStarPrice = 700;   // 2000 until 20 December 2026 (owner, 4 December: "change star price from 999 to 2000"); a third with the new money rule
 
     private void EnsureCoinStarCard()
     {

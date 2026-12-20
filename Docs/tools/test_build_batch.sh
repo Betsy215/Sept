@@ -1,0 +1,25 @@
+#!/bin/bash
+# One test build WITHOUT an open editor: batchmode export of the checkout this file is in (main or a worktree), archive,
+# upload. Made for build 2026.12.20 (1): the open editor stood on a modal dialog nobody could click ("Enable Frame Timing
+# Stats", then "Packages with Errors"). The checkout's own editor must be CLOSED; the version is the one committed in
+# ProjectSettings (set it there first). Afterwards: git checkout the export's side effects in ProjectSettings.
+#   bash Docs/tools/test_build_batch.sh <version>-<build> [upload]
+V="$1"
+P="$(cd "$(dirname "$0")/../.." && pwd)"; BUILDS=/Users/betzthebest/Desktop/Sept/Builds; A=$BUILDS/archives/FoodTruckCafe-$V.xcarchive
+if [ "$2" != "upload" ]; then
+  rm -f $P/Temp/UnityLockfile
+  echo "export start $(date +%H:%M:%S)"
+  /Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath $P -buildTarget iOS -executeMethod CommandLineBuild.iOS -exportPath $BUILDS/iOS-$V -logFile $BUILDS/export-$V.log
+  echo "export exit $? $(date +%H:%M:%S): $(grep 'CommandLineBuild:' $BUILDS/export-$V.log | tail -1 | cut -c1-120)"
+  grep -q "CommandLineBuild: Succeeded" $BUILDS/export-$V.log || { grep -n "error\|Error" $BUILDS/export-$V.log | tail -8 | cut -c1-200; exit 1; }
+  cd $BUILDS/iOS-$V || exit 1
+  echo "version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist) ($(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist))"
+  rm -rf "$A"
+  xcodebuild -workspace Unity-iPhone.xcworkspace -scheme Unity-iPhone -configuration Release -destination generic/platform=iOS -archivePath "$A" archive -allowProvisioningUpdates DEVELOPMENT_TEAM=XY39924J9T CODE_SIGN_STYLE=Automatic ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO > $BUILDS/archives/archive-$V.log 2>&1
+  tail -3 $BUILDS/archives/archive-$V.log | grep -E "ARCHIVE (SUCCEEDED|FAILED)" || { echo "archive failed"; tail -20 $BUILDS/archives/archive-$V.log; exit 1; }
+fi
+[ -d "$A" ] || { echo "no archive $A"; exit 1; }
+rm -rf /tmp/ftc-upload-$V
+xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist $BUILDS/archives/exportOptions-upload.plist -exportPath /tmp/ftc-upload-$V -allowProvisioningUpdates > $BUILDS/archives/upload-$V.log 2>&1
+grep -E "EXPORT SUCCEEDED|EXPORT FAILED|Upload succeeded|Failed to Use Accounts|session has expired|PLA Update|Pre-Release Train" $BUILDS/archives/upload-$V.log | head -6
+echo "done $(date +%H:%M:%S)"

@@ -19,12 +19,12 @@ public class DailyTreats : MonoBehaviour
     public const string StreakKey = "ftc.daily.streak";   // days collected in the current row, 1..RowDays
     public const string PendingKey = "ftc.daily.pending"; // coins collected with no game running
 
-    public const int DailyCoins = 50;
+    public const int DailyCoins = 20;   // 50 until 20 December 2026: the amounts follow the new money rule (a day pays about 200)
     public const int RowDays = 4;       // the row's length; its last day gives the gift
-    public const int Day5Bonus = 100;   // the last day's surprise (the name is from the five-day row)
+    public const int Day5Bonus = 40;   // the last day's surprise (the name is from the five-day row)
     /// Each day of the row gives a different amount (owner, 26 November 2026: "make them different numbers of coins"):
     /// 30, 50, 70, then the gift's 150: the same 300 over the row as the old 50, 50, 50, 150.
-    public static readonly int[] DayCoins = { 30, 50, 70, DailyCoins + Day5Bonus };
+    public static readonly int[] DayCoins = { 10, 20, 30, DailyCoins + Day5Bonus };   // 30, 50, 70, 150 until 20 December 2026
     public static int CoinsFor(int day) => DayCoins[Mathf.Clamp(day, 1, DayCoins.Length) - 1];
 
     /// The card's look (26 November 2026, DailyTreatsPreview): the owner picked 3, Spotlight and trail, with every treat

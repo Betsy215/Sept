@@ -75,3 +75,29 @@ CustomerManager (hook points are listed in memory note cchapter-indoor-cafe and 
 - **Kitchen ovens:** on the game's own oven spots, read from `KitchenScene.unity` (`Canvas/bg/ovens/spot1`, `spot2`: the right-hand column). `oven0` is the blue oven (IMG_4464) on top, `oven1` the white one (IMG_4461) under it. Nothing stands on the left cabinet.
 - **Entry from the game map (test builds):** `MapScreen.TapPlace(3)` drives the truck to chapter 3's place and calls `Chapter3Proto.Open()`; the red X returns to the map. `MapScreen.TestOpen` is true in TestFlight and development builds only (`MapScreen.OpenAllInEditor` switches it on in the editor for tests).
 - **Sitting and eating customers:** first ChatGPT lineups of 20 December in `Store/characters/seated_2026-12-20` (REST = seated, BITE = one empty hand lifted; the game would draw the food into the hand). Drafts on the report (card `c3seat1220`, ticks `cur.seat1220.good` / `.words`); nothing in the game.
+
+## Changes of 20 December 2026, third batch (in test build 2026.12.20 (1))
+
+The owner's notes of the afternoon, each built and played by the robot recipe (`c3.cs`, updated):
+
+- **Live decorating** ("the cream tube or the deco jar actually shows up above the cookie and doing things on the cookie"):
+  `Decorate` brings the bag (`<bag>_use`) or the jar over the cookie; flood = the bag circles while the cream spreads,
+  pipe = the bag follows the line, jar = it tilts and sprinkles fall (`Fall`); `FinishAnim` ends it early when the
+  cookie is tapped again. Effects sit on `fxLayer`.
+- **Sounds** ("find proper sound effect and apply"): `Assets/Resources/Chapter3/sfx/` cut by `Docs/tools/c3_sounds.sh`,
+  whose header names the three Pixabay sources (squeeze, sprinkle, cookie on the board); oven, pour and drink are cuts of
+  the game's own sounds. Played by `Sfx(...)`; a wrong tap plays the game's wrong-item sound (`Nope`). Downloads deleted.
+- **Cookies** ("every cookie has two steps ... the deco is optional ... colours easier to tell"): two creams always,
+  sprinkles on half (`SprinkleChance`), two cookies of one order never the same; creams white / strong pink / dark
+  chocolate (`CreamColor`), sprinkles redrawn as bold rods, the piped line thicker (`c3art_parts.py`).
+- **No patience** ("remove the patient system for this chapter ... fixed amount of time per day"): `NoPatience` = true,
+  the day lasts `DaySeconds` (150); a customer comes `SpawnGap` (10 s) after the one before once the counter is free
+  (it already did). Stars by customers served at the counter (8 = three). The start card has a tap switch back.
+- **Room** ("number seven plum evening ... two small table at each end of the window"): room 7
+  (`Store/cchapter_2026-12-08_room7/room7_empty.png`); the two seats are the ends of its window seat
+  (`SeatLine`, `SeatPos`), a small round table (`smalltable`, cut from the set) in front of each, the guest behind a
+  mask (`SeatClip`) so the table covers the legs.
+- **Simpler serving** ("the place the cookies goes on serve plate and then go to serve. It's a little bit confusing ...
+  people will only order drinks when they sit down"): no serve plate (`UsePlate` = false): a tap on a finished cookie
+  sends it to the customer who wants it; counter orders are 1 or 2 cookies, a seated guest orders one drink.
+

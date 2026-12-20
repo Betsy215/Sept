@@ -94,6 +94,11 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 - BOTH EDITORS SHARE ONE SAVED GAME (PlayerPrefs "FoodTruckSession"). The worktree's code rewrites it in the new
   format. The save from before is in `Captures/session_before_recipeflow_1218.json` (worktree) ; put it back with
   `restore_pt.cs` in edit mode before using the main editor's saved game again.
+- When the window editor stands on a dialog (every bridge call answers `success:false` with nulls; seen 20 December:
+  "Enable Frame Timing Stats" at a build's start, "Packages with Errors" at the editor's start): close it and use the
+  editor WITHOUT a window, `bash Docs/tools/editor_nowindow.sh` in the background. Bridge, play mode and the robot
+  drivers work in it (no Game view pictures). Open `Assets/Scenes/MainMenu.unity` before Play. Test builds without an
+  open editor: `bash Docs/tools/test_build_batch.sh <ver>-<n>`.
 - The editor recompiles during play (setting 0, auto refresh on): do not edit C# in the worktree while a robot run plays.
 
 ## Log, 18 December, evening
@@ -129,3 +134,12 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   `Docs/chapter3-prototype.md`.
 
 - **20 December 2026, second batch:** recipe card shows the food's picture alone (`RecipeCard.Icon`, pictures in `Resources/UI/icons`, cut from the stickers by `Docs/tools/food_icons.py`; no sticker, no price). Game map: pinch zoom (`MapPinch`, from the map's whole width to 1.7 times; mouse wheel in the editor) and, in test builds only, every chapter open (`MapScreen.TestOpen`, `SessionManager.OpenChapter2ForTest`; chapter 3 opens the chapter 3 test). Test build 2026.12.20 (0) uploaded from this branch at 11:27 am (`wtbuild.sh` shape: `test_build.sh` with the worktree's editor). Owner's money idea (tips + a day's pay by stars, no food prices): my view is on the report (card `qaecon`, ticks `qa.econ1220.go` / `.words` / `.seen`); nothing built.
+
+## Log, 20 December
+
+- Test build 2026.12.20 (0) at 11:30, 2026.12.20 (1) at 13:41 (chapter 3 third batch, `Docs/chapter3-prototype.md`);
+  build 1 went through the window-less export.
+- MONEY RULE CHANGED on the owner's tick (`qa.econ1220.go`) and note ("we made a big change to the game economy ...
+  just change it"): tips and a day's pay, prices at about a third. All of it in `Docs/systems/05-scoring-session-shop.md`
+  (section Money). In no build yet; a build needs the owner's yes.
+

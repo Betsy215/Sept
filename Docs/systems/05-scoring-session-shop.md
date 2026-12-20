@@ -5,7 +5,33 @@ the report's Mechanisms page; the cards' prices live in `Assets/Scenes/Shop.unit
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`; it describes stars from money thresholds, a
 nine-card shop, a far smaller save and a Shop that led straight to the next day.)
 
-## Money (`Scoring/ScoreManager.cs`)
+## Money (`Scoring/ScoreManager.cs`, `Utils/Money.cs` class `Pay`)
+
+**Since 20 December 2026 (branch `worktree-recipe-flow`): tips and a day's pay.** The owner's idea, ticked on the report
+("Build it this way"), then: "we made a big change to the game economy and mechanism ... updating the prices on the
+items and in the store shop description shop panel ... balance ... tutorial ... just change it". `Pay.TipsOnly` = true:
+
+- Served food pays nothing. The points table on the `ScoreManager` still feeds the level score (`GetCurrentScore`), which
+  nothing shows any more.
+- A customer served whole leaves a tip (`Pay.Tip`) by the patience flowers left when the last item is served (a served
+  item fills the bar to the next whole flower first, so the count is whole): all flowers $ 5, one $ 1, evenly between.
+  Chapter 1 (three flowers): 5 / 3 / 1. Chapter 2 (four): 5 / 4 / 2 / 1. Times the
+  customer's multiplier (Grandma 2, Chef 2 since this change, Businessman 3). `OrderSystem.CompleteOrder` passes the
+  order's `displayTime`. A customer who leaves pays nothing, also for what was served.
+- The day's pay at the day's end: 100 / 150 / 200 for 1 / 2 / 3 stars (`Pay.DayPay`, through the old
+  `LevelManager.StarBonus` and `SessionManager.RecordLevelStars`): a day pays up to its best, a better replay pays the
+  gain. Tips are paid in full on a replay (`payFactor` is 1); `Chapter.PayFactor` is 1 for every chapter.
+- The day-end card: first row "Day's pay" (what was paid now), second row "Tips"; no star line
+  (`DayEndPreview.SaleWords`, `LevelManager.ShowLevelCompletePopup`). The receipt over a customer: one line, "Tip: $ 5".
+- Old saves (`SessionData.payVersion` 0): `MigrateToDayPay` counts every finished day as paid for its best stars; the
+  coins stay. Analytics `dayEarnings` = tips + the day's pay paid now (it was the level score).
+- Prices went to about a third (a day pays about 150 to 280): the scene's cards by `Docs/tools/shop_prices.py`
+  (Candies 35, Yoga 110, Coffee plates 130, PotGreen 150, Grandma 200, Oven 200, Coffee machine 220, Chef 240,
+  Ice cream 300, PotFlowers 300, Businessman 450), kitchen decorations 120 / 190 / 220 / 250, the coin-to-star card 700,
+  Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
+- `Pay.TipsOnly = false` brings the rules below back (prices would have to follow).
+
+**Before (live versions up to 2026.12.17):**
 
 - Sale price per item: the points table on the `ScoreManager` in GameSceneOne (an unlisted food pays 0). Ice cream
   pays per scoop (`AwardItemPointsValue(food, scoops)`).

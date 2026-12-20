@@ -25,10 +25,10 @@ public static class KitchenDecor
     // the places are sets.json's (the overlay pictures are cropped to their things with 4 px of air)
     public static readonly Def[] Defs =
     {
-        new Def { name = "KDecorTop",   art = "set_top",   price = 550, place = new Rect(111f, 15f, 387f, 189f) },
-        new Def { name = "KDecorRail",  art = "set_rail",  price = 650, place = new Rect(555f, 40f, 439f, 244f) },
-        new Def { name = "KDecorShelf", art = "set_shelf", price = 750, place = new Rect(126f, 244f, 310f, 142f) },
-        new Def { name = "KDecorRug",   art = "rug",       price = 350, place = new Rect(323f, 1685f, 506f, 190f) },
+        new Def { name = "KDecorTop",   art = "set_top",   price = 190, place = new Rect(111f, 15f, 387f, 189f) },
+        new Def { name = "KDecorRail",  art = "set_rail",  price = 220, place = new Rect(555f, 40f, 439f, 244f) },
+        new Def { name = "KDecorShelf", art = "set_shelf", price = 250, place = new Rect(126f, 244f, 310f, 142f) },
+        new Def { name = "KDecorRug",   art = "rug",       price = 120, place = new Rect(323f, 1685f, 506f, 190f) },
     };
 
     public static readonly string[] Names = { "KDecorTop", "KDecorRail", "KDecorShelf", "KDecorRug" };

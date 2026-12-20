@@ -34,6 +34,10 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
    archives with xcodebuild (`ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES=NO` is required) and uploads with
    `-exportArchive`. Incremental export under a minute, archive about 3 minutes. `... <ver>-<n> upload` repeats only
    the upload for an archive that exists.
+   **If the editor does not answer** (a dialog is up: every bridge call returns `success:false` with nulls), or for a
+   worktree: close that checkout's editor and run `bash Docs/tools/test_build_batch.sh <ver>-<n>` instead. It exports
+   in batch mode (`CommandLineBuild.iOS`) from the checkout the script is in, with the version COMMITTED in
+   ProjectSettings, then archives and uploads the same way (build 2026.12.20 (1) was made so).
 4. **Reset the export's change to ProjectSettings**: the export writes an entry into `preloadedAssets:` in
    `ProjectSettings/ProjectSettings.asset`. Set that line back to `  preloadedAssets: []` by hand. **Never**
    `git checkout ProjectSettings/ProjectSettings.asset`: it reverts the version too (the comment inside

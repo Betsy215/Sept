@@ -180,6 +180,14 @@ public class ScoreManager : MonoBehaviour
     }
 
     /// Completion bonus for one order: its own points, time left and customer tip multiplier (12 October 2026)
+    public void AwardOrderCompletionBonus(float remainingTime, float fullTime, float basepoints, float tipMultiplier)
+    {
+        currentFullTime = fullTime;   // the order's whole waiting time: the tip goes by the share left (Pay.Tip, 20 December 2026)
+        AwardOrderCompletionBonus(remainingTime, basepoints, tipMultiplier);
+        currentFullTime = 0f;
+    }
+    private float currentFullTime;
+
     public void AwardOrderCompletionBonus(float remainingTime, float basepoints, float tipMultiplier)
     {
         currentTipMultiplier = tipMultiplier;
@@ -198,7 +206,8 @@ public class ScoreManager : MonoBehaviour
     {
         var timeBonusPoints = remainingTime * timeBonusMultiplier;
         var tipRaw = basepoints * timeBonusPoints / 100f * currentTipMultiplier;
-        var tip = Money.Whole(tipRaw);   // whole dollars when earned (owner, 26 November 2026: no cents at all); it was cents
+        // since 20 December 2026 the tip is $ 1 to $ 5 by the waiting time left, and the food itself pays nothing (Pay)
+        var tip = Pay.TipsOnly ? Pay.Tip(remainingTime, currentFullTime, currentTipMultiplier) : Money.Whole(tipRaw);   // whole dollars when earned (owner, 26 November 2026: no cents at all); it was cents
         totalTipsEarned += tip;
 
         currentScore += tip;
@@ -206,8 +215,8 @@ public class ScoreManager : MonoBehaviour
         // ADD ALL POINTS TO SESSION NOW
         // the sale and the tip are each rounded to a whole dollar after the replay share (7.50 -> 8): the receipt, the
         // day-end card and the wallet all use these two numbers
-        var paidSale = Money.Whole(currentOrderItemPoints * payFactor);
-        var paidTip = Money.Whole(tip * payFactor);
+        var paidSale = Pay.TipsOnly ? 0f : Money.Whole(currentOrderItemPoints * payFactor);
+        var paidTip = Pay.TipsOnly ? tip : Money.Whole(tip * payFactor);
         paidSaleToday += paidSale; paidTipsToday += paidTip;
         var totalPoints = paidSale + paidTip;
         if (SessionManager.Instance != null && SessionManager.Instance.HasActiveSession())
@@ -243,8 +252,9 @@ public class ScoreManager : MonoBehaviour
 
     public void ApplyOrderExpiredPenalty()
     {
-        // FIX: Still award points earned before expiration
-        if (currentOrderItemPoints > 0)
+        // FIX: Still award points earned before expiration (not since 20 December 2026: food pays nothing, a customer
+        // who leaves tips nothing)
+        if (currentOrderItemPoints > 0 && !Pay.TipsOnly)
         {
             // Add accumulated points to session (a whole dollar after the replay share, the same number on the receipt)
             var paidSale = Money.Whole(currentOrderItemPoints * payFactor);

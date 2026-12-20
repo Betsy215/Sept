@@ -80,7 +80,8 @@ public class LevelManager : MonoBehaviour
     public const int ThreeStarBonus = 60;    // the three-star step of StarBonus (was 100, paid only for three stars, until 26 November 2026)
     /// The day-end star bonus (owner, 26 November 2026): 1 star 10, 2 stars 30, 3 stars 60; a day pays up to its best
     /// (SessionManager.RecordLevelStars).
-    public static int StarBonus(int stars) => stars >= 3 ? ThreeStarBonus : stars == 2 ? 30 : stars == 1 ? 10 : 0;
+    /// Since 20 December 2026 this is the day's pay: 100 / 150 / 200 (Pay.DayPay), still paid up to the day's best.
+    public static int StarBonus(int stars) => Pay.TipsOnly ? Pay.DayPay[Mathf.Clamp(stars, 0, 3)] : stars >= 3 ? ThreeStarBonus : stars == 2 ? 30 : stars == 1 ? 10 : 0;
     private int threeStarBonusPaid;
     private int LastDayIndex => Chapter.TotalDays - 1;   // allLevels holds more days than are played (Chapter.LevelSlotOf picks them)
 
@@ -437,7 +438,7 @@ public class LevelManager : MonoBehaviour
             currentLevelData = allLevels[Chapter.LevelSlotOf(levelIndex)];
             // A day already finished pays half its order money on a replay (stars and the three-star bonus are unchanged);
             // a chapter has its own share on top (Chapter.PayFactor: chapter 2 pays less since 18 December 2026)
-            scoreManager.payFactor = restartPayFactor > 0f ? restartPayFactor
+            scoreManager.payFactor = Pay.TipsOnly ? 1f : restartPayFactor > 0f ? restartPayFactor
                 : (SessionManager.Instance != null && SessionManager.Instance.IsDayDone(levelIndex) ? ReplayPayFactor : 1f) * Chapter.PayFactor(Chapter.Of(levelIndex));
             restartPayFactor = -1f;
             scoreManager.starProgressBar.Initialize(currentLevelData);
@@ -705,7 +706,8 @@ public class LevelManager : MonoBehaviour
         var stars = scoreManager != null && scoreManager.starProgressBar != null ? scoreManager.starProgressBar.GetEarnedStarsCount() : 0;
         threeStarBonusPaid = SessionManager.Instance.RecordLevelStars(currentLevelIndex, stars, ThreeStarBonus);
         DayEndPreview.StarsToday = stars;   // the bonus line names the stars (1 star 10, 2 stars 30, 3 stars 60)
-        AnalyticsLog.DayFinished(currentLevelIndex, stars, levelScore);
+        // the day's money as the wallet got it: tips and the day's pay (it was the level score, sale and tips in full, until 20 December 2026)
+        AnalyticsLog.DayFinished(currentLevelIndex, stars, Pay.TipsOnly ? scoreManager.PaidTipsToday + threeStarBonusPaid : levelScore);
 
         // Last day of the chapter: record the high score. The session stays active so every day
         // can still be replayed from the map (it used to end the game here).
@@ -742,13 +744,17 @@ public class LevelManager : MonoBehaviour
         // order's half pay is rounded by itself, so the level score times payFactor could be a dollar or two off.
         var tips = scoreManager.PaidTipsToday;
         var orderSale = scoreManager.PaidSaleToday;
+        // tips and a day's pay (20 December 2026): the first row is the day's pay (what was paid now: all of it on a
+        // first play, a better result's gain on a replay), the second the tips; no separate star line
+        var threeStarBonusPaid = this.threeStarBonusPaid;
+        if (Pay.TipsOnly) { orderSale = threeStarBonusPaid; threeStarBonusPaid = 0; }
         var todayScore = orderSale + tips;
         var totalScore = SessionManager.Instance != null ? SessionManager.Instance.GetTotalScore() : todayScore;
         var earnedBeforeLevel = Mathf.Max(0f, totalScore - todayScore - threeStarBonusPaid);
         var earnedAfterSale = totalScore - tips - threeStarBonusPaid;
 
         SetMoneyLine(todayTip, "Tips Earned:", Money.Format(tips));
-        SetMoneyLine(todaySale, "Today Sale:", Money.Format(orderSale));
+        SetMoneyLine(todaySale, DayEndPreview.SaleWords + ":", Money.Format(orderSale));
         SetMoneyLine(totalEarned, "Earned:", Money.Format(earnedBeforeLevel));
 
         SetupLevelCompleteButtons();
@@ -758,7 +764,7 @@ public class LevelManager : MonoBehaviour
         else
         {
             yield return new WaitForSeconds(1f);
-            yield return StartCoroutine(AnimateFullTransfer(todaySale, totalEarned, "Order Sale:", "Earned:",
+            yield return StartCoroutine(AnimateFullTransfer(todaySale, totalEarned, DayEndPreview.SaleWords + ":", "Earned:",
                 orderSale, earnedAfterSale));
             yield return new WaitForSeconds(1f);
             yield return StartCoroutine(AnimateFullTransfer(todayTip, totalEarned, "Tips:", "Earned:", tips,

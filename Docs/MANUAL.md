@@ -17,7 +17,8 @@ the October notes moved to `Docs/history/`.
 
 ## 1. State of the project
 
-**THIS BRANCH (`worktree-recipe-flow`, 18 December 2026) differs from the live game. Not merged, in no build.** Until
+**THIS BRANCH (`worktree-recipe-flow`, 18 December 2026) differs from the live game. Not merged; in TestFlight test
+builds 2026.12.20 (0) and (1) only.** Until
 it is merged, sections 6 and the systems docs describe `main`; what this branch changes is written in three places:
 
 - `Docs/recipe-flow-plan.md`: recipes unlock by day with a recipe card (no recipe cards in the shop), both chapters
@@ -25,6 +26,9 @@ it is merged, sections 6 and the systems docs describe `main`; what this branch 
   Bread/Coffee/Apple chapter 1 only, menu book look-only, chapter 2 pays 40 % (`Chapter.PayFactors`), and the
   **game map** (`MapScreen` region "the game map": chapters as places, chapter 2 opens with 10 stars). Day indexes
   change meaning: chapter 2 starts at index 10 (was 12), so analysis queries by day need the app version.
+- **Money (20 December 2026): tips and a day's pay, no food prices, shop prices at about a third** (`Pay` in
+  `Utils/Money.cs`): `Docs/systems/05-scoring-session-shop.md`, section Money. The "chapter 2 pays 40 %" above is gone
+  with it. The CLAUDE.md money rule (whole dollars, `Money.Whole`, `Money.Format`, `CanAfford`) is unchanged.
 - `Docs/chapter3-prototype.md`: the chapter 3 play prototype (`Chapter3Proto`, test builds only).
 - Robot play tests of this branch: `Docs/tools/autoplay/driver_pt1218.py` + `analyze_pt1218.py`; results in the plan's log.
 

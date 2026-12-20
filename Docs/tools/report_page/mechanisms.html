@@ -69,15 +69,42 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <h1>Food Truck Cafe</h1>
 <p class="sub">Mechanisms: how the game works, in numbers. Kept for good (clearing the report leaves this page as it is).</p>
 
-<nav class="toc" aria-label="Pages"><a href="index.html" class="page">Report</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><a href="#prices"><b>1</b>Sale prices</a><a href="#times"><b>2</b>Kitchen times</a><a href="#days"><b>3</b>Days and chapters</a><a href="#update"><b>4</b>Update card</a><a href="#customers"><b>5</b>Customers per day</a><a href="#economy"><b>6</b>Day lengths</a><a href="#treats"><b>7</b>Daily Treats</a></nav>
+<nav class="toc" aria-label="Pages"><a href="index.html" class="page">Report</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><a href="#prices"><b>1</b>Money</a><a href="#times"><b>2</b>Kitchen times</a><a href="#days"><b>3</b>Days and chapters</a><a href="#update"><b>4</b>Update card</a><a href="#customers"><b>5</b>Customers per day</a><a href="#economy"><b>6</b>Day lengths</a><a href="#treats"><b>7</b>Daily Treats</a></nav>
 
-<h2 id="prices"><span class="n">1</span>Sale prices</h2>
-<div class="card"><p style="margin-top:0"><b>The sale price of each item</b></p>
+<h2 id="prices"><span class="n">1</span>Money</h2>
+<div class="card"><p style="margin-top:0"><b>Tips and a day&rsquo;s pay</b> <small>Built 20 December on the test branch; in test builds after 2026.12.20 (1). The live game still has the rule below.</small></p>
+<ul>
+<li><b>Food pays nothing.</b> No price on menu stickers or receipts.</li>
+<li><b>Tip:</b> by the flowers left on the waiting bar when the order is finished. All flowers $ 5, one flower $ 1. Chapter 1 (three flowers): 5 / 3 / 1. Chapter 2 (four): 5 / 4 / 2 / 1. Grandma and the Chef tip double, the Businessman triple. A customer who leaves pays nothing.</li>
+<li><b>Day&rsquo;s pay:</b> 1 star $ 100, 2 stars $ 150, 3 stars $ 200. A day pays up to its best: a better replay pays only the gain.</li>
+<li><b>Replay:</b> all tips; no chapter factor.</li>
+<li><b>Day-end card:</b> Day&rsquo;s pay, Tips, Today.</li>
+<li><b>Older saves:</b> coins stay; every finished day counts as paid for its stars.</li>
+</ul>
+<table><thead><tr><th>Shop, coins</th><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>Candies</td><td>100</td><td>35</td></tr>
+<tr><td>Yoga</td><td>320</td><td>110</td></tr>
+<tr><td>Coffee plates</td><td>380</td><td>130</td></tr>
+<tr><td>Green plant</td><td>450</td><td>150</td></tr>
+<tr><td>Grandma</td><td>580</td><td>200</td></tr>
+<tr><td>Extra oven</td><td>600</td><td>200</td></tr>
+<tr><td>Coffee machine</td><td>650</td><td>220</td></tr>
+<tr><td>Chef (now also tips double)</td><td>700</td><td>240</td></tr>
+<tr><td>Ice cream flavours</td><td>900</td><td>300</td></tr>
+<tr><td>Flower plant</td><td>900</td><td>300</td></tr>
+<tr><td>Businessman</td><td>1400</td><td>450</td></tr>
+<tr><td>Kitchen decorations (rug, top, rail, shelf)</td><td>350 / 550 / 650 / 750</td><td>120 / 190 / 220 / 250</td></tr>
+<tr><td>A star for coins</td><td>2000</td><td>700</td></tr>
+</tbody></table>
+<p><small>Ads keep their coins: 50 in the shop, 20 to 50 for one more treat.</small></p>
+</div>
+<div class="card"><p style="margin-top:0"><b>The live game (2026.12.09): the sale price of each item</b></p>
 <ul>
 <li><b>Chapter 1:</b> coffee $10, bread $15, apple $20, juice $20, cookies $30, strawberry cake $35 a slice, choux $35.</li>
 <li><b>Chapter 2:</b> coconut $30, ice cream $15 per scoop (a three-scoop glass is $45).</li>
 <li><b>Plus a tip:</b> price × seconds left on the order × 5 % (10 % until 3 December 2026; some customers tip more). A $30 order served with 6 seconds left pays $9 in tips. Tips are rounded to whole dollars.</li>
 <li>A replayed day pays only part of this (unchanged).</li>
+<li><b>Star bonus at the day&rsquo;s end:</b> 1 star $ 10, 2 stars $ 30, 3 stars $ 60.</li>
 </ul>
 </div>
 
@@ -201,7 +228,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <h2 id="treats"><span class="n">7</span>Daily Treats</h2>
 <div class="card"><ul>
 <li>Once a day, on the start menu, after the tutorial. A row of four notes; every note stays face down (?) until its day is collected.</li>
-<li>Day 1: 30 coins. Day 2: 50. Day 3: 70. Day 4: the gift, 150. 300 for the row.</li>
+<li>Day 1: 30 coins. Day 2: 50. Day 3: 70. Day 4: the gift, 150. 300 for the row. With the new money rule (test branch): 10, 20, 30, the gift 60; 120 for the row.</li>
 <li>After the gift, or after a missed day, the row starts again at day 1.</li>
 <li>One more treat (a rewarded ad) after Collect: 20 to 50 coins each time.</li>
 </ul></div>

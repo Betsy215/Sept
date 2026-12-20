@@ -23,6 +23,9 @@ public class SessionData
     // 0 = a save from before 18 December 2026 (chapters of 12 and 16 days, recipes bought in the shop); 1 = chapters of
     // 10 days, recipes come with their day (SessionManager.MigrateToRecipeFlow runs once on an older save)
     public int flowVersion;
+    // 0 = a save from before 20 December 2026 (food prices, star bonus 10 / 30 / 60); 1 = tips and a day's pay
+    // (SessionManager.MigrateToDayPay runs once on an older save)
+    public int payVersion;
     public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
@@ -458,6 +461,18 @@ public class SessionManager : MonoBehaviour
         var main = Chapter.MainDaysIn(ch); var oldMain = Chapter.OldDaysPerChapter[ch - 1] - Chapter.BonusDays;
         return oldFirst + (inCh < main ? inCh : oldMain + (inCh - main));
     }
+    /// Tips and a day's pay (20 December 2026): in a save from before, every finished day counts as paid for its best
+    /// stars, so replaying an old day pays only a better result's gain (never the whole new day's pay on top of the
+    /// old money). The coins themselves stay as they are.
+    private void MigrateToDayPay()
+    {
+        var s = currentSession; if (s == null || s.payVersion >= 1) return;
+        s.payVersion = 1;
+        if (s.levelStars == null) return;
+        if (s.starBonusPaid == null) s.starBonusPaid = new List<int>();
+        while (s.starBonusPaid.Count < s.levelStars.Count) s.starBonusPaid.Add(0);
+        for (var i = 0; i < s.levelStars.Count; i++) s.starBonusPaid[i] = Mathf.Max(s.starBonusPaid[i], LevelManager.StarBonus(s.levelStars[i]));
+    }
     private void MigrateToRecipeFlow()
     {
         var s = currentSession; if (s == null || s.flowVersion >= 1) return;
@@ -705,7 +720,7 @@ public class SessionManager : MonoBehaviour
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
         currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
-        currentSession.flowVersion = 1;
+        currentSession.flowVersion = 1; currentSession.payVersion = 1;
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -1084,8 +1099,9 @@ public class SessionManager : MonoBehaviour
                 }
                 // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
                 // every recipe whose day is already finished is the player's
-                var moved = currentSession.flowVersion < 1;
+                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1;
                 MigrateToRecipeFlow();
+                MigrateToDayPay();
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
                 if (moved || (currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Count != before)) SaveSession();

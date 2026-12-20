@@ -174,7 +174,7 @@ public class TutorialDirector : MonoBehaviour
         customerManager.enabled = false;                                           // no more customers; this one finishes its walk-out
         orderSystem.freezeTimer = false;
         HideHand();
-        Say("Served! Coins and a tip for speed");
+        Say("Served! A tip for speed");
         yield return new WaitForSeconds(3f);
         ShowEndCard();
     }
@@ -512,7 +512,7 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitForSeconds(2.5f);
         yield return ServeStep("Tap the apple to serve it", apple);
         yield return ServeStep("Now tap the bread", bread);
-        Say("Order done! Every order earns coins");
+        Say("Order done! Every order earns a tip");
         yield return new WaitForSeconds(2.5f);
         captionBox.gameObject.SetActive(false);
 
