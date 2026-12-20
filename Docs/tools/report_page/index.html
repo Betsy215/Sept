@@ -90,7 +90,7 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>First:</b> play test build 2026.12.20 (1) (on TestFlight since 1:41 pm): game map, tap chapter 3. Then Q&amp;A, top: what changed and one box for what to change next.</p>
+<p><b>First:</b> play test build 2026.12.20 (1) (on TestFlight since 1:41 pm): game map, tap chapter 3. Then Q&amp;A: the money change (top) and the chapter 3 card under it.</p>
 <p><b>Still open:</b> sitting and eating customers, tree and ginger person designs (Chapter 3); one choice on replay ads (Analysis).</p>
 <p><b>When you like:</b> cabin rooms in the blue room&rsquo;s colours; room 10 in two blues; room 7&rsquo;s cloths.</p>
 </div>
@@ -104,7 +104,7 @@ img.zoomable{cursor:zoom-in}
 5. <b>No waiting bars:</b> a day of 2:30. Yes, the next customer already came on a fixed interval: 10 seconds after the one before, once the counter is free.<br>
 6. <b>Simpler serving:</b> no serve plate; cookies at the counter, drinks at the seat.<br>
 7. <b>Test build 2026.12.20 (1):</b> on TestFlight since 1:41 pm, with 1 to 6.</p>
-<p><b>In work now, your tick and note:</b> money from tips and a day&rsquo;s pay, with everything that follows: shop prices and card texts, day-end card, receipts, menu stickers, lessons, balance by robot runs. On the branch, in no build yet. I list every change in Q&amp;A when it is done.</p>
+<p><b>Done, your tick and note (&ldquo;just change it&rdquo;):</b> money from tips and a day&rsquo;s pay, with shop prices, card text, day-end card, receipts, menu stickers, lessons, daily treats, old saves, and the balance played by two robots. Q&amp;A, top; numbers also on the Mechanisms page. On the branch, in no build: tick the card for a test build.</p>
 <p><b>Earlier today:</b> test build (0) with the wooden board, map zoom, recipe card picture; sitting customer drafts; analysis of 17 to 19 December.</p>
 <p><b>Apple:</b> 2026.12.17 (0) is still waiting for review (since 17 December 4:23 pm; the last two took 16 and 20 hours). Nothing to do but wait.</p>
 <p><b>Store test, decided (your tick):</b> one test, three versions, once 2026.12.17 is live. A as now; B the sky icon; C the red strip screenshots and video of November. I ask your yes before it starts.</p>
@@ -117,6 +117,56 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qaecon2">
+<p style="margin-top:0"><b>Money from tips and a day&rsquo;s pay: built, with everything that follows.</b> <small>20 December. On the test branch, tested by the robots. In no build yet.</small></p>
+<table><thead><tr><th></th><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>Served food</td><td>its price, coffee 10 up to cake 35</td><td>nothing</td></tr>
+<tr><td>Tip</td><td>a share of the sale, by seconds left</td><td>by the flowers left when the order is done: all $ 5, one $ 1. Chapter 1: 5 / 3 / 1. Chapter 2: 5 / 4 / 2 / 1</td></tr>
+<tr><td>Bigger tippers</td><td>Grandma &times; 2, Businessman &times; 3</td><td>the same, and the Chef &times; 2 (his big order pays nothing now)</td></tr>
+<tr><td>A customer who leaves</td><td>pays for what was served</td><td>nothing</td></tr>
+<tr><td>Day end</td><td>10 / 30 / 60 for 1 / 2 / 3 stars</td><td>day&rsquo;s pay 100 / 150 / 200</td></tr>
+<tr><td>Replay</td><td>half the sale and tips</td><td>all tips; day&rsquo;s pay only the gain</td></tr>
+<tr><td>Chapter 2</td><td>everything &times; 40&nbsp;%</td><td>no factor</td></tr>
+<tr><td>Day-end card</td><td>Order sale, Tips, a star line</td><td>Day&rsquo;s pay, Tips</td></tr>
+<tr><td>Receipt over a customer</td><td>$ 45, Tips: $ 9</td><td>Tip: $ 5</td></tr>
+<tr><td>Lessons</td><td>&ldquo;Served! Coins and a tip for speed&rdquo;, &ldquo;Every order earns coins&rdquo;</td><td>&ldquo;Served! A tip for speed&rdquo;, &ldquo;Every order earns a tip&rdquo;</td></tr>
+<tr><td>Daily treats</td><td>30 / 50 / 70, gift 150</td><td>10 / 20 / 30, gift 60</td></tr>
+<tr><td>Ads</td><td>50 coins in the shop, 20 to 50 for one more treat</td><td>the same</td></tr>
+<tr><td>Players who already play</td><td></td><td>keep their coins; days they finished count as paid</td></tr>
+</tbody></table>
+<figure><img src="econ1220/stickers.jpg" alt="The nine menu stickers, apple, bread, cake, choux, coconut, coffee, cookies, ice cream and juice, each on its coloured paper with its name and no price"><figcaption>Menu stickers, the price painted out.</figcaption></figure>
+<p><b>Shop prices, about a third</b></p>
+<table><thead><tr><th>Card</th><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>Candies</td><td>100</td><td>35</td></tr>
+<tr><td>Yoga</td><td>320</td><td>110</td></tr>
+<tr><td>Coffee plates</td><td>380</td><td>130</td></tr>
+<tr><td>Green plant</td><td>450</td><td>150</td></tr>
+<tr><td>Grandma</td><td>580</td><td>200</td></tr>
+<tr><td>Extra oven</td><td>600</td><td>200</td></tr>
+<tr><td>Coffee machine</td><td>650</td><td>220</td></tr>
+<tr><td>Chef</td><td>700</td><td>240</td></tr>
+<tr><td>Ice cream flavours</td><td>900</td><td>300</td></tr>
+<tr><td>Flower plant</td><td>900</td><td>300</td></tr>
+<tr><td>Businessman</td><td>1400</td><td>450</td></tr>
+<tr><td>Kitchen decorations: rug, top, rail, shelf</td><td>350 / 550 / 650 / 750</td><td>120 / 190 / 220 / 250</td></tr>
+<tr><td>A star for coins</td><td>2000</td><td>700</td></tr>
+</tbody></table>
+<p><b>One card text changed:</b> the Chef, &ldquo;A big eater&rdquo; to &ldquo;A big eater, tips double&rdquo;. All other card texts are as they were.</p>
+<p><b>Balance, played by the robots (20 days each)</b></p>
+<table><thead><tr><th></th><th>Chapter 1</th><th>Chapter 2</th><th>Bought</th></tr></thead><tbody>
+<tr><td>Slower player</td><td>$ 1,508 (stars mostly 1 and 2)</td><td>$ 2,201 (stars 2 and 3)</td><td>Chapter 1: Yoga, coffee plates, rug, Grandma, green plant, two ovens, coffee machine. Chapter 2: the rest; the last card (Businessman) on day 9, $ 429 left.</td></tr>
+<tr><td>Perfect player</td><td>$ 2,561 (three stars every day)</td><td>$ 2,750</td><td>Every chapter 1 card by day 9; the whole shop by chapter 2 day 3; $ 2,031 left at the end.</td></tr>
+</tbody></table>
+<p>A day pays the slower player $ 120 to $ 260: about one card a day in chapter 1. That is your list: chapter 1 gets on well, chapter 2 buys nearly everything. Candies and the star for coins take what is left.</p>
+<p><b>The gap between the two players:</b> perfect earns 1.7 times the slower player in chapter 1 (1.8 before) and 1.25 times in chapter 2 (1.36 before). Chapter 1 hardly moved: the slower robot ends six of its ten days on one star. A day&rsquo;s pay of 120 / 160 / 200 would bring it to 1.5.</p>
+<figure><img src="econ1220/screens.jpg" alt="Three screens: the coin shop with prices 35, 110, 120, 130, 150, 190, 200, 220 and 220 under its cards; the Yoga coach card with the price 110; the day-end card with three stars, the rows Day's pay 100, Tips 90, Today 190 and Final score 619"><figcaption>The shop, one card, and the day-end card of a replayed day that went from one star to three: the day&rsquo;s pay is the gain, $ 100.</figcaption></figure>
+<p><b>Checked in play:</b> receipts read &ldquo;Tip: $ 5&rdquo; ($ 10 from Grandma, $ 15 from the Businessman); an older save keeps its coins and is not paid again for finished days.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.econ2.build"> <span><strong>Make a test build with it</strong></span></label></li>
+<li><div class="fbrow"><textarea data-fb="qa.econ2.fix" rows="2" placeholder="Tip sizes, day's pay (120 / 160 / 200?), a price, the Chef's words, anything else"></textarea><button type="button" data-fbsend="qa.econ2.fix">Submit</button></div><span class="fbsaved" data-fbsaved="qa.econ2.fix"></span></li>
+<li><label><input type="checkbox" data-id="qa.econ2.seen"> <span><strong>Seen</strong></span></label></li>
+</ul>
+</div>
 <div class="card" id="qac3b">
 <p style="margin-top:0"><b>Chapter 3 test, round two: your six notes are in.</b> <small>20 December. In test build 2026.12.20 (1): game map, tap chapter 3.</small></p>
 <figure><img src="c3p1220/room7.jpg" alt="Two screens of the chapter 3 test in the plum evening room: a customer sits at the left end of the window seat behind a small white table and asks for milk, another stands at the counter with a two-cookie order; the wooden board, icing bags, sprinkles jar, milk and cocoa below"><figcaption>The plum evening room. Customers sit at the two ends of the window seat, a small table in front; the middle cushion stays free.</figcaption></figure>
@@ -135,40 +185,6 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks">
 <li><div class="fbrow"><textarea data-fb="qa.c3b.fix" rows="2" placeholder="What to change in the look, the sounds or the play"></textarea><button type="button" data-fbsend="qa.c3b.fix">Submit</button></div><span class="fbsaved" data-fbsaved="qa.c3b.fix"></span></li>
 <li><label><input type="checkbox" data-id="qa.c3b.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qaecon">
-<p style="margin-top:0"><b>In work (your tick, and your note to change everything that follows).</b> <b>Money from tips and a day&rsquo;s pay, no price on foods: my view.</b> <small>20 December. Your idea: coins come from tips and a fixed pay per finished day by stars; a replay pays only the extra; shop prices lower. Nothing is built.</small></p>
-<p><b>Yes, I would do it.</b></p>
-<ul>
-<li><b>Food prices steer nothing any more.</b> The player no longer picks a menu, so &ldquo;cake 35, coffee 10&rdquo; is only noise.</li>
-<li><b>It closes the gap you did not want.</b> Today perfect play earns 1.6 to 1.7 times the slower play. With 100 / 150 / 200 a three-star day pays 1.33 times a two-star day.</li>
-<li><b>Chapter 2&rsquo;s 40&nbsp;% goes away</b>, and with it the sticker that says $ 20 for a juice that pays $ 8.</li>
-<li><b>Replays stop being a coin farm.</b> We had a player with 17 replay ads.</li>
-</ul>
-<table><tr><th></th><th>Today</th><th>Proposed</th></tr>
-<tr><td>Served food</td><td>its price: coffee 10 up to cake 35</td><td>nothing</td></tr>
-<tr><td>Tip</td><td>a share of the sale, by seconds left; Grandma &times; 2, Businessman &times; 3</td><td>$ 1 to $ 5 a customer, by how full the waiting bar is; Grandma &times; 2, Businessman &times; 3</td></tr>
-<tr><td>Day end</td><td>10 / 30 / 60 for 1 / 2 / 3 stars</td><td>100 / 150 / 200</td></tr>
-<tr><td>Replay</td><td>half the sale and tips; star bonus only the gain</td><td>all tips; day&rsquo;s pay only the gain (2 stars to 3: + 50)</td></tr>
-<tr><td>Chapter 2</td><td>everything &times; 40&nbsp;%</td><td>same rules, no factor</td></tr>
-<tr><td>A ten-day chapter</td><td>about $ 5,600 slower player, $ 9,800 perfect</td><td>about $ 1,900 and $ 2,600 (my estimate; robots would set it)</td></tr>
-<tr><td>Shop prices</td><td>210 to 1,400</td><td>about a third: 70 to 450</td></tr>
-</table>
-<p><b>My ideas on top:</b></p>
-<ul>
-<li><b>One rule the player can see:</b> the tip follows the green waiting bar. Full bar $ 5, nearly empty $ 1.</li>
-<li><b>Day end card:</b> &ldquo;Day&rsquo;s pay $ 150&rdquo; next to the stars, &ldquo;Tips $ 38&rdquo; under it. The &ldquo;Order sale&rdquo; line goes.</li>
-<li><b>Prices come off</b> the menu stickers (repainted without the number) and the order receipt. The recipe card has none already.</li>
-<li><b>What keeps its worth:</b> Grandma and the Businessman (bigger tips), flower pots (more patience, so bigger tips), Yoga, ovens, upgrades.</li>
-<li><b>Players who already play</b> keep their coins. With prices at a third, their coins buy three times as much: a one-time gift. I would allow it.</li>
-<li><b>Watch-an-ad reward</b> (50 coins) becomes a third of a day. I would keep it: it makes the ad more worth watching.</li>
-</ul>
-<p><b>Two things to know:</b> coins and stars would both come from stars, so they move together; the star shop must stay the place for special things. And every number on screen gets smaller ($ 3 a customer, not $ 40); prices shrink with it, so the feel should hold.</p>
-<p><b>When:</b> after you have played today&rsquo;s test build, as its own step. The two robots set the numbers against your shopping list, and I show them before anything ships.</p>
-<ul class="checks">
-<li><div class="fbrow"><textarea data-fb="qa.econ1220.words" rows="2" placeholder="Day's pay, tip size, replays, shop prices, anything else"></textarea><button type="button" data-fbsend="qa.econ1220.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.econ1220.words"></span></li>
-<li><label><input type="checkbox" data-id="qa.econ1220.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 <div class="card" id="qamap">

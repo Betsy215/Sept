@@ -142,4 +142,12 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
 - MONEY RULE CHANGED on the owner's tick (`qa.econ1220.go`) and note ("we made a big change to the game economy ...
   just change it"): tips and a day's pay, prices at about a third. All of it in `Docs/systems/05-scoring-session-shop.md`
   (section Money). In no build yet; a build needs the owner's yes.
+- Robots with the new money (window-less editor, logs `Captures/pt1218/pt_tipsn_*`, `pt_tipsf_*`): slower player chapter 1
+  $ 1,508 (stars 2,1,2,1,1,1,1,2,2,1), chapter 2 $ 2,201; it bought Yoga, coffee plates, rug, Grandma, green plant, two
+  ovens and the coffee machine in chapter 1 and the last card (Businessman) on chapter 2 day 9, $ 429 left. Perfect
+  player chapter 1 $ 2,561, chapter 2 $ 2,750, three stars every day, whole shop by chapter 2 day 3, $ 2,031 left.
+  Perfect / slower: 1.70 and 1.25 (old money: 1.78 and 1.36). Checked in play: receipt "Tip: $ 5 / 10 / 15", day-end
+  card rows on a replay from 1 to 3 stars (Day's pay $ 100 = the gain), shop cards and popup, migration of an old-money
+  save (paid 30/10/60 became 150/100/200, coins kept). Pictures without a Game view: canvases put on the camera for one
+  render (job-tmp `rtshot.cs`; recipe kept as `Docs/tools/recipes/rtshot.cs`).
 

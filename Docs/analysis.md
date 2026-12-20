@@ -120,3 +120,14 @@ rows in its tables, and findings and open questions added, updated or closed. Th
 - The funnel table: impressions, page views, downloads, new players, day 1 finished; real numbers and per 1,000.
 - A **Checks** line: "all ten clear", or one bullet per flag with the reason and what is being done.
 - Single days swing a lot at 2 to 9 downloads a day: compare weeks before calling a day good or bad.
+
+## Version boundaries (read before comparing days across versions)
+
+Branch `worktree-recipe-flow` changes what three numbers mean. They change with the first RELEASE made from it (the
+store version of that day; TestFlight builds 2026.12.20 (0) and later already have them, on the owner's device only):
+
+- **Day indexes:** both chapters have 10 days; chapter 2 starts at index 10 (was 12). Query by app version.
+- **`dayFinished.dayEarnings`:** tips + the day's pay paid for that day (about 120 to 280). Before: the level score
+  (sale + tips at full rate, 300 to 900).
+- **`shopPurchase.price`:** coin prices are about a third of the old ones (Yoga 110, was 320).
+
