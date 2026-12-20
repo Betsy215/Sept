@@ -65,7 +65,7 @@ public class Chapter3Proto : MonoBehaviour
     private const float FloorLine = 0.585f, ShelfLine = 0.81f, TableFrontTop = 911f / 1564f, ShelfBase = 72f / 1564f;
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.533f;   // a seated customer against the one at the counter (900 high there)
-    private static readonly Vector2[] BoardSlot = { new Vector2(-117f, 6f), new Vector2(117f, 6f) };
+    private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
     private static readonly Vector2[] PlateSlot = { new Vector2(-64f, 34f), new Vector2(64f, 34f), new Vector2(0f, -44f) };
 
     // ---- opening and closing ----
@@ -136,13 +136,15 @@ public class Chapter3Proto : MonoBehaviour
             trayRt[i] = t.rectTransform; Tap(t, () => TapTray(shape));
         }
         var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform;
-        // front row: the decorating tray (seen flat), the way to the kitchen, the trash can
-        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 152f), new Vector2(520f, 275f)); boardRt = bd.rectTransform;
+        // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
+        // "use the wooden plate that we had in one of the designs") and the way to the kitchen
+        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 150f), new Vector2(500f, 314f)); boardRt = bd.rectTransform;
         var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(-425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true));
-        MakeTool(ToolTrash, Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(425f, yShelf + 120f), new Vector2(120f, 150f));
         // the cabinet under the table: the three bags in the left opening; sprinkles, milk and cocoa in the right one
         var shelfBase = yBottom + hh * ShelfBase;
-        for (var b = 0; b < 3; b++) MakeTool(b, P(BagNames[b]), new Vector2(-402f + b * 144f, shelfBase + 120f), new Vector2(110f, 240f));
+        for (var b = 0; b < 3; b++) MakeTool(b, P(BagNames[b]), new Vector2(-438f + b * 108f, shelfBase + 113f), new Vector2(104f, 226f));
+        // the trash can stands in the cabinet, beside the bags (owner, 20 December 2026: not on the table)
+        MakeTool(ToolTrash, Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(-92f, shelfBase + 72f), new Vector2(112f, 140f));
         MakeTool(ToolJar, P("jar"), new Vector2(118f, shelfBase + 96f), new Vector2(130f, 192f));
         milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(258f, shelfBase + 112f), new Vector2(140f, 225f)); Tap(milkImg, () => TapDrink(1));
         cocoaImg = Img("Cocoa", tableLayer, P("cocoa_4"), new Vector2(425f, shelfBase + 88f), new Vector2(195f, 177f)); Tap(cocoaImg, () => TapDrink(2));
@@ -163,7 +165,9 @@ public class Chapter3Proto : MonoBehaviour
         for (var o = 0; o < 2; o++)
         {
             var index = o; ovenImg[o] = Img("Oven" + o, kitchen, P("oven" + o), Vector2.zero, Vector2.zero); Tap(ovenImg[o], () => TapOven(index));
-            var ort = ovenImg[o].rectTransform; ort.anchorMin = o == 0 ? new Vector2(0.059f, 0.317f) : new Vector2(0.56f, 0.332f); ort.anchorMax = o == 0 ? new Vector2(0.511f, 0.402f) : new Vector2(0.955f, 0.4f); ort.offsetMin = ort.offsetMax = Vector2.zero;
+            // the game's own oven spots (KitchenScene, Canvas/bg/ovens/spot1 and spot2: the right-hand column, the blue oven
+            // on top, the white one under it; owner, 20 December 2026: "the oven should be in the oven spot")
+            var ort = ovenImg[o].rectTransform; ort.anchorMin = o == 0 ? new Vector2(0.56f, 0.332f) : new Vector2(0.56f, 0.2315f); ort.anchorMax = o == 0 ? new Vector2(0.955f, 0.4f) : new Vector2(0.955f, 0.3245f); ort.offsetMin = ort.offsetMax = Vector2.zero;
             ovenTxt[o] = Txt("OvenText", ort, "Tap to bake", 40f, Color.white, Vector2.zero, new Vector2(400f, 80f)); Outline(ovenTxt[o]);
         }
         var bm = Img("BigMilk", kitchen, P("bigmilk"), Vector2.zero, new Vector2(210f, 380f)); Tap(bm, () => TapBig(1)); bm.rectTransform.pivot = new Vector2(0.5f, 0f); Corner(bm.rectTransform, new Vector2(0.60f, 0.455f), Vector2.zero);
@@ -230,7 +234,7 @@ public class Chapter3Proto : MonoBehaviour
         if (slot < 0 || tray[i] <= 0) { StartCoroutine(Shake(trayRt[i])); return; }
         tray[i]--; DrawTray(i);
         var c = new Cookie { shape = i }; board[slot] = c; var s = slot;
-        c.view = CookieView(boardRt, c, true, 184f, BoardSlot[slot]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapBoard(s), true);
+        c.view = CookieView(boardRt, c, false, 196f, BoardSlot[slot]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapBoard(s), true);
         StartCoroutine(Pop(c.view)); Sfx("Audio/pop");
     }
 
@@ -264,7 +268,7 @@ public class Chapter3Proto : MonoBehaviour
         }
         else if (tool == ToolJar && c.c1 >= 0 && c.c2 >= 0) { c.deco = true; ok = true; }
         if (!ok) { StartCoroutine(Shake(c.view)); return; }
-        Paint(c.view, c, true); StartCoroutine(Pop(c.view)); Sfx(c.deco ? "Cookies/crunch_1" : "Audio/pop");
+        Paint(c.view, c, false); StartCoroutine(Pop(c.view)); Sfx(c.deco ? "Cookies/crunch_1" : "Audio/pop");
     }
 
     public void TapPlate(int p)

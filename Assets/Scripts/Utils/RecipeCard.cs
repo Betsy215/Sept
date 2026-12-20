@@ -61,7 +61,9 @@ public static class RecipeCard
         var panel = Img("Panel", ui, Resources.Load<Sprite>("Map/day_paper"), Color.white); panel.rectTransform.sizeDelta = new Vector2(780f, 860f);
         var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
         var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
-        var pic = Img("Food", panel.rectTransform, Resources.Load<Sprite>("UI/stickers/" + food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, 80f), new Vector2(330f, 330f));
+        // the food's picture alone: no sticker paper, no price (owner, 20 December 2026: "let's not show the sticker ... just
+        // show the icon of the item, and we don't need to show the price anymore"); cut by Docs/tools/food_icons.py
+        var pic = Img("Food", panel.rectTransform, Icon(food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, 80f), new Vector2(310f, 310f));
         var name = Txt("Name", panel.rectTransform, Title(), 60f, Ink, NameOf(food)); Place(name.rectTransform, new Vector2(0f, -128f), new Vector2(700f, 90f)); name.alpha = 0f;
         // no line under the name, and the button a little higher (owner, 20 December 2026: "remove now on your menu text
         // from new recipe card, move the let's go button above a little bit")
@@ -120,6 +122,17 @@ public static class RecipeCard
         var c = go.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 900;
         var sc = go.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080f, 1920f); sc.matchWidthOrHeight = 0.5f;
         return (RectTransform)go.transform;
+    }
+
+    private static readonly Dictionary<string, Sprite> icons = new Dictionary<string, Sprite>();
+    /// The food's picture with its white edge (Resources/UI/icons); the sticker if that file is missing. The project
+    /// slices new pictures into pieces on import, so the whole texture is made one sprite here.
+    public static Sprite Icon(string food)
+    {
+        if (icons.TryGetValue(food, out var s) && s != null) return s;
+        var tex = Resources.Load<Texture2D>("UI/icons/" + food);
+        s = tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : Resources.Load<Sprite>("UI/stickers/" + food);
+        return icons[food] = s;
     }
 
     private static Sprite softGlow;

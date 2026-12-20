@@ -92,7 +92,7 @@ for shape in ('man', 'heart', 'star', 'round'):
 
 # ---------------- the table's things
 save(part('tray'), 'tray')
-save(up(part('tray'), 3), 'board')                                     # the decorating tray, seen flat
+save(up(part('board'), 3), 'board')                                    # the decorating board: the wooden turning board of the 14 December layout (owner, 20 December)
 plate = Image.open(REPO + '/Assets/Images/cookies/k0.png').convert('RGBA'); save(plate.crop(plate.getbbox()), 'plate')
 for src, dst in (('bag_white', 'bag_white'), ('bag_pink', 'bag_pink'), ('bag_choc', 'bag_choco'), ('sprinkles', 'jar'), ('milk_glass', 'cup_milk'), ('cocoa_mug', 'cup_cocoa')):
     save(part(src), dst)
@@ -114,7 +114,8 @@ save(Image.open(REPO + '/Docs/tools/report_page/ch3lay/set_front.png').convert('
 for src, dst in (('1bubble', 'bubble1'), ('bubble2', 'bubble2'), ('bubble3', 'bubble3')):
     b = Image.open(f'{REPO}/Assets/Images/{src}.png').convert('RGBA'); b.putalpha(b.split()[3].point(lambda v: min(255, round(v * 1.9)))); save(b, dst)
 OV = REPO + '/Assets/Images/Kitchen/ovens/'
-for src, dst in (('IMG_4461 3', 'oven0'), ('IMG_4461 2', 'oven0_on'), ('IMG_4464', 'oven1'), ('IMG_4464 2', 'oven1_on')):
+# oven0 = the game's first oven (blue, spot 1), oven1 = its second (white, spot 2); the lit pictures are IMG_4464 and IMG_4461 2
+for src, dst in (('IMG_4464 2', 'oven0'), ('IMG_4464', 'oven0_on'), ('IMG_4461 3', 'oven1'), ('IMG_4461 2', 'oven1_on')):
     save(Image.open(OV + src + '.png').convert('RGBA'), dst)
 save(Image.open(REPO + '/Assets/Images/Kitchen/kitchen_bg_notree.png').convert('RGB'), 'kitchen')
 for old in ('cloth', 'cabinet', 'oven', 'oven_on', 'bubble', 'btn', 'tree_base_flat'):   # the placeholder set's leftovers

@@ -267,6 +267,14 @@ public class MapScreen : MonoBehaviour
     private static readonly int[] WorldStops = { 3, 8, 13 };
     private static readonly Vector2[] WorldAreas = { new Vector2(898f, 2500f), new Vector2(612f, 1575f), new Vector2(880f, 655f) };
     private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView;
+    /// How far the country is zoomed (1 = as built); pinched with two fingers (MapPinch), kept between visits.
+    private static float worldZoomNow = 1f;
+    /// Test builds (TestFlight and development builds, never the store's): every chapter is open on the game map, and a
+    /// tap on chapter 3 opens the chapter 3 test (owner, 20 December 2026: "for this test flight, unlock all of these
+    /// three chapters for me ... so I will be able to directly test chapter 3"). The editor keeps the real rules unless
+    /// OpenAllInEditor is set.
+    public static bool OpenAllInEditor;
+    private static bool TestOpen => OpenAllInEditor || (!Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild()));
     private static readonly Sprite[] worldLand = new Sprite[2];
     private static readonly string[] WorldNames = { "CHAPTER 1", "CHAPTER 2", "CHAPTER 3" };
     /// A point of the painting as a position on the country (centre anchored).
@@ -290,8 +298,8 @@ public class MapScreen : MonoBehaviour
     private void CentreWorldOn(Vector2 point, float blend = 1f)
     {
         if (worldContent == null) return;
-        var max = (worldContent.sizeDelta - worldView) * 0.5f; max = new Vector2(Mathf.Max(0f, max.x), Mathf.Max(0f, max.y));
-        var want = new Vector2(Mathf.Clamp(-point.x, -max.x, max.x), Mathf.Clamp(-point.y, -max.y, max.y));
+        var zoom = worldContent.localScale.x; var max = (worldContent.sizeDelta * zoom - worldView) * 0.5f; max = new Vector2(Mathf.Max(0f, max.x), Mathf.Max(0f, max.y));
+        var want = new Vector2(Mathf.Clamp(-point.x * zoom, -max.x, max.x), Mathf.Clamp(-point.y * zoom, -max.y, max.y));
         worldContent.anchoredPosition = Vector2.Lerp(worldContent.anchoredPosition, want, blend);
         if (worldScroll != null) worldScroll.velocity = Vector2.zero;
     }
@@ -338,12 +346,20 @@ public class MapScreen : MonoBehaviour
         world = true; todayDay = -1; truckRect = null; day9Rect = null; arrowImage = null; curveDots.Clear();
         canvasRect = NewCanvas();
         // the country: one painting, larger than the screen, dragged around with a finger
-        var sc = Mathf.Min(Screen.width / 1080f, Screen.height / 1920f); worldView = new Vector2(Screen.width / sc, Screen.height / sc);   // the canvas's size (its scaler has not run yet in its first frame)
+        // the canvas's size once its scaler has run (it has not, in its first frame): from the canvas's own pixels
+        Canvas.ForceUpdateCanvases(); var cv = canvasRect.GetComponent<Canvas>(); var px = canvasRect.rect.size * (cv != null ? cv.scaleFactor : 1f);
+        if (px.x < 10f || px.y < 10f) px = new Vector2(Screen.width, Screen.height);
+        var sc = Mathf.Min(px.x / 1080f, px.y / 1920f); worldView = px / sc;
         var scrollGo = new GameObject("World", typeof(RectTransform), typeof(ScrollRect)); var scrollRt = scrollGo.GetComponent<RectTransform>(); scrollRt.SetParent(canvasRect, false); Stretch(scrollRt);
         worldContent = new GameObject("Country", typeof(RectTransform)).GetComponent<RectTransform>(); worldContent.SetParent(scrollRt, false);
         Place(worldContent, Vector2.zero, WorldSize * WorldZoom);
         worldScroll = scrollGo.GetComponent<ScrollRect>(); worldScroll.content = worldContent; worldScroll.viewport = scrollRt; worldScroll.horizontal = worldScroll.vertical = true;
         worldScroll.movementType = ScrollRect.MovementType.Clamped; worldScroll.inertia = true; worldScroll.decelerationRate = 0.08f; worldScroll.scrollSensitivity = 0f;
+        // two fingers zoom it in and out (owner, 20 December 2026: "make sure the map has its zoom in zoom out function
+        // and that's achievable by pinching the screen"); never smaller than the screen
+        var least = Mathf.Max(worldView.x / (WorldSize.x * WorldZoom), worldView.y / (WorldSize.y * WorldZoom));
+        worldZoomNow = Mathf.Clamp(worldZoomNow, least, MapPinch.Most); worldContent.localScale = Vector3.one * worldZoomNow;
+        scrollGo.AddComponent<MapPinch>().Set(worldScroll, worldContent, scrollRt, worldView, least, z => worldZoomNow = z);
         for (var i = 0; i < 2; i++)
         {
             if (worldLand[i] == null) { var tex = Resources.Load<Texture2D>("Map/world_map_" + (i == 0 ? "a" : "b")); if (tex != null) worldLand[i] = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f); }
@@ -353,13 +369,13 @@ public class MapScreen : MonoBehaviour
         var sm = SessionManager.Instance; var ink = new Color(0.36f, 0.20f, 0.09f);
         var places = Mathf.Min(WorldStops.Length, Mathf.Max(Chapter.Count, 2) + 1);   // every chapter that is on, and the one after it as "coming soon"
         var nowChapter = Mathf.Clamp(sm != null ? Chapter.Of(sm.GetCurrentLevelIndex()) : 1, 1, Mathf.Max(1, SessionManager.ChaptersOpen));
-        if (worldTruckAt < 1 || !ChapterIsOpen(worldTruckAt)) worldTruckAt = nowChapter;
+        if (worldTruckAt < 1 || !(ChapterIsOpen(worldTruckAt) || TestOpen)) worldTruckAt = nowChapter;
 
         // the places: each chapter is a small area of the country; its name above it, its stars (or its padlock and price) below
         var cream = new Color(1f, 0.97f, 0.9f);
         for (var c = 1; c <= places; c++)
         {
-            var chapter = c; var exists = c <= Chapter.Count; var open = ChapterIsOpen(c);
+            var chapter = c; var exists = c <= Chapter.Count; var open = ChapterIsOpen(c) || (TestOpen && exists);   // test builds: open without stars
             var pic = NewImage("Place" + c, worldContent, null); pic.color = new Color(1f, 1f, 1f, 0f);   // the tap area; the place itself is in the painting
             Place(pic.rectTransform, M(WorldAreas[c - 1]), new Vector2(530f, 400f));
             var btn = pic.gameObject.AddComponent<Button>(); btn.transition = Selectable.Transition.None; btn.onClick.AddListener(() => TapPlace(chapter));
@@ -386,7 +402,7 @@ public class MapScreen : MonoBehaviour
             }
             else
             {
-                var soon = NewText("Soon", pic.rectTransform, "COMING SOON", 38f, cream);
+                var soon = NewText("Soon", pic.rectTransform, TestOpen ? "TAP TO TEST" : "COMING SOON", 38f, cream);
                 soon.outlineWidth = 0.3f; soon.outlineColor = new Color32(70, 70, 90, 255); soon.alignment = TextAlignmentOptions.Center;
                 Place(soon.rectTransform, new Vector2(0f, -232f), new Vector2(500f, 60f));
             }
@@ -424,10 +440,30 @@ public class MapScreen : MonoBehaviour
     /// not made yet does nothing.
     public void TapPlace(int chapter)
     {
-        if (!world || popup != null || leaving || truckDriving || ceremonyRunning) return;
-        if (chapter > Chapter.Count) return;
-        if (!ChapterIsOpen(chapter)) { OpenUnlockCard(chapter); return; }
+        if (!world || popup != null || leaving || truckDriving || ceremonyRunning || MapPinch.JustPinched || Chapter3Proto.Instance != null) return;
+        if (chapter > Chapter.Count) { if (TestOpen && chapter == 3) StartCoroutine(DriveToChapter3Test()); return; }
+        if (!ChapterIsOpen(chapter))
+        {
+            if (!TestOpen) { OpenUnlockCard(chapter); return; }
+            var sm = SessionManager.Instance; if (sm != null) sm.OpenChapter2ForTest();   // test builds: free
+        }
         StartCoroutine(DriveToPlace(chapter));
+    }
+
+    /// Test builds: the truck drives to chapter 3's place and the chapter 3 test opens over the map; closing it shows
+    /// the map again.
+    private System.Collections.IEnumerator DriveToChapter3Test()
+    {
+        truckDriving = true;
+        if (truckRect != null && worldTruckAt != 3 && worldTruckAt >= 1)
+        {
+            var lift = new Vector2(0f, truckRect.sizeDelta.y * 0.35f);
+            StartCoroutine(FollowTruck());
+            yield return Drive(truckRect, WorldPath(worldTruckAt, 3), lift, lift, 0f);
+            yield return new WaitForSecondsRealtime(0.15f);
+        }
+        truckDriving = false; worldTruckAt = 3;
+        Chapter3Proto.Open();
     }
 
     private System.Collections.IEnumerator DriveToPlace(int chapter)
@@ -1166,4 +1202,46 @@ public class MapPlacePulse : MonoBehaviour
 {
     private float t;
     private void Update() { t += Time.unscaledDeltaTime; transform.localScale = Vector3.one * (1f + 0.035f * Mathf.Sin(t * 3f)); }
+}
+
+/// Two fingers on the game map zoom the country in and out around the point between them; in the editor the mouse
+/// wheel does the same. While two fingers are down the map's own dragging is off.
+public class MapPinch : MonoBehaviour
+{
+    public const float Most = 1.7f;
+    /// A pinch has just ended: the fingers' lifting must not count as a tap on a place.
+    public static bool JustPinched => Time.unscaledTime - lastPinch < 0.25f;
+    private static float lastPinch = -10f;
+    private ScrollRect scroll; private RectTransform content, viewRt; private Vector2 view; private float least; private System.Action<float> keep;
+    private bool pinching; private float startGap, startZoom;
+
+    public void Set(ScrollRect scroll, RectTransform content, RectTransform viewRt, Vector2 view, float least, System.Action<float> keep)
+    {
+        this.scroll = scroll; this.content = content; this.viewRt = viewRt; this.view = view; this.least = least; this.keep = keep;
+    }
+
+    private void Update()
+    {
+        if (content == null) return;
+        if (Input.touchCount >= 2)
+        {
+            Vector2 a = Input.GetTouch(0).position, b = Input.GetTouch(1).position; var gap = Mathf.Max(1f, Vector2.Distance(a, b));
+            if (!pinching) { pinching = true; startGap = gap; startZoom = content.localScale.x; if (scroll != null) { scroll.StopMovement(); scroll.enabled = false; } }
+            ZoomTo(startZoom * gap / startGap, (a + b) * 0.5f); lastPinch = Time.unscaledTime;
+        }
+        else if (pinching) { pinching = false; lastPinch = Time.unscaledTime; if (scroll != null) scroll.enabled = true; }
+        else if (Application.isEditor && Mathf.Abs(Input.mouseScrollDelta.y) > 0.01f) ZoomTo(content.localScale.x * (1f + 0.08f * Input.mouseScrollDelta.y), Input.mousePosition);
+    }
+
+    /// Sets the zoom, keeping the country's point under this screen point where it is; the country never leaves the screen's edges.
+    public void ZoomTo(float zoom, Vector2 screenPoint)
+    {
+        zoom = Mathf.Clamp(zoom, least, Most); var old = content.localScale.x;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewRt, screenPoint, null, out var at)) at = Vector2.zero;
+        var pos = at - zoom * (at - content.anchoredPosition) / Mathf.Max(0.0001f, old);
+        var max = (content.sizeDelta * zoom - view) * 0.5f; max = new Vector2(Mathf.Max(0f, max.x), Mathf.Max(0f, max.y));
+        content.localScale = Vector3.one * zoom; content.anchoredPosition = new Vector2(Mathf.Clamp(pos.x, -max.x, max.x), Mathf.Clamp(pos.y, -max.y, max.y));
+        if (scroll != null) scroll.velocity = Vector2.zero;
+        keep?.Invoke(zoom);
+    }
 }

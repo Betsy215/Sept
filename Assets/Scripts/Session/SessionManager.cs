@@ -326,6 +326,13 @@ public class SessionManager : MonoBehaviour
         currentSession.starsSpent += Chapter2StarPrice; currentSession.chapter2Claimed = true; SaveSession();
         return true;
     }
+    /// Test builds only (MapScreen.TestOpen): chapter 2 opens on the game map without stars (owner, 20 December 2026:
+    /// "for this test flight, unlock all of these three chapters for me").
+    public void OpenChapter2ForTest()
+    {
+        if (currentSession == null || currentSession.chapter2Claimed) return;
+        currentSession.chapter2Claimed = true; SaveSession();
+    }
     /// Chapter 2's map page shown for the first time, before any chapter 2 day is played (owner, 24 November 2026)
     public bool Chapter2WelcomeDue => currentSession != null && !currentSession.chapter2MapSeen && DaysDoneIn(2) == 0;
     public bool KitchenAutoPlaced(string piece) => currentSession != null && currentSession.kitchenAutoPlaced != null && currentSession.kitchenAutoPlaced.Contains(piece);
