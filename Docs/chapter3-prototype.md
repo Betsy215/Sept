@@ -67,3 +67,11 @@ then the public taps `TapTray(i)`, `TapTool(t)` (0-2 bags, 3 jar, 4 trash), `Tap
 Real customers/orders code, the shop, money into the wallet, tutorial, sounds of its own, real art, the kitchen swipe,
 more than one decoration, days and unlocks. When the play is right, the real build goes through OrderSystem and
 CustomerManager (hook points are listed in memory note cchapter-indoor-cafe and `Docs/chapter3-and-secret-plan.md`).
+
+## Changes of 20 December 2026, second batch (owner's notes before the test build)
+
+- **Decorating board:** the wooden turning board of the 14 December layout (`parts/board.png`, enlarged by `c3art_parts.py`) replaces the metal tray; cookies lie on it in the tilted view (`CookieView(..., false, 196, BoardSlot)`).
+- **Trash can:** in the cabinet under the table, right of the three icing bags (bags moved closer together); no longer on the tabletop.
+- **Kitchen ovens:** on the game's own oven spots, read from `KitchenScene.unity` (`Canvas/bg/ovens/spot1`, `spot2`: the right-hand column). `oven0` is the blue oven (IMG_4464) on top, `oven1` the white one (IMG_4461) under it. Nothing stands on the left cabinet.
+- **Entry from the game map (test builds):** `MapScreen.TapPlace(3)` drives the truck to chapter 3's place and calls `Chapter3Proto.Open()`; the red X returns to the map. `MapScreen.TestOpen` is true in TestFlight and development builds only (`MapScreen.OpenAllInEditor` switches it on in the editor for tests).
+- **Sitting and eating customers:** first ChatGPT lineups of 20 December in `Store/characters/seated_2026-12-20` (REST = seated, BITE = one empty hand lifted; the game would draw the food into the hand). Drafts on the report (card `c3seat1220`, ticks `cur.seat1220.good` / `.words`); nothing in the game.

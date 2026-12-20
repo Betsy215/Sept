@@ -127,3 +127,5 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   gone. Tested: lock, card, unlock, drive to chapter 2 and back, chapter 3 tap does nothing. (2) recipe card: "Now on
   your menu!" removed, Let's go 38 higher. (3) chapter 3 test rebuilt on the sketch with the real pieces:
   `Docs/chapter3-prototype.md`.
+
+- **20 December 2026, second batch:** recipe card shows the food's picture alone (`RecipeCard.Icon`, pictures in `Resources/UI/icons`, cut from the stickers by `Docs/tools/food_icons.py`; no sticker, no price). Game map: pinch zoom (`MapPinch`, from the map's whole width to 1.7 times; mouse wheel in the editor) and, in test builds only, every chapter open (`MapScreen.TestOpen`, `SessionManager.OpenChapter2ForTest`; chapter 3 opens the chapter 3 test). Test build 2026.12.20 (0) uploaded from this branch at 11:27 am (`wtbuild.sh` shape: `test_build.sh` with the worktree's editor). Owner's money idea (tips + a day's pay by stars, no food prices): my view is on the report (card `qaecon`, ticks `qa.econ1220.go` / `.words` / `.seen`); nothing built.
