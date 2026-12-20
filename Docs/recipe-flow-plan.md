@@ -118,3 +118,12 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   left. All three runs clean. Game map: back to the map and the chapter 1 tap tested; migration re-run on the six made-up
   saves with the new chapter 2 rule (stars kept, +1 gift star where chapter 2 was earned without it). The main editor's
   old-format saved game was put back (`Captures/session_before_recipeflow_1218.json`).
+- 20 December, the owner's notes: (1) game map "should first look like a map, a landscape, then the chapters are small
+  areas inside the map, and the map should be bigger than the three chapters": `MapScreen.BuildWorld` now shows one
+  painting of 1500 x 3200 (two tiles `Resources/Map/world_map_a/_b.png`, drawn 1.2 times, in a ScrollRect dragged both
+  ways), the chapters are tap areas of 530 x 400 on its road with a dashed line in the painting, the truck drives along
+  `WorldRoad` (Catmull-Rom, same curve as the painted road) and the view follows it. The painting is my draft
+  (`Docs/tools/worldmap.py`, which prints the road for the code); the old placeholder pictures and `worldart.py` are
+  gone. Tested: lock, card, unlock, drive to chapter 2 and back, chapter 3 tap does nothing. (2) recipe card: "Now on
+  your menu!" removed, Let's go 38 higher. (3) chapter 3 test rebuilt on the sketch with the real pieces:
+  `Docs/chapter3-prototype.md`.

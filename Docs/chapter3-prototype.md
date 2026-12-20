@@ -10,8 +10,29 @@ main menu (editor, development and TestFlight builds only: `Chapter3TestButton`,
 It is a UI overlay on the main menu scene. It uses nothing of the real game's day: no save, no wallet, no level data, no
 OrderSystem, no CustomerManager. `Chapter.Count` stays 2. Store builds never show the button.
 
-Art is placeholder, painted by `Docs/tools/c3art.py` into `Assets/Resources/Chapter3/proto` (re-run: `python3
-Docs/tools/c3art.py Assets/Resources/Chapter3/proto`, about three minutes).
+## Look (rebuilt 20 December 2026)
+
+Owner, 20 December: "chapter 3 serve table should use some of our previous plan - it has under the table cabin" and "the
+chapter 3 design should use elements we were working on in the chapter 3 section instead of out of nowhere". So no
+invented shapes: every picture is cut from the chapter 3 drafts or taken from the game by `Docs/tools/c3art_parts.py`
+(`python3 Docs/tools/c3art_parts.py Assets/Resources/Chapter3/proto`, PIL only):
+
+- Layout lines from the owner's sketch of 14 December (`Store/cchapter_2026-12-14_cookie/owner_layout_sketch.png`):
+  wall to 34.5 % of the screen height, floor to 58.5 % (`FloorLine`), pink tabletop to 81 % (`ShelfLine`), the open
+  cabinet below. On the tabletop: four baking trays, the serve plate, the decorating tray, kitchen button, trash can.
+  In the cabinet: three icing bags, sprinkles jar, milk bottle, cocoa pot (the drinks show their serves left).
+- Room, cloth and cabinet: Gemini's room of 14 December (`gem/room_empty.png`), restretched as `compose.py` does.
+  Cookies in four layers (base, first cream, piped line, sprinkles; flat and tilted) from `parts/` of the same folder;
+  the shapes are therefore man, heart, star, round (tree and the new ginger person wait on the owner's pick
+  `cur.c3cookie4.*`). Table sets from `Docs/tools/report_page/ch3lay/set_front.png`. Milk bottle and carton from the
+  artist's kitchen pieces (`Store/kitchen_decor_inventory_2026-11-29/items`). Serve plate: the owner's cookie plate.
+  Order bubbles, ovens, kitchen background, paper cards and cookie buttons: the game's own.
+- Not drawn: sitting customers (they stand behind their table set, which hides the legs). The decorating tray and the
+  milk carton are small drafts enlarged.
+- The canvas height is asked for after `Canvas.ForceUpdateCanvases()`: in the canvas's first frame the scaler has not
+  run and `root.rect.height` is wrong (everything landed 20 % too high).
+- The project imports new PNGs as sliced Multiple sprites, so `P()` loads the Texture2D and makes one sprite of the
+  whole rect.
 
 ## The play (the owner's words and report answers `qa.c3p.*`)
 
