@@ -28,7 +28,6 @@ public static class RecipeCard
         { "IceCream", "Ice cream" }, { "Coconut", "Coconut" }, { "Cookies", "Cookies" },
     };
     public static string NameOf(string food) => food != null && Names.TryGetValue(food, out var n) ? n : food;
-    public const string Words = "Now on your menu!";
 
     /// Gives the recipes that come with this day and lines up their cards. Before the day's objects are set up.
     public static void Prepare(int dayIndex)
@@ -64,8 +63,9 @@ public static class RecipeCard
         var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
         var pic = Img("Food", panel.rectTransform, Resources.Load<Sprite>("UI/stickers/" + food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, 80f), new Vector2(330f, 330f));
         var name = Txt("Name", panel.rectTransform, Title(), 60f, Ink, NameOf(food)); Place(name.rectTransform, new Vector2(0f, -128f), new Vector2(700f, 90f)); name.alpha = 0f;
-        var line = Txt("Line", panel.rectTransform, Hand(), 40f, Soft, Words); Place(line.rectTransform, new Vector2(0f, -196f), new Vector2(680f, 70f)); line.alpha = 0f;
-        var go = Img("LetsGo", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_letsgo"), Color.white); go.preserveAspect = true; Place(go.rectTransform, new Vector2(0f, -300f), new Vector2(340f, 122f));
+        // no line under the name, and the button a little higher (owner, 20 December 2026: "remove now on your menu text
+        // from new recipe card, move the let's go button above a little bit")
+        var go = Img("LetsGo", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_letsgo"), Color.white); go.preserveAspect = true; Place(go.rectTransform, new Vector2(0f, -262f), new Vector2(340f, 122f));
         var pressed = false; go.gameObject.AddComponent<Button>().onClick.AddListener(() => pressed = true); go.transform.localScale = Vector3.zero;
         pic.transform.localScale = Vector3.zero; glow.transform.localScale = Vector3.zero; panel.transform.localScale = Vector3.one * 0.6f;
 
@@ -77,14 +77,14 @@ public static class RecipeCard
         }
         panel.transform.localScale = Vector3.one; dim.color = new Color(0f, 0f, 0f, 0.55f);
         Sound("Audio/flower_pop");
-        // the food pops out of a glow, then its name and the line
+        // the food pops out of a glow, then its name
         for (var t = 0f; t < 1f; t += Dt / 0.42f)
         {
             var k = Mathf.Clamp01(t); pic.transform.localScale = Vector3.one * Back(k); glow.transform.localScale = Vector3.one * Mathf.SmoothStep(0f, 1f, k); Hold(paused); yield return null;
         }
         pic.transform.localScale = Vector3.one; glow.transform.localScale = Vector3.one;
-        for (var t = 0f; t < 1f; t += Dt / 0.25f) { var k = Mathf.Clamp01(t); name.alpha = k; line.alpha = k; go.transform.localScale = Vector3.one * Back(k); Hold(paused); yield return null; }
-        name.alpha = 1f; line.alpha = 1f; go.transform.localScale = Vector3.one;
+        for (var t = 0f; t < 1f; t += Dt / 0.25f) { var k = Mathf.Clamp01(t); name.alpha = k; go.transform.localScale = Vector3.one * Back(k); Hold(paused); yield return null; }
+        name.alpha = 1f; go.transform.localScale = Vector3.one;
         Shown++;
 
         // waits for Let's go: the glow breathes, the food rocks a little

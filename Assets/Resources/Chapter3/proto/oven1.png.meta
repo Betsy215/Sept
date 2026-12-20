@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7b7c2a7545d324ff3b10e85cc9c28e2b
+guid: 9a981c7ce7f8c4c6f9964ef8073c1ea2
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7769005749987664633
-    second: tree_pipe_tilt_0
+      213: 4375703324157726723
+    second: oven1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tree_pipe_tilt_0
+      name: oven1_0
       rect:
         serializedVersion: 2
-        x: 51
-        y: 29
-        width: 138
-        height: 144
+        x: 3
+        y: 0
+        width: 392
+        height: 135
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9f26bf1519d01db60800000000000000
-      internalID: 7769005749987664633
+      spriteID: 300dae66dfe99bc30800000000000000
+      internalID: 4375703324157726723
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tree_pipe_tilt_0: 7769005749987664633
+      oven1_0: 4375703324157726723
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

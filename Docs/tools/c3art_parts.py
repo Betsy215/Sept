@@ -1,0 +1,123 @@
+"""Chapter 3 play prototype: its pictures, made from the pieces already drafted for chapter 3 (20 Dec 2026).
+
+Owner, 20 December 2026: "chapter 3 serve table should use some of our previous plan - it has under the table cabin";
+"the chapter 3 design should use elements we were working on in the chapter 3 section instead of out of nowhere, the
+test build designs are too draft". So nothing here is drawn new:
+
+- room, cloth and the open cabinet under the table: Gemini's painting of the owner's layout sketch, restretched to the
+  sketch's lines exactly as Store/cchapter_2026-12-14_cookie/compose.py did for report pictures layout 1 and 2
+  (wall to 34.5 % of the screen, floor to 58.5 %, tabletop to 81 %, the cabinet below);
+- cookies, trays, icing bags, sprinkles, cocoa pot, milk glass, cocoa mug: that folder's parts/ (report card c3cookie);
+  each cookie's icing is cut out of its painted stages and made white, so the game can colour it with any cream;
+- milk: the kitchen artist's bottle (on the table) and carton (in the kitchen), the "do not forget" card;
+- serve plate: the owner's cookie plate (chapter 2); table sets: report ch3lay; bubbles, ovens, kitchen: the game's own.
+
+Usage: python3 c3art_parts.py OUTDIR      (OUTDIR = Assets/Resources/Chapter3/proto). PIL only.
+c3art.py (the flat placeholder shapes of 18 December) is superseded by this file."""
+import sys, os
+from PIL import Image, ImageChops, ImageFilter, ImageStat, ImageEnhance, ImageDraw
+OUT = sys.argv[1]
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SEPT = '/Users/betzthebest/Desktop/Sept'
+CK = SEPT + '/Store/cchapter_2026-12-14_cookie/'
+L = Image.LANCZOS
+def part(n): return Image.open(CK + 'parts/' + n + '.png').convert('RGBA')
+def save(im, n): im.save(OUT + '/' + n + '.png'); return im
+def up(im, k):  # a small painted piece shown bigger: resize, then a little sharpening
+    return im.resize((round(im.width * k), round(im.height * k)), L).filter(ImageFilter.UnsharpMask(2, 60, 2))
+
+# ---------------- the room with the table and its cabinet (compose.py's room(), without numpy)
+W, H = 720, 1564; WALL, TOP, SHELF = 540, 915, 1270
+r = Image.open(CK + 'gem/room_empty.png').convert('RGB'); sw = r.width
+room = Image.new('RGB', (W, H))
+room.paste(r.crop((0, 0, sw, 498)).resize((W, WALL), L), (0, 0))
+room.paste(r.crop((0, 498, sw, 498 + round((TOP - WALL) / (W / sw)))).resize((W, TOP - WALL), L), (0, WALL))
+sh = r.crop((0, 1257, sw, 1459)).resize((W, H - SHELF), L); room.paste(sh, (0, SHELF))
+room.paste(sh.crop((0, 0, W, 6)).resize((W, 60)), (0, SHELF - 60))               # dark wood behind the cloth's drop edge
+cl = r.crop((0, 962, sw, 1262)).resize((W, SHELF - TOP + 22), L).convert('RGBA')  # the cloth with its drop over the cabinet
+px = cl.load()
+for y in range(cl.height - 45, cl.height):                                        # cabinet wood under the scallops: see-through
+    for x in range(W):
+        cr, cg, cb, _ = px[x, y]
+        if cr > cb + 45 and cg < 175 and cr < 215: px[x, y] = (cr, cg, cb, 0)
+room = room.convert('RGBA'); room.alpha_composite(cl, (0, TOP - 4)); room = room.convert('RGB')
+save(room, 'room')
+save(room.crop((0, TOP - 4, W, H)), 'table')      # the same picture from the cloth's far edge down: drawn over the customers
+
+# ---------------- cookies: biscuit, first cream (white, the game colours it), second cream (white), sprinkles
+N = 240
+def on_canvas(im):
+    k = 224 / max(im.size); im = im.resize((round(im.width * k), round(im.height * k)), L)
+    c = Image.new('RGBA', (N, N), (0, 0, 0, 0)); c.alpha_composite(im, ((N - im.width) // 2, (N - im.height) // 2)); return c
+def far(im, ref):   # per pixel: the biggest channel difference from ref (a picture or one colour)
+    if not isinstance(ref, Image.Image): ref = Image.new('RGB', im.size, tuple(int(v) for v in ref))
+    a, b, c = ImageChops.difference(im.convert('RGB'), ref.convert('RGB')).split(); return ImageChops.lighter(ImageChops.lighter(a, b), c)
+def cut(m, t): return m.point(lambda v: 255 if v > t else 0)
+def shrink(m, px): return m.filter(ImageFilter.MinFilter(2 * px + 1))
+def middle(im, mask): return ImageStat.Stat(im.convert('RGB'), mask).median
+def white(im, mask):  # the masked part as white paint with the painting's own shading
+    g = im.convert('L'); hist = g.histogram(mask); n = sum(hist); acc = 0; p90 = 255
+    for v in range(256):
+        acc += hist[v]
+        if acc >= n * 0.9: p90 = max(v, 1); break
+    g = g.point(lambda v: max(178, min(255, round(v * 246 / p90))))
+    out = Image.merge('RGBA', (g, g, g, mask.filter(ImageFilter.GaussianBlur(0.8)))); return out
+def tilt(im, thick=False):   # the same cookie at the table's angle; the biscuit gets an edge
+    t = Image.new('RGBA', (N, 200), (0, 0, 0, 0)); sq = im.resize((N, 186), L)
+    if thick:
+        dark = Image.merge('RGBA', [c.point(lambda v: round(v * 0.70)) for c in sq.split()[:3]] + [sq.split()[3]]); t.alpha_composite(dark, (0, 12))
+    t.alpha_composite(sq, (0, 0)); return t
+
+for shape in ('man', 'heart', 'star', 'round'):
+    plain, coat, top, spr = [on_canvas(part(shape + '_' + s)) for s in ('plain', 'coat', 'top', 'sprinkle')]
+    biscuit = plain.convert('RGB').filter(ImageFilter.GaussianBlur(4))
+    def icing(im):   # where this stage is not biscuit
+        m = ImageChops.darker(cut(far(im, biscuit), 40), cut(im.split()[3], 200)).filter(ImageFilter.MedianFilter(7))
+        out = m.copy(); ImageDraw.floodfill(out, (0, 0), 128)            # cream as light as the biscuit left holes: fill what the outside cannot reach
+        return out.point(lambda v: 0 if v == 128 else 255)
+    m_flood = icing(coat); flood = white(coat, m_flood)
+    inside = shrink(icing(top), 2); m_pipe = ImageChops.darker(cut(far(top, middle(top, inside)), 58), inside).filter(ImageFilter.MedianFilter(3))
+    pipe = white(top, m_pipe)
+    if sum(m_pipe.histogram()[255:]) < 600:
+        # the heart's second cream is a row of small white dots on light pink, too faint to cut out, and a second cream
+        # the player cannot see is no use: a piped line just inside the cream's edge instead, like the star's
+        m_pipe = ImageChops.subtract(shrink(m_flood, 9), shrink(m_flood, 13)).filter(ImageFilter.GaussianBlur(1)).point(lambda v: 255 if v > 110 else 0)
+        g = Image.new('L', (N, N), 246); pipe = Image.merge('RGBA', (g, g, g, m_pipe.filter(ImageFilter.GaussianBlur(0.8))))
+    inside = shrink(icing(spr), 6); pipe_col = ImageStat.Stat(top.convert('RGB'), m_pipe).mean
+    m_deco = ImageChops.darker(ImageChops.darker(cut(far(spr, middle(spr, inside)), 62), cut(far(spr, pipe_col), 62)), inside)
+    deco = spr.copy(); deco.putalpha(m_deco.filter(ImageFilter.GaussianBlur(0.6)))
+    for name, layer in (('base', plain), ('flood', flood), ('pipe', pipe), ('deco', deco)):
+        save(layer, f'{shape}_{name}_flat'); save(tilt(layer, name == 'base'), f'{shape}_{name}_tilt')
+    print(shape, 'cream', sum(m_flood.histogram()[255:]), 'piping', sum(m_pipe.histogram()[255:]), 'sprinkles', sum(m_deco.histogram()[255:]))
+
+# ---------------- the table's things
+save(part('tray'), 'tray')
+save(up(part('tray'), 3), 'board')                                     # the decorating tray, seen flat
+plate = Image.open(REPO + '/Assets/Images/cookies/k0.png').convert('RGBA'); save(plate.crop(plate.getbbox()), 'plate')
+for src, dst in (('bag_white', 'bag_white'), ('bag_pink', 'bag_pink'), ('bag_choc', 'bag_choco'), ('sprinkles', 'jar'), ('milk_glass', 'cup_milk'), ('cocoa_mug', 'cup_cocoa')):
+    save(part(src), dst)
+ART = SEPT + '/Store/kitchen_decor_inventory_2026-11-29/items/'
+bottle = up(Image.open(ART + 'b2_milk_bottle.png').convert('RGBA'), 2)
+for k in range(5):   # serves left: the milk's surface sinks, glass above it
+    b = bottle.copy(); y0, y1 = round(b.height * 0.40), round(b.height * 0.90); line = round(y0 + (4 - k) / 4 * (y1 - y0))
+    if line > y0:
+        glass = Image.new('RGBA', b.size, (196, 222, 238, 255)); band = Image.new('L', b.size, 0); band.paste(150, (0, y0, b.width, line))
+        mixed = Image.composite(glass, b, band); mixed.putalpha(b.split()[3]); b = mixed
+    save(b, f'milk_{k}')
+save(up(Image.open(ART + 'b1_milk_carton.png').convert('RGBA'), 3), 'bigmilk')
+pot = part('cocoa_pot')
+for k in range(5): save(pot if k else ImageEnhance.Brightness(ImageEnhance.Color(pot).enhance(0.2)).enhance(0.9), f'cocoa_{k}')
+save(up(pot, 2), 'bigcocoa')
+save(Image.open(REPO + '/Docs/tools/report_page/ch3lay/set_front.png').convert('RGBA'), 'tableset')
+
+# ---------------- the game's own: bubbles (made solid, as in the layout pictures), ovens, kitchen
+for src, dst in (('1bubble', 'bubble1'), ('bubble2', 'bubble2'), ('bubble3', 'bubble3')):
+    b = Image.open(f'{REPO}/Assets/Images/{src}.png').convert('RGBA'); b.putalpha(b.split()[3].point(lambda v: min(255, round(v * 1.9)))); save(b, dst)
+OV = REPO + '/Assets/Images/Kitchen/ovens/'
+for src, dst in (('IMG_4461 3', 'oven0'), ('IMG_4461 2', 'oven0_on'), ('IMG_4464', 'oven1'), ('IMG_4464 2', 'oven1_on')):
+    save(Image.open(OV + src + '.png').convert('RGBA'), dst)
+save(Image.open(REPO + '/Assets/Images/Kitchen/kitchen_bg_notree.png').convert('RGB'), 'kitchen')
+for old in ('cloth', 'cabinet', 'oven', 'oven_on', 'bubble', 'btn', 'tree_base_flat'):   # the placeholder set's leftovers
+    for f in os.listdir(OUT):
+        if f == old + '.png' or f == old + '.png.meta' or f.startswith('tree_'): os.remove(os.path.join(OUT, f))
+print('ok')

@@ -25,7 +25,7 @@ and this file stays the record. Since 14 December 2026 an analysis is made every
 
 - **Days are UTC days** at Apple, Unity Analytics and Unity Ads: a "day" runs 4 pm to 4 pm Pacific.
 - **Left out of player numbers:** the owner `ec14c6`, `85d598`; the editor `4cc8b6`; Apple's review `a443a7`,
-  `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`.
+  `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16), `1ba4a8` (2026.12.17).
 - **Country:** Unity's country is where the phone is (its network); Apple's is the account's store. A "China" player
   is usually a person in China with another country's Apple account. China mainland is off sale since 18 November.
 - **Small numbers:** 2 to 9 downloads a day. One day proves nothing; compare weeks.
@@ -46,6 +46,7 @@ Needed to read every table: a jump or a drop is usually one of these.
 | 11 Dec | `adsStarted` created on Unity's dashboard (it had been thrown away since 2026.11.24); arrives from 1:33 pm |
 | 11 and 12 Dec | TestFlight only: 2026.12.11 (0) and 2026.12.12 (0) with the ad reason logging (`adSlot`, `adProblem`), five fixes, candy effect 5. **Not on the store**: the store has no ad reasons yet |
 | 14 Dec | Analysis every Monday and Thursday instead of every day (owner) |
+| 17 Dec, 4:22 pm | **2026.12.17 (0)** submitted (winter customers in chapter 1, candy effect 5, the ad reason logging, the second icon); it replaced 2026.12.16 of the same morning. **Still "Waiting for Review" on 20 December, 9:40 am** (read in App Store Connect): the store runs 2026.12.09 |
 
 The rating question is asked once, in the first shop after day 3 (`RatingPrompt`).
 
@@ -66,6 +67,8 @@ Real numbers; in brackets per 1,000 who saw the game.
 | 3-9 Dec: seven days (release day 8 Dec) | 1,954 | 406 (208) | 33 (17) | 21 (11) | 10 (5.1) |
 | 10-16 Dec: seven days (2026.12.09 only) | 1,482 | 269 (182) | 22 (15) | 12 (8.1) | 8 (5.4) |
 | 14-16 Dec: three days | 459 | 90 (196) | 8 (17) | 5 (11) | 3 (6.5) |
+| 17-19 Dec: three days | 434 | 81 (187) | 9 (21) | 4 (9.2) | 2 (4.6) |
+| 13-19 Dec: seven days (2026.12.09 only) | 1,064 | 216 (203) | 23 (22) | 13 (12) | 9 (8.5) |
 | **8 Nov-7 Dec: 30 days** | 13,032 | 2,332 (179) | 173 (13) | 76 (5.8) | 40 (3.1) |
 
 Further down the same 30 days, per 1,000: 11 open the game, 7.7 finish the tutorial, 1.6 finish day 3, 1.2 reach
@@ -95,8 +98,11 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 15 Dec | 151 | 31 | 2 | 2 | 2 | 2 | 22 | $0.081 | US 3ee971: days 1-7, 19 day starts, 17 between-days ads (F23); Philippines 66e0d1 played offline |
 | 16 Dec | 163 | 28 | 2 | 1 | 1 | 1 | 2 | $0.005 | Vietnam b4dec5 reached day 4 on its first day |
 | 17 Dec | 149 | 32 | 4 | 2 | 2 | 2 | 3 | $0.022 | Apple read 18 Dec. Malaysia 8f458a: tutorial and days 1-4 in 26 minutes. Apple reviewer aec58c (2026.12.16) left out |
+| 18 Dec | 150 | 29 | 3 | 2 | 1 | 0 | 0 | $0 | Vietnam c17af1 left at tutorial step 14; Spain f31ef4 finished day 1 and left. Apple reviewer 1ba4a8 (2026.12.17) left out |
+| 19 Dec | 135 | 20 | 2 | 2 | 1 | 0 | 1 | $0.003 | fewest who saw the game and opened the page in this table; Unity 1 ad (Malaysia), none logged (F21); Japan fa5177 played with no `adsStarted` (F25) |
 
-Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC). Cohort columns for the last three days can still grow.
+Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC); 17-19 December read 20 December (17:30 UTC; Apple now gives 303 for 11 December, the row keeps the 301 read then). Cohort columns for the last three days can still grow.
+A usual day (13-19 December): 152 saw the game, 31 opened the page, 3.3 downloaded, 1.9 finished day 1; 6 ads and $0.027.
 A usual day (10-16 December): 212 saw the game, 38 opened the page, 3.1 downloaded, 1.7 finished day 1; 7 ads and $0.026.
 A usual day (4-10 December): 301 saw the game, 57 opened the page, 4.7 downloaded, 3.1 finished day 1, 1.6
 finished day 2; about 5 ads and $0.04.
@@ -114,6 +120,9 @@ By period, players and ads (query P2 and Unity Ads; read 14 December). The store
 | 3-9 Dec: seven days | 36 | 21 (58 %) | 10 | 5 | 3 | 5 | 28 | $0.35 |
 | 10-16 Dec: seven days | 20 | 12 (60 %) | 8 | 5 | 3 | 3 | 49 | $0.18 |
 | 14-16 Dec: three days | 7 | 5 | 3 | 3 | 3 | 1 | 26 | $0.09 |
+| 17-19 Dec: three days | 6 | 4 | 2 | 1 | 1 | 0 | 4 | $0.026 |
+| 6-12 Dec: seven days | 36 | 19 (53 %) | 8 | 3 | 1 | 4 | 24 | $0.13 |
+| 13-19 Dec: seven days | 19 | 13 (68 %) | 9 | 6 | 4 | 3 | 44 | $0.19 |
 
 ### 3.3 Week by week, how new players do
 
@@ -136,14 +145,14 @@ point reached. "Reached day 4" = started day 4 or later.
 | 2026.11.24 | 24 | 1 | 4 | 1 | 2 | 16 (67 %) | 7 | 4 | 4 | 5 |
 | 2026.11.30 | 25 | 1 | 4 | 2 | 2 | 16 (64 %) | 8 | 5 | 4 | 5 |
 | 2026.12.07 | 14 | 1 | 5 | 1 | 0 | 7 (50 %) | 4 | 1 | 0 | 3 |
-| 2026.12.09 (to 17 Dec 17:30 UTC) | 20 | 1 | 5 | 1 | 0 | 13 (65 %) | 9 | 6 | 4 | 3 |
+| 2026.12.09 (to 20 Dec 17:30 UTC) | 24 | 1 | 6 | 1 | 1 | 15 (63 %) | 9 | 6 | 4 | 4 |
 
-History of the 2026.12.09 row: 13 new, 7 finished day 1, none day 4 (read 14 December). 5 new, 2 finished day 1 (read 12 December); 9 new, 5 finished day 1, 2 day 2, 1 day
+History of the 2026.12.09 row: 20 new, 13 finished day 1 (65 %), 9 day 2, 6 day 3, 4 reached day 4, 3 back (read 17 December). 13 new, 7 finished day 1, none day 4 (read 14 December). 5 new, 2 finished day 1 (read 12 December); 9 new, 5 finished day 1, 2 day 2, 1 day
 3, none back (read 13 December). 2026.11.30 "reached day 4" was 3 by the query of 13 December (not kept); the saved
 query P3 gives 4, and the cohorts by day (P2) add up to the same 8 for the two versions.
 
 Came back the day after the first day (UTC days), by when they started: 27 Nov-1 Dec 3 of 23; 2-7 Dec 4 of 24;
-8-12 Dec 2 of 23; 7-13 Dec 4 of 36 (30 Nov-6 Dec: 4 of 27).
+8-12 Dec 2 of 23; 7-13 Dec 4 of 36 (30 Nov-6 Dec: 4 of 27); 13-19 Dec 3 of 19 (6-12 Dec: 4 of 36).
 
 The tutorial has 16 steps and takes about one minute; day 1 takes about one minute.
 
@@ -195,11 +204,16 @@ the game logged to the end. Read 13 December.
 | 15 Dec | 3 | 1 | 8 | US | 17 | 2 | $0.081 |
 | 16 Dec | 2 | 2 | 2 | PH, VN | 0 | 2 | $0.005 |
 | 17 Dec | 3 | 1 | 1 | MY | 1 | 1 | $0.022 |
+| 18 Dec | 2 | 0 | 0 | | 0 | 0 | $0 |
+| 19 Dec | 4 | 0 | 0 | | 0 | 0 | $0.003 |
 
 13 December: the 5 between-days ads went to one player on days 2 and 3 (US 444ae2): a day started again brings the
 ad, whatever the day (F20).
 
-By week: 29 Nov-5 Dec 37 between-days ads and 3 chosen, $0.39; 6-12 Dec 5 and 10, $0.13.
+By week: 29 Nov-5 Dec 37 between-days ads and 3 chosen, $0.39; 6-12 Dec 5 and 10, $0.13; 13-19 Dec 23 and 10, $0.19
+(Unity: 183 requests, 44 ads, against 133 and 24).
+Unity Ads by day and country, 17-19 December: 17 Dec Malaysia 13 requests, 3 ads, $0.022, Vietnam 2 requests, US 1
+(Apple's reviewer); 18 Dec Spain 2, Vietnam 1, US 1 (reviewer), no ad; 19 Dec Malaysia 3 requests, 1 ad, $0.003.
 Unity Ads by day, 13 December: US 20 requests, 7 ads, $0.062; UK 3, 1, $0.012; Indonesia 15, 6, $0.005.
 What one ad pays at Unity, 13 November to 13 December: US 1.3 cents (65 ads), Malaysia 0.8 (30), Philippines 0.45
 (55), Indonesia 0.23 (24), Thailand 0.19 (13), Saudi Arabia 0.15 (1), Vietnam 0.08 (51), Japan 0.05 (26).
@@ -233,9 +247,11 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | F18 | **Daily ad income swings between $0 and $0.09, and depends on one or two players a day** | 10-12 December: $0.009, $0.002, $0 (8 ads in Vietnam, 1 in Saudi Arabia, none) against $0.04 a day on 4-9 December (about four ads a day in Malaysia, the US, the Philippines, about 1 cent each). Nothing broken: only one player reached an ad moment, and the returning players were Germany (F9) and China (F10) | watching: see F19 for the cause |
 | F19 | **Between-days ad income needs players on day 4 or later, and there are almost none. No new player of 2026.12.07 or 2026.12.09 has reached day 4** | 13 December: 23 new players since 8 December, 1 reached day 3, none day 4; 2 of 23 came back the next day. 9-13 December the only players on day 4 or later were Germany 0ce198 (F9) and China (F10): 32 days started, no ad. Between-days ads logged fell from 37 (29 Nov-5 Dec) to 5 (6-12 Dec), income from $0.39 to $0.13 (table in 3.5) | open: it is F3 (loss after day 1) seen from the income side; the owner asked twice why income is near 0 (12 and 13 December). 14 December: 27 new players on the two versions, 3 finished day 3, none started day 4. **17 December: the first ones did:** 4 of 20 new players on 2026.12.09 reached day 4 (US 3ee971, Philippines 66e0d1, Vietnam b4dec5, Malaysia 8f458a on 17 December) |
 | F20 | **A day started again brings the between-days ad before day 4, and one player in a well-paying country outweighs days of others** | 13 December, US 444ae2 (new, 2026.12.09): started day 2 five times and day 3 twice in one evening; 5 between-days ads (the first on 2026.12.09, all 5 chances shown) and 2 chosen ads; $0.062 against $0.011 for 10-12 December together | open: shows the ads work on 2026.12.09; income follows who plays on, and where |
-| F21 | **Unity counts ads the store version cannot see: an ad closed before its end leaves no event** | 13 December: Indonesia 6 at Unity against 3 logged, UK 1 against 0 (a player who opened the game for one minute); US 7 against 7 | open: same cause as F7; the ad-start logging is only in the TestFlight builds. 14 December: Unity 2 (Vietnam, Indonesia) against 0 logged; Indonesia fits 857d13 quitting and reopening at 13:24 UTC, Vietnam not explained. 2026.12.16 (submitted 17 December) carries `adSlot`, which will tell |
-| F22 | **Apple showed the game to about half as many people on 14-16 December**, from Browse and from Search alike; what the visitors did stayed the same | Saw the game 153 a day against 256 on 10-13 Dec and about 280 on 3-9 Dec; Browse 64 a day (119 on 30 Nov-6 Dec), Search 95 (162). Per 1,000 who saw it: 196 opened the page (175 before), 17 downloaded (14). Nothing in the game changed (2026.12.09 since 10 December) | open: watch whether it lasts; the 2026.12.16 release day will bring its usual spike (F1) |
+| F21 | **Unity counts ads the store version cannot see: an ad closed before its end leaves no event** | 13 December: Indonesia 6 at Unity against 3 logged, UK 1 against 0 (a player who opened the game for one minute); US 7 against 7 | open: same cause as F7; the ad-start logging is only in the TestFlight builds. 14 December: Unity 2 (Vietnam, Indonesia) against 0 logged; Indonesia fits 857d13 quitting and reopening at 13:24 UTC, Vietnam not explained. 2026.12.16 (submitted 17 December) carries `adSlot`, which will tell. 19 December: Malaysia 1 at Unity against 0 logged; the only Malaysian player, 22087f (back; last finished day 2), had the game open 8 minutes without starting a day: a coin or treat video closed before its end fits |
+| F22 | **Apple showed the game to about half as many people on 14-16 December**, from Browse and from Search alike; what the visitors did stayed the same | Saw the game 153 a day against 256 on 10-13 Dec and about 280 on 3-9 Dec; Browse 64 a day (119 on 30 Nov-6 Dec), Search 95 (162). Per 1,000 who saw it: 196 opened the page (175 before), 17 downloaded (14). Nothing in the game changed (2026.12.09 since 10 December) | open: **it lasts.** 17-19 December 145 a day (Browse 61, Search 89), 187 per 1,000 opened the page, 21 downloaded. No release-day spike yet: 2026.12.17 still waits for review (F24) |
 | F23 | **Replays bring an ad almost every time: one player saw 17 between-days ads in an hour**, and brought nearly all the period's income | US 3ee971, 15 December, new: days 1 to 7 in two hours, 19 day starts (day 2 four times, day 3 four times), 17 between-days ads about every 2 to 3 minutes, 2 chosen ads; did not come back on 16 or 17 December. Unity: 22 ads, $0.081 of the period's $0.089 | open: the owner's choice (report ticks `an.1217.*`): keep, or space replay ads out |
+| F24 | **Apple's review is slow: 2026.12.17 has waited since 17 December, 4:22 pm Pacific** (65 hours at the read; the two releases before took 16 and 20 hours). Until it is live the store has no ad reasons (`adSlot`), no winter customers and no second icon, and the product page test cannot start | App Store Connect, 20 December 9:40 am: "Waiting for Review"; no player on 2026.12.17 in the data except Apple's own device 1ba4a8 (18 December 02:32 UTC, 10 seconds) | open: nothing to do but wait; likely the holiday queue (not proven) |
+| F25 | **One player in Japan played online and Unity Ads never started** | fa5177, 19 December 00:51-00:53 UTC, new, 2026.12.09: tutorial and day 1 finished, events arrived at once, no `adsStarted`, no ad request from Japan at Unity that day. Other players' `adsStarted` came 0 to 16 seconds after opening | watching: one case; an ad blocker or filtered network would look the same (F9). The store build cannot say why (`adProblem` comes with 2026.12.17) |
 
 ## 5. Open questions, and what would answer them
 
@@ -264,11 +280,52 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | 11 Dec | Log why each ad chance passed (`adSlot`, `adProblem`); create `adsStarted` | In TestFlight, not on the store |
 | 12 Dec | Keep this record | This file |
 | 14 Dec | Analysis every few days instead of every day, run on its own and reported on the report | Monday and Thursday about noon (`Docs/analysis.md`, "The schedule"); first report 14 December |
-| 17 Dec | Ship 2026.12.16 ("Bug fixing."), which carries the ad reason logging and the second icon | Submitted 17 December 9:08 am Pacific |
+| 17 Dec | Ship 2026.12.16 ("Bug fixing."), which carries the ad reason logging and the second icon | Submitted 17 December 9:08 am Pacific; replaced the same day by 2026.12.17 (winter customers), submitted 4:22 pm, still waiting for review on 20 December |
+| 18 Dec | Between-days ad from day 2 again (no link found between the ad's first day and how far players go) | On main, in no build yet |
 
 ## 7. Entries
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 20 December 2026: 17 to 19 December, asked by the owner ("a new analysis for the past few days")
+
+- **One line:** the store is the same as 14-16 December (434 saw the game against 459, 9 downloads against 8), the
+  game is quieter: 6 new players, 4 finished day 1, only 1 reached day 4 (3 before), none came back the next day, and
+  ads brought $0.026 against $0.089 (no replaying US player this time). Still 2026.12.09: **2026.12.17 has been
+  waiting for Apple's review since 17 December 4:22 pm** (F24).
+- **Read:** 20 December, 17:25-17:45 UTC. Unity Analytics (P1-P6 from 3 December, the checks from 17 December),
+  Unity Monetization (Last 7 days, Daily, by country), Event Manager, App Store Connect (timeseries API of the
+  Analytics page; versions and review submissions). All four were signed in. 20 December is not a full UTC day and
+  has no event yet; it is left out.
+- **Store (Apple, Unique Devices):** 17 Dec 149 saw, 32 opened the page, 4 downloaded; 18 Dec 150, 29, 3; 19 Dec 135,
+  20, 2. Period 434, 81 (187 per 1,000), 9 (21); 14-16 Dec 459, 90 (196), 8 (17). Sources 17-19 Dec: Browse 69, 56,
+  57 who saw the game (64 a day on 14-16 Dec), Search 88, 102, 78 (95). Page views from Browse 31, 27, 20; from
+  Search 2, 2, 0. No redownloads, crashes 0. 19 December has the fewest page views of the month.
+- **Game (9 players, all on 2026.12.09):** new: Malaysia 8f458a (17 Dec, days 1-4 in 26 minutes, 1 between-days ad, 1
+  chosen ad, 2 buys), China dbd845 (17 Dec, days 1-2, 1 buy), Vietnam c17af1 (18 Dec, left at tutorial step 14), Spain
+  f31ef4 (18 Dec, day 1 in 2 minutes), Japan fa5177 (19 Dec, day 1 in 2 minutes), China e56e4c (19 Dec, started day 1,
+  left in it). Back: Vietnam 1e7626 (17 Dec, started day 2), Malaysia 22087f (first seen 6 December; 19 Dec, open 8
+  minutes, no day), China 3f8cea (first seen 19 November; 19 Dec, started day 3, left after 5 seconds). No one
+  who was new on 17 or 18 December came back the next day; 19 December's two cannot be known yet.
+- **Seven days (13-19 Dec) against the seven before (6-12 Dec, with the 8 December release day):** saw 1,064 against
+  2,144; page 216 (203 per 1,000) against 368 (172); downloads 23 (22) against 32 (15); new players 19 (18) against
+  36 (17); finished day 1 13 (68 %; 12 per 1,000) against 19 (53 %; 8.9); reached day 4 4 (3.8) against 1 (0.5); came
+  back the next day 3 (2.8) against 4 (1.9); Unity ads 44 (41) against 24 (11), income $0.19 ($0.18 per 1,000)
+  against $0.13 ($0.06). Half as many saw the game, but more of them downloaded, finished day 1 and reached day 4.
+- **Version table:** 2026.12.09 has 24 new players: 15 finished day 1 (63 %), 9 day 2, 6 day 3, 4 reached day 4, 4
+  came back on another day. The four new ones since 17 December: 2 finished day 1, none went further.
+- **Checks (17 December on):** C1 clear (one ad chance, shown). C2 no rows (no store build with `adSlot`; 2026.12.17
+  waits for review). C3 `adsStarted` 6 times, 5 players, one try each; **flag:** Japan fa5177 played online with no
+  `adsStarted` (F25); the three players in China have none either (F10, known). C4 17 Dec Unity 3 against 2 logged
+  (Malaysia), 18 Dec 0 and 0, 19 Dec Unity 1 (Malaysia) against 0 logged: inside 2 a day, the F21 pattern, fits
+  22087f. The US requests (1 a day on 17 and 18 Dec) are Apple's reviewers. C5 clear. C6 clear (only 2026.12.09
+  played; it is the newest live version). C7 clear (17 Dec 7 starts and 6 ends, 18 Dec 1 and 1, 19 Dec 3 and 1: two
+  days left open, 3f8cea and e56e4c). C8 clear (no banner; Invalid Events 0 on all 25 events). C9 clear (9
+  downloads, 6 new players; seven days 23 and 19). C10 clear (0 of 10 launches).
+- **2026.12.17:** "Waiting for Review" since 18 December 00:22 UTC (17 December 4:22 pm Pacific); 2026.12.09 is the
+  live version. Nothing to say yet about the winter customers, the second icon or the ad reasons. The header check
+  and the product page test wait for the release day.
+- Card: to be put in the report's Analysis by the main session (this entry was written by its analysis helper).
 
 ### 18 December 2026: yesterday, 17 December, asked by the owner
 

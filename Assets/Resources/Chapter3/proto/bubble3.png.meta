@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: b2bc81c06c18940f8b227cec98fc06d0
+guid: 7cfb62b35679547dbb926701421fde70
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7684330897477142852
-    second: tree_pipe_flat_0
+      213: 8247251890452737138
+    second: bubble3_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tree_pipe_flat_0
+      name: bubble3_0
       rect:
         serializedVersion: 2
-        x: 51
-        y: 19
-        width: 138
-        height: 186
+        x: 8
+        y: 0
+        width: 424
+        height: 468
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cb6f05713c5cb5590800000000000000
-      internalID: -7684330897477142852
+      spriteID: 27caa9706ef147270800000000000000
+      internalID: 8247251890452737138
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tree_pipe_flat_0: -7684330897477142852
+      bubble3_0: 8247251890452737138
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

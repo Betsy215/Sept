@@ -1,10 +1,13 @@
 fileFormatVersion: 2
-guid: c68ea9794cd334f5d9e3ddc9d4f6b1e8
+guid: 4b4036a6095fb4d8fa900d9dbe210890
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3253653036630452697
-    second: tree_flood_flat_0
+      213: 4179897948369721522
+    second: round_pipe_tilt_0
+  - first:
+      213: 1773792277885384097
+    second: round_pipe_tilt_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +116,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tree_flood_flat_0
+      name: round_pipe_tilt_0
       rect:
         serializedVersion: 2
-        x: 37
-        y: 14
-        width: 166
-        height: 201
+        x: 42
+        y: 50
+        width: 156
+        height: 117
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +131,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 72655414dc3b8d2d0800000000000000
-      internalID: -3253653036630452697
+      spriteID: 2b816f9b90bf10a30800000000000000
+      internalID: 4179897948369721522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_pipe_tilt_1
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 39
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a570b4cda6cd9810800000000000000
+      internalID: 1773792277885384097
       vertices: []
       indices: 
       edges: []
@@ -148,7 +173,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tree_flood_flat_0: -3253653036630452697
+      round_pipe_tilt_0: 4179897948369721522
+      round_pipe_tilt_1: 1773792277885384097
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

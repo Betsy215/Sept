@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: 820c4eae1a6ca4d39af6f6e522add990
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4324039389405846998
+    second: round_deco_flat_0
+  - first:
+      213: -8416107996949510797
+    second: round_deco_flat_1
+  - first:
+      213: -8644476574494590343
+    second: round_deco_flat_2
+  - first:
+      213: -156901346460161290
+    second: round_deco_flat_3
+  - first:
+      213: 2017624464125970989
+    second: round_deco_flat_4
+  - first:
+      213: -7016805504809406735
+    second: round_deco_flat_5
+  - first:
+      213: -2130652640012883777
+    second: round_deco_flat_6
+  - first:
+      213: -6734005978158334536
+    second: round_deco_flat_7
+  - first:
+      213: 5835877267432023459
+    second: round_deco_flat_8
+  - first:
+      213: 8187158067885693344
+    second: round_deco_flat_9
+  - first:
+      213: -1115309774563961431
+    second: round_deco_flat_10
+  - first:
+      213: -7371028009767135669
+    second: round_deco_flat_11
+  - first:
+      213: 425793289566911632
+    second: round_deco_flat_12
+  - first:
+      213: 7803743035321246882
+    second: round_deco_flat_13
+  - first:
+      213: -3310797335472473394
+    second: round_deco_flat_14
+  - first:
+      213: -4484264716465214361
+    second: round_deco_flat_15
+  - first:
+      213: -631364615603090884
+    second: round_deco_flat_16
+  - first:
+      213: 2089090739549720904
+    second: round_deco_flat_17
+  - first:
+      213: 1286856229503438671
+    second: round_deco_flat_18
+  - first:
+      213: -5146722934346140294
+    second: round_deco_flat_19
+  - first:
+      213: 7954848695487415133
+    second: round_deco_flat_20
+  - first:
+      213: -931239068843712827
+    second: round_deco_flat_21
+  - first:
+      213: -2558537769053118473
+    second: round_deco_flat_22
+  - first:
+      213: -5578196381888382477
+    second: round_deco_flat_23
+  - first:
+      213: 1904796008689634320
+    second: round_deco_flat_24
+  - first:
+      213: 3938398705366112163
+    second: round_deco_flat_25
+  - first:
+      213: -8118285131660359488
+    second: round_deco_flat_26
+  - first:
+      213: -5602825256380096865
+    second: round_deco_flat_27
+  - first:
+      213: 1500444093893656030
+    second: round_deco_flat_28
+  - first:
+      213: 5291945035789074220
+    second: round_deco_flat_29
+  - first:
+      213: -6043690541287502451
+    second: round_deco_flat_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: round_deco_flat_0
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 191
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a22eaa7c51dedf3c0800000000000000
+      internalID: -4324039389405846998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_1
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 183
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37500820e5af33b80800000000000000
+      internalID: -8416107996949510797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_2
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 193
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a701c1b56a80880800000000000000
+      internalID: -8644476574494590343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_3
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 168
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa26738e0392ddf0800000000000000
+      internalID: -156901346460161290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_4
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 175
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2acd52a2ca000c10800000000000000
+      internalID: 2017624464125970989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_5
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 166
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fe64dbe19c4f9e90800000000000000
+      internalID: -7016805504809406735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_6
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 172
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8a84c66b66e62e0800000000000000
+      internalID: -2130652640012883777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_7
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 174
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bdf38cbd310c82a0800000000000000
+      internalID: -6734005978158334536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_8
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 162
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a5201674733df050800000000000000
+      internalID: 5835877267432023459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_9
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 147
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9dc44a2e0ae9170800000000000000
+      internalID: 8187158067885693344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_10
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 135
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a518905baf9580f0800000000000000
+      internalID: -1115309774563961431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_11
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 147
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4610681419d4b990800000000000000
+      internalID: -7371028009767135669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_12
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 135
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c716cadb8b8e500800000000000000
+      internalID: 425793289566911632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_13
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 126
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a460c2d1f67c4c60800000000000000
+      internalID: 7803743035321246882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 122
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eca7adf5d5fad02d0800000000000000
+      internalID: -3310797335472473394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_15
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 132
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76ce540cff0b4c1c0800000000000000
+      internalID: -4484264716465214361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_16
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 131
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a0a3b2a31fc37f0800000000000000
+      internalID: -631364615603090884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_17
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 124
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8415b6a85f0fdfc10800000000000000
+      internalID: 2089090739549720904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_18
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 98
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f0d843ce4dbd110800000000000000
+      internalID: 1286856229503438671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_19
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 97
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7531fc72ca2398b0800000000000000
+      internalID: -5146722934346140294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_20
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 108
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53c180fdbc456e60800000000000000
+      internalID: 7954848695487415133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_21
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 98
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ceda9430039313f0800000000000000
+      internalID: -931239068843712827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_22
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 81
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff1b2b647f3e7cd0800000000000000
+      internalID: -2558537769053118473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 80
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f97c2af1f34692b0800000000000000
+      internalID: -5578196381888382477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_24
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 91
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c078bb0e13f6a10800000000000000
+      internalID: 1904796008689634320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_25
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 83
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7943981c008a630800000000000000
+      internalID: 3938398705366112163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_26
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 59
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c88c0e6fae065f80800000000000000
+      internalID: -8118285131660359488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_27
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 60
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e90e64d14ce32b0800000000000000
+      internalID: -5602825256380096865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_28
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 65
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd3dd524f5a2d410800000000000000
+      internalID: 1500444093893656030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_29
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 66
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f791dd8f3c07940800000000000000
+      internalID: 5291945035789074220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: round_deco_flat_30
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 38
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d8b2a397f702ca0800000000000000
+      internalID: -6043690541287502451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      round_deco_flat_0: -4324039389405846998
+      round_deco_flat_1: -8416107996949510797
+      round_deco_flat_10: -1115309774563961431
+      round_deco_flat_11: -7371028009767135669
+      round_deco_flat_12: 425793289566911632
+      round_deco_flat_13: 7803743035321246882
+      round_deco_flat_14: -3310797335472473394
+      round_deco_flat_15: -4484264716465214361
+      round_deco_flat_16: -631364615603090884
+      round_deco_flat_17: 2089090739549720904
+      round_deco_flat_18: 1286856229503438671
+      round_deco_flat_19: -5146722934346140294
+      round_deco_flat_2: -8644476574494590343
+      round_deco_flat_20: 7954848695487415133
+      round_deco_flat_21: -931239068843712827
+      round_deco_flat_22: -2558537769053118473
+      round_deco_flat_23: -5578196381888382477
+      round_deco_flat_24: 1904796008689634320
+      round_deco_flat_25: 3938398705366112163
+      round_deco_flat_26: -8118285131660359488
+      round_deco_flat_27: -5602825256380096865
+      round_deco_flat_28: 1500444093893656030
+      round_deco_flat_29: 5291945035789074220
+      round_deco_flat_3: -156901346460161290
+      round_deco_flat_30: -6043690541287502451
+      round_deco_flat_4: 2017624464125970989
+      round_deco_flat_5: -7016805504809406735
+      round_deco_flat_6: -2130652640012883777
+      round_deco_flat_7: -6734005978158334536
+      round_deco_flat_8: 5835877267432023459
+      round_deco_flat_9: 8187158067885693344
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
