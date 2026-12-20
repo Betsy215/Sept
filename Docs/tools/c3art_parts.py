@@ -96,6 +96,23 @@ save(up(part('board'), 3), 'board')                                    # the dec
 plate = Image.open(REPO + '/Assets/Images/cookies/k0.png').convert('RGBA'); save(plate.crop(plate.getbbox()), 'plate')
 for src, dst in (('bag_white', 'bag_white'), ('bag_pink', 'bag_pink'), ('bag_choc', 'bag_choco'), ('sprinkles', 'jar'), ('milk_glass', 'cup_milk'), ('cocoa_mug', 'cup_cocoa')):
     save(part(src), dst)
+# an icing bag at work (owner, 20 December 2026: the bag "actually shows up above the cookie and doing things on the
+# cookie"): the bag lifted out of its wooden stand, with its metal nozzle whole (<bag>_use), and the stand left behind
+# (<bag>_stand, same canvas). In the painted picture the stand begins at row 178 and hides most of the nozzle.
+for dst in ('bag_white', 'bag_pink', 'bag_choco'):
+    bag = Image.open(OUT + '/' + dst + '.png').convert('RGBA'); w, h = bag.size
+    use = bag.crop((0, 0, w, 220)); ImageDraw.Draw(use).rectangle([0, 178, w, 220], fill=(0, 0, 0, 0))
+    noz = Image.new('RGBA', (w * 4, 220 * 4), (0, 0, 0, 0)); nd = ImageDraw.Draw(noz)
+    for i in range(120):   # a cone of brushed metal: darker edges, a light band left of the middle
+        x0 = (30 + i * 35 / 120) * 4; x1 = (30 + (i + 1) * 35 / 120) * 4; k = i / 119
+        g = int(118 + 92 * max(0.0, 1 - abs(k - 0.38) / 0.42) - 26 * k)
+        top = 178 * 4; bot = (214 - 6 * abs(k - 0.5) * 2) * 4; cx = 47.5 * 4; narrow = 0.36
+        nd.polygon([(x0, top), (x1, top), (cx + (x1 - cx) * narrow, bot), (cx + (x0 - cx) * narrow, bot)], fill=(g, g, g + 2, 255))
+    nd.line([(30 * 4, 178 * 4), (65 * 4, 178 * 4)], fill=(96, 96, 98, 255), width=5)
+    use.alpha_composite(noz.resize((w, 220), L)); save(use.crop((0, 0, w, 218)), dst + '_use')
+    stand = bag.copy(); sd = ImageDraw.Draw(stand); sd.rectangle([0, 0, w, 177], fill=(0, 0, 0, 0)); sd.rectangle([24, 0, 72, 185], fill=(0, 0, 0, 0))
+    sd.ellipse([21, 179, 75, 199], fill=(121, 76, 44, 255)); sd.rectangle([40, 199, 56, 216], fill=(96, 56, 30, 255))   # the empty hole and its notch
+    save(stand, dst + '_stand')
 ART = SEPT + '/Store/kitchen_decor_inventory_2026-11-29/items/'
 bottle = up(Image.open(ART + 'b2_milk_bottle.png').convert('RGBA'), 2)
 for k in range(5):   # serves left: the milk's surface sinks, glass above it

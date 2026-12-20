@@ -39,7 +39,7 @@ public class Chapter3Proto : MonoBehaviour
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = 3, ToolTrash = 4;
 
-    private class Cookie { public int shape, c1 = -1, c2 = -1; public bool deco; public RectTransform view; }
+    private class Cookie { public int shape, c1 = -1, c2 = -1; public bool deco; public RectTransform view; public Coroutine anim; public GameObject animFx; public int animTool = -1; }
     private class Item { public int kind, shape, c1, c2; public bool served; public RectTransform view; }   // kind 0 cookie, 1 milk, 2 cocoa
     private class Guest
     {
@@ -48,7 +48,7 @@ public class Chapter3Proto : MonoBehaviour
     }
 
     private TMP_FontAsset font;
-    private RectTransform root, cafe, kitchen, seatLayer, standLayer, tableLayer, bubbleLayer;
+    private RectTransform root, cafe, kitchen, seatLayer, standLayer, tableLayer, bubbleLayer, fxLayer;
     private int shapesOpen = 2, tool = -1, milk, cocoa, bakes, spawned, gone, wholeServed;
     private readonly int[] tray = new int[4]; private readonly RectTransform[] trayRt = new RectTransform[4];
     private readonly Cookie[] board = new Cookie[2]; private readonly Cookie[] plate = new Cookie[3];
@@ -152,6 +152,7 @@ public class Chapter3Proto : MonoBehaviour
         cocoaTxt = Txt("Left", cocoaImg.rectTransform, "", 44f, Color.white, new Vector2(70f, -68f), new Vector2(80f, 56f)); Outline(cocoaTxt);
         DrawDrinks();
         bubbleLayer = Layer("Bubbles", cafe);
+        fxLayer = Layer("Working", cafe);   // the icing bag or the jar at work over a cookie
 
         // top line: money, customers, quit
         moneyTxt = Txt("Money", cafe, "$ 0", 60f, Color.white, Vector2.zero, new Vector2(320f, 80f)); Outline(moneyTxt); Corner(moneyTxt.rectTransform, new Vector2(0f, 1f), new Vector2(200f, -150f)); moneyTxt.alignment = TextAlignmentOptions.Left;
@@ -192,7 +193,7 @@ public class Chapter3Proto : MonoBehaviour
         {
             if (oven[o] <= 0f) continue;
             oven[o] -= dt;
-            if (oven[o] <= 0f) { oven[o] = 0f; ovenImg[o].sprite = P("oven" + o); ovenTxt[o].text = "Tap to bake"; Deliver(); Sfx("IceCream/waffle_ding"); }
+            if (oven[o] <= 0f) { oven[o] = 0f; ovenImg[o].sprite = P("oven" + o); ovenTxt[o].text = "Tap to bake"; Deliver(); Sfx("Chapter3/sfx/oven_done", "IceCream/waffle_ding"); }
             else ovenTxt[o].text = Mathf.CeilToInt(oven[o]) + " s";
         }
         if (standing == null && spawned < GuestsPerDay && spawnTimer >= SpawnGap) Spawn();
@@ -231,11 +232,11 @@ public class Chapter3Proto : MonoBehaviour
     {
         if (!running || i >= shapesOpen) return;
         var slot = board[0] == null ? 0 : board[1] == null ? 1 : -1;
-        if (slot < 0 || tray[i] <= 0) { StartCoroutine(Shake(trayRt[i])); return; }
+        if (slot < 0 || tray[i] <= 0) { Nope(trayRt[i]); return; }
         tray[i]--; DrawTray(i);
         var c = new Cookie { shape = i }; board[slot] = c; var s = slot;
         c.view = CookieView(boardRt, c, false, 196f, BoardSlot[slot]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapBoard(s), true);
-        StartCoroutine(Pop(c.view)); Sfx("Audio/pop");
+        StartCoroutine(Pop(c.view)); Sfx("Chapter3/sfx/cookie_down", "Audio/pop");
     }
 
     private void MakeTool(int t, Sprite sprite, Vector2 pos, Vector2 size)
@@ -251,32 +252,128 @@ public class Chapter3Proto : MonoBehaviour
     public void TapBoard(int s)
     {
         if (!running) return; var c = board[s]; if (c == null) return;
-        if (tool == ToolTrash) { board[s] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Audio/paper_flip"); return; }
+        if (tool == ToolTrash) { FinishAnim(c); board[s] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Chapter3/sfx/trash", "Audio/paper_flip"); return; }
         if (c.deco)
         {
             // finished: on to the serve plate
-            var p = System.Array.IndexOf(plate, null); if (p < 0) { StartCoroutine(Shake(c.view)); return; }
-            board[s] = null; plate[p] = c; Destroy(c.view.gameObject); var at = p;
+            var p = System.Array.IndexOf(plate, null); if (p < 0) { Nope(c.view); return; }
+            FinishAnim(c); board[s] = null; plate[p] = c; Destroy(c.view.gameObject); var at = p;
             c.view = CookieView(plateRt, c, false, 116f, PlateSlot[p]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapPlate(at), true);
             StartCoroutine(Pop(c.view)); Sfx("IceCream/serve_clink"); return;
         }
-        var ok = false;
+        var step = -1;
         if (tool >= 0 && tool <= 2)
         {
-            if (c.c1 < 0) { c.c1 = tool; ok = true; }
-            else if (c.c2 < 0 && tool != c.c1) { c.c2 = tool; ok = true; }   // the second cream is always another colour
+            if (c.c1 < 0) { c.c1 = tool; step = 0; }
+            else if (c.c2 < 0 && tool != c.c1) { c.c2 = tool; step = 1; }   // the second cream is always another colour
         }
-        else if (tool == ToolJar && c.c1 >= 0 && c.c2 >= 0) { c.deco = true; ok = true; }
-        if (!ok) { StartCoroutine(Shake(c.view)); return; }
-        Paint(c.view, c, false); StartCoroutine(Pop(c.view)); Sfx(c.deco ? "Cookies/crunch_1" : "Audio/pop");
+        else if (tool == ToolJar && c.c1 >= 0 && c.c2 >= 0) { c.deco = true; step = 2; }
+        if (step < 0) { Nope(c.view); return; }
+        // the cookie has its cream or sprinkles from this moment (the play never waits); what the player sees is the bag
+        // or the jar doing it. A step still showing is finished at once.
+        FinishAnim(c); Paint(c.view, c, false); c.anim = StartCoroutine(Decorate(c, step, tool));
+    }
+
+    /// How long the bag (first cream, second cream) or the jar works on a cookie, in seconds.
+    public static float FloodSeconds = 0.75f, PipeSeconds = 0.6f, SprinkleSeconds = 0.75f, ToolFlySeconds = 0.2f;
+    private static readonly Color[] SprinkleColor = { new Color(0.96f, 0.45f, 0.55f), new Color(0.99f, 0.82f, 0.30f), new Color(0.45f, 0.78f, 0.90f), new Color(0.55f, 0.82f, 0.52f), new Color(1f, 1f, 1f), new Color(0.75f, 0.55f, 0.85f) };
+
+    /// The decorating, live (owner, 20 December 2026: "I want the cream tube or the deco jar actually shows up above the
+    /// cookie and doing things on the cookie, so it looks like we are actually making the cookie real time"). The icing
+    /// bag leaves its stand, comes over the cookie and works across it from left to right while the cream appears under
+    /// its tip (first cream: wide waves; second cream: a quicker, flatter line); the jar turns over above the cookie and
+    /// shakes while sprinkles fall and settle. Then the tool goes home. step: 0 first cream, 1 second cream, 2 sprinkles.
+    private IEnumerator Decorate(Cookie c, int step, int t)
+    {
+        var view = c.view; var part = view.Find(step == 0 ? "flood" : step == 1 ? "pipe" : "deco").GetComponent<Image>();
+        if (step < 2) { part.type = Image.Type.Filled; part.fillMethod = Image.FillMethod.Horizontal; part.fillOrigin = (int)Image.OriginHorizontal.Left; part.fillAmount = 0f; }
+        else part.color = new Color(1f, 1f, 1f, 0f);
+        Vector2 At(Transform tr) => fxLayer.InverseTransformPoint(tr.position);
+        var home = toolRt[t]; var homeImg = home.GetComponent<Image>(); var bag = t <= 2;
+        var from = At(home) + (bag ? new Vector2(0f, -0.40f * home.sizeDelta.y * home.localScale.y) : Vector2.zero);
+        var box = new GameObject("Decorating", typeof(RectTransform)); var boxRt = (RectTransform)box.transform; boxRt.SetParent(fxLayer, false);
+        boxRt.anchorMin = Vector2.zero; boxRt.anchorMax = Vector2.one; boxRt.offsetMin = boxRt.offsetMax = Vector2.zero; c.animFx = box; c.animTool = t;
+        var fly = Img("Tool", boxRt, bag ? P(BagNames[t] + "_use") : homeImg.sprite, from, bag ? new Vector2(104f, 236f) : home.sizeDelta); fly.raycastTarget = false;
+        var rt = fly.rectTransform; rt.pivot = bag ? new Vector2(0.5f, 0.02f) : new Vector2(0.5f, 0.5f);   // a bag is held by its tip's place
+        // the stand stays in the cabinet; the jar's place is empty while it is away
+        if (bag) homeImg.sprite = P(BagNames[t] + "_stand"); else homeImg.color = new Color(1f, 1f, 1f, 0f);
+        home.anchoredPosition = toolHome[t]; home.localScale = Vector3.one;
+
+        var ctr = At(view); var w = view.rect.width; var h = view.rect.height;
+        var lean = bag ? -16f : 150f; var seconds = step == 0 ? FloodSeconds : step == 1 ? PipeSeconds : SprinkleSeconds;
+        Vector2 Spot(float k)
+        {
+            if (step == 0) return ctr + new Vector2(Mathf.Lerp(-0.42f, 0.42f, k) * w, (0.06f + 0.20f * Mathf.Sin(k * Mathf.PI * 7f)) * h);
+            if (step == 1) return ctr + new Vector2(Mathf.Lerp(-0.40f, 0.40f, k) * w, (0.06f + 0.10f * Mathf.Sin(k * Mathf.PI * 4f)) * h);
+            return ctr + new Vector2(0.16f * w * Mathf.Sin(k * Mathf.PI * 2f), 0.95f * h + 16f * Mathf.Sin(k * Mathf.PI * 9f));
+        }
+        // over to the cookie
+        var start = Spot(0f);
+        for (var x = 0f; x < ToolFlySeconds; x += Time.deltaTime)
+        {
+            var k = Mathf.SmoothStep(0f, 1f, x / ToolFlySeconds); rt.anchoredPosition = Vector2.Lerp(from, start, k) + new Vector2(0f, 60f * Mathf.Sin(k * Mathf.PI)); rt.localEulerAngles = new Vector3(0f, 0f, lean * k); yield return null;
+        }
+        rt.localEulerAngles = new Vector3(0f, 0f, lean);
+        Sfx(step < 2 ? "Chapter3/sfx/squeeze" : "Chapter3/sfx/sprinkle", step < 2 ? "Audio/pop" : "Cookies/crunch_1");
+        // at work
+        var next = 0f;
+        for (var x = 0f; x < seconds; x += Time.deltaTime)
+        {
+            var k = x / seconds; rt.anchoredPosition = Spot(k);
+            if (step < 2)
+            {
+                var squeeze = 0.05f * Mathf.Sin(x * 34f); rt.localScale = new Vector3(1f + squeeze, 1f - squeeze, 1f);
+                part.fillAmount = Mathf.Clamp01(0.5f + (rt.anchoredPosition.x - ctr.x) / w + 0.03f);
+            }
+            else
+            {
+                part.color = new Color(1f, 1f, 1f, Mathf.Clamp01(k * 1.15f));
+                if (x >= next)
+                {
+                    next = x + 0.028f;
+                    var bit = Img("Bit", boxRt, null, Vector2.zero, new Vector2(11f, 5f)); bit.raycastTarget = false; bit.color = SprinkleColor[Random.Range(0, SprinkleColor.Length)];
+                    bit.rectTransform.localEulerAngles = new Vector3(0f, 0f, Random.Range(0f, 180f));
+                    var mouth = rt.anchoredPosition + new Vector2(Random.Range(-18f, 18f), -0.36f * rt.sizeDelta.y);
+                    var land = ctr + new Vector2(Random.Range(-0.30f, 0.30f) * w, Random.Range(-0.12f, 0.24f) * h);
+                    StartCoroutine(Fall(bit.rectTransform, mouth, land, 0.24f));
+                }
+            }
+            yield return null;
+        }
+        part.type = Image.Type.Simple; part.fillAmount = 1f; if (step == 2) part.color = Color.white; rt.localScale = Vector3.one;
+        StartCoroutine(Pop(view));
+        // home again
+        var last = rt.anchoredPosition;
+        for (var x = 0f; x < ToolFlySeconds; x += Time.deltaTime)
+        {
+            var k = Mathf.SmoothStep(0f, 1f, x / ToolFlySeconds); rt.anchoredPosition = Vector2.Lerp(last, from, k) + new Vector2(0f, 60f * Mathf.Sin(k * Mathf.PI)); rt.localEulerAngles = new Vector3(0f, 0f, lean * (1f - k)); yield return null;
+        }
+        c.anim = null; FinishAnim(c);
+    }
+    private static IEnumerator Fall(RectTransform rt, Vector2 from, Vector2 to, float seconds)
+    {
+        for (var x = 0f; x < seconds; x += Time.deltaTime) { if (rt == null) yield break; var k = x / seconds; rt.anchoredPosition = Vector2.Lerp(from, to, k * k); yield return null; }
+        if (rt != null) Destroy(rt.gameObject);
+    }
+    /// Ends a cookie's decorating show at once: the tool is back in the cabinet and the cookie shows what it has.
+    private void FinishAnim(Cookie c)
+    {
+        if (c.anim != null) StopCoroutine(c.anim); c.anim = null;
+        if (c.animFx != null) Destroy(c.animFx); c.animFx = null;
+        if (c.animTool >= 0 && toolRt[c.animTool] != null)
+        {
+            var img = toolRt[c.animTool].GetComponent<Image>(); img.color = Color.white; if (c.animTool <= 2) img.sprite = P(BagNames[c.animTool]);
+            c.animTool = -1; ShowTool();
+        }
+        if (c.view != null) { Paint(c.view, c, false); c.view.localScale = Vector3.one; }
     }
 
     public void TapPlate(int p)
     {
         if (!running) return; var c = plate[p]; if (c == null) return;
-        if (tool == ToolTrash) { plate[p] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Audio/paper_flip"); return; }
+        if (tool == ToolTrash) { plate[p] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Chapter3/sfx/trash", "Audio/paper_flip"); return; }
         Guest g; var item = Wanted(i => i.kind == 0 && i.shape == c.shape && i.c1 == c.c1 && i.c2 == c.c2, out g);
-        if (item == null) { StartCoroutine(Shake(c.view)); return; }   // nobody ordered this one: it waits on the plate
+        if (item == null) { Nope(c.view); return; }   // nobody ordered this one: it waits on the plate
         plate[p] = null; StartCoroutine(FlyAway(c.view, g)); Serve(g, item);
     }
 
@@ -285,11 +382,11 @@ public class Chapter3Proto : MonoBehaviour
     {
         if (!running) return; var img = kind == 1 ? milkImg : cocoaImg; var left = kind == 1 ? milk : cocoa;
         Guest g; var item = left > 0 ? Wanted(i => i.kind == kind, out g) : null; g = item != null ? GuestOf(item) : null;
-        if (item == null) { StartCoroutine(Shake(img.rectTransform)); return; }   // empty (refill it in the kitchen) or nobody wants one
+        if (item == null) { Nope(img.rectTransform); return; }   // empty (refill it in the kitchen) or nobody wants one
         if (kind == 1) milk--; else cocoa--;
         DrawDrinks(); Serve(g, item);
     }
-    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = DrinkServes; else cocoa = DrinkServes; DrawDrinks(); Sfx("Audio/pop"); }
+    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = DrinkServes; else cocoa = DrinkServes; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
     private void DrawDrinks() { milkImg.sprite = P("milk_" + Mathf.Clamp(milk, 0, 4)); cocoaImg.sprite = P("cocoa_" + Mathf.Clamp(cocoa, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString(); }
     public void TapOven(int o) { if (!running || oven[o] > 0f) return; oven[o] = BakeSeconds; ovenImg[o].sprite = P("oven" + o + "_on"); Sfx("UI/button_crunch_go"); }
 
@@ -297,6 +394,7 @@ public class Chapter3Proto : MonoBehaviour
     private void Spawn()
     {
         spawned++; spawnTimer = 0f; Hud();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayCustomerWalkIn();   // the game's own walk-in sound
         var who = Who[Random.Range(0, Who.Length)];   // not someone who is sitting here already
         for (var tries = 0; tries < 8 && ((seats[0] != null && seats[0].who == who) || (seats[1] != null && seats[1].who == who)); tries++) who = Who[Random.Range(0, Who.Length)];
         var g = new Guest { who = who }; standing = g;
@@ -365,13 +463,14 @@ public class Chapter3Proto : MonoBehaviour
 
     private void Serve(Guest g, Item item)
     {
-        item.served = true; Sfx("IceCream/serve_clink");
+        item.served = true; if (item.kind == 0) Sfx("IceCream/serve_clink"); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
         if (item.view != null) { var cg = item.view.gameObject.AddComponent<CanvasGroup>(); cg.alpha = 0.28f; }
         if (g.order.Exists(i => !i.served)) return;
         // the whole order: paid, with a tip for the patience left
         var bill = 0f; foreach (var i in g.order) bill += i.kind == 0 ? CookiePrice : DrinkPrice;
         money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax))); Hud();
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = Face(g.who, true);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayOrderComplete();   // the game's own "paid" sound
         var seat = g.visit == 0 ? System.Array.IndexOf(seats, null) : -1;
         if (seat >= 0) StartCoroutine(SitAndEat(g, seat)); else StartCoroutine(Leave(g, true));
     }
@@ -381,7 +480,13 @@ public class Chapter3Proto : MonoBehaviour
         seats[seat] = g; g.seat = seat; if (standing == g) standing = null;
         g.rt.SetParent(seatLayer, true);
         var grow = StartCoroutine(Scale(g.rt, SeatScale, 0.9f)); yield return Move(g.rt, SeatPos[seat], 0.9f);
-        for (var t = 0f; t < EatSeconds; t += Time.deltaTime) { g.rt.anchoredPosition = SeatPos[seat] + new Vector2(0f, 6f * Mathf.Abs(Mathf.Sin(t * 5f))); yield return null; }   // enjoying it
+        var bite = 0.6f;   // enjoying it: a crunch now and then
+        for (var t = 0f; t < EatSeconds; t += Time.deltaTime)
+        {
+            g.rt.anchoredPosition = SeatPos[seat] + new Vector2(0f, 6f * Mathf.Abs(Mathf.Sin(t * 5f)));
+            if (t >= bite && bite < 6f) { bite += 2.6f; Sfx("Cookies/crunch_" + Random.Range(1, 4)); }
+            yield return null;
+        }
         g.rt.anchoredPosition = SeatPos[seat]; g.visit = 1; g.img.sprite = Face(g.who, false);
         Order(g, false, SeatPos[seat] + new Vector2(seat == 0 ? -60f : 60f, 235f), 0.75f);   // clear of the standing customer's bubble
     }
@@ -410,7 +515,7 @@ public class Chapter3Proto : MonoBehaviour
         Txt("Line2", paper.rectTransform, "Earned: " + Money.Format(money), 50f, ink, new Vector2(0f, -80f), new Vector2(700f, 70f));
         var again = Img("Again", paper.rectTransform, Resources.Load<Sprite>("UI/cookie_replay"), new Vector2(0f, -250f), new Vector2(190f, 186f)); Tap(again, () => BeginDay(shapesOpen));
         var menu = Img("Menu", paper.rectTransform, Resources.Load<Sprite>("UI/cross"), new Vector2(340f, 360f), new Vector2(96f, 96f)); Tap(menu, StartCard);
-        Sfx("Audio/Stars/chime_fin2");
+        Sfx(stars >= 3 ? "Audio/Stars/chime_fin3" : "Audio/Stars/chime_fin2");
     }
 
     /// For test scripts: the whole state on one line.
@@ -444,7 +549,7 @@ public class Chapter3Proto : MonoBehaviour
     private void Paint(RectTransform view, Cookie c, bool flat)
     {
         var v = flat ? "_flat" : "_tilt"; var shape = Shapes[c.shape];
-        void Part(string part, bool on, Color col) { var img = view.Find(part).GetComponent<Image>(); img.enabled = on; if (on) { img.sprite = P(shape + "_" + part + v); img.color = col; } }
+        void Part(string part, bool on, Color col) { var img = view.Find(part).GetComponent<Image>(); img.enabled = on; if (on) { img.sprite = P(shape + "_" + part + v); img.color = col; img.type = Image.Type.Simple; } }
         Part("base", true, Color.white); Part("flood", c.c1 >= 0, c.c1 >= 0 ? CreamColor[c.c1] : Color.white);
         Part("pipe", c.c2 >= 0, c.c2 >= 0 ? CreamColor[c.c2] : Color.white); Part("deco", c.deco, Color.white);
     }
@@ -479,7 +584,13 @@ public class Chapter3Proto : MonoBehaviour
         img.raycastTarget = true; if (invisible) img.color = new Color(1f, 1f, 1f, 0f);
         var b = img.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.onClick.AddListener(act);
     }
-    private static void Sfx(string path) { var clip = Resources.Load<AudioClip>(path); if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip); }
+    private static void Sfx(string path, string standIn = null)
+    {
+        var clip = Resources.Load<AudioClip>(path); if (clip == null && standIn != null) clip = Resources.Load<AudioClip>(standIn);
+        if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip);
+    }
+    /// "Not now": the piece shakes and the game's wrong-item sound plays.
+    private void Nope(RectTransform rt) { StartCoroutine(Shake(rt)); if (AudioManager.Instance != null) AudioManager.Instance.PlayWrongItemSFX(); }
 
     private static IEnumerator Move(RectTransform rt, Vector2 to, float seconds)
     {
