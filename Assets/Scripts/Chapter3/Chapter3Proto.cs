@@ -28,19 +28,32 @@ public class Chapter3Proto : MonoBehaviour
     // ---- the numbers ----
     public static int GuestsPerDay = 8;
     public static float SpawnGap = 10f;               // seconds between customers walking in (when the spot is free)
+    /// A second way to play, switched on the start card (owner, 20 December 2026: "I am thinking we would remove the
+    /// patient system for this chapter, and since we have a fixed amount of time per day ..."): nobody has a waiting
+    /// bar and nobody leaves unserved; the day lasts DaySeconds; customers keep walking in SpawnGap after the last
+    /// one, whenever the counter is free; the stars count the customers served at the counter against GuestsPerDay.
+    public static bool NoPatience = true; public static float DaySeconds = 150f;
+    private int servedAtCounter;
+    /// The simpler flow (owner, 20 December 2026: "The place the cookies goes on serve plate and then go to serve. It's a
+    /// little bit confusing ... people will only order drinks when they sit down, when they stand in front of their serve
+    /// table they only order cookies"): no serve plate, a tap on a finished cookie sends it from the board straight to
+    /// the customer who ordered it, like the food of the other chapters; at the counter cookies only, at the window seat
+    /// one drink. true brings the plate and the mixed orders back.
+    public static bool UsePlate;
+    private const float SeatLine = 0.411f;   // the window seat's cushions in the room picture, from the top
     public static float StandPatience = 55f, PatiencePerExtraItem = 12f, SeatPatience = 45f, EatSeconds = 10f, BakeSeconds = 8f;
     public static int BatchSize = 4, TrayCap = 6, PlateCap = 3, DrinkServes = 4;
     public static float CookiePrice = 14f, DrinkPrice = 8f, TipShare = 0.3f;
 
     public static Chapter3Proto Instance;
     private static readonly string[] Shapes = { "man", "heart", "star", "round" };   // the four painted in Store/cchapter_2026-12-14_cookie/parts
-    private static readonly Color[] CreamColor = { new Color(0.99f, 0.97f, 0.93f), new Color(0.97f, 0.62f, 0.70f), new Color(0.48f, 0.30f, 0.20f) };
+    private static readonly Color[] CreamColor = { new Color(1f, 0.988f, 0.957f), new Color(0.94f, 0.345f, 0.50f), new Color(0.36f, 0.204f, 0.118f) };   // stronger since 20 December 2026 (owner: the creams "blur together")
     private static readonly string[] BagNames = { "bag_white", "bag_pink", "bag_choco" };
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = 3, ToolTrash = 4;
 
     private class Cookie { public int shape, c1 = -1, c2 = -1; public bool deco; public RectTransform view; public Coroutine anim; public GameObject animFx; public int animTool = -1; }
-    private class Item { public int kind, shape, c1, c2; public bool served; public RectTransform view; }   // kind 0 cookie, 1 milk, 2 cocoa
+    private class Item { public int kind, shape, c1, c2; public bool deco, served; public RectTransform view; }   // kind 0 cookie, 1 milk, 2 cocoa
     private class Guest
     {
         public string who; public RectTransform rt; public Image img; public List<Item> order = new List<Item>();
@@ -104,25 +117,33 @@ public class Chapter3Proto : MonoBehaviour
             for (var k = 0; k < n; k++) CookieView(row.rectTransform, new Cookie { shape = k }, true, 150f, new Vector2((k - (n - 1) * 0.5f) * 160f, 0f));
         }
         var close = Img("Close", paper.rectTransform, Resources.Load<Sprite>("UI/cross"), new Vector2(350f, 440f), new Vector2(96f, 96f)); Tap(close, Close);
+        // the two ways to play: a tap switches
+        var mode = Img("Mode", paper.rectTransform, null, new Vector2(0f, -420f), new Vector2(720f, 110f)); mode.color = new Color(0.36f, 0.20f, 0.09f, 0.12f);
+        var modeTxt = Txt("ModeText", mode.rectTransform, "", 40f, ink, Vector2.zero, new Vector2(700f, 100f));
+        void Label() { modeTxt.text = NoPatience ? "No waiting bars, day of " + Mathf.RoundToInt(DaySeconds / 60f * 10f) / 10f + " min  (tap to change)" : "Waiting bars, 8 customers  (tap to change)"; }
+        Label(); Tap(mode, () => { NoPatience = !NoPatience; Label(); Sfx("UI/button_crunch_tap"); });
     }
 
     // ---- the day ----
     public void BeginDay(int shapes)
     {
         Clear();
-        shapesOpen = Mathf.Clamp(shapes, 2, 4); tool = -1; milk = cocoa = DrinkServes; bakes = 0; spawned = gone = wholeServed = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
+        shapesOpen = Mathf.Clamp(shapes, 2, 4); tool = -1; milk = cocoa = DrinkServes; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
         for (var i = 0; i < 4; i++) tray[i] = 0; board[0] = board[1] = null; plate[0] = plate[1] = plate[2] = null; oven[0] = oven[1] = 0f;
 
         // the canvas's own height; in its very first frame the scaler has not run yet, so ask for the layout first
         Canvas.ForceUpdateCanvases(); var hh = root.rect.height; if (hh < 1900f) hh = Mathf.Max(1920f, 1080f * Screen.height / Mathf.Max(1, Screen.width));
         var yFloor = hh * (0.5f - FloorLine); var yShelf = hh * (0.5f - ShelfLine); var yBottom = -hh * 0.5f;
         StandPos = new Vector2(0f, yFloor - 170f); StandHead = new Vector2(0f, yFloor + 150f);   // big, cut off by the table, as in the other chapters
-        SeatPos[0] = new Vector2(-335f, yFloor + 300f); SeatPos[1] = new Vector2(335f, yFloor + 300f);   // behind the table set: it hides the legs (no sitting pictures yet)
+        // the two ends of the window seat (room 7, "plum evening"), a small table before each; no sitting pictures yet, so
+        // a seated customer is cut off at the table top
+        var ySeat = hh * (0.5f - SeatLine); SeatPos[0] = new Vector2(-305f, ySeat); SeatPos[1] = new Vector2(295f, ySeat);
 
         cafe = Layer("Cafe", root);
         Full("Room", cafe, P("room"));
-        seatLayer = Layer("SeatGuests", cafe);
-        for (var s = 0; s < 2; s++) Img("TableSet" + s, cafe, P("tableset"), new Vector2(SeatPos[s].x, SeatPos[s].y - 55f), new Vector2(400f, 269f));
+        var clip = Layer("SeatClip", cafe); var raise = hh * 0.5f + ySeat - 76f; clip.offsetMin = new Vector2(0f, raise); clip.gameObject.AddComponent<RectMask2D>();
+        seatLayer = Layer("SeatGuests", clip); seatLayer.offsetMin = new Vector2(0f, -raise);
+        for (var s = 0; s < 2; s++) Img("SeatTable" + s, cafe, P("smalltable"), new Vector2(SeatPos[s].x, SeatPos[s].y - 136f), new Vector2(230f, 310f)).raycastTarget = false;
         standLayer = Layer("StandGuest", cafe);
         tableLayer = Layer("Table", cafe);
         // the table and its cabinet again, over the customers: the same painting from the cloth's far edge down
@@ -135,7 +156,7 @@ public class Chapter3Proto : MonoBehaviour
             var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(i < 2 ? -450f + i * 172f : 278f + (i - 2) * 172f, yFloor - 95f), new Vector2(170f, 90f));
             trayRt[i] = t.rectTransform; Tap(t, () => TapTray(shape));
         }
-        var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform;
+        var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform; pl.gameObject.SetActive(UsePlate);
         // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
         var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 150f), new Vector2(500f, 314f)); boardRt = bd.rectTransform;
@@ -196,16 +217,19 @@ public class Chapter3Proto : MonoBehaviour
             if (oven[o] <= 0f) { oven[o] = 0f; ovenImg[o].sprite = P("oven" + o); ovenTxt[o].text = "Tap to bake"; Deliver(); Sfx("Chapter3/sfx/oven_done", "IceCream/waffle_ding"); }
             else ovenTxt[o].text = Mathf.CeilToInt(oven[o]) + " s";
         }
-        if (standing == null && spawned < GuestsPerDay && spawnTimer >= SpawnGap) Spawn();
+        if (standing == null && (NoPatience ? clock < DaySeconds : spawned < GuestsPerDay) && spawnTimer >= SpawnGap) Spawn();
         Tick(standing); Tick(seats[0]); Tick(seats[1]);
-        if (kitchenNote != null) kitchenNote.text = standing != null && standing.waiting ? "Customer waiting: " + Mathf.CeilToInt(standing.patience) + " s" : "";
-        if (spawned >= GuestsPerDay && gone >= GuestsPerDay) EndDay();
+        if (kitchenNote != null) kitchenNote.text = standing != null && standing.waiting ? (NoPatience ? "A customer is waiting" : "Customer waiting: " + Mathf.CeilToInt(standing.patience) + " s") : "";
+        if (NoPatience) { Hud(); if (clock >= DaySeconds) EndDay(); }
+        else if (spawned >= GuestsPerDay && gone >= GuestsPerDay) EndDay();
     }
 
     private void Hud()
     {
         if (moneyTxt != null) moneyTxt.text = Money.Format(money);
-        if (guestsTxt != null) guestsTxt.text = "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
+        if (guestsTxt == null) return;
+        var left = Mathf.Max(0, Mathf.CeilToInt(DaySeconds - clock));
+        guestsTxt.text = NoPatience ? (left / 60) + ":" + (left % 60).ToString("00") + "   served " + servedAtCounter : "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
     }
 
     // ---- cookies: trays, the decorating board, the plate ----
@@ -253,9 +277,17 @@ public class Chapter3Proto : MonoBehaviour
     {
         if (!running) return; var c = board[s]; if (c == null) return;
         if (tool == ToolTrash) { FinishAnim(c); board[s] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Chapter3/sfx/trash", "Audio/paper_flip"); return; }
-        if (c.deco)
+        if (c.c1 >= 0 && c.c2 >= 0 && (c.deco || tool != ToolJar))
         {
-            // finished: on to the serve plate
+            // two creams make a finished cookie (sprinkles only with the jar in hand)
+            if (!UsePlate)
+            {
+                // straight to the customer who ordered exactly this one; if nobody did, it stays (the trash can takes it)
+                Guest g; var item = Wanted(i => i.kind == 0 && i.shape == c.shape && i.c1 == c.c1 && i.c2 == c.c2 && i.deco == c.deco, out g);
+                if (item == null) { Nope(c.view); return; }
+                FinishAnim(c); board[s] = null; StartCoroutine(FlyAway(c.view, g)); Serve(g, item); return;
+            }
+            // with the plate: on to the serve plate
             var p = System.Array.IndexOf(plate, null); if (p < 0) { Nope(c.view); return; }
             FinishAnim(c); board[s] = null; plate[p] = c; Destroy(c.view.gameObject); var at = p;
             c.view = CookieView(plateRt, c, false, 116f, PlateSlot[p]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapPlate(at), true);
@@ -267,7 +299,7 @@ public class Chapter3Proto : MonoBehaviour
             if (c.c1 < 0) { c.c1 = tool; step = 0; }
             else if (c.c2 < 0 && tool != c.c1) { c.c2 = tool; step = 1; }   // the second cream is always another colour
         }
-        else if (tool == ToolJar && c.c1 >= 0 && c.c2 >= 0) { c.deco = true; step = 2; }
+        else if (tool == ToolJar && c.c1 >= 0 && c.c2 >= 0 && !c.deco) { c.deco = true; step = 2; }
         if (step < 0) { Nope(c.view); return; }
         // the cookie has its cream or sprinkles from this moment (the play never waits); what the player sees is the bag
         // or the jar doing it. A step still showing is finished at once.
@@ -372,7 +404,7 @@ public class Chapter3Proto : MonoBehaviour
     {
         if (!running) return; var c = plate[p]; if (c == null) return;
         if (tool == ToolTrash) { plate[p] = null; Destroy(c.view.gameObject); tool = -1; ShowTool(); Sfx("Chapter3/sfx/trash", "Audio/paper_flip"); return; }
-        Guest g; var item = Wanted(i => i.kind == 0 && i.shape == c.shape && i.c1 == c.c1 && i.c2 == c.c2, out g);
+        Guest g; var item = Wanted(i => i.kind == 0 && i.shape == c.shape && i.c1 == c.c1 && i.c2 == c.c2 && i.deco == c.deco, out g);
         if (item == null) { Nope(c.view); return; }   // nobody ordered this one: it waits on the plate
         plate[p] = null; StartCoroutine(FlyAway(c.view, g)); Serve(g, item);
     }
@@ -419,10 +451,16 @@ public class Chapter3Proto : MonoBehaviour
         g.order.Clear();
         if (first)
         {
-            var cookies = Random.value < 0.6f ? 1 : 2; for (var k = 0; k < cookies; k++) g.order.Add(RandomCookie());
-            if (Random.value < 0.5f) g.order.Add(new Item { kind = Random.Range(1, 3) });
+            var cookies = Random.value < 0.6f ? 1 : 2;
+            for (var k = 0; k < cookies; k++)
+            {
+                var it = RandomCookie();   // two cookies of one order are never the same
+                for (var tries = 0; tries < 8 && k > 0 && Same(it, g.order[0]); tries++) it = RandomCookie();
+                g.order.Add(it);
+            }
+            if (UsePlate && Random.value < 0.5f) g.order.Add(new Item { kind = Random.Range(1, 3) });
         }
-        else g.order.Add(Random.value < 0.6f ? new Item { kind = Random.Range(1, 3) } : RandomCookie());
+        else g.order.Add(!UsePlate || Random.value < 0.6f ? new Item { kind = Random.Range(1, 3) } : RandomCookie());
         g.patienceMax = g.patience = first ? StandPatience + PatiencePerExtraItem * (g.order.Count - 1) : SeatPatience; g.since = clock;
         var n = g.order.Count; var box = BubbleBox[n - 1]; var bw = box[0] * size; var bh = box[1] * size;
         var b = Img("Bubble", bubbleLayer, P("bubble" + n), bubbleFoot + new Vector2(0f, bh * 0.5f), new Vector2(bw, bh)); b.preserveAspect = false; b.raycastTarget = false; g.bubble = b.rectTransform;
@@ -430,19 +468,24 @@ public class Chapter3Proto : MonoBehaviour
         for (var k = 0; k < n; k++)
         {
             var it = g.order[k]; var at = new Vector2((box[2] + (k % cols + 0.5f) * cw - box[0] * 0.5f) * size, (box[1] * 0.5f - box[3] - (k / cols + 0.5f) * ch) * size);
-            if (it.kind == 0) it.view = CookieView(g.bubble, new Cookie { shape = it.shape, c1 = it.c1, c2 = it.c2, deco = true }, true, side, at);
+            if (it.kind == 0) it.view = CookieView(g.bubble, new Cookie { shape = it.shape, c1 = it.c1, c2 = it.c2, deco = it.deco }, true, side, at);
             else { var cup = Img("Cup", g.bubble, P(it.kind == 1 ? "cup_milk" : "cup_cocoa"), at, new Vector2(side, side * 0.9f)); cup.raycastTarget = false; it.view = cup.rectTransform; }
         }
         var back = Img("BarBack", g.bubble, null, new Vector2((box[2] + box[4] - box[0]) * 0.5f * size, (box[1] * 0.5f - box[5] + 6f) * size), new Vector2((box[4] - box[2] - 30f) * size, 12f)); back.color = new Color(0.82f, 0.78f, 0.74f); back.raycastTarget = false;
         var bar = Img("Bar", back.rectTransform, null, Vector2.zero, Vector2.zero); bar.raycastTarget = false; g.bar = bar.rectTransform;
         g.bar.anchorMin = Vector2.zero; g.bar.anchorMax = Vector2.one; g.bar.offsetMin = g.bar.offsetMax = Vector2.zero; g.bar.pivot = new Vector2(0f, 0.5f);
+        if (NoPatience) back.gameObject.SetActive(false);   // no waiting bar
         StartCoroutine(Pop(g.bubble)); g.waiting = true; Sfx("Audio/pop");
     }
-    private Item RandomCookie() { var c1 = Random.Range(0, 3); return new Item { kind = 0, shape = Random.Range(0, shapesOpen), c1 = c1, c2 = (c1 + Random.Range(1, 3)) % 3 }; }
+    /// Every cookie has two creams; the sprinkles are optional (owner, 20 December 2026: "Every cookie has two steps ...
+    /// but the deco is optional. A cookie might or might not have a deco").
+    public static float SprinkleChance = 0.5f;
+    private Item RandomCookie() { var c1 = Random.Range(0, 3); return new Item { kind = 0, shape = Random.Range(0, shapesOpen), c1 = c1, c2 = (c1 + Random.Range(1, 3)) % 3, deco = Random.value < SprinkleChance }; }
+    private static bool Same(Item a, Item b) => a.kind == b.kind && a.shape == b.shape && a.c1 == b.c1 && a.c2 == b.c2 && a.deco == b.deco;
 
     private void Tick(Guest g)
     {
-        if (g == null || !g.waiting) return;
+        if (g == null || !g.waiting || NoPatience) return;
         g.patience -= Time.deltaTime; var k = Mathf.Clamp01(g.patience / g.patienceMax);
         if (g.bar != null) { g.bar.anchorMax = new Vector2(k, 1f); g.bar.GetComponent<Image>().color = Color.Lerp(new Color(0.9f, 0.3f, 0.25f), new Color(0.4f, 0.78f, 0.4f), k); }
         if (g.patience <= 0f) { g.waiting = false; g.whole = false; if (g.bubble != null) Destroy(g.bubble.gameObject); StartCoroutine(Leave(g, false)); }
@@ -471,6 +514,7 @@ public class Chapter3Proto : MonoBehaviour
         money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax))); Hud();
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = Face(g.who, true);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayOrderComplete();   // the game's own "paid" sound
+        if (g.visit == 0) servedAtCounter++;
         var seat = g.visit == 0 ? System.Array.IndexOf(seats, null) : -1;
         if (seat >= 0) StartCoroutine(SitAndEat(g, seat)); else StartCoroutine(Leave(g, true));
     }
@@ -478,8 +522,8 @@ public class Chapter3Proto : MonoBehaviour
     private IEnumerator SitAndEat(Guest g, int seat)
     {
         seats[seat] = g; g.seat = seat; if (standing == g) standing = null;
-        g.rt.SetParent(seatLayer, true);
         var grow = StartCoroutine(Scale(g.rt, SeatScale, 0.9f)); yield return Move(g.rt, SeatPos[seat], 0.9f);
+        if (g.rt == null) yield break; g.rt.SetParent(seatLayer, true);   // seated: behind the small table, cut off at its top
         var bite = 0.6f;   // enjoying it: a crunch now and then
         for (var t = 0f; t < EatSeconds; t += Time.deltaTime)
         {
@@ -496,6 +540,7 @@ public class Chapter3Proto : MonoBehaviour
         if (standing == g) standing = null;
         yield return new WaitForSeconds(happy ? 0.5f : 0.2f);
         if (g.seat >= 0 && seats[g.seat] == g) seats[g.seat] = null;
+        if (g.rt != null && g.rt.parent == seatLayer) g.rt.SetParent(standLayer, true);   // up from the seat: whole again
         yield return Move(g.rt, new Vector2(g.rt.anchoredPosition.x < 0f ? -800f : 800f, g.rt.anchoredPosition.y), 0.9f);
         if (g.rt != null) Destroy(g.rt.gameObject);
         gone++; if (g.whole) wholeServed++;
@@ -504,6 +549,7 @@ public class Chapter3Proto : MonoBehaviour
     private void EndDay()
     {
         running = false;
+        if (NoPatience) wholeServed = servedAtCounter;
         var stars = wholeServed >= GuestsPerDay ? 3 : wholeServed >= Mathf.RoundToInt(GuestsPerDay * 0.8f) ? 2 : wholeServed * 2 > GuestsPerDay ? 1 : 0;
         var dim = Full("Dim", root, null); dim.color = new Color(0f, 0f, 0f, 0.6f); dim.raycastTarget = true;
         var paper = Img("Paper", dim.rectTransform, Resources.Load<Sprite>("Map/day_paper"), new Vector2(0f, 40f), new Vector2(800f, 860f)); paper.preserveAspect = false;
@@ -511,7 +557,7 @@ public class Chapter3Proto : MonoBehaviour
         Txt("Title", paper.rectTransform, "DAY DONE", 90f, ink, new Vector2(0f, 270f), new Vector2(700f, 120f));
         var star = Resources.Load<Sprite>("UI/star_icon");
         for (var k = 0; k < 3; k++) { var st = Img("Star", paper.rectTransform, star, new Vector2(-150f + k * 150f, 130f), new Vector2(120f, 120f)); st.color = k < stars ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.5f); }
-        Txt("Line1", paper.rectTransform, "Served in full: " + wholeServed + " of " + GuestsPerDay, 50f, ink, new Vector2(0f, 0f), new Vector2(700f, 70f));
+        Txt("Line1", paper.rectTransform, NoPatience ? "Served: " + wholeServed + "  (" + GuestsPerDay + " for three stars)" : "Served in full: " + wholeServed + " of " + GuestsPerDay, 50f, ink, new Vector2(0f, 0f), new Vector2(700f, 70f));
         Txt("Line2", paper.rectTransform, "Earned: " + Money.Format(money), 50f, ink, new Vector2(0f, -80f), new Vector2(700f, 70f));
         var again = Img("Again", paper.rectTransform, Resources.Load<Sprite>("UI/cookie_replay"), new Vector2(0f, -250f), new Vector2(190f, 186f)); Tap(again, () => BeginDay(shapesOpen));
         var menu = Img("Menu", paper.rectTransform, Resources.Load<Sprite>("UI/cross"), new Vector2(340f, 360f), new Vector2(96f, 96f)); Tap(menu, StartCard);
@@ -522,7 +568,7 @@ public class Chapter3Proto : MonoBehaviour
     public string State()
     {
         string C(Cookie c) => c == null ? "-" : Shapes[c.shape] + ":" + c.c1 + c.c2 + (c.deco ? "d" : "");
-        string G(Guest g) { if (g == null) return "-"; var s = g.who + (g.waiting ? " waits " + Mathf.CeilToInt(g.patience) + "s [" : " ["); foreach (var i in g.order) s += (i.served ? "+" : "") + (i.kind == 0 ? Shapes[i.shape] + ":" + i.c1 + i.c2 : i.kind == 1 ? "milk" : "cocoa") + " "; return s.TrimEnd() + "]"; }
+        string G(Guest g) { if (g == null) return "-"; var s = g.who + (g.waiting ? " waits " + Mathf.CeilToInt(g.patience) + "s [" : " ["); foreach (var i in g.order) s += (i.served ? "+" : "") + (i.kind == 0 ? Shapes[i.shape] + ":" + i.c1 + i.c2 + (i.deco ? "d" : "") : i.kind == 1 ? "milk" : "cocoa") + " "; return s.TrimEnd() + "]"; }
         return $"run {running} kitchen {InKitchen} shapes {shapesOpen} trays {tray[0]},{tray[1]},{tray[2]},{tray[3]} board {C(board[0])} {C(board[1])} plate {C(plate[0])} {C(plate[1])} {C(plate[2])} tool {tool} milk {milk} cocoa {cocoa} ovens {oven[0]:0.0},{oven[1]:0.0} | stand {G(standing)} | seat0 {G(seats[0])} | seat1 {G(seats[1])} | spawned {spawned} gone {gone} whole {wholeServed} money {money}";
     }
 

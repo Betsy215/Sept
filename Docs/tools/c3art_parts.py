@@ -14,7 +14,7 @@ test build designs are too draft". So nothing here is drawn new:
 
 Usage: python3 c3art_parts.py OUTDIR      (OUTDIR = Assets/Resources/Chapter3/proto). PIL only.
 c3art.py (the flat placeholder shapes of 18 December) is superseded by this file."""
-import sys, os
+import sys, os, math, colorsys
 from PIL import Image, ImageChops, ImageFilter, ImageStat, ImageEnhance, ImageDraw
 OUT = sys.argv[1]
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -30,8 +30,13 @@ def up(im, k):  # a small painted piece shown bigger: resize, then a little shar
 W, H = 720, 1564; WALL, TOP, SHELF = 540, 915, 1270
 r = Image.open(CK + 'gem/room_empty.png').convert('RGB'); sw = r.width
 room = Image.new('RGB', (W, H))
-room.paste(r.crop((0, 0, sw, 498)).resize((W, WALL), L), (0, 0))
-room.paste(r.crop((0, 498, sw, 498 + round((TOP - WALL) / (W / sw)))).resize((W, TOP - WALL), L), (0, WALL))
+# wall and floor: room 7 "plum evening" of the inspiration round (Store/cchapter_2026-12-08_room7, Gemini's painting with
+# its shelf cleared), width-fit from its top. Owner, 20 December 2026: "It is number seven plum evening. It has a window
+# and there is some seats on the window. I want to utilize that design. put two small table at each end of the window so
+# that the two seating area is gonna be there instead of on the floor". Until then: the layout painting's blue room
+# (r rows 0..498 as the wall to WALL, the floor below it).
+r7 = Image.open(SEPT + '/Store/cchapter_2026-12-08_room7/room7_empty.png').convert('RGB')
+room.paste(r7.crop((0, 0, r7.width, round(TOP * r7.width / W))).resize((W, TOP), L).filter(ImageFilter.UnsharpMask(2, 40, 2)), (0, 0))
 sh = r.crop((0, 1257, sw, 1459)).resize((W, H - SHELF), L); room.paste(sh, (0, SHELF))
 room.paste(sh.crop((0, 0, W, 6)).resize((W, 60)), (0, SHELF - 60))               # dark wood behind the cloth's drop edge
 cl = r.crop((0, 962, sw, 1262)).resize((W, SHELF - TOP + 22), L).convert('RGBA')  # the cloth with its drop over the cabinet
@@ -86,6 +91,39 @@ for shape in ('man', 'heart', 'star', 'round'):
     inside = shrink(icing(spr), 6); pipe_col = ImageStat.Stat(top.convert('RGB'), m_pipe).mean
     m_deco = ImageChops.darker(ImageChops.darker(cut(far(spr, middle(spr, inside)), 62), cut(far(spr, pipe_col), 62)), inside)
     deco = spr.copy(); deco.putalpha(m_deco.filter(ImageFilter.GaussianBlur(0.6)))
+    # easier to tell apart (owner, 20 December 2026: creams and sprinkles "blur together. I want them to be more obvious
+    # and easier to tell"): the piped line about twice as thick; the sprinkles redrawn as bold little rods at the
+    # painted sprinkles' places, in five strong colours with a darker rim, so they read on white cream and on chocolate
+    thick = ImageChops.darker(cut(pipe.split()[3].filter(ImageFilter.GaussianBlur(2.2)), 50), shrink(m_flood, 1))
+    pr, pg, pb, _ = pipe.split(); pipe = Image.merge('RGBA', [c.filter(ImageFilter.MaxFilter(7)) for c in (pr, pg, pb)] + [thick.filter(ImageFilter.GaussianBlur(0.7))])
+    da = cut(deco.split()[3], 90); px = da.load(); rgb = spr.convert('RGB').load(); inside_ok = shrink(m_flood, 7).load(); seen = set(); spots = []
+    for y in range(N):
+        for x in range(N):
+            if not px[x, y] or (x, y) in seen: continue
+            todo = [(x, y)]; seen.add((x, y)); pts = []
+            while todo:
+                q = todo.pop(); pts.append(q)
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        r = (q[0] + dx, q[1] + dy)
+                        if 0 <= r[0] < N and 0 <= r[1] < N and px[r] and r not in seen: seen.add(r); todo.append(r)
+            if len(pts) >= 3: spots.append(pts)
+    BOLD = ((238, 64, 92), (252, 196, 36), (52, 160, 236), (84, 196, 96), (168, 104, 224)); K = 4
+    big = Image.new('RGBA', (N * K, N * K), (0, 0, 0, 0)); dr = ImageDraw.Draw(big); placed = []
+    def rod(cx, cy, ang, ln, wd, col):
+        ax, ay = math.cos(ang) * ln / 2, math.sin(ang) * ln / 2; x0, y0, x1, y1 = (cx - ax) * K, (cy - ay) * K, (cx + ax) * K, (cy + ay) * K; r = wd * K / 2
+        dr.line((x0, y0, x1, y1), fill=col, width=round(wd * K))
+        for ex, ey in ((x0, y0), (x1, y1)): dr.ellipse((ex - r, ey - r, ex + r, ey + r), fill=col)
+    for i, pts in enumerate(sorted(spots, key=len, reverse=True)):
+        n = len(pts); cx = sum(q[0] for q in pts) / n; cy = sum(q[1] for q in pts) / n
+        if not inside_ok[int(cx), int(cy)] or any((cx - a) ** 2 + (cy - b) ** 2 < 17 ** 2 for a, b in placed): continue
+        placed.append((cx, cy))
+        sxx = sum((q[0] - cx) ** 2 for q in pts); syy = sum((q[1] - cy) ** 2 for q in pts); sxy = sum((q[0] - cx) * (q[1] - cy) for q in pts)
+        ang = 0.5 * math.atan2(2 * sxy, sxx - syy) if n >= 6 else math.radians((len(placed) * 67) % 180)
+        mean = [sum(rgb[q][c] for q in pts) / n for c in range(3)]; h, sat, _ = colorsys.rgb_to_hsv(*[v / 255 for v in mean])
+        col = min(BOLD, key=lambda c: min(abs(colorsys.rgb_to_hsv(*[v / 255 for v in c])[0] - h), 1 - abs(colorsys.rgb_to_hsv(*[v / 255 for v in c])[0] - h))) if sat > 0.22 else BOLD[len(placed) % 5]
+        rod(cx, cy, ang, 13, 8.4, tuple(int(v * 0.52) for v in col) + (255,)); rod(cx, cy, ang, 13, 5.6, col + (255,))
+    deco = big.resize((N, N), L)
     for name, layer in (('base', plain), ('flood', flood), ('pipe', pipe), ('deco', deco)):
         save(layer, f'{shape}_{name}_flat'); save(tilt(layer, name == 'base'), f'{shape}_{name}_tilt')
     print(shape, 'cream', sum(m_flood.histogram()[255:]), 'piping', sum(m_pipe.histogram()[255:]), 'sprinkles', sum(m_deco.histogram()[255:]))
@@ -95,7 +133,14 @@ save(part('tray'), 'tray')
 save(up(part('board'), 3), 'board')                                    # the decorating board: the wooden turning board of the 14 December layout (owner, 20 December)
 plate = Image.open(REPO + '/Assets/Images/cookies/k0.png').convert('RGBA'); save(plate.crop(plate.getbbox()), 'plate')
 for src, dst in (('bag_white', 'bag_white'), ('bag_pink', 'bag_pink'), ('bag_choc', 'bag_choco'), ('sprinkles', 'jar'), ('milk_glass', 'cup_milk'), ('cocoa_mug', 'cup_cocoa')):
-    save(part(src), dst)
+    im = part(src)
+    if dst == 'bag_pink':   # the pink bag as strong as the game's pink cream (20 December 2026): only its pink pixels, the wooden stand (blue under green) stays
+        im = im.convert('RGBA'); pxl = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                r, g, b, al = pxl[x, y]
+                if al and r - g > 14 and b >= g - 6: pxl[x, y] = (r, max(0, round(g - (r - g) * 0.95)), max(0, round(b - (r - b) * 0.70)), al)
+    save(im, dst)
 # an icing bag at work (owner, 20 December 2026: the bag "actually shows up above the cookie and doing things on the
 # cookie"): the bag lifted out of its wooden stand, with its metal nozzle whole (<bag>_use), and the stand left behind
 # (<bag>_stand, same canvas). In the painted picture the stand begins at row 178 and hides most of the nozzle.
@@ -126,6 +171,11 @@ pot = part('cocoa_pot')
 for k in range(5): save(pot if k else ImageEnhance.Brightness(ImageEnhance.Color(pot).enhance(0.2)).enhance(0.9), f'cocoa_{k}')
 save(up(pot, 2), 'bigcocoa')
 save(Image.open(REPO + '/Docs/tools/report_page/ch3lay/set_front.png').convert('RGBA'), 'tableset')
+# the same set's table alone, for the two ends of the window seat (20 December 2026): the chairs cut away
+tb = Image.open(REPO + '/Docs/tools/report_page/ch3lay/set_front.png').convert('RGBA'); td = ImageDraw.Draw(tb)
+td.rectangle([0, 0, 139, 350], fill=(0, 0, 0, 0)); td.rectangle([381, 0, 520, 350], fill=(0, 0, 0, 0))
+td.rectangle([0, 158, 158, 350], fill=(0, 0, 0, 0)); td.rectangle([362, 158, 520, 350], fill=(0, 0, 0, 0))
+save(tb.crop((130, 0, 390, 350)), 'smalltable')
 
 # ---------------- the game's own: bubbles (made solid, as in the layout pictures), ovens, kitchen
 for src, dst in (('1bubble', 'bubble1'), ('bubble2', 'bubble2'), ('bubble3', 'bubble3')):
