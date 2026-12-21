@@ -66,8 +66,10 @@ Built in code in `Start` → `Build()` on its own canvas (1080 × 1920, match mo
   (`Kitchen/KitchenWindow.cs`).
 - Chapter 2's first day: `TutorialDirector.Begin2` (`systems/01`).
 
-## Adding a chapter (nothing for chapter 3 exists in code yet)
+## Chapter 3 (since 21 December 2026, test builds only)
 
-A third entry in `DaysPerChapter` and its Level assets appended to `allLevels`; `Resources/Chapter3` art; a third
-star layout in `MapScreen` (`StarsOf`) and its background (`Resources/Map/bg_ch<page>`); an opening rule like `Chapter2OpensAfterDays`;
-`FoodChapter` / `FixedFood` entries. Keep `Chapter.Count` at 2 until release (`Docs/chapter3-and-secret-plan.md`).
+`DaysPerChapter = { 10, 10, 10 }`; `Count` stays 2 in the store game and is 3 in test builds (`Chapter.TestChapters`).
+`Chapter.Of` never returns a chapter past `Count`. A chapter 3 day is played by `Chapter3Proto` inside GameSceneOne
+(`LevelManager.Chapter3Start`), not by the truck's table. Map page 2 (`StarsCh3`, `bg_ch3`, `title_ch3`), opening in
+test builds through `OpenChapter3ForTest` (`chapter3Claimed`). Everything else: `Docs/chapter3-prototype.md`, last
+section. Still to do before a release: its price in stars, its shop, `Count = 3`.

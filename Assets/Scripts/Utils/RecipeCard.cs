@@ -27,7 +27,9 @@ public static class RecipeCard
         { "Juice", "Juice" }, { "Choux", "Choux" }, { "Cake", "Strawberry cake" },
         { "IceCream", "Ice cream" }, { "Coconut", "Coconut" }, { "Cookies", "Cookies" },
     };
-    public static string NameOf(string food) => food != null && Names.TryGetValue(food, out var n) ? n : food;
+    public static string NameOf(string food) => food != null && food.StartsWith(Chapter3Shape) ? Chapter3Proto.ShapeName(food.Substring(Chapter3Shape.Length)) : food != null && Names.TryGetValue(food, out var n) ? n : food;
+    /// A chapter 3 cookie shape on the card: "C3:star" (21 December 2026); its picture is the plain baked cookie.
+    private const string Chapter3Shape = "C3:";
 
     /// Gives the recipes that come with this day and lines up their cards. Before the day's objects are set up.
     public static void Prepare(int dayIndex)
@@ -59,7 +61,7 @@ public static class RecipeCard
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)
     {
         var panel = Img("Panel", ui, Resources.Load<Sprite>("Map/day_paper"), Color.white); panel.rectTransform.sizeDelta = new Vector2(780f, 860f);
-        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
+        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, food.StartsWith(Chapter3Shape) ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
         var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
         // the food's picture alone: no sticker paper, no price (owner, 20 December 2026: "let's not show the sticker ... just
         // show the icon of the item, and we don't need to show the price anymore"); cut by Docs/tools/food_icons.py
@@ -130,7 +132,7 @@ public static class RecipeCard
     public static Sprite Icon(string food)
     {
         if (icons.TryGetValue(food, out var s) && s != null) return s;
-        var tex = Resources.Load<Texture2D>("UI/icons/" + food);
+        var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>("Chapter3/proto/" + food.Substring(Chapter3Shape.Length) + "_base_flat") : Resources.Load<Texture2D>("UI/icons/" + food);
         s = tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : Resources.Load<Sprite>("UI/stickers/" + food);
         return icons[food] = s;
     }

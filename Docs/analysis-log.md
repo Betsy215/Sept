@@ -588,3 +588,7 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
 | e77557 | Vietnam | 10 December: seven ads in one sitting, about one cent in all (F11) |
 | 444ae2 | United States | 13 December: day 2 started five times, 7 ads, $0.062 in one evening (F20) |
 | 31d01d, e3fd4f, 5d37c5, bcb9d5 | China | Play without ads (F10) |
+
+**Decision, 21 December 2026 (owner's tick an.1217.keep):** replay ads stay as they are (not spaced out). The owner
+is weighing a larger change the same day: no ad between days, ads on replays only (report card qahard); the next
+analysis reports the split between between-days ads and replay ads.

@@ -11,9 +11,32 @@ public static class KitchenWindow
     static readonly Vector2 GlassMin = new Vector2(0.502f, 0.556f), GlassMax = new Vector2(0.922f, 0.803f);
     const float ClusterX = 0.4035f, ClusterY = 0.6275f, ClusterW = 0.2953f, ClusterH = 0.1538f;   // the cluster's box on the palm picture (measured on palm.png)
 
+    /// Chapter 3 (21 December 2026): the snowy evening through the glass, covering it (Resources/Chapter3/window_view, a
+    /// piece of Gemini's winter cabin night, Store/cchapter_2026-11-25/gemini/v3_night.png; provisional). No apple tree.
+    private static void Winter()
+    {
+        var snow = Chapter.Art<Sprite>(3, "window_view"); if (snow == null) return;
+        Transform bg = null;
+        foreach (var canvas in Object.FindObjectsOfType<Canvas>())
+            if (canvas.gameObject.scene.name == "KitchenScene") { bg = canvas.transform.Find("bg"); if (bg != null) break; }
+        if (bg == null || bg.Find("WindowView") != null) return;
+        var go = new GameObject("WindowView", typeof(RectTransform), typeof(RectMask2D));
+        go.transform.SetParent(bg, false); go.transform.SetSiblingIndex(0);
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = GlassMin; rt.anchorMax = GlassMax; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
+        var view = new GameObject("Snow", typeof(RectTransform), typeof(Image)); view.transform.SetParent(rt, false);
+        var vrt = (RectTransform)view.transform; vrt.anchorMin = vrt.anchorMax = new Vector2(0.5f, 0.5f);
+        var aspect = snow.rect.width / snow.rect.height;
+        var w = rt.rect.width * 1.04f; var h = w / aspect; if (h < rt.rect.height * 1.04f) { h = rt.rect.height * 1.04f; w = h * aspect; }
+        vrt.sizeDelta = new Vector2(w, h); vrt.anchoredPosition = Vector2.zero;
+        var vi = view.GetComponent<Image>(); vi.sprite = snow; vi.preserveAspect = true; vi.raycastTarget = false;
+        var tree = bg.Find("tree"); if (tree != null) tree.gameObject.SetActive(false);
+    }
+
     public static void Apply()
     {
         if (SessionManager.CurrentChapter < 2) return;
+        if (SessionManager.CurrentChapter >= 3) { Winter(); return; }
         var beach = Chapter.Art<Sprite>(2, "bg_day"); if (beach == null) return;
         Transform bg = null;
         foreach (var canvas in Object.FindObjectsOfType<Canvas>())

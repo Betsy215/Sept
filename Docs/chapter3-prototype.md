@@ -130,9 +130,25 @@ First stage: the same play, inside `GameSceneOne`.
 - **Day end:** `LevelManager.Chapter3DayDone(stars)`: the stars are forced on the star bar (`StarProgressBar.Force`),
   the day's pay (`Pay.DayPay`) goes into the wallet, the game's day-end card shows "DAY DONE!", Day's pay and Tips.
   Next and the pause card's Home lead to the game map; Restart replays the chapter 3 day and takes the day's money back.
-- **Not yet:** it is not one of the saved days. No day is marked done, the day's pay is paid every time, the shapes
-  open by the number of test days played on the device (`PlayerPrefs` `c3TestDays`: 2, 3, then 4), no shop items, no
-  lessons, no evening light, no candies. The old test screen (start card, own kitchen panel) still opens from the main
+- **Saved days (21 December 2026, owner: "build it, chapter 3 needs no candy jar"):** chapter 3 is the third entry of
+  `Chapter.DaysPerChapter` (ten days, running day indexes 20 to 29). It is played only where `Chapter.Count` is 3:
+  test builds set that at start (`Chapter.TestChapters`), the store game keeps 2, and `Chapter.Of` never names a
+  chapter past `Count`, so the store game counts as before. `LevelManager.Start` runs `Chapter3Start` when the
+  session's current day lies in chapter 3 (`IsChapter3Day`); `Chapter3DayDone` saves the day like `OnLevelComplete`
+  (`OnLevelCompleted`, `RecordLevelStars`, `AnalyticsLog.DayFinished`). Restart and the day-end card are the game's.
+- **Map:** chapter 3's page is `MapScreen` page 2: `StarsCh3` (the Big Dipper, seven main days and three bonus days),
+  `Resources/Map/bg_ch3` (Gemini's winter cabin at night, provisional) and `title_ch3` (made by `Docs/tools/ch3map_art.py`: the job script
+  of 21 December, from chapter 2's banner). In test builds a tap on the place opens it free
+  (`SessionManager.OpenChapter3ForTest`, save field `chapter3Claimed`); it has no price in stars yet.
+- **Days:** `Chapter3Proto.DayShapes` (2, 2, 3, 3, 4, ...: the star cookie on day 3, the round one on day 5, each with
+  a "New cookie!" card through `RecipeCard` with the name `C3:<shape>`, the first time the day is played) and
+  `DayGuests` (6, 6, 7, 7, 8, ...: customers to serve for three stars; the top line shows "served 3 / 6").
+  `BeginDay` stops every routine of the screen, so the card runs in its own routine started after it (`ShapeCard`).
+- **Kitchen window:** `KitchenWindow.Winter` shows `Resources/Chapter3/window_view` (a piece of Gemini's cabin night)
+  and hides the apple tree. The waffle machine is chapter 2's only.
+- **No candy jar, no flower pots** in chapter 3 (the table's decor is off; nobody waits).
+- **Not yet:** a shop for chapter 3 (after a day the player returns to the chapter's days), its price in stars, the
+  first-day lesson, evening light. The old test screen (start card, own kitchen panel) still opens from the main
   menu's test button.
-- **Test without hands:** job tmp `c3go.cs` (state, pause, swipe, clock, oven, bottles, settings), `c3btn.cs`
+- **Test without hands:** job tmp `c3set.cs` (chapter 3 on, days done, Play on the day card), `c3go.cs` (state, pause, swipe, clock, oven, bottles, settings), `c3btn.cs`
   (Restart, Home, Next), `c3.cs ACTION=2` (the robot's taps; in the game scene `TapOven` bakes without the kitchen).

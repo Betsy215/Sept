@@ -97,14 +97,12 @@ public class Chapter3Proto : MonoBehaviour
     // ---- as a day of the game (owner, 21 December 2026: "the current game play overall looks good, i want you to start
     // building this for real, so chapter 3 should have everything our regular chapter has, pause button, setting button,
     // and for the chichen, put it on the shelf on the wall" and "do same for kitchen, make things align with our regular
-    // game play"). The game map sets DayPending and loads GameSceneOne; LevelManager.Chapter3Start hides the truck's
+    // game play"). A day of chapter 3 on the map loads GameSceneOne; LevelManager.Chapter3Start hides the truck's
     // table and customers and calls OpenInGame: this screen is then a canvas under the scene's own (settings, pause,
     // the pull handle to the kitchen), the hen stands on the room's wall shelf, the tips go through ScoreManager into
     // the wallet, the kitchen is the game's KitchenScene (its ovens bake the cookies, the big milk and cocoa stand in it:
-    // Chapter3Kitchen), and the day ends on the game's day-end card (LevelManager.Chapter3DayDone). It is not one of the
-    // saved days yet: no day is marked done, the day's pay is paid each time.
-    /// Set by the game map: the next GameSceneOne is a chapter 3 day.
-    public static bool DayPending;
+    // Chapter3Kitchen), and the day ends on the game's day-end card (LevelManager.Chapter3DayDone), saved with its
+    // stars like any day (owner, 21 December 2026: "build it").
     /// A chapter 3 day is running in the game scene (the only food "on the menu" is then the cookies: SessionManager.IsFoodItemActive).
     public static bool DayOn;
     private static LevelManager openFor; private LevelManager level;
@@ -112,8 +110,14 @@ public class Chapter3Proto : MonoBehaviour
     /// Tips (no waiting bars in this chapter): $ 1 to $ 5 by how fast the counter order was served, against this many
     /// seconds (and more per further cookie); the drink at the seat: $ 2 within SeatTipFast seconds, else $ 1.
     public static float TipSeconds = 45f, TipSecondsPerExtra = 25f, SeatTipFast = 10f;
-    /// Until the chapter has its days, the shapes open with the test days played on this device: 2, 3, then 4.
-    private static int ShapesToday => Mathf.Clamp(2 + PlayerPrefs.GetInt("c3TestDays", 0), 2, 4);
+    /// The chapter's ten days (owner, 18 December 2026: "we unlock shapes along the days"): the cookie shapes open
+    /// (the first DayShapes of Shapes: day 3 brings the star, day 5 the round one, each with a "New cookie!" card the
+    /// first time) and the customers to serve for three stars. Provisional numbers.
+    public static readonly int[] DayShapes = { 2, 2, 3, 3, 4, 4, 4, 4, 4, 4 };
+    public static readonly int[] DayGuests = { 6, 6, 7, 7, 8, 8, 8, 8, 8, 8 };
+    private static readonly System.Collections.Generic.Dictionary<string, string> ShapeNames = new System.Collections.Generic.Dictionary<string, string> { { "man", "Gingerbread man" }, { "heart", "Heart cookie" }, { "star", "Star cookie" }, { "round", "Round cookie" } };
+    public static string ShapeName(string shape) => ShapeNames.TryGetValue(shape, out var n) ? n : shape;
+    private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
     private const float ShelfX = 0.37f, ShelfTop = 0.1355f;   // the wall shelf in the room picture: where the hen stands, shares from the left and the top
 
     public static void OpenInGame(LevelManager lm)
@@ -130,10 +134,23 @@ public class Chapter3Proto : MonoBehaviour
         openFor = lm; go.AddComponent<Chapter3Proto>();
     }
 
+    /// "New cookie!" for the shape that opens today (the day waits under the card), then the day's board.
+    private IEnumerator ShapeCard(string shape)
+    {
+        RecipeCard.Pending.Clear(); RecipeCard.Pending.Add("C3:" + shape);
+        yield return RecipeCard.Run();
+        DayBoard.Show(false);
+    }
+
     private IEnumerator BeginInGame()
     {
         yield return null;                                                               // the canvas has its size from the second frame
-        BeginDay(ShapesToday);
+        var day = DayInChapter; GuestsPerDay = DayGuests[day - 1];
+        BeginDay(DayShapes[day - 1]);
+        // a shape that opens today has its card, the first time the day is played (below, in its own routine: BeginDay
+        // stops every routine of this screen, so nothing may wait in this one after it)
+        var sm = SessionManager.Instance;
+        var newShape = day >= 2 && DayShapes[day - 1] > DayShapes[day - 2] && sm != null && !sm.IsDayDone(level.CurrentDayIndex) ? Shapes[DayShapes[day - 1] - 1] : null;
         // the truck table's last pieces, made by the table's own code before the day starts: the coffee station's board, the cloth's front edge
         foreach (var n in new[] { "FixedStation", "ClothFront" }) { var o = GameObject.Find(n); if (o != null) o.SetActive(false); }
         // the hen (the wallet) on the wall shelf
@@ -144,7 +161,7 @@ public class Chapter3Proto : MonoBehaviour
             var at = root.TransformPoint(new Vector3((ShelfX - 0.5f) * root.rect.width, (0.5f - ShelfTop) * root.rect.height, 0f));
             if (body != null) hen.transform.position += new Vector3(at.x - body.bounds.center.x, at.y - (body.bounds.min.y + body.bounds.size.y * HenFoot), 0f);
         }
-        DayBoard.Show(false);                                                            // "We're open!", as on every day
+        if (newShape != null) StartCoroutine(ShapeCard(newShape)); else DayBoard.Show(false);   // "We're open!", as on every day
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
 
@@ -288,7 +305,7 @@ public class Chapter3Proto : MonoBehaviour
         if (moneyTxt != null) moneyTxt.text = Money.Format(money);
         if (guestsTxt == null) return;
         var left = Mathf.Max(0, Mathf.CeilToInt(DaySeconds - clock));
-        guestsTxt.text = NoPatience ? (left / 60) + ":" + (left % 60).ToString("00") + "   served " + servedAtCounter : "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
+        guestsTxt.text = NoPatience ? (left / 60) + ":" + (left % 60).ToString("00") + "   served " + servedAtCounter + (Real ? " / " + GuestsPerDay : "") : "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
     }
 
     // ---- cookies: trays, the decorating board, the plate ----
@@ -619,7 +636,7 @@ public class Chapter3Proto : MonoBehaviour
         running = false;
         if (NoPatience) wholeServed = servedAtCounter;
         var stars = wholeServed >= GuestsPerDay ? 3 : wholeServed >= Mathf.RoundToInt(GuestsPerDay * 0.8f) ? 2 : wholeServed * 2 > GuestsPerDay ? 1 : 0;
-        if (Real) { PlayerPrefs.SetInt("c3TestDays", PlayerPrefs.GetInt("c3TestDays", 0) + 1); level.Chapter3DayDone(stars); return; }   // the game's own day-end card
+        if (Real) { level.Chapter3DayDone(stars); return; }   // the game's own day-end card
         var dim = Full("Dim", root, null); dim.color = new Color(0f, 0f, 0f, 0.6f); dim.raycastTarget = true;
         var paper = Img("Paper", dim.rectTransform, Resources.Load<Sprite>("Map/day_paper"), new Vector2(0f, 40f), new Vector2(800f, 860f)); paper.preserveAspect = false;
         var ink = new Color(0.36f, 0.20f, 0.09f);

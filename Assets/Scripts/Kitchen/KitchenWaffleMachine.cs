@@ -23,7 +23,7 @@ public static class KitchenWaffleMachine
     public static void Apply()
     {
         if (OnTheTable) return;
-        if (SessionManager.CurrentChapter < 2) return;
+        if (SessionManager.CurrentChapter != 2) return;   // chapter 2's machine (chapter 3 has its days since 21 December 2026)
         var closed = Resources.Load<Sprite>("Kitchen/waffle_closed"); if (closed == null) return;
         Transform bg = null;
         foreach (var canvas in Object.FindObjectsOfType<Canvas>())

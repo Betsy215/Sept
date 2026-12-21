@@ -11,9 +11,11 @@ public static class Chapter
 {
     /// Days per chapter, chapter 1 first: 7 main days and 3 bonus days each (owner, 18 December 2026: "change chapter 1
     /// from 10 + 3 days to 7+3 days ... change chapter 2 to 7+3 days as well"; they were 12 and 16, with 9 and 13 main days).
-    public static readonly int[] DaysPerChapter = { 10, 10 };
+    /// Chapter 3 (the winter cabin) has its ten days here since 21 December 2026 (owner: "build it"); it is played only
+    /// where Count is 3 (test builds), and Of() never names a chapter past Count, so the store game counts as before.
+    public static readonly int[] DaysPerChapter = { 10, 10, 10 };
     /// The chapters' lengths before 18 December 2026: what an older save's day indexes count in (SessionManager's migration).
-    public static readonly int[] OldDaysPerChapter = { 12, 16 };
+    public static readonly int[] OldDaysPerChapter = { 12, 16, 10 };   // chapter 3 never had other days
     /// Bonus days at a chapter's end (the map hides them until the last main day is reached).
     public const int BonusDays = 3;
     public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDays;
@@ -29,6 +31,10 @@ public static class Chapter
     public static readonly float[] PayFactors = { 1f, 0.40f };
     public static float PayFactor(int chapter) => Pay.TipsOnly ? 1f : PayFactors[Mathf.Clamp(chapter - 1, 0, PayFactors.Length - 1)];   // no factor with tips and a day's pay (20 December 2026)
     public static int Count = 2;                   // chapter 2 is on since 18 October 2026 (the owner: release with chapter 2); a field so a recipe can still flip it
+    /// Test builds (TestFlight and development builds, never the store's) run with chapter 3 on (21 December 2026).
+    public static bool TestBuild => !Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild());
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void TestChapters() { if (TestBuild) Count = Mathf.Max(Count, 3); }
 
     /// Days in a chapter (1-based).
     public static int DaysIn(int chapter) => DaysPerChapter[Mathf.Clamp(chapter - 1, 0, DaysPerChapter.Length - 1)];
@@ -51,8 +57,9 @@ public static class Chapter
     public static int Of(int dayIndex)
     {
         var d = Mathf.Max(0, dayIndex);
-        for (var c = 1; c <= DaysPerChapter.Length; c++) { d -= DaysIn(c); if (d < 0) return c; }
-        return DaysPerChapter.Length;
+        var last = Mathf.Clamp(Count, 1, DaysPerChapter.Length);   // a chapter that is not on yet holds no day
+        for (var c = 1; c <= last; c++) { d -= DaysIn(c); if (d < 0) return c; }
+        return last;
     }
 
     /// The day's number inside its own chapter, from 1: what the player sees (owner, 23 November 2026: "we will have more

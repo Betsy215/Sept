@@ -94,6 +94,7 @@ public class SessionData
     // a chapter's count is the larger of the two (older saves have only the run).
     public List<int> chapterDone;
     public bool chapter2Claimed;   // day 9's star was taken on the map: chapter 2 is open
+    public bool chapter3Claimed;   // chapter 3 was opened on the game map (test builds only so far, 21 December 2026)
     public bool day9StarGiven;     // day 9's star came on its gift card when day 9 was reached (24 November 2026)
     public bool chapter2StarGiven; // chapter 2's star day (day 6) gave its star on the gift card (29 November 2026)
     public bool chapter2MapSeen;   // chapter 2's map page had its first-time welcome (24 November 2026)
@@ -291,12 +292,12 @@ public class SessionManager : MonoBehaviour
     /// Cookies and Coconut open with chapter 2, and once bought they play in any chapter.
     public static readonly Dictionary<string, int> UnlockChapter = new Dictionary<string, int> { { "Cookies", 2 }, { "Coconut", 2 } };
     /// Chapters the player has reached: the chapter of the next day to play (12 days in chapter 1, 16 in chapter 2), never past Chapter.Count
-    public static int ChaptersStarted => Mathf.Clamp(Instance != null && (Instance.DaysDoneIn(2) > 0 || Instance.DaysDoneIn(1) >= Chapter.DaysIn(1)) ? 2 : 1, 1, Mathf.Max(1, Chapter.Count));
+    public static int ChaptersStarted => Mathf.Clamp(Instance != null && Chapter.Count >= 3 && Instance.DaysDoneIn(3) > 0 ? 3 : Instance != null && (Instance.DaysDoneIn(2) > 0 || Instance.DaysDoneIn(1) >= Chapter.DaysIn(1)) ? 2 : 1, 1, Mathf.Max(1, Chapter.Count));
     /// Chapter 2 opens once day 9 is finished (owner, 20 November 2026: "I want chapter to be unlocked when day 9 is
     /// finished in chapter 1"); it opens on the map, when day 9's star is taken (ClaimChapter2); the shop's chapter locks follow. Days 10 to 12 stay playable.
     /// After day 7 since 18 December 2026 (chapters of 7 + 3 days): the last main day. The names below still say "day 9".
     public const int Chapter2OpensAfterDays = 7;
-    public static int ChaptersOpen => Mathf.Clamp(Mathf.Max(ChaptersStarted, Instance != null && Instance.currentSession != null && Instance.currentSession.chapter2Claimed ? 2 : 1), 1, Mathf.Max(1, Chapter.Count));
+    public static int ChaptersOpen => Mathf.Clamp(Mathf.Max(ChaptersStarted, Instance != null && Instance.currentSession != null ? (Instance.currentSession.chapter3Claimed ? 3 : Instance.currentSession.chapter2Claimed ? 2 : 1) : 1), 1, Mathf.Max(1, Chapter.Count));
     /// Day 9 is finished and its star has not been taken on the map yet: the map plays the little scene that opens
     /// chapter 2 (owner, 20 November 2026: a tap on day 9, "a star show up and flies up (reward player a star ...), and
     /// then the trucks icon drives along the dot line, to the arrow, unlocks chapter 2").
@@ -335,6 +336,12 @@ public class SessionManager : MonoBehaviour
     {
         if (currentSession == null || currentSession.chapter2Claimed) return;
         currentSession.chapter2Claimed = true; SaveSession();
+    }
+    /// Test builds only: chapter 3 opens on the game map without a price (it has none yet; 21 December 2026).
+    public void OpenChapter3ForTest()
+    {
+        if (currentSession == null || currentSession.chapter3Claimed) return;
+        currentSession.chapter3Claimed = true; SaveSession();
     }
     /// Chapter 2's map page shown for the first time, before any chapter 2 day is played (owner, 24 November 2026)
     public bool Chapter2WelcomeDue => currentSession != null && !currentSession.chapter2MapSeen && DaysDoneIn(2) == 0;

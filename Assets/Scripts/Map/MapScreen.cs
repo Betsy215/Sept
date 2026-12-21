@@ -41,7 +41,14 @@ public class MapScreen : MonoBehaviour
         new Vector2(300, 1480), new Vector2(470, 1260), new Vector2(560, 1000), new Vector2(660, 770), new Vector2(860, 650), new Vector2(650, 520), new Vector2(480, 560),
         new Vector2(420, 680), new Vector2(360, 800), new Vector2(300, 920)
     };
-    private static Vector2[] StarsOf(int page) => page == 0 ? Stars : StarsCh2;
+    // Chapter 3's constellation (21 December 2026, provisional): the Big Dipper over the snow, its seven stars the seven
+    // main days (handle first), the three bonus days above it. 1080x1920 design space.
+    private static readonly Vector2[] StarsCh3 =
+    {
+        new Vector2(170, 1560), new Vector2(320, 1430), new Vector2(470, 1380), new Vector2(610, 1300), new Vector2(650, 1450), new Vector2(850, 1470), new Vector2(880, 1300),
+        new Vector2(930, 1140), new Vector2(790, 1060), new Vector2(630, 1100)
+    };
+    private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
     private RectTransform canvasRect;
     private TMP_FontAsset font;
@@ -269,10 +276,10 @@ public class MapScreen : MonoBehaviour
     private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView;
     /// How far the country is zoomed (1 = as built); pinched with two fingers (MapPinch), kept between visits.
     private static float worldZoomNow = 1f;
-    /// Test builds (TestFlight and development builds, never the store's): every chapter is open on the game map, and a
-    /// tap on chapter 3 opens the chapter 3 test (owner, 20 December 2026: "for this test flight, unlock all of these
-    /// three chapters for me ... so I will be able to directly test chapter 3"). The editor keeps the real rules unless
-    /// OpenAllInEditor is set.
+    /// Test builds (TestFlight and development builds, never the store's): every chapter is open on the game map,
+    /// chapter 3 with its days too (Chapter.TestChapters) (owner, 20 December 2026: "for this test flight, unlock all of
+    /// these three chapters for me ... so I will be able to directly test chapter 3"). The editor keeps the real rules
+    /// unless OpenAllInEditor is set (a recipe then also sets Chapter.Count to 3).
     public static bool OpenAllInEditor;
     private static bool TestOpen => OpenAllInEditor || (!Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild()));
     private static readonly Sprite[] worldLand = new Sprite[2];
@@ -459,7 +466,7 @@ public class MapScreen : MonoBehaviour
             }
             else
             {
-                var soon = NewText("Soon", pic.rectTransform, TestOpen ? "TAP TO TEST" : "COMING SOON", 38f, cream);
+                var soon = NewText("Soon", pic.rectTransform, "COMING SOON", 38f, cream);
                 soon.outlineWidth = 0.3f; soon.outlineColor = new Color32(70, 70, 90, 255); soon.alignment = TextAlignmentOptions.Center;
                 Place(soon.rectTransform, new Vector2(0f, -232f), new Vector2(500f, 60f));
             }
@@ -498,33 +505,13 @@ public class MapScreen : MonoBehaviour
     public void TapPlace(int chapter)
     {
         if (!world || popup != null || leaving || truckDriving || ceremonyRunning || MapPinch.JustPinched || Chapter3Proto.Instance != null) return;
-        if (chapter > Chapter.Count) { if (TestOpen && chapter == 3) StartCoroutine(DriveToChapter3Test()); return; }
+        if (chapter > Chapter.Count) return;
         if (!ChapterIsOpen(chapter))
         {
             if (!TestOpen) { OpenUnlockCard(chapter); return; }
-            var sm = SessionManager.Instance; if (sm != null) sm.OpenChapter2ForTest();   // test builds: free
+            var sm = SessionManager.Instance; if (sm != null) { sm.OpenChapter2ForTest(); if (chapter >= 3) sm.OpenChapter3ForTest(); }   // test builds: free
         }
         StartCoroutine(DriveToPlace(chapter));
-    }
-
-    /// Test builds: the truck drives to chapter 3's place and the chapter 3 test opens over the map; closing it shows
-    /// the map again.
-    private System.Collections.IEnumerator DriveToChapter3Test()
-    {
-        truckDriving = true;
-        if (truckRect != null && worldTruckAt != 3 && worldTruckAt >= 1)
-        {
-            var lift = new Vector2(0f, truckRect.sizeDelta.y * 0.35f);
-            StartCoroutine(FollowTruck());
-            yield return Drive(truckRect, WorldPath(worldTruckAt, 3), lift, lift, 0f);
-            yield return new WaitForSecondsRealtime(0.15f);
-        }
-        truckDriving = false; worldTruckAt = 3;
-        // a chapter 3 day in the game scene, with the game's own buttons, hen, kitchen and day-end card (21 December 2026;
-        // it was the test screen over this map)
-        if (leaving) yield break; leaving = true;
-        if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
-        Chapter3Proto.DayPending = true; SceneTransitionManager.Instance.TransitionToScene("GameSceneOne");
     }
 
     private System.Collections.IEnumerator DriveToPlace(int chapter)

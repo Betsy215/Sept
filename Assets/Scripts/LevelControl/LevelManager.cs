@@ -48,6 +48,7 @@ public class LevelManager : MonoBehaviour
 
     // Current level tracking
     private int currentLevelIndex = 0;
+    public int CurrentDayIndex => currentLevelIndex;   // the running day index of the day being played (chapter 3 reads its day from it)
     private LevelData currentLevelData;
 
     [Header("--- DEBUG ONLY ---")] public bool debugMode = false;
@@ -94,7 +95,7 @@ public class LevelManager : MonoBehaviour
         // reinstall a buyer could otherwise get an ad on a day 1 Restart (code scan 7 December 2026, C1)
         RemoveAds.Init();
 
-        if (Chapter3Proto.DayPending) { Chapter3Start(); return; }   // a chapter 3 day (21 December 2026): its own screen inside this scene
+        if (IsChapter3Day) { Chapter3Start(); return; }   // a chapter 3 day (21 December 2026): its own screen inside this scene
 
         // DEBUG: bypass session level and jump to specific level
         if (debugMode)
@@ -162,11 +163,13 @@ public class LevelManager : MonoBehaviour
     // have everything our regular chapter has, pause button, setting button, and for the chichen, put it on the shelf on
     // the wall"). The truck's table, foods, customers and orders stay off; Chapter3Proto plays the day on a canvas under
     // this scene's own, so the settings and pause buttons, the pause card, the pull handle and the swipe to the kitchen,
-    // the hen and the day-end card are the game's. Not one of the saved days yet (test builds, from the game map).
+    // the hen and the day-end card are the game's. A saved day like any other since 21 December 2026 (owner: "build
+    // it"): the day is the session's current day when that day lies in chapter 3 (only where Chapter.Count is 3).
+    private static bool IsChapter3Day => Chapter.Count >= 3 && SessionManager.Instance != null && SessionManager.Instance.HasActiveSession() && Chapter.Of(SessionManager.Instance.GetCurrentLevelIndex()) == 3;
     private bool chapter3;
     private void Chapter3Start()
     {
-        chapter3 = true; Chapter3Proto.DayPending = false;
+        chapter3 = true;
         var sm = SessionManager.Instance;
         if (sm != null) { sm.RegisterLevelManager(this); sm.FindGameReferences(); }
         currentLevelIndex = sm != null && sm.HasActiveSession() ? Mathf.Clamp(sm.GetCurrentLevelIndex(), 0, LastDayIndex) : 0;
@@ -188,18 +191,26 @@ public class LevelManager : MonoBehaviour
         if (gamePhaseManager != null) gamePhaseManager.PlayWithoutTable();
         if (AudioManager.Instance != null) AudioManager.Instance.PlayGameplayMusic();
         dayStarted = true; dayClockDisabled = true;   // the chapter 3 screen keeps the day's time itself
+        AnalyticsLog.DayStarted(currentLevelIndex);
         Chapter3Proto.OpenInGame(this);
     }
 
-    /// The chapter 3 day is over: the day's pay by its stars into the wallet, then the day-end card.
+    /// The chapter 3 day is over: the day is saved as done with its stars, the day's pay goes into the wallet (once per
+    /// day, a better result later pays the difference: RecordLevelStars), then the day-end card. As OnLevelComplete.
     public void Chapter3DayDone(int stars)
     {
         if (isLevelEnding) return;
         if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelWin();
         if (scoreManager != null) scoreManager.OnLevelEnd();
         if (scoreManager != null && scoreManager.starProgressBar != null) scoreManager.starProgressBar.Force(stars);
-        threeStarBonusPaid = StarBonus(stars);
-        if (threeStarBonusPaid > 0 && SessionManager.Instance != null && SessionManager.Instance.HasActiveSession()) SessionManager.Instance.AddScoreImmediately(threeStarBonusPaid);
+        threeStarBonusPaid = 0;
+        if (SessionManager.Instance != null && SessionManager.Instance.HasActiveSession())
+        {
+            SessionManager.Instance.OnLevelCompleted(currentLevelIndex);
+            threeStarBonusPaid = SessionManager.Instance.RecordLevelStars(currentLevelIndex, stars, ThreeStarBonus);
+            AnalyticsLog.DayFinished(currentLevelIndex, stars, (scoreManager != null ? scoreManager.PaidTipsToday : 0f) + threeStarBonusPaid);
+            if (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex)) finalRunIsNewRecord = SessionManager.Instance.CheckAndSaveHighScore();
+        }
         DayEndPreview.StarsToday = stars;
         isLevelEnding = true; KitchenDay.End();
         StartCoroutine(ShowLevelCompletePopup());
@@ -441,8 +452,7 @@ public class LevelManager : MonoBehaviour
         // one for between days)"): Restart from the pause menu and the day-end card's Try again. Its own rules still hold:
         // Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded. Never in a Day 0 tutorial.
         var sceneName = SceneManager.GetActiveScene().name;
-        var bonus = chapter3 ? 0 : threeStarBonusPaid; var level = currentLevelIndex;   // a chapter 3 test day is recorded nowhere: all of it is taken back
-        if (chapter3) Chapter3Proto.DayPending = true;                                  // the reload is the chapter 3 day again
+        var bonus = threeStarBonusPaid; var level = currentLevelIndex;
         System.Action reload = () =>
         {
             // the day's coins are taken back only now, after the ad, so closing the app during the ad loses nothing
@@ -1021,7 +1031,7 @@ public class LevelManager : MonoBehaviour
             AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Audio/paper_flip"));
         }
 
-        if (chapter3) { MapScreen.CameFromDay = false; MapScreen.EnterChapter = false; SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName); return; }   // a chapter 3 test day: back to the game map
+        if (chapter3) { MapScreen.CameFromDay = false; MapScreen.EnterChapter = true; SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName); return; }   // chapter 3 has no shop yet: straight to its days on the map
         // After a day: the finish paper, the ad, the Shop, and from the Shop the map (owner, 19 November 2026: "let's
         // show shop before the level map after a level is finished"; it was paper, map, ad, Shop since 10 October)
         MapScreen.CameFromDay = false;
@@ -1035,7 +1045,7 @@ public class LevelManager : MonoBehaviour
             AudioManager.Instance.StopMusic();
         Time.timeScale = 1f; KitchenClock.Resume(); KitchenDay.End();   // the pause menu's Home leaves the day: the kitchen stops too (scan, 23 November 2026)
         isPaused = false;
-        MapScreen.CameFromDay = false; MapScreen.EnterChapter = !chapter3;   // from chapter 3 (a place on the game map, no days page yet): the game map
+        MapScreen.CameFromDay = false; MapScreen.EnterChapter = true;
         SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName);
     }
 
@@ -1148,7 +1158,7 @@ public class LevelManager : MonoBehaviour
         var title = go.GetComponent<TextMeshProUGUI>();
         if (totalEarned != null) title.font = totalEarned.font; if (plain != null) title.fontSharedMaterial = plain;
         title.fontSize = 80f; title.color = DayEndInk; title.alignment = TextAlignmentOptions.Center; title.enableWordWrapping = false; title.raycastTarget = false;
-        title.text = chapter3 ? "DAY DONE!" : "DAY " + Chapter.DayInChapter(currentLevelIndex) + " DONE!";   // chapter 3 has no numbered days yet   // the day inside its chapter (23 November 2026)
+        title.text = "DAY " + Chapter.DayInChapter(currentLevelIndex) + " DONE!";   // the day inside its chapter (23 November 2026)
     }
 
     public IEnumerator AnimateFullTransfer(
