@@ -79,7 +79,9 @@ public static class Chapter
     /// The holiday season (owner, 17 December 2026: "wrap up the winter customer sprites, apply ... ship it"): in December
     /// and January chapter 1 wears the winter outfits too (device date); chapter 2 keeps the beach outfits.
     public static bool HolidaySeason { get { var m = System.DateTime.Now.Month; return m == 12 || m == 1; } }
-    public static bool IsWinter(int chapter) => PreviewWinter || System.Array.IndexOf(WinterChapters, chapter) >= 0 || (chapter == 1 && HolidaySeason);
+    /// Off since 21 December 2026 (owner, testing a new game: "chapter 1 customers are winter sprites, fix it"): chapter 1
+    /// keeps its everyday customers all year; winter outfits are chapter 3's.
+    public static bool IsWinter(int chapter) => PreviewWinter || System.Array.IndexOf(WinterChapters, chapter) >= 0;
 
     /// Chapter art from Resources/Chapter{n}/name, or null in chapter 1 (keep the scene's own art).
     public static T Art<T>(int chapter, string name) where T : Object

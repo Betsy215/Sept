@@ -224,4 +224,12 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   stands on the table's front left; trash, milk and cocoa at the cabinet's right end. `CandyJar.Ensure` skips chapter
   3 days and the shop hides Candies after one. Checked in play: day 1 (three creams, four empty stands), day 8 (seven,
   yellow shining), a cookie decorated yellow then green.
+- **21 December, 3 pm, owner's test notes (new game).** (1) After the tutorial the game map opens first, not
+  chapter 1's days ("right after tutorial, show the game map, only when they click into chapter one, we show level
+  map"): `TutorialDirector` sets `MapScreen.EnterChapter = false`. The truck stands at the chapter played last
+  (`worldTruckAt`, reset by `ForgetTruck` on a new game) with a cream sticker outline (`Resources/Map/truck_outline.png`,
+  the truck's shape grown 96 px a side) and the tutorial's cookie hand bobbing above it, hidden once it drives. After a
+  day and the shop the player still goes straight to the chapter's days. (2) "chapter 1 customers are winter sprites,
+  fix it": `Chapter.IsWinter` no longer adds chapter 1 in December and January (the holiday rule shipped in
+  2026.12.17); winter outfits are chapter 3's only. Live 2026.12.17 keeps the rule until a new release.
 

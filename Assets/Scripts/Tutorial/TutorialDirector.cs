@@ -1041,7 +1041,10 @@ public class TutorialDirector : MonoBehaviour
         KitchenDay.End();   // the demo's coffee bags, apples and ovens do not carry into day 1 (every day starts with the kitchen reset)
         Time.timeScale = 1f;
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
-        MapScreen.EnterChapter = true;   // straight to chapter 1's days and day 1's card, not the game map
+        // the game map first, the truck at chapter 1 pointed at; chapter 1's days only once the player taps it (owner,
+        // 21 December 2026: "right after tutorial, show the game map, only when they click into chapter one, we show
+        // level map"). It was straight to chapter 1's days and day 1's card.
+        MapScreen.EnterChapter = false;
         if (SceneTransitionManager.Instance != null)
             SceneTransitionManager.Instance.TransitionToScene(MapScene);
         else

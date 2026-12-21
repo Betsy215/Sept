@@ -170,7 +170,7 @@ public class MapScreen : MonoBehaviour
     private int truckSpot = -1, truckDays; private float truckW;   // where it stands on this page now (a day's place, or `truckDays` for the spot above the last day)
 
     /// A new game: the truck has stood nowhere yet (it must not drive in from the old game's day).
-    public static void ForgetTruck() { for (var i = 0; i < truckStoodAt.Length; i++) truckStoodAt[i] = -1; }
+    public static void ForgetTruck() { for (var i = 0; i < truckStoodAt.Length; i++) truckStoodAt[i] = -1; worldTruckAt = -1; }
 
     /// The truck's resting place beside a day (or above the last day once the chapter is done), as an offset from the day's star.
     /// The truck parks on top of the day's circle, its wheels just overlapping the circle's top (owner, 24 November
@@ -275,7 +275,7 @@ public class MapScreen : MonoBehaviour
     private static readonly Vector2[] WorldRoad = { new Vector2(1016f, 3230f), new Vector2(1058f, 3066f), new Vector2(1072f, 2976f), new Vector2(1068f, 2885f), new Vector2(1051f, 2794f), new Vector2(998f, 2703f), new Vector2(928f, 2612f), new Vector2(857f, 2521f), new Vector2(865f, 2430f), new Vector2(897f, 2339f), new Vector2(1033f, 2248f), new Vector2(1143f, 2157f), new Vector2(1161f, 2066f), new Vector2(1157f, 1976f), new Vector2(1061f, 1885f), new Vector2(962f, 1794f), new Vector2(907f, 1703f), new Vector2(911f, 1612f), new Vector2(1002f, 1521f), new Vector2(1042f, 1430f), new Vector2(1021f, 1339f), new Vector2(949f, 1248f), new Vector2(941f, 1157f), new Vector2(1012f, 1066f), new Vector2(1166f, 976f), new Vector2(1226f, 885f), new Vector2(1184f, 794f), new Vector2(1086f, 703f), new Vector2(1005f, 612f), new Vector2(1005f, 521f), new Vector2(1082f, 430f), new Vector2(1224f, 339f), new Vector2(1288f, 248f) };
     private static readonly int[] WorldStops = { 13, 20, 26 };
     private static readonly Vector2[] WorldAreas = { new Vector2(717f, 2010f), new Vector2(699f, 1379f), new Vector2(874f, 822f) };
-    private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView;
+    private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView; private Image worldHand;
     /// How far the country is zoomed (1 = as built); pinched with two fingers (MapPinch), kept between visits.
     private static float worldZoomNow = 0.88f;            // as it opens, the three chapters fit one screen (they lie close together since 21 December 2026)
     /// The middle of the chapters' places: where the game map opens, so all three show at once.
@@ -476,11 +476,25 @@ public class MapScreen : MonoBehaviour
             }
         }
 
-        // the truck, on the road at the place it last stood; the country opens with it in the middle
+        // the truck, on the road at the place it last stood: the chapter played last. It stands out (owner, 21 December
+        // 2026: "that's where the truck is parked and I want that truck to be obvious ... maybe do some kind of outline"):
+        // a thick cream outline round it, and the tutorial's cookie hand bobbing above it, so the player knows where to tap.
+        worldHand = null;
         if (truckSprite != null)
         {
-            var truck = NewImage("Truck", worldContent, truckSprite); truckRect = truck.rectTransform; truck.raycastTarget = false;
-            var h = 120f; Place(truck.rectTransform, M(WorldRoad[WorldStops[worldTruckAt - 1]]) + new Vector2(0f, h * 0.35f), new Vector2(h * truckSprite.rect.width / truckSprite.rect.height, h));
+            var h = 120f; var size = new Vector2(h * truckSprite.rect.width / truckSprite.rect.height, h);
+            var group = NewImage("Truck", worldContent, null); group.color = new Color(1f, 1f, 1f, 0f); group.raycastTarget = false; truckRect = group.rectTransform;
+            Place(truckRect, M(WorldRoad[WorldStops[worldTruckAt - 1]]) + new Vector2(0f, h * 0.35f), size);
+            var rim = Load("truck_outline");   // the outline: the truck's shape grown all round in cream (Map/truck_outline, 96 px more each side than Images/truck_cookie)
+            if (rim != null) { var o = NewImage("Outline", truckRect, rim); o.raycastTarget = false; Place(o.rectTransform, Vector2.zero, new Vector2(size.x * 1392f / 1200f, size.y * 992f / 800f)); }
+            var body = NewImage("Body", truckRect, truckSprite); body.raycastTarget = false; Stretch(body.rectTransform);
+            var handSprite = Resources.Load<Sprite>("Tutorial/pointer_hand");
+            if (handSprite != null)
+            {
+                worldHand = NewImage("Hand", worldContent, handSprite); worldHand.raycastTarget = false; worldHand.preserveAspect = true;
+                var hh = 120f; Place(worldHand.rectTransform, truckRect.anchoredPosition + new Vector2(0f, h * 0.5f + hh * 0.5f + 12f), new Vector2(hh * handSprite.rect.width / handSprite.rect.height, hh));
+                worldHand.gameObject.AddComponent<MapTodayBounce>();
+            }
         }
         CentreWorldOn(WorldMiddle);
 
@@ -521,6 +535,7 @@ public class MapScreen : MonoBehaviour
     private System.Collections.IEnumerator DriveToPlace(int chapter)
     {
         truckDriving = true;
+        if (worldHand != null) worldHand.gameObject.SetActive(false);   // the hand pointed at the truck; it drives off now
         if (truckRect != null && worldTruckAt != chapter && worldTruckAt >= 1)
         {
             // along the painted road; the country slides with it
