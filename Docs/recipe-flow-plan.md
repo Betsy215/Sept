@@ -212,4 +212,16 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   chapter 2 is open), `UnlockChapterWithStars(chapter)`; the map's padlock pill, unlock card ("Open CHAPTER 2 first"
   while chapter 2 is locked) and unlock show use them. Test builds still open every chapter free (`MapScreen.TestOpen`).
   No "finished chapter 2 opens chapter 3" safety net, on purpose: stars gate it (up to 60 from chapters 1 and 2, 10 spent).
+- **21 December, 2:30 pm, owner's cream note** ("white cream, chocolate cream, red, green ... also blue, pink and
+  yellow"; a rack "that has all the slots, but only the ones that we unlocked is showing cream and the other one
+  showing empty slots ... to show potentials"; "under the table I want everything mostly to be the cream rack"; the
+  decor jar "on the table directly"; no candy jar, no patience in chapter 3). Built on the branch, in no build:
+  seven creams in rack order (`CreamColor`, `BagNames`; red, green, blue and yellow bags are the pink bag recoloured
+  by `Store/cchapter_2026-12-21_cream/cream_art.py`, which also took the cabinet's middle post out of `table.png` and
+  `room.png`, originals in `orig/`, and drew `rack.png`); creams open by day (`DayCreams` 3,4,4,5,5,6,6,7,7,7,
+  provisional; white, chocolate, red on day 1), a slot not open yet is an empty stand and ignores taps, a cream that
+  opens today shines; orders pick from the open creams; tools renumbered (`ToolJar` = 7, `ToolTrash` = 8); the jar
+  stands on the table's front left; trash, milk and cocoa at the cabinet's right end. `CandyJar.Ensure` skips chapter
+  3 days and the shop hides Candies after one. Checked in play: day 1 (three creams, four empty stands), day 8 (seven,
+  yellow shining), a cookie decorated yellow then green.
 

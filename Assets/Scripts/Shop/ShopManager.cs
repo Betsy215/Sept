@@ -631,6 +631,7 @@ public class ShopManager : MonoBehaviour
                          || (card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
                          || (card.itemName == "Candies" && !CandyGift.ShopOpen)        // candies are sold once day 3 is done (24 November 2026)
+                         || (card.itemName == "Candies" && SessionManager.CurrentChapter >= 3)   // not after a chapter 3 day: no waiting bars there (21 December 2026)
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     // Scroll bounds of the card container, set by LayoutCards (16 October); before that the cards were placed by hand

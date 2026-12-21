@@ -47,10 +47,19 @@ public class Chapter3Proto : MonoBehaviour
 
     public static Chapter3Proto Instance;
     private static readonly string[] Shapes = { "man", "heart", "star", "round" };   // the four painted in Store/cchapter_2026-12-14_cookie/parts
-    private static readonly Color[] CreamColor = { new Color(1f, 0.988f, 0.957f), new Color(0.94f, 0.345f, 0.50f), new Color(0.36f, 0.204f, 0.118f) };   // stronger since 20 December 2026 (owner: the creams "blur together")
-    private static readonly string[] BagNames = { "bag_white", "bag_pink", "bag_choco" };
+    /// The seven creams, in the rack's order (owner, 21 December 2026: "white cream, chocolate cream, red, green ... Let's
+    /// also do blue, pink and yellow"); stronger since 20 December 2026 (the creams "blur together"). The four new bags
+    /// are the pink bag recoloured (Store/cchapter_2026-12-21_cream, cream_art.py).
+    private static readonly Color[] CreamColor = { new Color(1f, 0.988f, 0.957f), new Color(0.36f, 0.204f, 0.118f), new Color(0.80f, 0.16f, 0.18f), new Color(0.30f, 0.62f, 0.36f),
+                                                   new Color(0.38f, 0.58f, 0.90f), new Color(0.94f, 0.345f, 0.50f), new Color(0.98f, 0.80f, 0.25f) };
+    private static readonly string[] BagNames = { "bag_white", "bag_choco", "bag_red", "bag_green", "bag_blue", "bag_pink", "bag_yellow" };
+    private const int Creams = 7;
+    /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
+    /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
+    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7 };
+    private const float RackX = -478f, RackPitch = 96f;
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
-    private const int ToolJar = 3, ToolTrash = 4;
+    private const int ToolJar = Creams, ToolTrash = Creams + 1;
 
     private class Cookie { public int shape, c1 = -1, c2 = -1; public bool deco; public RectTransform view; public Coroutine anim; public GameObject animFx; public int animTool = -1; }
     private class Item { public int kind, shape, c1, c2; public bool deco, served; public RectTransform view; }   // kind 0 cookie, 1 milk, 2 cocoa
@@ -62,10 +71,10 @@ public class Chapter3Proto : MonoBehaviour
 
     private TMP_FontAsset font;
     private RectTransform root, cafe, kitchen, seatLayer, standLayer, tableLayer, bubbleLayer, fxLayer;
-    private int shapesOpen = 2, tool = -1, milk, cocoa, bakes, spawned, gone, wholeServed;
+    private int shapesOpen = 2, creamsOpen = 3, tool = -1, milk, cocoa, bakes, spawned, gone, wholeServed;
     private readonly int[] tray = new int[4]; private readonly RectTransform[] trayRt = new RectTransform[4];
     private readonly Cookie[] board = new Cookie[2]; private readonly Cookie[] plate = new Cookie[3];
-    private RectTransform boardRt, plateRt; private readonly RectTransform[] toolRt = new RectTransform[5]; private readonly Vector2[] toolHome = new Vector2[5];
+    private RectTransform boardRt, plateRt; private readonly RectTransform[] toolRt = new RectTransform[Creams + 2]; private readonly Vector2[] toolHome = new Vector2[Creams + 2];
     private Image milkImg, cocoaImg; private TextMeshProUGUI milkTxt, cocoaTxt; private readonly float[] oven = new float[2]; private readonly Image[] ovenImg = new Image[2]; private readonly TextMeshProUGUI[] ovenTxt = new TextMeshProUGUI[2];
     private Guest standing; private readonly Guest[] seats = new Guest[2];
     private float spawnTimer, money, clock; private bool running; private TextMeshProUGUI moneyTxt, guestsTxt, kitchenNote;
@@ -146,7 +155,7 @@ public class Chapter3Proto : MonoBehaviour
     {
         yield return null;                                                               // the canvas has its size from the second frame
         var day = DayInChapter; GuestsPerDay = DayGuests[day - 1];
-        BeginDay(DayShapes[day - 1]);
+        BeginDay(DayShapes[day - 1], DayCreams[day - 1]);
         // a shape that opens today has its card, the first time the day is played (below, in its own routine: BeginDay
         // stops every routine of this screen, so nothing may wait in this one after it)
         var sm = SessionManager.Instance;
@@ -161,6 +170,8 @@ public class Chapter3Proto : MonoBehaviour
             var at = root.TransformPoint(new Vector3((ShelfX - 0.5f) * root.rect.width, (0.5f - ShelfTop) * root.rect.height, 0f));
             if (body != null) hen.transform.position += new Vector3(at.x - body.bounds.center.x, at.y - (body.bounds.min.y + body.bounds.size.y * HenFoot), 0f);
         }
+        // a cream that opens today shines in its slot the first time the day is played
+        if (day >= 2 && DayCreams[day - 1] > DayCreams[day - 2] && sm != null && !sm.IsDayDone(level.CurrentDayIndex) && toolRt[creamsOpen - 1] != null) GlowFx.Shine(toolRt[creamsOpen - 1].GetComponent<Image>());
         if (newShape != null) StartCoroutine(ShapeCard(newShape)); else DayBoard.Show(false);   // "We're open!", as on every day
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
@@ -200,10 +211,11 @@ public class Chapter3Proto : MonoBehaviour
     }
 
     // ---- the day ----
-    public void BeginDay(int shapes)
+    public void BeginDay(int shapes) => BeginDay(shapes, creamsOpen);
+    public void BeginDay(int shapes, int creams)
     {
         Clear();
-        shapesOpen = Mathf.Clamp(shapes, 2, 4); tool = -1; milk = cocoa = DrinkServes; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
+        shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = cocoa = DrinkServes; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
         for (var i = 0; i < 4; i++) tray[i] = 0; board[0] = board[1] = null; plate[0] = plate[1] = plate[2] = null; oven[0] = oven[1] = 0f;
 
         // the canvas's own height; in its very first frame the scaler has not run yet, so ask for the layout first
@@ -235,15 +247,18 @@ public class Chapter3Proto : MonoBehaviour
         // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
         var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 150f), new Vector2(500f, 314f)); boardRt = bd.rectTransform;
-        if (!Real) { var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(-425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true)); }   // in the game: its own pull handle and the swipe
-        // the cabinet under the table: the three bags in the left opening; sprinkles, milk and cocoa in the right one
+        if (!Real) { var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true)); }   // in the game: its own pull handle and the swipe
+        // the cabinet under the table is the cream rack (owner, 21 December 2026: "under the table I want everything mostly
+        // to be the cream rack"; its middle post is gone, cream_art.py): every cream's slot in one row, the ones not open
+        // yet as empty stands; then the trash can (20 December: not on the table), milk and cocoa. The decorating jar
+        // stands on the table ("put it on the table directly").
         var shelfBase = yBottom + hh * ShelfBase;
-        for (var b = 0; b < 3; b++) MakeTool(b, P(BagNames[b]), new Vector2(-438f + b * 108f, shelfBase + 113f), new Vector2(104f, 226f));
-        // the trash can stands in the cabinet, beside the bags (owner, 20 December 2026: not on the table)
-        MakeTool(ToolTrash, Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(-92f, shelfBase + 72f), new Vector2(112f, 140f));
-        MakeTool(ToolJar, P("jar"), new Vector2(118f, shelfBase + 96f), new Vector2(130f, 192f));
-        milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(258f, shelfBase + 112f), new Vector2(140f, 225f)); Tap(milkImg, () => TapDrink(1));
-        cocoaImg = Img("Cocoa", tableLayer, P("cocoa_4"), new Vector2(425f, shelfBase + 88f), new Vector2(195f, 177f)); Tap(cocoaImg, () => TapDrink(2));
+        Img("Rack", tableLayer, P("rack"), new Vector2(RackX + (Creams - 1) * RackPitch * 0.5f, shelfBase + 10f), new Vector2(Creams * RackPitch + 16f, 56f)).raycastTarget = false;
+        for (var b = 0; b < Creams; b++) MakeTool(b, P(b < creamsOpen ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + 106f), new Vector2(92f, 212f));
+        MakeTool(ToolTrash, Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(192f, shelfBase + 66f), new Vector2(104f, 130f));
+        MakeTool(ToolJar, P("jar"), new Vector2(-390f, yShelf + 100f), new Vector2(118f, 181f));
+        milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(305f, shelfBase + 98f), new Vector2(118f, 190f)); Tap(milkImg, () => TapDrink(1));
+        cocoaImg = Img("Cocoa", tableLayer, P("cocoa_4"), new Vector2(432f, shelfBase + 72f), new Vector2(150f, 136f)); Tap(cocoaImg, () => TapDrink(2));
         milkTxt = Txt("Left", milkImg.rectTransform, "", 44f, Color.white, new Vector2(46f, -92f), new Vector2(80f, 56f)); Outline(milkTxt);
         cocoaTxt = Txt("Left", cocoaImg.rectTransform, "", 44f, Color.white, new Vector2(70f, -68f), new Vector2(80f, 56f)); Outline(cocoaTxt);
         DrawDrinks();
@@ -343,7 +358,7 @@ public class Chapter3Proto : MonoBehaviour
     {
         var img = Img("Tool" + t, tableLayer, sprite, pos, size); toolRt[t] = img.rectTransform; toolHome[t] = pos; Tap(img, () => TapTool(t));
     }
-    public void TapTool(int t) { if (!running) return; tool = tool == t ? -1 : t; ShowTool(); Sfx("UI/button_crunch_tap"); }
+    public void TapTool(int t) { if (!running || (t < Creams && t >= creamsOpen)) return; tool = tool == t ? -1 : t; ShowTool(); Sfx("UI/button_crunch_tap"); }
     private void ShowTool()
     {
         for (var t = 0; t < toolRt.Length; t++) if (toolRt[t] != null) { toolRt[t].anchoredPosition = toolHome[t] + (t == tool ? new Vector2(0f, 46f) : Vector2.zero); toolRt[t].localScale = Vector3.one * (t == tool ? 1.18f : 1f); }
@@ -370,7 +385,7 @@ public class Chapter3Proto : MonoBehaviour
             StartCoroutine(Pop(c.view)); Sfx("IceCream/serve_clink"); return;
         }
         var step = -1;
-        if (tool >= 0 && tool <= 2)
+        if (tool >= 0 && tool < creamsOpen)
         {
             if (c.c1 < 0) { c.c1 = tool; step = 0; }
             else if (c.c2 < 0 && tool != c.c1) { c.c2 = tool; step = 1; }   // the second cream is always another colour
@@ -397,14 +412,14 @@ public class Chapter3Proto : MonoBehaviour
         if (step < 2) { part.type = Image.Type.Filled; part.fillMethod = Image.FillMethod.Horizontal; part.fillOrigin = (int)Image.OriginHorizontal.Left; part.fillAmount = 0f; }
         else part.color = new Color(1f, 1f, 1f, 0f);
         Vector2 At(Transform tr) => fxLayer.InverseTransformPoint(tr.position);
-        var home = toolRt[t]; var homeImg = home.GetComponent<Image>(); var bag = t <= 2;
+        var home = toolRt[t]; var homeImg = home.GetComponent<Image>(); var bag = t < Creams;
         var from = At(home) + (bag ? new Vector2(0f, -0.40f * home.sizeDelta.y * home.localScale.y) : Vector2.zero);
         var box = new GameObject("Decorating", typeof(RectTransform)); var boxRt = (RectTransform)box.transform; boxRt.SetParent(fxLayer, false);
         boxRt.anchorMin = Vector2.zero; boxRt.anchorMax = Vector2.one; boxRt.offsetMin = boxRt.offsetMax = Vector2.zero; c.animFx = box; c.animTool = t;
         var fly = Img("Tool", boxRt, bag ? P(BagNames[t] + "_use") : homeImg.sprite, from, bag ? new Vector2(104f, 236f) : home.sizeDelta); fly.raycastTarget = false;
         var rt = fly.rectTransform; rt.pivot = bag ? new Vector2(0.5f, 0.02f) : new Vector2(0.5f, 0.5f);   // a bag is held by its tip's place
         // the stand stays in the cabinet; the jar's place is empty while it is away
-        if (bag) homeImg.sprite = P(BagNames[t] + "_stand"); else homeImg.color = new Color(1f, 1f, 1f, 0f);
+        if (bag) homeImg.sprite = P("bag_white_stand"); else homeImg.color = new Color(1f, 1f, 1f, 0f);
         home.anchoredPosition = toolHome[t]; home.localScale = Vector3.one;
 
         var ctr = At(view); var w = view.rect.width; var h = view.rect.height;
@@ -470,7 +485,7 @@ public class Chapter3Proto : MonoBehaviour
         if (c.animFx != null) Destroy(c.animFx); c.animFx = null;
         if (c.animTool >= 0 && toolRt[c.animTool] != null)
         {
-            var img = toolRt[c.animTool].GetComponent<Image>(); img.color = Color.white; if (c.animTool <= 2) img.sprite = P(BagNames[c.animTool]);
+            var img = toolRt[c.animTool].GetComponent<Image>(); img.color = Color.white; if (c.animTool < Creams) img.sprite = P(BagNames[c.animTool]);
             c.animTool = -1; ShowTool();
         }
         if (c.view != null) { Paint(c.view, c, false); c.view.localScale = Vector3.one; }
@@ -557,7 +572,7 @@ public class Chapter3Proto : MonoBehaviour
     /// Every cookie has two creams; the sprinkles are optional (owner, 20 December 2026: "Every cookie has two steps ...
     /// but the deco is optional. A cookie might or might not have a deco").
     public static float SprinkleChance = 0.5f;
-    private Item RandomCookie() { var c1 = Random.Range(0, 3); return new Item { kind = 0, shape = Random.Range(0, shapesOpen), c1 = c1, c2 = (c1 + Random.Range(1, 3)) % 3, deco = Random.value < SprinkleChance }; }
+    private Item RandomCookie() { var c1 = Random.Range(0, creamsOpen); return new Item { kind = 0, shape = Random.Range(0, shapesOpen), c1 = c1, c2 = (c1 + Random.Range(1, creamsOpen)) % creamsOpen, deco = Random.value < SprinkleChance }; }
     private static bool Same(Item a, Item b) => a.kind == b.kind && a.shape == b.shape && a.c1 == b.c1 && a.c2 == b.c2 && a.deco == b.deco;
 
     private void Tick(Guest g)
