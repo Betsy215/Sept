@@ -330,6 +330,20 @@ public class SessionManager : MonoBehaviour
         currentSession.starsSpent += Chapter2StarPrice; currentSession.chapter2Claimed = true; SaveSession();
         return true;
     }
+    /// Chapter 3 costs 20 stars on the game map, once chapter 2 is open (owner's tick qa.star.a, 21 December 2026: with a
+    /// star a day needed to go on, a chapter brings 7 to 10 stars, so the price asks for replays).
+    public const int Chapter3StarPrice = 20;
+    public static int StarPrice(int chapter) => chapter >= 3 ? Chapter3StarPrice : Chapter2StarPrice;
+    /// Whether the chapter is the next one to open and the player has its stars.
+    public bool CanUnlockChapter(int chapter) => chapter <= 2 ? CanUnlockChapter2
+        : currentSession != null && Chapter.Count >= chapter && ChaptersOpen == chapter - 1 && StarsAvailable >= StarPrice(chapter);
+    public bool UnlockChapterWithStars(int chapter)
+    {
+        if (chapter <= 2) return UnlockChapter2WithStars();
+        if (!CanUnlockChapter(chapter)) return false;
+        currentSession.starsSpent += StarPrice(chapter); currentSession.chapter3Claimed = true; SaveSession();
+        return true;
+    }
     /// Test builds only (MapScreen.TestOpen): chapter 2 opens on the game map without stars (owner, 20 December 2026:
     /// "for this test flight, unlock all of these three chapters for me").
     public void OpenChapter2ForTest()

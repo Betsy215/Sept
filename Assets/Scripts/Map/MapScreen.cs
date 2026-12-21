@@ -465,8 +465,8 @@ public class MapScreen : MonoBehaviour
                 var lockPic = NewImage("Lock", pic.rectTransform, Load("lock_yellow")); lockPic.raycastTarget = false; Place(lockPic.rectTransform, new Vector2(0f, 10f), new Vector2(120f, 120f));
                 var pill = NewImage("Price", pic.rectTransform, Load("pill")); pill.raycastTarget = false; pill.preserveAspect = false; Place(pill.rectTransform, new Vector2(0f, -236f), new Vector2(220f, 76f));
                 var ps = NewImage("Star", pill.rectTransform, starSprite); ps.raycastTarget = false; Place(ps.rectTransform, new Vector2(-48f, 2f), new Vector2(50f, 50f));
-                var pt = NewText("Amount", pill.rectTransform, SessionManager.Chapter2StarPrice.ToString(), 44f, ink); pt.alignment = TextAlignmentOptions.Center; Place(pt.rectTransform, new Vector2(28f, 0f), new Vector2(110f, 60f));
-                if (sm != null && sm.CanUnlockChapter2) { GlowFx.Shine(pill); lockPic.gameObject.AddComponent<MapPlacePulse>(); }
+                var pt = NewText("Amount", pill.rectTransform, SessionManager.StarPrice(c).ToString(), 44f, ink); pt.alignment = TextAlignmentOptions.Center; Place(pt.rectTransform, new Vector2(28f, 0f), new Vector2(110f, 60f));
+                if (sm != null && sm.CanUnlockChapter(c)) { GlowFx.Shine(pill); lockPic.gameObject.AddComponent<MapPlacePulse>(); }
             }
             else
             {
@@ -547,13 +547,14 @@ public class MapScreen : MonoBehaviour
         popup = new GameObject("UnlockCard", typeof(RectTransform)); var root = popup.GetComponent<RectTransform>(); root.SetParent(canvasRect, false); Stretch(root);
         var dim = NewImage("Dim", root, null); dim.color = new Color(0.08f, 0.06f, 0.12f, 0.6f); Stretch(dim.rectTransform);
         var panel = NewImage("Panel", root, Load("day_paper")); panel.preserveAspect = false; Place(panel.rectTransform, new Vector2(0f, 40f), new Vector2(780f, 820f));
-        var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter2; var have = sm.StarsAvailable; var price = SessionManager.Chapter2StarPrice;
+        var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
+        var earlierFirst = chapter > SessionManager.ChaptersOpen + 1;   // chapter 3 while chapter 2 is still locked
         var title = NewText("Title", panel.rectTransform, WorldNames[chapter - 1], 84f, ink); title.alignment = TextAlignmentOptions.Center; Place(title.rectTransform, new Vector2(0f, 262f), new Vector2(700f, 120f));
         var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-90f, 92f), new Vector2(170f, 170f));
         var amount = NewText("Price", panel.rectTransform, price.ToString(), 150f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(110f, 92f), new Vector2(240f, 180f));
-        var line = NewText("Line", panel.rectTransform, can ? "Unlock with " + price + " stars?" : "You have " + have + " of " + price + " stars", 50f, new Color(0.47f, 0.31f, 0.20f));
+        var line = NewText("Line", panel.rectTransform, can ? "Unlock with " + price + " stars?" : earlierFirst ? "Open " + WorldNames[chapter - 2] + " first" : "You have " + have + " of " + price + " stars", 50f, new Color(0.47f, 0.31f, 0.20f));
         line.alignment = TextAlignmentOptions.Center; Place(line.rectTransform, new Vector2(0f, -70f), new Vector2(700f, 80f));
-        if (!can)
+        if (!can && !earlierFirst)
         {
             var hint = NewText("Hint", panel.rectTransform, "Earn stars by serving every customer", 36f, new Color(0.47f, 0.31f, 0.20f)); hint.alignment = TextAlignmentOptions.Center; Place(hint.rectTransform, new Vector2(0f, -134f), new Vector2(700f, 60f));
         }
@@ -570,7 +571,7 @@ public class MapScreen : MonoBehaviour
     /// with the place open (NEW on it).
     private System.Collections.IEnumerator UnlockShow(int chapter)
     {
-        var sm = SessionManager.Instance; if (sm == null || !sm.UnlockChapter2WithStars()) yield break;
+        var sm = SessionManager.Instance; if (sm == null || !sm.UnlockChapterWithStars(chapter)) yield break;
         ceremonyRunning = true;
         var land = worldContent != null ? worldContent : canvasRect; var place = land.Find("Place" + chapter) as RectTransform; var lockPic = place != null ? place.Find("Lock") as RectTransform : null;
         PlayChime("chime_fin3"); Haptics.Tap();

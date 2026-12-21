@@ -205,3 +205,11 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
     c3thick (cur.c3thick.1-4, cur.c3thick.words); nothing in the game. After the pick: small tables and kitchen in
     the same strokes.
   - **Analysis daily while the store test runs; no release of this branch until the owner says** (`Docs/analysis.md`).
+- **21 December, 2 pm:** owner "push everything available to a test build": **2026.12.21 (1)** (map v2, zero-star rule
+  and all before). Ticks of 1:59 pm: qa.star.a (chapter 3 costs 20 stars), Seen on qastar, qac3days, qaecon2, qamap
+  (cards removed); B not ticked (days unchanged). **Chapter 3 price built after that export** (in no build):
+  `SessionManager.Chapter3StarPrice = 20`, `StarPrice(chapter)`, `CanUnlockChapter(chapter)` (chapter 3 only once
+  chapter 2 is open), `UnlockChapterWithStars(chapter)`; the map's padlock pill, unlock card ("Open CHAPTER 2 first"
+  while chapter 2 is locked) and unlock show use them. Test builds still open every chapter free (`MapScreen.TestOpen`).
+  No "finished chapter 2 opens chapter 3" safety net, on purpose: stars gate it (up to 60 from chapters 1 and 2, 10 spent).
+

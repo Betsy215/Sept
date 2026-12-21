@@ -90,20 +90,15 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>1. Chapter 3&rsquo;s room:</b> four rooms in thick brush strokes, each with its own serve table. Pick one, or mix a wall with a cloth (Chapter 3, first card).</p>
-<p><b>2. Stars:</b> a day with no star no longer opens the next day. Two more steps wait for your tick (Q&amp;A, first card).</p>
-<p><b>3. The map:</b> ChatGPT&rsquo;s painting with your changes is in the game (Q&amp;A, last card).</p>
-<p><b>4. A new test build</b> with the map and the star rule: say the word. Test build 2026.12.21 (0) has neither.</p>
+<p><b>1. Test build 2026.12.21 (1)</b> on TestFlight with everything on the branch: the new map, no star no next day, the money rule, recipes by day, chapter 3&rsquo;s ten days.</p>
+<p><b>2. Chapter 3&rsquo;s room:</b> pick one of four, or mix a wall with a cloth (Chapter 3, first card).</p>
 <p><b>Still open:</b> sitting and eating sprites; what chapter 3&rsquo;s shop sells; tree and ginger person designs.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live: 2026.12.17 (0) since 21 December.</b> Header on. Nothing new is released until you say.</p>
 <p><b>Store test:</b> with Apple&rsquo;s review. I start it the moment it is approved.</p>
-<p><b>Analysis:</b> every day about noon from 22 December while the test runs, with the test&rsquo;s numbers.</p>
-<p><b>Done today, on the branch, in no build:</b><br>
-1. <b>Star rule:</b> no star, no next day. Tested in all three chapters.<br>
-2. <b>Map:</b> ChatGPT&rsquo;s changed painting in the game; it opens with all three chapters on one screen.<br>
-3. <b>Chapter 3 room:</b> four drafts from Gemini, shown in the real scene.</p>
+<p><b>Analysis:</b> every day about noon from 22 December, with the store test&rsquo;s numbers and the days that end with no star.</p>
+<p><b>Your tick A: chapter 3 costs 20 stars.</b> Built and tested on the branch, after this build (Q&amp;A). B not ticked: days stay as they are.</p>
 <p><b>Next:</b> your room pick, then the small tables and the kitchen in the same strokes; chapter 3&rsquo;s sprites after that.</p>
 </div>
 </div>
@@ -111,106 +106,16 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qastar">
-<p style="margin-top:0"><b>Stars decide progress: no star, no next day.</b> <small>21 December, your note. Built on the branch; in no build yet.</small></p>
-<figure><img src="econ1221/nostar.jpg" alt=""><figcaption>1. The card after a day with no star. 2. Back on the map: the same day again.</figcaption></figure>
+<div class="card" id="qaprice3">
+<p style="margin-top:0"><b>Chapter 3 costs 20 stars: built.</b> <small>21 December, your tick A. On the branch, after test build 2026.12.21 (1); test builds open every chapter free, so you will not meet it there.</small></p>
+<figure><img src="econ1221/price3.jpg" alt=""><figcaption>1. The padlock and its price. 2. Too few stars. 3. Enough stars. 4. Paid: 5 stars left, chapter 3 open.</figcaption></figure>
 <ul>
-<li><b>Built:</b> a day that ends with no star is not saved as done; the map offers it again. The tips stay in the wallet and Next still leads to the shop. A day already done stays done on a replay. All three chapters, tested.</li>
-<li>No star means half the customers or fewer were served whole.</li>
-<li><b>Already there:</b> chapter 2 costs 10 stars on the map; a day&rsquo;s pay grows with stars ($100, $150, $200).</li>
-<li>Tomorrow&rsquo;s analysis counts how often live players end a day with no star, so we see how hard this rule bites.</li>
-</ul>
-<p><b>Two more steps for the loop.</b> <small>Nothing built.</small></p>
-<ul>
-<li><b>A. Chapter 3 costs 20 stars.</b> One star a day brings 7 to 10 stars a chapter, so players must replay for more stars to move on.</li>
-<li><b>B. Three stars need equipment.</b> From day 4 of each chapter, three stars need one shop upgrade (faster coffee machine, bigger juice jar, second oven). Money then has a job, and replays have a reason. I run the robots first and show you the numbers before any day changes.</li>
+<li>Opens once chapter 2 is open. Chapters 1 and 2 give up to 60 stars; chapter 2 takes 10.</li>
+<li>Finishing chapter 2 does not open chapter 3 by itself: missing stars mean replays.</li>
 </ul>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.star.a"> <span><strong>A</strong> chapter 3 costs 20 stars</span></label></li>
-<li><label><input type="checkbox" data-id="qa.star.b"> <span><strong>B</strong> run the robots, show the numbers</span></label></li>
-<li class="fb"><div class="fbrow"><textarea data-fb="qa.star.words" rows="2" placeholder="Other prices, other equipment, anything else"></textarea><button type="button" data-fbsend="qa.star.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.star.words"></span></li>
-<li><label><input type="checkbox" data-id="qa.star.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qac3days">
-<p style="margin-top:0"><b>Chapter 3 has its ten days.</b> <small>21 December, your note &ldquo;build it, chapter 3 needs no candy jar&rdquo;. In test build 2026.12.21 (0): game map, tap chapter 3. Test builds only (the store game still ends at chapter 2).</small></p>
-<figure><img src="c3days1221/days.jpg" alt=""><figcaption>1. Chapter 3 on the game map. 2. Its page: ten days as the Big Dipper over the snow. 3. Day 3 opens the star cookie. 4. Day 3: three shapes on the trays. 5. The kitchen window in winter. 6. Day 7 reached.</figcaption></figure>
-<ul>
-<li><b>Days:</b> 7 + 3 bonus, saved with their stars like chapters 1 and 2; the day&rsquo;s pay is paid once per day, a better replay pays the gain.</li>
-<li><b>Cookie shapes by day:</b> days 1 and 2 gingerbread man and heart; day 3 the star; day 5 the round one. Each new shape has a &ldquo;New cookie!&rdquo; card.</li>
-<li><b>Three stars:</b> 6 customers on days 1 and 2, 7 on days 3 and 4, 8 from day 5, in 2:30. The top line shows &ldquo;served 3 / 6&rdquo;. My numbers; say if they are wrong.</li>
-<li><b>No candy jar</b> in chapter 3, and no flower pots: nobody waits there.</li>
-<li><b>Kitchen:</b> a snowy evening in the window, no apple tree.</li>
-<li><b>Provisional art:</b> the page background is Gemini&rsquo;s winter cabin at night from November; the window view is a piece of another of those paintings.</li>
-</ul>
-<p><b>Not yet:</b> a shop for chapter 3 (after a day you go straight back to its days), its price in stars, the first-day lesson, evening light. For the shop I need to know what chapter 3 sells; my list: third cookie tray size, faster oven, bigger milk bottle and cocoa pot, a second standing place at the counter.</p>
-<ul class="checks">
-<li><div class="fbrow"><textarea data-fb="qa.c3days.words" rows="2" placeholder="Days, shapes, customers for three stars, the page, what the chapter 3 shop sells"></textarea><button type="button" data-fbsend="qa.c3days.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.c3days.words"></span></li>
-<li><label><input type="checkbox" data-id="qa.c3days.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qaecon2">
-<p style="margin-top:0"><b>Money from tips and a day&rsquo;s pay: built, with everything that follows.</b> <small>20 December. In test build 2026.12.21 (0); tested by the robots.</small></p>
-<table><thead><tr><th></th><th>Before</th><th>Now</th></tr></thead><tbody>
-<tr><td>Served food</td><td>its price, coffee 10 up to cake 35</td><td>nothing</td></tr>
-<tr><td>Tip</td><td>a share of the sale, by seconds left</td><td>by the flowers left when the order is done: all $ 5, one $ 1. Chapter 1: 5 / 3 / 1. Chapter 2: 5 / 4 / 2 / 1</td></tr>
-<tr><td>Bigger tippers</td><td>Grandma &times; 2, Businessman &times; 3</td><td>the same, and the Chef &times; 2 (his big order pays nothing now)</td></tr>
-<tr><td>A customer who leaves</td><td>pays for what was served</td><td>nothing</td></tr>
-<tr><td>Day end</td><td>10 / 30 / 60 for 1 / 2 / 3 stars</td><td>day&rsquo;s pay 100 / 150 / 200</td></tr>
-<tr><td>Replay</td><td>half the sale and tips</td><td>all tips; day&rsquo;s pay only the gain</td></tr>
-<tr><td>Chapter 2</td><td>everything &times; 40&nbsp;%</td><td>no factor</td></tr>
-<tr><td>Day-end card</td><td>Order sale, Tips, a star line</td><td>Day&rsquo;s pay, Tips</td></tr>
-<tr><td>Receipt over a customer</td><td>$ 45, Tips: $ 9</td><td>Tip: $ 5</td></tr>
-<tr><td>Lessons</td><td>&ldquo;Served! Coins and a tip for speed&rdquo;, &ldquo;Every order earns coins&rdquo;</td><td>&ldquo;Served! A tip for speed&rdquo;, &ldquo;Every order earns a tip&rdquo;</td></tr>
-<tr><td>Daily treats</td><td>30 / 50 / 70, gift 150</td><td>10 / 20 / 30, gift 60</td></tr>
-<tr><td>Ads</td><td>50 coins in the shop, 20 to 50 for one more treat</td><td>the same</td></tr>
-<tr><td>Players who already play</td><td></td><td>keep their coins; days they finished count as paid</td></tr>
-</tbody></table>
-<figure><img src="econ1220/stickers.jpg" alt="The nine menu stickers, apple, bread, cake, choux, coconut, coffee, cookies, ice cream and juice, each on its coloured paper with its name and no price"><figcaption>Menu stickers, the price painted out.</figcaption></figure>
-<p><b>Shop prices, about a third</b></p>
-<table><thead><tr><th>Card</th><th>Before</th><th>Now</th></tr></thead><tbody>
-<tr><td>Candies</td><td>100</td><td>35</td></tr>
-<tr><td>Yoga</td><td>320</td><td>110</td></tr>
-<tr><td>Coffee plates</td><td>380</td><td>130</td></tr>
-<tr><td>Green plant</td><td>450</td><td>150</td></tr>
-<tr><td>Grandma</td><td>580</td><td>200</td></tr>
-<tr><td>Extra oven</td><td>600</td><td>200</td></tr>
-<tr><td>Coffee machine</td><td>650</td><td>220</td></tr>
-<tr><td>Chef</td><td>700</td><td>240</td></tr>
-<tr><td>Ice cream flavours</td><td>900</td><td>300</td></tr>
-<tr><td>Flower plant</td><td>900</td><td>300</td></tr>
-<tr><td>Businessman</td><td>1400</td><td>450</td></tr>
-<tr><td>Kitchen decorations: rug, top, rail, shelf</td><td>350 / 550 / 650 / 750</td><td>120 / 190 / 220 / 250</td></tr>
-<tr><td>A star for coins</td><td>2000</td><td>700</td></tr>
-</tbody></table>
-<p><b>One card text changed:</b> the Chef, &ldquo;A big eater&rdquo; to &ldquo;A big eater, tips double&rdquo;. All other card texts are as they were.</p>
-<p><b>Balance, played by the robots (20 days each)</b></p>
-<table><thead><tr><th></th><th>Chapter 1</th><th>Chapter 2</th><th>Bought</th></tr></thead><tbody>
-<tr><td>Slower player</td><td>$ 1,508 (stars mostly 1 and 2)</td><td>$ 2,201 (stars 2 and 3)</td><td>Chapter 1: Yoga, coffee plates, rug, Grandma, green plant, two ovens, coffee machine. Chapter 2: the rest; the last card (Businessman) on day 9, $ 429 left.</td></tr>
-<tr><td>Perfect player</td><td>$ 2,561 (three stars every day)</td><td>$ 2,750</td><td>Every chapter 1 card by day 9; the whole shop by chapter 2 day 3; $ 2,031 left at the end.</td></tr>
-</tbody></table>
-<p>A day pays the slower player $ 120 to $ 260: about one card a day in chapter 1. That is your list: chapter 1 gets on well, chapter 2 buys nearly everything. Candies and the star for coins take what is left.</p>
-<p><b>The gap between the two players:</b> perfect earns 1.7 times the slower player in chapter 1 (1.8 before) and 1.25 times in chapter 2 (1.36 before). Chapter 1 hardly moved: the slower robot ends six of its ten days on one star. A day&rsquo;s pay of 120 / 160 / 200 would bring it to 1.5.</p>
-<figure><img src="econ1220/screens.jpg" alt="Three screens: the coin shop with prices 35, 110, 120, 130, 150, 190, 200, 220 and 220 under its cards; the Yoga coach card with the price 110; the day-end card with three stars, the rows Day's pay 100, Tips 90, Today 190 and Final score 619"><figcaption>The shop, one card, and the day-end card of a replayed day that went from one star to three: the day&rsquo;s pay is the gain, $ 100.</figcaption></figure>
-<p><b>Checked in play:</b> receipts read &ldquo;Tip: $ 5&rdquo; ($ 10 from Grandma, $ 15 from the Businessman); an older save keeps its coins and is not paid again for finished days.</p>
-<ul class="checks">
-<li><div class="fbrow"><textarea data-fb="qa.econ2.fix" rows="2" placeholder="Tip sizes, day's pay (120 / 160 / 200?), a price, the Chef's words, anything else"></textarea><button type="button" data-fbsend="qa.econ2.fix">Submit</button></div><span class="fbsaved" data-fbsaved="qa.econ2.fix"></span></li>
-<li><label><input type="checkbox" data-id="qa.econ2.seen"> <span><strong>Seen</strong></span></label></li>
-</ul>
-</div>
-<div class="card" id="qamap">
-<p style="margin-top:0"><b>The game map: ChatGPT&rsquo;s painting, changed as you asked.</b> <small>21 December, your note. In the game on the branch; in no build yet.</small></p>
-<figure><img src="map1221/ingame.jpg" alt=""><figcaption>1. As the map opens: all three chapters on one screen. 2. Pinched all the way out. 3. Close, the truck at chapter 3.</figcaption></figure>
-<ul>
-<li>The three chapters sit close together in the middle; unknown land lies north and south.</li>
-<li>The beach runs along the shore.</li>
-<li>The three chapter places are detailed; everywhere else is calm.</li>
-<li>Road, truck stops, names and star counts are fitted to the new painting. Far land and clouds as before.</li>
-<li>ChatGPT paints small, so the painting is enlarged 1.75 times. It holds at the normal zoom.</li>
-</ul>
-<ul class="checks">
-<li class="fb"><div class="fbrow"><textarea data-fb="qa.map2.words" rows="2" placeholder="What to change on the map"></textarea><button type="button" data-fbsend="qa.map2.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map2.words"></span></li>
-<li><label><input type="checkbox" data-id="qa.map2.seen"> <span><strong>Seen</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="qa.price3.words" rows="2" placeholder="Another price, anything else"></textarea><button type="button" data-fbsend="qa.price3.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.price3.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.price3.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 </div>
@@ -508,14 +413,15 @@ draw();
 
 <h2 id="mvp"><span class="n">5</span>MVP</h2>
 <p><b>Live: 2026.12.17 (0)</b>, on the App Store since 21 December.</p>
-<p><b>Test build 2026.12.21 (0), on TestFlight; not on the store:</b></p>
+<p><b>Test build 2026.12.21 (1), on TestFlight; not on the store:</b></p>
 <ol style="margin:4px 0 6px 20px;padding:0">
 <li>Recipes unlock by day, with a recipe card when a day opens one. Both chapters: seven days and three bonus days.</li>
-<li>The game map: chapters as places, the truck drives, pinch to zoom, far land under clouds.</li>
+<li>The game map: ChatGPT&rsquo;s painting, chapters close together, the truck drives, pinch to zoom, far land under clouds.</li>
 <li>Money: tips of $1 to $5 by flowers, a day&rsquo;s pay of $100, $150 or $200 by stars, shop prices a third.</li>
+<li>A day with no star does not open the next day.</li>
 <li>Chapter 3: ten saved days on its own map page, cookie shapes by day. Test builds only.</li>
 </ol>
-<p><b>On the branch, in no build:</b> ChatGPT&rsquo;s map with the chapters close together; a day with no star does not open the next day.</p>
+<p><b>On the branch, in no build:</b> chapter 3 costs 20 stars on the map.</p>
 <p><b>Release:</b> not before you say.</p>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
