@@ -9,7 +9,8 @@ to the tables in section 3, (3) add, update or close findings in section 4 and q
 Numbers are never rewritten silently: a corrected number gets a note saying what it was and why it changed.
 The report's Analysis section shows only the newest card; when the owner clears it, the cards go to `Docs/history/`
 and this file stays the record. Since 14 December 2026 an analysis is made every Monday and Thursday, not every day
-(`Docs/analysis.md`, "The schedule").
+(`Docs/analysis.md`, "The schedule"). From 21 December 2026, while the store's product page test runs, it is daily
+again, each entry with the test's numbers; the new version waits for meaningful results and the owner's word.
 
 ## 1. How to read the numbers
 

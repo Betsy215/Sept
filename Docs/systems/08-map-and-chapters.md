@@ -28,6 +28,11 @@ The chapters run side by side after that: each open chapter has its own next day
 10 to 12 stay playable. `OnLevelCompleted` moves `currentLevel` to the next day, or at a chapter's last day to the next
 chapter's first unfinished day.
 
+**Recipe-flow branch only (21 December 2026, not on main, in no build):** a day that ends with no star is not
+saved as done (`LevelManager.NoStar`: `OnLevelCompleted` is skipped), so the map offers it again; a day already
+done keeps its place on a replay. The game map there is ChatGPT's painting (`Docs/tools/worldmap_ai.py`). Details:
+`Docs/recipe-flow-plan.md`.
+
 ## The map (`Map/MapScreen.cs`, scene `Map`)
 
 Built in code in `Start` → `Build()` on its own canvas (1080 × 1920, match mode Expand); pictures in

@@ -258,8 +258,10 @@ public class MapScreen : MonoBehaviour
     // stars. Since 20 December 2026 the game map is one landscape, larger than the screen and dragged around with a
     // finger; the chapters are small places on its road (owner: "it should first look like a map, a landscape, then
     // the chapters are small areas inside the map, and the map should be bigger than the three chapters"). The
-    // painting is my draft (Resources/Map/world_map_a.png + _b.png, Docs/tools/worldmap.py, which also prints the road
-    // below) until the owner picks one.
+    // painting is ChatGPT's (owner's pick, 21 December 2026: "I think ChatGPT's version is slightly better. We can use
+    // that one", with the three chapters closer together, the beach a long strip along the shore and detail only at
+    // the chapters): Resources/Map/world_map_a.png + _b.png, sized and its road traced by Docs/tools/worldmap_ai.py,
+    // which prints the three arrays below. My first draft was Docs/tools/worldmap.py.
     /// Set by whoever sends the player straight to a chapter's days; read once when the scene opens.
     public static bool EnterChapter;
     private const bool ChapterArrows = false;
@@ -269,13 +271,15 @@ public class MapScreen : MonoBehaviour
     private static readonly Vector2 WorldSize = new Vector2(1500f, 3200f);
     private const float WorldZoom = 1.2f;
     /// The road in the painting's pixels (origin top left), south to north; the chapters stand at WorldStops; the
-    /// middle of each chapter's small area. Keep in step with Docs/tools/worldmap.py.
-    private static readonly Vector2[] WorldRoad = { new Vector2(1010f, 3230f), new Vector2(965f, 2960f), new Vector2(850f, 2720f), new Vector2(868f, 2530f), new Vector2(985f, 2310f), new Vector2(905f, 2060f), new Vector2(765f, 1860f), new Vector2(650f, 1705f), new Vector2(632f, 1590f), new Vector2(770f, 1425f), new Vector2(905f, 1250f), new Vector2(868f, 1085f), new Vector2(955f, 885f), new Vector2(905f, 690f), new Vector2(1005f, 490f), new Vector2(1160f, 385f), new Vector2(1530f, 290f) };
-    private static readonly int[] WorldStops = { 3, 8, 13 };
-    private static readonly Vector2[] WorldAreas = { new Vector2(898f, 2500f), new Vector2(612f, 1575f), new Vector2(880f, 655f) };
+    /// middle of each chapter's small area. Printed by Docs/tools/worldmap_ai.py.
+    private static readonly Vector2[] WorldRoad = { new Vector2(1016f, 3230f), new Vector2(1058f, 3066f), new Vector2(1072f, 2976f), new Vector2(1068f, 2885f), new Vector2(1051f, 2794f), new Vector2(998f, 2703f), new Vector2(928f, 2612f), new Vector2(857f, 2521f), new Vector2(865f, 2430f), new Vector2(897f, 2339f), new Vector2(1033f, 2248f), new Vector2(1143f, 2157f), new Vector2(1161f, 2066f), new Vector2(1157f, 1976f), new Vector2(1061f, 1885f), new Vector2(962f, 1794f), new Vector2(907f, 1703f), new Vector2(911f, 1612f), new Vector2(1002f, 1521f), new Vector2(1042f, 1430f), new Vector2(1021f, 1339f), new Vector2(949f, 1248f), new Vector2(941f, 1157f), new Vector2(1012f, 1066f), new Vector2(1166f, 976f), new Vector2(1226f, 885f), new Vector2(1184f, 794f), new Vector2(1086f, 703f), new Vector2(1005f, 612f), new Vector2(1005f, 521f), new Vector2(1082f, 430f), new Vector2(1224f, 339f), new Vector2(1288f, 248f) };
+    private static readonly int[] WorldStops = { 13, 20, 26 };
+    private static readonly Vector2[] WorldAreas = { new Vector2(717f, 2010f), new Vector2(699f, 1379f), new Vector2(874f, 822f) };
     private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView;
     /// How far the country is zoomed (1 = as built); pinched with two fingers (MapPinch), kept between visits.
-    private static float worldZoomNow = 1f;
+    private static float worldZoomNow = 0.88f;            // as it opens, the three chapters fit one screen (they lie close together since 21 December 2026)
+    /// The middle of the chapters' places: where the game map opens, so all three show at once.
+    private static Vector2 WorldMiddle => M((WorldAreas[0] + WorldAreas[WorldAreas.Length - 1]) * 0.5f);
     /// Test builds (TestFlight and development builds, never the store's): every chapter is open on the game map,
     /// chapter 3 with its days too (Chapter.TestChapters) (owner, 20 December 2026: "for this test flight, unlock all of
     /// these three chapters for me ... so I will be able to directly test chapter 3"). The editor keeps the real rules
@@ -478,7 +482,7 @@ public class MapScreen : MonoBehaviour
             var truck = NewImage("Truck", worldContent, truckSprite); truckRect = truck.rectTransform; truck.raycastTarget = false;
             var h = 120f; Place(truck.rectTransform, M(WorldRoad[WorldStops[worldTruckAt - 1]]) + new Vector2(0f, h * 0.35f), new Vector2(h * truckSprite.rect.width / truckSprite.rect.height, h));
         }
-        CentreWorldOn(M(WorldAreas[worldTruckAt - 1]));
+        CentreWorldOn(WorldMiddle);
 
         // title, the player's stars and coins, home
         var title = NewText("Title", canvasRect, "GAME MAP", 96f, new Color(1f, 0.97f, 0.9f));

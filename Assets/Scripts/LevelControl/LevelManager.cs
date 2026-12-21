@@ -84,6 +84,12 @@ public class LevelManager : MonoBehaviour
     /// Since 20 December 2026 this is the day's pay: 100 / 150 / 200 (Pay.DayPay), still paid up to the day's best.
     public static int StarBonus(int stars) => Pay.TipsOnly ? Pay.DayPay[Mathf.Clamp(stars, 0, 3)] : stars >= 3 ? ThreeStarBonus : stars == 2 ? 30 : stars == 1 ? 10 : 0;
     private int threeStarBonusPaid;
+    /// A day that ends with no star does not open the next day (owner, 21 December 2026: "if it's zero star the next
+    /// day will not be unlocked"): it is not saved as done, so the map offers it again. The tips stay in the wallet and
+    /// the card's Next still leads to the shop, where they buy what makes the day easier. A day already done keeps its
+    /// place whatever a replay brings.
+    private bool noStarDay;
+    private bool NoStar(int stars) => stars <= 0 && SessionManager.Instance != null && !SessionManager.Instance.IsDayDone(currentLevelIndex);
     private int LastDayIndex => Chapter.TotalDays - 1;   // allLevels holds more days than are played (Chapter.LevelSlotOf picks them)
 
     private void Start()
@@ -206,10 +212,11 @@ public class LevelManager : MonoBehaviour
         threeStarBonusPaid = 0;
         if (SessionManager.Instance != null && SessionManager.Instance.HasActiveSession())
         {
-            SessionManager.Instance.OnLevelCompleted(currentLevelIndex);
+            noStarDay = NoStar(stars);
+            if (!noStarDay) SessionManager.Instance.OnLevelCompleted(currentLevelIndex);
             threeStarBonusPaid = SessionManager.Instance.RecordLevelStars(currentLevelIndex, stars, ThreeStarBonus);
             AnalyticsLog.DayFinished(currentLevelIndex, stars, (scoreManager != null ? scoreManager.PaidTipsToday : 0f) + threeStarBonusPaid);
-            if (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex)) finalRunIsNewRecord = SessionManager.Instance.CheckAndSaveHighScore();
+            if (!noStarDay && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex))) finalRunIsNewRecord = SessionManager.Instance.CheckAndSaveHighScore();
         }
         DayEndPreview.StarsToday = stars;
         isLevelEnding = true; KitchenDay.End();
@@ -759,11 +766,12 @@ public class LevelManager : MonoBehaviour
         var totalBefore = SessionManager.Instance.GetTotalScore();
 
         //    SessionManager.Instance.AddLevelScore(levelScore);
-        SessionManager.Instance.OnLevelCompleted(currentLevelIndex);
 
         // Stars for the map, and the one-time three-star bonus (the exact count of the day, no longer the running view)
         if (scoreManager != null && scoreManager.starProgressBar != null) scoreManager.starProgressBar.CloseDay();
         var stars = scoreManager != null && scoreManager.starProgressBar != null ? scoreManager.starProgressBar.GetEarnedStarsCount() : 0;
+        noStarDay = NoStar(stars);
+        if (!noStarDay) SessionManager.Instance.OnLevelCompleted(currentLevelIndex);   // the day is done only with a star (it was saved before the stars were counted until 21 December 2026)
         threeStarBonusPaid = SessionManager.Instance.RecordLevelStars(currentLevelIndex, stars, ThreeStarBonus);
         DayEndPreview.StarsToday = stars;   // the bonus line names the stars (1 star 10, 2 stars 30, 3 stars 60)
         // the day's money as the wallet got it: tips and the day's pay (it was the level score, sale and tips in full, until 20 December 2026)
@@ -771,7 +779,7 @@ public class LevelManager : MonoBehaviour
 
         // Last day of the chapter: record the high score. The session stays active so every day
         // can still be replayed from the map (it used to end the game here).
-        if (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex))
+        if (!noStarDay && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex)))
             finalRunIsNewRecord = SessionManager.Instance.CheckAndSaveHighScore();
 
         isLevelEnding = true;
@@ -832,7 +840,7 @@ public class LevelManager : MonoBehaviour
             if (threeStarBonusPaid > 0) SetMoneyLine(totalEarned, "Earned:", Money.Format(totalScore));
         }
 
-        var isLastLevel = !chapter3 && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex));
+        var isLastLevel = !chapter3 && !noStarDay && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex));
         if (isLastLevel)
         {
             yield return new WaitForSeconds(0.5f);
@@ -926,7 +934,23 @@ public class LevelManager : MonoBehaviour
         }
         if (starsPop == null) starsPop = StartCoroutine(PopStars(row, stars));
         ShowServedCountForTesters(host);
+        if (noStarDay) NoStarHint(host);
         Debug.Log($"Level Complete: {stars} stars shown on the card");
+    }
+
+    /// Under the three empty stars of a day that brought none: what opens the next day.
+    private void NoStarHint(RectTransform host)
+    {
+        if (host.Find("NoStarHint") != null) return;
+        var go = new GameObject("NoStarHint", typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(host, false);
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 1f);
+        rt.anchoredPosition = new Vector2(0f, 132f); rt.sizeDelta = new Vector2(760f, 50f);   // between the title and the stars
+        var label = go.GetComponent<TextMeshProUGUI>();
+        label.font = unlockedItemsText.font; label.fontSize = 34f; label.alignment = TextAlignmentOptions.Top;
+        label.color = DayEndInk; label.raycastTarget = false; label.enableWordWrapping = false;
+        label.text = "Earn a star to open the next day";
     }
 
     /// Test builds only (editor and TestFlight, never the store): what the star rule counted, under the stars. The owner
@@ -1158,7 +1182,7 @@ public class LevelManager : MonoBehaviour
         var title = go.GetComponent<TextMeshProUGUI>();
         if (totalEarned != null) title.font = totalEarned.font; if (plain != null) title.fontSharedMaterial = plain;
         title.fontSize = 80f; title.color = DayEndInk; title.alignment = TextAlignmentOptions.Center; title.enableWordWrapping = false; title.raycastTarget = false;
-        title.text = "DAY " + Chapter.DayInChapter(currentLevelIndex) + " DONE!";   // the day inside its chapter (23 November 2026)
+        title.text = noStarDay ? "NO STAR YET" : "DAY " + Chapter.DayInChapter(currentLevelIndex) + " DONE!";   // the day inside its chapter (23 November 2026)
     }
 
     public IEnumerator AnimateFullTransfer(

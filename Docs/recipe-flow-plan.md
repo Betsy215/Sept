@@ -181,3 +181,27 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   `Store/map_drafts_2026-12-21` (`layout_ab.png` = my painting as the layout, `style_ref.jpg` = the chapter 1 shop
   painting; ChatGPT 859 x 1832 keeps the layout and the map's 15:32 shape, Gemini 756 x 1344 added a road and fields),
   report card qamap, ticks qa.map1221.pick.1|2|3. The harder-days card was ticked Seen with nothing chosen: nothing built.
+- **21 December, later, the owner's notes in chat (on the branch, in no build):**
+  - **Zero-star rule** ("if it's zero star the next day will not be unlocked"): `LevelManager.NoStar`. A day that
+    ends with no star and was not done before is not saved as done (`OnLevelCompleted` skipped, no high score); the
+    card says "NO STAR YET" with "Earn a star to open the next day" between the title and the stars; Next still goes
+    to the shop, the tips stay. A done day replayed with no star stays done. All three chapters (`Chapter3DayDone`
+    too). Tested in the window-less editor (new day stays index 4 / done 4; replay keeps done 4; two stars give
+    done 5; chapter 3 day 1 stays). Open proposals on report card qastar: A chapter 3 costs 20 stars (qa.star.a),
+    B days from day 4 tuned so three stars need a shop upgrade, robots first (qa.star.b).
+  - **The game map is ChatGPT's painting** (`Store/map_drafts_2026-12-21/chatgpt_2.png`, 858 x 1832: chapters close
+    together in the middle, beach along the shore, detail only at the three places), sized to 1500 x 3200 by
+    `Docs/tools/worldmap_ai.py PAINTING Assets/Resources/Map [CHECK.jpg]`, which writes the two tiles, traces the
+    road by colour and prints `WorldRoad`, `WorldStops`, `WorldAreas` for `MapScreen.cs`; then
+    `Docs/tools/worldmap_far.py` for the far land. The map opens at zoom 0.88 on the middle of the three places
+    (`WorldMiddle`), so all three show at once. Report card qamap (qa.map2.words, qa.map2.seen).
+  - **Chapter 3 room in thick brush strokes** (owner: style of blue-rooms picture 5, window and wall colour of
+    picture 6, no wall pattern, no rug, plain wooden floor, snow blue used more, serve table colour open, the scene
+    calm so the cookies are the most colourful): four Gemini drafts on the game's layout in
+    `Store/cchapter_2026-12-21_thick` (`g1` plain wall + dusty pink gingham, `g2` snow blue boards + snow blue
+    gingham, `g3` soft stripes + cream cloth with snow blue lines, `g4` navy boards + plain snow blue cloth;
+    `ref1-3` = what Gemini was given; chat https://gemini.google.com/app/046f6a041093ec8c). Each is 672 x 1460 on
+    the layout of `proto/room.png`: room = the whole picture, table front = from row 911/1564 down. Report card
+    c3thick (cur.c3thick.1-4, cur.c3thick.words); nothing in the game. After the pick: small tables and kitchen in
+    the same strokes.
+  - **Analysis daily while the store test runs; no release of this branch until the owner says** (`Docs/analysis.md`).

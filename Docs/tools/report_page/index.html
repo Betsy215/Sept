@@ -90,25 +90,48 @@ img.zoomable{cursor:zoom-in}
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>1. Test build 2026.12.21 (0)</b> is on TestFlight with all the changes: the money rule, the map with clouds, chapter 3&rsquo;s ten days (game map, tap chapter 3).</p>
-<p><b>2. The map:</b> pick one of three paintings (Q&amp;A, last card).</p>
-<p><b>3. Chapter 3:</b> the sitting and eating sprites: good to go into the game? And what its shop sells (Q&amp;A, first card).</p>
-<p><b>Still open:</b> tree and ginger person designs.</p>
+<p><b>1. Chapter 3&rsquo;s room:</b> four rooms in thick brush strokes, each with its own serve table. Pick one, or mix a wall with a cloth (Chapter 3, first card).</p>
+<p><b>2. Stars:</b> a day with no star no longer opens the next day. Two more steps wait for your tick (Q&amp;A, first card).</p>
+<p><b>3. The map:</b> ChatGPT&rsquo;s painting with your changes is in the game (Q&amp;A, last card).</p>
+<p><b>4. A new test build</b> with the map and the star rule: say the word. Test build 2026.12.21 (0) has neither.</p>
+<p><b>Still open:</b> sitting and eating sprites; what chapter 3&rsquo;s shop sells; tree and ginger person designs.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<p><b>Live: 2026.12.17 (0) since 21 December.</b> Header on.</p>
-<p><b>Done on your three yeses (21 December):</b></p>
-<p>1. <b>Store test</b> sent to Apple&rsquo;s review: A the page as now, B the sky icon, C the red strip pictures and video. I start it when Apple approves it.<br>
-2. <b>Test build 2026.12.21 (0)</b> on TestFlight.<br>
-3. <b>Map drafts</b> from ChatGPT and Gemini: on the map card.</p>
-<p><b>Harder days:</b> seen. Nothing built; the study is kept in the project.</p>
-<p><b>Next:</b> the map painting you pick, at full size; the seated customers into chapter 3&rsquo;s window seats; chapter 3&rsquo;s shop once you say what it sells; the game&rsquo;s documents for the new flow.</p>
+<p><b>Live: 2026.12.17 (0) since 21 December.</b> Header on. Nothing new is released until you say.</p>
+<p><b>Store test:</b> with Apple&rsquo;s review. I start it the moment it is approved.</p>
+<p><b>Analysis:</b> every day about noon from 22 December while the test runs, with the test&rsquo;s numbers.</p>
+<p><b>Done today, on the branch, in no build:</b><br>
+1. <b>Star rule:</b> no star, no next day. Tested in all three chapters.<br>
+2. <b>Map:</b> ChatGPT&rsquo;s changed painting in the game; it opens with all three chapters on one screen.<br>
+3. <b>Chapter 3 room:</b> four drafts from Gemini, shown in the real scene.</p>
+<p><b>Next:</b> your room pick, then the small tables and the kitchen in the same strokes; chapter 3&rsquo;s sprites after that.</p>
 </div>
 </div>
 </div>
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qastar">
+<p style="margin-top:0"><b>Stars decide progress: no star, no next day.</b> <small>21 December, your note. Built on the branch; in no build yet.</small></p>
+<figure><img src="econ1221/nostar.jpg" alt=""><figcaption>1. The card after a day with no star. 2. Back on the map: the same day again.</figcaption></figure>
+<ul>
+<li><b>Built:</b> a day that ends with no star is not saved as done; the map offers it again. The tips stay in the wallet and Next still leads to the shop. A day already done stays done on a replay. All three chapters, tested.</li>
+<li>No star means half the customers or fewer were served whole.</li>
+<li><b>Already there:</b> chapter 2 costs 10 stars on the map; a day&rsquo;s pay grows with stars ($100, $150, $200).</li>
+<li>Tomorrow&rsquo;s analysis counts how often live players end a day with no star, so we see how hard this rule bites.</li>
+</ul>
+<p><b>Two more steps for the loop.</b> <small>Nothing built.</small></p>
+<ul>
+<li><b>A. Chapter 3 costs 20 stars.</b> One star a day brings 7 to 10 stars a chapter, so players must replay for more stars to move on.</li>
+<li><b>B. Three stars need equipment.</b> From day 4 of each chapter, three stars need one shop upgrade (faster coffee machine, bigger juice jar, second oven). Money then has a job, and replays have a reason. I run the robots first and show you the numbers before any day changes.</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.star.a"> <span><strong>A</strong> chapter 3 costs 20 stars</span></label></li>
+<li><label><input type="checkbox" data-id="qa.star.b"> <span><strong>B</strong> run the robots, show the numbers</span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="qa.star.words" rows="2" placeholder="Other prices, other equipment, anything else"></textarea><button type="button" data-fbsend="qa.star.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.star.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.star.seen"> <span><strong>Seen</strong></span></label></li>
+</ul>
+</div>
 <div class="card" id="qac3days">
 <p style="margin-top:0"><b>Chapter 3 has its ten days.</b> <small>21 December, your note &ldquo;build it, chapter 3 needs no candy jar&rdquo;. In test build 2026.12.21 (0): game map, tap chapter 3. Test builds only (the store game still ends at chapter 2).</small></p>
 <figure><img src="c3days1221/days.jpg" alt=""><figcaption>1. Chapter 3 on the game map. 2. Its page: ten days as the Big Dipper over the snow. 3. Day 3 opens the star cookie. 4. Day 3: three shapes on the trays. 5. The kitchen window in winter. 6. Day 7 reached.</figcaption></figure>
@@ -176,28 +199,18 @@ img.zoomable{cursor:zoom-in}
 </ul>
 </div>
 <div class="card" id="qamap">
-<p style="margin-top:0"><b>The game map: three paintings to pick from.</b> <small>21 December, your tick. Same layout, same brief; 2 and 3 were asked to match the chapter 1 shop painting.</small></p>
-<figure class="big"><img src="map1221/drafts.jpg" alt=""><figcaption>1. Mine, in the game now. 2. ChatGPT. 3. Gemini.</figcaption></figure>
+<p style="margin-top:0"><b>The game map: ChatGPT&rsquo;s painting, changed as you asked.</b> <small>21 December, your note. In the game on the branch; in no build yet.</small></p>
+<figure><img src="map1221/ingame.jpg" alt=""><figcaption>1. As the map opens: all three chapters on one screen. 2. Pinched all the way out. 3. Close, the truck at chapter 3.</figcaption></figure>
 <ul>
-<li><b>My pick: 2.</b> It keeps every place where the game expects it, at the map&rsquo;s own shape, and is the richest.</li>
-<li><b>3</b> is the softest watercolour, but it is shorter than the map and added a road and fields the game does not have.</li>
-<li>Both are smaller than the game needs. The one you pick I ask for again at full size, then it goes in.</li>
+<li>The three chapters sit close together in the middle; unknown land lies north and south.</li>
+<li>The beach runs along the shore.</li>
+<li>The three chapter places are detailed; everywhere else is calm.</li>
+<li>Road, truck stops, names and star counts are fitted to the new painting. Far land and clouds as before.</li>
+<li>ChatGPT paints small, so the painting is enlarged 1.75 times. It holds at the normal zoom.</li>
 </ul>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="qa.map1221.pick.1"> <span><strong>1</strong> keep mine</span></label></li>
-<li><label><input type="checkbox" data-id="qa.map1221.pick.2"> <span><strong>2</strong> ChatGPT</span></label></li>
-<li><label><input type="checkbox" data-id="qa.map1221.pick.3"> <span><strong>3</strong> Gemini</span></label></li>
-<li><div class="fbrow"><textarea data-fb="qa.map1221.paint" rows="2" placeholder="What to change in the painting you pick"></textarea><button type="button" data-fbsend="qa.map1221.paint">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map1221.paint"></span></li>
-</ul>
-<p><b>More land around the map, under clouds.</b> <small>21 December, your note. In test build 2026.12.21 (0).</small></p>
-<figure><img src="map1221/clouds.jpg" alt=""><figcaption>1. Pinched all the way out: the whole country, clouds all round. 2. Dragged to the north-west corner. 3. Close, at the south edge.</figcaption></figure>
-<ul>
-<li>A ring of far land around the country, hazy and under drifting clouds. Pinching out goes further; dragging reaches the clouds on every side.</li>
-<li>Later a new chapter can open by its clouds parting. Not built.</li>
-</ul>
-<ul class="checks">
-<li><div class="fbrow"><textarea data-fb="qa.map1221.words" rows="2" placeholder="Clouds: how many, how far out, their look, anything else"></textarea><button type="button" data-fbsend="qa.map1221.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map1221.words"></span></li>
-<li><label><input type="checkbox" data-id="qa.map1221.seen"> <span><strong>Seen</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="qa.map2.words" rows="2" placeholder="What to change on the map"></textarea><button type="button" data-fbsend="qa.map2.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.map2.words"></span></li>
+<li><label><input type="checkbox" data-id="qa.map2.seen"> <span><strong>Seen</strong></span></label></li>
 </ul>
 </div>
 </div>
@@ -207,8 +220,9 @@ img.zoomable{cursor:zoom-in}
 <p><b>2026.12.17 (0) is live since 21 December 3:31 am</b>: the winter customers in chapter 1, candy effect 5, the six changes listed in MVP and the second icon. Test builds show test ads and skip the between-days ad, so the new ad log shows "test build" there.</p>
 <p>Before it, 2026.12.09 (build 1), live 10 to 21 December: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
-<p><b>Store test (21 December):</b> sent to Apple&rsquo;s review. A the page as now, B the sky icon, C the red strip pictures and video; a third of visitors each. It starts when Apple approves it.</p>
-<p><b>Next in line:</b> your map pick; the seated customers into chapter 3; chapter 3&rsquo;s shop; the game&rsquo;s documents for the new flow.</p>
+<p><b>Store test (21 December):</b> sent to Apple&rsquo;s review. A the page as now, B the sky icon, C the red strip pictures and video; a third of visitors each. It starts when Apple approves it, and runs for a while: an analysis every day with its numbers.</p>
+<p><b>The new version waits.</b> Everything on the branch (recipes by day, the map, the money rule, the star rule, chapter 3) is released only when you say, after the live version and the store test give meaningful results.</p>
+<p><b>Next in line:</b> your room pick for chapter 3, then its small tables, kitchen and sprites; the seated customers; chapter 3&rsquo;s shop; the game&rsquo;s documents for the new flow.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
@@ -220,6 +234,25 @@ img.zoomable{cursor:zoom-in}
 <div class="card">
 <p style="margin-top:0"><b>Do not forget: the milk carton and the milk bottle.</b> <small>29 November, your note. The kitchen artist painted both, they were never used, and you want them in chapter 3.</small></p>
 <figure><img src="kdecor29/milk.jpg" alt="The artist's unused milk carton and milk bottle" style="max-height:220px"><figcaption>Kitchen art, unused so far: milk carton, milk bottle.</figcaption></figure>
+</div>
+<div class="card" id="c3thick">
+<p style="margin-top:0"><b>Chapter 3&rsquo;s room in thick brush strokes: four to pick from.</b> <small>21 December, your note. Painted by Gemini from your two picks below; shown in the real game scene. Drafts; nothing in the game.</small></p>
+<div class="two"><figure style="margin:8px 0"><img src="c3blue1210/5.jpg" alt="The owner's pick for the style: thick brush strokes, plum wall, navy boards" style="max-height:260px"><figcaption>your style: thick brush strokes</figcaption></figure><figure style="margin:8px 0"><img src="c3blue1210/6.jpg" alt="The owner's pick for the window and the wall colour: pale half-moon window, periwinkle wall" style="max-height:260px"><figcaption>your window and wall colour</figcaption></figure></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3thick1221/0.jpg" alt="The room in the test build: plum wall with a triangle print, snowflake rug, pink gingham table" style="max-height:none;width:100%"><figcaption>now, in the test build</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3thick1221/1.jpg" alt="Room 1: plain periwinkle wall, pale half-moon window, wooden floor, dusty pink gingham cloth" style="max-height:none;width:100%"><figcaption>1 plain wall, dusty pink gingham</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3thick1221/2.jpg" alt="Room 2: periwinkle wall over snow blue board panelling, snow blue and white gingham cloth" style="max-height:none;width:100%"><figcaption>2 snow blue boards, snow blue gingham</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3thick1221/3.jpg" alt="Room 3: periwinkle wall with wide tone-on-tone stripes, cream cloth with thin snow blue lines" style="max-height:none;width:100%"><figcaption>3 soft stripes, cream cloth with snow blue lines</figcaption></figure>
+<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3thick1221/4.jpg" alt="Room 4: periwinkle wall over navy board panelling, plain snow blue cloth with a white scalloped edge" style="max-height:none;width:100%"><figcaption>4 navy boards, plain snow blue cloth</figcaption></figure>
+</div>
+<ul>
+<li>All four: no wall pattern, no rug, a plain wooden floor, the pale window, cushions in cream and snow blue only. Shelf, floor, table and cabinet are repainted in the same strokes.</li>
+<li>The layout is the same in all four, so any wall goes with any cloth. Write the mix in the box.</li>
+<li><b>My pick: 4.</b> The plain cloth is the calmest under the cookies, and its navy boards are the closest to your style picture. The pink of 1 holds beside this wall now that it is dustier.</li>
+<li>After your pick: the two small tables and the kitchen in the same strokes, then it goes into the game.</li>
+</ul>
+<figure class="big" style="margin:6px 0"><img src="c3blue1210/palette.jpg" alt="The owner's blue room reference beside sixteen colour swatches taken from it" style="max-height:none;height:auto;width:100%"><figcaption>The colours every room uses. Snow blue, the sixth, is now on the window, the cushions and the cloths of 2, 3 and 4.</figcaption></figure>
+<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3thick.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3thick.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3thick.3"> <span><strong>3</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3thick.4"> <span><strong>4</strong></span></label></li><li class="fb"><span class="fblab">Change or mix:</span><div class="fbrow"><textarea data-fb="cur.c3thick.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.c3thick.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3thick.words"></span></li></ul>
 </div>
 <div class="card" id="c3seat1221">
 <p style="margin-top:0"><b>Sitting and eating sprites, all seven.</b> <small>21 December, your tick. Made from ChatGPT&rsquo;s two drafts; not in the game yet.</small></p>
@@ -350,19 +383,6 @@ img.zoomable{cursor:zoom-in}
 <li><b>Timing:</b> an order of four can need 12 taps where it needs 4 now, roughly 8 to 10 seconds of work. Three levers: more patience per order; the patience stops dropping while that customer&rsquo;s cookie is on the board; small orders on the first days.</li>
 </ul>
 <ul class="checks"><li class="fb"><span class="fblab">Anything else:</span><div class="fbrow"><textarea data-fb="cur.c3cookie.words" rows="2" placeholder="Other ideas, or what to draft next"></textarea><button type="button" data-fbsend="cur.c3cookie.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3cookie.words"></span></li></ul>
-</div>
-<div class="card" id="c3blue10">
-<p style="margin-top:0"><b>Cabin rooms in the blue room's colours.</b> <small>10 December. Sixteen colours taken from your blue room (below); every room uses only these. Styles vary on purpose. 1-5 Gemini, 6 mine (room 7 repainted into these colours). Shown with the real serve table.</small></p>
-<figure class="big" style="margin:6px 0"><img src="c3blue1210/palette.jpg" alt="The owner's blue room reference beside sixteen colour swatches taken from it: wall periwinkle, leaf print, navy, window slate, deep navy, snow blue, snow white, sofa plum, dark plum brown, honey wood, floor brown, mustard, cream, lamp peach, berry red, pine olive" style="max-height:none;height:auto;width:100%"><figcaption>The colours</figcaption></figure>
-<div style="display:flex;flex-wrap:wrap;gap:10px">
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/1.jpg" alt="Room 1: periwinkle board wall, slate-navy arched window, small honey shelf, navy pendant lamp, honey floor" style="max-height:none;width:100%"><figcaption>1 flat gouache, board wall, arched window</figcaption></figure>
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/2.jpg" alt="Room 2: watercolour, leaf-print wallpaper, wide window seat with navy cushions, rope shelves, star lantern, herringbone floor" style="max-height:none;width:100%"><figcaption>2 watercolour, leaf wallpaper, window seat</figcaption></figure>
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/3.jpg" alt="Room 3: storybook, navy log wall, stove with fire, shuttered window, candles and pine garland" style="max-height:none;width:100%"><figcaption>3 storybook, log cabin, stove</figcaption></figure>
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/4.jpg" alt="Room 4: flat poster style, cream wall, scalloped periwinkle arch around a tall window, sun lamp, plum cubby shelf, checkerboard floor" style="max-height:none;width:100%"><figcaption>4 flat poster, scalloped arch, checkerboard</figcaption></figure>
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/5.jpg" alt="Room 5: thick brush strokes, plum wall, navy wainscot, half-moon window, strap shelf with fairy lights, navy floor" style="max-height:none;width:100%"><figcaption>5 thick brush strokes, plum and navy</figcaption></figure>
-<figure class="big" style="margin:0;flex:0 0 250px;max-width:100%"><img src="c3blue1210/6.jpg" alt="Room 6: room 7 repainted: periwinkle wall with a pale triangle print, half-moon window seat, strap shelf with fairy lights, navy floor" style="max-height:none;width:100%"><figcaption>6 mine: room 7 in these colours</figcaption></figure>
-</div>
-<ul class="checks"><li><label><input type="checkbox" data-id="cur.c3blue.1"> <span><strong>1</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.2"> <span><strong>2</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.3"> <span><strong>3</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.4"> <span><strong>4</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.5"> <span><strong>5</strong></span></label></li><li><label><input type="checkbox" data-id="cur.c3blue.6"> <span><strong>6</strong></span></label></li><li class="fb"><span class="fblab">Change or mix:</span><div class="fbrow"><textarea data-fb="cur.c3blue.words" rows="2" placeholder="Write what to change"></textarea><button type="button" data-fbsend="cur.c3blue.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.c3blue.words"></span></li></ul>
 </div>
 <div class="card" id="c3r10">
 <p style="margin-top:0"><b>Room 10's wall, as you described it, in the game.</b> <small>9 December. Painted by Gemini: room 10's board wall in the dark blue of your blue picture, no door, the half-moon window of room 7 in its place, the roof in room 7's dark red and only a narrow band, the shelf kept. Real game captures, pink cloth.</small></p>
@@ -495,13 +515,15 @@ draw();
 <li>Money: tips of $1 to $5 by flowers, a day&rsquo;s pay of $100, $150 or $200 by stars, shop prices a third.</li>
 <li>Chapter 3: ten saved days on its own map page, cookie shapes by day. Test builds only.</li>
 </ol>
+<p><b>On the branch, in no build:</b> ChatGPT&rsquo;s map with the chapters close together; a day with no star does not open the next day.</p>
+<p><b>Release:</b> not before you say.</p>
 
 <h2 id="backlog"><span class="n">6</span>Backlog</h2>
 <p class="sub">Nothing here; ideas are kept in the project's to-do list.</p>
 
 <h2 id="analysis"><span class="n">7</span>Analysis</h2>
-<p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every Monday and Thursday.</p>
-<p class="sub">Seen. Replay ads stay as they are (your tick). Next analysis: Thursday 24 December.</p>
+<p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every day about noon while the store test runs.</p>
+<p class="sub">Seen. Replay ads stay as they are (your tick). Next analysis: Tuesday 22 December, with the store test&rsquo;s numbers once it runs and the count of days that end with no star.</p>
 
 <h2 id="marketing"><span class="n">8</span>Marketing</h2>
 <div class="card" id="mkicon">

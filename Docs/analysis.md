@@ -76,6 +76,13 @@ The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) an
 
 ## The schedule
 
+**Since 21 December 2026: every day about noon, while the App Store product page test runs** (owner: "we are doing
+the AB test. I want to leave this test on for a while ... do analysis every day once a day"). Cron `7 12 * * *`.
+Each daily analysis carries the test's numbers (`Docs/tools/asc_ppo.py status`, App Store Connect's test page), and
+the days that ended with no star (`dayFinished`, `stars` 0). **The new version on the recipe-flow branch is not
+released until the owner says**, after the live version and the test give meaningful results. When the test ends the
+schedule below returns.
+
 Since 14 December 2026 the analysis is no longer made every day (owner: "in stead of doing analysis everyday, let's
 do it maybe every few days to see a more meaningful result ... do it automatically and report it to me recurringly").
 
