@@ -171,3 +171,7 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   Study in `Docs/progression-study-2026-12-21.md`; my plan in seven steps on the report (card qahard, ticks qa.hard.*).
 - Owner's ticks of 21 December: recipe card good (cur.flow1218.card), replay ads stay as they are (an.1217.keep),
   seated sprites for all seven (cur.seat1220.good; Store/characters/seated_2026-12-21).
+- **Seated and eating sprites** (21 December): 14 sprites (seven people, rest and bite) in
+  `Store/characters/seated_2026-12-21` (`outlined/`, `hands.json` = where the food goes, `seat.json` = seat line and
+  head top, `notes.md` = every painted spot and the known flaws). Not in the game; report card c3seat1221
+  (tick cur.seat1221.use).
