@@ -175,3 +175,9 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   `Store/characters/seated_2026-12-21` (`outlined/`, `hands.json` = where the food goes, `seat.json` = seat line and
   head top, `notes.md` = every painted spot and the known flaws). Not in the game; report card c3seat1221
   (tick cur.seat1221.use).
+- **21 December, afternoon, the owner's three yeses in chat:** test build **2026.12.21 (0)** from this branch
+  (`test_build_batch.sh`, VALID 13:01) with the money rule, the map clouds and chapter 3's ten days; the store test sent
+  to review (`Docs/ios-testing-and-release.md` section 5); map drafts from ChatGPT and Gemini in
+  `Store/map_drafts_2026-12-21` (`layout_ab.png` = my painting as the layout, `style_ref.jpg` = the chapter 1 shop
+  painting; ChatGPT 859 x 1832 keeps the layout and the map's 15:32 shape, Gemini 756 x 1344 added a road and fields),
+  report card qamap, ticks qa.map1221.pick.1|2|3. The harder-days card was ticked Seen with nothing chosen: nothing built.

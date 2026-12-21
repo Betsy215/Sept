@@ -169,3 +169,19 @@ owner's ask of 16 December, `Store/icon_2026-11-29/sky_apples.py`; 1024 x 1024, 
   preview r36), B sky icon only, C red strip screenshots and video only. Icon, screenshots and video all changed with
   2026.11.30 (live 2 December), so the fall from 23 to 14 downloads per 1,000 cannot be pinned on the icon alone.
   The owner's choice (one test after the release, or the pictures test first) is on the report: `qa.test1216.*`.
+
+### The test itself (set up and sent to review 21 December 2026, owner's yes in chat)
+
+Tool: `python3 -I Docs/tools/asc_ppo.py status|create|media|submit|start|stop`. Experiment "Icon and pictures, Dec 2026":
+A = the page as it is, B = sky icon (`AppIconSky`), C = red strip pictures (`Store/screenshots/final_r33`) and video
+(`FoodTruckCafe_preview_r31.mp4`); 66 % of visitors see B or C, split evenly. Sent to App Review 21 December 12:59 PST.
+
+What the API taught (none of it is in Apple's help):
+- `trafficProportion` may not exceed 66 with two treatments ("Control cannot receive less traffic than treatment").
+- Every treatment needs the same locales ("Treatments have different locales!"), so B has an en-US entry too.
+- A new treatment localization starts as a COPY of the live page's screenshots and previews (its own records: deleting
+  them does not touch the live page). `media` deletes the copies whose checksum differs and uploads the wanted files.
+  The live page has two preview slots (IPHONE_67, IPHONE_DUO); C replaces both.
+- Review is needed even for the icon-only treatment once another treatment has new pictures (`reviewRequired: true`).
+- After approval: `asc_ppo.py start` (owner's yes of 21 December covers it). Results: App Analytics, with the Monday
+  and Thursday analysis. Up to 90 days; a winning icon needs a release that ships it as the default.
