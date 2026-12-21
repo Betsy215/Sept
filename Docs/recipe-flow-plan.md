@@ -151,3 +151,15 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   save (paid 30/10/60 became 150/100/200, coins kept). Pictures without a Game view: canvases put on the camera for one
   render (job-tmp `rtshot.cs`; recipe kept as `Docs/tools/recipes/rtshot.cs`).
 
+
+## Log, 21 December 2026
+
+- **Game map, clouds** (owner: "i want the map to include something more when zoom out, but those areas are covered
+  with cloud, meaning not showing yet"): a ring of far land around the country (`MapScreen.WorldRing`, 400 x 560
+  painting pixels a side; `Resources/Map/world_far`, `world_edge`, `cloud_1..4`, painted by `Docs/tools/worldmap_far.py`),
+  clouds outside the country and just over its border (`BuildClouds`, fixed seed, two drifting layers), pinching out
+  reaches the whole larger map. Checked in play with pictures.
+- **Chapter 3 as a day of the game**, first stage: see `Docs/chapter3-prototype.md`, last section. Checked in play:
+  day start, settings, pause card, kitchen (oven bake to the trays, big bottles), tips into the wallet, day-end card,
+  Restart, Home, Next, and a regular day afterwards.
+- In no build (owner: "go ahead and fix but dont;t push new build yet").

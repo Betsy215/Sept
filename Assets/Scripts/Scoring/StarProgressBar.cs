@@ -80,7 +80,7 @@ public class StarProgressBar : MonoBehaviour
     public void Initialize(LevelData levelData)
     {
         currentLevelData = levelData;
-        dayClosed = false;
+        dayClosed = false; forced = -1;
         InitializeStars();
 
         // Stars whose threshold is 0 (or that a level starts with already met) are shown filled
@@ -114,6 +114,10 @@ public class StarProgressBar : MonoBehaviour
         dayClosed = true;
         RefreshStars();
     }
+
+    /// The day's stars as counted elsewhere (a chapter 3 day counts its own customers; 21 December 2026).
+    public void Force(int stars) { forced = Mathf.Clamp(stars, 0, 3); dayClosed = true; RefreshStars(); }
+    private int forced = -1;
 
     /// A customer's order has closed (served or lost): the stars may have changed though the money has not.
     public void RefreshStars()
@@ -149,6 +153,7 @@ public class StarProgressBar : MonoBehaviour
             else if (!dayClosed) toCome = orderSystem.OpenOrders;
             earned = StarRule.StarsSoFar(orderSystem.CustomersServed, orderSystem.CustomersLost, toCome);
         }
+        if (forced >= 0) earned = forced;
         bool[] newStarStates = { earned >= 1, earned >= 2, earned >= 3 };
         
         for (int i = 0; i < 3; i++)

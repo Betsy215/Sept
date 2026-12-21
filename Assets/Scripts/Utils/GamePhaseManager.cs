@@ -403,6 +403,14 @@ public class GamePhaseManager : MonoBehaviour
         DebugLog("Initial done button state updated");
     }
 
+    /// A day without the truck's table (chapter 3, 21 December 2026): straight to play, nothing to arrange, none of
+    /// the table's systems started.
+    public void PlayWithoutTable()
+    {
+        currentPhase = GamePhase.PLAYING;
+        if (arrangmentUI != null) arrangmentUI.gameObject.SetActive(false);
+    }
+
     public void StartPlayPhase()
     {
         currentPhase = GamePhase.PLAYING;

@@ -67,6 +67,7 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
         KitchenBlender.Apply();          // the blender as its own object, every chapter (17 October)
         KitchenWaffleMachine.Apply();    // chapter 2: the waffle machine that refills the cone holder (22 October)
         KitchenArrange.Apply();          // the movable pieces at their places (16 November 2026); after the blender exists
+        Chapter3Kitchen.Apply();         // a chapter 3 day: the big milk bottle and the cocoa pot (21 December 2026)
         KitchenGlow.Apply();             // the default glow on what can be tapped (18 November 2026)
 
         cooldownKey = "Oven:" + (transform.parent != null ? transform.parent.name + "/" : "") + gameObject.name;
@@ -215,6 +216,7 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
             case "Bread": { var f = FindObjectOfType<Bread>(); if (f != null) f.RefillToFull(); break; }
             case "Choux": { var f = FindObjectOfType<Choux>(); if (f != null) f.RefillToFull(); break; }
             case "Cake": { var f = FindObjectOfType<Cake>(); if (f != null) f.RefillToFull(); break; }
+            case "Cookies" when Chapter3Proto.DayOn: { if (Chapter3Proto.Instance != null) Chapter3Proto.Instance.OvenBatch(); break; }   // chapter 3: a batch onto the table's trays
             case "Cookies": { var f = FindObjectOfType<Cookies>(); if (f != null) f.AddBake(); break; }   // three per bake, six at most (owner, 25 October)
             default: DebugLog("no food to refill"); return;
         }

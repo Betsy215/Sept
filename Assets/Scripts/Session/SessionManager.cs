@@ -558,7 +558,8 @@ public class SessionManager : MonoBehaviour
     public bool IsFoodItemEnabled(string foodType) => true;
 
     /// The one rule: a food is in play (table, kitchen, orders) when it is bought and switched on.
-    public bool IsFoodItemActive(string foodType) => IsFoodItemPurchased(foodType) && IsFoodItemEnabled(foodType) && IsFoodInSeason(foodType);
+    public bool IsFoodItemActive(string foodType) => Chapter3Proto.DayOn && !string.IsNullOrEmpty(foodType) ? foodType == "Cookies"   // a chapter 3 day: the cookies are the menu (the kitchen shows nothing of the truck's foods, the ovens bake cookies)
+        : IsFoodItemPurchased(foodType) && IsFoodItemEnabled(foodType) && IsFoodInSeason(foodType);
 
     /// Foods switched on at this station now (bought ones only).
     public int EnabledCountAtStation(string station)

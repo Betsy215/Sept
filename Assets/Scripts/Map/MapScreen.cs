@@ -520,7 +520,11 @@ public class MapScreen : MonoBehaviour
             yield return new WaitForSecondsRealtime(0.15f);
         }
         truckDriving = false; worldTruckAt = 3;
-        Chapter3Proto.Open();
+        // a chapter 3 day in the game scene, with the game's own buttons, hen, kitchen and day-end card (21 December 2026;
+        // it was the test screen over this map)
+        if (leaving) yield break; leaving = true;
+        if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
+        Chapter3Proto.DayPending = true; SceneTransitionManager.Instance.TransitionToScene("GameSceneOne");
     }
 
     private System.Collections.IEnumerator DriveToPlace(int chapter)

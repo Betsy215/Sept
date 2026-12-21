@@ -92,16 +92,74 @@ public class Chapter3Proto : MonoBehaviour
         go.AddComponent<Chapter3Proto>();
     }
     public void Close() { Instance = null; Destroy(gameObject); }
-    private void OnDestroy() { if (Instance == this) Instance = null; }
+    private void OnDestroy() { if (Instance == this) { Instance = null; DayOn = false; } }
+
+    // ---- as a day of the game (owner, 21 December 2026: "the current game play overall looks good, i want you to start
+    // building this for real, so chapter 3 should have everything our regular chapter has, pause button, setting button,
+    // and for the chichen, put it on the shelf on the wall" and "do same for kitchen, make things align with our regular
+    // game play"). The game map sets DayPending and loads GameSceneOne; LevelManager.Chapter3Start hides the truck's
+    // table and customers and calls OpenInGame: this screen is then a canvas under the scene's own (settings, pause,
+    // the pull handle to the kitchen), the hen stands on the room's wall shelf, the tips go through ScoreManager into
+    // the wallet, the kitchen is the game's KitchenScene (its ovens bake the cookies, the big milk and cocoa stand in it:
+    // Chapter3Kitchen), and the day ends on the game's day-end card (LevelManager.Chapter3DayDone). It is not one of the
+    // saved days yet: no day is marked done, the day's pay is paid each time.
+    /// Set by the game map: the next GameSceneOne is a chapter 3 day.
+    public static bool DayPending;
+    /// A chapter 3 day is running in the game scene (the only food "on the menu" is then the cookies: SessionManager.IsFoodItemActive).
+    public static bool DayOn;
+    private static LevelManager openFor; private LevelManager level;
+    private bool Real => level != null;
+    /// Tips (no waiting bars in this chapter): $ 1 to $ 5 by how fast the counter order was served, against this many
+    /// seconds (and more per further cookie); the drink at the seat: $ 2 within SeatTipFast seconds, else $ 1.
+    public static float TipSeconds = 45f, TipSecondsPerExtra = 25f, SeatTipFast = 10f;
+    /// Until the chapter has its days, the shapes open with the test days played on this device: 2, 3, then 4.
+    private static int ShapesToday => Mathf.Clamp(2 + PlayerPrefs.GetInt("c3TestDays", 0), 2, 4);
+    private const float ShelfX = 0.37f, ShelfTop = 0.1355f;   // the wall shelf in the room picture: where the hen stands, shares from the left and the top
+
+    public static void OpenInGame(LevelManager lm)
+    {
+        if (Instance != null || lm == null) return;
+        var go = new GameObject("Chapter3Day", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var src = GameObject.Find("Canvas"); var srcCanvas = src != null ? src.GetComponent<Canvas>() : null;
+        var canvas = go.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        canvas.worldCamera = srcCanvas != null && srcCanvas.worldCamera != null ? srcCanvas.worldCamera : Camera.main;
+        canvas.planeDistance = srcCanvas != null ? srcCanvas.planeDistance : 10f;
+        canvas.sortingLayerName = "Default"; canvas.sortingOrder = -5;                    // under the scene's canvas (its buttons) and every sprite
+        var scaler = go.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1080f, 1920f); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        openFor = lm; go.AddComponent<Chapter3Proto>();
+    }
+
+    private IEnumerator BeginInGame()
+    {
+        yield return null;                                                               // the canvas has its size from the second frame
+        BeginDay(ShapesToday);
+        // the truck table's last pieces, made by the table's own code before the day starts: the coffee station's board, the cloth's front edge
+        foreach (var n in new[] { "FixedStation", "ClothFront" }) { var o = GameObject.Find(n); if (o != null) o.SetActive(false); }
+        // the hen (the wallet) on the wall shelf
+        var hen = GameObject.Find("MoneyFlipClock");
+        if (hen != null)
+        {
+            SpriteRenderer body = null; foreach (var r in hen.GetComponentsInChildren<SpriteRenderer>()) if (r.name == "Hen") body = r;
+            var at = root.TransformPoint(new Vector3((ShelfX - 0.5f) * root.rect.width, (0.5f - ShelfTop) * root.rect.height, 0f));
+            if (body != null) hen.transform.position += new Vector3(at.x - body.bounds.center.x, at.y - (body.bounds.min.y + body.bounds.size.y * HenFoot), 0f);
+        }
+        DayBoard.Show(false);                                                            // "We're open!", as on every day
+    }
+    public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
+
+    /// One batch from a kitchen oven (OvenKitchenBase, when the Cookies bake ends on a chapter 3 day).
+    public void OvenBatch() { if (!running) return; Deliver(); Sfx("Chapter3/sfx/oven_done", "IceCream/waffle_ding"); }
 
     private void Awake()
     {
         Instance = this; root = (RectTransform)transform; Time.timeScale = 1f;
         font = Resources.Load<TMP_FontAsset>("Fonts & Materials/beachday SDF");
-        StartCard();
+        level = openFor; openFor = null;
+        if (Real) { DayOn = true; StartCoroutine(BeginInGame()); } else StartCard();
     }
 
-    private void Clear() { StopAllCoroutines(); for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
+    private void Clear() { StopAllCoroutines(); kitchen = null; kitchenNote = null; moneyTxt = guestsTxt = null; for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
 
     private void StartCard()
     {
@@ -160,7 +218,7 @@ public class Chapter3Proto : MonoBehaviour
         // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
         var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 150f), new Vector2(500f, 314f)); boardRt = bd.rectTransform;
-        var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(-425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true));
+        if (!Real) { var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(-425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true)); }   // in the game: its own pull handle and the swipe
         // the cabinet under the table: the three bags in the left opening; sprinkles, milk and cocoa in the right one
         var shelfBase = yBottom + hh * ShelfBase;
         for (var b = 0; b < 3; b++) MakeTool(b, P(BagNames[b]), new Vector2(-438f + b * 108f, shelfBase + 113f), new Vector2(104f, 226f));
@@ -175,7 +233,8 @@ public class Chapter3Proto : MonoBehaviour
         bubbleLayer = Layer("Bubbles", cafe);
         fxLayer = Layer("Working", cafe);   // the icing bag or the jar at work over a cookie
 
-        // top line: money, customers, quit
+        // top line: money, customers, quit (the test screen only; in the game the hen, the pause and the settings buttons)
+        if (Real) { Deliver(); Hud(); running = true; return; }
         moneyTxt = Txt("Money", cafe, "$ 0", 60f, Color.white, Vector2.zero, new Vector2(320f, 80f)); Outline(moneyTxt); Corner(moneyTxt.rectTransform, new Vector2(0f, 1f), new Vector2(200f, -150f)); moneyTxt.alignment = TextAlignmentOptions.Left;
         guestsTxt = Txt("Guests", cafe, "", 50f, Color.white, Vector2.zero, new Vector2(400f, 80f)); Outline(guestsTxt); Corner(guestsTxt.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f));
         var quit = Img("Quit", cafe, Resources.Load<Sprite>("UI/cross"), Vector2.zero, new Vector2(96f, 96f)); Tap(quit, StartCard); Corner(quit.rectTransform, new Vector2(1f, 1f), new Vector2(-100f, -150f));
@@ -420,7 +479,8 @@ public class Chapter3Proto : MonoBehaviour
     }
     public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = DrinkServes; else cocoa = DrinkServes; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
     private void DrawDrinks() { milkImg.sprite = P("milk_" + Mathf.Clamp(milk, 0, 4)); cocoaImg.sprite = P("cocoa_" + Mathf.Clamp(cocoa, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString(); }
-    public void TapOven(int o) { if (!running || oven[o] > 0f) return; oven[o] = BakeSeconds; ovenImg[o].sprite = P("oven" + o + "_on"); Sfx("UI/button_crunch_go"); }
+    private IEnumerator TestBake() { yield return new WaitForSeconds(3f); OvenBatch(); }   // test scripts in the game scene: a bake without opening the kitchen
+    public void TapOven(int o) { if (Real) { if (running) StartCoroutine(TestBake()); return; } if (!running || oven[o] > 0f) return; oven[o] = BakeSeconds; ovenImg[o].sprite = P("oven" + o + "_on"); Sfx("UI/button_crunch_go"); }
 
     // ---- customers ----
     private void Spawn()
@@ -511,7 +571,15 @@ public class Chapter3Proto : MonoBehaviour
         if (g.order.Exists(i => !i.served)) return;
         // the whole order: paid, with a tip for the patience left
         var bill = 0f; foreach (var i in g.order) bill += i.kind == 0 ? CookiePrice : DrinkPrice;
-        money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax))); Hud();
+        if (Real)
+        {
+            // the game's money rule (20 December 2026): the food pays nothing, the customer leaves a tip; here by speed
+            var took = clock - g.since; var sc = level.scoreManager;
+            if (sc != null && g.visit == 0) { var full = TipSeconds + TipSecondsPerExtra * (g.order.Count - 1); sc.AwardOrderCompletionBonus(Mathf.Max(0f, full - took), full, 0f, 1f); }
+            else if (sc != null) sc.AwardOrderCompletionBonus(took <= SeatTipFast ? 3f : 0f, 10f, 0f, 1f);
+        }
+        else money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax)));
+        Hud();
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = Face(g.who, true);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayOrderComplete();   // the game's own "paid" sound
         if (g.visit == 0) servedAtCounter++;
@@ -551,6 +619,7 @@ public class Chapter3Proto : MonoBehaviour
         running = false;
         if (NoPatience) wholeServed = servedAtCounter;
         var stars = wholeServed >= GuestsPerDay ? 3 : wholeServed >= Mathf.RoundToInt(GuestsPerDay * 0.8f) ? 2 : wholeServed * 2 > GuestsPerDay ? 1 : 0;
+        if (Real) { PlayerPrefs.SetInt("c3TestDays", PlayerPrefs.GetInt("c3TestDays", 0) + 1); level.Chapter3DayDone(stars); return; }   // the game's own day-end card
         var dim = Full("Dim", root, null); dim.color = new Color(0f, 0f, 0f, 0.6f); dim.raycastTarget = true;
         var paper = Img("Paper", dim.rectTransform, Resources.Load<Sprite>("Map/day_paper"), new Vector2(0f, 40f), new Vector2(800f, 860f)); paper.preserveAspect = false;
         var ink = new Color(0.36f, 0.20f, 0.09f);

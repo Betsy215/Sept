@@ -101,3 +101,38 @@ The owner's notes of the afternoon, each built and played by the robot recipe (`
   people will only order drinks when they sit down"): no serve plate (`UsePlate` = false): a tap on a finished cookie
   sends it to the customer who wants it; counter orders are 1 or 2 cookies, a seated guest orders one drink.
 
+
+## As a day of the game (21 December 2026, on the branch, in no build)
+
+Owner, 21 December: "the current game play overall looks good, i want you to start building this for real, so chapter 3
+should have everything our regular chapter has, pause button, setting button, and for the chichen, put it on the shelf
+on the wall" and "do same for kitchen, make things align with our regular game play".
+
+First stage: the same play, inside `GameSceneOne`.
+
+- **Entry:** the game map's chapter 3 place (test builds: `MapScreen.TestOpen`) sets `Chapter3Proto.DayPending` and
+  loads `GameSceneOne`. `LevelManager.Start` sees it and runs `Chapter3Start` instead of a regular day: the truck's
+  foods, table, pots, customers and orders are switched off, the scene canvas's `bg` is hidden, the phase goes straight
+  to play (`GamePhaseManager.PlayWithoutTable`), then `Chapter3Proto.OpenInGame`.
+- **Screen:** `Chapter3Proto` on its own canvas (camera space, sorting order -5) under the scene's canvas, so the
+  settings button, the pause button and its card (Home, Restart, close), the pull handle and the swipe to the kitchen
+  are the game's own. Two table pieces made by the table's own code (`FixedStation`, `ClothFront`) are hidden one frame
+  later (`BeginInGame`). `Chapter3Proto.DayOn` is true for as long as the day runs.
+- **Hen:** `MoneyFlipClock` (the wallet) is moved onto the room's wall shelf (`ShelfX`, `ShelfTop`, `HenFoot`).
+- **Money:** the game's rule. A served counter order tips $ 1 to $ 5 by speed (`TipSeconds` 45 s, +`TipSecondsPerExtra`
+  25 s per further cookie, through `ScoreManager.AwardOrderCompletionBonus` and `Pay.Tip`); the drink at the seat $ 2
+  within `SeatTipFast` (10 s), else $ 1. Tips go into the wallet as they are earned. Provisional numbers.
+- **Kitchen:** the game's `KitchenScene`. On a chapter 3 day `SessionManager.IsFoodItemActive` says yes only for
+  "Cookies", so the truck's foods are not shown and a tap on an owned oven bakes cookies at once (3 s, the game's time);
+  the bake's end calls `Chapter3Proto.OvenBatch` (`OvenKitchenBase.OnRefill`). `Chapter3Kitchen.Apply` (run with the
+  other kitchen builders) adds the big milk carton and the cocoa pot; a tap refills the table's bottle or jug.
+  The kitchen window still shows the saved chapter's view (no winter view painted yet).
+- **Day end:** `LevelManager.Chapter3DayDone(stars)`: the stars are forced on the star bar (`StarProgressBar.Force`),
+  the day's pay (`Pay.DayPay`) goes into the wallet, the game's day-end card shows "DAY DONE!", Day's pay and Tips.
+  Next and the pause card's Home lead to the game map; Restart replays the chapter 3 day and takes the day's money back.
+- **Not yet:** it is not one of the saved days. No day is marked done, the day's pay is paid every time, the shapes
+  open by the number of test days played on the device (`PlayerPrefs` `c3TestDays`: 2, 3, then 4), no shop items, no
+  lessons, no evening light, no candies. The old test screen (start card, own kitchen panel) still opens from the main
+  menu's test button.
+- **Test without hands:** job tmp `c3go.cs` (state, pause, swipe, clock, oven, bottles, settings), `c3btn.cs`
+  (Restart, Home, Next), `c3.cs ACTION=2` (the robot's taps; in the game scene `TapOven` bakes without the kitchen).
