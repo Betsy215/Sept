@@ -276,6 +276,57 @@ public class MapScreen : MonoBehaviour
     public static bool OpenAllInEditor;
     private static bool TestOpen => OpenAllInEditor || (!Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild()));
     private static readonly Sprite[] worldLand = new Sprite[2];
+    /// Around the country lies land that is "not showing yet" (owner, 21 December 2026: "i want the map to include
+    /// something more when zoom out, but those areas are covered with cloud, meaning not showing yet"): a ring this wide
+    /// on each side, in the painting's pixels, a hazy far land under it (Map/world_far) and clouds over it
+    /// (Map/cloud_1..4, both from Docs/tools/worldmap_far.py). The country stays in the middle, so M() is unchanged;
+    /// pinching out now goes as far as the whole larger map.
+    private static readonly Vector2 WorldRing = new Vector2(400f, 560f);
+    private static Vector2 WorldAll => WorldSize + 2f * WorldRing;
+    private static Sprite worldFar, worldEdge; private static readonly Sprite[] worldClouds = new Sprite[4];
+    private static Sprite MapSprite(string name) { var tex = Resources.Load<Texture2D>("Map/" + name); return tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : null; }
+    /// The clouds over the ring: one in every cell of a loose grid that lies outside the country (each reaches a
+    /// different way in over its border, so the border is not a straight line), and small ones on the border itself,
+    /// never near a chapter's place. Always the same clouds (a fixed seed). Two layers drift slowly against each other.
+    private void BuildClouds()
+    {
+        for (var i = 0; i < worldClouds.Length; i++) if (worldClouds[i] == null) worldClouds[i] = MapSprite("cloud_" + (i + 1));
+        if (worldClouds[0] == null) return;
+        var rng = new System.Random(7); System.Func<float, float, float> R = (a, b) => a + (float)rng.NextDouble() * (b - a);
+        var layers = new RectTransform[2];
+        for (var k = 0; k < 2; k++)
+        {
+            layers[k] = new GameObject("Clouds" + k, typeof(RectTransform)).GetComponent<RectTransform>(); layers[k].SetParent(worldContent, false); Place(layers[k], Vector2.zero, Vector2.zero);
+            var d = layers[k].gameObject.AddComponent<MapCloudDrift>(); d.amount = k == 0 ? 18f : -12f; d.seconds = k == 0 ? 13f : 19f;
+        }
+        var n = 0;
+        System.Action<Vector2, float, Sprite> cloud = (at, size, sp) =>
+        {
+            var img = NewImage("Cloud", layers[n++ % 2], sp); img.raycastTarget = false; img.preserveAspect = false;
+            Place(img.rectTransform, M(at), new Vector2(sp.rect.width, sp.rect.height) * size * WorldZoom);
+            if (rng.Next(2) == 0) img.rectTransform.localScale = new Vector3(-1f, 1f, 1f);
+        };
+        const float cw = 340f, ch = 240f;
+        for (var y = -WorldRing.y - ch * 0.5f; y < WorldSize.y + WorldRing.y + ch * 0.5f; y += ch)
+            for (var x = -WorldRing.x - cw * 0.5f; x < WorldSize.x + WorldRing.x + cw * 0.5f; x += cw)
+            {
+                var at = new Vector2(x + cw * 0.5f + R(-70f, 70f), y + ch * 0.5f + R(-45f, 45f)); var sp = worldClouds[rng.Next(worldClouds.Length)] ?? worldClouds[0];
+                var size = R(0.8f, 1.15f); var reach = R(40f, 140f);                               // how far its white may lie over the country
+                var dx = Mathf.Max(-at.x, at.x - WorldSize.x); var dy = Mathf.Max(-at.y, at.y - WorldSize.y);          // beyond the border (inside: below zero)
+                var ix = sp.rect.width * size * 0.42f - dx; var iy = sp.rect.height * size * 0.36f - dy;                 // how far its white lies over the country
+                if ((dx <= 0f && dy <= 0f) || (dy <= 0f ? ix : dx <= 0f ? iy : Mathf.Min(ix, iy)) > reach) continue;     // inside the country, or too far in over its border
+                cloud(at, size, sp);
+            }
+        for (var i = 0; i < 56; i++)
+        {
+            var side = rng.Next(4); var along = (float)rng.NextDouble(); var inside = R(-70f, 60f);
+            var at = side == 0 ? new Vector2(inside, along * WorldSize.y) : side == 1 ? new Vector2(WorldSize.x - inside, along * WorldSize.y)
+                   : side == 2 ? new Vector2(along * WorldSize.x, inside) : new Vector2(along * WorldSize.x, WorldSize.y - inside);
+            var size = R(0.38f, 0.62f); var near = false;
+            foreach (var a in WorldAreas) if ((a - at).magnitude < 520f) near = true;
+            if (!near) cloud(at, size, worldClouds[rng.Next(worldClouds.Length)] ?? worldClouds[0]);
+        }
+    }
     private static readonly string[] WorldNames = { "CHAPTER 1", "CHAPTER 2", "CHAPTER 3" };
     /// A point of the painting as a position on the country (centre anchored).
     private static Vector2 M(Vector2 map) => new Vector2(map.x - WorldSize.x * 0.5f, WorldSize.y * 0.5f - map.y) * WorldZoom;
@@ -352,12 +403,15 @@ public class MapScreen : MonoBehaviour
         var sc = Mathf.Min(px.x / 1080f, px.y / 1920f); worldView = px / sc;
         var scrollGo = new GameObject("World", typeof(RectTransform), typeof(ScrollRect)); var scrollRt = scrollGo.GetComponent<RectTransform>(); scrollRt.SetParent(canvasRect, false); Stretch(scrollRt);
         worldContent = new GameObject("Country", typeof(RectTransform)).GetComponent<RectTransform>(); worldContent.SetParent(scrollRt, false);
-        Place(worldContent, Vector2.zero, WorldSize * WorldZoom);
+        Place(worldContent, Vector2.zero, WorldAll * WorldZoom);                                  // the country and the ring of far land around it
         worldScroll = scrollGo.GetComponent<ScrollRect>(); worldScroll.content = worldContent; worldScroll.viewport = scrollRt; worldScroll.horizontal = worldScroll.vertical = true;
         worldScroll.movementType = ScrollRect.MovementType.Clamped; worldScroll.inertia = true; worldScroll.decelerationRate = 0.08f; worldScroll.scrollSensitivity = 0f;
         // two fingers zoom it in and out (owner, 20 December 2026: "make sure the map has its zoom in zoom out function
         // and that's achievable by pinching the screen"); never smaller than the screen
-        var least = Mathf.Max(worldView.x / (WorldSize.x * WorldZoom), worldView.y / (WorldSize.y * WorldZoom));
+        var least = Mathf.Max(worldView.x / (WorldAll.x * WorldZoom), worldView.y / (WorldAll.y * WorldZoom));
+        if (worldFar == null) worldFar = MapSprite("world_far");
+        var far = NewImage("Far", worldContent, worldFar); far.preserveAspect = false; far.raycastTarget = true; if (worldFar == null) far.color = new Color(0.86f, 0.91f, 0.93f);
+        Place(far.rectTransform, Vector2.zero, WorldAll * WorldZoom);
         worldZoomNow = Mathf.Clamp(worldZoomNow, least, MapPinch.Most); worldContent.localScale = Vector3.one * worldZoomNow;
         scrollGo.AddComponent<MapPinch>().Set(worldScroll, worldContent, scrollRt, worldView, least, z => worldZoomNow = z);
         for (var i = 0; i < 2; i++)
@@ -366,6 +420,9 @@ public class MapScreen : MonoBehaviour
             var land = NewImage("Land" + i, worldContent, worldLand[i]); land.preserveAspect = false; if (worldLand[i] == null) land.color = new Color(0.62f, 0.80f, 0.47f);
             Place(land.rectTransform, new Vector2(0f, (i == 0 ? 0.25f : -0.25f) * WorldSize.y * WorldZoom), new Vector2(WorldSize.x * WorldZoom, WorldSize.y * WorldZoom * 0.5f + 1f));
         }
+        if (worldEdge == null) worldEdge = MapSprite("world_edge"); var edge = worldEdge;                                                        // the far land's haze carried over the country's own edge
+        if (edge != null) { var e = NewImage("Edge", worldContent, edge); e.raycastTarget = false; e.preserveAspect = false; Place(e.rectTransform, Vector2.zero, WorldSize * WorldZoom); }
+        BuildClouds();
         var sm = SessionManager.Instance; var ink = new Color(0.36f, 0.20f, 0.09f);
         var places = Mathf.Min(WorldStops.Length, Mathf.Max(Chapter.Count, 2) + 1);   // every chapter that is on, and the one after it as "coming soon"
         var nowChapter = Mathf.Clamp(sm != null ? Chapter.Of(sm.GetCurrentLevelIndex()) : 1, 1, Mathf.Max(1, SessionManager.ChaptersOpen));
@@ -1202,6 +1259,15 @@ public class MapPlacePulse : MonoBehaviour
 {
     private float t;
     private void Update() { t += Time.unscaledDeltaTime; transform.localScale = Vector3.one * (1f + 0.035f * Mathf.Sin(t * 3f)); }
+}
+
+/// A layer of the game map's clouds, sliding a little to and fro (the clock runs while the game is paused too).
+public class MapCloudDrift : MonoBehaviour
+{
+    public float amount = 16f, seconds = 13f;
+    private RectTransform rt; private Vector2 home;
+    private void Awake() { rt = (RectTransform)transform; home = rt.anchoredPosition; }
+    private void Update() { rt.anchoredPosition = home + new Vector2(Mathf.Sin(Time.unscaledTime * 2f * Mathf.PI / Mathf.Max(1f, seconds)) * amount, 0f); }
 }
 
 /// Two fingers on the game map zoom the country in and out around the point between them; in the editor the mouse
