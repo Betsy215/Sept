@@ -361,7 +361,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         fxLayer = Layer("Working", cafe);   // the icing bag or the jar at work over a cookie
 
         // top line: money, customers, quit (the test screen only; in the game the hen, the pause and the settings buttons)
-        if (Real) { Deliver(); Hud(); running = true; return; }
+        if (Real) { PullHandle.PlaceTableHandle(hh * (0.5f - 0.35f)); Deliver(); Hud(); running = true; return; }   // the kitchen handle on the wall beside the window, off the left eating table (22 Dec 2026)
         moneyTxt = Txt("Money", cafe, "$ 0", 60f, Color.white, Vector2.zero, new Vector2(320f, 80f)); Outline(moneyTxt); Corner(moneyTxt.rectTransform, new Vector2(0f, 1f), new Vector2(200f, -150f)); moneyTxt.alignment = TextAlignmentOptions.Left;
         guestsTxt = Txt("Guests", cafe, "", 50f, Color.white, Vector2.zero, new Vector2(400f, 80f)); Outline(guestsTxt); Corner(guestsTxt.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f));
         var quit = Img("Quit", cafe, Resources.Load<Sprite>("UI/cross"), Vector2.zero, new Vector2(96f, 96f)); Tap(quit, StartCard); Corner(quit.rectTransform, new Vector2(1f, 1f), new Vector2(-100f, -150f));

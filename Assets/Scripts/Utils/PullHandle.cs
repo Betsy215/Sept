@@ -109,6 +109,18 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
         return h;
     }
 
+    /// Chapter 3 (22 December 2026): the table side's handle rests on the wall beside the window, clear of the eating
+    /// table that now stands at the left edge; for this scene only (the player's kept height stays for chapters 1 and 2).
+    public static void PlaceTableHandle(float anchoredY)
+    {
+        foreach (var h in FindObjectsOfType<PullHandle>())
+        {
+            if (h == null || h.inKitchen || h.rt == null) continue;
+            h.savedWorldY = float.NaN; h.checkedAtStart = true; h.hasRest = false;
+            h.rt.anchoredPosition = new Vector2(h.rt.anchoredPosition.x, anchoredY * h.unit); h.Follow();
+        }
+    }
+
     private void LateUpdate()
     {
         // the player's own height, re-applied every frame: the canvas is not scaled yet when the handle is made
