@@ -26,7 +26,7 @@ public class IceCreamStation : MonoBehaviour
     public const int BaseFlavours = 2;                              // the station opens with two flavours; the shop's "Two more flavours" upgrade opens all four (owner, 22 October 2026)
     /// How many flavours are open today: two until the shop's ice cream upgrade (IceCream level 2), then four
     public static int ActiveFlavours =>
-        SessionManager.Instance != null && SessionManager.Instance.GetFoodUpgradeLevel("IceCream") >= 2 ? Flavours : BaseFlavours;
+        SessionManager.Instance != null && (SessionManager.Instance.GetFoodUpgradeLevel("IceCream") >= 2 || SessionManager.Instance.UpgradeComesToday("IceCreamUpgrade")) ? Flavours : BaseFlavours;
     public static bool IsOpen(int flavour) => flavour >= 0 && flavour < ActiveFlavours;
     public static int Dishes => ActiveFlavours >= Flavours ? DishesFull : DishesBase;
     /// The scoops in a variant (the waffle letter is not a scoop)

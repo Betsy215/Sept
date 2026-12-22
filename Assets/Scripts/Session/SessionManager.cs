@@ -452,6 +452,14 @@ public class SessionManager : MonoBehaviour
     {
         (2, 8, "IceCreamUpgrade", "IceCream", 2),   // day 8 of ten main days since 21 December 2026, as the cake is chapter 1's
     };
+    /// True when today's day brings this upgrade (it is given at the day's start, after the table's things are built,
+    /// so they ask this as well: the big ice cream station has its four wells on the day itself, 21 December 2026)
+    public bool UpgradeComesToday(string card)
+    {
+        var at = GetCurrentLevelIndex();
+        foreach (var u in UpgradeDays) if (u.card == card && Chapter.Of(at) == u.chapter && Chapter.DayInChapter(at) >= u.day) return true;
+        return false;
+    }
     private bool UpgradeHeld(string card)
     {
         foreach (var u in UpgradeDays) if (u.card == card) return GetFoodUpgradeLevel(u.food) >= u.level;
