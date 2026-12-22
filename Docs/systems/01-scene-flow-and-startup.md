@@ -1,6 +1,7 @@
 # 01 Scene flow and startup
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`.
+Last verified against the code: 26 November 2026; scene table, startup and chapter 3 updated to branch
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`.
 (The October 2026 deep note with startup timelines is in `Docs/history/systems_2026-10/`; it describes four scenes
 and the old flow.)
 
@@ -11,14 +12,17 @@ Build order (`ProjectSettings/EditorBuildSettings.asset`): MainMenu, GameSceneOn
 | From | Action | Code | To |
 | --- | --- | --- | --- |
 | MainMenu | Play | `Buttons/ClickPlay.cs` `WaitForDelay`: `StartNewSession()`, then GameSceneOne when `TutorialDirector.IsDue` (true for a new session), else its `_sceneName` (Map in the scene) | GameSceneOne (tutorial) |
-| MainMenu | Continue | `Buttons/ClickContinue.cs`: `ContinueSession()`, `_sceneName` (Map in the scene) | Map |
-| GameSceneOne | Tutorial's Let's go | `TutorialDirector` (chapter 1): coins restored, `MarkTutorialSeen`, `KitchenDay.End()` | Map |
-| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 1 on (day 2, `FirstAdDay` = 1 since 18 December 2026; was 3 from 7 December) | GameSceneOne |
+| MainMenu | Continue | `Buttons/ClickContinue.cs`: `ContinueSession()`, `_sceneName` (Map in the scene) | Map (the game map) |
+| GameSceneOne | Tutorial's Let's go | `TutorialDirector` (chapter 1): coins restored, `MarkTutorialSeen`, `KitchenDay.End()`, `MapScreen.EnterChapter = false` | Map (the game map) |
+| Map, game map | Tap an open chapter's place | `MapScreen.TapPlace` → `DriveToPlace` → `Build` | that chapter's page |
+| Map, game map | Tap a locked place | `MapScreen.OpenUnlockCard` (15 stars, `systems/08`) | stays |
+| Map, chapter page | Left-edge button | `MapScreen.ShowWorld` | the game map |
+| Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 1 on (day 2, `FirstAdDay` = 1 since 18 December 2026; was 3 from 7 December) | GameSceneOne (a chapter 3 day: `Chapter3Proto` inside it) |
 | Map | Home | `MapScreen.GoHome` | MainMenu |
 | GameSceneOne | Day-end card, Next | `LevelManager.LoadNextLevel` | Shop |
 | GameSceneOne | Day-end card or pause, Restart | `LevelManager.RestartLevel` (coins back to the day-start snapshot, the three-star bonus kept) | GameSceneOne |
-| GameSceneOne | Pause, Home | `LevelManager.GoToMap` | Map |
-| Shop | Next | `ShopManager.LoadNextGameLevel` (called from the scene's button; refused while the purchase popup is open) | Map |
+| GameSceneOne | Pause, Home | `LevelManager.GoToMap` (`EnterChapter = true`) | Map, the chapter's page |
+| Shop | Next | `ShopManager.LoadNextGameLevel` (called from the scene's button; refused while the purchase popup is open; `EnterChapter = true`) | Map, the chapter's page (the game map once the chapter is all done) |
 | GameSceneOne | Pull handle, swipe right, kitchen button | `KitchenSceneManager.OpenKitchen` (through `Utils/PullHandle.cs`, `Kitchen/KitchenSwipe.cs`, `Kitchen/OpenKitchenButton.cs`) | KitchenScene, additive |
 
 `LevelManager.GoToMainMenu` (wired to the day-end card's main-menu button field) and `ShopManager.OnMainMenuClicked`
@@ -33,16 +37,24 @@ All loads go through `SceneTransition/SceneTransitionManager.cs` `TransitionToSc
   `Utils/FrameRate.cs` (60 fps), `Analytics/AnalyticsLog.cs` (starts Unity Services and analytics).
 - After the first scene: `Utils/UpdateGate.cs` (iPhone only: asks Apple's lookup once per launch; shows the UPDATE
   card on MainMenu, Map or Shop, never over a day), `Utils/RatingPrompt.cs` (listens for the Shop scene),
-  `Utils/Chapter2TestButton.cs` (editor, development and TestFlight builds only), `Buttons/CookiePress.cs`,
-  `Kitchen/KitchenSwipe.cs`.
+  `Buttons/CookiePress.cs`, `Kitchen/KitchenSwipe.cs`. `Utils/Chapter2TestButton.cs` and `Chapter3TestButton` (in
+  `Chapter3/Chapter3Proto.cs`) still hook in but build nothing (`Allowed` false since 21 December 2026: TestFlight
+  plays with the chapters locked and 100 test stars, `SessionManager.TestStars`). BeforeSceneLoad:
+  `Chapter.TestChapters` (chapter 3 on in test builds; `Count` is 3 everywhere now).
 - MainMenu: `SessionManager.Awake` loads the save (`FoodTruckSession`); `AdsInitializer.Awake` asks for tracking
   permission and starts Unity Ads (`systems/09`); `AudioManager` starts menu music on every single-mode load of
   MainMenu when `autoStartMainMenuMusic` is set; `DailyTreats` shows its card (it needs a session that has seen the
   tutorial or finished a day).
-- GameSceneOne, `LevelManager.Start`: registers with `SessionManager`, `LoadLevel(saved day)`, sets up the buttons,
+- GameSceneOne, `LevelManager.Start`: on a chapter 3 day (`IsChapter3Day`) only `Chapter3Start` runs (the truck's
+  table, customers and orders off, `Chapter3Proto.OpenInGame`; `Docs/chapter3-prototype.md`). Otherwise it
+  registers with `SessionManager`, `RecipeCard.Prepare(saved day)` (the day's recipes are granted before anything is
+  set up), `LoadLevel(saved day)`, sets up the buttons,
   `CandyJar.Ensure()`, then adds at most one tutorial: `TutorialDirector.Begin` when day index 0 and `IsDue`
   (session active, `tutorialSeen` false, no day finished), else `Begin2` when `IsDue2` (chapter 2, no chapter 2 day
-  finished, `tutorial2Seen` false). On other days it adds `MenuBook`. It always adds `DayNightTint`.
+  finished, `tutorial2Seen` false). On other days it adds `MenuBook` (look-only since 18 December 2026:
+  `MenuBook.LookOnly`, no switching, no carousel, no auto-open). It always adds `DayNightTint`. When recipes were
+  granted, `RecipeCard.Run` shows one "NEW RECIPE!" card each with the game held (time scale 0); the menu book, day
+  lessons and chapter 2's demo wait for `RecipeCard.Running`.
 - `LoadLevel` → `ApplyLevelSettings` (order settings from `LevelData`, which foods are on the table, hen board,
   customers) → `StartLevel` (`SnapshotScoreBeforeLevel`, `GamePhaseManager.StartArrangementPhase`).
 
@@ -93,7 +105,7 @@ also sets the time scale to 1.
   owner 29 November 2026; the glow is a sibling picture `NoteGlow`, `Resources/Tutorial/note_glow`). A new game's
   coffee station and baskets start around the middle of the table (`FixedStation.DefaultLift`,
   `GamePhaseManager.DefaultPlaces`).
-- The first menu (day 2, when the menu book first opens): the banner "You can remove or add items to today's menu" under
+- (Off since 18 December 2026: `SessionManager.MenuTutorialDue` is false, there is no menu to change.) The first menu (day 2, when the menu book first opens): the banner "You can remove or add items to today's menu" under
   the paper and a hand that peels one sticker off to the strip and puts it back (pictures only, the save is untouched;
   `MenuBook.Lesson`). Due by `SessionManager.MenuTutorialDue`: `menuTutorialSeen` false, at most day 1 finished and the
   menu never changed, so players who already used the menu skip it. A touch after the demo, Done or Ready removes the banner.
@@ -108,7 +120,10 @@ also sets the time scale to 1.
   "We're open!"; the Day 0 tutorial opens under a "Welcome!" board (`DayBoard.Show("welcome")`, owner 30 November 2026). Art `Resources/UI/DayBoard/board_*.png`, painted by `Store/ui/day_board_cloud_2026-11-28/game_board.py`.
 - Outfits per chapter (`CustomerController.WearWinterOutfit`): chapter 2 wears `Resources/Customers/Beach` (in the game
   since 29 November 2026; installed by `Store/characters/summer_2026-11-26/install/install_beach.py`), winter chapters
-  (`Chapter.WinterChapters`, chapter 3) `Resources/Customers/Winter` (no files yet). Files `{Name}_neutral|_happy`.
+  (`Chapter.WinterChapters`, chapter 3) `Resources/Customers/Winter` (all seven since 17 December 2026). Files
+  `{Name}_neutral|_happy`. Chapter 1 keeps its everyday outfits all year since 21 December 2026 (`Chapter.IsWinter`; the
+  December-January rule shipped in 2026.12.17). Chapter 3's guests load their winter and seated pictures themselves
+  (`Chapter3Proto.Face`, `Sit`).
 - Day 3: the candy jar's gift when play begins (`Utils/CandyGift.cs`, `candyGiftSeen`).
 - One-time day lessons (`Tutorial/DayLessons.cs`, owner 3 December 2026): one table row per lesson (id, chapter, day,
   class); `GamePhaseManager.StartPlayPhase` calls `DayLessons.OnPlayStart` (not while a Day 0 demo runs), which starts a

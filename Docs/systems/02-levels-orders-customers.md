@@ -1,6 +1,7 @@
 # 02 Days, orders and customers
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`. Per-day numbers (lengths,
+Last verified against the code: 26 November 2026; day data, day end and money updated to branch
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Per-day numbers (lengths,
 beats, order sizes) are on the report's Mechanisms page, not here.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`; it describes one customer at a time, days that
 end on an order count and 14 level assets.)
@@ -8,8 +9,9 @@ end on an order count and 14 level assets.)
 ## Day data
 
 `LevelControl/LevelData.cs` (assets `Assets/Entity/Level<N>Data.asset`). `LevelManager.allLevels` in GameSceneOne holds
-28 assets: Level1..12 (chapter 1), Level17..32 (chapter 2), indexed by the running day index (chapter 2's first day
-is index 12). Level13..16 exist but are not in the list.
+28 assets: Level1..12, then Level17..32. A day plays the asset at `Chapter.LevelSlotOf(dayIndex)`: chapter 1 (indexes
+0-11) Level1..12, chapter 2 (12-23) Level17..28; Level29..32 and Level13..16 are not played. `LastDayIndex` is
+`Chapter.TotalDays - 1`. Chapter 3 (24-35) uses no LevelData: its day is `Chapter3Proto`'s (below).
 
 | Field | Read by |
 | --- | --- |
@@ -32,12 +34,20 @@ is index 12). Level13..16 exist but are not in the list.
 4. `LevelManager.Update` counts the clock down (not while `OrderSystem.freezeTimer`). `TryEndDay` ends the day when
    the clock is at 0 and there is no open order and no customer on screen; it is called from the clock, from
    `OnOrderClosed` and from `OnCustomerLeft`.
-5. `OnLevelComplete`: `SessionManager.OnLevelCompleted`, `StarProgressBar.CloseDay()`, `RecordLevelStars` (pays
-   star bonus 10 / 30 / 60, paid up to the day's best), `AnalyticsLog.DayFinished`, `KitchenDay.End()`, both systems disabled; 3 s later
-   `ShowLevelCompletePopup` shows the day-end card and counts sale and tips into "Earned".
+5. `OnLevelComplete`: `StarProgressBar.CloseDay()`, `SessionManager.OnLevelCompleted` (skipped for a day with no star
+   that was not done before: the zero-star rule, `NoStar`), `RecordLevelStars` (the day's pay 100 / 150 / 200 since
+   20 December 2026, `Pay.DayPay` through `StarBonus`; paid up to the day's best), `AnalyticsLog.DayFinished`,
+   `KitchenDay.End()`, both systems disabled; 3 s later `ShowLevelCompletePopup` shows the day-end card ("Day's pay"
+   and "Tips"; "NO STAR YET" with "Earn a star to open the next day" on a zero-star day).
 
 `DayNightTint` reads the clock: dusk at 65 % of the day, night at 85 %.
-A day that was already finished pays `ReplayPayFactor` 0.5 of its order money (`ScoreManager.payFactor`).
+`ScoreManager.payFactor` is 1 while `Pay.TipsOnly` (tips are paid in full on a replay); with the old money rule a day
+already finished paid `ReplayPayFactor` 0.5 of its order money.
+
+**A chapter 3 day** skips all of the above: `LevelManager.Start` → `Chapter3Start` (no arrangement:
+`GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own 150 s clock, customers and
+orders, then calls `LevelManager.Chapter3DayDone(stars)`, which saves the day like `OnLevelComplete` and shows the same
+card. `Docs/chapter3-prototype.md`.
 
 ## Orders (`ItemsAndOrders/OrderSystem.cs`)
 
@@ -51,8 +61,9 @@ A day that was already finished pays `ReplayPayFactor` 0.5 of its order money (`
 - `TryServeItem(food, variant)`: goes to the oldest open order (by `startedAt`) that still needs the food; variant is
   only used by ice cream. A serve adds the item's points to the order, refills patience up to the next whole flower
   (`RefillPatience`, `PatienceMeter.OnItemServed`) and completes the order when everything is served.
-- `CompleteOrder`: tip level from the time left (`SimpleScorePopup.LevelFor`), `ScoreManager.AwardOrderCompletionBonus`,
-  `customersServed++`. `ExpireOrder` (timer at 0): the points of what was served are still paid, no tip,
+- `CompleteOrder`: tip level from the time left (`SimpleScorePopup.LevelFor`), `ScoreManager.AwardOrderCompletionBonus`
+  (with the order's `displayTime`, for `Pay.Tip`), `customersServed++`. `ExpireOrder` (timer at 0): nothing is paid
+  while `Pay.TipsOnly` (before: the points of what was served), no tip,
   `customersLost++` (and `customersLostPartly` when something was served).
 - Patience flowers: `Customer/PatienceMeter.cs`, `BaseFlowers` 3, `Chapter2Flowers` 4.
 - Candy (`Utils/CandyJar.cs`, a tap on the jar): the open order lowest on patience gets its full time back, in the
@@ -80,7 +91,7 @@ A day that was already finished pays `ReplayPayFactor` 0.5 of its order money (`
 | Grandma | `GrandmaCustomer` | `TipMultiplier` 2 |
 | Businessman | `BusinessmanCustomer` | `TipMultiplier` 3, `OrderTimeMultiplier` 0.75 |
 | Yoga | `YogaCustomer` | `OrderTimeMultiplier` 1.5 |
-| Chef | `ChefCustomer` | `MinOrderItems` 99, so always the day's maximum |
+| Chef | `ChefCustomer` | `MinOrderItems` 99, so always the day's maximum; `TipMultiplier` 2 since 20 December 2026 |
 
 Girl, Boy and Kid are owned from the start (`SessionData` constructor); the others are shop cards.
 The hired yoga lady in the background (`Customer/YogaHire.cs`, a star-shop item) is a different thing from the Yoga
@@ -90,5 +101,6 @@ customer.
 
 - `GamePhaseManager` toggles `OrderSystem.enabled`; its `OnEnable` rebuilds the food list, so the list reflects the
   table when play starts.
-- A customer who leaves with part of the order served counts as lost for the stars but that part is paid.
+- A customer who leaves with part of the order served counts as lost for the stars; that part is paid only under the
+  old money rule (`Pay.TipsOnly` false).
 - `OrderSystem.perfectTimeFraction` and `LevelData.ordersPerLevel` are still serialized; neither drives play.

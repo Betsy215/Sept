@@ -1,18 +1,32 @@
 # TODO
 
-Open items as of 10 December 2026. The report's Next and Chapter 3 hold the owner's current asks; this file holds what is
-left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
+Open items as of 21 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
+hold the owner's current asks; this file holds what is left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **2026.12.09 (build 1) in review** (submitted 9 December 2026 16:15 PST, AFTER_APPROVAL): watch
-  `asc_release.py 2026.12.09 status`. On the live day: check "1 of 1 Header Asset" on the live version page (re-pick
-  `header_E3_upload.png` and Publish if empty), update MANUAL section 1 and the report's Live line; the 2026.12.09
-  train then closes (next build takes the next day's date).
-- [ ] **Chapter 3 (winter cabin)**: room art (report card c3r10, ticks `cur.c3r10.*`; room 7 cloths `cur.r7cloth.*`; the
-  blue-palette rooms of 10 December), winter outfits redesign for Girl, Boy, Kid, Grandma, Chef (owner 10 December:
-  Yoga and Businessman stay), seated and eating sprites, fixed menu (`cur.c3menu.*`). Nothing is built in code yet
-  (`Chapter.Count` = 2). MANUAL section 10, memory note `cchapter-indoor-cafe`.
+- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.21 (4)
+  (commit c1dd2cf0). Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
+  release takes a new day's version (version rule). Header E3 on the new version, checked the live day.
+- [ ] **Store test (product page, A / B / C)** sent to review 21 December 2026: `asc_ppo.py start` once approved
+  (owner's yes given); results with the daily analysis.
+- [ ] **Chapter 3, art still open** (`Docs/chapter3-prototype.md`):
+  - Game map place objects: `Resources/Map/place_ch1..3` are not drawn; the map shows the painting alone at each place.
+  - Trash bin: `Chapter3/proto/trashbin` missing; the cabinet shows the ice cream station's trash (`IceCream/trash`).
+  - Seated sprites (`Resources/Customers/Winter/Sit`, `Store/characters/seated_2026-12-21/notes.md`): the Chef's apron
+    differs between rest and bite; a sliver of the Businessman's collar; the Kid's pale hand; the bite pose holds no
+    cookie (`Chapter3Proto.SitBite` shows an empty hand at the mouth).
+  - Test-only `Chapter3/proto/kitchen.png` (the old test screen's kitchen) shows grass. The screen is unreachable now
+    (`Chapter3TestButton.Allowed` false), so players never see it.
+  - Room in thick brush strokes: Gemini drafts on report card c3thick (`cur.c3thick.*`); small tables and kitchen after
+    the pick. Sounds `Chapter3/sfx/trash` and `stir` have no file (stand-ins play).
+- [ ] **Chapter 3, behaviour to check with the owner** (found 21 December 2026 in the docs review, not changed):
+  - The day ends at 150 s at once; a customer still at the counter is not counted (`Chapter3Proto.Update`).
+  - The "NEW COOKIE!" cards show on every play of a day not yet done (no seen flag), so again after a zero-star day.
+  - Chapter 2 opens by itself once all 12 chapter 1 days are done (`IsChapterOpen`, no stars spent); chapter 3 never
+    does. (A finished chapter 2 with chapter 3 locked now keeps the player on chapter 2's last day:
+    `OnLevelCompleted`, uncommitted in the working tree on 21 December 2026.)
+  - `Chapter3Proto.DayCreams` is not read (the rack fills by the open designs).
 - [ ] **Code scans** (`Docs/review-2026-12-07-code.md`, `Docs/review-2026-12-10-code.md`): C3-C6 and R15 still open
   (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (an ad that never reports its end
   froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, in no build
@@ -47,8 +61,11 @@ left over in the code and the store. Done items are removed (git history and `Do
 - The chapter 2 shop still sells the coffee machine upgrade (650) though coffee is a chapter 1 food (its
   `upgradeFoodType` CoffeeMachine is not in `SessionManager.FoodChapter`). Fix: `{ "CoffeeMachine", 1 }` there, after
   checking nothing else reads it through `IsFoodItemPurchased`. Most players buy it in chapter 1, where it leaves the shop.
-- `Level13Data..Level16Data.asset` are unused (chapter 1 shrank to 12 days); `LevelData.starThreshold1..3` and
-  `ordersPerLevel` are no longer read for stars or the day's end. Harmless.
+  FIXED ON THE BRANCH (21 December 2026): outside chapter 1 the card is locked "Chapter 1" (`ShopManager.UsableChapters`).
+- `Level13Data..Level16Data.asset` are unused (chapter 1 shrank to 12 days), on the branch also `Level29..32`
+  (chapter 2 has twelve days); `LevelData.starThreshold1..3` and `ordersPerLevel` are no longer read for stars or the
+  day's end. Harmless. The branch keeps unused prototype pictures in `Resources/Chapter3/proto` (heart, star, round and
+  man layer sets, tableset, bigcocoa, cocoa_0-4, cup_cocoa, oven_done) and the unreachable test screen code.
 - From the 7 to 8 October review and the 13 October play test, not rechecked since:
   - Leaving a day through Pause, Home keeps the coins earned so far and the day replays; Restart rolls them back.
   - Players from 26.03.29 lost bought coffee upgrades in that build (it never saved them); nothing to recover.
@@ -99,6 +116,21 @@ The game is live and working. These were reviewed and the owner chose not to cha
 - [ ] Crop the Choux source art (`Untitled_Artwork 5` to `9`) so it can sit at 512 px.
 
 ## Test checklist for a release build
+
+Lines for the chapter 3 release (branch) first; the older lines below still hold where they do not clash.
+
+- [ ] Fresh install: the tutorial, then the game map with the hand over chapter 1; chapter 1's page; day 1.
+- [ ] Recipe cards: chapter 1 days 2 (Juice), 5 (Choux), 8 (Cake); chapter 2 days 1 (Ice cream), 3 (Coconut),
+  6 (Cookies), 8 (the big ice cream station, four wells from the morning). None of them in the shop.
+- [ ] Zero stars: "NO STAR YET", the next day stays closed; one star opens it.
+- [ ] Chapter 1 day 10 star gift; bonus days 11-12 appear at day 10. Chapter 2 day 8 star; its bonus days at day 9.
+- [ ] Game map: chapters 2 and 3 locked at 15 stars each, either order; unlock card, unlock show; TestFlight shows 100
+  extra stars.
+- [ ] Chapter 3: day 1 two designs (cards), milk only; day 4 hot cocoa card, cocoa jar, mug, kitchen cocoa bag; seats,
+  seated pictures, the bite; the kitchen bakes onto the trays; evening and night, snowy kitchen window; day-end card,
+  shop with chapter 3 background and its four cards; Restart, Home.
+- [ ] Shop in each chapter: every card listed, the others locked with their chapter.
+- [ ] Old save (a 2026.12.17 player in chapter 2): days, stars, coins and purchases kept after the update.
 
 - [ ] Fresh install: tracking prompt once; the tutorial plays (apple tree tap, kitchen swipe); Let's go opens the map.
 - [ ] Day 1 has no arrangement; day 2 shows the arranging lesson; no ad before day 3, one after Play from day 3.

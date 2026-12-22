@@ -1,6 +1,7 @@
 # 03 Food items, dragging, table and stock
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`.
+Last verified against the code: 26 November 2026; which foods are on the table, ice cream and adding a food updated to
+branch `worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`. Its line-by-line account of `ServeableItem`,
 `DraggableFood`, `RefillableItem` and the coffee animator was written for code that has changed little since, but it
 was not re-verified; its food list, kitchen sources and scene line numbers are out of date.)
@@ -24,8 +25,10 @@ was not re-verified; its food list, kitchen sources and scene line numbers are o
 - `popupCanvas` is copied from `LevelManager.popupCanvas` in `Start` when it is not assigned.
 
 Which foods are on the table: `LevelManager.ApplyServeableItemSettings` shows an item when
-`SessionManager.IsFoodItemActive(food)` (bought, switched on in the menu book, in season for the chapter);
-`MenuBook` changes re-run it through `ReapplyServeableItems`.
+`SessionManager.IsFoodItemActive(food)`: owned (from the start or granted on its recipe day, `RecipeDays`) and in
+season for the chapter (`FoodChapter`: Bread, Coffee, Apple chapter 1; IceCream, Coconut chapter 2). Every owned food
+is on: the menu book is look-only since 18 December 2026 (`MenuBook.LookOnly`, `IsFoodItemEnabled` always true).
+A chapter 3 day has no truck table (`Docs/chapter3-prototype.md`).
 
 ## Dragging: `ItemsAndOrders/DraggableFood.cs`
 
@@ -74,8 +77,9 @@ through `IUpgradeable.SetUpgradeLevel`.
 
 ## Chapter 2 foods
 
-- `Food/IceCreamStation.cs` (on the table, foodType `IceCream`): wells per flavour (`Flavours` 4, `BaseFlavours` 2
-  until the `IceCream` upgrade level 2), `PerSection` 4 scoops a well, dishes under the box (`DishesBase` 4,
+- `Food/IceCreamStation.cs` (on the table, foodType `IceCream`, chapter 2's recipe of day 1): wells per flavour
+  (`Flavours` 4, `BaseFlavours` 2 until the `IceCream` upgrade level 2, which chapter 2's day 8 grants:
+  `SessionManager.UpgradeDays`; `UpgradeComesToday` gives four wells from that day's start, before the grant lands), `PerSection` 4 scoops a well, dishes under the box (`DishesBase` 4,
   `DishesFull` 6), up to `MaxScoops` 3 scoops a dish. The table's waffle machine bakes `WafflesPerSession` 2 bowls in
   `WaffleSeconds` 6 s; this wait is not multiplied by `KitchenSpeed.Factor`. Orders carry a variant string (sorted
   flavour letters from `"vscm"`, plus `w` for a waffle bowl); sale points are per scoop
@@ -86,5 +90,7 @@ through `IUpgradeable.SetUpgradeLevel`.
 
 Table object with `ServeableItem` + `RefillableItem` in `LevelManager.serveableItems`; an entry in
 `OrderSystem.availableFoods`; its price in the `ScoreManager` points table; `SessionManager.FoodStation` (and
-`FoodChapter` / `UnlockChapter` if chapter-bound); a kitchen source; a shop card; a menu sticker
-(`Resources/UI/stickers/<food>`); a cookie picture (`Resources/Cookies/<card name>`).
+`FoodChapter` / `UnlockChapter` if chapter-bound); a kitchen source; a recipe day (`SessionManager.RecipeDays`; recipes
+are no shop cards since 18 December 2026, `ShopManager.RemovedCards`), its name in `RecipeCard.Names` and its card
+picture `Resources/UI/icons/<food>` (`Docs/tools/food_icons.py`); a menu sticker (`Resources/UI/stickers/<food>`); a
+cookie picture for the book (`Resources/Cookies/<card name>`).

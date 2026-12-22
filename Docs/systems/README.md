@@ -13,8 +13,14 @@ features in plain words are in `../MANUAL.md` (section 6); numbers players feel 
 | [05-scoring-session-shop.md](05-scoring-session-shop.md) | Sale and tips, the star rule, stars as currency, the save's fields, the shop and its tabs |
 | [06-audio-ui-ads-ios.md](06-audio-ui-ads-ios.md) | AudioManager, runtime UI builders, scene fades, logging, iOS settings the code depends on |
 | [07-data-and-identifier-reference.md](07-data-and-identifier-reference.md) | Every string that is matched across code, scenes and the save; PlayerPrefs keys; external ids |
-| [08-map-and-chapters.md](08-map-and-chapters.md) | `Chapter`, which chapter is open, the map, day 9, bonus days, adding a chapter |
+| [08-map-and-chapters.md](08-map-and-chapters.md) | `Chapter`, which chapter is open and its star price, the game map, a chapter's page, star days, bonus days, the zero-star rule |
 | [09-ads-analytics-purchases.md](09-ads-analytics-purchases.md) | Starting Unity Ads and its retries, where the between-days ad shows, rewarded ads, analytics events and parameters, Unity IAP |
+
+Chapter 3 (the cookie cafe, `Chapter3Proto`): `../chapter3-prototype.md`. Shop cards by chapter:
+`../shop-chapters-2026-12-21.md`.
+
+On branch `worktree-recipe-flow` (the chapter 3 release) the notes carry the branch's changes of 18 to 21 December
+2026 (recipes by day, twelve-day chapters, the game map, tips and a day's pay, chapter 3); each says which parts.
 
 Overview: `../architecture.md`. Open problems: `../review-2026-11-25.md` and `../TODO.md`.
 

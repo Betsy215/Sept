@@ -1,6 +1,7 @@
 # 05 Money, stars, the save and the shop
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`. Prices and sale values are on
+Last verified against the code: 26 November 2026; money, save, stars and shop sections updated to branch
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Prices and sale values are on
 the report's Mechanisms page; the cards' prices live in `Assets/Scenes/Shop.unity`.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`; it describes stars from money thresholds, a
 nine-card shop, a far smaller save and a Shop that led straight to the next day.)
@@ -29,6 +30,11 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
   (Candies 35, Yoga 110, Coffee plates 130, PotGreen 150, Grandma 200, Oven 200, Coffee machine 220, Chef 240,
   Ice cream 300, PotFlowers 300, Businessman 450), kitchen decorations 120 / 190 / 220 / 250, the coin-to-star card 700,
   Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
+  On 21 December 2026 the coin cards went up a fifth (`Docs/tools/shop_prices_12days.py`, kitchen decorations in
+  `KitchenDecor.Defs` 140 / 230 / 260 / 300; Candies 35 and the coin star 700 unchanged): every card's price today is in
+  `Docs/shop-chapters-2026-12-21.md`.
+- Chapter 3 pays the same way: a counter tip by speed, $ 2 or $ 1 for the drink at a seat, the day's pay by stars
+  (`Docs/chapter3-prototype.md`, The play).
 - `Pay.TipsOnly = false` brings the rules below back (prices would have to follow).
 
 **Before (live versions up to 2026.12.17):**
@@ -76,7 +82,10 @@ lost (`CustomersLost`, including those served in part).
 - `SessionData.levelStars[dayIndex]` keeps the best result per day.
 - Stars are also a currency: `SessionManager.StarsAvailable` = sum of `levelStars` + `starsBought` (the 15 Stars
   purchase) + `starsGranted` (the day 9 gift, the test button) + `starsFromCoins` (the `CoinStar` card) − `starsSpent`.
-  A new game keeps only `starsBought` (`StartNewSession`).
+  A new game keeps only `starsBought` (`StartNewSession`). Test builds add `TestStars` (100) on top; opening chapter 2
+  or 3 on the game map spends 15 (`StarPrice`, `systems/08`).
+- A chapter 3 day counts its own stars (`Chapter3Proto.EndDay`) and forces them on the bar (`StarProgressBar.Force`).
+- A day with no star is not saved as done (zero-star rule, `LevelManager.NoStar`; `systems/08`).
 
 ## The save (`Session/SessionManager.cs`)
 
@@ -85,29 +94,42 @@ change. Fields, by group:
 
 | Group | Fields |
 | --- | --- |
-| Progress | `totalScore`, `currentLevel` (running day index), `levelsCompleted` (unbroken run from day 1), `chapterDone` (days done per chapter), `levelStars`, `starBonusPaidDays`, `isActive`, `sessionStartTime` |
-| Owned | `purchasedFoodItems` (starts Bread, Coffee, Apple), `purchasedCharacters` (starts Girl, Boy, Kid), `purchasedDecor`, `foodUpgradeKeys` + `foodUpgradeValues` (the upgrade dictionary: Coffee, CoffeeMachine, Oven, IceCream), `candies` |
-| Menu and places | `enabledFoodItems`, `savedFoodPositions`, `menuStickerPositions`, `kitchenPlaces`, `kitchenLayout`, `handleTableY/KitchenY`, `handleTableSet/KitchenSet`, `kitchenAutoPlaced`, `kitchenDecor` + `kitchenDecorVersion` (the kitchen decorations shown, looks only; a new game starts bare at version 1) |
+| Progress | `totalScore`, `currentLevel` (running day index), `levelsCompleted` (unbroken run from day 1), `chapterDone` (days done per chapter), `levelStars`, `starBonusPaid`, `starBonusPaidDays`, `isActive`, `sessionStartTime` |
+| Save versions | `flowVersion` (recipes by day, ten-day chapters), `daysVersion` (twelve-day chapters), `payVersion` (tips and a day's pay); each migration runs once in `LoadSession`, a new game starts at 1 |
+| Owned | `purchasedFoodItems` (starts Bread, Coffee, Apple; recipes are added on their day by `GrantRecipe`), `recipeCardsSeen` (recipes whose card was shown), `purchasedCharacters` (starts Girl, Boy, Kid), `purchasedDecor`, `foodUpgradeKeys` + `foodUpgradeValues` (the upgrade dictionary: Coffee, CoffeeMachine, Oven, IceCream), `candies` |
+| Menu and places | `enabledFoodItems`, `savedFoodPositions`, `menuStickerPositions`, `kitchenPlaces`, `kitchenLayout`, `handleTableY/KitchenY`, `handleTableSet/KitchenSet`, `kitchenAutoPlaced`, `kitchenDecor` + `kitchenDecorVersion` (the kitchen decorations shown and chapter 3's `C3Shop*` cards, looks only; a new game starts bare at version 1) |
 | Stars as currency | `starItems`, `starsSpent`, `starsBought`, `starsGranted`, `starsFromCoins` |
-| Seen flags | `tutorialSeen`, `tutorial2Seen`, `chapter2GiftSeen`, `arrangeTutorialSeen`, `menuTutorialSeen`, `candyGiftSeen`, `chapter2Claimed`, `day9StarGiven`, `chapter2StarGiven` (chapter 2's day 6 star), `chapter2MapSeen`, `bonusShown`, `lessonsSeen` (ids of the one-time day lessons, `DayLessons`) |
+| Seen flags | `tutorialSeen`, `tutorial2Seen`, `chapter2GiftSeen`, `arrangeTutorialSeen`, `menuTutorialSeen`, `candyGiftSeen`, `chapter2Claimed`, `chapter3Claimed` (opened on the game map), `day9StarGiven` (chapter 1's star day, now day 10), `chapter2StarGiven` (chapter 2's star day, now day 8), `chapter2MapSeen`, `bonusShown`, `lessonsSeen` (ids of the one-time day lessons, `DayLessons`) |
 | NEW tags and journal | `newThings`, `newInBook`, `journal`, `journalNew`, `journalFilled`, `journalShown` |
 
 - Old saves: `LoadSession` fills missing lists, switches every bought food on when `enabledFoodItems` is missing and
-  adds Apple; `OvensOwned` derives a missing `Oven` level. New fields must tolerate being absent (null or 0).
+  adds Apple; `OvensOwned` derives a missing `Oven` level. Then `MigrateLiveToTwelveDays` (a store save, straight to
+  twelve-day chapters), `MigrateToRecipeFlow` and `MigrateToTwelveDays` (saves of the 18-21 December test builds),
+  `MigrateToDayPay` and `GrantPassedRecipes` (the recipes of days already done). New fields must tolerate being absent
+  (null or 0).
 - Progress helpers: `DaysDoneIn(chapter)`, `IsDayDone(dayIndex)`, `NextDayIn(chapter)`, `OnLevelCompleted`
   (a replay never moves progress back).
-- Foods in play: `IsFoodItemActive` = bought and enabled and in season (`FoodChapter`: Apple and Coffee chapter 1,
-  IceCream and Coconut chapter 2). `UnlockChapter` (Cookies, Coconut: 2) locks shop cards until
-  `ChaptersOpen` reaches the chapter. At least `MinEnabledFoods` 2 stay on.
+- Foods in play: `IsFoodItemActive` = owned and in season (`FoodChapter`: Bread, Apple and Coffee chapter 1,
+  IceCream and Coconut chapter 2); `IsFoodItemEnabled` is always true (the menu book is look-only since 18 December
+  2026). On a chapter 3 day only "Cookies" is active (`Chapter3Proto.DayOn`).
+- Recipes by day (`RecipeDays`): chapter 1 day 2 Juice, day 5 Choux, day 8 Cake; chapter 2 day 1 IceCream, day 3
+  Coconut, day 6 Cookies. `UpgradeDays`: chapter 2 day 8 the big ice cream station (`IceCreamUpgrade`, IceCream level
+  2; `UpgradeComesToday` gives the four wells from that day's start). `RecipeCard.Prepare` grants them before the day is
+  set up, `RecipeCard.Run` shows "NEW RECIPE!" with the day held.
 - High score: `FoodTruckHighScore`, checked at a chapter's last day.
 
 ## The shop (`Shop/ShopManager.cs`)
 
-- Opened by the day-end card's Next; its Next (`LoadNextGameLevel`) opens the Map.
+- Opened by the day-end card's Next (chapter 3 days too); its Next (`LoadNextGameLevel`) opens the Map on the
+  chapter's page (`MapScreen.EnterChapter`). The background is the chapter's (`Chapter.Art(.., "shop_bg")`).
 - Cards are `ShopItemController`s (`itemName`, `price`, `itemType` Food / Character / Upgrade / Decor,
   `upgradeFoodType`). Scene cards are `ShopItemPrefab` instances; `ShopManager.Start` also builds runtime cards by
   cloning the Candies card: Remove Ads, 15 Stars, the star cards (yoga lady, Chef and Dining table locked, Kitchen
-  upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 2000, was 999 until 4 December 2026).
+  upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 700 since 20 December 2026; 2000 from 4 December,
+  999 before), the kitchen decorations (`EnsureKitchenDecorCards`) and chapter 3's four cards
+  (`EnsureCookieShopCards`, `CookieShop`, only where `Chapter.Count` >= 3).
+- Recipe cards are gone from the shop (`RemovedCards`: Apple, Juice, Choux, Cake, Cookies, Coconut, IceCreamUpgrade):
+  they come with their day. Their cookies stay in the book once owned.
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
   Stars (paid with `BuyWithStars`); everything else → Coins. The $ tab shows only while the App Store offers a
   product (`DollarTabOffered`).

@@ -571,6 +571,42 @@ public class SessionManager : MonoBehaviour
         Debug.Log($"Save moved to chapters of 12 days: done {done[0]}, {done[1]}, {done[2]}; next day index {oldCurrent} -> {s.currentLevel}");
     }
 
+    /// Once, for a save of the store game (chapters of 12 and 16 days, before 18 December 2026), straight to the chapters
+    /// of 12 days. Chapter.LevelSlot is the same day for the same index, so chapter 1's days keep their places and chapter
+    /// 2 keeps its first 12; only chapter 2's old days 13 to 16 are gone (their stars stay spendable). Going through the
+    /// ten-day chapters instead (MigrateToRecipeFlow then MigrateToTwelveDays) dropped days 8 and 9 and moved stars.
+    private void MigrateLiveToTwelveDays()
+    {
+        var s = currentSession; if (s == null || s.flowVersion >= 1 || s.daysVersion >= 1) return;
+        s.flowVersion = 1; s.daysVersion = 1;
+        const int old1 = 12, old2 = 16; var days1 = Chapter.DaysIn(1); var days2 = Chapter.DaysIn(2); var keep = days1 + days2;
+        int Own(int i) => s.chapterDone != null && i < s.chapterDone.Count ? s.chapterDone[i] : 0;
+        var d1 = Mathf.Clamp(Mathf.Max(s.levelsCompleted, Own(0)), 0, old1);
+        var d2 = Mathf.Clamp(Mathf.Max(s.levelsCompleted - old1, Own(1)), 0, old2);
+        var wasInChapter2 = s.currentLevel >= old1;
+        int n1 = Mathf.Min(d1, days1), n2 = Mathf.Min(d2, days2);
+        // stars and the paid star bonus keep their indexes; those of the days that are gone stay spendable
+        var had = 0; var kept = 0;
+        if (s.levelStars != null) { for (var i = 0; i < s.levelStars.Count; i++) { had += s.levelStars[i]; if (i < keep) kept += s.levelStars[i]; } if (s.levelStars.Count > keep) s.levelStars.RemoveRange(keep, s.levelStars.Count - keep); }
+        if (s.starBonusPaid != null && s.starBonusPaid.Count > keep) s.starBonusPaid.RemoveRange(keep, s.starBonusPaid.Count - keep);
+        if (s.starBonusPaidDays != null) s.starBonusPaidDays.RemoveAll(d => d >= keep);
+        s.starsGranted += Mathf.Max(0, had - kept);
+        s.chapterDone = new List<int> { n1, n2 };
+        s.levelsCompleted = n1 + (n1 >= days1 ? n2 : 0);
+        s.currentLevel = wasInChapter2 ? days1 + Mathf.Min(n2, days2 - 1) : Mathf.Min(n1, days1 - 1);
+        s.bonusShown = null;
+        // as in MigrateToRecipeFlow: the ovens, chapter 2 for whoever had opened it under the old rule, the ice cream card
+        if (s.foodUpgradeLevels != null && !s.foodUpgradeLevels.ContainsKey("Oven"))
+        {
+            var ovens = 0; foreach (var f in s.purchasedFoodItems ?? new List<string>()) if (StationOf(f) == "Oven") ovens++;
+            s.foodUpgradeLevels["Oven"] = Mathf.Clamp(ovens, 1, 3);
+        }
+        if (d1 >= old1 - Chapter.MidBonus && !s.chapter2Claimed) { s.chapter2Claimed = true; if (!s.day9StarGiven) { s.day9StarGiven = true; s.starsGranted += 1; } }
+        else if (s.chapter2Claimed) s.day9StarGiven = true;
+        if (d2 > 0) { if (s.recipeCardsSeen == null) s.recipeCardsSeen = new List<string>(); if (!s.recipeCardsSeen.Contains("IceCream")) s.recipeCardsSeen.Add("IceCream"); }
+        Debug.Log($"Store save moved to chapters of 12 days: chapter 1 {d1} -> {n1}, chapter 2 {d2} -> {n2}, next day index {s.currentLevel}, stars {had} ({kept} on days)");
+    }
+
     private void MigrateToRecipeFlow()
     {
         var s = currentSession; if (s == null || s.flowVersion >= 1) return;
@@ -936,7 +972,8 @@ public class SessionManager : MonoBehaviour
             for (var c = 1; c <= Chapter.DaysPerChapter.Length; c++) { var d = DaysDoneIn(c); run += d; if (d < Chapter.DaysIn(c)) break; }
             currentSession.levelsCompleted = Mathf.Max(currentSession.levelsCompleted, run);
             // next: the day after; at a chapter's end, the next chapter's first unfinished day
-            currentSession.currentLevel = Chapter.IsLastDay(levelIndex) && ch < Chapter.Count ? NextDayIn(ch + 1) : levelIndex + 1;
+            // (a next chapter still locked: the player stays on this chapter's last day, not in the locked chapter's shop)
+            currentSession.currentLevel = Chapter.IsLastDay(levelIndex) && ch < Chapter.Count ? (IsChapterOpen(ch + 1) ? NextDayIn(ch + 1) : levelIndex) : levelIndex + 1;
             SaveSession();
 
             Debug.Log($"Level {levelIndex + 1} completed. Next level: {currentSession.currentLevel + 1}");
@@ -1202,6 +1239,7 @@ public class SessionManager : MonoBehaviour
                 // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
                 // every recipe whose day is already finished is the player's
                 var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1;
+                MigrateLiveToTwelveDays();
                 MigrateToRecipeFlow();
                 MigrateToTwelveDays();
                 MigrateToDayPay();

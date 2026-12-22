@@ -1,6 +1,7 @@
 # 04 Kitchen
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`. Times are quoted from the code
+Last verified against the code: 26 November 2026; kitchen by chapter, chapter 3 and the decoration prices updated to
+branch `worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Times are quoted from the code
 constants; the Mechanisms page is the player-facing list.
 (The October 2026 note is in `Docs/history/systems_2026-10/`; it describes one oven per food, real-time timers that
 ran through pause, and none of the flow, arranging, blender or clock below.)
@@ -31,7 +32,8 @@ Because the scene is unloaded on every close, **anything that must survive a clo
   `TutorialDirector` at Let's go and Replay. `KitchenArrange.BeginDay()` also calls `KitchenFlow.Reset()`.
   **New kitchen state must be cleared in `KitchenDay.End()`.**
 - `SessionManager.StartNewSession` separately cancels timers, clears cooldowns and refills the coconuts.
-- `Kitchen/KitchenSpeed.cs`: the star-shop item `StarKitchen` (15 stars). `Factor` is 0.75 once owned, else 1; ovens,
+- `Kitchen/KitchenSpeed.cs`: the star-shop item `StarKitchen` (15 stars). `Factor` is 0.75 once owned, else 1, times
+  `CookieShop.OvenFactor` (0.67 on a chapter 3 day with chapter 3's warm oven card); ovens,
   fruit regrowth, `KitchenItemWithTimer` waits, the flow's mix and cut steps and the blender multiply by it.
   The table's waffle machine (`IceCreamStation.WaffleSeconds`) does not.
 
@@ -53,8 +55,8 @@ guards with `this == null` for that reason.
   `CooldownRegistry` and the recipe in the static `Recipes`, both under the key `"Oven:<parent name>/<object name>"`.
 - Owned ovens: `SessionManager.OvensOwned` (the `Oven` upgrade level, 1 at the start; the shop's `OvenUpgrade` card
   sells the second and third). `OvenAssigner` orders the ovens by spot and locks the rest.
-- At the end of a bake: Bread and Cookies refill the table (`OnRefill`; Cookies through `Cookies.AddBake`); Choux and
-  Cake go to `KitchenFlow.Baked`. A recipe handled by the flow cannot be started while its plate is busy or another
+- At the end of a bake: Bread and Cookies refill the table (`OnRefill`; Cookies through `Cookies.AddBake`, or on a
+  chapter 3 day a batch onto the cookie trays, `Chapter3Proto.OvenBatch`); Choux and Cake go to `KitchenFlow.Baked`. A recipe handled by the flow cannot be started while its plate is busy or another
   oven bakes it.
 - The three subclasses (`BreadOvenInKitchen`, `ChouxOvenInKitchen`, `CakeOvenInKitchen`) are empty; the scene points
   at them.
@@ -74,14 +76,29 @@ page. Coroutines run on the `SessionManager` object; a `generation` counter drop
 | Apples on the tree | `Food/FoodInKitchen/AppleInKitchen.cs` | Takes one of 4 (`Full`) to the basket; all four grow back `respawnDelay` s after the last one |
 | Coconuts on the palm (chapter 2) | `CoconutInKitchen.cs`, built by `Kitchen/KitchenWindow.cs` | Takes one of 4 to the tray when it has room; regrow like the apples |
 | Juice | `JuiceInKitchen.cs` | Refills the table's juice |
-| Coffee bags | `CoffeeInKitchen.cs` | Refills the bean container |
-| Blender | `Kitchen/KitchenBlender.cs` | Refills every ice cream well (`IceCreamStation.RefillAll`); `StepSeconds` 0.6 per flavour |
-| Kitchen waffle machine | `Kitchen/KitchenWaffleMachine.cs` | Not built: `OnTheTable = true` (the machine is on the table, `IceCreamStation`) |
+| Coffee bags | `CoffeeInKitchen.cs` | Refills the bean container. Hidden when Coffee is not active (chapter 1 only, `Start`, since 18 December 2026) |
+| Blender | `Kitchen/KitchenBlender.cs` | Refills every ice cream well (`IceCreamStation.RefillAll`); `StepSeconds` 0.6 per flavour. Built only when IceCream is active (chapter 2) |
+| Kitchen waffle machine | `Kitchen/KitchenWaffleMachine.cs` | Not built: `OnTheTable = true` (the machine is on the table, `IceCreamStation`); chapter 2 only (`CurrentChapter != 2` returns) |
+| Milk carton, cocoa bag (chapter 3) | `Chapter3/Chapter3Kitchen.cs` | Refills the cookie cafe's milk bottle or cocoa jar (`Chapter3Proto.TapBig`); the bag from hot cocoa's day 4 |
 
 `Kitchen/KitchenFoodGate.cs` shows a kitchen object only when its `associatedFoodType` is active
 (`SessionManager.IsFoodItemActive`). `Kitchen/KitchenGlow.cs` and `Utils/GlowFx.cs` draw the tap-me glows.
 `OvenKitchenBase.Awake` is where the per-load builders run: `OvenAssigner.EnsureAssigned`, `KitchenWindow.Apply`,
-`KitchenBlender.Apply`, `KitchenWaffleMachine.Apply`, `KitchenArrange.Apply`, `KitchenGlow.Apply`.
+`KitchenBlender.Apply`, `KitchenWaffleMachine.Apply`, `KitchenArrange.Apply`, `KitchenGlow.Apply`,
+`Chapter3Kitchen.Apply` (does nothing outside a chapter 3 day).
+
+## The kitchen window by chapter (`Kitchen/KitchenWindow.cs`)
+
+Chapter 1: the scene's apple tree view. Chapter 2: the beach, palm and coconuts (`Chapter.Art`). Chapter 3 and later
+(`CurrentChapter >= 3`, `Winter`): `Resources/Chapter3/kitchen_snow_day` (snowy hills and a fence, no tree) in the
+glass, `kitchen_snow_night` fading in by `Chapter3Night.Stage` (`KitchenWindowNight.chapter3`), the apple tree hidden;
+`Chapter3/window_view` is the fallback.
+
+## On a chapter 3 day
+
+`SessionManager.IsFoodItemActive` is true for "Cookies" only, so `KitchenFoodGate` hides every truck food's piece and
+`OvenAssigner` offers one recipe: a tap on an idle owned oven bakes cookies at once. No arranging (no arrangement
+phase). `KitchenDecor` still shows the bought decorations. Detail: `Docs/chapter3-prototype.md`.
 
 ## Arranging the kitchen (`Kitchen/KitchenArrange.cs`)
 
@@ -101,7 +118,8 @@ of the 1080 x 1920 picture: `set_top` (vase, plant pot, bunny plate), `set_rail`
 `set_shelf` (jar, pump bottle, hen dish), `rug`. A kitchen with all four is pixel for pixel the old picture (within 9 of
 255; the rug's rim up to 47). A set bought since the last day wears NEW (`newThings` key `Decor:<name>`).
 Shop: four coin cards, all named "Decoration" with the words "For kitchen" (`ShopManager.EnsureKitchenDecorCards`):
-`KDecorTop` 450, `KDecorRail` 550, `KDecorShelf` 650, `KDecorRug` 250; card picture `Resources/Cookies/<name>`, else the
+`KDecorTop` 230, `KDecorRail` 260, `KDecorShelf` 300, `KDecorRug` 140 since 21 December 2026 (550 / 650 / 750 / 350 in
+the live game; this note said 450 / 550 / 650 / 250); card picture `Resources/Cookies/<name>`, else the
 set's own art. Save: `SessionData.kitchenDecor` (looks only; NOT `purchasedDecor`, which adds patience) and
 `kitchenDecorVersion`: a save from before this (version 0) with a finished day keeps all four; a new game has none.
 Art, places and proof: `Store/kitchen_decor_sets_2026-11-29` (`sets.json`, `notes.md`).

@@ -1,6 +1,7 @@
 # 09 Ads, analytics and purchases
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`. Dashboard ids and store facts
+Last verified against the code: 26 November 2026; day numbers, `dayEarnings` and chapter 3 events updated to branch
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Dashboard ids and store facts
 are in `MANUAL.md` section 1 and `Docs/ios-testing-and-release.md`.
 
 ## Starting Unity Ads (`Ads/AdsInitializer.cs`, on the MainMenu scene)
@@ -28,7 +29,8 @@ add between day ads starting day 4 instead of 6"; it was day 6 from 29 November,
 says day 3 or day 6 elsewhere, read day 4.
 
 - **Where it shows:** only from `MapScreen.PlayDay`, after Play on a day card and before GameSceneOne, when
-  `day >= MapScreen.FirstAdDay` (3: the fourth day of the game is the first that starts with an ad). Nothing shows
+  `day >= MapScreen.FirstAdDay` or the day is a replay (`FirstAdDay` 1 since 18 December 2026: the second day of the
+  game is the first that starts with an ad; it was 3). Nothing shows
   after a day ends or around the shop.
 - `ShowAfterLevelThen(continuation, place, levelIndex)` logs one `adSlot` event for every call (see Analytics) and runs the continuation at once, with no ad, when: the build is a TestFlight
   build; `RemoveAds.Owned`; fewer than `MinSecondsBetweenAds` (45 s) since the last ad; no ad is loaded (it starts a
@@ -79,7 +81,7 @@ From the build after 2026.11.24 the tutorials open without the "A customer walks
 | `result` | Meaning | Lost income? |
 | --- | --- | --- |
 | `shown` | the ad came on screen (`OnUnityAdsShowStart`; Unity Ads counts an impression there) | no |
-| `earlyDay` | a first play of days 1 to 3 (`MapScreen.FirstAdDay`) | by design |
+| `earlyDay` | a first play of a day before `MapScreen.FirstAdDay` (day 1 since 18 December 2026; days 1 to 3 before) | by design |
 | `firstDay` | the first day after opening the app (`DayPlayedThisLaunch`) | by design |
 | `tooSoon` | under 45 s since the last ad (`MinSecondsBetweenAds`) | by design |
 | `removeAds` | Remove Ads is owned | by design |
@@ -100,10 +102,17 @@ and uploaded later, so an offline day shows as events that arrive hours late (`c
 Custom Parameter, then Custom Event with "Copy event to other environments" = development and "Enable event"
 ticked), then send one from the editor and look for it under Event Browser, Valid Events (development).
 
-`day` is the running day index + 1 (chapter 2's first day is 13), not the per-chapter number the player sees.
+`day` is the running day index + 1, not the per-chapter number the player sees. Live versions up to 2026.12.17:
+chapter 1 is 1-12, chapter 2 13-28. Branch `worktree-recipe-flow`: TestFlight builds 2026.12.20 (0) to 2026.12.21 (2)
+had ten-day chapters (chapter 2 from 11); from 2026.12.21 (3) chapters of twelve: chapter 1 1-12, chapter 2 13-24,
+chapter 3 25-36. So `day` 25-28 means chapter 2 in the live game and chapter 3 from the chapter 3 release: split by
+app version. A store save moved by `MigrateLiveToTwelveDays` keeps its day numbers 1-24. Chapter 3 days send `dayStarted` from `LevelManager.Chapter3Start` (`foodsOn` lists the truck's foods,
+not the cookies) and `dayFinished` from `Chapter3DayDone`. A zero-star day still sends `dayFinished` (with `stars` 0)
+though it is not saved as done.
 
 Known gaps, as the code stands: the pause menu's Home (`LevelManager.GoToMap`) records no `dayLeft`;
-`dayEarnings` is `ScoreManager.GetCurrentScore()` before the replay factor; star-tab buys are logged with their star
+`dayEarnings` is `ScoreManager.GetCurrentScore()` before the replay factor in the live game, tips + the day's pay paid
+now on the branch (`Pay.TipsOnly`); star-tab buys are logged with their star
 price in `price`; Remove Ads and 15 Stars purchases are not logged. `adWatched` is sent only when an ad ends, and players close the
 app to get away from an ad, so about a quarter of Unity Ads' impressions never reach it (27 November to 11 December
 2026: 109 impressions, 83 `adWatched`); count ads by `adSlot` with `result = shown` in builds that have it (sent and

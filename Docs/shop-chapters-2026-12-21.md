@@ -26,7 +26,8 @@ waiting bars, no candy jar, no night light (`NightLight` is not added), no hired
 | Kitchen decoration, rug (KDecorRug) | $ 140 | 1, 2, 3 | Shown in the game's kitchen, which chapter 3 uses |
 | Extra cup (Upgrade, Coffee) | $ 160 | 1 | Coffee is a chapter 1 food (`FoodChapter`); was hidden outside chapter 1 |
 | Small plant (PotGreen) | $ 180 | 1, 2 | Customer patience +15 % and a pot on the table; neither in chapter 3 |
-| Big cocoa pot (C3ShopPot) | $ 180 | 3 | Chapter 3's milk and cocoa pour eight cups |
+| Big cocoa jar (C3ShopPot) | $ 180 | 3 | Chapter 3's milk and cocoa pour eight cups |
+| Extra mug (C3ShopMug) | $ 200 | 3 | A second red mug by the cocoa jar: two hot cocoas at once |
 | Kitchen decoration, top (KDecorTop) | $ 230 | 1, 2, 3 | As the rug |
 | Grandma | $ 240 | 1, 2 | Truck customer, tips double; chapter 3 tips have no multiplier |
 | Second / third oven (Upgrade, Oven) | $ 240 | 1, 2, 3 | More ovens in the game's kitchen; chapter 3 bakes cookies in them (was hidden in chapter 3) |
@@ -66,7 +67,7 @@ Apple ($ 100), Juice ($ 70), Choux ($ 270), Cake ($ 330), Cookies ($ 240), Cocon
 ## Notes
 
 - `CurrentChapter` is the chapter of the next day to play (`currentLevel`). In the shop after a chapter's last day it
-  is already the next chapter, so after chapter 2's day 12 the shop reads as chapter 3 even before chapter 3 is bought.
-  This was true for the old hiding too.
+  is already the next chapter when that chapter is open; a locked next chapter keeps `currentLevel` on the finished
+  chapter's last day (`SessionManager.OnLevelCompleted`, 21 December 2026), so the shop reads the finished chapter.
 - To make a card work in another chapter later (the night light's fairy lights in chapter 3, or hired customers in
   the cookie cafe), change its line in `ShopManager.UsableChapters`.

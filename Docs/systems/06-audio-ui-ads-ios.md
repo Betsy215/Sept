@@ -1,6 +1,7 @@
 # 06 Audio, UI helpers, scene fades, iOS settings
 
-Last verified against the code: 26 November 2026. Paths are under `Assets/Scripts`.
+Last verified against the code: 26 November 2026; test-build lines updated to branch `worktree-recipe-flow` on
+21 December 2026. Paths are under `Assets/Scripts`.
 Ads moved to `09-ads-analytics-purchases.md`; building and releasing is `Docs/ios-testing-and-release.md`.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`. Its audio clip tables and canvas tables were written
 for `AudioManager` and `SceneTransitionManager` code that is unchanged since, but were not re-verified; its ads, Xcode
@@ -65,8 +66,9 @@ refused; when the manager is inactive the scene loads without a fade. `IsTransit
 
 - `Assets/Editor/IOSPostBuild.cs` writes `NSUserTrackingUsageDescription` and `ITSAppUsesNonExemptEncryption = false`
   into Info.plist on every export. `Assets/Editor/CommandLineBuild.cs` is the batchmode export entry.
-- `Assets/Plugins/iOS/TestFlightCheck.mm` backs `AdsInitializer.IsTestFlightBuild()` (test ads, the test button, the
-  `development` analytics environment, no between-days ad).
+- `Assets/Plugins/iOS/TestFlightCheck.mm` backs `AdsInitializer.IsTestFlightBuild()` (test ads, the
+  `development` analytics environment, no between-days ad; on the branch also `Chapter.TestBuild`: 100 test stars,
+  `SessionManager.TestStars`; the main-menu test buttons are off there).
 - Notifications: `ProjectSettings/NotificationsSettings.asset` has
   `UnityNotificationRequestAuthorizationOnAppLaunch` = `False` (since 26 November 2026; this is the file the package
   reads, not the copy under `Assets/Editor/com.unity.mobile.notifications/`). The game sends no notifications.
