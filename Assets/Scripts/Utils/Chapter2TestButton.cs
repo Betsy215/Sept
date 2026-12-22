@@ -15,7 +15,7 @@ public static class Chapter2TestButton
         if (SceneManager.GetActiveScene().name == "MainMenu") Build();
     }
 
-    private static bool Allowed => Application.isEditor || Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild();
+    private static bool Allowed => false;   // off since 21 December 2026 (owner: "remove the chapter 2, chapter 3 test button on the main screen")
 
     private static void Build()
     {

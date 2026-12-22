@@ -62,7 +62,7 @@ public static class RecipeCard
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)
     {
         var panel = Img("Panel", ui, Resources.Load<Sprite>("Map/day_paper"), Color.white); panel.rectTransform.sizeDelta = new Vector2(780f, 860f);
-        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, food.StartsWith(Chapter3Shape) ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
+        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, food.StartsWith(Chapter3Shape) && food != Chapter3Shape + Chapter3Proto.CocoaCard ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
         var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
         // the food's picture alone: no sticker paper, no price (owner, 20 December 2026: "let's not show the sticker ... just
         // show the icon of the item, and we don't need to show the price anymore"); cut by Docs/tools/food_icons.py
@@ -133,7 +133,7 @@ public static class RecipeCard
     public static Sprite Icon(string food)
     {
         if (icons.TryGetValue(food, out var s) && s != null) return s;
-        var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>("Chapter3/cookies/" + food.Substring(Chapter3Shape.Length)) : Resources.Load<Texture2D>("UI/icons/" + food);
+        var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>(Chapter3Proto.CardPicture(food.Substring(Chapter3Shape.Length))) : Resources.Load<Texture2D>("UI/icons/" + food);
         s = tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : Resources.Load<Sprite>("UI/stickers/" + food);
         return icons[food] = s;
     }

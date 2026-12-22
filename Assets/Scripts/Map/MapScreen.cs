@@ -290,7 +290,9 @@ public class MapScreen : MonoBehaviour
     /// these three chapters for me ... so I will be able to directly test chapter 3"). The editor keeps the real rules
     /// unless OpenAllInEditor is set (a recipe then also sets Chapter.Count to 3).
     public static bool OpenAllInEditor;
-    private static bool TestOpen => OpenAllInEditor || (!Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild()));
+    // TestFlight plays the chapters locked like the store game since 21 December 2026 (owner: "lock chapter 2 and three
+    // just like the regular game"); its players get stars to open them instead (SessionManager.TestStars)
+    private static bool TestOpen => OpenAllInEditor;
     private static readonly Sprite[] worldLand = new Sprite[2];
     /// Around the country lies land that is "not showing yet" (owner, 21 December 2026: "i want the map to include
     /// something more when zoom out, but those areas are covered with cloud, meaning not showing yet"): a ring this wide

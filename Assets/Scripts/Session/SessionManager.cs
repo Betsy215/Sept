@@ -952,7 +952,10 @@ public class SessionManager : MonoBehaviour
     }
 
     /// Stars left to spend in the star shop: earned minus spent.
-    public int StarsAvailable => Mathf.Max(0, GetTotalStars() + (currentSession != null ? currentSession.starsBought + currentSession.starsGranted + currentSession.starsFromCoins : 0) - (currentSession != null ? currentSession.starsSpent : 0));
+    /// TestFlight and development builds only: stars to open the chapters and anything else (owner, 21 December 2026: "for
+    /// test flight build, gave the player a bunch of stars"); never saved, never in the store game
+    public static int TestStars => Chapter.TestBuild ? 100 : 0;
+    public int StarsAvailable => Mathf.Max(0, GetTotalStars() + TestStars + (currentSession != null ? currentSession.starsBought + currentSession.starsGranted + currentSession.starsFromCoins : 0) - (currentSession != null ? currentSession.starsSpent : 0));
 
     /// One star for the star shop, paid in coins by the shop (which takes the coins first).
     public bool BuyStarWithCoins()

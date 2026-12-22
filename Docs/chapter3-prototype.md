@@ -144,8 +144,13 @@ First stage: the same play, inside `GameSceneOne`.
   a "New cookie!" card through `RecipeCard` with the name `C3:<shape>`, the first time the day is played) and
   `DayGuests` (6, 6, 7, 7, 8, ...: customers to serve for three stars; the top line shows "served 3 / 6").
   `BeginDay` stops every routine of the screen, so the card runs in its own routine started after it (`ShapeCard`).
-- **Kitchen window:** `KitchenWindow.Winter` shows `Resources/Chapter3/window_view` (a piece of Gemini's cabin night)
-  and hides the apple tree. The waffle machine is chapter 2's only.
+- **Kitchen window:** `KitchenWindow.Winter` shows `Resources/Chapter3/kitchen_snow_day` (snowy hills and a little
+  fence, no tree: owner, 21 December 2026) with `kitchen_snow_night` fading in by `Chapter3Night.Stage`, and hides the
+  apple tree (`window_view`, Gemini's pines, is only the fallback now). The waffle machine is chapter 2's only.
+- **Night (21 December 2026):** `Chapter3Night` uses the other chapters' rule (timed day: dusk at 65 % of
+  `DaySeconds`, night at 85 %; waiting-bar mode: dusk with two customers to go, night with the last; 3 s fades) and
+  fades `proto/room_night` over the room (half at dusk, full at night). Art and scripts in
+  `Store/cchapter_2026-12-21_night`.
 - **No candy jar, no flower pots** in chapter 3 (the table's decor is off; nobody waits).
 - **Not yet:** a shop for chapter 3 (after a day the player returns to the chapter's days), its price in stars, the
   first-day lesson, evening light. The old test screen (start card, own kitchen panel) still opens from the main

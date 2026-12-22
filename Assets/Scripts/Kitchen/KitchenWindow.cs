@@ -11,11 +11,18 @@ public static class KitchenWindow
     static readonly Vector2 GlassMin = new Vector2(0.502f, 0.556f), GlassMax = new Vector2(0.922f, 0.803f);
     const float ClusterX = 0.4035f, ClusterY = 0.6275f, ClusterW = 0.2953f, ClusterH = 0.1538f;   // the cluster's box on the palm picture (measured on palm.png)
 
-    /// Chapter 3 (21 December 2026): the snowy evening through the glass, covering it (Resources/Chapter3/window_view, a
-    /// piece of Gemini's winter cabin night, Store/cchapter_2026-11-25/gemini/v3_night.png; provisional). No apple tree.
+    /// Chapter 3 (21 December 2026): snowy hills through the glass, covering it, no tree (owner: "for kitchen in chapter 3,
+    /// we don't need any tree, but we need some kind of snow view day and night"): Resources/Chapter3/kitchen_snow_day,
+    /// with kitchen_snow_night fading in over it by the chapter 3 day's evening (Chapter3Night.Stage); painted by
+    /// Store/cchapter_2026-12-21_night/kitchen_snow.py. No apple tree.
+    private static Sprite Whole(string name)
+    {
+        var t = Resources.Load<Texture2D>("Chapter3/" + name);   // whole: new PNGs import as sliced sprites
+        return t != null ? Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f) : null;
+    }
     private static void Winter()
     {
-        var snow = Chapter.Art<Sprite>(3, "window_view"); if (snow == null) return;
+        var snow = Whole("kitchen_snow_day") ?? Chapter.Art<Sprite>(3, "window_view"); if (snow == null) return;
         Transform bg = null;
         foreach (var canvas in Object.FindObjectsOfType<Canvas>())
             if (canvas.gameObject.scene.name == "KitchenScene") { bg = canvas.transform.Find("bg"); if (bg != null) break; }
@@ -30,6 +37,14 @@ public static class KitchenWindow
         var w = rt.rect.width * 1.04f; var h = w / aspect; if (h < rt.rect.height * 1.04f) { h = rt.rect.height * 1.04f; w = h * aspect; }
         vrt.sizeDelta = new Vector2(w, h); vrt.anchoredPosition = Vector2.zero;
         var vi = view.GetComponent<Image>(); vi.sprite = snow; vi.preserveAspect = true; vi.raycastTarget = false;
+        var nightPic = Whole("kitchen_snow_night");
+        if (nightPic != null)
+        {
+            var nv = new GameObject("SnowNight", typeof(RectTransform), typeof(Image)); nv.transform.SetParent(rt, false);
+            var nrt = (RectTransform)nv.transform; nrt.anchorMin = nrt.anchorMax = vrt.anchorMin; nrt.sizeDelta = vrt.sizeDelta; nrt.anchoredPosition = vrt.anchoredPosition;
+            var ni = nv.GetComponent<Image>(); ni.sprite = nightPic; ni.preserveAspect = true; ni.raycastTarget = false; ni.color = new Color(1f, 1f, 1f, 0f);
+            var fade = go.AddComponent<KitchenWindowNight>(); fade.night = ni; fade.chapter3 = true;
+        }
         var tree = bg.Find("tree"); if (tree != null) tree.gameObject.SetActive(false);
     }
 
@@ -112,10 +127,11 @@ public static class KitchenWindow
 public class KitchenWindowNight : MonoBehaviour
 {
     public Image night, palmNight;
+    public bool chapter3;   // the chapter 3 snow view: its day's own evening (Chapter3Night; no DayNightTint runs on those days)
     static readonly Color Dusk = new Color(0.30f, 0.34f, 0.72f, 0.40f), Night = new Color(0.07f, 0.09f, 0.36f, 0.78f);   // DayNightTint.WindowDusk / WindowNight
     private void Update()
     {
-        var st = DayNightTint.CurrentStage;
+        var st = chapter3 ? Chapter3Night.Stage : DayNightTint.CurrentStage;
         var a = st <= 1f ? 0.5f * st : 0.5f + 0.5f * (st - 1f);
         if (night != null) night.color = new Color(1f, 1f, 1f, a);
         if (palmNight != null) palmNight.color = st <= 1f ? new Color(Dusk.r, Dusk.g, Dusk.b, Dusk.a * st) : Color.Lerp(Dusk, Night, st - 1f);

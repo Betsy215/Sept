@@ -22,7 +22,7 @@ public class Chapter3Kitchen : MonoBehaviour, IPointerClickHandler
         foreach (var c in FindObjectsOfType<Canvas>()) if (c.gameObject.scene.name == "KitchenScene") bg = c.transform.Find("bg");
         if (bg == null || bg.Find("c3milk") != null) return;
         Make(bg, "c3milk", "bigmilk", 1, new Vector2(0.49f, 0.455f), new Vector2(210f, 380f));   // on the counter, clear of the pull handle at the right edge
-        Make(bg, "c3cocoa", "bigcocoa", 2, new Vector2(0.735f, 0.455f), new Vector2(270f, 252f));
+        if (Chapter3Proto.CocoaOpen) Make(bg, "c3cocoa", "bigcocoa", 2, new Vector2(0.735f, 0.455f), new Vector2(270f, 252f));   // from hot cocoa's day on
     }
 
     private static void Make(Transform bg, string name, string picture, int kind, Vector2 at, Vector2 size)

@@ -37,7 +37,7 @@ public static class Chapter
     /// and the whole shop was bought by chapter 2's day 7 with $ 2,887 over; 0.40 gives about $ 500 a day.
     public static readonly float[] PayFactors = { 1f, 0.40f };
     public static float PayFactor(int chapter) => Pay.TipsOnly ? 1f : PayFactors[Mathf.Clamp(chapter - 1, 0, PayFactors.Length - 1)];   // no factor with tips and a day's pay (20 December 2026)
-    public static int Count = 2;                   // chapter 2 is on since 18 October 2026 (the owner: release with chapter 2); a field so a recipe can still flip it
+    public static int Count = 3;                   // chapter 3 is on since 21 December 2026 (the owner: the Christmas release with chapter 3); a field so a recipe can still flip it
     /// Test builds (TestFlight and development builds, never the store's) run with chapter 3 on (21 December 2026).
     public static bool TestBuild => !Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild());
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
