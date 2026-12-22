@@ -111,6 +111,9 @@ change. Fields, by group:
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
   Stars (paid with `BuyWithStars`); everything else → Coins. The $ tab shows only while the App Store offers a
   product (`DollarTabOffered`).
+- Chapters (since 21 December 2026, branch `worktree-recipe-flow`): every card is listed in every chapter; a card whose
+  item does nothing in `SessionManager.CurrentChapter` is locked with its chapters under the lock (`UsableChapters`,
+  `ChapterLockReason`; table in `Docs/shop-chapters-2026-12-21.md`).
 - `TryPurchaseItem` for coins: checks (owned, upgrade maxed, locked, affordable; candies have no cap since 26 November 2026), then pays first
   (`DeductScore`) and records (`PurchaseFoodItem`, `PurchaseCharacter`, `UpgradeFood`, `BuyCandies`,
   `BuyStarWithCoins`, `PurchaseDecor`); a failed record refunds. `ConfirmPurchase` logs `shopPurchase` on success.

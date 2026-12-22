@@ -19,7 +19,7 @@ public static class ShopFlourish
 
     private static bool Open(ShopItemController c) =>
         c != null && c.gameObject.activeInHierarchy && !c.isPurchased
-        && !SessionManager.IsLockedInShop(c.itemName) && !SessionManager.IsLockedInShop(c.gameObject.name);
+        && !ShopManager.IsLockedCard(c);   // also a card for another chapter (21 December 2026): its NEW waits for its chapter
 
     /// After the cards are laid out (and after every tab switch): tag the open cards not seen before.
     public static void ApplyTags(IEnumerable<ShopItemController> cards)
@@ -45,7 +45,7 @@ public static class ShopFlourish
     public static void MarkSeen(IEnumerable<ShopItemController> cards)
     {
         foreach (var c in cards)
-            if (c != null && c.gameObject.activeInHierarchy && !SessionManager.IsLockedInShop(c.itemName) && !SessionManager.IsLockedInShop(c.gameObject.name))
+            if (c != null && c.gameObject.activeInHierarchy && !ShopManager.IsLockedCard(c))
                 PlayerPrefs.SetInt(SeenKey + c.itemName, 1);
         PlayerPrefs.Save();
     }

@@ -228,6 +228,8 @@ public class ShopManager : MonoBehaviour
             ShowPurchaseFailedFeedback(SessionManager.LockReason(SessionManager.IsLockedInShop(item.itemName) ? item.itemName : item.gameObject.name));   // the card's lock stops taps; this stops every other path (16 October)
             return false;
         }
+        var chapterLock = ChapterLockReason(item);   // for another chapter (21 December 2026)
+        if (chapterLock != null) { ShowPurchaseFailedFeedback("Only in " + chapterLock); return false; }
 
         if (TabOf(item) == ShopTab.Stars)
         {
@@ -599,9 +601,10 @@ public class ShopManager : MonoBehaviour
         }
     }
 
-    /// A chapter 2 unlock (Cookies, Coconut) shown with a lock until that chapter is started (owner, 16 October)
-    private static bool IsLockedCard(ShopItemController card) =>
-        card != null && (SessionManager.IsLockedInShop(card.itemName?.Trim()) || SessionManager.IsLockedInShop(card.gameObject.name));
+    /// A chapter 2 unlock (Cookies, Coconut) shown with a lock until that chapter is started (owner, 16 October); and since
+    /// 21 December 2026 a card whose item does not work in the chapter being played (ChapterLockReason)
+    public static bool IsLockedCard(ShopItemController card) =>
+        card != null && (SessionManager.IsLockedInShop(card.itemName?.Trim()) || SessionManager.IsLockedInShop(card.gameObject.name) || ChapterLockReason(card) != null);
 
     private static void ShowCardLock(ShopItemController card, bool locked)
     {
@@ -619,6 +622,25 @@ public class ShopManager : MonoBehaviour
             t = go.transform;
         }
         if (t != null) t.gameObject.SetActive(locked);
+        // a card for another chapter says which, under its lock, which moves up a little to make room (21 December 2026)
+        var reason = locked ? ChapterLockReason(card) : null;
+        var h = ((RectTransform)icon).rect.height;
+        var words = icon.Find("LockWords");
+        if (words == null && reason != null)
+        {
+            var wgo = new GameObject("LockWords", typeof(RectTransform), typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+            wgo.transform.SetParent(icon, false);
+            var wrt = (RectTransform)wgo.transform; wrt.anchorMin = wrt.anchorMax = new Vector2(0.5f, 0.5f); wrt.pivot = new Vector2(0.5f, 0.5f);
+            wrt.sizeDelta = new Vector2(Mathf.Max(((RectTransform)icon).rect.width, 360f), h * 0.22f); wrt.anchoredPosition = new Vector2(0f, -h * 0.36f);
+            var tm = wgo.GetComponent<TextMeshProUGUI>();
+            var priceT = card.transform.Find("PriceText"); var pt = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (pt != null) { tm.font = pt.font; tm.fontSharedMaterial = pt.fontSharedMaterial; }   // the card's own letters
+            tm.enableWordWrapping = false; tm.enableAutoSizing = true; tm.fontSizeMax = h * 0.17f; tm.fontSizeMin = h * 0.08f;
+            tm.alignment = TextAlignmentOptions.Center; tm.color = PaperInk; tm.raycastTarget = false;
+            words = wgo.transform;
+        }
+        if (words != null) { words.gameObject.SetActive(reason != null); if (reason != null) words.GetComponent<TextMeshProUGUI>().text = reason; }
+        if (t != null) ((RectTransform)t).anchoredPosition = new Vector2(0f, reason != null ? h * 0.1f : 0f);
         // (0.59 grey at half strength: the 0.75 grey it had under the button's grey half tint, which is neutral now)
         var ii = icon.GetComponent<Image>(); if (ii != null && locked) { ii.color = new Color(0.59f, 0.59f, 0.59f, 0.5f); ii.canvasRenderer.SetColor(Color.white); }
     }
@@ -628,15 +650,45 @@ public class ShopManager : MonoBehaviour
     /// "and other things are being purchased" (owner). Their cookies stay in the book once the recipe is the player's.
     /// The big ice cream station left on 21 December 2026: it comes with chapter 2's day 7 (SessionManager.UpgradeDays).
     private static readonly string[] RemovedCards = { "Apple", "Juice", "Choux", "Cake", "Cookies", "Coconut", "IceCreamUpgrade" };
+    /// A card for another chapter is not hidden any more but shown locked (UsableChapters, 21 December 2026); before, the
+    /// chapter-only foods' cards (SessionManager.IsHeldBack), the candies after a chapter 3 day and, in chapter 3, every
+    /// coins card but chapter 3's own and the coin star were hidden here.
     private static bool IsHeldBackCard(ShopItemController card) =>
-        card != null && (SessionManager.IsHeldBack(card.itemName?.Trim()) || SessionManager.IsHeldBack(card.upgradeFoodType?.Trim()) || SessionManager.IsHeldBack(card.gameObject.name)
-                         || (card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
+        card != null && ((card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
                          || (card.itemName == "Candies" && !CandyGift.ShopOpen)        // candies are sold once day 3 is done (24 November 2026)
-                         || (card.itemName == "Candies" && SessionManager.CurrentChapter >= 3)   // not after a chapter 3 day: no waiting bars there (21 December 2026)
-                         || (CookieShop.Is(card.itemName) && SessionManager.CurrentChapter < 3)   // chapter 3's cards only after its days
-                         || (SessionManager.CurrentChapter >= 3 && TabOf(card) == ShopTab.Coins && !CookieShop.Is(card.itemName) && card.itemName != CoinStarCardName)   // and only they
+                         || (CookieShop.Is(card.itemName) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
+
+    /// The chapters a card's item works in (owner, 21 December 2026: "double check the shop items before we release. Make
+    /// sure the items that are not usable in a chapter getting locked, but I want to list all of them"; the table and the
+    /// reasons: Docs/shop-chapters-2026-12-21.md). Null: every chapter. A chapter 3 day is the cookie cafe
+    /// (Chapter3Proto): its own customers (all seven, whoever is hired, no tip multiplier), no waiting bars, no table, no
+    /// candy jar, no night light, no hired yoga lady; but the game's kitchen, so the ovens, the kitchen upgrade and the
+    /// kitchen decorations work there too.
+    private static readonly int[] Ch1Only = { 1 }, Ch2Only = { 2 }, Ch3Only = { 3 }, Ch1And2 = { 1, 2 };
+    private static int[] UsableChapters(ShopItemController c)
+    {
+        if (c == null) return null;
+        var name = c.itemName?.Trim(); var upgrade = c.upgradeFoodType?.Trim();
+        if (CookieShop.Is(name)) return Ch3Only;                                       // the cookie cafe's own upgrades
+        var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
+        if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
+        if (c.itemType == ItemType.Upgrade && upgrade == "CoffeeMachine") return Ch1Only;   // the coffee machine stands with the coffee (LevelManager)
+        if (c.itemType == ItemType.Character) return Ch1And2;                           // who comes to the truck (CustomerManager)
+        if (name == "Candies" || name == "PotFlowers" || name == "PotGreen" || name == YogaHire.ItemName || name == NightLight.ItemName) return Ch1And2;
+        return null;
+    }
+
+    /// "Chapter 3", "Chapter 1 & 2": the chapters a card is for when the chapter being played is not one of them; null
+    /// when the card's item works here.
+    public static string ChapterLockReason(ShopItemController c)
+    {
+        var list = UsableChapters(c); if (list == null || System.Array.IndexOf(list, SessionManager.CurrentChapter) >= 0) return null;
+        var shown = new List<string>();
+        foreach (var ch in list) if (ch <= Chapter.Count) shown.Add(ch.ToString());
+        return shown.Count > 0 ? "Chapter " + string.Join(" & ", shown) : null;
+    }
 
     // Scroll bounds of the card container, set by LayoutCards (16 October); before that the cards were placed by hand
     // in the scene (rows 900 apart, bottom 3290) and a finger drag could not reach the last rows
@@ -686,6 +738,8 @@ public class ShopManager : MonoBehaviour
         {
             var ra = a.itemName == RemoveAdsCardName; var rb = b.itemName == RemoveAdsCardName;
             if (ra != rb) return ra ? 1 : -1;                                   // Remove Ads at the very end
+            var la = ChapterLockReason(a) != null; var lb = ChapterLockReason(b) != null;
+            if (la != lb) return la ? 1 : -1;                                   // the cards for another chapter after this chapter's own (21 December 2026)
             return a.price != b.price ? a.price.CompareTo(b.price) : string.CompareOrdinal(a.itemName, b.itemName);
         });
         var bounds = new List<Rect>(); var priceX = new List<float>();
@@ -959,7 +1013,11 @@ public class ShopManager : MonoBehaviour
 
     public void ShowPurchasePopup(ShopItemController item)
     {
-        if (IsLockedCard(item)) return;   // a locked card opens nothing (20 November 2026)
+        if (IsLockedCard(item))   // a locked card opens nothing (20 November 2026); one for another chapter says which (21 December 2026)
+        {
+            var why = ChapterLockReason(item); if (why != null && !IsPurchasePopupOpen) ShowScoreLabelMessage("Only in " + why, playerScoreOriginalColor);
+            return;
+        }
         if (item == null || purchaseConfirmationPopup == null) return;
 
         currentPurchaseItem = item;
