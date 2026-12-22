@@ -41,7 +41,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// the customer who ordered it, like the food of the other chapters; at the counter cookies only, at the window seat
     /// one drink. true brings the plate and the mixed orders back.
     public static bool UsePlate;
-    private const float SeatLine = 0.408f;   // the window seat's cushion top in the room picture (room of 22 December 2026 evening), from the top
+    private const float SeatLine = 0.43f;    // 22 Dec 2026 round 4: the knee row on the cushion's front edge (cushion top 0.41, front edge 0.425 in the room picture; was 0.408, the knees fell below the seat)   // the window seat's cushion top in the room picture (room of 22 December 2026 evening), from the top
     public static float StandPatience = 55f, PatiencePerExtraItem = 12f, SeatPatience = 45f, EatSeconds = 10f, BakeSeconds = 8f;
     public static int BatchSize = 4, TrayCap = 6, PlateCap = 3, DrinkServes = 4;
     public static float CookiePrice = 14f, DrinkPrice = 8f, TipShare = 0.3f;
@@ -98,7 +98,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
     /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
     public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7 };
-    private const float RackX = -430f, RackPitch = 98f, TrayW = 250f;
+    private const float RackX = -385f, RackPitch = 98f, TrayW = 250f;
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = Creams, ToolTrash = Creams + 1;
 
@@ -132,9 +132,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // the small tables (owner, 22 December 2026 evening: "the customer to sit directly on the cushion ... the table should be
     // close to it and somehow the height should be making sense"): a bistro table (smalltable_tall: the painted table, its
     // leg longer) beside each seat, its top at the sitter's elbow, its foot on the floor before the seat
-    private const float SeatX = 235f, SmallTableX = 415f, SmallTableTopUp = 100f, SmallTableW = 260f, SmallTableH = 346f, SmallTableTopAt = 26f / 346f;
+    private const float SeatX = 235f, SmallTableX = 430f, SmallTableTopLine = 0.40f, SmallTableW = 280f, SmallTableH = 373f, SmallTableTopAt = 26f / 346f;   // round 4 (owner: "the tables should sit on the floor"): the top at 40 % of the screen, the feet on the floor in front of the window seat (about 55 %)
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
-    private const float SeatScale = 0.72f;   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
+    private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
     private static readonly Vector2[] PlateSlot = { new Vector2(-64f, 34f), new Vector2(64f, 34f), new Vector2(0f, -44f) };
 
@@ -292,7 +292,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         seatLayer = Layer("SeatGuests", cafe);   // whole, sitting on the cushion (no longer cut off at a table top)
         for (var s = 0; s < 2; s++)
         {
-            var side = s == 0 ? -1f : 1f; var topY = ySeat + SmallTableTopUp;
+            var side = s == 0 ? -1f : 1f; var topY = hh * (0.5f - SmallTableTopLine);
             var st = Img("SeatTable" + s, cafe, P("smalltable_tall") ?? P("smalltable"), new Vector2(side * SmallTableX, topY - SmallTableH * (0.5f - SmallTableTopAt)), new Vector2(SmallTableW, SmallTableH)); st.raycastTarget = false; st.preserveAspect = false;
             var hold = new GameObject("OnTable" + s, typeof(RectTransform)); seatTop[s] = (RectTransform)hold.transform; seatTop[s].SetParent(cafe, false);
             seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(220f, 160f);
@@ -334,7 +334,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // milk and the jar at the left of the board, the cocoa at its right ("Move the milk and cocoa on the table").
         // the creams stand on the cabinet's shelf itself (22 December 2026 evening: the cabinet has its own shelf, no rack)
         for (var b = 0; b < Creams; b++) MakeTool(b, P(CreamOn(b) ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + 100f), new Vector2(88f, 203f));
-        var bin = P("trashbin"); MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(345f, shelfBase + 84f), bin != null ? new Vector2(172f, 172f) : new Vector2(120f, 150f));
+        var bin = P("trashbin"); MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(370f, shelfBase + 84f), bin != null ? new Vector2(172f, 172f) : new Vector2(120f, 150f));
         MakeTool(ToolJar, P("jar"), new Vector2(-300f, yFront + 22f + 77f), new Vector2(100f, 154f));
         // the paper milk carton stands a little behind the glass bottle, the two overlapping (owner, 21 December 2026: "put
         // the paper packaging milk on the serve table as well ... a little behind the glass bottle"); the bottle serves,
@@ -923,7 +923,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         {
             var k = 900f / stand.rect.height; g.sitting = true; g.img.sprite = rest;
             g.rt.sizeDelta = new Vector2(rest.rect.width * k, rest.rect.height * k);
-            g.sitAt = SeatPos[seat] + new Vector2(0f, (rest.rect.height * 0.5f - row) * k * SeatScale); g.rt.anchoredPosition = g.sitAt;
+            g.sitAt = SeatPos[seat] + new Vector2(0f, (row - rest.rect.height * 0.5f) * k * SeatScale);   // row counts from the picture's top: the centre sits above the knee row (the sign was turned before 22 Dec 2026 round 4, the knees fell below the cushion) g.rt.anchoredPosition = g.sitAt;
         }
         var bitePic = g.sitting && SitBite ? Sit(g.who, "bite") : null;
         var bite = 0.6f;   // enjoying it: a crunch now and then
