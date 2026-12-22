@@ -30,9 +30,17 @@ public static class OvenAssigner
     }
 
     /// The note picture of a recipe: the kitchen's own sticker for it, else the menu sticker.
+    private static Sprite c3Note;
     public static Sprite NoteFor(string food)
     {
         if (string.IsNullOrEmpty(food)) return null;
+        // chapter 3's cookies: three of its own cookies on its plate, not the kitchen's coconut-cookie sticker (owner, 22
+        // December 2026: "use a sticker with some cookie on it, the cookies that we use in chapter 3")
+        if (food == "Cookies" && Chapter3Proto.DayOn)
+        {
+            if (c3Note == null) { var t = Resources.Load<Texture2D>("Chapter3/proto/oven_sticker"); if (t != null) c3Note = Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f); }
+            if (c3Note != null) return c3Note;
+        }
         if (notes.TryGetValue(food, out var s) && s != null) return s;
         s = Resources.Load<Sprite>("UI/stickers/" + food);
         if (s != null) notes[food] = s;

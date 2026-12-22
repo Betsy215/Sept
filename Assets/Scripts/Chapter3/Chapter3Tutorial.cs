@@ -63,14 +63,14 @@ public partial class Chapter3Proto
         {
             var ksm = KitchenSceneManager.Instance; var open = ksm != null && ksm.IsKitchenOpen;
             var oven = open ? KitchenOven(out var baking) : null;
-            if (!open) Guide("Swipe to the kitchen to bake cookies", FindRect("KitchenButton"));
-            else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake cookies", oven);
-            else if (!milkTaught && bigTaps == tapsAtStart && KitchenMilk() != null) Guide("Out of milk? Tap the big milk to refill the bottle", KitchenMilk());
-            else { milkTaught = true; Guide("The cookies are baking...", null); }
+            if (!open) Guide("Swipe to the kitchen to bake!", FindRect("KitchenButton"));
+            else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake", oven);
+            else if (!milkTaught && bigTaps == tapsAtStart && KitchenMilk() != null) Guide("Tap the big milk to fill up", KitchenMilk());
+            else { milkTaught = true; Guide("Cookies are baking...", null); }
             if (bigTaps != tapsAtStart) milkTaught = true;
             yield return null;
         }
-        Guide("Ding! Fresh cookies on the trays", null); yield return new WaitForSeconds(1.2f);
+        Guide("Ding! Cookies are ready", null); yield return new WaitForSeconds(1.2f);
         while (KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen)
         {
             var close = FindObjectOfType<CloseKitchenButton>();
@@ -80,7 +80,7 @@ public partial class Chapter3Proto
 
         // ---- the first customer orders the example cookie ----
         tutDesign = TreeDesign(); spawnTimer = SpawnGap;
-        Guide("A customer! Let's make their cookie", null);
+        Guide("Here's a customer! Let's make their cookie", null);
         while (tutGuest == null && running) yield return null;
         while (tutGuest != null && !tutGuest.waiting && running) yield return null;   // walked up, the bubble shows
 
@@ -92,16 +92,16 @@ public partial class Chapter3Proto
             if (c == null)
             {
                 if (board[0] != null && board[1] != null)
-                    Guide("The board is full: tap the trash can, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
-                else Guide("Tap the tree tray: a cookie goes on the board", trayRt[0]);
+                    Guide("Board's full! Tap the trash, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
+                else Guide("Tap the tree tray to grab a cookie", trayRt[0]);
             }
-            else if (c.steps.Length >= steps.Length) Guide("All done! Tap the cookie to serve it", c.view);
+            else if (c.steps.Length >= steps.Length) Guide("All done! Tap it to serve", c.view);
             else
             {
                 var next = steps[c.steps.Length]; var want = next == 'j' ? ToolJar : next - '0';
-                var words = next == 'j' ? "Now the sprinkles: tap the jar, then the cookie"
+                var words = next == 'j' ? "Now sprinkles: tap the jar, then the cookie"
                           : c.steps.Length == 0 ? "Tap the " + CreamName(want) + " cream, then the cookie"
-                          : "Then the " + CreamName(want) + " cream, then the cookie";
+                          : "Now the " + CreamName(want) + " cream, then the cookie";
                 Guide(words, tool == want ? c.view : toolRt[want]);
             }
             yield return null;
@@ -111,7 +111,7 @@ public partial class Chapter3Proto
         var g = tutGuest;
         if (g != null && g.visit == 0 && running)
         {
-            Guide("Served! Seated customers order a drink next", null);
+            Guide("Yay! Now they'll sit and want a drink", null);
             var waitUntil = Time.time + 2.5f; while (Time.time < waitUntil) yield return null;
             Guide(null, null);
             for (var t = 0f; t < 30f && g.rt != null && !(g.seat >= 0 && g.waiting && g.order.Exists(i => i.kind == 1 && !i.served)); t += Time.deltaTime) yield return null;
@@ -119,10 +119,11 @@ public partial class Chapter3Proto
             {
                 var inKitchen = KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen;
                 var close = inKitchen ? FindObjectOfType<CloseKitchenButton>() : null;
-                if (milk > 0 && !inKitchen) Guide("Tap the milk to serve it", milkImg != null ? milkImg.rectTransform : null);
+                if (milk > 0 && !inKitchen && !milkHeld) Guide("Tap the milk...", milkImg != null ? milkImg.rectTransform : null);   // two taps since 22 December 2026 evening
+                else if (milk > 0 && !inKitchen) Guide("...then their bubble!", g.bubble);
                 else if (milk > 0) Guide("Swipe back to serve the milk", close != null ? close.GetComponent<RectTransform>() : null);
-                else if (!inKitchen) Guide("The milk is empty: refill it in the kitchen", FindRect("KitchenButton"));
-                else Guide("Tap the big milk to refill the bottle", KitchenMilk());
+                else if (!inKitchen) Guide("Out of milk! Get more in the kitchen", FindRect("KitchenButton"));
+                else Guide("Tap the big milk to fill up", KitchenMilk());
                 yield return null;
             }
         }
@@ -130,7 +131,7 @@ public partial class Chapter3Proto
         // the day runs as usual from here
         tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
         var sm = SessionManager.Instance; if (sm != null) sm.MarkLessonSeen(TutorialId);
-        Guide("Great! Serve everyone before the day ends", null);
+        Guide("Nice! Keep everyone happy today", null);
         var shownUntil = Time.time + 2.5f; while (Time.time < shownUntil) yield return null;
         Guide(null, null);
 
@@ -141,7 +142,7 @@ public partial class Chapter3Proto
             for (var t = 0f; t < 20f && running && dirty[s]; t += Time.deltaTime)
             {
                 var sign = seatTop[s] != null ? seatTop[s].Find("CleanMe") as RectTransform : null;
-                Guide("Tap to clean the table: a $ 5 tip!", sign);
+                Guide("Tap to clean the table", sign);
                 yield return null;
             }
         TutorialEnd();
