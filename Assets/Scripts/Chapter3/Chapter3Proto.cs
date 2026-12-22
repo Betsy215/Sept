@@ -128,7 +128,7 @@ public class Chapter3Proto : MonoBehaviour
     // c3cookie, 720 px wide) times 1.5.
     private const float FloorLine = 0.585f, ShelfLine = 0.81f, TableFrontTop = 911f / 1564f, ShelfBase = 72f / 1564f;
     /// The table picture's flat top: from its far edge to where the cloth folds over the front (292 of its 653 rows).
-    private const float TableSurface = 292f / 653f;
+    private const float TableSurface = 323f / 653f;   // 22 Dec 2026 cloth (cream, snow blue lines, lace edge): its fold is lower
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.533f;   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -170,7 +170,8 @@ public class Chapter3Proto : MonoBehaviour
     public static readonly int[] DayGuests = { 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9 };   // the three-star count of a 150 s day; 21 Dec 2026 night: lowered from 6,6,7,7,8,8,8,9,9,9,10,10 after a timing test (9 needed 12 s a customer, 10 needed 10.5 s; a cookie takes a player 12-15 s), bonus days still the hardest
     public static string ShapeName(string picture) => DesignName(picture);
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
-    private const float ShelfX = 0.37f, ShelfTop = 0.1355f;   // the wall shelf in the room picture: where the hen stands, shares from the left and the top
+    private const float ShelfX = 0.37f, ShelfTop = 194f / 1564f;   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
+    // the wall shelf in the room picture: where the hen stands, shares from the left and the top
 
     public static void OpenInGame(LevelManager lm)
     {
