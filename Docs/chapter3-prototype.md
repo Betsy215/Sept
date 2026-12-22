@@ -82,13 +82,13 @@ jar. `Designs`, `DayShapes`, `DayGuests` in `Chapter3Proto`.
 | 2 | Gingerbread in a red dress | man 02j | + gingerbread | + red | 6 | milk |
 | 3 | Green tree with lights | tree 36j | 3 | + green | 7 | milk |
 | 4 | Gingerbread in overalls; hot cocoa (recipe card) | man 03j | 3 | 5 | 7 | milk or cocoa |
-| 5 | Cabin with pink hearts | cabin 156 | + cabin | + chocolate | 8 | milk or cocoa |
-| 6 | Striped mitten | mitten 645 | 4 | + blue (all 7) | 8 | milk or cocoa |
+| 5 | Cabin with pink hearts | cabin 156 | + cabin | + chocolate | 7 | milk or cocoa |
+| 6 | Striped mitten | mitten 645 | 4 | + blue (all 7) | 7 | milk or cocoa |
 | 7 | Chocolate gingerbread | man 102j | 4 | 7 | 8 | milk or cocoa |
-| 8 | Snowy cabin | cabin 106j | 4 | 7 | 9 | milk or cocoa |
-| 9 | Cabin with heart windows | cabin 16j | 4 | 7 | 9 | milk or cocoa |
-| 10 | none (all ten open) | | 4 | 7 | 9 | milk or cocoa |
-| 11, 12 (bonus) | none | | 4 | 7 | 10 | milk or cocoa |
+| 8 | Snowy cabin | cabin 106j | 4 | 7 | 8 | milk or cocoa |
+| 9 | Cabin with heart windows | cabin 16j | 4 | 7 | 8 | milk or cocoa |
+| 10 | none (all ten open) | | 4 | 7 | 8 | milk or cocoa |
+| 11, 12 (bonus) | none | | 4 | 7 | 9 | milk or cocoa |
 
 Every day is 150 s. The bonus days show on the map once day 10 is reached. No star day in chapter 3.
 `DayCreams` is not read: the rack fills by the open designs.
@@ -323,7 +323,7 @@ First stage: the same play, inside `GameSceneOne`.
   (`SessionManager.OpenChapter3ForTest`, save field `chapter3Claimed`); it has no price in stars yet.
 - **Days:** `Chapter3Proto.DayShapes` (2, 2, 3, 3, 4, ...: the star cookie on day 3, the round one on day 5, each with
   a "New cookie!" card through `RecipeCard` with the name `C3:<shape>`, the first time the day is played) and
-  `DayGuests` (6, 6, 7, 7, 8, ...: customers to serve for three stars; the top line shows "served 3 / 6").
+  `DayGuests` (6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9 since the 21 Dec night timing test: customers to serve for three stars; the top line shows "served 3 / 6").
   `BeginDay` stops every routine of the screen, so the card runs in its own routine started after it (`ShapeCard`).
 - **Kitchen window:** `KitchenWindow.Winter` shows `Resources/Chapter3/kitchen_snow_day` (snowy hills and a little
   fence, no tree: owner, 21 December 2026) with `kitchen_snow_night` fading in by `Chapter3Night.Stage`, and hides the

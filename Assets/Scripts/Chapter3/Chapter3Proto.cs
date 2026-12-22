@@ -167,7 +167,7 @@ public class Chapter3Proto : MonoBehaviour
     /// (the first DayShapes of Shapes: day 3 brings the star, day 5 the round one, each with a "New cookie!" card the
     /// first time) and the customers to serve for three stars. Provisional numbers.
     public static readonly int[] DayShapes = { 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4 };   // the shapes of the designs open that day (Designs)
-    public static readonly int[] DayGuests = { 6, 6, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10 };   // twelve days since 21 December 2026: the star day and the bonus days busier
+    public static readonly int[] DayGuests = { 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9 };   // the three-star count of a 150 s day; 21 Dec 2026 night: lowered from 6,6,7,7,8,8,8,9,9,9,10,10 after a timing test (9 needed 12 s a customer, 10 needed 10.5 s; a cookie takes a player 12-15 s), bonus days still the hardest
     public static string ShapeName(string picture) => DesignName(picture);
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
     private const float ShelfX = 0.37f, ShelfTop = 0.1355f;   // the wall shelf in the room picture: where the hen stands, shares from the left and the top
