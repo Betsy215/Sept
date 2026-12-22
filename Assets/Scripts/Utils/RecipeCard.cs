@@ -133,7 +133,7 @@ public static class RecipeCard
     public static Sprite Icon(string food)
     {
         if (icons.TryGetValue(food, out var s) && s != null) return s;
-        var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>("Chapter3/proto/" + food.Substring(Chapter3Shape.Length) + "_base_flat") : Resources.Load<Texture2D>("UI/icons/" + food);
+        var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>("Chapter3/cookies/" + food.Substring(Chapter3Shape.Length)) : Resources.Load<Texture2D>("UI/icons/" + food);
         s = tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : Resources.Load<Sprite>("UI/stickers/" + food);
         return icons[food] = s;
     }
