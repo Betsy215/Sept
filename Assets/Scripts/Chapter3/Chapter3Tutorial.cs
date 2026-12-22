@@ -1,0 +1,250 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// Chapter 3's first-day tutorial (owner, 22 December 2026: "we would need a tutorial for chapter 3 as well, so player
+/// know how to make the cookies. Give a quick tutorial for each step that includes the bake in the oven for cookies and
+/// also use one cookie as example to show how to make the cookie ... I want milk to be default so we can probably
+/// mention extra milk in the kitchen as well during tutorial").
+///
+/// Shown once, on chapter 3's day 1 the first time it is played (the save's lesson list: TutorialId). It looks like the
+/// other chapters' tutorial (TutorialDirector): the taped note with one line, the glowing cookie hand bobbing over the
+/// thing to tap. Unlike that one it blocks nothing: the player taps the real things, and every step goes on as soon as
+/// the screen shows it done, so a player who is quicker than the note is never held up. While it guides, the day's
+/// clock and the walk-ins wait (tutHold), and the guided customer has all the time in the world.
+///
+/// The steps, with the White Christmas tree (white cream, green cream, sprinkles) as the example cookie:
+///  1 to the kitchen; 2 tap an oven; 3 while it bakes: the big milk refills the table's milk bottle; 4 wait for the
+///  batch; 5 back to the counter; then the first customer walks in and orders the tree; 6 a tree from its tray onto the
+///  board; 7 white cream; 8 green cream; 9 the sprinkles; 10 the finished cookie to the customer; 11 seated, they order
+///  milk: tap the milk bottle; then the day runs as usual, and 12 the first table to clean is shown once.
+/// </summary>
+public partial class Chapter3Proto
+{
+    public const string TutorialId = "c3tutorial";
+    /// Test scripts (the editor bots) can switch the tutorial off.
+    public static bool SkipTutorial;
+    private bool tutHold;              // the tutorial holds the day: no clock, no walk-ins
+    private Guest tutGuest;            // the guided customer
+    private int tutDesign = -1;        // the next customer orders exactly this design
+    private int bigTaps;               // taps on the kitchen's big milk or cocoa bag
+
+    private GameObject tutCanvas;
+    private RectTransform tutRect, tutHand, tutNoteRt;
+    private TextMeshProUGUI tutWords;
+    private TapedNote tutNote;
+    private RectTransform tutTarget;   // what the hand points at now (null: no hand)
+    private string tutSaid;
+    private float tutBob, tutNoteY = NoteTop;
+
+    private bool TutorialDue(int day)
+    {
+        if (!Real || SkipTutorial || day != 1) return false;
+        var sm = SessionManager.Instance;
+        return sm != null && !sm.LessonSeen(TutorialId) && !sm.IsDayDone(level.CurrentDayIndex);
+    }
+
+    private IEnumerator Tutorial()
+    {
+        // after the day's cards ("New cookie!", "We're open!")
+        yield return null;
+        for (var pass = 0; pass < 2; pass++)   // twice: the "New cookie!" card hands over to the day board
+        {
+            while (RecipeCard.Running || DayBoard.Showing) yield return null;
+            yield return new WaitForSeconds(0.4f);
+        }
+        TutorialUi();
+
+        // ---- 1-5: bake a batch in the kitchen, and the big milk while it bakes ----
+        var bakesAtStart = bakes; var milkTaught = false; var tapsAtStart = bigTaps;
+        while (bakes == bakesAtStart)
+        {
+            var ksm = KitchenSceneManager.Instance; var open = ksm != null && ksm.IsKitchenOpen;
+            var oven = open ? KitchenOven(out var baking) : null;
+            if (!open) Guide("Swipe to the kitchen to bake cookies", FindRect("KitchenButton"));
+            else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake cookies", oven);
+            else if (!milkTaught && bigTaps == tapsAtStart && KitchenMilk() != null) Guide("Out of milk? Tap the big milk to refill the bottle", KitchenMilk());
+            else { milkTaught = true; Guide("The cookies are baking...", null); }
+            if (bigTaps != tapsAtStart) milkTaught = true;
+            yield return null;
+        }
+        Guide("Ding! Fresh cookies on the trays", null); yield return new WaitForSeconds(1.2f);
+        while (KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen)
+        {
+            var close = FindObjectOfType<CloseKitchenButton>();
+            Guide("Swipe back to the counter", close != null ? close.GetComponent<RectTransform>() : null);
+            yield return null;
+        }
+
+        // ---- the first customer orders the example cookie ----
+        tutDesign = TreeDesign(); spawnTimer = SpawnGap;
+        Guide("A customer! Let's make their cookie", null);
+        while (tutGuest == null && running) yield return null;
+        while (tutGuest != null && !tutGuest.waiting && running) yield return null;   // walked up, the bubble shows
+
+        // ---- 6-10: the tree from its tray, white cream, green cream, sprinkles, serve ----
+        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "03j";
+        while (running && tutGuest != null && tutGuest.order.Exists(i => i.kind == 0 && !i.served))
+        {
+            var c = TutorialCookie(steps);
+            if (c == null)
+            {
+                if (board[0] != null && board[1] != null)
+                    Guide("The board is full: tap the trash can, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
+                else Guide("Tap the tree tray: a cookie goes on the board", trayRt[0]);
+            }
+            else if (c.steps.Length >= steps.Length) Guide("All done! Tap the cookie to serve it", c.view);
+            else
+            {
+                var next = steps[c.steps.Length]; var want = next == 'j' ? ToolJar : next - '0';
+                var words = next == 'j' ? "Now the sprinkles: tap the jar, then the cookie"
+                          : c.steps.Length == 0 ? "Tap the " + CreamName(want) + " cream, then the cookie"
+                          : "Then the " + CreamName(want) + " cream, then the cookie";
+                Guide(words, tool == want ? c.view : toolRt[want]);
+            }
+            yield return null;
+        }
+
+        // ---- 11: seated, they order milk ----
+        var g = tutGuest;
+        if (g != null && g.visit == 0 && running)
+        {
+            Guide("Served! Seated customers order a drink next", null);
+            var waitUntil = Time.time + 2.5f; while (Time.time < waitUntil) yield return null;
+            Guide(null, null);
+            for (var t = 0f; t < 30f && g.rt != null && !(g.seat >= 0 && g.waiting && g.order.Exists(i => i.kind == 1 && !i.served)); t += Time.deltaTime) yield return null;
+            while (running && g.rt != null && g.waiting && g.order.Exists(i => i.kind == 1 && !i.served))
+            {
+                var inKitchen = KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen;
+                var close = inKitchen ? FindObjectOfType<CloseKitchenButton>() : null;
+                if (milk > 0 && !inKitchen) Guide("Tap the milk to serve it", milkImg != null ? milkImg.rectTransform : null);
+                else if (milk > 0) Guide("Swipe back to serve the milk", close != null ? close.GetComponent<RectTransform>() : null);
+                else if (!inKitchen) Guide("The milk is empty: refill it in the kitchen", FindRect("KitchenButton"));
+                else Guide("Tap the big milk to refill the bottle", KitchenMilk());
+                yield return null;
+            }
+        }
+
+        // the day runs as usual from here
+        tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
+        var sm = SessionManager.Instance; if (sm != null) sm.MarkLessonSeen(TutorialId);
+        Guide("Great! Serve everyone before the day ends", null);
+        var shownUntil = Time.time + 2.5f; while (Time.time < shownUntil) yield return null;
+        Guide(null, null);
+
+        // ---- 12: the first table to clean, once ----
+        for (var t = 0f; t < 120f && running && !dirty[0] && !dirty[1]; t += Time.deltaTime) yield return null;
+        var s = dirty[0] ? 0 : dirty[1] ? 1 : -1;
+        if (s >= 0)
+            for (var t = 0f; t < 20f && running && dirty[s]; t += Time.deltaTime)
+            {
+                var sign = seatTop[s] != null ? seatTop[s].Find("CleanMe") as RectTransform : null;
+                Guide("Tap to clean the table: a $ 5 tip!", sign);
+                yield return null;
+            }
+        TutorialEnd();
+    }
+
+    /// The design the tutorial uses: the White Christmas tree (shape 0, open on day 1).
+    private static int TreeDesign() { for (var d = 0; d < Designs.Length; d++) if (Designs[d].shape == 0 && Designs[d].day == 1) return d; return 0; }
+    /// The tree on the board that is furthest along the example's steps (null: none on the board).
+    private Cookie TutorialCookie(string steps)
+    {
+        Cookie best = null;
+        foreach (var c in board) if (c != null && c.view != null && c.shape == 0 && steps.StartsWith(c.steps) && (best == null || c.steps.Length > best.steps.Length)) best = c;
+        return best;
+    }
+    private static string CreamName(int b) => b switch { 0 => "white", 1 => "chocolate", 2 => "red", 3 => "green", 4 => "blue", 5 => "pink", 6 => "yellow", _ => "" };
+
+    // ---- the kitchen's pieces ----
+    private static RectTransform KitchenOven(out bool baking)
+    {
+        baking = false; OvenKitchenBase pick = null;
+        foreach (var o in FindObjectsOfType<OvenKitchenBase>())
+        {
+            if (o == null || !o.owned || !o.gameObject.activeInHierarchy || o.gameObject.scene.name != "KitchenScene") continue;
+            if (o.IsBaking) { baking = true; return o.GetComponent<RectTransform>(); }
+            if (pick == null) pick = o;
+        }
+        return pick != null ? pick.GetComponent<RectTransform>() : null;
+    }
+    private static bool OvenBaking() { KitchenOven(out var baking); return baking; }
+    private static RectTransform KitchenMilk()
+    {
+        foreach (var k in FindObjectsOfType<Chapter3Kitchen>()) if (k != null && k.kind == 1 && k.gameObject.activeInHierarchy) return k.GetComponent<RectTransform>();
+        return null;
+    }
+    private static RectTransform FindRect(string name) { var o = GameObject.Find(name); return o != null ? o.GetComponent<RectTransform>() : null; }
+
+    // ---- the note and the hand ----
+    private const float NoteW = 940f, NoteH1 = 210f, NoteLine = 70f, NoteTop = -330f;
+
+    private void TutorialUi()
+    {
+        if (tutCanvas != null) return;
+        tutCanvas = new GameObject("Chapter3Tutorial", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));   // no raycaster: it never takes a tap
+        var canvas = tutCanvas.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 60;
+        var scaler = tutCanvas.GetComponent<CanvasScaler>(); scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1080f, 1920f); scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+        tutRect = (RectTransform)tutCanvas.transform;
+
+        var box = new GameObject("Note", typeof(RectTransform), typeof(Image)).GetComponent<Image>(); box.transform.SetParent(tutRect, false); box.raycastTarget = false;
+        tutNoteRt = box.rectTransform; tutNoteRt.anchorMin = tutNoteRt.anchorMax = tutNoteRt.pivot = new Vector2(0.5f, 1f);
+        tutNoteRt.anchoredPosition = new Vector2(0f, NoteTop); tutNoteRt.sizeDelta = new Vector2(NoteW, NoteH1);
+        tutWords = new GameObject("Words", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>(); tutWords.transform.SetParent(tutNoteRt, false);
+        if (font != null) tutWords.font = font; tutWords.raycastTarget = false;
+        tutNote = TapedNote.Dress(box, tutWords, 60f); TapedNote.FitWords(tutWords.rectTransform);
+        foreach (var gr in tutNoteRt.GetComponentsInChildren<Graphic>(true)) gr.raycastTarget = false;
+        box.gameObject.SetActive(false);
+
+        var hand = new GameObject("Hand", typeof(RectTransform), typeof(Image)).GetComponent<Image>(); hand.transform.SetParent(tutRect, false);
+        hand.sprite = Resources.Load<Sprite>("Tutorial/pointer_hand") ?? Resources.Load<Sprite>("Tutorial/arrow"); hand.preserveAspect = true; hand.raycastTarget = false;
+        tutHand = hand.rectTransform; tutHand.anchorMin = tutHand.anchorMax = new Vector2(0.5f, 0.5f); tutHand.pivot = new Vector2(0.5f, 0f); tutHand.sizeDelta = new Vector2(170f, 170f);
+        var cg = hand.gameObject.AddComponent<CanvasGroup>(); cg.blocksRaycasts = false; cg.interactable = false;
+        GlowFx.Shine(hand);
+        hand.gameObject.SetActive(false);
+    }
+
+    /// One line on the note (null: no note) and the hand over target (null: no hand). Called every frame of a step.
+    private void Guide(string words, RectTransform target)
+    {
+        if (tutCanvas == null) return;
+        var hidden = Time.timeScale == 0f || RecipeCard.Running || DayBoard.Showing;   // paused, or a card is up
+        tutTarget = target;
+        var noteOn = !hidden && !string.IsNullOrEmpty(words);
+        if (noteOn && words != tutSaid)
+        {
+            tutWords.text = words; tutNoteRt.sizeDelta = new Vector2(NoteW, NoteH1); tutWords.ForceMeshUpdate();
+            tutNoteRt.sizeDelta = new Vector2(NoteW, NoteH1 + (Mathf.Max(1, tutWords.textInfo.lineCount) - 1) * NoteLine);
+        }
+        var wasOn = tutNoteRt.gameObject.activeSelf;
+        if (noteOn != wasOn) tutNoteRt.gameObject.SetActive(noteOn);
+        if (noteOn && (!wasOn || words != tutSaid) && tutNote != null && !wasOn) tutNote.Appear();   // slides in when it newly shows, as TutorialDirector's
+        if (noteOn) tutSaid = words; else if (string.IsNullOrEmpty(words)) tutSaid = null;
+
+        var handOn = !hidden && target != null && target.gameObject.activeInHierarchy;
+        if (tutHand.gameObject.activeSelf != handOn) tutHand.gameObject.SetActive(handOn);
+        if (!handOn) return;
+        // the fingertip just over the target's top edge, bobbing up and down (TutorialDirector.Pulse)
+        var corners = new Vector3[4]; target.GetWorldCorners(corners);
+        var top = (corners[1] + corners[2]) * 0.5f;
+        var canvas = target.GetComponentInParent<Canvas>(); var cam = canvas != null && canvas.rootCanvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.rootCanvas.worldCamera : null;
+        var screen = RectTransformUtility.WorldToScreenPoint(cam, top);
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(tutRect, screen, null, out var local)) return;
+        tutBob += Time.unscaledDeltaTime * 6.5f;
+        tutHand.anchoredPosition = local + new Vector2(0f, 6f + 26f + 26f * Mathf.Sin(tutBob));
+        // the note goes down to the middle when the hand works in its band at the top
+        var fromTop = tutRect.rect.height * 0.5f - local.y;
+        var y = fromTop < -NoteTop + NoteH1 + 230f ? -tutRect.rect.height * 0.46f : NoteTop;
+        if (!Mathf.Approximately(tutNoteY, y)) { tutNoteY = y; tutNoteRt.anchoredPosition = new Vector2(0f, y); }   // only on a change: the note's own slide and sway move it too
+    }
+
+    private void TutorialEnd()
+    {
+        if (tutCanvas != null) Destroy(tutCanvas);
+        tutCanvas = null; tutRect = tutHand = tutNoteRt = null; tutWords = null; tutNote = null; tutSaid = null; tutTarget = null;
+        tutHold = false; tutGuest = null; tutDesign = -1; tutNoteY = NoteTop;
+    }
+}

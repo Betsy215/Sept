@@ -24,7 +24,7 @@ using UnityEngine.UI;
 ///    powder (four serves, refilled from the cocoa bag in the kitchen) stirred into a red mug, the full mug serves.
 /// Everything a tester may want to change is in the numbers below. The art is placeholder (Docs/tools/c3art.py).
 /// </summary>
-public class Chapter3Proto : MonoBehaviour
+public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: Chapter3Tutorial.cs
 {
     // ---- the numbers ----
     public static int GuestsPerDay = 8;
@@ -57,7 +57,7 @@ public class Chapter3Proto : MonoBehaviour
     private class Design { public int shape, day; public string steps, name; }
     private static readonly Design[] Designs =
     {
-        new Design { shape = 0, steps = "06j",  day = 1, name = "White Christmas tree" },
+        new Design { shape = 0, steps = "03j",  day = 1, name = "White Christmas tree" },   // green frills since 22 December 2026 (owner: the yellow hid on the order icon)
         new Design { shape = 1, steps = "50",   day = 1, name = "Pink snowflake mitten" },
         new Design { shape = 2, steps = "02j",  day = 2, name = "Gingerbread in a red dress" },
         new Design { shape = 0, steps = "36j",  day = 3, name = "Green tree with lights" },
@@ -129,6 +129,7 @@ public class Chapter3Proto : MonoBehaviour
     private const float FloorLine = 0.585f, ShelfLine = 0.81f, TableFrontTop = 911f / 1564f, ShelfBase = 72f / 1564f;
     /// The table picture's flat top: from its far edge to where the cloth folds over the front (292 of its 653 rows).
     private const float TableSurface = 323f / 653f;   // 22 Dec 2026 cloth (cream, snow blue lines, lace edge): its fold is lower
+    private const float SmallTableGrow = 70f, SmallTableTop = -160f;   // the small table: taller by this; where its top is, from the seat line
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.533f;   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -145,7 +146,7 @@ public class Chapter3Proto : MonoBehaviour
         go.AddComponent<Chapter3Proto>();
     }
     public void Close() { Instance = null; Destroy(gameObject); }
-    private void OnDestroy() { if (Instance == this) { Instance = null; DayOn = false; } }
+    private void OnDestroy() { TutorialEnd(); if (Instance == this) { Instance = null; DayOn = false; } }
 
     // ---- as a day of the game (owner, 21 December 2026: "the current game play overall looks good, i want you to start
     // building this for real, so chapter 3 should have everything our regular chapter has, pause button, setting button,
@@ -224,6 +225,7 @@ public class Chapter3Proto : MonoBehaviour
             for (var b = 0; b < Creams; b++) if (CreamOn(b) && !before[b] && toolRt[b] != null) GlowFx.Shine(toolRt[b].GetComponent<Image>());
         }
         if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else DayBoard.Show(false);   // "We're open!", as on every day
+        if (TutorialDue(day)) { tutHold = true; StartCoroutine(Tutorial()); }   // chapter 3 day 1, the first time (Chapter3Tutorial)
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
 
@@ -238,7 +240,7 @@ public class Chapter3Proto : MonoBehaviour
         if (Real) { DayOn = true; StartCoroutine(BeginInGame()); } else StartCard();
     }
 
-    private void Clear() { StopAllCoroutines(); kitchen = null; kitchenNote = null; moneyTxt = guestsTxt = null; for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
+    private void Clear() { StopAllCoroutines(); TutorialEnd(); kitchen = null; kitchenNote = null; moneyTxt = guestsTxt = null; for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
 
     private void StartCard()
     {
@@ -272,7 +274,7 @@ public class Chapter3Proto : MonoBehaviour
         // the canvas's own height; in its very first frame the scaler has not run yet, so ask for the layout first
         Canvas.ForceUpdateCanvases(); var hh = root.rect.height; if (hh < 1900f) hh = Mathf.Max(1920f, 1080f * Screen.height / Mathf.Max(1, Screen.width));
         var yFloor = hh * (0.5f - FloorLine); var yShelf = hh * (0.5f - ShelfLine); var yBottom = -hh * 0.5f;
-        StandPos = new Vector2(0f, yFloor - 170f); StandHead = new Vector2(0f, yFloor + 150f);   // big, cut off by the table, as in the other chapters
+        StandPos = new Vector2(0f, yFloor - 20f); StandHead = new Vector2(0f, yFloor + 300f);   // big, cut off by the table; 150 higher since 22 December 2026 (owner: only their head and shoulders showed)
         // the two ends of the window seat (room 7, "plum evening"), a small table before each; a seated customer sits in
         // its seated picture (SitAndEat; the standing one where there is none), the legs cut off at the table top
         var ySeat = hh * (0.5f - SeatLine); SeatPos[0] = new Vector2(-305f, ySeat); SeatPos[1] = new Vector2(295f, ySeat);
@@ -282,7 +284,15 @@ public class Chapter3Proto : MonoBehaviour
         Chapter3Night.Begin(Full("RoomNight", cafe, null), this);   // the painted night fades in over the room at dusk and night
         var clip = Layer("SeatClip", cafe); var raise = hh * 0.5f + ySeat - 76f; clip.offsetMin = new Vector2(0f, raise); clip.gameObject.AddComponent<RectMask2D>();
         seatLayer = Layer("SeatGuests", clip); seatLayer.offsetMin = new Vector2(0f, -raise);
-        for (var s = 0; s < 2; s++) Img("SeatTable" + s, cafe, P("smalltable"), new Vector2(SeatPos[s].x, SeatPos[s].y - 136f), new Vector2(230f, 310f)).raycastTarget = false;
+        for (var s = 0; s < 2; s++)
+        {
+            // larger since 22 December 2026 (owner: "make table larger"); its top at the same height as before
+            Img("SeatTable" + s, cafe, P("smalltable"), new Vector2(SeatPos[s].x, SeatPos[s].y - 136f - SmallTableGrow * 0.5f), new Vector2(230f, 310f) * (1f + SmallTableGrow / 310f)).raycastTarget = false;
+            var hold = new GameObject("OnTable" + s, typeof(RectTransform)); seatTop[s] = (RectTransform)hold.transform; seatTop[s].SetParent(cafe, false);
+            seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(260f, 200f);
+            seatTop[s].anchoredPosition = new Vector2(SeatPos[s].x, SeatPos[s].y + SmallTableTop);
+            dirty[s] = cleaning[s] = false; seatFood[s].Clear();
+        }
         standLayer = Layer("StandGuest", cafe);
         tableLayer = Layer("Table", cafe);
         // the table and its cabinet again, over the customers: the same painting from the cloth's far edge down
@@ -378,7 +388,7 @@ public class Chapter3Proto : MonoBehaviour
     private void Update()
     {
         if (!running) return;
-        var dt = Time.deltaTime; clock += dt; spawnTimer += dt;
+        var dt = Time.deltaTime; if (!tutHold) { clock += dt; spawnTimer += dt; }   // the first-day tutorial holds the day (Chapter3Tutorial)
         for (var o = 0; o < 2; o++)
         {
             if (oven[o] <= 0f) continue;
@@ -390,7 +400,7 @@ public class Chapter3Proto : MonoBehaviour
         Tick(standing); Tick(seats[0]); Tick(seats[1]);
         if (kitchenNote != null) kitchenNote.text = standing != null && standing.waiting ? (NoPatience ? "A customer is waiting" : "Customer waiting: " + Mathf.CeilToInt(standing.patience) + " s") : "";
         if (NoPatience) { Hud(); if (clock >= DaySeconds) EndDay(); }
-        else if (spawned >= GuestsPerDay && gone >= GuestsPerDay) EndDay();
+        else if (spawned >= GuestsPerDay && gone >= GuestsPerDay && !dirty[0] && !dirty[1]) EndDay();
     }
 
     private void Hud()
@@ -423,7 +433,7 @@ public class Chapter3Proto : MonoBehaviour
         for (var c = t.childCount - 1; c >= 0; c--) Destroy(t.GetChild(c).gameObject);
         if (tray[i] == 0) { var ghost = CookieView(t, new Cookie { shape = i }, false, 92f, new Vector2(0f, 10f)); ghost.gameObject.AddComponent<CanvasGroup>().alpha = 0.25f; }
         for (var k = 0; k < tray[i]; k++) CookieView(t, new Cookie { shape = i }, false, 92f, TrayPlace[Mathf.Min(k, TrayPlace.Length - 1)]);
-        var n = Txt("Count", t, tray[i].ToString(), 40f, Color.white, new Vector2(80f, -40f), new Vector2(70f, 50f)); Outline(n);
+        // no count on the tray: the cookies on it show it (owner, 22 December 2026)
     }
 
     public void TapTray(int i)
@@ -592,7 +602,7 @@ public class Chapter3Proto : MonoBehaviour
         if (kind == 1) milk--; else cocoa--;
         DrawDrinks(); Serve(g, item);
     }
-    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    public void TapBig(int kind) { if (!running) return; bigTaps++; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
     private void DrawDrinks()
     {
         var per = CookieShop.Serves;   // with two bottles the back one empties first
@@ -680,7 +690,8 @@ public class Chapter3Proto : MonoBehaviour
     private void Order(Guest g, bool first, Vector2 bubbleFoot, float size)
     {
         g.order.Clear();
-        if (first)
+        if (first && tutDesign >= 0) { g.order.Add(new Item { kind = 0, design = tutDesign, shape = Designs[tutDesign].shape }); tutDesign = -1; tutGuest = g; }   // the tutorial's cookie
+        else if (first)
         {
             var cookies = Random.value < 0.6f ? 1 : 2;
             for (var k = 0; k < cookies; k++)
@@ -724,7 +735,7 @@ public class Chapter3Proto : MonoBehaviour
 
     private void Tick(Guest g)
     {
-        if (g == null || !g.waiting || NoPatience) return;
+        if (g == null || !g.waiting || NoPatience || (tutHold && g == tutGuest)) return;
         g.patience -= Time.deltaTime; var k = Mathf.Clamp01(g.patience / g.patienceMax);
         if (g.bar != null) { g.bar.anchorMax = new Vector2(k, 1f); g.bar.GetComponent<Image>().color = Color.Lerp(new Color(0.9f, 0.3f, 0.25f), new Color(0.4f, 0.78f, 0.4f), k); }
         if (g.patience <= 0f) { g.waiting = false; g.whole = false; if (g.bubble != null) Destroy(g.bubble.gameObject); StartCoroutine(Leave(g, false)); }
@@ -741,6 +752,89 @@ public class Chapter3Proto : MonoBehaviour
         }
         return best;
     }
+    // The small tables (owner, 22 December 2026): a seated customer's plate and drink stand on their table; when they leave
+    // the table is left with an empty plate and crumbs and a cleaning sign; a tap wipes it clean and brings a $ 5 tip.
+    // The seat is not free again until it is clean, and the day ends only when both tables are clean.
+    private readonly RectTransform[] seatTop = new RectTransform[2];
+    private readonly bool[] dirty = new bool[2], cleaning = new bool[2];
+    private readonly List<Item>[] seatFood = { new List<Item>(), new List<Item>() };
+    public const float SeatTip = 5f, SeatStay = 3f, CleanSeconds = 1.6f;
+    private int FreeSeat() { for (var i = 0; i < 2; i++) if (seats[i] == null && !dirty[i]) return i; return -1; }
+
+    private void ShowTable(int s, List<Item> items, bool empty)
+    {
+        var t = seatTop[s]; if (t == null) return;
+        for (var c = t.childCount - 1; c >= 0; c--) Destroy(t.GetChild(c).gameObject);
+        if (items == null || items.Count == 0) return;
+        var cookies = items.FindAll(i => i.kind == 0); var drinks = items.FindAll(i => i.kind != 0);
+        var px = drinks.Count > 0 && !empty ? -34f : 0f;
+        if (cookies.Count > 0 || empty)
+        {
+            var pl = Img("Plate", t, P("plate"), new Vector2(px, 0f), new Vector2(150f, 129f)); pl.raycastTarget = false;
+            if (empty) { var cr = Img("Crumbs", t, P("crumbs"), new Vector2(px, 6f), new Vector2(96f, 40f)); cr.raycastTarget = false; }
+            else for (var k = 0; k < cookies.Count; k++)
+                {
+                    var it = cookies[k]; var at = new Vector2(px + (cookies.Count == 1 ? 0f : (k == 0 ? -24f : 24f)), 22f + k * 6f);
+                    var v = CookieView(t, new Cookie { shape = it.shape, steps = it.design >= 0 ? Designs[it.design].steps : "" }, false, 82f, at);
+                    foreach (var im in v.GetComponentsInChildren<Image>()) im.raycastTarget = false;
+                }
+        }
+        if (!empty)
+            for (var k = 0; k < drinks.Count; k++)
+            {
+                var milk = drinks[k].kind == 1; var size = milk ? new Vector2(52f, 78f) : new Vector2(78f, 67f);
+                var cup = Img("Drink", t, P(milk ? "cup_milk" : "cup_cocoa"), new Vector2(cookies.Count > 0 ? 62f + k * 40f : -20f + k * 50f, 30f), size); cup.raycastTarget = false;
+            }
+    }
+
+    private void MakeDirty(int s)
+    {
+        if (s < 0 || seatTop[s] == null) return;
+        dirty[s] = true; ShowTable(s, seatFood[s], true);
+        var sign = Img("CleanMe", seatTop[s], P("clean_sign") ?? Resources.Load<Sprite>("DailyTreats/sparkles"), new Vector2(0f, 150f), new Vector2(120f, 120f));
+        Tap(sign, () => { if (!cleaning[s]) StartCoroutine(CleanTable(s)); });
+        StartCoroutine(Pop(sign.rectTransform)); StartCoroutine(Bob(sign.rectTransform)); Sfx("Audio/pop");
+    }
+    private static IEnumerator Bob(RectTransform rt)
+    {
+        var y0 = rt.anchoredPosition.y;
+        for (var t = 0f; rt != null; t += Time.deltaTime) { rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, y0 + 10f * Mathf.Sin(t * 4f)); rt.localRotation = Quaternion.Euler(0f, 0f, 6f * Mathf.Sin(t * 2.3f)); yield return null; }
+    }
+    private IEnumerator CleanTable(int s)
+    {
+        cleaning[s] = true; var t = seatTop[s];
+        var sign = t.Find("CleanMe"); if (sign != null) Destroy(sign.gameObject);
+        var cloth = Img("Cloth", t, P("clean_cloth") ?? P("clean_sign"), new Vector2(0f, 30f), new Vector2(120f, 96f)); cloth.raycastTarget = false;
+        var sparkle = Resources.Load<Sprite>("DailyTreats/sparkles"); var nextSpark = 0f;
+        Sfx("Audio/paper_flip");
+        for (var x = 0f; x < CleanSeconds; x += Time.deltaTime)
+        {
+            if (cloth == null) yield break;
+            cloth.rectTransform.anchoredPosition = new Vector2(70f * Mathf.Sin(x * 11f), 24f + 8f * Mathf.Sin(x * 22f));
+            cloth.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 12f * Mathf.Sin(x * 11f));
+            if (x > CleanSeconds * 0.45f) { var pl = t.Find("Plate"); if (pl != null) Destroy(pl.gameObject); var cr = t.Find("Crumbs"); if (cr != null) Destroy(cr.gameObject); }
+            if (x >= nextSpark && sparkle != null)
+            {
+                nextSpark += 0.18f; var sp = Img("Spark", t, sparkle, new Vector2(Random.Range(-90f, 90f), Random.Range(0f, 90f)), new Vector2(54f, 54f)); sp.raycastTarget = false;
+                StartCoroutine(FadeAway(sp, 0.6f));
+                if (Random.value < 0.4f) Sfx("Audio/paper_flip");
+            }
+            yield return null;
+        }
+        if (cloth != null) Destroy(cloth.gameObject);
+        ShowTable(s, null, false); seatFood[s].Clear(); dirty[s] = false; cleaning[s] = false;
+        // the seated customer's tip: $ 5 each (owner, 22 December 2026), with the game's receipt and sound
+        if (Real) { var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f); }
+        else money += SeatTip;
+        Hud(); Sfx("Audio/Stars/chime_2");
+    }
+    private static IEnumerator FadeAway(Image img, float seconds)
+    {
+        var rt = img.rectTransform; var c = img.color;
+        for (var t = 0f; t < seconds && img != null; t += Time.deltaTime) { img.color = new Color(c.r, c.g, c.b, 1f - t / seconds); rt.localScale = Vector3.one * (0.6f + 0.8f * t / seconds); rt.anchoredPosition += new Vector2(0f, 60f * Time.deltaTime); yield return null; }
+        if (img != null) Destroy(img.gameObject);
+    }
+
     private Guest GuestOf(Item item) { foreach (var g in new[] { standing, seats[0], seats[1] }) if (g != null && g.order.Contains(item)) return g; return null; }
 
     private void Serve(Guest g, Item item)
@@ -755,14 +849,15 @@ public class Chapter3Proto : MonoBehaviour
             // the game's money rule (20 December 2026): the food pays nothing, the customer leaves a tip; here by speed
             var took = clock - g.since; var sc = level.scoreManager;
             if (sc != null && g.visit == 0) { var full = TipSeconds + TipSecondsPerExtra * (g.order.Count - 1); sc.AwardOrderCompletionBonus(Mathf.Max(0f, full - took), full, 0f, 1f); }
-            else if (sc != null) sc.AwardOrderCompletionBonus(took <= SeatTipFast ? 3f : 0f, 10f, 0f, 1f);
+            // a seated customer tips $ 5 when their table is cleaned (CleanTable), not for the seat order (22 December 2026)
         }
         else money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax)));
         Hud();
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = g.sitting ? Sit(g.who, "rest") : Face(g.who, true);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayOrderComplete();   // the game's own "paid" sound
         if (g.visit == 0) servedAtCounter++;
-        var seat = g.visit == 0 ? System.Array.IndexOf(seats, null) : -1;
+        var seat = g.visit == 0 ? FreeSeat() : -1;
+        if (g.seat >= 0) { seatFood[g.seat] = new List<Item>(g.order); ShowTable(g.seat, seatFood[g.seat], false); }   // the seat order on their table
         if (seat >= 0) StartCoroutine(SitAndEat(g, seat)); else StartCoroutine(Leave(g, true));
     }
 
@@ -773,6 +868,7 @@ public class Chapter3Proto : MonoBehaviour
         if (g.rt == null) yield break; g.rt.SetParent(seatLayer, true);   // seated: behind the small table, cut off at its top
         // the seated picture where there is one (else the standing one, cut off): its head as big as the standing head
         // (same pixels, so the standing picture's scale), the thighs on the cushion line
+        seatFood[seat] = new List<Item>(g.order); ShowTable(seat, seatFood[seat], false);   // what they were served, on their table
         g.sitAt = SeatPos[seat]; var rest = Sit(g.who, "rest"); var stand = Face(g.who, true);
         if (rest != null && stand != null && SitRow.TryGetValue(g.who, out var row))
         {
@@ -790,14 +886,15 @@ public class Chapter3Proto : MonoBehaviour
             yield return null;
         }
         g.rt.anchoredPosition = g.sitAt; g.visit = 1; g.img.sprite = g.sitting ? rest : Face(g.who, false);
+        ShowTable(seat, seatFood[seat], true);   // eaten: the empty plate
         Order(g, false, SeatPos[seat] + new Vector2(seat == 0 ? -60f : 60f, 235f), 0.75f);   // clear of the standing customer's bubble
     }
 
     private IEnumerator Leave(Guest g, bool happy)
     {
         if (standing == g) standing = null;
-        yield return new WaitForSeconds(happy ? 0.5f : 0.2f);
-        if (g.seat >= 0 && seats[g.seat] == g) seats[g.seat] = null;
+        yield return new WaitForSeconds(happy ? (g.seat >= 0 ? SeatStay : 0.5f) : 0.2f);   // a seated customer enjoys the seat order a moment
+        if (g.seat >= 0 && seats[g.seat] == g) { seats[g.seat] = null; MakeDirty(g.seat); }
         if (g.rt != null && g.rt.parent == seatLayer) g.rt.SetParent(standLayer, true);   // up from the seat: whole again
         if (g.rt != null && g.sitting)   // standing up: the standing picture again, where it was before sitting down
         {
@@ -980,14 +1077,14 @@ public static class CookieShop
     public const string Oven = "C3ShopOven", Sheet = "C3ShopSheet", Pot = "C3ShopPot", Mug = "C3ShopMug", Plate = "C3ShopPlate", Milk = "C3ShopMilk";
     public static readonly Def[] Defs =
     {
-        new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Chapter3/proto/cocoajar_4" },
-        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Chapter3/proto/oven0_on" },
-        new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Chapter3/proto/tray" },
-        new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Chapter3/proto/mug_full" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
+        new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
+        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Cookies/C3ShopOven" },
+        new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },
+        new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
         // ordered waits on it) and a second milk bottle (twice the milk before a kitchen trip)
-        new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Three cookies wait\nfor their orders", icon = "Chapter3/proto/plate" },
-        new Def { name = Milk,  price = 160, shownName = "Second milk bottle", words = "Twice the milk\nbefore a refill",  icon = "Chapter3/proto/milk_4" },
+        new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Three cookies wait\nfor their orders", icon = "Cookies/C3ShopPlate" },
+        new Def { name = Milk,  price = 160, shownName = "Second milk bottle", words = "Twice the milk\nbefore a refill",  icon = "Cookies/C3ShopMilk" },
     };
     public static bool Is(string name) => name != null && name.StartsWith("C3Shop");
     /// A card's picture, whole (the project slices new PNGs into parts; Chapter3Proto.P does the same)

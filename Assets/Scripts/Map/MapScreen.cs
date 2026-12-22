@@ -473,7 +473,7 @@ public class MapScreen : MonoBehaviour
             if (open)
             {
                 var got = 0; var first = Chapter.FirstDay(c); for (var d = 0; d < Chapter.DaysIn(c); d++) got += sm != null ? sm.GetLevelStars(first + d) : 0;
-                var tag = NewImage("StarsPill", pic.rectTransform, Load("pill")); tag.raycastTarget = false; tag.preserveAspect = false; Place(tag.rectTransform, new Vector2(0f, -236f), new Vector2(250f, 76f));
+                var tag = NewImage("StarsPill", pic.rectTransform, Load("pill")); tag.raycastTarget = false; tag.preserveAspect = false; Place(tag.rectTransform, new Vector2(0f, -236f), new Vector2(262f, 88f)); Iced(tag);
                 var star = NewImage("Star", tag.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-72f, 2f), new Vector2(50f, 50f));
                 var count = NewText("Stars", tag.rectTransform, got + " / " + Chapter.DaysIn(c) * 3, 40f, ink); count.alignment = TextAlignmentOptions.Center; Place(count.rectTransform, new Vector2(26f, 0f), new Vector2(170f, 60f));
                 if (sm != null && sm.DaysDoneIn(c) == 0 && c > 1) { NewTag.OnUI(name.rectTransform); }   // open and not played yet
@@ -483,7 +483,7 @@ public class MapScreen : MonoBehaviour
             {
                 // locked: a padlock and its price in stars; the price shines once the player has the stars
                 var lockPic = NewImage("Lock", pic.rectTransform, Load("lock_yellow")); lockPic.raycastTarget = false; Place(lockPic.rectTransform, new Vector2(0f, 10f), new Vector2(120f, 120f));
-                var pill = NewImage("Price", pic.rectTransform, Load("pill")); pill.raycastTarget = false; pill.preserveAspect = false; Place(pill.rectTransform, new Vector2(0f, -236f), new Vector2(220f, 76f));
+                var pill = NewImage("Price", pic.rectTransform, Load("pill")); pill.raycastTarget = false; pill.preserveAspect = false; Place(pill.rectTransform, new Vector2(0f, -236f), new Vector2(232f, 88f)); Iced(pill);
                 var ps = NewImage("Star", pill.rectTransform, starSprite); ps.raycastTarget = false; Place(ps.rectTransform, new Vector2(-48f, 2f), new Vector2(50f, 50f));
                 var pt = NewText("Amount", pill.rectTransform, SessionManager.StarPrice(c).ToString(), 44f, ink); pt.alignment = TextAlignmentOptions.Center; Place(pt.rectTransform, new Vector2(28f, 0f), new Vector2(110f, 60f));
                 if (sm != null && sm.CanUnlockChapter(c)) { GlowFx.Shine(pill); lockPic.gameObject.AddComponent<MapPlacePulse>(); }
@@ -530,11 +530,11 @@ public class MapScreen : MonoBehaviour
         // narrower stars pill came out lower and thinner)
         var pillC = NewImage("Coins", canvasRect, Load("pill")); pillC.raycastTarget = false; pillC.preserveAspect = false;
         pillC.rectTransform.anchorMin = pillC.rectTransform.anchorMax = new Vector2(0f, 0f); pillC.rectTransform.pivot = new Vector2(0f, 0.5f);
-        pillC.rectTransform.anchoredPosition = new Vector2(36f, 185f); pillC.rectTransform.sizeDelta = new Vector2(290f, 96f);
+        pillC.rectTransform.anchoredPosition = new Vector2(36f, 185f); pillC.rectTransform.sizeDelta = new Vector2(300f, 108f); Iced(pillC);
         var coins = NewText("Amount", pillC.rectTransform, Money.Format(sm != null ? sm.GetTotalScore() : 0f), 52f, new Color(0.43f, 0.24f, 0.08f)); Stretch(coins.rectTransform);
         var pillS = NewImage("StarsHave", canvasRect, Load("pill")); pillS.raycastTarget = false; pillS.preserveAspect = false;
         pillS.rectTransform.anchorMin = pillS.rectTransform.anchorMax = new Vector2(0f, 0f); pillS.rectTransform.pivot = new Vector2(0f, 0.5f);
-        pillS.rectTransform.anchoredPosition = new Vector2(350f, 185f); pillS.rectTransform.sizeDelta = new Vector2(230f, 96f);
+        pillS.rectTransform.anchoredPosition = new Vector2(352f, 185f); pillS.rectTransform.sizeDelta = new Vector2(240f, 108f); Iced(pillS);
         var sIcon = NewImage("Star", pillS.rectTransform, starSprite); sIcon.raycastTarget = false; Place(sIcon.rectTransform, new Vector2(-56f, 2f), new Vector2(60f, 60f));
         var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f));
         var home = NewImage("Home", canvasRect, homeSprite);
@@ -595,7 +595,7 @@ public class MapScreen : MonoBehaviour
         var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(115f, 150f), new Vector2(260f, 190f));
         var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars", 56f, new Color(0.47f, 0.31f, 0.20f));
         line.alignment = TextAlignmentOptions.Center; Place(line.rectTransform, new Vector2(0f, -30f), new Vector2(720f, 90f));
-        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -240f), new Vector2(380f, 190f));
+        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -240f), new Vector2(370f, 230f));
         var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
         if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });
         else b.color = new Color(0.62f, 0.62f, 0.62f, 0.75f);   // disabled: greyed, not pressable
@@ -616,21 +616,42 @@ public class MapScreen : MonoBehaviour
             Place(sp.rectTransform, centre, new Vector2(40f, 40f)); sparks.Add((sp.rectTransform, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(300f, 560f)));
         }
         var pic = place != null ? place.GetComponent<Image>() : null; var from = pic != null ? pic.color : Color.white;
-        for (var t = 0f; t < 0.9f; t += Time.deltaTime)
+        // the lock shakes, then breaks away (owner, 22 December 2026: opening a chapter is a big event, more drastic, with sound)
+        if (lockPic != null)
+            for (var t = 0f; t < 0.45f; t += Time.deltaTime) { lockPic.localRotation = Quaternion.Euler(0f, 0f, 14f * Mathf.Sin(t * 55f)); lockPic.localScale = Vector3.one * (1f + 0.25f * t); yield return null; }
+        PlayChime("chime_fin2");
+        for (var t = 0f; t < 0.7f; t += Time.deltaTime)
         {
-            var k = t / 0.9f;
-            if (lockPic != null) { lockPic.localScale = Vector3.one * (1f + 0.6f * k); var li = lockPic.GetComponent<Image>(); li.color = new Color(1f, 1f, 1f, 1f - k); lockPic.localRotation = Quaternion.Euler(0f, 0f, 40f * k); }
+            var k = t / 0.7f;
+            if (lockPic != null) { lockPic.localScale = Vector3.one * (1.1f + 1.2f * k); var li = lockPic.GetComponent<Image>(); if (li != null) li.color = new Color(1f, 1f, 1f, 1f - k); lockPic.localRotation = Quaternion.Euler(0f, 0f, 60f * k); lockPic.anchoredPosition += new Vector2(0f, 600f * Time.deltaTime); }
             if (pic != null && from.a > 0.01f) pic.color = Color.Lerp(from, Color.white, k);
-            if (place != null) place.localScale = Vector3.one * (1f + 0.08f * Mathf.Sin(k * Mathf.PI));
-            foreach (var s in sparks) if (s.rt != null) { s.rt.anchoredPosition = centre + s.v * (1f - (1f - k) * (1f - k)); s.rt.localScale = Vector3.one * (1f - 0.6f * k); s.rt.localRotation = Quaternion.Euler(0f, 0f, 300f * k); s.rt.GetComponent<Image>().color = new Color(1f, 1f, 1f, 1f - Mathf.Clamp01((k - 0.5f) / 0.5f)); }
+            if (place != null) place.localScale = Vector3.one * (1f + 0.15f * Mathf.Sin(k * Mathf.PI));
+            foreach (var s in sparks) if (s.rt != null) { s.rt.anchoredPosition = centre + s.v * (1f - (1f - k) * (1f - k)); s.rt.localScale = Vector3.one * (1f - 0.6f * k); s.rt.localRotation = Quaternion.Euler(0f, 0f, 300f * k); }
             yield return null;
         }
-        ceremonyRunning = false;
         if (canvasRect != null) Destroy(canvasRect.gameObject);
         BuildWorld();
+        // the open place celebrates on the new map: rockets, confetti, hearts and chords over it
+        var land2 = worldContent != null ? worldContent : canvasRect; var place2 = land2 != null ? land2.Find("Place" + chapter) as RectTransform : null;
+        yield return StarCelebration.ChapterOpened(this, place2);
+        yield return new WaitForSeconds(1.6f);
+        ceremonyRunning = false;
     }
 
     private static Sprite Load(string n) => Resources.Load<Sprite>("Map/" + n);
+    /// The white iced pill of the coins, the stars and the star prices (owner, 22 December 2026: "a little bit plain ... fine
+    /// for it to be white, but style it so it looks more 3-D ... a unified UI style"): white icing on a biscuit edge, like
+    /// the cookie buttons (UI/pill_white, Store/map_bg_2026-12-22/make_pill.py). Sliced (90 px ends), so its round ends
+    /// stay round at any width; the sprite's height is fitted to the pill's. The old flat pill stays where it is missing.
+    private static Sprite pillWhite;
+    private static void Iced(Image img)
+    {
+        if (pillWhite == null) pillWhite = Resources.Load<Sprite>("UI/pill_white");
+        if (pillWhite == null || img == null) return;
+        img.sprite = pillWhite; img.type = Image.Type.Sliced; img.preserveAspect = false;
+        var hgt = img.rectTransform.rect.height; if (hgt < 1f) hgt = img.rectTransform.sizeDelta.y;
+        img.pixelsPerUnitMultiplier = pillWhite.rect.height / Mathf.Max(1f, hgt);
+    }
     // The constellation is drawn 15% larger and sparser around its centre (owner, 12 October); the design
     // points above are the original 10 October layout
     private const float MapScale = 1.15f;
@@ -815,7 +836,7 @@ public class MapScreen : MonoBehaviour
         // Since 18 December 2026 the chapters are places on the game map: no arrow to the next chapter, no dotted line
         // from the star day, no arrow back; one button leads out to the game map (BackToWorld below).
         var nextOpen = page + 1 < Chapter.Count && SessionManager.IsChapterOpen(page + 2);
-        BackToWorldButton();
+        // BackToWorldButton(): the map cookie bottom right does this since 22 December 2026
         if (ChapterArrows) {
         var arrow = NewImage(nextOpen ? "NextChapter" : "NextChapterLocked", canvasRect, Load(nextOpen ? "arrow_right" : "arrow_right_locked"));
         arrow.rectTransform.anchorMin = arrow.rectTransform.anchorMax = new Vector2(1f, 0.5f);
@@ -857,18 +878,21 @@ public class MapScreen : MonoBehaviour
         pill.rectTransform.anchorMin = pill.rectTransform.anchorMax = new Vector2(0f, 0f);
         pill.rectTransform.pivot = new Vector2(0f, 0f);
         pill.rectTransform.anchoredPosition = new Vector2(36f, 130f);    // above the home indicator (owner, 13 October: too close to the bottom edge)
-        pill.rectTransform.sizeDelta = new Vector2(300f, 100f);
+        pill.rectTransform.sizeDelta = new Vector2(306f, 108f); Iced(pill);   // the same iced pill as the game map's (22 December 2026)
         pill.raycastTarget = false;
         var coins = NewText("Amount", pill.rectTransform, Money.Format(sm != null ? sm.GetTotalScore() : 0f), 52f, new Color(0.43f, 0.24f, 0.08f));
         Stretch(coins.rectTransform);
 
-        var home = NewImage("Home", canvasRect, homeSprite);
+        // a chapter's page: the map cookie leads out to the game map, and the game map's home cookie leads home
+        // (owner, 22 December 2026; it replaces this page's home cookie and the arrow on the left edge)
+        var home = NewImage("ToGameMap", canvasRect, Load("btn_map") ?? homeSprite);
         home.rectTransform.anchorMin = home.rectTransform.anchorMax = new Vector2(1f, 0f);
         home.rectTransform.pivot = new Vector2(1f, 0f);
         home.rectTransform.anchoredPosition = new Vector2(-36f, 120f);
         home.rectTransform.sizeDelta = new Vector2(130f, 130f);
         var hb = home.gameObject.AddComponent<Button>();
-        hb.onClick.AddListener(GoHome);
+        hb.onClick.AddListener(ShowWorld);
+        if (sm != null && page == 0 && Chapter.Count >= 2 && (sm.CanUnlockChapter(2) || sm.CanUnlockChapter(3) || (SessionManager.IsChapterOpen(2) && sm.DaysDoneIn(2) == 0) || (SessionManager.IsChapterOpen(3) && sm.DaysDoneIn(3) == 0))) { NewTag.OnUI(home.rectTransform); GlowFx.Shine(home); }
         if (revealNow && bonusDots.Count > 0) { ceremonyRunning = true; StartCoroutine(RevealBonus(page + 1)); }
         else if (page == 1 && sm != null && todayHere && sm.Chapter2WelcomeDue) { ceremonyRunning = true; StartCoroutine(Chapter2Welcome()); }
     }

@@ -103,6 +103,34 @@ public static class StarCelebration
         }
     }
 
+    /// A chapter opened on the game map (owner, 22 December 2026: "a big event": more drastic, with sound). Rings, sparkles
+    /// and three rockets from the chapter's place, confetti over the whole screen, hearts, and two chords with a double tap.
+    public static IEnumerator ChapterOpened(MonoBehaviour host, RectTransform place)
+    {
+        if (place == null) yield break;
+        var fx = Fx.For(place); if (fx == null) yield break;
+        var c = fx.Local(place.position);
+        PlayNamed("fire_fin3"); Haptics.DoubleTap(host);
+        fx.Ring(c, Gold, 0.7f, 5f); fx.Ring(c, Color.white, 0.9f, 7f);
+        fx.Burst(c, Sprites.Sparkle, 26, 380f, 820f, 260f, 1.3f, 30f, 58f, new[] { Gold, Cream, Color.white, Pink }, 120f);
+        host.StartCoroutine(fx.Rocket(c, c + new Vector2(-300f, 420f), Mint));
+        host.StartCoroutine(RocketLater(fx, c, c + new Vector2(0f, 560f), Pink, 0.2f));
+        host.StartCoroutine(RocketLater(fx, c, c + new Vector2(300f, 440f), Gold, 0.4f));
+        fx.Rain(new Vector2(0f, 1150f), 1250f, Sprites.Confetti, 110, 3.2f, new[] { Pink, Mint, Yellow, Gold, Color.white }, 24f, 40f);
+        yield return new WaitForSeconds(0.55f);
+        PlayNamed("cookie_fin3"); fx.Hearts(c, 8, Pink); fx.Ring(c, Pink, 0.8f, 6f);
+        fx.Pulse(place, 1.22f, 0.5f);
+        yield return new WaitForSeconds(0.6f);
+        fx.Burst(c, Sprites.Sprinkle, 30, 300f, 650f, 420f, 1.4f, 24f, 38f, new[] { Pink, Mint, Yellow, Cream }, 200f);
+        fx.Shine(place);
+    }
+    private static void PlayNamed(string file)
+    {
+        LastSound = file; LastSoundAt = Time.time; SoundCount++;
+        var clip = Resources.Load<AudioClip>("Audio/Stars/" + file);
+        if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip);
+    }
+
     private static RectTransform GoldOf(RectTransform row, int k)
     {
         if (row == null || k >= row.childCount) return null;
