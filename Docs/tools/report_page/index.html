@@ -92,12 +92,14 @@ img.zoomable{cursor:zoom-in}
 <div class="who p1"><h3>You</h3>
 <p><b>Test build 2026.12.21 (4)</b> on TestFlight tonight: all your notes from this evening (list in Chapter 3, first card). A new game starts with chapters 2 and 3 locked; TestFlight gives you 100 stars to open them.</p>
 <p><b>Chapter 3 shop ideas</b> (Q&amp;A, first card): pick what to add.</p>
+<p><b>Balance</b> (Q&amp;A, first card): four price and unlock choices from tonight&rsquo;s check.</p>
 <p><b>Cookie designs</b> stay in Chapter 3 for your changes.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>Live: 2026.12.17 (0) since 21 December.</b> Header on. Nothing new is released until you say.</p>
 <p><b>From now to the release:</b> a test build after every round of your notes.</p>
-<p><b>Next:</b> the map&rsquo;s three objects and the cute bin (Gemini after 8 pm), then the shop items you pick.</p>
+<p><b>Tonight:</b> full check of the branch (Current): two save bugs fixed, every chapter 3 day played, easier late chapter 3 days.</p>
+<p><b>Next:</b> the map&rsquo;s three objects and the cute bin, then test build 2026.12.22 (0) with tonight&rsquo;s fixes; then the shop items you pick.</p>
 <p><b>Store version:</b> 23 December with your yes in chat, chapter 3 on.</p>
 </div>
 </div>
@@ -105,6 +107,22 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qabal1221">
+<p style="margin-top:0"><b>Balance: four choices.</b> <small>21 December night, from the economy check of all three chapters.</small></p>
+<p><b>Already changed</b> (undo below): chapter 3&rsquo;s three-star counts. Days 7 to 10 now need 8 customers, the bonus days 9 (were 9 and 10). A timed run needed one customer every 10 to 12 seconds for those; a cookie takes a player 12 to 15.</p>
+<ul>
+<li><b>A. Candies $35 &rarr; $90.</b> A candy saves a star for about $12 now; the coin star costs $700.</li>
+<li><b>B. Chapter 3 opens free once chapter 2 is finished</b>, as chapter 2 does after chapter 1. Today it only opens with 15 stars.</li>
+<li><b>C. Warm oven $240 &rarr; $120.</b> It only takes a 3-second bake to 2.</li>
+<li><b>D. Grandma, Chef, Businessman and the coffee machine cheaper.</b> Their extra tips take 35 to 50 days to pay back.</li>
+</ul>
+<p><b>Nothing is broken:</b> money per day is close in all three chapters (about $180 to $210 a day for an average player), the 15 stars for chapter 2 come by chapter 1 day 8, the next 15 by chapter 2 day 3. <b>My pick:</b> A, B, C; D as it is.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.bal1221.mine"> <span><strong>Your pick is fine</strong></span></label></li>
+<li><label><input type="checkbox" data-id="qa.bal1221.undo"> <span>Undo the easier chapter 3 counts</span></label></li>
+<li><div class="fbrow"><textarea data-fb="qa.bal1221.words" rows="2" placeholder="Letters you want, other numbers"></textarea><button type="button" data-fbsend="qa.bal1221.words">Submit</button></div><span class="fbsaved" data-fbsaved="qa.bal1221.words"></span></li>
+</ul>
+</div>
 <div class="card" id="qashop1221">
 <p style="margin-top:0"><b>Chapter 3 shop: what to sell.</b> <small>21 December, your question.</small></p>
 <p><b>In the shop now:</b> big baking sheet $300 (6 cookies a batch), warm oven $240 (a third faster), big cocoa jar $180 (8 cups, not 4). <b>Being built for tonight&rsquo;s build:</b> extra mug $200 (two hot cocoas at once), your idea.</p>
@@ -194,12 +212,19 @@ img.zoomable{cursor:zoom-in}
 <p>Before it, 2026.12.09 (build 1), live 10 to 21 December: outline 1 on the customers, night light 12, the chef's note, "New customer!" on customer cards, and your seven test notes. Header checked on the live day: it is on.</p>
 <p><b>28-day play test (17 December):</b> nothing blocking. A full table after &ldquo;Two more flavours&rdquo; leaves one food red under the station; the player takes a food off the menu paper and Ready works (the test robot never uses the menu, so it looked stuck). No fix needed.</p>
 <p><b>Store test (21 December):</b> sent to Apple&rsquo;s review. A the page as now, B the sky icon, C the red strip pictures and video; a third of visitors each. It starts when Apple approves it, and runs for a while: an analysis every day with its numbers.</p>
-<p><b>The new version waits.</b> Everything on the branch (recipes by day, the map, the money rule, the star rule, chapter 3) is released only when you say, after the live version and the store test give meaningful results.</p>
-<p><b>Next in line:</b> your room pick for chapter 3, then its small tables, kitchen and sprites; the seated customers; chapter 3&rsquo;s shop; the game&rsquo;s documents for the new flow.</p>
+<p><b>Night check (21 December):</b> a code review of everything new, the economy check, the documents brought up to date, and play tests in the editor.</p>
+<ul>
+<li><b>Fixed: old saves.</b> A store player&rsquo;s save went through the short-lived 10-day chapters on its way to 12 days: past day 7 it lost up to two days and some stars moved to other days. It now moves straight over; tested with six saves and with yours (day 7 next, $1200, all foods).</li>
+<li><b>Fixed: end of chapter 2.</b> Finishing its last day with chapter 3 still locked sent the player to chapter 3&rsquo;s shop, every other card locked. Now the player stays on chapter 2.</li>
+<li><b>Played:</b> all twelve chapter 3 days in a row through the day-end card, shop and map, three stars each, no errors; all ten cookies made by taps; cocoa jar, mug, spoon and the kitchen cocoa bag.</li>
+<li><b>Changed:</b> easier late chapter 3 days (Q&amp;A, first card).</li>
+</ul>
+<p><b>The new version</b> (recipes by day, the map, the money and star rules, chapter 3) goes to the store about 23 December, with your yes in chat.</p>
+<p><b>Next in line:</b> the map objects and the bin, your shop and balance picks, then the store version.</p>
 <!--INPROGRESS-->
 <h2 id="ch3"><span class="n">4</span>Chapter 3</h2>
 <div id="ch3-sec">
-<p class="sub" style="margin:0 0 8px">Chapter 3 plays in test builds (Q&amp;A). Below: drafts and open choices.</p>
+<p class="sub" style="margin:0 0 8px">Chapter 3 goes into the store version. Below: what is built and open choices.</p>
 <div class="card" id="c3build1221">
 <p style="margin-top:0"><b>In test build 2026.12.21 (4): your notes from this evening.</b> <small>21 December.</small></p>
 <figure class="big"><img src="c3designs1221/all.jpg" alt="The ten chapter 3 cookies, one row each with its day and every step from bare biscuit to finished"><figcaption>The ten cookies in the game, one new a day, each step a cream from the rack (jar = sprinkles). A cream that is not the next step does not go on.</figcaption></figure>
