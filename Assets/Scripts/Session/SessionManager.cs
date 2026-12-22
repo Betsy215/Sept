@@ -423,6 +423,20 @@ public class SessionManager : MonoBehaviour
         (1, 2, "Juice"), (1, 4, "Choux"), (1, 7, "Cake"),
         (2, 1, "IceCream"), (2, 3, "Coconut"), (2, 5, "Cookies"),
     };
+    /// Upgrades that come with a day like the recipes, on the same card (owner, 21 December 2026: "in chapter two I want
+    /// the bigger ice cream station to be unlocked on a certain day. You can pick one for me"): chocolate and mint on
+    /// chapter 2's day 7, as the cake comes on chapter 1's day 7, so chapter 2 brings something on days 1, 3, 5 and 7.
+    /// The card's name is the old shop card's (gone: ShopManager.RemovedCards); a player who bought it keeps it.
+    public static readonly (int chapter, int day, string card, string food, int level)[] UpgradeDays =
+    {
+        (2, 7, "IceCreamUpgrade", "IceCream", 2),
+    };
+    private bool UpgradeHeld(string card)
+    {
+        foreach (var u in UpgradeDays) if (u.card == card) return GetFoodUpgradeLevel(u.food) >= u.level;
+        return false;
+    }
+
     /// True for a food that comes with a day (its shop card is gone: ShopManager.RemovedCards).
     public static bool IsRecipeByDay(string food) { foreach (var r in RecipeDays) if (r.food == food) return true; return false; }
 
@@ -437,6 +451,7 @@ public class SessionManager : MonoBehaviour
         var due = new List<string>(); if (currentSession == null) return due;
         var ch = Chapter.Of(dayIndex); var day = Chapter.DayInChapter(dayIndex);
         foreach (var r in RecipeDays) if (r.chapter == ch && r.day <= day && !RecipeHeld(r.food)) due.Add(r.food);
+        foreach (var u in UpgradeDays) if (u.chapter == ch && u.day <= day && !UpgradeHeld(u.card)) due.Add(u.card);
         return due;
     }
 
@@ -444,6 +459,13 @@ public class SessionManager : MonoBehaviour
     public void GrantRecipe(string food, bool markNew = true)
     {
         if (currentSession == null || string.IsNullOrEmpty(food)) return;
+        foreach (var u in UpgradeDays)
+            if (u.card == food)
+            {
+                if (currentSession.foodUpgradeLevels == null) currentSession.foodUpgradeLevels = new Dictionary<string, int>();
+                currentSession.foodUpgradeLevels[u.food] = Mathf.Max(GetFoodUpgradeLevel(u.food), u.level);
+                SaveSession(); return;
+            }
         if (currentSession.recipeCardsSeen == null) currentSession.recipeCardsSeen = new List<string>();
         if (!currentSession.recipeCardsSeen.Contains(food)) currentSession.recipeCardsSeen.Add(food);
         if (currentSession.purchasedFoodItems == null) currentSession.purchasedFoodItems = new List<string>();
@@ -463,6 +485,8 @@ public class SessionManager : MonoBehaviour
         if (currentSession == null) return;
         foreach (var r in RecipeDays)
             if (DaysDoneIn(r.chapter) >= r.day && !RecipeHeld(r.food)) GrantRecipe(r.food, r.food != "IceCream");
+        foreach (var u in UpgradeDays)
+            if (DaysDoneIn(u.chapter) >= u.day && !UpgradeHeld(u.card)) GrantRecipe(u.card);
     }
 
     /// Once, for a save from before 18 December 2026: its day indexes count chapters of 12 and 16 days; they become

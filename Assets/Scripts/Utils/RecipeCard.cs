@@ -26,6 +26,7 @@ public static class RecipeCard
     {
         { "Juice", "Juice" }, { "Choux", "Choux" }, { "Cake", "Strawberry cake" },
         { "IceCream", "Ice cream" }, { "Coconut", "Coconut" }, { "Cookies", "Cookies" },
+        { "IceCreamUpgrade", "Chocolate and mint" },   // the big ice cream station, chapter 2's day 7 (21 December 2026)
     };
     public static string NameOf(string food) => food != null && food.StartsWith(Chapter3Shape) ? Chapter3Proto.ShapeName(food.Substring(Chapter3Shape.Length)) : food != null && Names.TryGetValue(food, out var n) ? n : food;
     /// A chapter 3 cookie shape on the card: "C3:star" (21 December 2026); its picture is the plain baked cookie.
