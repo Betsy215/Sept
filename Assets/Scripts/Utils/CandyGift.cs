@@ -39,7 +39,7 @@ public static class CandyGift
         get
         {
             var sm = SessionManager.Instance; if (sm == null) return true;
-            return sm.DaysDoneIn(1) >= Day + 1 || SessionManager.ChaptersOpen >= 2 || sm.Candies > 0;
+            return sm.DaysDoneIn(1) >= Day + 1 || SessionManager.IsChapterOpen(2) || sm.Candies > 0;
         }
     }
 

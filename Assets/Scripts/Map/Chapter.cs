@@ -13,16 +13,23 @@ public static class Chapter
     /// from 10 + 3 days to 7+3 days ... change chapter 2 to 7+3 days as well"; they were 12 and 16, with 9 and 13 main days).
     /// Chapter 3 (the winter cabin) has its ten days here since 21 December 2026 (owner: "build it"); it is played only
     /// where Count is 3 (test builds), and Of() never names a chapter past Count, so the store game counts as before.
-    public static readonly int[] DaysPerChapter = { 10, 10, 10 };
+    /// Twelve days each since 21 December 2026, 10 main days and 2 bonus days (owner: "let's make each cahpter longer,
+    /// chapter 1 and 2 to be 10 days by default and each has 2 bonus days"); chapter 3 the same. A save of the ten-day
+    /// chapters keeps its days in place (SessionManager.MigrateToTwelveDays).
+    public static readonly int[] DaysPerChapter = { 12, 12, 12 };
+    /// The chapters of 18 to 21 December 2026: 7 main days and 3 bonus days, 10 each (the migrations count in them).
+    public const int MidDays = 10, MidBonus = 3, MidMain = MidDays - MidBonus;
     /// The chapters' lengths before 18 December 2026: what an older save's day indexes count in (SessionManager's migration).
     public static readonly int[] OldDaysPerChapter = { 12, 16, 10 };   // chapter 3 never had other days
     /// Bonus days at a chapter's end (the map hides them until the last main day is reached).
-    public const int BonusDays = 3;
+    public const int BonusDays = 2;
     public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDays;
     /// The scene's LevelManager.allLevels still holds the 28 old days (Level1-12, then Level17-32). A day plays the old
     /// day at this place in that list: chapter 1 keeps days 1-7 and takes the three hardest (old 10-12) as its bonus
     /// days; chapter 2 keeps its first ten (they differ only on day 1).
-    private static readonly int[] LevelSlot = { 0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 };
+    /// Since 21 December 2026 (twelve days a chapter) chapter 1 plays the old Level1-12 in order and chapter 2 the first
+    /// twelve of its sixteen (Level17-28): a day is its own place in the list.
+    private static readonly int[] LevelSlot = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 };
     public static int LevelSlotOf(int dayIndex) => LevelSlot[Mathf.Clamp(dayIndex, 0, LevelSlot.Length - 1)];
     /// The share of an order's money a chapter pays (owner, 18 December 2026: "let's make chapter 2 earns less then":
     /// its days are longer and busier, and paid about twice what is left to buy). Set from the robot play test of

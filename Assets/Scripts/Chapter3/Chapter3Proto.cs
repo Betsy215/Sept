@@ -56,7 +56,7 @@ public class Chapter3Proto : MonoBehaviour
     private const int Creams = 7;
     /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
     /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
-    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7 };
+    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7 };
     private const float RackX = -478f, RackPitch = 96f;
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = Creams, ToolTrash = Creams + 1;
@@ -85,6 +85,8 @@ public class Chapter3Proto : MonoBehaviour
     // table and cabinet are one painting (Docs/tools/c3art_parts.py); sizes are the layout pictures' (report card
     // c3cookie, 720 px wide) times 1.5.
     private const float FloorLine = 0.585f, ShelfLine = 0.81f, TableFrontTop = 911f / 1564f, ShelfBase = 72f / 1564f;
+    /// The table picture's flat top: from its far edge to where the cloth folds over the front (292 of its 653 rows).
+    private const float TableSurface = 292f / 653f;
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.533f;   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -122,8 +124,8 @@ public class Chapter3Proto : MonoBehaviour
     /// The chapter's ten days (owner, 18 December 2026: "we unlock shapes along the days"): the cookie shapes open
     /// (the first DayShapes of Shapes: day 3 brings the star, day 5 the round one, each with a "New cookie!" card the
     /// first time) and the customers to serve for three stars. Provisional numbers.
-    public static readonly int[] DayShapes = { 2, 2, 3, 3, 4, 4, 4, 4, 4, 4 };
-    public static readonly int[] DayGuests = { 6, 6, 7, 7, 8, 8, 8, 8, 8, 8 };
+    public static readonly int[] DayShapes = { 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4 };
+    public static readonly int[] DayGuests = { 6, 6, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10 };   // twelve days since 21 December 2026: the star day and the bonus days busier
     private static readonly System.Collections.Generic.Dictionary<string, string> ShapeNames = new System.Collections.Generic.Dictionary<string, string> { { "man", "Gingerbread man" }, { "heart", "Heart cookie" }, { "star", "Star cookie" }, { "round", "Round cookie" } };
     public static string ShapeName(string shape) => ShapeNames.TryGetValue(shape, out var n) ? n : shape;
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
@@ -215,7 +217,7 @@ public class Chapter3Proto : MonoBehaviour
     public void BeginDay(int shapes, int creams)
     {
         Clear();
-        shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = cocoa = DrinkServes; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
+        shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = cocoa = CookieShop.Serves; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
         for (var i = 0; i < 4; i++) tray[i] = 0; board[0] = board[1] = null; plate[0] = plate[1] = plate[2] = null; oven[0] = oven[1] = 0f;
 
         // the canvas's own height; in its very first frame the scaler has not run yet, so ask for the layout first
@@ -236,29 +238,38 @@ public class Chapter3Proto : MonoBehaviour
         // the table and its cabinet again, over the customers: the same painting from the cloth's far edge down
         var front = Full("TableFront", tableLayer, P("table")); front.rectTransform.anchorMax = new Vector2(1f, 1f - TableFrontTop);
 
+        // Everything on the table stands on its flat top only, never on the cloth that falls over its front (owner, 21
+        // December 2026: "make sure you get the bound correctly. do not include ... the table cloth. It should only be
+        // the surface"): the top runs from the far edge down to where the checks fold, TableSurface of the table picture.
+        var yTop = hh * (0.5f - TableFrontTop); var yFront = yTop - hh * (1f - TableFrontTop) * TableSurface;
         // the tabletop, back row: the trays, one per shape open today (two at the left, the third and fourth at the
-        // right), and the serve plate between them, nearest to the customer
+        // right), a little larger since 21 December 2026 so the cookies lie side by side (TrayPlace); the serve plate
+        // between them, nearest to the customer
         for (var i = 0; i < shapesOpen; i++)
         {
-            var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(i < 2 ? -450f + i * 172f : 278f + (i - 2) * 172f, yFloor - 95f), new Vector2(170f, 90f));
+            var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(i < 2 ? -428f + i * 222f : 206f + (i - 2) * 222f, yTop - 82f), new Vector2(214f, 113f));
             trayRt[i] = t.rectTransform; Tap(t, () => TapTray(shape));
         }
         var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform; pl.gameObject.SetActive(UsePlate);
         // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
-        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yShelf + 150f), new Vector2(500f, 314f)); boardRt = bd.rectTransform;
+        // the board a little in from the table's front edge (owner: "a bit above the bound, so it's not on the very edge")
+        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yFront + 36f + 138f), new Vector2(440f, 276f)); boardRt = bd.rectTransform;
         if (!Real) { var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true)); }   // in the game: its own pull handle and the swipe
         // the cabinet under the table is the cream rack (owner, 21 December 2026: "under the table I want everything mostly
         // to be the cream rack"; its middle post is gone, cream_art.py): every cream's slot in one row, the ones not open
         // yet as empty stands; then the trash can (20 December: not on the table), milk and cocoa. The decorating jar
         // stands on the table ("put it on the table directly").
         var shelfBase = yBottom + hh * ShelfBase;
+        // Under the table only the creams and the trash (owner, 21 December 2026: "low under the table is only the cream
+        // and a trash can ... Make it a cute, cute container"); the milk and the cocoa stand on the table's front, the
+        // milk and the jar at the left of the board, the cocoa at its right ("Move the milk and cocoa on the table").
         Img("Rack", tableLayer, P("rack"), new Vector2(RackX + (Creams - 1) * RackPitch * 0.5f, shelfBase + 10f), new Vector2(Creams * RackPitch + 16f, 56f)).raycastTarget = false;
         for (var b = 0; b < Creams; b++) MakeTool(b, P(b < creamsOpen ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + 106f), new Vector2(92f, 212f));
-        MakeTool(ToolTrash, Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(192f, shelfBase + 66f), new Vector2(104f, 130f));
-        MakeTool(ToolJar, P("jar"), new Vector2(-390f, yShelf + 100f), new Vector2(118f, 181f));
-        milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(305f, shelfBase + 98f), new Vector2(118f, 190f)); Tap(milkImg, () => TapDrink(1));
-        cocoaImg = Img("Cocoa", tableLayer, P("cocoa_4"), new Vector2(432f, shelfBase + 72f), new Vector2(150f, 136f)); Tap(cocoaImg, () => TapDrink(2));
+        var bin = P("trashbin"); MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(330f, shelfBase + 92f), bin != null ? new Vector2(190f, 190f) : new Vector2(120f, 150f));
+        MakeTool(ToolJar, P("jar"), new Vector2(-282f, yFront + 22f + 77f), new Vector2(100f, 154f));
+        milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(-418f, yFront + 22f + 85f), new Vector2(105f, 170f)); Tap(milkImg, () => TapDrink(1));
+        cocoaImg = Img("Cocoa", tableLayer, P("cocoa_4"), new Vector2(360f, yFront + 22f + 62f), new Vector2(138f, 125f)); Tap(cocoaImg, () => TapDrink(2));
         milkTxt = Txt("Left", milkImg.rectTransform, "", 44f, Color.white, new Vector2(46f, -92f), new Vector2(80f, 56f)); Outline(milkTxt);
         cocoaTxt = Txt("Left", cocoaImg.rectTransform, "", 44f, Color.white, new Vector2(70f, -68f), new Vector2(80f, 56f)); Outline(cocoaTxt);
         DrawDrinks();
@@ -328,19 +339,24 @@ public class Chapter3Proto : MonoBehaviour
     /// double turning, 4 shapes one each); a tray stacks up to TrayCap.
     private void Deliver()
     {
-        var each = BatchSize / shapesOpen; var rest = BatchSize % shapesOpen;
+        var batch = CookieShop.Batch; var each = batch / shapesOpen; var rest = batch % shapesOpen;   // the big baking sheet: six
         for (var k = 0; k < shapesOpen; k++) tray[k] = Mathf.Min(TrayCap, tray[k] + each + ((k + shapesOpen - bakes % shapesOpen) % shapesOpen < rest ? 1 : 0));
         bakes++;
         for (var k = 0; k < shapesOpen; k++) DrawTray(k);
     }
 
+    /// Where the cookies lie on a tray (owner, 21 December 2026: "the tray can be slightly larger so that the cookie is
+    /// not stacked on each other ... two cookie on a bottom and a few on top of it, kind of like how we lay out the
+    /// ... cookies on a plate"): two side by side, one in front over them, then a second layer of three on top.
+    private static readonly Vector2[] TrayPlace = { new Vector2(-46f, 10f), new Vector2(46f, 10f), new Vector2(0f, -4f), new Vector2(-30f, 26f), new Vector2(30f, 26f), new Vector2(0f, 38f) };
+
     private void DrawTray(int i)
     {
         var t = trayRt[i]; if (t == null) return;
         for (var c = t.childCount - 1; c >= 0; c--) Destroy(t.GetChild(c).gameObject);
-        if (tray[i] == 0) { var ghost = CookieView(t, new Cookie { shape = i }, false, 96f, new Vector2(0f, 6f)); ghost.gameObject.AddComponent<CanvasGroup>().alpha = 0.25f; }
-        for (var k = 0; k < tray[i]; k++) CookieView(t, new Cookie { shape = i }, false, 96f, new Vector2(0f, 2f + k * 9f));
-        var n = Txt("Count", t, tray[i].ToString(), 40f, Color.white, new Vector2(58f, -34f), new Vector2(70f, 50f)); Outline(n);
+        if (tray[i] == 0) { var ghost = CookieView(t, new Cookie { shape = i }, false, 92f, new Vector2(0f, 10f)); ghost.gameObject.AddComponent<CanvasGroup>().alpha = 0.25f; }
+        for (var k = 0; k < tray[i]; k++) CookieView(t, new Cookie { shape = i }, false, 92f, TrayPlace[Mathf.Min(k, TrayPlace.Length - 1)]);
+        var n = Txt("Count", t, tray[i].ToString(), 40f, Color.white, new Vector2(80f, -40f), new Vector2(70f, 50f)); Outline(n);
     }
 
     public void TapTray(int i)
@@ -509,7 +525,7 @@ public class Chapter3Proto : MonoBehaviour
         if (kind == 1) milk--; else cocoa--;
         DrawDrinks(); Serve(g, item);
     }
-    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = DrinkServes; else cocoa = DrinkServes; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = CookieShop.Serves; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
     private void DrawDrinks() { milkImg.sprite = P("milk_" + Mathf.Clamp(milk, 0, 4)); cocoaImg.sprite = P("cocoa_" + Mathf.Clamp(cocoa, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString(); }
     private IEnumerator TestBake() { yield return new WaitForSeconds(3f); OvenBatch(); }   // test scripts in the game scene: a bake without opening the kitchen
     public void TapOven(int o) { if (Real) { if (running) StartCoroutine(TestBake()); return; } if (!running || oven[o] > 0f) return; oven[o] = BakeSeconds; ovenImg[o].sprite = P("oven" + o + "_on"); Sfx("UI/button_crunch_go"); }
@@ -798,4 +814,28 @@ public static class Chapter3TestButton
         text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         go.GetComponent<Button>().onClick.AddListener(Chapter3Proto.Open);
     }
+}
+
+/// Chapter 3's shop (owner, 21 December 2026: "for chapter three ... there's not gonna be a lot. This chapter is mainly
+/// about making the cookies, so we don't really need many upgrades"): three coin cards, on the coins tab only after a
+/// chapter 3 day, where the other chapters' coin cards are not (ShopManager.IsHeldBackCard). Bought once; the save keeps
+/// them in the looks-only list (SessionData.kitchenDecor), so they add no patience.
+public static class CookieShop
+{
+    public struct Def { public string name, shownName, words, icon; public int price; }
+    public const string Oven = "C3ShopOven", Sheet = "C3ShopSheet", Pot = "C3ShopPot";
+    public static readonly Def[] Defs =
+    {
+        new Def { name = Pot,   price = 180, shownName = "Big cocoa pot",    words = "Milk and cocoa\npour eight cups",  icon = "Chapter3/proto/bigcocoa" },
+        new Def { name = Oven,  price = 240, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Chapter3/proto/oven0_on" },
+        new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Chapter3/proto/tray" },
+    };
+    public static bool Is(string name) => name != null && name.StartsWith("C3Shop");
+    /// A card's picture, whole (the project slices new PNGs into parts; Chapter3Proto.P does the same)
+    public static Sprite Icon(Def d) { var t = Resources.Load<Texture2D>(d.icon); return t != null ? Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f) : null; }
+    public static bool Owned(string name) => SessionManager.Instance != null && SessionManager.Instance.IsDecorPurchased(name);
+    /// The kitchen's bake time in a chapter 3 day (KitchenSpeed.Factor): a third shorter with the warm oven
+    public static float OvenFactor => Chapter3Proto.DayOn && Owned(Oven) ? 0.67f : 1f;
+    public static int Batch => Owned(Sheet) ? 6 : Chapter3Proto.BatchSize;
+    public static int Serves => Owned(Pot) ? 8 : Chapter3Proto.DrinkServes;
 }

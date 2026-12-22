@@ -67,6 +67,7 @@ public class ShopManager : MonoBehaviour
         EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
+        EnsureCookieShopCards();     // chapter 3's three cookie upgrades (21 December 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
         EnsureTabs();            // Stars | Coins | $ (owner, 10 November 2026); Coins is the default
@@ -633,6 +634,8 @@ public class ShopManager : MonoBehaviour
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
                          || (card.itemName == "Candies" && !CandyGift.ShopOpen)        // candies are sold once day 3 is done (24 November 2026)
                          || (card.itemName == "Candies" && SessionManager.CurrentChapter >= 3)   // not after a chapter 3 day: no waiting bars there (21 December 2026)
+                         || (CookieShop.Is(card.itemName) && SessionManager.CurrentChapter < 3)   // chapter 3's cards only after its days
+                         || (SessionManager.CurrentChapter >= 3 && TabOf(card) == ShopTab.Coins && !CookieShop.Is(card.itemName) && card.itemName != CoinStarCardName)   // and only they
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     // Scroll bounds of the card container, set by LayoutCards (16 October); before that the cards were placed by hand
@@ -1247,6 +1250,33 @@ public class ShopManager : MonoBehaviour
             var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
             if (price != null) price.text = Money.Format(d.price);
             if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = KitchenDecor.ShopName;
+        }
+    }
+
+    /// Chapter 3's cookie upgrades (CookieShop), coin cards cloned from the Candies card like the kitchen decorations.
+    private void EnsureCookieShopCards()
+    {
+        if (itemContainer == null) return;
+        ShopItemController template = null;
+        foreach (var c in GetAllShopItems()) if (c != null && c.itemName == "Candies") { template = c; break; }
+        if (template == null) return;
+        foreach (var d in CookieShop.Defs)
+        {
+            var have = false; foreach (var c in GetAllShopItems()) if (c != null && c.itemName == d.name) { have = true; break; }
+            if (have) continue;
+            var go = Instantiate(template.gameObject, template.transform.parent);
+            go.name = d.name; go.SetActive(true);
+            var card = go.GetComponent<ShopItemController>();
+            card.itemName = d.name; card.itemType = ItemType.Decor; card.price = d.price; card.isPurchased = false;
+            card.upgradeFoodType = ""; card.specialNote = "";
+            card.popupInfoText = Money.Format(d.price) + "\n" + d.words;
+            card.purchaseButtonText = Money.Format(d.price);
+            var icon = CookieShop.Icon(d);
+            var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
+            if (img != null && icon != null) { img.sprite = icon; img.preserveAspect = true; }
+            var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (price != null) price.text = Money.Format(d.price);
+            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = d.shownName;
         }
     }
 

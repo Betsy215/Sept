@@ -28,9 +28,11 @@ public class MapScreen : MonoBehaviour
     // (Twelve days from 25 October 2026 until then: 640,730 760,570 880,435 965,530 800,710 700,830 615,950 535,1120 480,1330 + the same three.)
     private static readonly Vector2[] Stars =
     {
-        new Vector2(640, 730), new Vector2(789, 538), new Vector2(951, 514), new Vector2(815, 694),
-        new Vector2(662, 883), new Vector2(546, 1096), new Vector2(480, 1330),
-        new Vector2(380, 1510), new Vector2(230, 1520), new Vector2(165, 1400)
+        // twelve days since 21 December 2026 (10 main + 2 bonus): the nine main places of the old twelve-day curve, the
+        // old first bonus place as day 10 (the star day), the last two as the bonus days
+        new Vector2(640, 730), new Vector2(760, 570), new Vector2(880, 435), new Vector2(965, 530), new Vector2(800, 710),
+        new Vector2(700, 830), new Vector2(615, 950), new Vector2(535, 1120), new Vector2(480, 1330), new Vector2(380, 1510),
+        new Vector2(230, 1520), new Vector2(165, 1400)
     };
 
     // Chapter 2's constellation (16 October: Cancer, the crab, until the owner picks; Store/chapter2/map/map_ideas.py),
@@ -38,15 +40,18 @@ public class MapScreen : MonoBehaviour
     // every second one of the old thirteen main days (the corners stay), then the first three old bonus places.
     private static readonly Vector2[] StarsCh2 =
     {
-        new Vector2(300, 1480), new Vector2(470, 1260), new Vector2(560, 1000), new Vector2(660, 770), new Vector2(860, 650), new Vector2(650, 520), new Vector2(480, 560),
-        new Vector2(420, 680), new Vector2(360, 800), new Vector2(300, 920)
+        // twelve days since 21 December 2026: ten of the old thirteen main places (the corners kept), then two bonus places
+        new Vector2(300, 1480), new Vector2(470, 1260), new Vector2(520, 1130), new Vector2(560, 1000), new Vector2(660, 770),
+        new Vector2(760, 700), new Vector2(860, 650), new Vector2(650, 520), new Vector2(560, 450), new Vector2(480, 560),
+        new Vector2(420, 680), new Vector2(360, 800)
     };
     // Chapter 3's constellation (21 December 2026, provisional): the Big Dipper over the snow, its seven stars the seven
     // main days (handle first), the three bonus days above it. 1080x1920 design space.
     private static readonly Vector2[] StarsCh3 =
     {
+        // twelve days since 21 December 2026: the ten places as main days, two bonus places further on
         new Vector2(170, 1560), new Vector2(320, 1430), new Vector2(470, 1380), new Vector2(610, 1300), new Vector2(650, 1450), new Vector2(850, 1470), new Vector2(880, 1300),
-        new Vector2(930, 1140), new Vector2(790, 1060), new Vector2(630, 1100)
+        new Vector2(930, 1140), new Vector2(790, 1060), new Vector2(630, 1100), new Vector2(480, 1010), new Vector2(330, 960)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
@@ -63,7 +68,7 @@ public class MapScreen : MonoBehaviour
         // the page of the day the player is on (the next day after the one just played); the chapters run side by side
         // since chapter 2 opens after day 9 (20 November 2026)
         var on0 = sm0 != null ? Chapter.Of(sm0.GetCurrentLevelIndex()) : 1;
-        page = Mathf.Clamp(Mathf.Min(on0, SessionManager.ChaptersOpen) - 1, 0, Chapter.Count - 1);
+        page = Mathf.Clamp((SessionManager.IsChapterOpen(on0) ? on0 : 1) - 1, 0, Chapter.Count - 1);
         // The game map first (owner, 18 December 2026), unless the player was sent straight to a chapter's days (after a
         // day and the shop, after the tutorial) and that chapter still has a day to play.
         var enter = EnterChapter; EnterChapter = false;
@@ -339,6 +344,7 @@ public class MapScreen : MonoBehaviour
         }
     }
     private static readonly string[] WorldNames = { "CHAPTER 1", "CHAPTER 2", "CHAPTER 3" };
+    private readonly RectTransform[] placeObj = new RectTransform[4];   // each place's raised object (Map/place_chN), when it has one
     /// A point of the painting as a position on the country (centre anchored).
     private static Vector2 M(Vector2 map) => new Vector2(map.x - WorldSize.x * 0.5f, WorldSize.y * 0.5f - map.y) * WorldZoom;
     /// Catmull-Rom from road point i to its neighbour j: the same curve the painting's road was drawn with.
@@ -369,7 +375,7 @@ public class MapScreen : MonoBehaviour
     {
         while (truckDriving && world && truckRect != null) { CentreWorldOn(truckRect.anchoredPosition, 1f - Mathf.Exp(-6f * Time.unscaledDeltaTime)); yield return null; }
     }
-    private static bool ChapterIsOpen(int chapter) => chapter <= Chapter.Count && chapter <= SessionManager.ChaptersOpen;
+    private static bool ChapterIsOpen(int chapter) => chapter <= Chapter.Count && SessionManager.IsChapterOpen(chapter);
     public bool ShowingWorld => world;
 
     private RectTransform NewCanvas()
@@ -393,7 +399,7 @@ public class MapScreen : MonoBehaviour
         var bb = back.gameObject.AddComponent<Button>(); bb.transition = Selectable.Transition.None; bb.onClick.AddListener(ShowWorld);
         // something waits out there: chapter 2 can be unlocked, or is open and not played yet
         var sm = SessionManager.Instance;
-        if (sm != null && page == 0 && Chapter.Count >= 2 && (sm.CanUnlockChapter2 || (SessionManager.ChaptersOpen >= 2 && sm.DaysDoneIn(2) == 0))) { NewTag.OnUI(back.rectTransform); GlowFx.Shine(back); }
+        if (sm != null && page == 0 && Chapter.Count >= 2 && (sm.CanUnlockChapter(2) || sm.CanUnlockChapter(3) || (SessionManager.IsChapterOpen(2) && sm.DaysDoneIn(2) == 0) || (SessionManager.IsChapterOpen(3) && sm.DaysDoneIn(3) == 0))) { NewTag.OnUI(back.rectTransform); GlowFx.Shine(back); }
     }
 
     public void ShowWorld()
@@ -436,7 +442,7 @@ public class MapScreen : MonoBehaviour
         BuildClouds();
         var sm = SessionManager.Instance; var ink = new Color(0.36f, 0.20f, 0.09f);
         var places = Mathf.Min(WorldStops.Length, Mathf.Max(Chapter.Count, 2) + 1);   // every chapter that is on, and the one after it as "coming soon"
-        var nowChapter = Mathf.Clamp(sm != null ? Chapter.Of(sm.GetCurrentLevelIndex()) : 1, 1, Mathf.Max(1, SessionManager.ChaptersOpen));
+        var nowOf = sm != null ? Chapter.Of(sm.GetCurrentLevelIndex()) : 1; var nowChapter = SessionManager.IsChapterOpen(nowOf) ? nowOf : 1;
         if (worldTruckAt < 1 || !(ChapterIsOpen(worldTruckAt) || TestOpen)) worldTruckAt = nowChapter;
 
         // the places: each chapter is a small area of the country; its name above it, its stars (or its padlock and price) below
@@ -447,9 +453,21 @@ public class MapScreen : MonoBehaviour
             var pic = NewImage("Place" + c, worldContent, null); pic.color = new Color(1f, 1f, 1f, 0f);   // the tap area; the place itself is in the painting
             Place(pic.rectTransform, M(WorldAreas[c - 1]), new Vector2(530f, 400f));
             var btn = pic.gameObject.AddComponent<Button>(); btn.transition = Selectable.Transition.None; btn.onClick.AddListener(() => TapPlace(chapter));
-            var name = NewText("Name", pic.rectTransform, WorldNames[c - 1], 58f, cream);
-            name.outlineWidth = 0.3f; name.outlineColor = new Color32(110, 60, 20, 255); name.alignment = TextAlignmentOptions.Center;
-            Place(name.rectTransform, new Vector2(0f, 236f), new Vector2(500f, 80f));
+            // no "CHAPTER 1" words over the places (owner, 21 December 2026: "remove the tests, don't show the chapter 1 to
+            // 3 ... the map itself should be intuitive enough"); each place has its own object to tap instead, raised
+            // like the truck: a thick cream outline round a painted thing (Map/place_ch1..3: picnic mat, beach umbrella,
+            // cabin; owner: "pick one iconic thing each chapter ... make that thing to be a 3-D looking thing, so it looks
+            // like it is collectible"). A place whose picture is missing keeps the painting alone.
+            var name = NewImage("Name", pic.rectTransform, null); name.color = new Color(1f, 1f, 1f, 0f); name.raycastTarget = false; Place(name.rectTransform, new Vector2(0f, 236f), new Vector2(10f, 10f));
+            var thing = Load("place_ch" + c);
+            if (thing != null)
+            {
+                var th = 250f; var ts = new Vector2(th * thing.rect.width / thing.rect.height, th);
+                var obj = NewImage("Thing", pic.rectTransform, thing); obj.raycastTarget = false; Place(obj.rectTransform, new Vector2(0f, 20f), ts);
+                if (!open && exists) obj.color = new Color(0.82f, 0.82f, 0.86f);   // locked: a little grey under its padlock
+                if (!exists) obj.color = new Color(1f, 1f, 1f, 0.75f);
+                placeObj[c - 1] = obj.rectTransform;
+            }
             if (open)
             {
                 var got = 0; var first = Chapter.FirstDay(c); for (var d = 0; d < Chapter.DaysIn(c); d++) got += sm != null ? sm.GetLevelStars(first + d) : 0;
@@ -488,28 +506,33 @@ public class MapScreen : MonoBehaviour
             var rim = Load("truck_outline");   // the outline: the truck's shape grown all round in cream (Map/truck_outline, 96 px more each side than Images/truck_cookie)
             if (rim != null) { var o = NewImage("Outline", truckRect, rim); o.raycastTarget = false; Place(o.rectTransform, Vector2.zero, new Vector2(size.x * 1392f / 1200f, size.y * 992f / 800f)); }
             var body = NewImage("Body", truckRect, truckSprite); body.raycastTarget = false; Stretch(body.rectTransform);
-            var handSprite = Resources.Load<Sprite>("Tutorial/pointer_hand");
-            if (handSprite != null)
-            {
-                worldHand = NewImage("Hand", worldContent, handSprite); worldHand.raycastTarget = false; worldHand.preserveAspect = true;
-                var hh = 120f; Place(worldHand.rectTransform, truckRect.anchoredPosition + new Vector2(0f, h * 0.5f + hh * 0.5f + 12f), new Vector2(hh * handSprite.rect.width / handSprite.rect.height, hh));
-                worldHand.gameObject.AddComponent<MapTodayBounce>();
-            }
+        }
+        // the hand points at the chapter to play: today's chapter's object (chapter 1's on a new game), not the truck (owner,
+        // 21 December 2026: "don't make the hand on the truck but put the hand icon on that thing, means we're there, and the
+        // first time we show the map, like in chapter one, we point the hand in chapter one")
+        var handSprite = Resources.Load<Sprite>("Tutorial/pointer_hand");
+        var handPlace = worldContent.Find("Place" + nowChapter) as RectTransform;
+        if (handSprite != null && handPlace != null)
+        {
+            var obj = placeObj[nowChapter - 1]; var top = obj != null ? obj.anchoredPosition.y + obj.sizeDelta.y * 0.5f : 60f;
+            worldHand = NewImage("Hand", worldContent, handSprite); worldHand.raycastTarget = false; worldHand.preserveAspect = true;
+            var hh = 130f; Place(worldHand.rectTransform, handPlace.anchoredPosition + new Vector2(0f, top + hh * 0.5f + 6f), new Vector2(hh * handSprite.rect.width / handSprite.rect.height, hh));
+            worldHand.gameObject.AddComponent<MapTodayBounce>();
         }
         CentreWorldOn(WorldMiddle);
 
         // title, the player's stars and coins, home
-        var title = NewText("Title", canvasRect, "GAME MAP", 96f, new Color(1f, 0.97f, 0.9f));
-        title.outlineWidth = 0.3f; title.outlineColor = new Color32(110, 60, 20, 255); title.alignment = TextAlignmentOptions.Center;
-        title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f); title.rectTransform.pivot = new Vector2(0.5f, 1f);
-        title.rectTransform.anchoredPosition = new Vector2(0f, -170f); title.rectTransform.sizeDelta = new Vector2(900f, 130f);
-        var pillC = NewImage("Coins", canvasRect, Load("pill")); pillC.raycastTarget = false;
-        pillC.rectTransform.anchorMin = pillC.rectTransform.anchorMax = new Vector2(0f, 0f); pillC.rectTransform.pivot = new Vector2(0f, 0f);
-        pillC.rectTransform.anchoredPosition = new Vector2(36f, 130f); pillC.rectTransform.sizeDelta = new Vector2(300f, 100f);
+        // no "GAME MAP" title (owner, 21 December 2026: "don't show the game map, the map itself should be intuitive enough").
+        // The coins and the stars: the same height, their middles on the home button's (owner: "the UI right now isn't
+        // aligned, make the UI aligned, the two boxes on the bottom"; the pills kept their picture's shape, so the
+        // narrower stars pill came out lower and thinner)
+        var pillC = NewImage("Coins", canvasRect, Load("pill")); pillC.raycastTarget = false; pillC.preserveAspect = false;
+        pillC.rectTransform.anchorMin = pillC.rectTransform.anchorMax = new Vector2(0f, 0f); pillC.rectTransform.pivot = new Vector2(0f, 0.5f);
+        pillC.rectTransform.anchoredPosition = new Vector2(36f, 185f); pillC.rectTransform.sizeDelta = new Vector2(290f, 96f);
         var coins = NewText("Amount", pillC.rectTransform, Money.Format(sm != null ? sm.GetTotalScore() : 0f), 52f, new Color(0.43f, 0.24f, 0.08f)); Stretch(coins.rectTransform);
-        var pillS = NewImage("StarsHave", canvasRect, Load("pill")); pillS.raycastTarget = false;
-        pillS.rectTransform.anchorMin = pillS.rectTransform.anchorMax = new Vector2(0f, 0f); pillS.rectTransform.pivot = new Vector2(0f, 0f);
-        pillS.rectTransform.anchoredPosition = new Vector2(360f, 130f); pillS.rectTransform.sizeDelta = new Vector2(230f, 100f);
+        var pillS = NewImage("StarsHave", canvasRect, Load("pill")); pillS.raycastTarget = false; pillS.preserveAspect = false;
+        pillS.rectTransform.anchorMin = pillS.rectTransform.anchorMax = new Vector2(0f, 0f); pillS.rectTransform.pivot = new Vector2(0f, 0.5f);
+        pillS.rectTransform.anchoredPosition = new Vector2(350f, 185f); pillS.rectTransform.sizeDelta = new Vector2(230f, 96f);
         var sIcon = NewImage("Star", pillS.rectTransform, starSprite); sIcon.raycastTarget = false; Place(sIcon.rectTransform, new Vector2(-56f, 2f), new Vector2(60f, 60f));
         var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f));
         var home = NewImage("Home", canvasRect, homeSprite);
@@ -527,7 +550,7 @@ public class MapScreen : MonoBehaviour
         if (!ChapterIsOpen(chapter))
         {
             if (!TestOpen) { OpenUnlockCard(chapter); return; }
-            var sm = SessionManager.Instance; if (sm != null) { sm.OpenChapter2ForTest(); if (chapter >= 3) sm.OpenChapter3ForTest(); }   // test builds: free
+            var sm = SessionManager.Instance; if (sm != null) { if (chapter == 2) sm.OpenChapter2ForTest(); else sm.OpenChapter3ForTest(); }   // test builds: free, the tapped chapter only (any order since 21 December 2026)
         }
         StartCoroutine(DriveToPlace(chapter));
     }
@@ -563,7 +586,7 @@ public class MapScreen : MonoBehaviour
         var dim = NewImage("Dim", root, null); dim.color = new Color(0.08f, 0.06f, 0.12f, 0.6f); Stretch(dim.rectTransform);
         var panel = NewImage("Panel", root, Load("day_paper")); panel.preserveAspect = false; Place(panel.rectTransform, new Vector2(0f, 40f), new Vector2(780f, 820f));
         var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
-        var earlierFirst = chapter > SessionManager.ChaptersOpen + 1;   // chapter 3 while chapter 2 is still locked
+        var earlierFirst = false;   // chapters 2 and 3 open in either order since 21 December 2026
         var title = NewText("Title", panel.rectTransform, WorldNames[chapter - 1], 84f, ink); title.alignment = TextAlignmentOptions.Center; Place(title.rectTransform, new Vector2(0f, 262f), new Vector2(700f, 120f));
         var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-90f, 92f), new Vector2(170f, 170f));
         var amount = NewText("Price", panel.rectTransform, price.ToString(), 150f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(110f, 92f), new Vector2(240f, 180f));
@@ -645,7 +668,7 @@ public class MapScreen : MonoBehaviour
         var days = Chapter.DaysIn(page + 1);                     // this chapter's days (10 each since 18 December 2026)
         var first = Chapter.FirstDay(page + 1);                   // this page's first day index
         var completed = sm != null ? sm.DaysDoneIn(page + 1) : 0;   // days done on this page
-        var todayHere = sm == null || page + 1 <= SessionManager.ChaptersOpen;   // every open chapter has its own next day
+        var todayHere = sm == null || SessionManager.IsChapterOpen(page + 1);   // every open chapter has its own next day
         var today = Mathf.Min(completed, days - 1);              // the next day to play
         var allDone = completed >= days;
         // day 9 of chapter 1 is the day that opens chapter 2: bigger, a glowing star, a dotted line to the arrow
@@ -795,7 +818,7 @@ public class MapScreen : MonoBehaviour
         // (20 November 2026, owner: chapter 2 opens when day 9 is finished; the player chooses when to go)
         // Since 18 December 2026 the chapters are places on the game map: no arrow to the next chapter, no dotted line
         // from the star day, no arrow back; one button leads out to the game map (BackToWorld below).
-        var nextOpen = page + 1 < Chapter.Count && SessionManager.ChaptersOpen >= page + 2;
+        var nextOpen = page + 1 < Chapter.Count && SessionManager.IsChapterOpen(page + 2);
         BackToWorldButton();
         if (ChapterArrows) {
         var arrow = NewImage(nextOpen ? "NextChapter" : "NextChapterLocked", canvasRect, Load(nextOpen ? "arrow_right" : "arrow_right_locked"));
@@ -978,7 +1001,7 @@ public class MapScreen : MonoBehaviour
     private static float BackOut(float k) { const float c = 1.7f; k -= 1f; return 1f + (c + 1f) * k * k * k + c * k * k; }
 
     // ---- bonus days (owner, 24 November 2026) ----
-    private const int BonusDays = 3;
+    private const int BonusDays = Chapter.BonusDays;
     /// The last three days of the day's chapter
     public static bool IsBonusDay(int day) { var c = Chapter.Of(day); return Chapter.DayInChapter(day) > Mathf.Min(Chapter.DaysIn(c), StarsOf(c - 1).Length) - BonusDays; }
     private readonly System.Collections.Generic.List<RectTransform> bonusLines = new System.Collections.Generic.List<RectTransform>();

@@ -1055,7 +1055,7 @@ public class LevelManager : MonoBehaviour
             AudioManager.Instance.PlaySFX(Resources.Load<AudioClip>("Audio/paper_flip"));
         }
 
-        if (chapter3) { MapScreen.CameFromDay = false; MapScreen.EnterChapter = true; SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName); return; }   // chapter 3 has no shop yet: straight to its days on the map
+        // chapter 3 goes to the shop too since 21 December 2026: its own three cookie upgrades (CookieShop)
         // After a day: the finish paper, the ad, the Shop, and from the Shop the map (owner, 19 November 2026: "let's
         // show shop before the level map after a level is finished"; it was paper, map, ad, Shop since 10 October)
         MapScreen.CameFromDay = false;

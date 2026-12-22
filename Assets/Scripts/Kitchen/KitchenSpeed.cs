@@ -14,5 +14,5 @@ public static class KitchenSpeed
 
     public static bool Owned => SessionManager.Instance != null && SessionManager.Instance.OwnsStarItem(ItemName);
     /// What a kitchen wait is multiplied by: 1, or Faster once the upgrade is owned.
-    public static float Factor => Owned ? Faster : 1f;
+    public static float Factor => (Owned ? Faster : 1f) * CookieShop.OvenFactor;   // and chapter 3's warm oven (21 December 2026)
 }

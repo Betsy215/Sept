@@ -26,6 +26,8 @@ public class SessionData
     // 0 = a save from before 20 December 2026 (food prices, star bonus 10 / 30 / 60); 1 = tips and a day's pay
     // (SessionManager.MigrateToDayPay runs once on an older save)
     public int payVersion;
+    // 0 = chapters of 10 days (7 + 3); 1 = chapters of 12 days (10 + 2), 21 December 2026 (SessionManager.MigrateToTwelveDays)
+    public int daysVersion;
     public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
@@ -296,7 +298,22 @@ public class SessionManager : MonoBehaviour
     /// Chapter 2 opens once day 9 is finished (owner, 20 November 2026: "I want chapter to be unlocked when day 9 is
     /// finished in chapter 1"); it opens on the map, when day 9's star is taken (ClaimChapter2); the shop's chapter locks follow. Days 10 to 12 stay playable.
     /// After day 7 since 18 December 2026 (chapters of 7 + 3 days): the last main day. The names below still say "day 9".
-    public const int Chapter2OpensAfterDays = 7;
+    public const int Chapter2OpensAfterDays = 10;   // the last main day: 10 since 21 December 2026 (chapters of 10 + 2 days)
+    /// Whether a chapter is open (21 December 2026: chapters 2 and 3 cost the same stars and open in either order,
+    /// owner: "chapter 2 and chapter 3 uses the same star amount to unlock so player can choose which chapter to
+    /// unlock"). Chapter 1 always; another once its stars were paid (or a test build opened it), once one of its days
+    /// was played, or, for chapter 2, once every day of chapter 1 is done (nobody is ever stuck).
+    public static bool IsChapterOpen(int chapter)
+    {
+        if (chapter <= 1) return true;
+        if (chapter > Chapter.Count) return false;
+        var sm = Instance; var s = sm != null ? sm.currentSession : null; if (s == null) return false;
+        if (chapter == 2) return s.chapter2Claimed || sm.DaysDoneIn(2) > 0 || sm.DaysDoneIn(1) >= Chapter.DaysIn(1);
+        if (chapter == 3) return s.chapter3Claimed || sm.DaysDoneIn(3) > 0;
+        return false;
+    }
+    /// The highest open chapter (older callers; IsChapterOpen asks about one chapter).
+    public static int ChaptersOpenMax { get { var n = 1; for (var c = 2; c <= Chapter.Count; c++) if (IsChapterOpen(c)) n = c; return n; } }
     public static int ChaptersOpen => Mathf.Clamp(Mathf.Max(ChaptersStarted, Instance != null && Instance.currentSession != null ? (Instance.currentSession.chapter3Claimed ? 3 : Instance.currentSession.chapter2Claimed ? 2 : 1) : 1), 1, Mathf.Max(1, Chapter.Count));
     /// Day 9 is finished and its star has not been taken on the map yet: the map plays the little scene that opens
     /// chapter 2 (owner, 20 November 2026: a tap on day 9, "a star show up and flies up (reward player a star ...), and
@@ -322,8 +339,11 @@ public class SessionManager : MonoBehaviour
     /// and use stars to unlock chapter instead of waiting for a certain day to be reached in the previous chapter").
     /// The stars are spent like the star shop's. A chapter whose every day is done still opens the next by itself
     /// (ChaptersStarted), so nobody is ever stuck.
-    public const int Chapter2StarPrice = 10;
-    public bool CanUnlockChapter2 => currentSession != null && Chapter.Count >= 2 && ChaptersOpen < 2 && StarsAvailable >= Chapter2StarPrice;
+    /// 15 stars since 21 December 2026, chapter 2 and chapter 3 alike (owner: "the same star amount ... we increased the
+    /// days so adjust the prices if you need"; it was 10 and 20). Ten main days bring about 20 to 25 stars with the
+    /// day-10 gift star, so one chapter opens near the end of chapter 1 and the other a few days later.
+    public const int Chapter2StarPrice = 15;
+    public bool CanUnlockChapter2 => CanUnlockChapter(2);
     public bool UnlockChapter2WithStars()
     {
         if (!CanUnlockChapter2) return false;
@@ -332,16 +352,16 @@ public class SessionManager : MonoBehaviour
     }
     /// Chapter 3 costs 20 stars on the game map, once chapter 2 is open (owner's tick qa.star.a, 21 December 2026: with a
     /// star a day needed to go on, a chapter brings 7 to 10 stars, so the price asks for replays).
-    public const int Chapter3StarPrice = 20;
+    public const int Chapter3StarPrice = 15;
     public static int StarPrice(int chapter) => chapter >= 3 ? Chapter3StarPrice : Chapter2StarPrice;
     /// Whether the chapter is the next one to open and the player has its stars.
-    public bool CanUnlockChapter(int chapter) => chapter <= 2 ? CanUnlockChapter2
-        : currentSession != null && Chapter.Count >= chapter && ChaptersOpen == chapter - 1 && StarsAvailable >= StarPrice(chapter);
+    public bool CanUnlockChapter(int chapter) => chapter >= 2 && currentSession != null && Chapter.Count >= chapter && !IsChapterOpen(chapter) && StarsAvailable >= StarPrice(chapter);
     public bool UnlockChapterWithStars(int chapter)
     {
-        if (chapter <= 2) return UnlockChapter2WithStars();
         if (!CanUnlockChapter(chapter)) return false;
-        currentSession.starsSpent += StarPrice(chapter); currentSession.chapter3Claimed = true; SaveSession();
+        currentSession.starsSpent += StarPrice(chapter);
+        if (chapter == 2) currentSession.chapter2Claimed = true; else currentSession.chapter3Claimed = true;
+        SaveSession();
         return true;
     }
     /// Test builds only (MapScreen.TestOpen): chapter 2 opens on the game map without stars (owner, 20 December 2026:
@@ -370,8 +390,8 @@ public class SessionManager : MonoBehaviour
     /// Chapter 2's star day (owner, 29 November 2026: "make day 6 in chapter 2 to be star reward day. Reward 1 star also
     /// make the day icon to be star, same way as day 9 in chapter 1"): one star on the gift card when day 6 of chapter 2 is
     /// reached (day 5 done), or the next time the chapter 2 map is seen by a player who is already past it.
-    public const int Chapter2StarDay = 6;
-    public bool Chapter2StarDue => currentSession != null && Chapter.Count >= 2 && !currentSession.chapter2StarGiven && ChaptersOpen >= 2 && DaysDoneIn(2) >= Chapter2StarDay - 1;
+    public const int Chapter2StarDay = 8;   // day 8 since 21 December 2026 (ten main days; day 6 of seven before)
+    public bool Chapter2StarDue => currentSession != null && Chapter.Count >= 2 && !currentSession.chapter2StarGiven && IsChapterOpen(2) && DaysDoneIn(2) >= Chapter2StarDay - 1;
     public void GiveChapter2Star()
     {
         if (currentSession == null || currentSession.chapter2StarGiven) return;
@@ -405,7 +425,7 @@ public class SessionManager : MonoBehaviour
         if (foodType == null) return false;
         if (foodType == StarChefName || foodType == StarTableName) return true;
         if (foodType == YogaHire.ItemName) { var s = Instance != null ? Instance.GetCurrentSession() : null; return s == null || s.purchasedCharacters == null || !s.purchasedCharacters.Contains("Yoga"); }
-        return UnlockChapter.TryGetValue(foodType, out var c) && c > ChaptersOpen;
+        return UnlockChapter.TryGetValue(foodType, out var c) && !IsChapterOpen(c);
     }
     /// What a locked card says when something tries to buy it anyway.
     public static string LockReason(string key) =>
@@ -420,8 +440,9 @@ public class SessionManager : MonoBehaviour
     /// (chapter 2's fixed food); it is listed for its card.
     public static readonly (int chapter, int day, string food)[] RecipeDays =
     {
-        (1, 2, "Juice"), (1, 4, "Choux"), (1, 7, "Cake"),
-        (2, 1, "IceCream"), (2, 3, "Coconut"), (2, 5, "Cookies"),
+        // spread over ten main days since 21 December 2026 (were days 2, 4, 7 and 1, 3, 5)
+        (1, 2, "Juice"), (1, 5, "Choux"), (1, 8, "Cake"),
+        (2, 1, "IceCream"), (2, 3, "Coconut"), (2, 6, "Cookies"),
     };
     /// Upgrades that come with a day like the recipes, on the same card (owner, 21 December 2026: "in chapter two I want
     /// the bigger ice cream station to be unlocked on a certain day. You can pick one for me"): chocolate and mint on
@@ -429,7 +450,7 @@ public class SessionManager : MonoBehaviour
     /// The card's name is the old shop card's (gone: ShopManager.RemovedCards); a player who bought it keeps it.
     public static readonly (int chapter, int day, string card, string food, int level)[] UpgradeDays =
     {
-        (2, 7, "IceCreamUpgrade", "IceCream", 2),
+        (2, 8, "IceCreamUpgrade", "IceCream", 2),   // day 8 of ten main days since 21 December 2026, as the cake is chapter 1's
     };
     private bool UpgradeHeld(string card)
     {
@@ -495,15 +516,15 @@ public class SessionManager : MonoBehaviour
     /// stars of days that no longer exist become spendable gift stars.
     private static int NewDone(int chapter, int oldDone)
     {
-        var oldMain = Chapter.OldDaysPerChapter[chapter - 1] - Chapter.BonusDays; var main = Chapter.MainDaysIn(chapter);
+        var oldMain = Chapter.OldDaysPerChapter[chapter - 1] - Chapter.MidBonus; var main = Chapter.MidMain;
         return oldDone <= main ? oldDone : oldDone <= oldMain ? main : main + (oldDone - oldMain);
     }
     /// The old day index a new day index took its place from (-1: none).
     private static int OldDayOf(int newDay)
     {
-        var ch = Chapter.Of(newDay); var inCh = newDay - Chapter.FirstDay(ch);   // 0-based
+        var ch = newDay / Chapter.MidDays + 1; var inCh = newDay % Chapter.MidDays;   // 0-based, in the ten-day chapters
         var oldFirst = 0; for (var c = 1; c < ch; c++) oldFirst += Chapter.OldDaysPerChapter[c - 1];
-        var main = Chapter.MainDaysIn(ch); var oldMain = Chapter.OldDaysPerChapter[ch - 1] - Chapter.BonusDays;
+        var main = Chapter.MidMain; var oldMain = Chapter.OldDaysPerChapter[ch - 1] - Chapter.MidBonus;
         return oldFirst + (inCh < main ? inCh : oldMain + (inCh - main));
     }
     /// Tips and a day's pay (20 December 2026): in a save from before, every finished day counts as paid for its best
@@ -518,6 +539,30 @@ public class SessionManager : MonoBehaviour
         while (s.starBonusPaid.Count < s.levelStars.Count) s.starBonusPaid.Add(0);
         for (var i = 0; i < s.levelStars.Count; i++) s.starBonusPaid[i] = Mathf.Max(s.starBonusPaid[i], LevelManager.StarBonus(s.levelStars[i]));
     }
+    /// Once, for a save of the ten-day chapters (18 to 21 December 2026): each chapter becomes twelve days (10 main + 2
+    /// bonus). A chapter's days keep their places (day 8 stays day 8), so the days done, their stars and their paid
+    /// bonus move with their index from 10 a chapter to 12 a chapter; the two new days of each chapter come after.
+    private void MigrateToTwelveDays()
+    {
+        var s = currentSession; if (s == null || s.daysVersion >= 1) return;
+        s.daysVersion = 1;
+        int Moved(int mid) => mid < 0 ? mid : Chapter.FirstDay(mid / Chapter.MidDays + 1) + mid % Chapter.MidDays;
+        int Own(int i) => s.chapterDone != null && i < s.chapterDone.Count ? s.chapterDone[i] : 0;
+        var run = s.levelsCompleted;
+        var done = new List<int>();
+        for (var c = 0; c < 3; c++) done.Add(Mathf.Clamp(Mathf.Max(Own(c), run - c * Chapter.MidDays), 0, Chapter.MidDays));
+        List<int> MoveList(List<int> old) { if (old == null) return null; var n = new List<int>(); for (var i = 0; i < old.Count; i++) { var j = Moved(i); while (n.Count <= j) n.Add(0); n[j] = old[i]; } return n; }
+        s.levelStars = MoveList(s.levelStars); s.starBonusPaid = MoveList(s.starBonusPaid);
+        if (s.starBonusPaidDays != null) for (var i = 0; i < s.starBonusPaidDays.Count; i++) s.starBonusPaidDays[i] = Moved(s.starBonusPaidDays[i]);
+        if (done[0] >= Chapter.MidDays && !s.chapter2Claimed) s.chapter2Claimed = true;   // chapter 1 was finished: chapter 2 stays open
+        s.chapterDone = done;
+        s.levelsCompleted = done[0];   // no chapter is complete any more: the run is chapter 1's days
+        var oldCurrent = s.currentLevel; var oc = Mathf.Clamp(oldCurrent / Chapter.MidDays + 1, 1, 3);
+        s.currentLevel = Chapter.FirstDay(oc) + Mathf.Min(done[oc - 1], Chapter.DaysIn(oc) - 1);
+        s.bonusShown = null;   // the bonus days moved: the map shows them again when they are reached
+        Debug.Log($"Save moved to chapters of 12 days: done {done[0]}, {done[1]}, {done[2]}; next day index {oldCurrent} -> {s.currentLevel}");
+    }
+
     private void MigrateToRecipeFlow()
     {
         var s = currentSession; if (s == null || s.flowVersion >= 1) return;
@@ -531,7 +576,7 @@ public class SessionManager : MonoBehaviour
 
         // stars and the star bonus paid, day by day
         var oldStars = s.levelStars ?? new List<int>(); var oldPaid = s.starBonusPaid ?? new List<int>(); var oldPaidDays = s.starBonusPaidDays ?? new List<int>();
-        var total = Chapter.DaysPerChapter[0] + Chapter.DaysPerChapter[1];
+        var total = 2 * Chapter.MidDays;
         var stars = new List<int>(); var paid = new List<int>(); var paidDays = new List<int>(); var kept = 0; var had = 0;
         foreach (var v in oldStars) had += v;
         for (var d = 0; d < total; d++)
@@ -546,8 +591,8 @@ public class SessionManager : MonoBehaviour
         s.starsGranted += Mathf.Max(0, had - kept);   // the stars of the days that are gone stay spendable
 
         s.chapterDone = new List<int> { n1, n2 };
-        s.levelsCompleted = n1 + (n1 >= Chapter.DaysPerChapter[0] ? n2 : 0);
-        s.currentLevel = wasInChapter2 ? Chapter.DaysPerChapter[0] + Mathf.Min(n2, Chapter.DaysPerChapter[1] - 1) : Mathf.Min(n1, Chapter.DaysPerChapter[0] - 1);
+        s.levelsCompleted = n1 + (n1 >= Chapter.MidDays ? n2 : 0);
+        s.currentLevel = wasInChapter2 ? Chapter.MidDays + Mathf.Min(n2, Chapter.MidDays - 1) : Mathf.Min(n1, Chapter.MidDays - 1);
 
         // the ovens a save has are settled before any recipe is given (a save with no "Oven" level counts its oven foods)
         if (s.foodUpgradeLevels != null && !s.foodUpgradeLevels.ContainsKey("Oven"))
@@ -557,7 +602,7 @@ public class SessionManager : MonoBehaviour
         }
         // whoever had finished the old main days had earned chapter 2 under the old rule (its opening scene on the map,
         // with a star): it is open for them, star included, without paying stars on the game map
-        if (d1 >= old1 - Chapter.BonusDays && !s.chapter2Claimed) { s.chapter2Claimed = true; if (!s.day9StarGiven) { s.day9StarGiven = true; s.starsGranted += 1; } }
+        if (d1 >= old1 - Chapter.MidBonus && !s.chapter2Claimed) { s.chapter2Claimed = true; if (!s.day9StarGiven) { s.day9StarGiven = true; s.starsGranted += 1; } }
         else if (s.chapter2Claimed) s.day9StarGiven = true;   // chapter 2 was opened before the gift star existed: no gift now (as before)
         // the ice cream's card is not for a player who has already sold some
         if (d2 > 0) { if (s.recipeCardsSeen == null) s.recipeCardsSeen = new List<string>(); if (!s.recipeCardsSeen.Contains("IceCream")) s.recipeCardsSeen.Add("IceCream"); }
@@ -766,7 +811,7 @@ public class SessionManager : MonoBehaviour
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
         currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
-        currentSession.flowVersion = 1; currentSession.payVersion = 1;
+        currentSession.flowVersion = 1; currentSession.payVersion = 1; currentSession.daysVersion = 1;
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -1145,8 +1190,9 @@ public class SessionManager : MonoBehaviour
                 }
                 // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
                 // every recipe whose day is already finished is the player's
-                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1;
+                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1;
                 MigrateToRecipeFlow();
+                MigrateToTwelveDays();
                 MigrateToDayPay();
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
@@ -1194,7 +1240,7 @@ public class SessionManager : MonoBehaviour
     public bool IsDecorPurchased(string decorName)
     {
         var s = GetCurrentSession(); if (s == null) return false;
-        if (KitchenDecor.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
+        if (KitchenDecor.Is(decorName) || CookieShop.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
         return s.purchasedDecor != null && s.purchasedDecor.Contains(decorName);
     }
 
@@ -1327,6 +1373,14 @@ public class SessionManager : MonoBehaviour
             if (currentSession.kitchenDecor.Contains(decorName)) return false;
             currentSession.kitchenDecor.Add(decorName);
             NoteNew("Decor:" + decorName);   // saves
+            return true;
+        }
+        if (CookieShop.Is(decorName))
+        {
+            // chapter 3's cookie upgrades: the looks-only list too (no patience)
+            if (currentSession.kitchenDecor == null) currentSession.kitchenDecor = new List<string>();
+            if (currentSession.kitchenDecor.Contains(decorName)) return false;
+            currentSession.kitchenDecor.Add(decorName); SaveSession();
             return true;
         }
         if (currentSession.purchasedDecor == null) currentSession.purchasedDecor = new List<string>();
