@@ -117,7 +117,7 @@ public class Chapter3Proto : MonoBehaviour
     private readonly int[] tray = new int[4]; private readonly RectTransform[] trayRt = new RectTransform[4];
     private readonly Cookie[] board = new Cookie[2]; private readonly Cookie[] plate = new Cookie[3];
     private RectTransform boardRt, plateRt; private readonly RectTransform[] toolRt = new RectTransform[Creams + 2]; private readonly Vector2[] toolHome = new Vector2[Creams + 2];
-    private Image milkImg, cocoaImg; private readonly Image[] mugImg = new Image[2]; private readonly bool[] mugFull = new bool[2], mugStir = new bool[2]; private TextMeshProUGUI milkTxt, cocoaTxt; private readonly float[] oven = new float[2]; private readonly Image[] ovenImg = new Image[2]; private readonly TextMeshProUGUI[] ovenTxt = new TextMeshProUGUI[2];
+    private Image milkImg, milk2Img, cocoaImg; private readonly Image[] mugImg = new Image[2]; private readonly bool[] mugFull = new bool[2], mugStir = new bool[2]; private TextMeshProUGUI milkTxt, cocoaTxt; private readonly float[] oven = new float[2]; private readonly Image[] ovenImg = new Image[2]; private readonly TextMeshProUGUI[] ovenTxt = new TextMeshProUGUI[2];
     private Guest standing; private readonly Guest[] seats = new Guest[2];
     private float spawnTimer, money, clock; private bool running; private TextMeshProUGUI moneyTxt, guestsTxt, kitchenNote;
     // The owner's layout sketch of 14 December 2026 (Store/cchapter_2026-12-14_cookie/owner_layout_sketch.png; owner,
@@ -265,7 +265,7 @@ public class Chapter3Proto : MonoBehaviour
     public void BeginDay(int shapes, int creams)
     {
         Clear();
-        shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = cocoa = CookieShop.Serves; mugFull[0] = mugFull[1] = mugStir[0] = mugStir[1] = false; mugImg[0] = mugImg[1] = null; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
+        shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = CookieShop.MilkServes; cocoa = CookieShop.Serves; mugFull[0] = mugFull[1] = mugStir[0] = mugStir[1] = false; mugImg[0] = mugImg[1] = null; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
         for (var i = 0; i < 4; i++) tray[i] = 0; board[0] = board[1] = null; plate[0] = plate[1] = plate[2] = null; oven[0] = oven[1] = 0f;
 
         // the canvas's own height; in its very first frame the scaler has not run yet, so ask for the layout first
@@ -299,7 +299,7 @@ public class Chapter3Proto : MonoBehaviour
             var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(i < 2 ? -428f + i * 222f : 206f + (i - 2) * 222f, yTop - 82f), new Vector2(214f, 113f));
             trayRt[i] = t.rectTransform; Tap(t, () => TapTray(shape));
         }
-        var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform; pl.gameObject.SetActive(UsePlate);
+        var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yFloor - 122f), new Vector2(290f, 232f)); plateRt = pl.rectTransform; pl.gameObject.SetActive(CookieShop.PlateOn);
         // front row: the decorating board (the wooden turning board of the 14 December layout; owner, 20 December 2026:
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
         // the board a little in from the table's front edge (owner: "a bit above the bound, so it's not on the very edge")
@@ -321,6 +321,8 @@ public class Chapter3Proto : MonoBehaviour
         // the paper packaging milk on the serve table as well ... a little behind the glass bottle"); the bottle serves,
         // the kitchen's carton fills it up again
         Img("MilkCarton", tableLayer, P("bigmilk"), new Vector2(-456f, yFront + 22f + 118f), new Vector2(104f, 192f)).raycastTarget = false;
+        milk2Img = null;
+        if (CookieShop.Owned(CookieShop.Milk)) { milk2Img = Img("Milk2", tableLayer, P("milk_4"), new Vector2(-352f, yFront + 22f + 104f), new Vector2(96f, 156f)); Tap(milk2Img, () => TapDrink(1)); }   // the shop's second bottle, just behind the first
         milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(-400f, yFront + 22f + 85f), new Vector2(105f, 170f)); Tap(milkImg, () => TapDrink(1));
         // hot cocoa (owner, 21 December 2026): a jar of cocoa powder with a red mug beside it; a tap on the jar stirs a
         // cocoa in the empty mug, a tap on the full mug serves it, and an empty mug stands there again at once. The
@@ -456,8 +458,9 @@ public class Chapter3Proto : MonoBehaviour
             {
                 // straight to the customer who ordered exactly this one; if nobody did, it stays (the trash can takes it)
                 Guest g; var item = Wanted(i => i.kind == 0 && i.design == done, out g);
-                if (item == null) { Nope(c.view); return; }
-                FinishAnim(c); board[s] = null; StartCoroutine(FlyAway(c.view, g)); Serve(g, item); return;
+                if (item != null) { FinishAnim(c); board[s] = null; StartCoroutine(FlyAway(c.view, g)); Serve(g, item); return; }
+                if (!CookieShop.PlateOn) { Nope(c.view); return; }
+                // nobody ordered it and the bought serving plate is there: it waits on the plate (below)
             }
             // with the plate: on to the serve plate
             var p = System.Array.IndexOf(plate, null); if (p < 0) { Nope(c.view); return; }
@@ -588,10 +591,12 @@ public class Chapter3Proto : MonoBehaviour
         if (kind == 1) milk--; else cocoa--;
         DrawDrinks(); Serve(g, item);
     }
-    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = CookieShop.Serves; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    public void TapBig(int kind) { if (!running) return; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
     private void DrawDrinks()
     {
-        milkImg.sprite = P("milk_" + Mathf.Clamp(milk, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString();
+        var per = CookieShop.Serves;   // with two bottles the back one empties first
+        milkImg.sprite = P("milk_" + Mathf.Clamp(milk2Img != null ? Mathf.Min(milk, per) : milk, 0, 4));
+        if (milk2Img != null) milk2Img.sprite = P("milk_" + Mathf.Clamp(milk - per, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString();
         cocoaImg.sprite = P("cocoajar_" + (cocoa <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(cocoa * 4f / Mathf.Max(1, CookieShop.Serves)), 1, 4)));   // the powder's level, a share of a full jar
         for (var m = 0; m < 2; m++) if (mugImg[m] != null) mugImg[m].sprite = P(mugFull[m] ? "mug_full" : mugStir[m] ? "mug_mix" : "mug_empty");
     }
@@ -971,13 +976,17 @@ public static class Chapter3TestButton
 public static class CookieShop
 {
     public struct Def { public string name, shownName, words, icon; public int price; }
-    public const string Oven = "C3ShopOven", Sheet = "C3ShopSheet", Pot = "C3ShopPot", Mug = "C3ShopMug";
+    public const string Oven = "C3ShopOven", Sheet = "C3ShopSheet", Pot = "C3ShopPot", Mug = "C3ShopMug", Plate = "C3ShopPlate", Milk = "C3ShopMilk";
     public static readonly Def[] Defs =
     {
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Chapter3/proto/cocoajar_4" },
-        new Def { name = Oven,  price = 240, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Chapter3/proto/oven0_on" },
+        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Chapter3/proto/oven0_on" },
         new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Chapter3/proto/tray" },
         new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Chapter3/proto/mug_full" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
+        // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
+        // ordered waits on it) and a second milk bottle (twice the milk before a kitchen trip)
+        new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Three cookies wait\nfor their orders", icon = "Chapter3/proto/plate" },
+        new Def { name = Milk,  price = 160, shownName = "Second milk bottle", words = "Twice the milk\nbefore a refill",  icon = "Chapter3/proto/milk_4" },
     };
     public static bool Is(string name) => name != null && name.StartsWith("C3Shop");
     /// A card's picture, whole (the project slices new PNGs into parts; Chapter3Proto.P does the same)
@@ -987,4 +996,8 @@ public static class CookieShop
     public static float OvenFactor => Chapter3Proto.DayOn && Owned(Oven) ? 0.67f : 1f;
     public static int Batch => Owned(Sheet) ? 6 : Chapter3Proto.BatchSize;
     public static int Serves => Owned(Pot) ? 8 : Chapter3Proto.DrinkServes;
+    /// Milk on the table: one bottle of Serves, two with the second bottle
+    public static int MilkServes => Serves * (Owned(Milk) ? 2 : 1);
+    /// The serve plate is on the table (bought; or UsePlate, the older mixed-order flow)
+    public static bool PlateOn => Chapter3Proto.UsePlate || Owned(Plate);
 }

@@ -309,7 +309,7 @@ public class SessionManager : MonoBehaviour
         if (chapter > Chapter.Count) return false;
         var sm = Instance; var s = sm != null ? sm.currentSession : null; if (s == null) return false;
         if (chapter == 2) return s.chapter2Claimed || sm.DaysDoneIn(2) > 0 || sm.DaysDoneIn(1) >= Chapter.DaysIn(1);
-        if (chapter == 3) return s.chapter3Claimed || sm.DaysDoneIn(3) > 0;
+        if (chapter == 3) return s.chapter3Claimed || sm.DaysDoneIn(3) > 0 || sm.DaysDoneIn(2) >= Chapter.DaysIn(2);   // owner 22 Dec 2026 (qa.bal1221 B): free once chapter 2 is finished, like chapter 2 after chapter 1
         return false;
     }
     /// The highest open chapter (older callers; IsChapterOpen asks about one chapter).

@@ -578,8 +578,8 @@ public class MapScreen : MonoBehaviour
         if (todayDay >= 0 && !skipAutoCard) StartCoroutine(OpenTodaySoon(todayDay));
     }
 
-    /// The unlock card of a locked chapter: its price in stars, the stars the player has, Yes and No (or just a close
-    /// when the stars are not there yet).
+    /// The unlock card of a locked chapter: the star price, "Unlock with N stars" and one unlock button (greyed when the
+    /// stars are not there yet); a tap outside closes it.
     private void OpenUnlockCard(int chapter)
     {
         if (popup != null || leaving) return;
@@ -588,23 +588,17 @@ public class MapScreen : MonoBehaviour
         var dim = NewImage("Dim", root, null); dim.color = new Color(0.08f, 0.06f, 0.12f, 0.6f); Stretch(dim.rectTransform);
         var panel = NewImage("Panel", root, Load("day_paper")); panel.preserveAspect = false; Place(panel.rectTransform, new Vector2(0f, 40f), new Vector2(780f, 820f));
         var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
-        var earlierFirst = false;   // chapters 2 and 3 open in either order since 21 December 2026
-        var title = NewText("Title", panel.rectTransform, WorldNames[chapter - 1], 84f, ink); title.alignment = TextAlignmentOptions.Center; Place(title.rectTransform, new Vector2(0f, 262f), new Vector2(700f, 120f));
-        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-90f, 92f), new Vector2(170f, 170f));
-        var amount = NewText("Price", panel.rectTransform, price.ToString(), 150f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(110f, 92f), new Vector2(240f, 180f));
-        var line = NewText("Line", panel.rectTransform, can ? "Unlock with " + price + " stars?" : earlierFirst ? "Open " + WorldNames[chapter - 2] + " first" : "You have " + have + " of " + price + " stars", 50f, new Color(0.47f, 0.31f, 0.20f));
-        line.alignment = TextAlignmentOptions.Center; Place(line.rectTransform, new Vector2(0f, -70f), new Vector2(700f, 80f));
-        if (!can && !earlierFirst)
-        {
-            var hint = NewText("Hint", panel.rectTransform, "Earn stars by serving every customer", 36f, new Color(0.47f, 0.31f, 0.20f)); hint.alignment = TextAlignmentOptions.Center; Place(hint.rectTransform, new Vector2(0f, -134f), new Vector2(700f, 60f));
-        }
-        void Cookie(string sprite, float x, UnityEngine.Events.UnityAction act)
-        {
-            var b = NewImage(sprite, panel.rectTransform, Resources.Load<Sprite>("UI/" + sprite)); Place(b.rectTransform, new Vector2(x, -262f), new Vector2(300f, 108f));
-            b.gameObject.AddComponent<Button>().onClick.AddListener(act);
-        }
-        if (can) { Cookie("cookie_yes", -165f, () => { CloseDay(); StartCoroutine(UnlockShow(chapter)); }); Cookie("cookie_no", 165f, CloseDay); }
-        else Cookie("cookie_no", 0f, CloseDay);
+        // owner, 22 December 2026 (qa.price3): no chapter name or other words on the card, only "Unlock with N stars"
+        // and one unlock button at the bottom, enabled or disabled; a tap outside the card closes it
+        dim.gameObject.AddComponent<Button>().onClick.AddListener(CloseDay);
+        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-90f, 150f), new Vector2(190f, 190f));
+        var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.Left; Place(amount.rectTransform, new Vector2(115f, 150f), new Vector2(260f, 190f));
+        var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars", 56f, new Color(0.47f, 0.31f, 0.20f));
+        line.alignment = TextAlignmentOptions.Center; Place(line.rectTransform, new Vector2(0f, -30f), new Vector2(720f, 90f));
+        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -240f), new Vector2(380f, 190f));
+        var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
+        if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });
+        else b.color = new Color(0.62f, 0.62f, 0.62f, 0.75f);   // disabled: greyed, not pressable
     }
 
     /// The stars are paid, the place wakes up: its padlock pops away, a chime and sparkles, then the map is drawn again
