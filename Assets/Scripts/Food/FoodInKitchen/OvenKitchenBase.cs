@@ -172,9 +172,10 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
         // choux and cake go on to their plate in the kitchen (mixer, fruit board, then the table; the journal page comes
         // when they are done); everything else refills the table at once
         if (KitchenFlow.Handles(food)) KitchenFlow.Baked(food); else OnRefill();
-        Recipes.Remove(key); food = "";
+        var baked = food; Recipes.Remove(key); food = "";
         SetSprite(defaultSprite); ShowNote(false);
-        if (bakeCompleteSound != null && AudioManager.Instance != null)
+        // chapter 3 plays its own oven sound with the batch (Chapter3Proto.OvenBatch): not both at once (23 December 2026)
+        if (bakeCompleteSound != null && AudioManager.Instance != null && !(baked == "Cookies" && Chapter3Proto.DayOn))
             AudioManager.Instance.PlaySFX(bakeCompleteSound);
     }
 

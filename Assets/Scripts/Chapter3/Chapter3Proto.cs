@@ -1061,7 +1061,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         else money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax)));
         Hud();
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = g.sitting ? Sit(g.who, "rest") : Face(g.who, true);
-        if (AudioManager.Instance != null) AudioManager.Instance.PlayOrderComplete();   // the game's own "paid" sound
+        // the game's own "paid" sound; a counter order's tip bonus (ScoreManager) already plays it: once only (23 December 2026)
+        if (AudioManager.Instance != null && !(Real && level.scoreManager != null && g.visit == 0)) AudioManager.Instance.PlayOrderComplete();
         if (g.visit == 0) servedAtCounter++;
         var seat = g.visit == 0 ? FreeSeat() : -1;
         if (g.seat >= 0) { seatFood[g.seat].AddRange(g.order.FindAll(i => i.kind != 0)); ShowTable(g.seat, seatFood[g.seat], seatEaten[g.seat]); }   // the drink joins the plate on their table (23 December 2026)
