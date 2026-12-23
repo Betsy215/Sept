@@ -81,7 +81,7 @@ public partial class Chapter3Proto
         yield return new WaitForSeconds(0.5f);
 
         // ---- 6-10: the tree from its tray, white cream, green cream, sprinkles, serve ----
-        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "32j";
+        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "36j";
         while (running && tutGuest != null && tutGuest.order.Exists(i => i.kind == 0 && !i.served))
         {
             var c = TutorialCookie(steps);
