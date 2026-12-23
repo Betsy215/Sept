@@ -16,11 +16,13 @@ features in plain words are in `../MANUAL.md` (section 6); numbers players feel 
 | [08-map-and-chapters.md](08-map-and-chapters.md) | `Chapter`, which chapter is open and its star price, the game map, a chapter's page, star days, bonus days, the zero-star rule |
 | [09-ads-analytics-purchases.md](09-ads-analytics-purchases.md) | Starting Unity Ads and its retries, where the between-days ad shows, rewarded ads, analytics events and parameters, Unity IAP |
 
-Chapter 3 (the cookie cafe, `Chapter3Proto`): `../chapter3-prototype.md`. Shop cards by chapter:
-`../shop-chapters-2026-12-21.md`.
+Chapter 3 (the cookie cafe, `Chapter3Proto`): its days and stars in 08, the play in 02, money and shop cards in 05,
+the kitchen in 04 (state of 23 December 2026); `../chapter3-prototype.md` has the flow, art and code map (last
+verified 21 December 2026). Shop cards by chapter: `../shop-chapters-2026-12-21.md` (chapter 3's cards are newer in 05).
 
-On branch `worktree-recipe-flow` (the chapter 3 release) the notes carry the branch's changes of 18 to 21 December
-2026 (recipes by day, twelve-day chapters, the game map, tips and a day's pay, chapter 3); each says which parts.
+On branch `worktree-recipe-flow` (the chapter 3 release) the notes carry the branch's changes of 18 to 23 December
+2026 (recipes by day, twelve-day chapters and chapter 3's fifteen, the game map, tips and a day's pay, chapter 3);
+each says which parts.
 
 Overview: `../architecture.md`. Open problems: `../review-2026-11-25.md` and `../TODO.md`.
 

@@ -1,7 +1,7 @@
 # 02 Days, orders and customers
 
 Last verified against the code: 26 November 2026; day data, day end and money updated to branch
-`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Per-day numbers (lengths,
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026; the chapter 3 day on 23 December 2026. Paths are under `Assets/Scripts`. Per-day numbers (lengths,
 beats, order sizes) are on the report's Mechanisms page, not here.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`; it describes one customer at a time, days that
 end on an order count and 14 level assets.)
@@ -11,7 +11,7 @@ end on an order count and 14 level assets.)
 `LevelControl/LevelData.cs` (assets `Assets/Entity/Level<N>Data.asset`). `LevelManager.allLevels` in GameSceneOne holds
 28 assets: Level1..12, then Level17..32. A day plays the asset at `Chapter.LevelSlotOf(dayIndex)`: chapter 1 (indexes
 0-11) Level1..12, chapter 2 (12-23) Level17..28; Level29..32 and Level13..16 are not played. `LastDayIndex` is
-`Chapter.TotalDays - 1`. Chapter 3 (24-35) uses no LevelData: its day is `Chapter3Proto`'s (below).
+`Chapter.TotalDays - 1`. Chapter 3 (24-38, fifteen days) uses no LevelData: its day is `Chapter3Proto`'s (below).
 
 | Field | Read by |
 | --- | --- |
@@ -44,10 +44,36 @@ end on an order count and 14 level assets.)
 `ScoreManager.payFactor` is 1 while `Pay.TipsOnly` (tips are paid in full on a replay); with the old money rule a day
 already finished paid `ReplayPayFactor` 0.5 of its order money.
 
-**A chapter 3 day** skips all of the above: `LevelManager.Start` → `Chapter3Start` (no arrangement:
+**A chapter 3 day** skips all of the above: `LevelManager.Start` → `Chapter3Start` (no table arrangement:
 `GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own 150 s clock, customers and
 orders, then calls `LevelManager.Chapter3DayDone(stars)`, which saves the day like `OnLevelComplete` and shows the same
-card. `Docs/chapter3-prototype.md`.
+card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; the day table is in `systems/08`):
+
+- **Start:** day 1 runs the tutorial the first time (`Chapter3Tutorial`, the clock held). From day 2 the day's cards
+  come first, then the kitchen opens to arrange its two pieces, and Ready starts the day (`ArrangeFirst`,
+  `systems/04`).
+- **Counter:** one customer at a time, the next one `SpawnGap` 10 s after the last walked in, once the counter is
+  free. The order is 1 cookie (60 %) or 2 different ones, drawn from the open designs (today's new ones
+  `NewDesignShare` 40 % of the time). No waiting bar, nobody leaves unserved (`NoPatience`).
+- **Cookies:** the kitchen's ovens bake a batch onto the trays (`OvenBatch`, `Deliver`); a tap on a tray puts a cookie
+  on the decorating board (one place, two with the Big decorating tray); creams and the jar in any order, a wrong
+  cookie goes in the trash can. A tap on a finished design sends it to the customer who ordered it; one nobody
+  ordered waits on the serving plate (three places, always on the table).
+- **Tables:** a customer served at the counter sits down if a table is free and clean (`Tables`: one, two with the
+  star shop's Dining table), asks for one drink `DrinkAfter` 2.5 s later, eats `EatSeconds` 10 s, and leaves
+  `SeatStay` 3 s after both. The table is then dirty (empty plate, crumbs, a cleaning sign): a tap wipes it in
+  `CleanSeconds` 1.6 s and pays the table's tip. A seated customer has no patience either: left unserved, they keep
+  the table for the rest of the day.
+- **Drinks:** milk until day 3, milk or hot cocoa from `CocoaDay` 4. Milk: a tap on the carton or the bottle picks it
+  up, a tap on the seat (customer, table or bubble: `TapSeat`) pours; `DrinkServes` 4, refilled by the kitchen's
+  carton. Cocoa: the station on the serve table (`TapCocoa`): the powder bag and a red mug on one small tray, one
+  object. A tap makes a cocoa in the empty mug: the bag pours (`CocoaPourSeconds` 1.1 s), the spoon stirs
+  (`CocoaStirSeconds` 1.9 s), about 3 s like the coffee machine's cup; a tap on the full mug serves it and an empty
+  mug stands there again. The bag holds 4 serves and is refilled by the kitchen's cocoa bag (`TapBig`). The shop's
+  Extra mug adds a second mug.
+- **Stars and the end:** at 150 s the day ends at once (`Update` → `EndDay`); stars by the customers served at the
+  counter against `DayGuests` (3 = all, 2 = 80 % rounded, 1 = more than half). Table drinks and wipes never count.
+  Evening and night by `Chapter3Night` (65 % and 85 % of the day).
 
 ## Orders (`ItemsAndOrders/OrderSystem.cs`)
 

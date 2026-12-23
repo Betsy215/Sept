@@ -28,7 +28,8 @@ Which foods are on the table: `LevelManager.ApplyServeableItemSettings` shows an
 `SessionManager.IsFoodItemActive(food)`: owned (from the start or granted on its recipe day, `RecipeDays`) and in
 season for the chapter (`FoodChapter`: Bread, Coffee, Apple chapter 1; IceCream, Coconut chapter 2). Every owned food
 is on: the menu book is look-only since 18 December 2026 (`MenuBook.LookOnly`, `IsFoodItemEnabled` always true).
-A chapter 3 day has no truck table (`Docs/chapter3-prototype.md`).
+A chapter 3 day has no truck table: its trays, board, milk and cocoa station are `Chapter3Proto`'s (`systems/02`,
+"A chapter 3 day").
 
 ## Dragging: `ItemsAndOrders/DraggableFood.cs`
 

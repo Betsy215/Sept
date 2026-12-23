@@ -1,37 +1,41 @@
 # TODO
 
-Open items as of 22 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
+Open items as of 23 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
 hold the owner's current asks; this file holds what is left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.22 (5)
-  (commit 60f04aaf, the owner's fifth round of 22 December); (6) waits to upload. Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
+- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.23 (5);
+  what was committed after it on 23 December (among it rounds 8 and 9, commits c896f38c, a3a5030c) waits for build (6). Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
   release takes a new day's version (version rule). Header E3 on the new version, checked the live day.
-- [ ] **Store test (product page, A / B / C)**: APPROVED by Apple, NOT started. `asc_ppo.py start` only after a yes typed
-  in chat (a report note is not one); results with the daily analysis.
-- [ ] **Chapter 3, after round 5 (22 December):** gingerbread decorations on the two cabin cookies (snowless one gets
-  little flowers round the window as its deco step, `cur.c3cabin3.words`); the owner's picks from the option sheets
-  (`cur.opt1222.*`: pillows, board, trays, tables, cloths) still to come. Build 2026.12.22 (6) (kitchen snow window fix) is
-  archived and in Xcode's Organizer, NOT uploaded: "Failed to Use Accounts" = Xcode's session lapsed; the owner opens
-  Xcode > Settings > Apple Accounts, then `bash Docs/tools/test_build_batch.sh 2026.12.22-6 upload`.
+- [ ] **Store test (product page, A / B / C)**: running since 22 December 2026 10:43 am Pacific (it started itself on
+  approval; `Docs/analysis-log.md`); its numbers come with the daily analysis. No release of the new version until the
+  owner says.
+- [x] **Chapter 3, round 9 (23 December 2026):** all in: the cocoa trays (`Chapter3/proto/cocoa_tray` 276 x 92,
+  `cocoa_tray2` 320 x 82; picture only, the bag and the mugs take the taps), the blue-dot cloth under the milk
+  (`milk_cloth`, 246 x 122; a plain towel version is in `Store/cchapter_2026-12-23_round9/art3`), the cleaning cloth
+  redrawn whole (`clean_cloth`), the eating table's top at 41 % (the seated waist).
+- [ ] Sounds `Chapter3/sfx/trash` and `stir` have no file (stand-ins play; the cocoa's pour uses `sprinkle`).
+- [ ] **Chapter 3, open points for the owner** (23 December 2026):
+  - Days 6, 8, 10 and 12 bring nothing new (the bonus days 13-15 neither): more cookies or shop items wanted?
+  - Shelf decoration drafts (`Store/cchapter_2026-12-23_shelfdeco`) wait on the owner's pick.
+  - A seated customer who is never served keeps their table for the rest of the day (no patience in chapter 3,
+    `Chapter3Proto.Tick`); with one table nobody else sits down that day. Noted, not changed.
+  - The day ends at 150 s at once; a customer still at the counter is not counted (`Chapter3Proto.Update`).
+  - The "NEW COOKIE!" cards show on every play of a day not yet done (no seen flag), so again after a zero-star day.
+  - The day model (`Docs/tools/c3_day_model.py`) bakes 8 s and makes a cocoa in 0.8 s; the game bakes 3 s and the cocoa
+    station takes 3 s. With the game's values the counts rise by about 0.3 and two tables cost up to 0.7 of a customer
+    (the model says about 0.5): `DayGuests` still fits; update the model when the numbers are next touched.
+  - `Chapter3Proto.DayCreams` is not read (the rack fills by the open designs).
 - [ ] **Chapter 3, art still open** (`Docs/chapter3-prototype.md`):
-  - Game map place objects: `Resources/Map/place_ch1..3` are not drawn; the map shows the painting alone at each place.
-  - Trash bin: `Chapter3/proto/trashbin` missing; the cabinet shows the ice cream station's trash (`IceCream/trash`).
   - Seated sprites (`Resources/Customers/Winter/Sit`, `Store/characters/seated_2026-12-21/notes.md`): the Chef's apron
     differs between rest and bite; a sliver of the Businessman's collar; the Kid's pale hand; the bite pose holds no
     cookie (`Chapter3Proto.SitBite` shows an empty hand at the mouth).
   - Test-only `Chapter3/proto/kitchen.png` (the old test screen's kitchen) shows grass. The screen is unreachable now
     (`Chapter3TestButton.Allowed` false), so players never see it.
-  - Room in thick brush strokes: Gemini drafts on report card c3thick (`cur.c3thick.*`); small tables and kitchen after
-    the pick. Sounds `Chapter3/sfx/trash` and `stir` have no file (stand-ins play).
-- [ ] **Chapter 3, behaviour to check with the owner** (found 21 December 2026 in the docs review, not changed):
-  - The day ends at 150 s at once; a customer still at the counter is not counted (`Chapter3Proto.Update`).
-  - The "NEW COOKIE!" cards show on every play of a day not yet done (no seen flag), so again after a zero-star day.
-  - Chapter 2 opens by itself once all 12 chapter 1 days are done (`IsChapterOpen`, no stars spent); chapter 3 never
-    does. (A finished chapter 2 with chapter 3 locked now keeps the player on chapter 2's last day:
-    `OnLevelCompleted`, uncommitted in the working tree on 21 December 2026.)
-  - `Chapter3Proto.DayCreams` is not read (the rack fills by the open designs).
+- [ ] **Docs behind the code:** `Docs/chapter3-prototype.md` and `Docs/shop-chapters-2026-12-21.md` are as of
+  21 December 2026 (twelve days, ten designs, the cocoa jar, Warm oven, Big cocoa jar). Current: `MANUAL.md` section
+  10, `systems/02`, `systems/05`, `systems/08` and the report's Mechanisms page.
 - [ ] **Code scans** (`Docs/review-2026-12-07-code.md`, `Docs/review-2026-12-10-code.md`): C3-C6 and R15 still open
   (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (an ad that never reports its end
   froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, in no build
@@ -52,7 +56,8 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] Shop item: a clock on the table's back band that shows the day's time left (owner, 17 October 2026).
 - [ ] Roll cake (owner's spec of 15 November 2026: the oven bakes a roll, a tap cuts a slice, serve cut slices; memory
   note `roll-cake-feature`); art waits on the owner.
-- [ ] Locked star cards Chef (20) and Dining table (25) say "Coming soon": what they do is the owner's to decide.
+- [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 25
+  stars, is the cabin's second table since 23 December 2026.)
 - [ ] Marketing: keywords, an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
   iPhone Duo screenshots before April 2027 (memory note `app-store-page-aso`).
 - [ ] Merge Unity's SKAdNetwork id list into `Assets/Editor/IOSPostBuild.cs` (not done; Unity Ads may already add its own).
@@ -70,7 +75,9 @@ hold the owner's current asks; this file holds what is left over in the code and
 - `Level13Data..Level16Data.asset` are unused (chapter 1 shrank to 12 days), on the branch also `Level29..32`
   (chapter 2 has twelve days); `LevelData.starThreshold1..3` and `ordersPerLevel` are no longer read for stars or the
   day's end. Harmless. The branch keeps unused prototype pictures in `Resources/Chapter3/proto` (heart, star, round and
-  man layer sets, tableset, bigcocoa, cocoa_0-4, cup_cocoa, oven_done) and the unreachable test screen code.
+  man layer sets, tableset, bigcocoa, cocoa_0-4, cocoajar_0-4 (the cocoa jar, replaced by the station's bag on
+  23 December 2026), cup_cocoa, oven_done), the unreachable test screen code, and the shop pictures and `CookieShop.Defs`
+  entries of three cards no longer sold (`C3ShopPot`, `C3ShopMilk`, `C3ShopPlate`: kept for old saves).
 - From the 7 to 8 October review and the 13 October play test, not rechecked since:
   - Leaving a day through Pause, Home keeps the coins earned so far and the day replays; Restart rolls them back.
   - Players from 26.03.29 lost bought coffee upgrades in that build (it never saved them); nothing to recover.
@@ -129,11 +136,15 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
   6 (Cookies), 8 (the big ice cream station, four wells from the morning). None of them in the shop.
 - [ ] Zero stars: "NO STAR YET", the next day stays closed; one star opens it.
 - [ ] Chapter 1 day 10 star gift; bonus days 11-12 appear at day 10. Chapter 2 day 8 star; its bonus days at day 9.
-- [ ] Game map: chapters 2 and 3 locked at 15 stars each, either order; unlock card, unlock show; TestFlight shows 100
-  extra stars.
-- [ ] Chapter 3: day 1 two designs (cards), milk only; day 4 hot cocoa card, cocoa jar, mug, kitchen cocoa bag; seats,
-  seated pictures, the bite; the kitchen bakes onto the trays; evening and night, snowy kitchen window; day-end card,
-  shop with chapter 3 background and its four cards; Restart, Home.
+  Chapter 3: fifteen places on its page, bonus days 13-15 appear at day 12.
+- [ ] Game map: chapters 2 and 3 locked at 15 stars each, either order (each free once the chapter before is
+  finished); unlock card, unlock show; TestFlight shows 100 extra stars.
+- [ ] Chapter 3: day 1 the tutorial, green tree and striped mitten (cards), milk only; from day 2 the kitchen arranged
+  first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
+  bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they
+  leave, wipe and its tip; stars by counter customers (day 1: 6 / 5 / 4); the kitchen bakes onto the trays; evening and
+  night, snowy kitchen window; day-end card, shop with chapter 3 background and its cards (Big decorating tray after day
+  2, Extra mug after day 4, Third oven after the second, Big baking sheet); Restart, Home.
 - [ ] Shop in each chapter: every card listed, the others locked with their chapter.
 - [ ] Old save (a 2026.12.17 player in chapter 2): days, stars, coins and purchases kept after the update.
 

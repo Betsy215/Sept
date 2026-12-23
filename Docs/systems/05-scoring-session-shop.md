@@ -1,7 +1,7 @@
 # 05 Money, stars, the save and the shop
 
 Last verified against the code: 26 November 2026; money, save, stars and shop sections updated to branch
-`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Prices and sale values are on
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026; chapter 3's money, stars and shop cards on 23 December 2026. Paths are under `Assets/Scripts`. Prices and sale values are on
 the report's Mechanisms page; the cards' prices live in `Assets/Scenes/Shop.unity`.
 (The October 2026 deep note is in `Docs/history/systems_2026-10/`; it describes stars from money thresholds, a
 nine-card shop, a far smaller save and a Shop that led straight to the next day.)
@@ -33,8 +33,10 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
   On 21 December 2026 the coin cards went up a fifth (`Docs/tools/shop_prices_12days.py`, kitchen decorations in
   `KitchenDecor.Defs` 140 / 230 / 260 / 300; Candies 35 and the coin star 700 unchanged): every card's price today is in
   `Docs/shop-chapters-2026-12-21.md`.
-- Chapter 3 pays the same way: a counter tip by speed, $ 2 or $ 1 for the drink at a seat, the day's pay by stars
-  (`Docs/chapter3-prototype.md`, The play).
+- Chapter 3 pays the same way (`Chapter3Proto.Serve`, `CleanTable`): a counter order tips $ 5 / 4 / 2 / 1 by speed
+  (`Pay.Tip` against `TipSeconds` 45 s + `TipSecondsPerExtra` 25 s for a second cookie; no customer multiplier); the
+  drink at a table pays nothing by itself; wiping the table after the customer has left pays the table's tip, $ 5;
+  the day's pay by stars.
 - `Pay.TipsOnly = false` brings the rules below back (prices would have to follow).
 
 **Before (live versions up to 2026.12.17):**
@@ -84,7 +86,10 @@ lost (`CustomersLost`, including those served in part).
   purchase) + `starsGranted` (the day 9 gift, the test button) + `starsFromCoins` (the `CoinStar` card) − `starsSpent`.
   A new game keeps only `starsBought` (`StartNewSession`). Test builds add `TestStars` (100) on top; opening chapter 2
   or 3 on the game map spends 15 (`StarPrice`, `systems/08`).
-- A chapter 3 day counts its own stars (`Chapter3Proto.EndDay`) and forces them on the bar (`StarProgressBar.Force`).
+- A chapter 3 day counts its own stars (`Chapter3Proto.EndDay`) and forces them on the bar (`StarProgressBar.Force`):
+  the customers served at the counter against `DayGuests` (6 to 9 by day), 3 = all, 2 = 80 % rounded, 1 = more than
+  half. The tables' drinks and wipes never count: in the day model (`Docs/tools/c3_day_model.py`) one table against
+  two moves the count by about half a customer, so only the counter is fair to every player. Day table: `systems/08`.
 - A day with no star is not saved as done (zero-star rule, `LevelManager.NoStar`; `systems/08`).
 
 ## The save (`Session/SessionManager.cs`)
@@ -126,8 +131,8 @@ change. Fields, by group:
   `upgradeFoodType`). Scene cards are `ShopItemPrefab` instances; `ShopManager.Start` also builds runtime cards by
   cloning the Candies card: Remove Ads, 15 Stars, the star cards (yoga lady, Chef and Dining table locked, Kitchen
   upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 700 since 20 December 2026; 2000 from 4 December,
-  999 before), the kitchen decorations (`EnsureKitchenDecorCards`) and chapter 3's four cards
-  (`EnsureCookieShopCards`, `CookieShop`, only where `Chapter.Count` >= 3).
+  999 before), the kitchen decorations (`EnsureKitchenDecorCards`) and chapter 3's cards
+  (`EnsureCookieShopCards`, `CookieShop`, only where `Chapter.Count` >= 3; below).
 - Recipe cards are gone from the shop (`RemovedCards`: Apple, Juice, Choux, Cake, Cookies, Coconut, IceCreamUpgrade):
   they come with their day. Their cookies stay in the book once owned.
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
@@ -140,7 +145,23 @@ change. Fields, by group:
   (`DeductScore`) and records (`PurchaseFoodItem`, `PurchaseCharacter`, `UpgradeFood`, `BuyCandies`,
   `BuyStarWithCoins`, `PurchaseDecor`); a failed record refunds. `ConfirmPurchase` logs `shopPurchase` on success.
 - Owned things leave the shop for the book (`IsOwned`, `LeavesShop`, `ShopCookies`); candies, the star pack and the
-  coin-star card stay, and the oven card stays until three ovens are owned (`OvenStillSells`).
+  coin-star card stay, and the oven card stays until it has sold the second oven (`OvenStillSells`,
+  `MaxUpgradeLevel` 2); the third oven is chapter 3's own card.
+- **Chapter 3's cards** (`CookieShop` in `Chapter3/Chapter3Proto.cs`, state of 23 December 2026). Coin cards, bought
+  once, kept in `SessionData.kitchenDecor` (looks-only list, so no patience); usable in chapter 3 only, except the
+  oven (`UsableChapters`). A card whose item the days have not brought yet is listed locked (`DayLockReason`).
+
+  | Card (`itemName`) | Price | Effect | Locked until |
+  | --- | --- | --- | --- |
+  | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | "After day 2" of chapter 3 (`BoardOpen`) |
+  | Extra mug (`C3ShopMug`) | $ 200 | A second red mug at the cocoa station | "After day 4" (`CocoaShopOpen`) |
+  | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
+  | Big baking sheet (`C3ShopSheet`) | $ 300 | 6 cookies a batch, not 4 (`Batch`) | |
+
+  No longer sold (`Sold()` false; kept in `Defs` so an old save's entry still resolves): Big cocoa jar (`C3ShopPot`),
+  Second milk bottle (`C3ShopMilk`), Serving plate (`C3ShopPlate`). `Serves` and `MilkServes` are 4 for everyone; the
+  serving plate is always on the table (`PlateOn`). Star shop: the Dining table (`StarTable`, 25 stars, locked "Opens
+  with chapter 3" until chapter 3 is open) adds the cabin's second table (`Chapter3Proto.Tables`).
 - Unity IAP starts here: `EnsureRemoveAdsCard` / `EnsureStarPackCard` call `RemoveAds.Init()` (`systems/09`).
 - `Utils/RatingPrompt.cs` asks for Apple's rating popup once, when the Shop loads with three or more days in the
   unbroken run finished.

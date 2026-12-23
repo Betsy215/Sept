@@ -1,7 +1,7 @@
 # 07 Identifier reference
 
 Last verified against the code: 26 November 2026; foods, shop cards and chapter 3 strings updated to branch
-`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Strings that are matched across scripts, scenes and
+`worktree-recipe-flow` (the chapter 3 release) on 21 December 2026; chapter 3's cards on 23 December 2026. Strings that are matched across scripts, scenes and
 the save.
 Grep the whole project (scripts **and** `Assets/Scenes/*.unity`) before changing any of them. Tunable numbers are on
 the report's Mechanisms page.
@@ -39,10 +39,10 @@ object exists in GameSceneOne.
 | Kind | Strings | Where kept |
 | --- | --- | --- |
 | Upgrade levels (`upgradeFoodType`) | `Coffee`, `CoffeeMachine`, `Oven` (ovens owned, 1 to 3), `IceCream` (2 = four flavours, granted on chapter 2 day 8 as `IceCreamUpgrade`, `UpgradeDays`) | `foodUpgradeKeys` / `foodUpgradeValues` |
-| Kitchen decorations, chapter 3 cards | `KDecorTop`, `KDecorRail`, `KDecorShelf`, `KDecorRug` (`KitchenDecor`); `C3ShopPot`, `C3ShopMug`, `C3ShopOven`, `C3ShopSheet` (`CookieShop`, `Is` = starts with `C3Shop`) | `kitchenDecor` (looks only, no patience) |
+| Kitchen decorations, chapter 3 cards | `KDecorTop`, `KDecorRail`, `KDecorShelf`, `KDecorRug` (`KitchenDecor`); `C3ShopBoard`, `C3ShopMug`, `C3ShopOven` (the third oven), `C3ShopSheet`; no longer sold, kept for old saves: `C3ShopPot`, `C3ShopMilk`, `C3ShopPlate` (`CookieShop`, `Is` = starts with `C3Shop`) | `kitchenDecor` (looks only, no patience); `C3ShopOven` also sets the `Oven` level to 3 |
 | Decor | `PotGreen`, `PotFlowers` (`DecorGate.decorName`) | `purchasedDecor` |
 | Candies | card `Candies` (type Decor, never recorded as decor) | `candies` |
-| Star items | `StarYoga` (`YogaHire.ItemName`), `StarKitchen` (`KitchenSpeed.ItemName`), `StarChef`, `StarTable` (both locked) | `starItems` |
+| Star items | `StarYoga` (`YogaHire.ItemName`), `StarKitchen` (`KitchenSpeed.ItemName`), `StarChef` (locked), `StarTable` (the cabin's second table; locked until chapter 3 is open) | `starItems` |
 
 ## Shop cards
 
@@ -50,7 +50,7 @@ Scene cards (GameObject name; `itemName` where it differs): `Apple`, `Juice`, `C
 `Grandma`, `Chef`, `Yoga`, `Businessman`, `PotGreen`, `PotFlowers`, `Candies`, `CoffeeUpgrade` and
 `CoffeeMachineUpgrade` (both `itemName` `Upgrade`), `OvenUpgrade`, `IceCreamUpgrade`.
 Runtime cards (`ShopManager`): `RemoveAds`, `DollarStars`, `CoinStar`, the star items above, the four kitchen
-decorations and chapter 3's four `C3Shop*` cards. On the branch `ShopManager.RemovedCards` drops the recipe cards
+decorations and chapter 3's `C3Shop*` cards that are sold (`CookieShop.Sold`). On the branch `ShopManager.RemovedCards` drops the recipe cards
 (`Apple`, `Juice`, `Choux`, `Cake`, `Cookies`, `Coconut`) and `IceCreamUpgrade`; their scene objects stay.
 A name that starts with `Star` puts a card on the star tab. NEW-tag and book keys are
 `<ItemType>:<itemName or upgradeFoodType>` (`ShopManager.KeyOf`), e.g. `Food:Juice`, `Upgrade:Oven`.

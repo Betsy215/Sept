@@ -1,7 +1,7 @@
 # 04 Kitchen
 
 Last verified against the code: 26 November 2026; kitchen by chapter, chapter 3 and the decoration prices updated to
-branch `worktree-recipe-flow` (the chapter 3 release) on 21 December 2026. Paths are under `Assets/Scripts`. Times are quoted from the code
+branch `worktree-recipe-flow` (the chapter 3 release) on 21 December 2026; the third oven and the chapter 3 day on 23 December 2026. Paths are under `Assets/Scripts`. Times are quoted from the code
 constants; the Mechanisms page is the player-facing list.
 (The October 2026 note is in `Docs/history/systems_2026-10/`; it describes one oven per food, real-time timers that
 ran through pause, and none of the flow, arranging, blender or clock below.)
@@ -33,7 +33,7 @@ Because the scene is unloaded on every close, **anything that must survive a clo
   **New kitchen state must be cleared in `KitchenDay.End()`.**
 - `SessionManager.StartNewSession` separately cancels timers, clears cooldowns and refills the coconuts.
 - `Kitchen/KitchenSpeed.cs`: the star-shop item `StarKitchen` (15 stars). `Factor` is 0.75 once owned, else 1, times
-  `CookieShop.OvenFactor` (0.67 on a chapter 3 day with chapter 3's warm oven card); ovens,
+  `CookieShop.OvenFactor` (1 since 23 December 2026: the warm oven card became the Third oven); ovens,
   fruit regrowth, `KitchenItemWithTimer` waits, the flow's mix and cut steps and the blender multiply by it.
   The table's waffle machine (`IceCreamStation.WaffleSeconds`) does not.
 
@@ -53,8 +53,10 @@ guards with `this == null` for that reason.
   (the oven foods Bread, Choux, Cake, Cookies that are active today); with one recipe the bake starts at once.
 - `BakeTimes`: Bread 5 s, Choux 3, Cake 3, Cookies 3 (× `KitchenSpeed.Factor`). State: the pick time in
   `CooldownRegistry` and the recipe in the static `Recipes`, both under the key `"Oven:<parent name>/<object name>"`.
-- Owned ovens: `SessionManager.OvensOwned` (the `Oven` upgrade level, 1 at the start; the shop's `OvenUpgrade` card
-  sells the second and third). `OvenAssigner` orders the ovens by spot and locks the rest.
+- Owned ovens: `SessionManager.OvensOwned` (the `Oven` upgrade level, 1 at the start). The shop's `OvenUpgrade` card
+  sells the second ("Second oven", `MaxUpgradeLevel` 2); the third is the "Third oven" card (`CookieShop.Oven`,
+  `C3ShopOven`, $ 240, locked "After 2nd oven", usable in every chapter; `PurchaseDecor` sets the level to 3) since
+  23 December 2026. `OvenAssigner` orders the ovens by spot and locks the rest.
 - At the end of a bake: Bread and Cookies refill the table (`OnRefill`; Cookies through `Cookies.AddBake`, or on a
   chapter 3 day a batch onto the cookie trays, `Chapter3Proto.OvenBatch`); Choux and Cake go to `KitchenFlow.Baked`. A recipe handled by the flow cannot be started while its plate is busy or another
   oven bakes it.
@@ -79,7 +81,7 @@ page. Coroutines run on the `SessionManager` object; a `generation` counter drop
 | Coffee bags | `CoffeeInKitchen.cs` | Refills the bean container. Hidden when Coffee is not active (chapter 1 only, `Start`, since 18 December 2026) |
 | Blender | `Kitchen/KitchenBlender.cs` | Refills every ice cream well (`IceCreamStation.RefillAll`); `StepSeconds` 0.6 per flavour. Built only when IceCream is active (chapter 2) |
 | Kitchen waffle machine | `Kitchen/KitchenWaffleMachine.cs` | Not built: `OnTheTable = true` (the machine is on the table, `IceCreamStation`); chapter 2 only (`CurrentChapter != 2` returns) |
-| Milk carton, cocoa bag (chapter 3) | `Chapter3/Chapter3Kitchen.cs` | Refills the cookie cafe's milk bottle or cocoa jar (`Chapter3Proto.TapBig`); the bag from hot cocoa's day 4 |
+| Milk carton, cocoa bag (chapter 3) | `Chapter3/Chapter3Kitchen.cs` | A tap refills the cookie cafe's milk or the cocoa station's bag to 4 serves (`Chapter3Proto.TapBig`); the cocoa bag from hot cocoa's day 4, drawn a little larger (196 x 212) than the table's bag (140 x 152) |
 
 `Kitchen/KitchenFoodGate.cs` shows a kitchen object only when its `associatedFoodType` is active
 (`SessionManager.IsFoodItemActive`). `Kitchen/KitchenGlow.cs` and `Utils/GlowFx.cs` draw the tap-me glows.
@@ -97,8 +99,13 @@ glass, `kitchen_snow_night` fading in by `Chapter3Night.Stage` (`KitchenWindowNi
 ## On a chapter 3 day
 
 `SessionManager.IsFoodItemActive` is true for "Cookies" only, so `KitchenFoodGate` hides every truck food's piece and
-`OvenAssigner` offers one recipe: a tap on an idle owned oven bakes cookies at once. No arranging (no arrangement
-phase). `KitchenDecor` still shows the bought decorations. Detail: `Docs/chapter3-prototype.md`.
+`OvenAssigner` offers one recipe: a tap on an idle owned oven bakes cookies at once (3 s, `BakeTimes`; the batch
+goes to the table's trays, `Chapter3Proto.OvenBatch`: 4 cookies, 6 with the Big baking sheet). From the chapter's
+second day the kitchen is arranged before the day (`Chapter3Proto.ArrangeFirst` in `Chapter3Kitchen.cs`, owner,
+23 December 2026): after the day's cards the kitchen opens with its two pieces movable (`KitchenArrange` Defs `c3milk`,
+`c3cocoa`: drag, snap, red overlap, saved with the other kitchen places); a copy of the game's Ready button
+("Chapter3Ready") starts the day and is grey while a piece is red. `KitchenDecor` still shows the bought decorations.
+Detail: `Docs/chapter3-prototype.md` (last verified 21 December 2026).
 
 ## Arranging the kitchen (`Kitchen/KitchenArrange.cs`)
 

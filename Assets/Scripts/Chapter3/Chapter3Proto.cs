@@ -213,7 +213,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // it should be barely visible because of the angle of the table"): round 4's table picture again (thin top, oval about
     // 0.21 of its width, its centre 26 px from the top of the 346 px picture), still before each customer; the plate and
     // crumbs flattened to 0.38 of their height (Store/cchapter_2026-12-22_room2/tableback.py).
-    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.385f, SmallTableW = 363f, SmallTableH = 458f, SmallTableTopAt = 42f / 328f;   // round 2, 23 December 2026 evening (owner: "move the table a bit higher so that the surface is a little above the plum seat"; thinner foot, bigger top: was 0.445, 330 x 456)   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.41f, SmallTableW = 363f, SmallTableH = 458f, SmallTableTopAt = 42f / 328f;   // 0.41 since 23 December 2026 night: the surface at the seated customer's waist (owner: "move the table up so the surface is at the waist of the sitting customer"): the knee row is 0.43, the waist about 0.40, the top's far edge 43 units above this line, so the table hides the lap and the chest shows; 0.385 put the far edge at the neck, 0.445 the whole top under the knees // round 2, 23 December 2026 evening (owner: "move the table a bit higher so that the surface is a little above the plum seat"; thinner foot, bigger top: was 0.445, 330 x 456)   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-104f, 44f), new Vector2(104f, 44f) };   // on the big board's top face (its centre 0.165 of the board's height above the middle; 23 December 2026 evening)   // on the wooden board's top face
@@ -456,7 +456,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         milk2Img = null; milkHeld = false;
         // a blue cloth lies under the carton and the bottle (owner, 23 December 2026 evening: "put a blue cloth under milk and
         // milk bottle on serve table, use the blue cloth deisng in kitchen")
-        var milkCloth = P("milk_cloth"); if (milkCloth != null) { var mc = Img("MilkCloth", tableLayer, milkCloth, new Vector2(-428f, yFront + 22f + 40f), new Vector2(300f, 111f)); mc.raycastTarget = false; }
+        var milkCloth = P("milk_cloth"); if (milkCloth != null) { var mc = Img("MilkCloth", tableLayer, milkCloth, new Vector2(-422f, yFront + 22f + 14f), new Vector2(246f, 122f)); mc.raycastTarget = false; }   // the kitchen rug's blue dots, drawn for this spot of the table (its side edges run to the table's vanishing point)
         cartonImg = Img("Carton", tableLayer, P("table_carton") ?? P("bigmilk"), new Vector2(-468f, yFront + 22f + 118f), new Vector2(128f, 236f)); Tap(cartonImg, () => TapDrink(1));
         // the shop's second milk bottle stands beside the first, a little behind (23 December 2026: it was bought but never
         // shown); it empties first (DrawDrinks), and the jar moves right to make room
@@ -472,17 +472,20 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // powder, the mug is stirred, and the player waits for it like the coffee machine's cup (MakeCocoa); a tap on the
         // full mug, or on the station while somebody wants one, serves it. The shop's extra mug (CookieShop.Mug) puts a
         // second mug on the tray. Before: a jar of powder with the mug beside it (21 December 2026).
-        var twoMugs = Mugs > 1; var cocoaY = yFront + 22f; var bagX = twoMugs ? 282f : 305f; pouring = false;
+        var twoMugs = Mugs > 1; var cocoaY = yFront + 22f; var bagX = twoMugs ? 290f : 305f; pouring = false;
         var trayPic = P(twoMugs ? "cocoa_tray2" : "cocoa_tray") ?? P("cocoa_tray");
-        cocoaTray = Img("CocoaTray", tableLayer, trayPic, new Vector2(twoMugs ? 370f : 354f, cocoaY + 38f), twoMugs ? new Vector2(344f, 88f) : new Vector2(280f, 88f));
-        if (trayPic == null) cocoaTray.color = new Color(1f, 1f, 1f, 0f);   // no picture yet: still the station's tap area
-        Tap(cocoaTray, () => TapCocoa(-1)); cocoaTray.gameObject.SetActive(CocoaOn);
+        // the tray pictures are 600 x 200 and 780 x 200, their floor's row for the feet a little under the middle; the long one is
+        // drawn smaller and its mugs stand closer, so it stays on the screen and off the trash bin
+        cocoaTray = Img("CocoaTray", tableLayer, trayPic, new Vector2(twoMugs ? 372f : 354f, cocoaY + (twoMugs ? 34f : 35f)), twoMugs ? new Vector2(320f, 82f) : new Vector2(276f, 92f));
+        cocoaTray.raycastTarget = false;   // the bag and the mugs cover its floor and take the taps; its left end lies over the trash bin
+        if (trayPic == null) cocoaTray.color = new Color(1f, 1f, 1f, 0f);
+        cocoaTray.gameObject.SetActive(CocoaOn);
         cocoaImg = Img("Cocoa", tableLayer, P("cocoabag"), Vector2.zero, new Vector2(CocoaBagW, CocoaBagH)); Tap(cocoaImg, () => TapCocoa(-1));
         cocoaImg.rectTransform.pivot = new Vector2(0.5f, 0f); cocoaImg.rectTransform.anchoredPosition = new Vector2(bagX, cocoaY + 30f);   // standing on its bottom edge: it tips from there
         cocoaImg.gameObject.SetActive(CocoaOn);   // the cocoa station from its day on
         for (var m = 0; m < 2; m++)
         {
-            var mi = m; mugImg[m] = Img("Mug" + m, tableLayer, P("mug_empty"), new Vector2(bagX + 116f + 90f * m, cocoaY + 30f + 41f), new Vector2(96f, 82f)); Tap(mugImg[m], () => TapCocoa(mi));
+            var mi = m; mugImg[m] = Img("Mug" + m, tableLayer, P("mug_empty"), new Vector2(bagX + (twoMugs ? 112f + 70f * m : 116f), cocoaY + 30f + 41f), new Vector2(96f, 82f)); Tap(mugImg[m], () => TapCocoa(mi));
             mugImg[m].gameObject.SetActive(CocoaOn && m < Mugs);
         }
         milkTxt = Txt("Left", milkImg.rectTransform, "", 44f, Color.white, new Vector2(44f, -80f), new Vector2(80f, 56f)); Outline(milkTxt);

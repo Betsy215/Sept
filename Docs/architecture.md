@@ -2,7 +2,7 @@
 
 Last verified against the code: 26 November 2026; flow and menu lines corrected 10 December 2026; updated to branch
 `worktree-recipe-flow` (the chapter 3 release: recipes by day, twelve-day chapters, the game map, tips and a day's pay,
-chapter 3) on 21 December 2026.
+chapter 3) on 21 December 2026; chapter 3's fifteen days, star counts, shop and cocoa station on 23 December 2026.
 
 How the game is put together. The state, the owner's rules and the features in plain words are in `MANUAL.md`
 (section 6); numbers players feel are on the report's Mechanisms page. This file and `systems/*.md` say where the
@@ -77,7 +77,7 @@ the next Map), `worldTruckAt`, `worldZoomNow`, `truckStoodAt`; `Chapter3Proto.Da
 | Save | `Session/SessionManager.cs` (`SessionData`) | One JSON blob in PlayerPrefs | `systems/05` |
 | Shop | `Shop/ShopManager.cs`, `ShopCookies.cs`, `ShopGlass.cs`, `ShopFlourish.cs` | Tabs Stars / Coins / $, cookie cards, the book; every card listed, those for other chapters locked (`UsableChapters`) | `systems/05`, `Docs/shop-chapters-2026-12-21.md` |
 | Map and chapters | `Map/MapScreen.cs`, `Map/Chapter.cs` | The game map, unlock with stars, chapter pages, days per chapter, star days, bonus days | `systems/08` |
-| Chapter 3 | `Chapter3/Chapter3Proto.cs` (with `CookieShop`), `Chapter3Kitchen.cs`, `Chapter3Night.cs`; `LevelManager.Chapter3Start` / `Chapter3DayDone` | The cookie cafe: bake, decorate, serve, seats, milk and hot cocoa, its shop cards | `Docs/chapter3-prototype.md` |
+| Chapter 3 | `Chapter3/Chapter3Proto.cs` (with `CookieShop`), `Chapter3Tutorial.cs`, `Chapter3Kitchen.cs` (kitchen pieces and arranging), `Chapter3Night.cs`; `LevelManager.Chapter3Start` / `Chapter3DayDone` | The cookie cafe, fifteen days of 150 s: bake, decorate, serve at the counter (the stars count these customers only), small tables with a drink and a wipe (a tip, no stars), milk and the cocoa station, its shop cards | `systems/08` (days, stars), `systems/05` (money, shop), `systems/04` (kitchen), `Docs/chapter3-prototype.md` (flow, art; older) |
 | Ads, purchases, analytics | `Ads/*`, `Purchases/RemoveAds.cs`, `Analytics/AnalyticsLog.cs`, `DailyTreats/*` | | `systems/09` |
 | Audio, UI helpers | `Utils/AudioManager.cs`, `Buttons/*`, `SceneTransition/*` | | `systems/06` |
 | Tutorials | `Tutorial/TutorialDirector.cs`, `Utils/ArrangeLesson.cs`, `Utils/CandyGift.cs` | Added by `LevelManager.Start` when due | `systems/01` |
@@ -92,8 +92,8 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
 
 | Want to | Go to |
 | --- | --- |
-| Tune a day (length, beat, order size, patience) | `Assets/Entity/Level<N>Data.asset`; the scene's `LevelManager.allLevels` holds Level1..12 then Level17..32, picked by `Chapter.LevelSlotOf`. Chapter 3: the statics at the top of `Chapter3Proto` (`DaySeconds`, `DayGuests`, `Designs`, ...). Update the Mechanisms page |
-| Change days per chapter or add a chapter | `Map/Chapter.cs` (`DaysPerChapter`, `Count`, `LevelSlot`), the assets in `allLevels`, `Resources/Chapter<n>`, a star list and place in `MapScreen`; a changed length needs a save move like `SessionManager.MigrateToTwelveDays` |
+| Tune a day (length, beat, order size, patience) | `Assets/Entity/Level<N>Data.asset`; the scene's `LevelManager.allLevels` holds Level1..12 then Level17..32, picked by `Chapter.LevelSlotOf`. Chapter 3: the statics at the top of `Chapter3Proto` (`DaySeconds`, `DayGuests`, `Designs`, ...); `DayGuests` comes from the model `Docs/tools/c3_day_model.py` (change the rule there too and run it). Update the Mechanisms page |
+| Change days per chapter or add a chapter | `Map/Chapter.cs` (`DaysPerChapter`, `BonusDaysIn`, `Count`, `LevelSlot`), the assets in `allLevels`, `Resources/Chapter<n>`, a star list (one place per day) and place in `MapScreen`; chapter 3 also `DayGuests`, `DayShapes`, `DayCreams` in `Chapter3Proto` (one entry per day). A changed length needs a save move like `SessionManager.MigrateToTwelveDays`, except in the last chapter (chapter 3 went from 12 to 15 days on 23 December 2026 with none) |
 | Change which day brings a recipe | `SessionManager.RecipeDays` / `UpgradeDays` |
 | Change a chapter's star price | `SessionManager.Chapter2StarPrice` / `Chapter3StarPrice` |
 | Change the tips or the day's pay | `Pay.Tip`, `Pay.DayPay` (`Utils/Money.cs`); the `ScoreManager` points table pays only if `Pay.TipsOnly` is false |

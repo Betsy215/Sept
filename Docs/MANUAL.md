@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 21 December 2026 (section 1: 2026.12.17 (0) live; branch `worktree-recipe-flow` holds the chapter 3 release; sections 3-5 and 10 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
+Last updated 23 December 2026 (sections 1 and 10: chapter 3 has fifteen days, its star counts, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
 
 **Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
 the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
@@ -18,9 +18,10 @@ the October notes moved to `Docs/history/`.
 ## 1. State of the project
 
 **THIS BRANCH (`worktree-recipe-flow`) holds the chapter 3 release (Christmas 2026). Not merged into main; TestFlight
-test builds 2026.12.21 (0) to (4), the newest (4) at commit c1dd2cf0 with everything below. Live is 2026.12.17 (0)
-from main. No store submission or release of the branch without the owner's yes.** On this branch
-`Docs/architecture.md` and `Docs/systems/*.md` describe the branch (each says which parts, 21 December 2026); section 6
+test builds 2026.12.21 (0) to 2026.12.23 (5). What was committed after (5) on 23 December 2026 waits for build (6):
+among it rounds 8 and 9 (commits c896f38c, a3a5030c: the third oven card, chapter 3's fifteen days and star counts,
+the new cookie days, the cocoa station). Live is 2026.12.17 (0) from main. No store submission or release of the branch without the owner's yes.** On this branch
+`Docs/architecture.md` and `Docs/systems/*.md` describe the branch (each says which parts and when); section 6
 below still describes the live game. What the branch changes, and where it is written:
 
 - **Recipes unlock by day** (18 December 2026): no recipe cards in the shop; each comes on a "NEW RECIPE!" card at the
@@ -28,19 +29,26 @@ below still describes the live game. What the branch changes, and where it is wr
   chapter 2 day 1 Ice cream, 3 Coconut, 6 Cookies; `UpgradeDays`: chapter 2 day 8 the big ice cream station, four wells
   from that morning, `UpgradeComesToday`). Bread, Coffee, Apple chapter 1 only; the menu book is look-only.
   `systems/03`, `systems/05`, `Docs/recipe-flow-plan.md` (plan and log).
-- **Chapters of 12 days** (10 main + 2 bonus, 21 December 2026; `Chapter.DaysPerChapter = {12, 12, 12}`, `Count` = 3
-  in every build). Running day indexes: chapter 1 0-11, chapter 2 12-23, chapter 3 24-35; a store save is moved once
-  by `MigrateLiveToTwelveDays` (chapter 2's old days 13-16 dropped, their stars kept), test-build saves by
-  `MigrateToRecipeFlow` + `MigrateToTwelveDays`. Star days: chapter 1 day 10, chapter 2 day 8. `systems/08`.
+- **Chapter lengths**: chapters 1 and 2 have 12 days (10 main + 2 bonus, 21 December 2026), chapter 3 has 15 (12 main
+  + 3 bonus, 23 December 2026): `Chapter.DaysPerChapter = {12, 12, 15}`, `BonusDaysIn`, `MainDaysIn`; `Count` = 3 in
+  every build. Running day indexes: chapter 1 0-11, chapter 2 12-23, chapter 3 24-38 (the last chapter, so its longer
+  run moved no save index); a store save is moved once by `MigrateLiveToTwelveDays` (chapter 2's old days 13-16
+  dropped, their stars kept), test-build saves by `MigrateToRecipeFlow` + `MigrateToTwelveDays`. Star days: chapter 1
+  day 10, chapter 2 day 8. `systems/08`.
 - **The game map**: the menu and the tutorial open a country painting with one place per chapter; chapters 2 and 3
-  open for 15 stars each, in either order (`SessionManager.StarPrice`); a chapter's own page holds its days. A day with
+  open for 15 stars each, in either order (`SessionManager.StarPrice`; each is free once the chapter before it is
+  finished, `IsChapterOpen`); a chapter's own page holds its days. A day with
   no star does not open the next one (zero-star rule). `systems/08`.
 - **Money: tips and a day's pay** (20 December 2026; `Pay` in `Utils/Money.cs`): food pays nothing, a tip of $ 1-5 by
   speed, the day's pay 100 / 150 / 200 by stars; shop prices at about a third, then up a fifth on 21 December. The
   CLAUDE.md money rule (whole dollars, `Money.Whole`, `Money.Format`, `CanAfford`) is unchanged. `systems/05`.
-- **Chapter 3, the cookie cafe** (winter cabin): ten cookie designs over ten days, cream rack, decorating board and jar,
-  ovens of the game's kitchen, seated customers, milk then hot cocoa from day 4, night room, snowy kitchen window, four
-  shop cards (`CookieShop`). `Docs/chapter3-prototype.md` (the shipped flow, day table, code map).
+- **Chapter 3, the cookie cafe** (winter cabin): fifteen days of 150 s; nine cookie designs that come on days 1 to 11
+  (`Chapter3Proto.Designs`), cream rack, decorating board and jar, ovens of the game's kitchen, customers who sit down
+  at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars count the customers served at
+  the counter against `DayGuests` (6 to 9 by day; from the model `Docs/tools/c3_day_model.py`); the tables pay a tip
+  and never count. Four coin cards (`CookieShop`) and the star shop's second table. Section 10 has the state; the day
+  table is in `systems/08`, shop and money in `systems/05`. `Docs/chapter3-prototype.md` (the flow of a day, art, code
+  map) was last verified on 21 December 2026: where it differs, these are newer.
 - **Shop by chapter**: every card listed in every chapter; cards for another chapter locked with their chapter
   (`ShopManager.UsableChapters`). `Docs/shop-chapters-2026-12-21.md`.
 - **Test builds**: TestFlight plays with the chapters locked like the store, with 100 extra stars
@@ -48,7 +56,7 @@ below still describes the live game. What the branch changes, and where it is wr
   longer wear winter outfits (winter is chapter 3's).
 - Robot play tests: `Docs/tools/autoplay/driver_pt1218.py` + `analyze_pt1218.py` (results in the plan's log; they
   predate the twelve-day chapters). Studies: `Docs/progression-study-2026-12-21.md`. Open items: `Docs/TODO.md`.
-- Analytics: `day` 25-36 is chapter 3 on the branch and chapter 2's old days 13-16 in the live game; split by app
+- Analytics: `day` 25-39 is chapter 3 on the branch; 25-28 is also chapter 2's old days 13-16 in the live game: split by app
   version (`systems/09`).
 
 | Item | Value |
@@ -58,13 +66,13 @@ below still describes the live game. What the branch changes, and where it is wr
 | Owner | Betsy (GitHub Betsy215, developer name BetzzzGame). Use they/them unless told otherwise |
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Repo | https://github.com/Betsy215/Sept (**public**: never commit keys, issuer ids or tokens), branch `main` |
-| Live | **2026.12.17 (0)**, live since 21 December 2026 03:31 PST (submitted 17 December 16:23, auto release; What's New "Winter outfits for customers. / Bug fixing."; the 2026.12.16 submission was pulled and its version record renamed, so texts and header carried over; header checked on the live day). In it since 2026.12.09 (1): the winter customers (all seven, `Resources/Customers/Winter`, same baked outline) worn in chapter 1 in December and January (`Chapter.HolidaySeason`; the branch drops this rule), the second app icon AppIconSky for Apple's product page test (`IOSPostBuild.AddAlternateIcon`; test builds 2026.12.16 (0), 2026.12.12 (0), 2026.12.11 (0) led up to it), candy effect 5 (`CandyEffect.cs`), and: **Ad reason logging, 11 December 2026** (owner asked): events `adSlot` (one per between-days ad chance and what became of it; coin and treat ads when they start) and `adProblem` (Unity Ads' own start, load and show errors), schemas live in both Unity environments, read by the checks in `Docs/analysis.md` (`Docs/systems/09-ads-analytics-purchases.md`). And five game fixes since 2026.12.09 (1), 10 December 2026: a handle left at the top or bottom of its edge now moves through the whole handle lesson, on the side with room (`PullHandle.LessonBegin/LessonAt`, review D1; stepped in the editor); the ice cream station no longer covers a food after "Two more flavours" (`FixedStation.PushOthersOff` + `Repack`, P1 of 7 December; re-tested in the editor); the candy jar keeps its candy when every customer is already full (`OrderSystem.GiveFlowerToLowest`, R13); an ad that never reports its end no longer freezes the day or Restart: the game goes on after 90 s (`InterstitialAdService.ShownWatchdog`, R6 / C2); a newly bought Cake no longer starts the morning red on the Bread (`GamePhaseManager.KeepBoxesOnTable` before the push-off, found by the 10 December play test). The product page test (A now, B sky icon, C red strip pictures and video) was sent to review 21 December 2026 (`Docs/tools/asc_ppo.py`, `Docs/ios-testing-and-release.md` section 5). |
+| Live | **2026.12.17 (0)**, live since 21 December 2026 03:31 PST (submitted 17 December 16:23, auto release; What's New "Winter outfits for customers. / Bug fixing."; the 2026.12.16 submission was pulled and its version record renamed, so texts and header carried over; header checked on the live day). In it since 2026.12.09 (1): the winter customers (all seven, `Resources/Customers/Winter`, same baked outline) worn in chapter 1 in December and January (`Chapter.HolidaySeason`; the branch drops this rule), the second app icon AppIconSky for Apple's product page test (`IOSPostBuild.AddAlternateIcon`; test builds 2026.12.16 (0), 2026.12.12 (0), 2026.12.11 (0) led up to it), candy effect 5 (`CandyEffect.cs`), and: **Ad reason logging, 11 December 2026** (owner asked): events `adSlot` (one per between-days ad chance and what became of it; coin and treat ads when they start) and `adProblem` (Unity Ads' own start, load and show errors), schemas live in both Unity environments, read by the checks in `Docs/analysis.md` (`Docs/systems/09-ads-analytics-purchases.md`). And five game fixes since 2026.12.09 (1), 10 December 2026: a handle left at the top or bottom of its edge now moves through the whole handle lesson, on the side with room (`PullHandle.LessonBegin/LessonAt`, review D1; stepped in the editor); the ice cream station no longer covers a food after "Two more flavours" (`FixedStation.PushOthersOff` + `Repack`, P1 of 7 December; re-tested in the editor); the candy jar keeps its candy when every customer is already full (`OrderSystem.GiveFlowerToLowest`, R13); an ad that never reports its end no longer freezes the day or Restart: the game goes on after 90 s (`InterstitialAdService.ShownWatchdog`, R6 / C2); a newly bought Cake no longer starts the morning red on the Bread (`GamePhaseManager.KeepBoxesOnTable` before the push-off, found by the 10 December play test). The product page test (A now, B sky icon, C red strip pictures and video) was sent to review 21 December 2026 and runs since 22 December 2026 (`Docs/tools/asc_ppo.py`, `Docs/ios-testing-and-release.md` section 5, numbers in `Docs/analysis-log.md`). |
 | Before it | **2026.12.09 (build 1)**, live 10 to 21 December 2026 (submitted 9 December 16:15, auto release; header E3 checked the live day). What's New: "Update visual and light effect." In it: customer outlines, the new night light, shop card notes, the 9 December test notes; first store build from Unity 6.3 + Xcode 27. Before it: **2026.12.07 (build 1)**, live since 8 December 2026 06:15 PST (auto release after approval; built with Unity 2022.3.50f1 / Xcode 26.3). In it since 2026.11.30: half tips and new prices (star 2000), beach days (day 1 58 s, the rest 75 s), no between-day ad on the first day after opening the app, ads from day 4 (was 6), ad on every replay, New game asks first, the day 3 handle lesson, release-review fixes, Remove Ads checked at day start. Store texts new with it: subtitle "Cozy Cooking & Bakery Tycoon", single-word keywords, evergreen description with a Hire Staff section (`Docs/tools/store_texts/description_2026-12-07.txt`), beach promo, What's New (owner): "Change game balance, update promotional texts." Header E3 showed "1 of 1 Header Asset" on the version before submission; NOT re-checked on the live day (owner, 8 December: "never miind"). Before it: **2026.11.30 (build 4)**, live since 2 December 2026 (auto release after approval; header E3 checked on the live version that day: "1 of 1 Header Asset"). What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." In it: kitchen decorations for coins, beach outfits in chapter 2, the Day 0 tutorial (Welcome board, tip note, flowers note), red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon, chapter 2 kitchen Home fallback and the Coconut drag-rule fix. Store set `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`. Before it: 2026.11.24 (1), 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, 15 Stars purchase), 26.11.21 (28, Remove Ads US$1.99), 26.11.13 (24) |
 | Build route | **Unity 6.3 LTS + Xcode 27 (iOS 27 SDK) is the build route** since 9 December 2026 (branch `sdk27-unity6` merged into main, 410c37b1; 2026.12.09 is the first store build from it). Open main only with 6000.3.30f1; opening it with 2022.3.50f1 would be a downgrade. After each export reset `preloadedAssets: []` and `enableFrameTimingStats: 0` in ProjectSettings.asset and `git checkout ProjectSettings/VersionControlSettings.asset` |
 | On main, in no store build | Between-days ad from day 2 again (`MapScreen.FirstAdDay` = 1, 18 December 2026); the branch carries it too. Main is the live game otherwise; the chapter 3 release is the branch (note above the table). |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
 | Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it. No submission, release or store-text change without the owner's yes each time |
-| Next | **The chapter 3 release** from branch `worktree-recipe-flow` (note above the table): owner's test of 2026.12.21 (4), the open art items in `Docs/TODO.md`, then a store build with the owner's yes. See section 10 |
+| Next | **The chapter 3 release** from branch `worktree-recipe-flow` (note above the table): a test build after every round of the owner's notes, the open items in `Docs/TODO.md`, then a store build with the owner's yes. See section 10 |
 | Unity Ads | Dashboard project 568be95c, game id 6074412, placements `Interstitial_iOS` and `Rewarded_iOS`; TestFlight builds show test ads (sandbox receipt check) |
 
 ## 2. The owner's rules
@@ -112,7 +120,7 @@ below still describes the live game. What the branch changes, and where it is wr
 | `FoodTruckCafe/Assets/Scripts` | Game code by area: `LevelControl`, `ItemsAndOrders`, `Customer`, `Food`, `Kitchen`, `Map`, `Shop`, `Session`, `Scoring`, `Ads`, `Purchases`, `Analytics`, `DailyTreats`, `Tutorial`, `Utils`; on the branch also `Chapter3` | yes |
 | `FoodTruckCafe/Assets/Entity/Level*Data.asset` | Day data. The scene's `LevelManager.allLevels` holds Level1..12 and Level17..32; live: chapter 1 plays Level1..12, chapter 2 Level17..32; branch: chapter 2 Level17..28 (`Chapter.LevelSlotOf`), chapter 3 none. Level13..16 are unused leftovers of the 16-day chapter 1 | yes |
 | `FoodTruckCafe/Assets/Resources` | Pictures and sounds loaded by name (`Chapter2/`, `Chapter3/` (branch), `Kitchen/`, `IceCream/`, `Cookies/`, `Customers/` (`Beach`, `Winter`, `Winter/Sit`), `Journal/`, `Map/`, `UI/` (`icons/` recipe card pictures), `Decor/`, `Yoga/`, `Audio/`, ...) | yes |
-| `FoodTruckCafe/Docs/tools` | Release tools (`test_build.sh`, `asc_*.py`), the bridge client (`unity_mcp.py`, `unity_mcp_long.py`), art helpers (`glow_brush.py`, `cloth_front.py`, `icecream_row_cut.py`, ...), `report_page/` (the report's source) | yes |
+| `FoodTruckCafe/Docs/tools` | Release tools (`test_build.sh`, `asc_*.py`), the bridge client (`unity_mcp.py`, `unity_mcp_long.py`), art helpers (`glow_brush.py`, `cloth_front.py`, `icecream_row_cut.py`, ...), `c3_day_model.py` (the model behind chapter 3's customers per day), `report_page/` (the report's source) | yes |
 | `FoodTruckCafe/Docs/tools/recipes` | Editor recipes (`*.cs` method bodies for `execute_code`), capture scripts `capture_*.sh`, per-round folders `r26`..`r34` (newest last), `ap/` session and play recipes | yes |
 | `FoodTruckCafe/Docs/tools/autoplay` | Autoplay drivers (`driver_now.py` chapter 1, `driver_ch2_now.py` chapter 2) and their recipes | yes |
 | `FoodTruckCafe/Art/kitchen_layers` | The owner's kitchen painting as 21 layer PNGs | yes |
@@ -140,7 +148,7 @@ below still describes the live game. What the branch changes, and where it is wr
 | `Docs/architecture.md` | Before touching gameplay code: scenes and flow, objects that outlive a scene, which script does what, where to change things (verified 26 November 2026) |
 | `Docs/systems/*.md` | Before changing one system; short notes verified against the code on 26 November 2026 (index in `Docs/systems/README.md`): 01 scene flow and startup, 02 days/orders/customers, 03 food/drag/stock, 04 kitchen, 05 money/stars/save/shop, 06 audio/UI/fades/iOS settings, 07 identifiers and PlayerPrefs keys, 08 map and chapters, 09 ads/analytics/purchases. Correct the note in the same commit as the code |
 | `Docs/chapter3-and-secret-plan.md` | Before any chapter 3 (winter) or secret chapter work: the owner's plan of 15 November 2026 |
-| `Docs/chapter3-prototype.md` | Chapter 3 as built on the branch: the flow of a day, the day table, its shop, the code map (the prototype's notes at the end) |
+| `Docs/chapter3-prototype.md` | Chapter 3 as built on the branch: the flow of a day, art, the code map (the prototype's notes at the end). Last verified 21 December 2026: its day table, shop and cocoa parts are older than section 10, `systems/05` and `systems/08` |
 | `Docs/shop-chapters-2026-12-21.md` | Which shop card works in which chapter, with prices (branch) |
 | `Docs/recipe-flow-plan.md`, `Docs/progression-study-2026-12-21.md` | The branch's plan and dated log (recipes by day, game map, money); the owner's harder-days idea, studied, not built |
 | `Docs/TODO.md` | Open items, Leave alone, known issues |
@@ -349,20 +357,41 @@ owner's yes each time.
 
 ## 10. Open work
 
-See the report's Next and MVP and `Docs/TODO.md`. On 21 December 2026: 2026.12.17 (0) is live; the product page test
-waits on Apple's review; the chapter 3 release (branch `worktree-recipe-flow`, test build 2026.12.21 (4)) waits on the
-owner's test and yes.
+See the report's Next and MVP and `Docs/TODO.md`. On 23 December 2026: 2026.12.17 (0) is live; the product page test
+runs since 22 December; the chapter 3 release (branch `worktree-recipe-flow`, test builds up to 2026.12.23 (5)) waits
+on the owner's test rounds and yes.
 
-**Chapter 3 (winter cabin cafe), state on 21 December 2026.** Built on branch `worktree-recipe-flow` and in test build
-2026.12.21 (4): twelve days (10 + 2), opened on the game map for 15 stars, played in GameSceneOne by `Chapter3Proto`
-(the cookie cafe: one customer at the counter orders decorated cookies, seated guests at the two window-seat tables
-order milk or, from day 4, hot cocoa; no waiting bars, a 150 s day, stars by customers served), its own shop cards,
-night room and snowy kitchen window. Everything about it: `Docs/chapter3-prototype.md`. Still open (`Docs/TODO.md`):
-map place objects, the trash bin, seated sprite flaws, the room in thick brush strokes (report card c3thick), two
-sounds. Decisions that still hold (owner): one customer at a time in the middle of the serve table; a fixed menu of
-milk and cookies (hot cocoa added as a recipe on day 4); winter outfits for chapter 3 only (process and lessons:
-`Store/characters/winter_playbook.md`); a small chapter 3 shop ("mainly about making the cookies"). The secret Day of
-the Dead chapter: `Docs/chapter3-and-secret-plan.md`. Detail and paths: memory note `cchapter-indoor-cafe`.
+**Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
+GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once chapter 2 is finished).
+
+- **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
+  customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
+  table; the star shop's Dining table, 25 stars, adds the second), order a drink and leave an empty plate to wipe.
+- **Stars:** the customers served at the counter against `Chapter3Proto.DayGuests` = 6,6,6,7,7,7,7,7,8,8,8,8,9,9,9
+  (3 stars = that many, 2 = 80 % rounded, 1 = more than half; `EndDay`). Table drinks and wiping pay the table's tip
+  and never count. The numbers come from `Docs/tools/c3_day_model.py` (slow player about 5 customers, average 7,
+  quick 9).
+- **New cookies by day** (`Designs`): day 1 green tree (green cream, red cream garland, jar: "32j") and striped mitten;
+  day 2 gingerbread in a red dress; day 3 white tree; day 4 gingerbread in overalls and hot cocoa; day 5 cabin with
+  round windows ("16"); day 7 pink snowflake mitten; day 9 chocolate gingerbread; day 11 snowy cabin ("106"). Days 6,
+  8, 10 and 12 to 15 bring nothing new.
+- **Drinks:** milk (carton and bottle, four serves: a tap picks the milk up, a tap on the seated customer pours;
+  refilled from the kitchen's carton). Hot cocoa from day 4 at the cocoa station on the serve table (the powder bag
+  and a red mug, one object: a tap makes a cocoa in about 3 s, the bag pours and the spoon stirs, like the coffee
+  machine; a tap on the full mug serves it; four serves, refilled from the kitchen's cocoa bag; the shop's Extra mug
+  adds a second mug). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
+- **Shop** (`CookieShop`): Big decorating tray $ 150 (after day 2), Extra mug $ 200 (after day 4), Third oven $ 240
+  (after the second oven; works in every chapter), Big baking sheet $ 300. The serving plate is always on the table;
+  the Big cocoa jar and the Second milk bottle are no longer sold.
+- **Art of 23 December 2026:** room with a curved arch window and a plank wall; dark green cookie trays; the cream
+  bags of 20-22 December (108 x 249); red mugs with an empty handle gap; the served milk is the juice icon's glass
+  (`cup_milk`, `table_milk`); the mustard scallop serving plate (`Store/cchapter_2026-12-23_plate2`, option 2 of
+  seven); small eating table 13, its top at 41 % of the screen, the seated waist (`SmallTableTopLine`; the knee row is 43 %).
+
+Still open: `Docs/TODO.md`. Decisions that still hold (owner): one customer at a time in the middle of the serve table;
+a fixed menu of milk and cookies (hot cocoa added as a recipe on day 4); winter outfits for chapter 3 only (process and
+lessons: `Store/characters/winter_playbook.md`); a small chapter 3 shop ("mainly about making the cookies"). The secret
+Day of the Dead chapter: `Docs/chapter3-and-secret-plan.md`. Detail and paths: memory note `cchapter-indoor-cafe`.
 
 ## 11. Keeping this manual current
 

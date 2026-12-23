@@ -1,14 +1,18 @@
 # 08 Map and chapters
 
-Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (the chapter 3 release, test build
-2026.12.21 (4)). Paths are under `Assets/Scripts`. The live game's rules (up to 2026.12.17) are in the last section.
+Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (the chapter 3 release); chapter
+lengths, which chapter is open and chapter 3's days on 23 December 2026. Paths are under `Assets/Scripts`. The live
+game's rules (up to 2026.12.17) are in the last section.
 
 ## Chapters (`Map/Chapter.cs`)
 
-- `DaysPerChapter = { 12, 12, 12 }`: 10 main days and `BonusDays` 2 each (owner, 21 December 2026). `Count = 3` in
-  every build (a field, so a recipe can still flip it); `TestChapters` keeps it at least 3 in test builds.
+- `DaysPerChapter = { 12, 12, 15 }`. Chapters 1 and 2: 10 main days and `BonusDays` 2 (owner, 21 December 2026).
+  Chapter 3: 12 main days and 3 bonus days (owner, 23 December 2026: "longer than previous ones, maybe around 15 days
+  total, 3 of them are bonus days"). `BonusDaysIn(chapter)` = 3 for chapter 3, else 2; `MainDaysIn(chapter)`. Chapter
+  3 is the last chapter, so its longer run moved no day index of a save (no migration). `Count = 3` in every build (a
+  field, so a recipe can still flip it); `TestChapters` keeps it at least 3 in test builds.
 - No chapter field in the save. Everything derives from the **running day index** (0-based): chapter 1 is 0-11,
-  chapter 2 12-23, chapter 3 24-35. `Of(dayIndex)` never names a chapter past `Count`; `FirstDay`, `DaysIn`,
+  chapter 2 12-23, chapter 3 24-38. `Of(dayIndex)` never names a chapter past `Count`; `FirstDay`, `DaysIn`,
   `MainDaysIn`, `TotalDays`, `IsLastDay`. The save, `levelStars` and analytics use the running index; the player sees
   `DayInChapter`.
 - `LevelSlotOf(dayIndex)`: which of the scene's `LevelManager.allLevels` a day plays. Chapter 1 plays Level1-12,
@@ -24,13 +28,13 @@ Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` 
   2's old days 13-16 are dropped and their stars stay spendable as granted stars). A save of the test builds of 18 to
   21 December goes through `MigrateToRecipeFlow` (`flowVersion`) and `MigrateToTwelveDays` (`daysVersion`). Coins and
   purchases are kept; bonus days are shown again.
-- Never write 10, 12 or 24 in code; go through `Chapter`.
+- Never write 10, 12, 15 or 24 in code; go through `Chapter`.
 
 ## Which chapter is open (`Session/SessionManager.cs`)
 
 | Member | Meaning |
 | --- | --- |
-| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed`, a chapter 2 day done, or all 12 chapter 1 days done. 3: `chapter3Claimed` or a chapter 3 day done. False past `Chapter.Count` |
+| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed`, a chapter 2 day done, or all 12 chapter 1 days done. 3: `chapter3Claimed`, a chapter 3 day done, or all 12 chapter 2 days done (owner, 22 December 2026: free once chapter 2 is finished). False past `Chapter.Count` |
 | `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
 | `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable`: `starsSpent` += price, the claimed flag saved |
 | `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor), added to `StarsAvailable` |
@@ -43,8 +47,8 @@ Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` 
 
 `OnLevelCompleted` moves `currentLevel` to the next day, or at a chapter's last day to the next chapter's first
 unfinished day when that chapter is open; a locked next chapter leaves it on this chapter's last day (so the shop after
-it still reads this chapter). Chapter 2 is open by then anyway once chapter 1 is complete (`IsChapterOpen`); chapter 3
-must be bought.
+it still reads this chapter). Chapters 2 and 3 are open by then anyway once the chapter before them is complete
+(`IsChapterOpen`).
 
 **Zero-star rule** (21 December 2026): a day that ends with no star and was not done before is not saved as done
 (`LevelManager.NoStar`), so the map offers it again; the day-end card says "NO STAR YET" and "Earn a star to open the
@@ -61,7 +65,7 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   by `Docs/tools/worldmap_far.py`). Pinch zoom (`MapPinch`, up to 1.7; the mouse wheel in the editor), opening at 0.88
   on the middle of the three places (`WorldMiddle`). No title, no chapter names.
 - **Places:** one tap area per chapter (530 x 400 at `WorldAreas`). Each may carry a raised object
-  `Map/place_ch1..3` (not drawn yet: the painting alone shows). Open: a pill with the chapter's stars (x / 36), NEW
+  `Map/place_ch1..3`. Open: a pill with the chapter's stars (x of three a day: / 36, chapter 3 / 45), NEW
   while no day of it is done (chapters 2 and 3), a slow pulse on today's chapter. Locked: a padlock and a price pill
   that shines and pulses once the player can pay.
 - **Truck and hand:** the truck stands at the chapter played last (`worldTruckAt`, reset by `ForgetTruck`) with a cream
@@ -75,8 +79,9 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
 ## A chapter's page (`Build`)
 
 One page per chapter on its own canvas (1080 x 1920, Expand), pictures in `Resources/Map` (`bg_ch1..3`,
-`title_ch1..3`). Star positions: `Stars` (Scorpio), `StarsCh2` (Cancer), `StarsCh3` (the Big Dipper, provisional), 12
-each. No page arrows (`ChapterArrows` false); a button at the left edge leads back to the game map
+`title_ch1..3`). Star positions, one place per day: `Stars` (Scorpio) and `StarsCh2` (Cancer) 12 each, `StarsCh3`
+15 (fifteen places at even steps along the path of its old twelve, 23 December 2026). A page draws as many days as
+its list has places, so a longer chapter needs a longer list. No page arrows (`ChapterArrows` false); a button at the left edge leads back to the game map
 (`BackToWorldButton`).
 
 - **Days:** a played day or today can be tapped (`TapDay`): the truck drives there, then `OpenDay` shows the day card
@@ -88,8 +93,9 @@ each. No page arrows (`ChapterArrows` false); a button at the left edge leads ba
   is reached the gift card gives one star (`StarGiftCard`, `GiveDay9Star`, `day9StarGiven`). Chapter 2's day 8 is a
   smaller star with its own gift star (`Chapter2StarDue`, `GiveChapter2Star`). Chapter 3 has none.
   While a gift is pending, taps are refused (`Day9Moments`).
-- **Bonus days:** hidden until revealed once (`RevealBonus`, `MarkBonusShown`, `SessionData.bonusShown`): chapters 1
-  and 3 when day 10 is reached, chapter 2 when day 9 is reached (its star day done).
+- **Bonus days:** the chapter's last `Chapter.BonusDaysIn` days (two; chapter 3 three: days 13-15), hidden until
+  revealed once (`RevealBonus`, `MarkBonusShown`, `SessionData.bonusShown`): chapter 1 when day 10 is reached, chapter
+  2 when day 9 is reached (its star day done), chapter 3 when day 12 is reached.
 - **Chapter 2's first visit:** `Chapter2Welcome` when `Chapter2WelcomeDue` (→ `chapter2MapSeen`).
 - **Home:** `GoHome` → MainMenu. The truck's last spot per page is static (`truckStoodAt`).
 
@@ -104,7 +110,43 @@ each. No page arrows (`ChapterArrows` false); a button at the left edge leads ba
 - Kitchen by chapter: coffee bags chapter 1 only, blender and waffle machine chapter 2 only (`systems/04`).
 - Shop cards locked outside their chapters (`ShopManager.UsableChapters`, `systems/05`).
 - Chapter 2's first day: `TutorialDirector.Begin2` (`systems/01`).
-- Chapter 3 is the cookie cafe, played by `Chapter3Proto` in GameSceneOne: `Docs/chapter3-prototype.md`.
+- Chapter 3 is the cookie cafe, played by `Chapter3Proto` in GameSceneOne: its days below, the play in `systems/02`,
+  money and shop in `systems/05`, the kitchen in `systems/04`; `Docs/chapter3-prototype.md` (flow, art, code map; last
+  verified 21 December 2026).
+
+## Chapter 3's days (`Chapter3/Chapter3Proto.cs`)
+
+Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayGuests`, `DayShapes` and `DayCreams`
+(`DayCreams` is not read: a cream is on the rack when an open design uses it). A design opens on its `day` in
+`Designs` (shape, `steps`, `after`) with a "NEW COOKIE!" card; hot cocoa on `CocoaDay` 4 with a "NEW RECIPE!" card.
+Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 6 yellow), `j` the decorating jar.
+
+| Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (customers served at the counter) |
+| --- | --- | --- | --- | --- |
+| 1 | Green tree with ornaments; Striped mitten | tree `32j`; mitten `6450` | tree, mitten | 6 / 5 / 4 |
+| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 6 / 5 / 4 |
+| 3 | White Christmas tree | tree `03j` | 3 | 6 / 5 / 4 |
+| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 7 / 6 / 4 |
+| 5 | Cabin with round windows | cabin `16` | + cabin | 7 / 6 / 4 |
+| 6 | nothing | | 4 | 7 / 6 / 4 |
+| 7 | Pink snowflake mitten | mitten `50j` | 4 | 7 / 6 / 4 |
+| 8 | nothing | | 4 | 7 / 6 / 4 |
+| 9 | Chocolate gingerbread | man `102` | 4 | 8 / 6 / 5 |
+| 10 | nothing | | 4 | 8 / 6 / 5 |
+| 11 | Snowy cabin | cabin `106` | 4 | 8 / 6 / 5 |
+| 12 | nothing | | 4 | 8 / 6 / 5 |
+| 13-15 (bonus) | nothing | | 4 | 9 / 7 / 5 |
+
+- **Stars** (`EndDay`): 3 = `DayGuests` customers served at the counter, 2 = 80 % of it (rounded), 1 = more than half.
+  Only counter customers count (`servedAtCounter`); a table's drink and wipe pay the table's tip and never count.
+- **Where the numbers come from:** `Docs/tools/c3_day_model.py`, a model of the 150 s day (a walk-in every 10 s at
+  most, 1.4 cookies an order, baking, a drink and a wipe for whoever sits): a slow player serves about 5, an average
+  one 7, a quick one 9; one table against two changes that by about half a customer, so the tables stay out of the
+  stars. 6 on days 1-3 (the average player gets three stars), 7 on days 4-8, 8 on days 9-12, 9 on the bonus days.
+  Change a rule: change the model, run it, then `DayGuests` and the Mechanisms page.
+- Creams go on in any order, each once (`CanAdd`); a cookie is a design when its steps fit it (`Fits`: the `after`
+  pairs name creams that lie over others, the jar is last). The green tree is green cream, a red cream zig-zag garland,
+  then the jar. Chapter 3 has no star day.
 
 ## Before 18 December 2026 (live versions up to 2026.12.17)
 
