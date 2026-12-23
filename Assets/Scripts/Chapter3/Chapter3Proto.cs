@@ -69,11 +69,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         new Design { shape = 2, steps = "02j",  day = 2, name = "Gingerbread in a red dress" },
         new Design { shape = 0, steps = "36j",  day = 1, name = "Green tree with ornaments", after = "63" },   // yellow cream light strings since 23 December 2026 afternoon (owner: "instead of red cream, we should use yellow cream ... lines around it like light strings"; Store/cchapter_2026-12-23_treelights); before that red balls, the jar's pearls and star since 23 December 2026 (owner picked Gemini's tree 3; was "36j", flat green with yellow lights)
         new Design { shape = 2, steps = "03j",  day = 4, name = "Gingerbread in overalls" },
-        new Design { shape = 3, steps = "156",  day = 5, name = "Cabin with pink hearts", after = "51 61" },
+        new Design { shape = 3, steps = "16",   day = 5, name = "Cabin with round windows", after = "61" },   // the owner's two cookie-style cabins since 23 December 2026 evening ("we had two cabin cookies with cookie style, not draft, use those two ... the ones without decos"; Store/cchapter_2026-12-23_cabins); the pink-hearts and heart-windows cabins went
         new Design { shape = 1, steps = "6450", day = 1, name = "Striped mitten", after = "54" },   // the white cuff like the pink mitten's since 23 December 2026 (owner: "the mitten with multi color should also have a white section on the bottom same as the other one")
         new Design { shape = 2, steps = "102",  day = 7, name = "Chocolate gingerbread", after = "01 21" },   // no jar since 23 December 2026 (owner: "for chcolate gingerman, no blush, so we dont need deco, scarf is from red cream")
-        new Design { shape = 3, steps = "106j", day = 8, name = "Snowy cabin", after = "01 61" },
-        new Design { shape = 3, steps = "16j",  day = 9, name = "Cabin with heart windows", after = "61" },
+        new Design { shape = 3, steps = "106",  day = 8, name = "Snowy cabin", after = "01 61" },
     };
     private int openDay = 1;   // the chapter day whose designs are open (all from day 9 on)
     /// Milk is the only drink at first; hot cocoa comes on its day as a new recipe (owner, 21 December 2026: "for chapter
@@ -214,10 +213,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // it should be barely visible because of the angle of the table"): round 4's table picture again (thin top, oval about
     // 0.21 of its width, its centre 26 px from the top of the 346 px picture), still before each customer; the plate and
     // crumbs flattened to 0.38 of their height (Store/cchapter_2026-12-22_room2/tableback.py).
-    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 330f, SmallTableH = 456f, SmallTableTopAt = 42f / 359f;   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.40f, SmallTableW = 363f, SmallTableH = 458f, SmallTableTopAt = 42f / 328f;   // round 2, 23 December 2026 evening (owner: "move the table a bit higher so that the surface is a little above the plum seat"; thinner foot, bigger top: was 0.445, 330 x 456)   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
-    private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
+    private static readonly Vector2[] BoardSlot = { new Vector2(-104f, 44f), new Vector2(104f, 44f) };   // on the big board's top face (its centre 0.165 of the board's height above the middle; 23 December 2026 evening)   // on the wooden board's top face
     private static readonly Vector2[] PlateSlot = { new Vector2(-64f, 34f), new Vector2(64f, 34f), new Vector2(0f, -44f) };
 
     // ---- opening and closing ----
@@ -367,7 +366,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var yTop = hh * (0.5f - TableFrontTop); var yFront = yTop - hh * (1f - TableFrontTop) * TableSurface;
         // the counter customer: 900 high, 64 % of them above the counter (owner, 22 December 2026: "still only half body";
         // it was 47 %); the bubble's foot at the top of their picture
-        StandPos = new Vector2(0f, yTop + 0.64f * 900f - 450f); StandHead = StandPos + new Vector2(0f, 320f);
+        StandPos = new Vector2(0f, yTop + 0.58f * 900f - 450f);   // 58 % since 23 December 2026 evening (owner: "for the standing customer make them go down a little bit so their body shows a little less") StandHead = StandPos + new Vector2(0f, 320f);
         // the two ends of the window seat (room 7, "plum evening"), a small table before each; a seated customer sits in
         // its seated picture (SitAndEat; the standing one where there is none), the legs cut off at the table top
         var ySeat = hh * (0.5f - SeatLine); SeatPos[0] = new Vector2(-SeatX, ySeat); SeatPos[1] = new Vector2(SeatX, ySeat);
@@ -416,7 +415,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // "use the wooden plate that we had in one of the designs") and the way to the kitchen
         // the board a little in from the table's front edge (owner: "a bit above the bound, so it's not on the very edge")
         // a small board for one cookie at first; the shop's big decorating tray (CookieShop.Board) holds two (owner, 23 December 2026)
-        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yFront + 12f + 125f), CookieShop.BoardSlots > 1 ? new Vector2(400f, 250f) : new Vector2(290f, 182f)); boardRt = bd.rectTransform;
+        var bd = Img("Board", tableLayer, P("board"), new Vector2(0f, yFront + 12f + 125f), CookieShop.BoardSlots > 1 ? new Vector2(430f, 269f) : new Vector2(290f, 182f)); boardRt = bd.rectTransform;   // the big board a little bigger since 23 December 2026 evening, its cookies smaller, so they lie inside its top (was 400 x 250)
         if (!Real) { var toKitchen = Img("ToKitchen", tableLayer, Resources.Load<Sprite>("UI/handle_knob_kitchen"), new Vector2(425f, yShelf + 125f), new Vector2(160f, 160f)); Tap(toKitchen, () => ShowKitchen(true)); }   // in the game: its own pull handle and the swipe
         // the cabinet under the table is the cream rack (owner, 21 December 2026: "under the table I want everything mostly
         // to be the cream rack"; its middle post is gone, cream_art.py): every cream's slot in one row, the ones not open
@@ -575,7 +574,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (slot < 0 || tray[i] <= 0) { Nope(trayRt[i]); return; }
         tray[i]--; DrawTray(i);
         var c = new Cookie { shape = i }; board[slot] = c; var s = slot;
-        c.view = CookieView(boardRt, c, false, 196f, CookieShop.BoardSlots > 1 ? BoardSlot[slot] : new Vector2(0f, 29f)); Tap(c.view.gameObject.AddComponent<Image>(), () => TapBoard(s), true);
+        c.view = CookieView(boardRt, c, false, CookieShop.BoardSlots > 1 ? 164f : 196f, CookieShop.BoardSlots > 1 ? BoardSlot[slot] : new Vector2(0f, 29f)); Tap(c.view.gameObject.AddComponent<Image>(), () => TapBoard(s), true);
         StartCoroutine(Pop(c.view)); Sfx("Chapter3/sfx/cookie_down", "Audio/pop");
     }
 
@@ -1451,7 +1450,7 @@ public static class CookieShop
         // owner, 23 December 2026: "let's make a shop item, a bigger decorating tray" (the day starts with a one-cookie board)
         new Def { name = Board, price = 150, shownName = "Big decorating tray", words = "Decorate two\ncookies at once", icon = "Cookies/C3ShopBoard" },
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
-        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Ovens bake\na third faster",      icon = "Cookies/C3ShopOven" },
+        new Def { name = Oven,  price = 240, shownName = "Third oven",       words = "One more oven\nin the kitchen",   icon = "Cookies/C3ShopOven" },   // the third oven since 23 December 2026 evening (owner: "This one should just be the third oven ... use the name and description similar to the second oven"); the old card sells the second only; was the warm oven, $120, ovens a third faster
         new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },
         new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
@@ -1464,7 +1463,7 @@ public static class CookieShop
     public static Sprite Icon(Def d) { var t = Resources.Load<Texture2D>(d.icon); return t != null ? Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f) : null; }
     public static bool Owned(string name) => SessionManager.Instance != null && SessionManager.Instance.IsDecorPurchased(name);
     /// The kitchen's bake time in a chapter 3 day (KitchenSpeed.Factor): a third shorter with the warm oven
-    public static float OvenFactor => Owned(Oven) ? 0.67f : 1f;   // every chapter's ovens since 23 December 2026 (owner: "open for any chapter")
+    public static float OvenFactor => 1f;   // no faster ovens since 23 December 2026 evening: the card is the third oven (SessionManager.PurchaseDecor)   // every chapter's ovens since 23 December 2026 (owner: "open for any chapter")
     public static int Batch => Owned(Sheet) ? 6 : Chapter3Proto.BatchSize;
     /// Cookies on the decorating board at once: one, two with the big decorating tray
     public static int BoardSlots => Owned(Board) ? 2 : 1;

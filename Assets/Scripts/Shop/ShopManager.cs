@@ -673,7 +673,7 @@ public class ShopManager : MonoBehaviour
     {
         if (c == null) return null;
         var name = c.itemName?.Trim(); var upgrade = c.upgradeFoodType?.Trim();
-        if (name == CookieShop.Oven) return null;                                      // the warm oven: every chapter's ovens (owner, 23 December 2026)
+        if (name == CookieShop.Oven) return null;                                      // the third oven: every chapter's kitchen (owner, 23 December 2026)
         if (CookieShop.Is(name)) return Ch3Only;                                       // the cookie cafe's own upgrades
         var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
         if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
@@ -693,6 +693,7 @@ public class ShopManager : MonoBehaviour
         var name = c != null ? c.itemName?.Trim() : null; if (name == null) return null;
         if (name == "Candies" && !CandyGift.ShopOpen) return "After day " + (CandyGift.Day + 1);
         if (name == CookieShop.Board && !CookieShop.BoardOpen) return "After day 2";
+        if (name == CookieShop.Oven && SessionManager.Instance != null && SessionManager.Instance.OvensOwned < 2) return "After 2nd oven";   // the third oven after the second (23 December 2026 evening)
         if ((name == CookieShop.Mug || name == CookieShop.Pot) && !CookieShop.CocoaShopOpen) return "After day " + Chapter3Proto.CocoaDay;
         return null;
     }
@@ -1146,7 +1147,7 @@ public class ShopManager : MonoBehaviour
     {
         if (item == null) return null;
         if (item.gameObject.name == "OvenUpgrade" || item.upgradeFoodType == "Oven")   // the same card sells the second and then the third oven (25 October)
-            return SessionManager.Instance != null && SessionManager.Instance.OvensOwned >= 2 ? "Third oven" : "Second oven";
+            return "Second oven";   // the third is chapter 3's own card since 23 December 2026 evening (CookieShop.Oven)
         if (popupNames.TryGetValue(item.gameObject.name, out var byObject)) return byObject;
         var key = item.itemName ?? "";
         if (popupNames.TryGetValue(key, out var byKey)) return byKey;

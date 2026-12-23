@@ -1298,6 +1298,7 @@ public class SessionManager : MonoBehaviour
     public bool IsDecorPurchased(string decorName)
     {
         var s = GetCurrentSession(); if (s == null) return false;
+        if (decorName == CookieShop.Oven && OvensOwned >= 3) return true;   // three ovens from the old card (before 23 December 2026 evening): the third oven is had
         if (KitchenDecor.Is(decorName) || CookieShop.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
         return s.purchasedDecor != null && s.purchasedDecor.Contains(decorName);
     }
@@ -1442,7 +1443,10 @@ public class SessionManager : MonoBehaviour
             // chapter 3's cookie upgrades: the looks-only list too (no patience)
             if (currentSession.kitchenDecor == null) currentSession.kitchenDecor = new List<string>();
             if (currentSession.kitchenDecor.Contains(decorName)) return false;
-            currentSession.kitchenDecor.Add(decorName); SaveSession();
+            currentSession.kitchenDecor.Add(decorName);
+            // the third oven (23 December 2026 evening): the oven level the old oven card counted
+            if (decorName == CookieShop.Oven) { if (currentSession.foodUpgradeLevels == null) currentSession.foodUpgradeLevels = new Dictionary<string, int>(); currentSession.foodUpgradeLevels["Oven"] = 3; }
+            SaveSession();
             return true;
         }
         if (currentSession.purchasedDecor == null) currentSession.purchasedDecor = new List<string>();
@@ -1527,7 +1531,7 @@ public class SessionManager : MonoBehaviour
     }
 
     /// The top level of an upgrade: the coffee pair go to 3; the ice cream station has one step, two more flavours (22 October)
-    public static int MaxUpgradeLevel(string foodType) => foodType == "IceCream" ? 2 : 3;
+    public static int MaxUpgradeLevel(string foodType) => foodType == "IceCream" || foodType == "Oven" ? 2 : 3;   // the oven card sells the second oven; the third is chapter 3's "Third oven" card since 23 December 2026 evening (PurchaseDecor)
 
     /// How many ovens the player owns, 1 to 3 (owner, 25 October 2026): the "Oven" upgrade level. One at the start; the
     /// shop's OvenUpgrade card adds the second and the third. A save from before (no "Oven" level) keeps as many ovens as
