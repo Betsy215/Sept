@@ -658,6 +658,7 @@ public class ShopManager : MonoBehaviour
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
                          || (card.itemName == "Candies" && !CandyGift.ShopOpen)        // candies are sold once day 3 is done (24 November 2026)
                          || (CookieShop.Is(card.itemName) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
+                         || (card.itemName == CookieShop.Board && !CookieShop.BoardOpen)   // the big decorating tray once chapter 3's day 2 is done
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     /// The chapters a card's item works in (owner, 21 December 2026: "double check the shop items before we release. Make

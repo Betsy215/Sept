@@ -91,7 +91,7 @@ public partial class Chapter3Proto
             var c = TutorialCookie(steps);
             if (c == null)
             {
-                if (board[0] != null && board[1] != null)
+                if (board[0] != null && (CookieShop.BoardSlots < 2 || board[1] != null))
                     Guide("Board's full! Tap the trash, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
                 else Guide("Tap the tree tray to grab a cookie", trayRt[0]);
             }
