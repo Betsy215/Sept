@@ -523,6 +523,7 @@ public class MapScreen : MonoBehaviour
             worldHand.gameObject.AddComponent<MapTodayBounce>();
         }
         CentreWorldOn(WorldMiddle);
+        if (!ceremonyRunning && !TestOpen) StartCoroutine(CheerOpenedChapters());
 
         // title, the player's stars and coins, home
         // no "GAME MAP" title (owner, 21 December 2026: "don't show the game map, the map itself should be intuitive enough").
@@ -610,6 +611,7 @@ public class MapScreen : MonoBehaviour
     private System.Collections.IEnumerator UnlockShow(int chapter)
     {
         var sm = SessionManager.Instance; if (sm == null || !sm.UnlockChapterWithStars(chapter)) yield break;
+        MarkCheered(chapter);   // its celebration is this one
         ceremonyRunning = true;
         var land = worldContent != null ? worldContent : canvasRect; var place = land.Find("Place" + chapter) as RectTransform; var lockPic = place != null ? place.Find("Lock") as RectTransform : null;
         PlayChime("chime_fin3"); Haptics.Tap();
@@ -639,6 +641,33 @@ public class MapScreen : MonoBehaviour
         var land2 = worldContent != null ? worldContent : canvasRect; var place2 = land2 != null ? land2.Find("Place" + chapter) as RectTransform : null;
         yield return StarCelebration.ChapterOpened(this, place2);
         yield return new WaitForSeconds(1.6f);
+        ceremonyRunning = false;
+    }
+
+    /// A chapter that opened by itself (the one before it finished, or a gift) celebrates the first time the map shows it
+    /// open, with the unlock's own fanfare and fireworks (owner, 23 December 2026: "I asked for sound effect when a new
+    /// chapter is unlocked": only the star unlock had one). The first map after this update counts the chapters already
+    /// open as celebrated.
+    private const string CheerKey = "ftc_chapter_cheered_";
+    private static void MarkCheered(int chapter) { PlayerPrefs.SetInt(CheerKey + chapter, 1); PlayerPrefs.Save(); }
+    private System.Collections.IEnumerator CheerOpenedChapters()
+    {
+        if (PlayerPrefs.GetInt(CheerKey + "init", 0) == 0)
+        {
+            for (var c = 2; c <= Chapter.Count; c++) if (ChapterIsOpen(c)) PlayerPrefs.SetInt(CheerKey + c, 1);
+            PlayerPrefs.SetInt(CheerKey + "init", 1); PlayerPrefs.Save(); yield break;
+        }
+        var due = -1;
+        for (var c = 2; c <= Chapter.Count; c++) if (ChapterIsOpen(c) && PlayerPrefs.GetInt(CheerKey + c, 0) == 0) { due = c; break; }
+        if (due < 0) yield break;
+        ceremonyRunning = true; MarkCheered(due);
+        while (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning()) yield return null;   // the map fully in view first
+        yield return new WaitForSeconds(0.5f);
+        var land = worldContent != null ? worldContent : canvasRect; var place = land != null ? land.Find("Place" + due) as RectTransform : null;
+        if (place != null && worldScroll != null) CentreWorldOn(place.anchoredPosition);
+        PlayChime("unlock_fanfare"); Haptics.Tap();
+        yield return StarCelebration.ChapterOpened(this, place);
+        yield return new WaitForSeconds(1.2f);
         ceremonyRunning = false;
     }
 
@@ -1137,6 +1166,7 @@ public class MapScreen : MonoBehaviour
     {
         StarCelebration.LastSound = name; StarCelebration.LastSoundAt = Time.time; StarCelebration.SoundCount++;   // for the preview recordings
         var clip = Resources.Load<AudioClip>("Audio/Stars/" + name);
+        if (clip != null && clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();   // not preloaded: loaded now, before it plays
         if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip);
     }
 

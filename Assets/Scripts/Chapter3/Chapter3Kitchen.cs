@@ -49,3 +49,100 @@ public class Chapter3Kitchen : MonoBehaviour, IPointerClickHandler
         transform.localScale = Vector3.one;
     }
 }
+
+/// The kitchen arranged before a chapter 3 day (owner, 23 December 2026: "We should still allow arrangements in the
+/// kitchen, even though for chapter 3 it means just the milk bottle and cocoa, but we should use the same logic as
+/// before"). From the chapter's second day on (its first day goes straight to play, as the game's day 1), after the day's
+/// "New cookie!" cards the kitchen opens by itself with its two pieces movable: KitchenArrange's own drag, snap and red
+/// overlap, saved with the other kitchen places. The game's Ready, on the rug, starts the day ("We're open!"); it is
+/// grey while a piece is red. The player may swipe back to the counter meanwhile; Ready shows there too.
+public partial class Chapter3Proto
+{
+    public static bool KitchenArranging;
+    private bool arrangeNext;            // set for the day being laid out: hold the day for the kitchen's arrange
+    private GameObject readyCanvas;
+    private Button readyButton;
+
+    private IEnumerator ArrangeFirst(System.Collections.Generic.List<string> pictures)
+    {
+        if (pictures.Count > 0) { RecipeCard.Pending.Clear(); foreach (var p in pictures) RecipeCard.Pending.Add("C3:" + p); yield return RecipeCard.Run(); }
+        KitchenArranging = true;
+        var ksm = KitchenSceneManager.Instance;
+        for (var t = 0f; t < 1f && ksm != null && !ksm.IsKitchenOpen; t += Time.unscaledDeltaTime) { if (Time.timeScale > 0f) ksm.OpenKitchen(); yield return null; }
+        MakeReady();
+        yield return null;
+        PlaceReady();
+        while (KitchenArranging)
+        {
+            if (readyButton != null)
+            {
+                var ok = !KitchenArrange.AnyRed; readyButton.interactable = ok;
+                var img = readyButton.GetComponent<Image>(); if (img != null) img.color = ok ? Color.white : new Color(0.62f, 0.62f, 0.62f, 1f);
+            }
+            yield return null;
+        }
+    }
+
+    private void ArrangeDone()
+    {
+        if (!KitchenArranging || KitchenArrange.AnyRed || Time.timeScale == 0f) return;
+        KitchenArrange.Commit();
+        KitchenArranging = false;
+        if (readyCanvas != null) Destroy(readyCanvas);
+        readyCanvas = null; readyButton = null;
+        var ksm = KitchenSceneManager.Instance; if (ksm != null && ksm.IsKitchenOpen) ksm.CloseKitchen();
+        Sfx("UI/button_crunch_tap");
+        running = true;
+        DayBoard.Show(false);   // "We're open!"
+    }
+
+    private void ArrangeEnd()
+    {
+        KitchenArranging = false;
+        if (readyCanvas != null) Destroy(readyCanvas);
+        readyCanvas = null; readyButton = null;
+    }
+
+    /// The game's Ready button (GamePhaseManager.doneButton) copied onto its own canvas over both screens; only its
+    /// pictures and words come along.
+    private void MakeReady()
+    {
+        var gpm = FindObjectOfType<GamePhaseManager>(); var src = gpm != null ? gpm.doneButton : null;
+        readyCanvas = new GameObject("Chapter3Ready", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var c = readyCanvas.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 30;
+        var sc = readyCanvas.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        var srcScaler = src != null ? src.GetComponentInParent<CanvasScaler>(true) : null;
+        sc.referenceResolution = srcScaler != null ? srcScaler.referenceResolution : new Vector2(1080f, 1920f);
+        sc.screenMatchMode = srcScaler != null ? srcScaler.screenMatchMode : CanvasScaler.ScreenMatchMode.Expand;
+        sc.matchWidthOrHeight = srcScaler != null ? srcScaler.matchWidthOrHeight : 0f;
+        if (src != null)
+        {
+            var go = Instantiate(src.gameObject, readyCanvas.transform, false); go.name = "Ready"; go.SetActive(true);
+            foreach (var mb in go.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                var ns = mb.GetType().Namespace ?? "";
+                if (!(ns.StartsWith("UnityEngine") || ns.StartsWith("TMPro"))) Destroy(mb);
+            }
+            readyButton = go.GetComponent<Button>();
+            if (readyButton != null) { readyButton.onClick = new Button.ButtonClickedEvent(); readyButton.onClick.AddListener(ArrangeDone); }
+        }
+        if (readyButton == null)
+        {
+            var img = new GameObject("ReadyPlain", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Image>(); img.transform.SetParent(readyCanvas.transform, false);
+            img.rectTransform.sizeDelta = new Vector2(360f, 150f); img.color = new Color(0.55f, 0.78f, 0.45f);
+            Txt("Words", img.rectTransform, "Ready", 64f, Color.white, Vector2.zero, new Vector2(340f, 140f));
+            readyButton = img.GetComponent<Button>(); readyButton.onClick.AddListener(ArrangeDone);
+        }
+    }
+
+    /// On the rug: as GamePhaseManager.KitchenShown, its own height and the phone's home-bar strip above the bottom edge.
+    private void PlaceReady()
+    {
+        if (readyButton == null || readyCanvas == null) return;
+        var rt = (RectTransform)readyButton.transform; var canvas = (RectTransform)readyCanvas.transform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        var safeBottom = Screen.height > 0 ? Screen.safeArea.yMin / Screen.height * canvas.rect.height : 0f;
+        rt.anchoredPosition = new Vector2(0f, -canvas.rect.height / 2f + safeBottom + rt.rect.height * Mathf.Abs(rt.localScale.y) / 2f + 60f);
+        GlowFx.Shine(readyButton.GetComponent<Image>());
+    }
+}

@@ -62,12 +62,16 @@ public static class RecipeCard
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)
     {
         var panel = Img("Panel", ui, Resources.Load<Sprite>("Map/day_paper"), Color.white); panel.rectTransform.sizeDelta = new Vector2(780f, 860f);
-        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, food.StartsWith(Chapter3Shape) && food != Chapter3Shape + Chapter3Proto.CocoaCard ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
-        var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, 80f), new Vector2(520f, 520f));
+        // a chapter 3 cookie has no name under it, its title says it (owner, 23 December 2026: "for all the cookies in chapter 3,
+        // don't put name, because we already say new cookie on these cards"); its picture a little bigger in the room
+        var cookie = food.StartsWith(Chapter3Shape) && food != Chapter3Shape + Chapter3Proto.CocoaCard;
+        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, cookie ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
+        var picY = cookie ? 40f : 80f; var picSize = cookie ? 380f : 310f;
+        var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, picY), new Vector2(picSize * 1.68f, picSize * 1.68f));
         // the food's picture alone: no sticker paper, no price (owner, 20 December 2026: "let's not show the sticker ... just
         // show the icon of the item, and we don't need to show the price anymore"); cut by Docs/tools/food_icons.py
-        var pic = Img("Food", panel.rectTransform, Icon(food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, 80f), new Vector2(310f, 310f));
-        var name = Txt("Name", panel.rectTransform, Title(), 60f, Ink, NameOf(food)); Place(name.rectTransform, new Vector2(0f, -128f), new Vector2(700f, 90f)); name.alpha = 0f;
+        var pic = Img("Food", panel.rectTransform, Icon(food), Color.white); pic.preserveAspect = true; Place(pic.rectTransform, new Vector2(0f, picY), new Vector2(picSize, picSize));
+        var name = Txt("Name", panel.rectTransform, Title(), 60f, Ink, cookie ? "" : NameOf(food)); Place(name.rectTransform, new Vector2(0f, -128f), new Vector2(700f, 90f)); name.alpha = 0f;
         // no line under the name, and the button a little higher (owner, 20 December 2026: "remove now on your menu text
         // from new recipe card, move the let's go button above a little bit")
         var go = Img("LetsGo", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_letsgo"), Color.white); go.preserveAspect = true; Place(go.rectTransform, new Vector2(0f, -262f), new Vector2(340f, 122f));

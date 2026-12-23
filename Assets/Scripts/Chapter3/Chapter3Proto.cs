@@ -54,19 +54,26 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// 4 blue, 5 pink, 6 yellow) and j for the jar. A cream that is not next in some open design does not go on. Every
     /// stage is one picture, Resources/Chapter3/cookies/<shape>_<steps so far> (<shape>_bare before any), cut by
     /// Store/cchapter_2026-12-21_tree/cut_stages.py; designs that start alike share their first pictures.
-    private class Design { public int shape, day; public string steps, name; }
+    /// after: which creams must go on after which ("30": the 3 lies over the 0, so it comes after it); creams not named
+    /// may go on in either order and still make this design (owner, 23 December 2026: "the order of creams not always have
+    /// to be strict ... for the ginger bread, the cream for the clothes and the cream for the white cream, we can put either
+    /// on first"), judged by which creams lie over others in the pictures; the sprinkles always last.
+    private class Design { public int shape, day; public string steps, name, after = ""; }
     private static readonly Design[] Designs =
     {
-        new Design { shape = 0, steps = "03j",  day = 1, name = "White Christmas tree" },   // green frills since 22 December 2026 (owner: the yellow hid on the order icon)
-        new Design { shape = 1, steps = "50j",  day = 1, name = "Pink snowflake mitten" },   // the snowflakes from the jar since 23 December 2026 (owner: "the surface should be smooth and flat ... those little snows is decoration, not white cream")
+        // day 1 opens with the green tree and the striped mitten (owner, 23 December 2026: "For the default cookies in chapter
+        // 3, use the green chrismas tree, the colorful mitten. Then we unclock the others along the chapter"); the white tree
+        // and the pink mitten, day 1 until then, took their days
+        new Design { shape = 0, steps = "03j",  day = 3, name = "White Christmas tree", after = "30" },   // green frills since 22 December 2026 (owner: the yellow hid on the order icon)
+        new Design { shape = 1, steps = "50j",  day = 6, name = "Pink snowflake mitten" },   // the snowflakes from the jar since 23 December 2026 (owner: "the surface should be smooth and flat ... those little snows is decoration, not white cream")
         new Design { shape = 2, steps = "02j",  day = 2, name = "Gingerbread in a red dress" },
-        new Design { shape = 0, steps = "36j",  day = 3, name = "Green tree with lights" },
+        new Design { shape = 0, steps = "32j",  day = 1, name = "Green tree with ornaments", after = "23" },   // piped green, red balls, the jar's pearls and star since 23 December 2026 (owner picked Gemini's tree 3; was "36j", flat green with yellow lights)
         new Design { shape = 2, steps = "03j",  day = 4, name = "Gingerbread in overalls" },
-        new Design { shape = 3, steps = "156",  day = 5, name = "Cabin with pink hearts" },
-        new Design { shape = 1, steps = "645",  day = 6, name = "Striped mitten" },
-        new Design { shape = 2, steps = "102j", day = 7, name = "Chocolate gingerbread" },
-        new Design { shape = 3, steps = "106j", day = 8, name = "Snowy cabin" },
-        new Design { shape = 3, steps = "16j",  day = 9, name = "Cabin with heart windows" },
+        new Design { shape = 3, steps = "156",  day = 5, name = "Cabin with pink hearts", after = "51 61" },
+        new Design { shape = 1, steps = "645",  day = 1, name = "Striped mitten", after = "54" },
+        new Design { shape = 2, steps = "102j", day = 7, name = "Chocolate gingerbread", after = "01 21" },
+        new Design { shape = 3, steps = "106j", day = 8, name = "Snowy cabin", after = "01 61" },
+        new Design { shape = 3, steps = "16j",  day = 9, name = "Cabin with heart windows", after = "61" },
     };
     private int openDay = 1;   // the chapter day whose designs are open (all from day 9 on)
     /// Milk is the only drink at first; hot cocoa comes on its day as a new recipe (owner, 21 December 2026: "for chapter
@@ -82,10 +89,70 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private bool CreamOn(int b) { var ch = (char)('0' + b); for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].steps.IndexOf(ch) >= 0) return true; return false; }
     private static char StepOf(int t) => t < Creams ? (char)('0' + t) : 'j';
     /// The open design this cookie is, finished (-1: not finished)
-    private int Finished(Cookie c) { for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Designs[d].steps == c.steps) return d; return -1; }
-    private bool CanAdd(Cookie c, int t) { var next = c.steps + StepOf(t); for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Designs[d].steps.StartsWith(next)) return true; return false; }
+    private int Finished(Cookie c) { for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Designs[d].steps.Length == c.steps.Length && Fits(Designs[d], c.steps)) return d; return -1; }
+    /// Any cream (and the sprinkles) on any cookie, once each, in any order (owner, 23 December 2026: "I don't think we
+    /// should limit what kind of cookie player is making ... Let's allow that because we have a trash can"); only the
+    /// first-day tutorial keeps to its example's next step.
+    private bool CanAdd(Cookie c, int t)
+    {
+        var step = StepOf(t); if (c.steps.IndexOf(step) >= 0 || c.steps.Length >= 6) return false;
+        if (!tutHold) return true;
+        var next = c.steps + step; for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Designs[d].steps.StartsWith(next)) return true; return false;
+    }
+    /// These steps, in this order, are (part of) the design: each is one of its steps, no step lies under one put on
+    /// before it (after), and the sprinkles come last.
+    private static bool Fits(Design d, string steps)
+    {
+        for (var i = 0; i < steps.Length; i++)
+        {
+            if (d.steps.IndexOf(steps[i]) < 0) return false;
+            if (steps[i] == 'j' && i != steps.Length - 1) return false;
+        }
+        foreach (var pair in d.after.Split(' '))
+            if (pair.Length == 2) { int a = steps.IndexOf(pair[0]), b = steps.IndexOf(pair[1]); if (a >= 0 && (b < 0 || b > a)) return false; }
+        return true;
+    }
+    /// The painted stage these steps look like: the design's own order for the same steps (any design of the shape), or
+    /// null when no design has them in an order that looks the same.
+    private static string Canon(int shape, string steps)
+    {
+        if (string.IsNullOrEmpty(steps)) return "";
+        foreach (var d in Designs)
+        {
+            if (d.shape != shape || !Fits(d, steps)) continue;
+            var sb = new System.Text.StringBuilder(); foreach (var ch in d.steps) if (steps.IndexOf(ch) >= 0) sb.Append(ch);
+            return sb.ToString();
+        }
+        return null;
+    }
     private static string StageName(int shape, string steps) => Shapes[shape] + "_" + (string.IsNullOrEmpty(steps) ? "bare" : steps);
-    private static Sprite Stage(int shape, string steps) => PC(StageName(shape, steps));
+    private static Sprite Stage(int shape, string steps)
+    {
+        var canon = Canon(shape, steps);
+        if (canon != null) { var s = PC(StageName(shape, canon)); if (s != null) return s; }
+        return Mixed(shape, steps);
+    }
+    /// A cookie no painted stage shows (creams in an order or a mix of no design): the nearest painted stage with each
+    /// further cream's own layer (Resources/Chapter3/cookies/layers, Store/cchapter_2026-12-23_land/cream_layers.py) laid
+    /// over it in the order they went on, put together once on the GPU (the pictures are compressed on the phone).
+    private static Sprite Mixed(int shape, string steps)
+    {
+        var key = "mix/" + shape + "/" + steps; if (cache.TryGetValue(key, out var done) && done != null) return done;
+        Texture2D under = null; var k = steps.Length - 1;
+        for (; k >= 0; k--) { var cp = Canon(shape, steps.Substring(0, k)); if (cp == null) continue; under = Resources.Load<Texture2D>("Chapter3/cookies/" + StageName(shape, cp)); if (under != null) break; }
+        if (under == null) return PC(StageName(shape, ""));
+        var rt = RenderTexture.GetTemporary(under.width, under.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        Graphics.Blit(under, rt);
+        if (blend == null) { var sh = Shader.Find("Sprites/Default"); if (sh != null) blend = new Material(sh); }
+        if (blend != null)
+            for (var i = k; i < steps.Length; i++) { var lay = Resources.Load<Texture2D>("Chapter3/cookies/layers/" + Shapes[shape] + "_" + steps[i]); if (lay != null) Graphics.Blit(lay, rt, blend); }
+        var old = RenderTexture.active; RenderTexture.active = rt;
+        var tex = new Texture2D(under.width, under.height, TextureFormat.RGBA32, false); tex.ReadPixels(new Rect(0, 0, under.width, under.height), 0, 0); tex.Apply();
+        RenderTexture.active = old; RenderTexture.ReleaseTemporary(rt);
+        var sp = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f);
+        cache[key] = sp; return sp;
+    }
+    private static Material blend;
     /// A design's name by its finished picture's name ("tree_06j"), for the "New cookie!" card
     public static string DesignName(string picture) { if (picture == CocoaCard) return "Hot cocoa"; foreach (var d in Designs) if (StageName(d.shape, d.steps) == picture) return d.name; return picture; }
     /// The seven creams, in the rack's order (owner, 21 December 2026: "white cream, chocolate cream, red, green ... Let's
@@ -98,7 +165,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
     /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
     public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7 };
-    private const float RackX = -385f, RackPitch = 98f, TrayW = 250f;
+    private const float RackX = -396f, RackPitch = 132f, TrayW = 250f;   // the seven creams across the whole cabinet since 23 December 2026 (the trash can went on the table)
+    private const float BagW = 101f, BagH = 233f, BagUp = 130f;            // 1.15 times the bags of 22 December, standing a little higher (owner: "make them bigger in general, move them up a little")
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = Creams, ToolTrash = Creams + 1;
 
@@ -121,7 +189,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // the line outside the window (owner, 23 December 2026: "show the line of customer ... the real line ... give them
     // some space between each customer. We don't have to show all of them ... but the line keeps moving forward")
     private RectTransform lineMask; private readonly List<string> lineWho = new List<string>(); private readonly List<Image> lineImg = new List<Image>();
-    private Image roomNightImg, barsNight; private float lineH, linePitch, lineFrontX, lineFootY, lineW; private bool lineGone;
+    private Image roomNightImg, barsNight; private float lineW; private bool lineGone;
     private bool milkHeld; private Image milkImg, milk2Img, cocoaImg; private readonly Image[] mugImg = new Image[2]; private readonly bool[] mugFull = new bool[2], mugStir = new bool[2]; private TextMeshProUGUI milkTxt, cocoaTxt; private readonly float[] oven = new float[2]; private readonly Image[] ovenImg = new Image[2]; private readonly TextMeshProUGUI[] ovenTxt = new TextMeshProUGUI[2];
     private Guest standing; private readonly Guest[] seats = new Guest[2];
     private float spawnTimer, money, clock; private bool running; private TextMeshProUGUI moneyTxt, guestsTxt, kitchenNote;
@@ -163,7 +231,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         go.AddComponent<Chapter3Proto>();
     }
     public void Close() { Instance = null; Destroy(gameObject); }
-    private void OnDestroy() { TutorialEnd(); if (Instance == this) { Instance = null; DayOn = false; } }
+    private void OnDestroy() { TutorialEnd(); ArrangeEnd(); if (Instance == this) { Instance = null; DayOn = false; } }
 
     // ---- as a day of the game (owner, 21 December 2026: "the current game play overall looks good, i want you to start
     // building this for real, so chapter 3 should have everything our regular chapter has, pause button, setting button,
@@ -217,7 +285,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         yield return null;                                                               // the canvas has its size from the second frame
         var day = DayInChapter; GuestsPerDay = DayGuests[day - 1];
-        openDay = day; BeginDay(DayShapes[day - 1], DayCreams[day - 1]);
+        openDay = day; arrangeNext = day >= 2; BeginDay(DayShapes[day - 1], DayCreams[day - 1]);   // from day 2 the kitchen is arranged first (Chapter3Kitchen.cs)
         // a shape that opens today has its card, the first time the day is played (below, in its own routine: BeginDay
         // stops every routine of this screen, so nothing may wait in this one after it)
         var sm = SessionManager.Instance;
@@ -245,7 +313,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             openDay = day - 1; var before = new bool[Creams]; for (var b = 0; b < Creams; b++) before[b] = CreamOn(b); openDay = day;
             for (var b = 0; b < Creams; b++) if (CreamOn(b) && !before[b] && toolRt[b] != null) GlowFx.Shine(toolRt[b].GetComponent<Image>());
         }
-        if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else DayBoard.Show(false);   // "We're open!", as on every day
+        if (arrangeNext) StartCoroutine(ArrangeFirst(newOnes)); else if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else DayBoard.Show(false);   // "We're open!", as on every day
         if (TutorialDue(day)) { tutHold = true; StartCoroutine(Tutorial()); }   // chapter 3 day 1, the first time (Chapter3Tutorial)
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
@@ -322,6 +390,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             // above the head; a drink in hand or a full mug serves the seated customer, a dirty table is cleaned
             var zone = Img("SeatTap" + s, cafe, null, new Vector2(side * SmallTableX, (topY - SmallTableH * 0.6f + SeatPos[s].y + 250f) * 0.5f), new Vector2(SmallTableW + 60f, SeatPos[s].y + 250f - (topY - SmallTableH * 0.6f)));
             zone.color = new Color(1f, 1f, 1f, 0f); var zs = s; Tap(zone, () => TapSeat(zs));
+            if (s >= Tables) { st.gameObject.SetActive(false); zone.gameObject.SetActive(false); }   // not bought yet: no second table
         }
         standLayer = Layer("StandGuest", cafe);
         tableLayer = Layer("Table", cafe);
@@ -358,8 +427,11 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // and a trash can ... Make it a cute, cute container"); the milk and the cocoa stand on the table's front, the
         // milk and the jar at the left of the board, the cocoa at its right ("Move the milk and cocoa on the table").
         // the creams stand on the cabinet's shelf itself (22 December 2026 evening: the cabinet has its own shelf, no rack)
-        for (var b = 0; b < Creams; b++) MakeTool(b, P(CreamOn(b) ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + 100f), new Vector2(88f, 203f));
-        var bin = P("trashbin"); MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(370f, shelfBase + 84f), bin != null ? new Vector2(172f, 172f) : new Vector2(120f, 150f));
+        for (var b = 0; b < Creams; b++) MakeTool(b, P(CreamOn(b) ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + BagUp), new Vector2(BagW, BagH));
+        // the trash can on the table, right of the board (owner, 23 December 2026: "we will put the trash can on table";
+        // shorter and chubbier), its picture's own shape
+        var bin = P("trashbin"); var binSize = bin != null ? new Vector2(140f * bin.rect.width / bin.rect.height, 140f) : new Vector2(120f, 150f);
+        MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(330f, yFront + 22f + binSize.y / 2f), binSize);
         MakeTool(ToolJar, P("jar"), new Vector2(-300f, yFront + 22f + 77f), new Vector2(100f, 154f));
         // the paper milk carton stands a little behind the glass bottle, the two overlapping (owner, 21 December 2026: "put
         // the paper packaging milk on the serve table as well ... a little behind the glass bottle"); the bottle serves,
@@ -373,6 +445,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // Store/cchapter_2026-12-23_land/milk_bottle.py); a tap on either picks the milk up
         milk2Img = null; milkHeld = false;
         cartonImg = Img("Carton", tableLayer, P("table_carton") ?? P("bigmilk"), new Vector2(-468f, yFront + 22f + 118f), new Vector2(128f, 236f)); Tap(cartonImg, () => TapDrink(1));
+        // the shop's second milk bottle stands beside the first, a little behind (23 December 2026: it was bought but never
+        // shown); it empties first (DrawDrinks), and the jar moves right to make room
+        if (CookieShop.Owned(CookieShop.Milk))
+        {
+            milk2Img = Img("Milk2", tableLayer, P("milk_4"), new Vector2(-318f, yFront + 22f + 104f), new Vector2(106f, 172f)); Tap(milk2Img, () => TapDrink(1));
+            if (toolRt[ToolJar] != null) { toolRt[ToolJar].anchoredPosition += new Vector2(72f, 0f); toolHome[ToolJar] = toolRt[ToolJar].anchoredPosition; }
+        }
         milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(-392f, yFront + 22f + 96f), new Vector2(118f, 191f)); Tap(milkImg, () => TapDrink(1));
         // hot cocoa (owner, 21 December 2026): a jar of cocoa powder with a red mug beside it; a tap on the jar stirs a
         // cocoa in the empty mug, a tap on the full mug serves it, and an empty mug stands there again at once. The
@@ -386,6 +465,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         }
         milkTxt = Txt("Left", milkImg.rectTransform, "", 44f, Color.white, new Vector2(44f, -80f), new Vector2(80f, 56f)); Outline(milkTxt);
         cocoaTxt = Txt("Left", cocoaImg.rectTransform, "", 44f, Color.white, new Vector2(40f, -58f), new Vector2(80f, 56f)); Outline(cocoaTxt);
+        // no numbers: the bottle's and the jar's pictures show what is left (owner, 23 December 2026: "remove the number in milk")
+        milkTxt.gameObject.SetActive(false); cocoaTxt.gameObject.SetActive(false);
         DrawDrinks();
         bubbleLayer = Layer("Bubbles", cafe);
         if (Real)
@@ -397,7 +478,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         fxLayer = Layer("Working", cafe);   // the icing bag or the jar at work over a cookie
 
         // top line: money, customers, quit (the test screen only; in the game the hen, the pause and the settings buttons)
-        if (Real) { PullHandle.PlaceTableHandle(hh * (0.5f - 0.35f)); Deliver(); Hud(); FillLine(); running = true; return; }   // the kitchen handle on the wall beside the window, off the left eating table (22 Dec 2026)
+        if (Real) { PullHandle.PlaceTableHandle(hh * (0.5f - 0.35f)); Deliver(); Hud(); FillLine(); running = !arrangeNext; return; }   // the kitchen handle on the wall beside the window, off the left eating table (22 Dec 2026)
         moneyTxt = Txt("Money", cafe, "$ 0", 60f, Color.white, Vector2.zero, new Vector2(320f, 80f)); Outline(moneyTxt); Corner(moneyTxt.rectTransform, new Vector2(0f, 1f), new Vector2(200f, -150f)); moneyTxt.alignment = TextAlignmentOptions.Left;
         guestsTxt = Txt("Guests", cafe, "", 50f, Color.white, Vector2.zero, new Vector2(400f, 80f)); Outline(guestsTxt); Corner(guestsTxt.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f));
         var quit = Img("Quit", cafe, Resources.Load<Sprite>("UI/cross"), Vector2.zero, new Vector2(96f, 96f)); Tap(quit, StartCard); Corner(quit.rectTransform, new Vector2(1f, 1f), new Vector2(-100f, -150f));
@@ -526,7 +607,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             c.view = CookieView(plateRt, c, false, 116f, PlateSlot[p]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapPlate(at), true);
             StartCoroutine(Pop(c.view)); Sfx("IceCream/serve_clink"); return;
         }
-        // the next step of an open design, or nothing (a cream that does not belong to the design does not go on)
+        // any cream or the sprinkles, once each, in any order (23 December 2026: a wrong cookie goes in the trash can)
         if (tool < 0 || tool == ToolTrash || !CanAdd(c, tool)) { Nope(c.view); return; }
         var step = tool == ToolJar ? 2 : c.steps.Length == 0 ? 0 : 1;
         c.prev = c.steps; c.steps += StepOf(tool);
@@ -691,11 +772,25 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             }
         }
     }
-    /// The line's measures from the pane's live rect: a figure 135 room pixels tall, 118 apart, the front one at the right.
+    /// The line's measures from the pane's live rect (room pixels to the line's own units).
     private void LineSizes()
     {
-        Canvas.ForceUpdateCanvases(); var r = lineMask.rect; var ph = PaneBottom - PaneTop; var pw = GlassR - GlassL; lineW = r.width;
-        lineH = r.height * 135f / ph; linePitch = r.width * 118f / pw; lineFrontX = r.width * 0.5f - linePitch * 0.45f; lineFootY = -r.height * 0.5f - lineH * 0.42f;
+        Canvas.ForceUpdateCanvases(); var r = lineMask.rect; lineW = r.width;
+        lineSx = r.width / (GlassR - GlassL); lineSy = r.height / (PaneBottom - PaneTop);
+    }
+    private float lineSx = 1f, lineSy = 1f;
+    /// Whole figures on the snow, the line slanting up and away from the door at the right, the nearer ones bigger (owner,
+    /// 23 December 2026: "I wanted to show their full body and let the line to be a little tilted ... getting closer towards
+    /// the door, so it looks like they are forming a line outside of the cabin. The closer customer looks slightly bigger"):
+    /// the front one's feet just above the window bar (room 585, 505; 78 room pixels tall), the last one shown up the
+    /// slope on the left (190, 468; 46 tall).
+    private const float LineFrontX = 585f, LineBackX = 190f, LineFrontFoot = 505f, LineBackFoot = 468f, LineFrontH = 78f, LineBackH = 46f;   // the tallest whole figure the lower pane holds (87 room pixels; the mask cuts at the pane top)
+    private Vector2 LineRoom(float x, float y) => new Vector2((x - (GlassL + GlassR) * 0.5f) * lineSx, ((PaneTop + PaneBottom) * 0.5f - y) * lineSy);
+    private float LineT(int k) => k / (float)(LineShown - 1);
+    private Vector2 LineSize(Image img, int k)
+    {
+        var h = Mathf.Min(Mathf.LerpUnclamped(LineFrontH, LineBackH, LineT(k)), 84f) * lineSy; var f = img != null ? img.sprite : null;
+        return new Vector2(f != null ? h * f.rect.width / f.rect.height : h * 0.45f, h);
     }
     /// The day's line: about as many customers as a day can bring (the three-star count and a few more in a no-waiting
     /// day), each a little apart; the first one walks in next (Spawn).
@@ -709,12 +804,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         for (var k = 0; k < Mathf.Min(LineShown, lineWho.Count); k++) lineImg.Add(LineFigure(lineWho[k], k));
     }
     private const int LineShown = 5;
-    private Vector2 LinePlace(int k) => new Vector2(lineFrontX - k * linePitch, lineFootY);
+    private Vector2 LinePlace(int k) => LineRoom(Mathf.LerpUnclamped(LineFrontX, LineBackX, LineT(k)), Mathf.LerpUnclamped(LineFrontFoot, LineBackFoot, LineT(k)));
     private Image LineFigure(string who, int k)
     {
-        var img = Img("InLine", lineMask, Face(who, false), LinePlace(k), new Vector2(lineH * 0.7f, lineH)); img.raycastTarget = false;
-        var f = img.sprite; if (f != null) img.rectTransform.sizeDelta = new Vector2(lineH * f.rect.width / f.rect.height, lineH);
-        img.rectTransform.pivot = new Vector2(0.5f, 0f); img.rectTransform.anchoredPosition = LinePlace(k);
+        var img = Img("InLine", lineMask, Face(who, false), LinePlace(k), Vector2.one); img.raycastTarget = false; img.preserveAspect = true;
+        img.rectTransform.pivot = new Vector2(0.5f, 0f); img.rectTransform.sizeDelta = LineSize(img, k); img.rectTransform.anchoredPosition = LinePlace(k);
+        img.rectTransform.SetAsFirstSibling();   // the further back, the further behind
         return img;
     }
     /// The first in line goes in (to the door at the right); everyone steps forward; one more comes into view at the back.
@@ -722,23 +817,24 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         if (lineWho.Count == 0) return null;
         var who = lineWho[0]; lineWho.RemoveAt(0);
-        if (lineImg.Count > 0) { var front = lineImg[0]; lineImg.RemoveAt(0); if (front != null) StartCoroutine(LineWalk(front.rectTransform, LinePlace(-2), true)); }
+        if (lineImg.Count > 0) { var front = lineImg[0]; lineImg.RemoveAt(0); if (front != null) StartCoroutine(LineWalk(front.rectTransform, LinePlace(-2), LineSize(front, -2), true)); }
         if (lineWho.Count > lineImg.Count) { var back = LineFigure(lineWho[lineImg.Count], LineShown); lineImg.Add(back); }
-        for (var k = 0; k < lineImg.Count; k++) if (lineImg[k] != null) StartCoroutine(LineWalk(lineImg[k].rectTransform, LinePlace(k), false));
+        for (var k = 0; k < lineImg.Count; k++) if (lineImg[k] != null) StartCoroutine(LineWalk(lineImg[k].rectTransform, LinePlace(k), LineSize(lineImg[k], k), false));
         return who;
     }
-    private IEnumerator LineWalk(RectTransform rt, Vector2 to, bool gone)
+    private IEnumerator LineWalk(RectTransform rt, Vector2 to, Vector2 toSize, bool gone)
     {
         yield return new WaitForSeconds(Random.Range(0f, 0.25f));
-        var from = rt != null ? rt.anchoredPosition : to; const float sec = 1.4f;
+        var from = rt != null ? rt.anchoredPosition : to; var fromSize = rt != null ? rt.sizeDelta : toSize; const float sec = 1.4f;
         for (var t = 0f; t < sec; t += Time.deltaTime)
         {
             if (rt == null) yield break;
-            var k = t / sec; rt.anchoredPosition = Vector2.Lerp(from, to, k * k * (3f - 2f * k)) + new Vector2(0f, 5f * Mathf.Abs(Mathf.Sin(t * 9f)));   // a little bob as they walk
+            var k = t / sec; var e = k * k * (3f - 2f * k); rt.sizeDelta = Vector2.Lerp(fromSize, toSize, e);   // a step nearer is a little bigger
+            rt.anchoredPosition = Vector2.Lerp(from, to, e) + new Vector2(0f, 2.5f * lineSy * Mathf.Abs(Mathf.Sin(t * 9f)));   // a little bob as they walk
             yield return null;
         }
         if (rt == null) yield break;
-        rt.anchoredPosition = to; if (gone) Destroy(rt.gameObject);
+        rt.anchoredPosition = to; rt.sizeDelta = toSize; if (gone) Destroy(rt.gameObject);
     }
     /// Each frame: the line darkens with the night, and leaves when the day's time is up.
     private void LineTick()
@@ -749,8 +845,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             LineSizes();
             for (var k = 0; k < lineImg.Count; k++)
             {
-                if (lineImg[k] == null) continue; var rt = lineImg[k].rectTransform; var f = lineImg[k].sprite;
-                rt.sizeDelta = new Vector2(f != null ? lineH * f.rect.width / f.rect.height : lineH * 0.7f, lineH); rt.anchoredPosition = LinePlace(k);
+                if (lineImg[k] == null) continue; var rt = lineImg[k].rectTransform;
+                rt.sizeDelta = LineSize(lineImg[k], k); rt.anchoredPosition = LinePlace(k);
             }
         }
         if (barsNight != null) foreach (Transform c in cafe) if (c.name == "BarNight") c.GetComponent<Image>().color = new Color(1f, 1f, 1f, na);
@@ -786,11 +882,14 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (g.order.Exists(i => i.kind == 1 && !i.served) && milkImg != null) StartCoroutine(Shake(milkImg.rectTransform));   // the carton first
     }
     public void TapBig(int kind) { if (!running) return; bigTaps++; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    private static int Level4(int left, int full) => left <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(left * 4f / Mathf.Max(1, full)), 1, 4);
     private void DrawDrinks()
     {
         var per = CookieShop.Serves;   // with two bottles the back one empties first
-        milkImg.sprite = P("milk_" + (milk <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(milk * 4f / Mathf.Max(1, CookieShop.MilkServes)), 1, 4))); milkImg.color = Color.white;   // the milk's level, a share of a full bottle
-        if (milk2Img != null) milk2Img.sprite = P("milk_" + Mathf.Clamp(milk - per, 0, 4)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString();
+        // each bottle's level, a share of a full bottle (23 December 2026: with the second bottle, the front one showed a share of both)
+        var front = milk2Img != null ? Mathf.Min(milk, per) : milk; var full = milk2Img != null ? per : CookieShop.MilkServes;
+        milkImg.sprite = P("milk_" + Level4(front, full)); milkImg.color = Color.white;
+        if (milk2Img != null) milk2Img.sprite = P("milk_" + Level4(milk - per, per)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString();
         cocoaImg.sprite = P("cocoajar_" + (cocoa <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(cocoa * 4f / Mathf.Max(1, CookieShop.Serves)), 1, 4)));   // the powder's level, a share of a full jar
         for (var m = 0; m < 2; m++) if (mugImg[m] != null) mugImg[m].sprite = P(mugFull[m] ? "mug_full" : mugStir[m] ? "mug_mix" : "mug_empty");
     }
@@ -830,6 +929,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var mrt = mugImg[m].rectTransform; var cup = Img("CocoaServed", tableLayer, P("mug_full"), mrt.anchoredPosition, mrt.sizeDelta); cup.raycastTarget = false;
         StartCoroutine(FlyAway(cup.rectTransform, g));
         DrawDrinks(); Serve(g, item);
+        if (Real && SessionManager.Instance != null) SessionManager.Instance.EarnJournal(SessionManager.JournalCocoa);   // the journal: the first hot cocoa served (23 December 2026)
     }
     private IEnumerator TestBake() { yield return new WaitForSeconds(3f); OvenBatch(); }   // test scripts in the game scene: a bake without opening the kitchen
     public void TapOven(int o) { if (Real) { if (running) StartCoroutine(TestBake()); return; } if (!running || oven[o] > 0f) return; oven[o] = BakeSeconds; ovenImg[o].sprite = P("oven" + o + "_on"); Sfx("UI/button_crunch_go"); }
@@ -960,7 +1060,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private readonly bool[] dirty = new bool[2], cleaning = new bool[2];
     private readonly List<Item>[] seatFood = { new List<Item>(), new List<Item>() };
     public const float SeatTip = 5f, SeatStay = 3f, CleanSeconds = 1.6f;
-    private int FreeSeat() { for (var i = 0; i < 2; i++) if (seats[i] == null && !dirty[i]) return i; return -1; }
+    private int FreeSeat() { for (var i = 0; i < Tables; i++) if (seats[i] == null && !dirty[i]) return i; return -1; }
+    /// One table in the cabin until the star shop's dining table is bought (owner, 23 December 2026: "by default chapter 3 has
+    /// only one set of table, and this after they purchase this one, the second table will appear"); the test screen has two.
+    private int Tables => !Real || (SessionManager.Instance != null && SessionManager.Instance.OwnsStarItem(SessionManager.StarTableName)) ? 2 : 1;
 
     private void ShowTable(int s, List<Item> items, bool empty)
     {
@@ -1334,7 +1437,7 @@ public static class CookieShop
         // owner, 23 December 2026: "let's make a shop item, a bigger decorating tray" (the day starts with a one-cookie board)
         new Def { name = Board, price = 150, shownName = "Big decorating tray", words = "Decorate two\ncookies at once", icon = "Cookies/C3ShopBoard" },
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
-        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Cookies bake\na third faster",      icon = "Cookies/C3ShopOven" },
+        new Def { name = Oven,  price = 120, shownName = "Warm oven",        words = "Ovens bake\na third faster",      icon = "Cookies/C3ShopOven" },
         new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },
         new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
@@ -1347,7 +1450,7 @@ public static class CookieShop
     public static Sprite Icon(Def d) { var t = Resources.Load<Texture2D>(d.icon); return t != null ? Sprite.Create(t, new Rect(0, 0, t.width, t.height), new Vector2(0.5f, 0.5f), 100f) : null; }
     public static bool Owned(string name) => SessionManager.Instance != null && SessionManager.Instance.IsDecorPurchased(name);
     /// The kitchen's bake time in a chapter 3 day (KitchenSpeed.Factor): a third shorter with the warm oven
-    public static float OvenFactor => Chapter3Proto.DayOn && Owned(Oven) ? 0.67f : 1f;
+    public static float OvenFactor => Owned(Oven) ? 0.67f : 1f;   // every chapter's ovens since 23 December 2026 (owner: "open for any chapter")
     public static int Batch => Owned(Sheet) ? 6 : Chapter3Proto.BatchSize;
     /// Cookies on the decorating board at once: one, two with the big decorating tray
     public static int BoardSlots => Owned(Board) ? 2 : 1;
@@ -1359,4 +1462,6 @@ public static class CookieShop
     /// The big decorating tray is sold once chapter 3's day 2 is done (owner, 23 December 2026: "somewhere around day three
     /// or day two to be unlocked"), so it is first used on day 3
     public static bool BoardOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= 2 || Owned(Board); } }
+    /// The cocoa jar and the extra mug: once hot cocoa has come (its day done), or bought already (23 December 2026)
+    public static bool CocoaShopOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= Chapter3Proto.CocoaDay || Owned(Mug) || Owned(Pot); } }
 }

@@ -62,7 +62,7 @@ public class ShopManager : MonoBehaviour
         EnsureStarPackCard();    // 15 stars for money (owner, 15 November 2026)
         EnsureStarYogaCard();    // the star shop's first card: the yoga lady (owner, 14 November 2026)
         EnsureStarCard(SessionManager.StarChefName, SessionManager.StarChefPrice, "Coming soon", Resources.Load<Sprite>("Cookies/Chef"), "Chef");   // locked for now (owner, 20 November 2026)
-        EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "Coming soon", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // locked for now (owner, 20 November 2026)
+        EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "A second table\nin the cabin", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // locked for now (owner, 20 November 2026)
         EnsureKitchenUpgradeCard();   // 15 stars: the kitchen cooks faster (owner, 19 November 2026)
         EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
@@ -230,6 +230,8 @@ public class ShopManager : MonoBehaviour
         }
         var chapterLock = ChapterLockReason(item);   // for another chapter (21 December 2026)
         if (chapterLock != null) { ShowPurchaseFailedFeedback("Only in " + chapterLock); return false; }
+        var dayLock = DayLockReason(item);   // not brought by the days yet (23 December 2026)
+        if (dayLock != null) { ShowPurchaseFailedFeedback(dayLock); return false; }
 
         if (TabOf(item) == ShopTab.Stars)
         {
@@ -604,7 +606,7 @@ public class ShopManager : MonoBehaviour
     /// A chapter 2 unlock (Cookies, Coconut) shown with a lock until that chapter is started (owner, 16 October); and since
     /// 21 December 2026 a card whose item does not work in the chapter being played (ChapterLockReason)
     public static bool IsLockedCard(ShopItemController card) =>
-        card != null && (SessionManager.IsLockedInShop(card.itemName?.Trim()) || SessionManager.IsLockedInShop(card.gameObject.name) || ChapterLockReason(card) != null);
+        card != null && (SessionManager.IsLockedInShop(card.itemName?.Trim()) || SessionManager.IsLockedInShop(card.gameObject.name) || ChapterLockReason(card) != null || DayLockReason(card) != null);
 
     private static void ShowCardLock(ShopItemController card, bool locked)
     {
@@ -623,7 +625,8 @@ public class ShopManager : MonoBehaviour
         }
         if (t != null) t.gameObject.SetActive(locked);
         // a card for another chapter says which, under its lock, which moves up a little to make room (21 December 2026)
-        var reason = locked ? ChapterLockReason(card) : null;
+        // no chapter words since 23 December 2026 (owner: "Don't show chapter three text on the lock shop item"); the day words stay
+        var reason = locked ? DayLockReason(card) : null;
         var h = ((RectTransform)icon).rect.height;
         var words = icon.Find("LockWords");
         if (words == null && reason != null)
@@ -656,9 +659,7 @@ public class ShopManager : MonoBehaviour
     private static bool IsHeldBackCard(ShopItemController card) =>
         card != null && ((card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
-                         || (card.itemName == "Candies" && !CandyGift.ShopOpen)        // candies are sold once day 3 is done (24 November 2026)
                          || (CookieShop.Is(card.itemName) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
-                         || (card.itemName == CookieShop.Board && !CookieShop.BoardOpen)   // the big decorating tray once chapter 3's day 2 is done
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     /// The chapters a card's item works in (owner, 21 December 2026: "double check the shop items before we release. Make
@@ -672,12 +673,27 @@ public class ShopManager : MonoBehaviour
     {
         if (c == null) return null;
         var name = c.itemName?.Trim(); var upgrade = c.upgradeFoodType?.Trim();
+        if (name == CookieShop.Oven) return null;                                      // the warm oven: every chapter's ovens (owner, 23 December 2026)
         if (CookieShop.Is(name)) return Ch3Only;                                       // the cookie cafe's own upgrades
         var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
         if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
         if (c.itemType == ItemType.Upgrade && upgrade == "CoffeeMachine") return Ch1Only;   // the coffee machine stands with the coffee (LevelManager)
         if (c.itemType == ItemType.Character) return Ch1And2;                           // who comes to the truck (CustomerManager)
         if (name == "Candies" || name == "PotFlowers" || name == "PotGreen" || name == YogaHire.ItemName || name == NightLight.ItemName) return Ch1And2;
+        return null;
+    }
+
+    /// "After day 4": a card whose item the days have not brought yet, shown locked until then (owner, 23 December 2026:
+    /// "When an item is not unlocked yet, for example the cocoa, we should lock the item in the shop ... for the ones that's
+    /// not applicable yet show a lock on them"); its NEW comes when the lock goes (ShopFlourish: a locked card is never
+    /// marked seen). Were hidden until then: the candies (after chapter 1's day 3) and the big decorating tray (after
+    /// chapter 3's day 2). The cocoa jar and the extra mug wait for hot cocoa (chapter 3's day 4).
+    public static string DayLockReason(ShopItemController c)
+    {
+        var name = c != null ? c.itemName?.Trim() : null; if (name == null) return null;
+        if (name == "Candies" && !CandyGift.ShopOpen) return "After day " + (CandyGift.Day + 1);
+        if (name == CookieShop.Board && !CookieShop.BoardOpen) return "After day 2";
+        if ((name == CookieShop.Mug || name == CookieShop.Pot) && !CookieShop.CocoaShopOpen) return "After day " + Chapter3Proto.CocoaDay;
         return null;
     }
 
@@ -739,8 +755,8 @@ public class ShopManager : MonoBehaviour
         {
             var ra = a.itemName == RemoveAdsCardName; var rb = b.itemName == RemoveAdsCardName;
             if (ra != rb) return ra ? 1 : -1;                                   // Remove Ads at the very end
-            var la = ChapterLockReason(a) != null; var lb = ChapterLockReason(b) != null;
-            if (la != lb) return la ? 1 : -1;                                   // the cards for another chapter after this chapter's own (21 December 2026)
+            var la = ChapterLockReason(a) != null || DayLockReason(a) != null; var lb = ChapterLockReason(b) != null || DayLockReason(b) != null;
+            if (la != lb) return la ? 1 : -1;                                   // locked cards (another chapter, a later day) after the open ones (21, 23 December 2026)
             return a.price != b.price ? a.price.CompareTo(b.price) : string.CompareOrdinal(a.itemName, b.itemName);
         });
         var bounds = new List<Rect>(); var priceX = new List<float>();
@@ -1017,6 +1033,7 @@ public class ShopManager : MonoBehaviour
         if (IsLockedCard(item))   // a locked card opens nothing (20 November 2026); one for another chapter says which (21 December 2026)
         {
             var why = ChapterLockReason(item); if (why != null && !IsPurchasePopupOpen) ShowScoreLabelMessage("Only in " + why, playerScoreOriginalColor);
+            var when = why == null ? DayLockReason(item) : null; if (when != null && !IsPurchasePopupOpen) ShowScoreLabelMessage(when, playerScoreOriginalColor);
             return;
         }
         if (item == null || purchaseConfirmationPopup == null) return;

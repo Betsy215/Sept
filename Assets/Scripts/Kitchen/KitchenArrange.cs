@@ -56,6 +56,10 @@ public static class KitchenArrange
         // the mixer set on its stand (20 November 2026), made by this file when choux or cake is on the menu; it takes the whisk's place then.
         // Its box is its foot. On the table at a free place (FirstCheck); this foot, the opening under the counter's right place, is the fallback
         new Def { name = "mixer", foot = new Vector2(0.40f, 0.2906f), box = new Vector4(0.02f, 0.72f, 0.98f, 0.99f), fit = new Vector4(0.02f, 0.02f, 0.98f, 0.99f), size = new Vector2(123f * 1.22f, 173f * 1.22f) },   // 1.22 (was 1.12): "make the mixer set slightly larger" (owner, 23 November 2026)   // x1.12: "make the mixing set slightly larger" (owner, 21 November 2026, night)   // 21 November 2026 evening: the hand mixer (owner's body, the kitchen's whisk) resting in its empty bowl, running in the cream, the bowl with the basket's kind of shadow (353 x 499, compose_lean.py); bowl rim 106 units as before
+        // chapter 3's two pieces (Chapter3Kitchen makes them; owner, 23 December 2026: "We should still allow arrangements in
+        // the kitchen, even though for chapter 3 it means just the milk bottle and cocoa"): their pictures fill their boxes
+        new Def { name = "c3milk",  foot = new Vector2(0.49f, 0.455f),  box = new Vector4(0.06f, 0.03f, 0.94f, 1f),     fit = new Vector4(0.06f, 0.03f, 0.94f, 1f) },
+        new Def { name = "c3cocoa", foot = new Vector2(0.735f, 0.455f), box = new Vector4(0.05f, 0.05f, 0.95f, 0.98f),  fit = new Vector4(0.05f, 0.05f, 0.95f, 0.98f) },
         new Def { name = "juice",    foot = new Vector2(0.1662f, 0.1469f),box = new Vector4(0.15f, 0.30f, 0.85f, 0.98f),   fit = new Vector4(0.13f, 0.07f, 0.87f, 0.98f) },
     };
     /// Each piece's own place as written above, before FirstCheck seats a piece elsewhere and writes that into def.foot
@@ -110,6 +114,7 @@ public static class KitchenArrange
 
     public static bool Arranging()
     {
+        if (Chapter3Proto.KitchenArranging) return true;   // chapter 3: the kitchen arranged before the day (Chapter3Proto.ArrangeFirst)
         if (TutorialDirector.Guiding) return false;
         var phases = Object.FindObjectOfType<GamePhaseManager>();
         return phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT && !phases.SkipsArrangement;
@@ -196,7 +201,7 @@ public static class KitchenArrange
         KitchenFlow.Attach(area, Arranging());   // the plates' pictures, the mixer and the board (20 November 2026)
         if (Arranging())
         {
-            foreach (var p in pieces) KitchenGrab.Attach(p.rt, p.def.name);
+            foreach (var p in pieces) if (!Chapter3Proto.DayOn || p.def.name.StartsWith("c3")) KitchenGrab.Attach(p.rt, p.def.name);   // chapter 3 moves only its own two pieces
             TagNew(bg);
         }
     }

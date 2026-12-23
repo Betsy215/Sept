@@ -66,8 +66,8 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
         KitchenDecor.Apply();            // the bare kitchen and the decorations bought for it (29 November 2026)
         KitchenBlender.Apply();          // the blender as its own object, every chapter (17 October)
         KitchenWaffleMachine.Apply();    // chapter 2: the waffle machine that refills the cone holder (22 October)
+        Chapter3Kitchen.Apply();         // a chapter 3 day: the big milk bottle and the cocoa pot (21 December 2026); before the arrange, which moves them
         KitchenArrange.Apply();          // the movable pieces at their places (16 November 2026); after the blender exists
-        Chapter3Kitchen.Apply();         // a chapter 3 day: the big milk bottle and the cocoa pot (21 December 2026)
         KitchenGlow.Apply();             // the default glow on what can be tapped (18 November 2026)
 
         cooldownKey = "Oven:" + (transform.parent != null ? transform.parent.name + "/" : "") + gameObject.name;
@@ -112,6 +112,7 @@ public abstract class OvenKitchenBase : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData eventData)
     {
         if (Time.timeScale == 0f) return; // paused: UI taps still arrive, gameplay must not
+        if (Chapter3Proto.KitchenArranging) return;   // chapter 3's kitchen being arranged: the day has not started
         // Accept taps on the oven or any of its decorations (the note covers the middle of each oven window;
         // rejecting it made centre taps do nothing).
         var hit = eventData.pointerCurrentRaycast.gameObject;

@@ -57,35 +57,31 @@ public partial class Chapter3Proto
         }
         TutorialUi();
 
-        // ---- 1-5: bake a batch in the kitchen, and the big milk while it bakes ----
-        var bakesAtStart = bakes; var milkTaught = false; var tapsAtStart = bigTaps;
-        while (bakes == bakesAtStart)
-        {
-            var ksm = KitchenSceneManager.Instance; var open = ksm != null && ksm.IsKitchenOpen;
-            var oven = open ? KitchenOven(out var baking) : null;
-            if (!open) Guide("Swipe to the kitchen to bake!", FindRect("KitchenButton"));
-            else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake", oven);
-            else if (!milkTaught && bigTaps == tapsAtStart && KitchenMilk() != null) Guide("Tap the big milk to fill up", KitchenMilk());
-            else { milkTaught = true; Guide("Cookies are baking...", null); }
-            if (bigTaps != tapsAtStart) milkTaught = true;
-            yield return null;
-        }
-        Guide("Ding! Cookies are ready", null); yield return new WaitForSeconds(1.2f);
-        while (KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen)
-        {
-            var close = FindObjectOfType<CloseKitchenButton>();
-            Guide("Swipe back to the counter", close != null ? close.GetComponent<RectTransform>() : null);
-            yield return null;
-        }
+        // ---- the welcome: six stickers, one by one, a tap for the next (owner, 23 December 2026) ----
+        foreach (var line in Welcome) yield return Sticker(line, null);
 
-        // ---- the first customer orders the example cookie ----
+        // ---- the first customer walks in and orders the example cookie ----
         tutDesign = TreeDesign(); spawnTimer = SpawnGap;
-        Guide("Here's a customer! Let's make their cookie", null);
+        Guide(null, null);
         while (tutGuest == null && running) yield return null;
         while (tutGuest != null && !tutGuest.waiting && running) yield return null;   // walked up, the bubble shows
+        yield return new WaitForSeconds(0.8f);
+
+        // ---- the kitchen, shown by itself: the ovens and the big milk; then back to the counter ----
+        var ksm = KitchenSceneManager.Instance;
+        if (ksm != null && !ksm.IsKitchenOpen) ksm.OpenKitchen();
+        for (var t = 0f; t < 3f && KitchenOven(out _) == null; t += Time.deltaTime) yield return null;
+        if (ksm != null && ksm.IsKitchenOpen)
+        {
+            yield return Sticker("Cookies can be baked in any oven", () => KitchenOven(out _));
+            yield return Sticker("Drinks get refilled here", KitchenMilk);
+            ksm.CloseKitchen();
+        }
+        for (var t = 0f; t < 2f && ksm != null && ksm.IsKitchenOpen; t += Time.deltaTime) yield return null;
+        yield return new WaitForSeconds(0.5f);
 
         // ---- 6-10: the tree from its tray, white cream, green cream, sprinkles, serve ----
-        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "03j";
+        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "32j";
         while (running && tutGuest != null && tutGuest.order.Exists(i => i.kind == 0 && !i.served))
         {
             var c = TutorialCookie(steps);
@@ -93,13 +89,22 @@ public partial class Chapter3Proto
             {
                 if (board[0] != null && (CookieShop.BoardSlots < 2 || board[1] != null))
                     Guide("Board's full! Tap the trash, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
+                else if (tray[0] <= 0)
+                {
+                    // every tree went in the trash (they may since 23 December 2026): bake more, or the held day waits for ever
+                    var ksm2 = KitchenSceneManager.Instance; var open = ksm2 != null && ksm2.IsKitchenOpen;
+                    var oven = open ? KitchenOven(out var baking) : null;
+                    if (!open) Guide("Out of trees! Swipe to the kitchen to bake", FindRect("KitchenButton"));
+                    else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake", oven);
+                    else Guide("Cookies are baking...", null);
+                }
                 else Guide("Tap the tree tray to grab a cookie", trayRt[0]);
             }
             else if (c.steps.Length >= steps.Length) Guide("All done! Tap it to serve", c.view);
             else
             {
                 var next = steps[c.steps.Length]; var want = next == 'j' ? ToolJar : next - '0';
-                var words = next == 'j' ? "Now sprinkles: tap the jar, then the cookie"
+                var words = next == 'j' ? "Now the deco jar, then the cookie"
                           : c.steps.Length == 0 ? "Tap the " + CreamName(want) + " cream, then the cookie"
                           : "Now the " + CreamName(want) + " cream, then the cookie";
                 Guide(words, tool == want ? c.view : toolRt[want]);
@@ -146,7 +151,44 @@ public partial class Chapter3Proto
         TutorialEnd();
     }
 
-    /// The design the tutorial uses: the White Christmas tree (shape 0, open on day 1).
+    // The welcome, word for word (owner, 23 December 2026)
+    private static readonly string[] Welcome =
+    {
+        "We arrived in our cabin in the woods!",
+        "Here things are little different.",
+        "Customers have patience forever in the warm and cozy cabin",
+        "However, people wait outside to get in,",
+        "Serve fast so we serve more customers!",
+        "Are you ready to make crispy cookies?",
+    };
+    private bool tutTapped;
+
+    /// One sticker: the note with its words (and the hand over a thing, when given) until a tap anywhere. A see-through
+    /// sheet under the note takes that tap, so nothing behind it is tapped by mistake; a tap in the first half second
+    /// does not count (the last sticker's tap).
+    private IEnumerator Sticker(string words, System.Func<RectTransform> target)
+    {
+        var sheet = new GameObject("TutorialTap", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        var sc = sheet.GetComponent<Canvas>(); sc.renderMode = RenderMode.ScreenSpaceOverlay; sc.sortingOrder = 59;
+        var img = new GameObject("Sheet", typeof(RectTransform), typeof(Image)).GetComponent<Image>(); img.transform.SetParent(sheet.transform, false);
+        img.rectTransform.anchorMin = Vector2.zero; img.rectTransform.anchorMax = Vector2.one; img.rectTransform.offsetMin = img.rectTransform.offsetMax = Vector2.zero;
+        img.color = new Color(0f, 0f, 0f, 0f);
+        Tap(img, () => tutTapped = true, true);
+        var shown = 0f; tutTapped = false;
+        while (running)
+        {
+            Guide(words, target != null ? target() : null);
+            var up = Time.timeScale > 0f && !RecipeCard.Running && !DayBoard.Showing;
+            if (up) shown += Time.unscaledDeltaTime;
+            if (tutTapped) { if (up && shown > 0.5f) break; tutTapped = false; }
+            yield return null;
+        }
+        Destroy(sheet);
+        Guide(null, null);
+        yield return new WaitForSeconds(0.15f);
+    }
+
+    /// The design the tutorial uses: the green tree (shape 0, open on day 1).
     private static int TreeDesign() { for (var d = 0; d < Designs.Length; d++) if (Designs[d].shape == 0 && Designs[d].day == 1) return d; return 0; }
     /// The tree on the board that is furthest along the example's steps (null: none on the board).
     private Cookie TutorialCookie(string steps)

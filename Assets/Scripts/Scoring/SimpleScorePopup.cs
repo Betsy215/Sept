@@ -1,6 +1,7 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine.UI;
 
 public class SimpleScorePopup : MonoBehaviour
@@ -55,7 +56,7 @@ public class SimpleScorePopup : MonoBehaviour
         var first = true; var corners = new Vector3[4];
         foreach (var g in currentPopup.GetComponentsInChildren<UnityEngine.UI.Graphic>())
         {
-            if (g.name == "TipTag" || g.transform.parent != null && g.transform.parent.name == "TipTag") continue;
+            if (g.name == "TipTag" || g.name == "Sparkle" || g.transform.parent != null && g.transform.parent.name == "TipTag") continue;
             g.rectTransform.GetWorldCorners(corners);
             foreach (var c in corners)
             {
@@ -75,6 +76,32 @@ public class SimpleScorePopup : MonoBehaviour
         if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay) cam = canvas.rootCanvas.worldCamera;
         else if (canvas == null) cam = Camera.main;
         return RectTransformUtility.WorldToScreenPoint(cam, t.position);
+    }
+
+    // ---- the cookie pill (owner, 23 December 2026: "use B with 3, i want different color for different tip speed, we have
+    // three levels right? also apply this to all tips receipt, not just sitting down"; before: "the current receipt card
+    // looks too big ... cuter smaller cleaner"). Every receipt is design 3, an iced cookie pill with a coin and what the
+    // order paid, its icing in the tip's colour (Just OK or no tip: plain cream; Nice: butter; Perfect: mint), and it
+    // comes with animation B, a pop with sparkles, then shrinks away. Pictures: Resources/UI/tip_pill_<level>
+    // (Store/tip_designs_2026-12-23/pill_game.py). The paper receipt stays as the fallback when they are missing.
+    private bool pillMode; private Image pillImage;
+    private const float PillW = 280f, PillH = 128f;
+    private static Sprite PillSprite(TipLevel level) => Resources.Load<Sprite>("UI/tip_pill_" + (level == TipLevel.Perfect ? 2 : level == TipLevel.Nice ? 1 : 0));
+    private static readonly Color PillInk = new Color32(92, 54, 32, 255);
+    private static Sprite sparkSprite;
+    private static Sprite SparkSprite()
+    {
+        if (sparkSprite != null) return sparkSprite;
+        const int S = 40; var tex = new Texture2D(S, S, TextureFormat.RGBA32, false); var px = new Color[S * S];
+        for (var y = 0; y < S; y++)
+            for (var x = 0; x < S; x++)
+            {
+                var dx = Mathf.Abs(x - (S - 1) / 2f) / (S / 2f); var dy = Mathf.Abs(y - (S - 1) / 2f) / (S / 2f);
+                var d = Mathf.Pow(dx, 0.5f) + Mathf.Pow(dy, 0.5f);   // a four-point star
+                px[y * S + x] = new Color(1f, 1f, 1f, Mathf.Clamp01((1f - d) * 6f));
+            }
+        tex.SetPixels(px); tex.Apply();
+        return sparkSprite = Sprite.Create(tex, new Rect(0, 0, S, S), new Vector2(0.5f, 0.5f), 100f);
     }
 
     private void Awake()
@@ -201,7 +228,13 @@ public class SimpleScorePopup : MonoBehaviour
         textComponent.text = popupText;
         textComponent.color = textColor;
         var level = NextTip; NextTip = TipLevel.None;
-        if (bonusPoints > 0 && level != TipLevel.None) { ColourTips(basePoints, bonusPoints, level); AddTipTag(level); }
+        if (pillMode)
+        {
+            // what the order paid, food and tip together, beside the coin; the icing says how fast it was
+            textComponent.text = "+" + Mathf.RoundToInt(basePoints + bonusPoints); textComponent.color = PillInk;
+            var art = PillSprite(bonusPoints > 0 ? level : TipLevel.Ok); if (art != null && pillImage != null) pillImage.sprite = art;
+        }
+        else if (bonusPoints > 0 && level != TipLevel.None) { ColourTips(basePoints, bonusPoints, level); AddTipTag(level); }
 
         hold = HoldNext; HoldNext = 0f;
 
@@ -209,9 +242,47 @@ public class SimpleScorePopup : MonoBehaviour
         startPosition = rectTransform.anchoredPosition;
 
         // Start initial animation
-        StartCoroutine(InitialAnimation());
+        StartCoroutine(pillMode ? PopAnimation(bonusPoints > 0 ? level : TipLevel.Ok) : InitialAnimation());
     }
 
+
+    /// Animation B: the pill pops up a little above its place (to 1.25, back to 1), sparkles burst round it, it breathes,
+    /// then the usual timer; it shrinks away at the end (FadeOutAndDestroy).
+    private IEnumerator PopAnimation(TipLevel level)
+    {
+        var target = startPosition + Vector3.up * (moveUpDistance * 0.35f);
+        rectTransform.anchoredPosition = target; rectTransform.localScale = Vector3.zero; canvasGroup.alpha = 0f;
+        var spark = level == TipLevel.Perfect ? new Color(0.92f, 1f, 0.86f) : level == TipLevel.Nice ? new Color(1f, 0.92f, 0.55f) : new Color(1f, 0.97f, 0.86f);
+        var sparks = new List<RectTransform>(); var dirs = new List<Vector2>();
+        for (var i = 0; i < 8; i++)
+        {
+            var go = new GameObject("Sparkle", typeof(RectTransform), typeof(Image)); go.transform.SetParent(transform, false);
+            var img = go.GetComponent<Image>(); img.sprite = SparkSprite(); img.color = new Color(spark.r, spark.g, spark.b, 0f); img.raycastTarget = false;
+            var rt = (RectTransform)go.transform; rt.sizeDelta = Vector2.one * (i % 2 == 0 ? 34f : 24f);
+            var a = (i / 8f + 0.06f) * Mathf.PI * 2f; dirs.Add(new Vector2(Mathf.Cos(a) * PillW * 0.62f, Mathf.Sin(a) * PillH * 0.95f)); sparks.Add(rt);
+        }
+        const float total = 0.9f;
+        for (var t = 0f; t < total; t += Time.deltaTime)
+        {
+            var s = t < 0.35f ? 1.25f * EaseOutCubic(t / 0.35f) : t < 0.5f ? 1.25f - 0.25f * (t - 0.35f) / 0.15f : 1f + 0.03f * Mathf.Sin((t - 0.5f) * 9f);
+            rectTransform.localScale = Vector3.one * (endScale * s); canvasGroup.alpha = Mathf.Clamp01(t / 0.12f);
+            if (t > 0.2f)
+            {
+                var k = Mathf.Clamp01((t - 0.2f) / 0.7f);
+                for (var i = 0; i < sparks.Count; i++)
+                {
+                    if (sparks[i] == null) continue;
+                    sparks[i].anchoredPosition = dirs[i] * (0.55f + 0.45f * EaseOutCubic(k));
+                    var im = sparks[i].GetComponent<Image>(); im.color = new Color(spark.r, spark.g, spark.b, Mathf.Sin(k * Mathf.PI));
+                    sparks[i].localRotation = Quaternion.Euler(0f, 0f, 90f * k);
+                }
+            }
+            yield return null;
+        }
+        foreach (var sp in sparks) if (sp != null) Destroy(sp.gameObject);
+        rectTransform.localScale = Vector3.one * endScale; canvasGroup.alpha = 1f; isAnimationComplete = true;
+        if (autoDisappear && stayDuration > 0) StartCoroutine(AutoDisappearTimer());
+    }
 
     /// <summary>
     /// Initial popup animation - ends in visible state
@@ -305,6 +376,7 @@ public class SimpleScorePopup : MonoBehaviour
         {
             var t = elapsedTime / fadeOutDuration;
             canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, t);
+            if (pillMode) rectTransform.localScale = Vector3.one * (endScale * (1f - 0.6f * t));   // the pill shrinks away (animation B)
             elapsedTime += Time.deltaTime;
             yield return null;
         }
@@ -372,6 +444,22 @@ public class SimpleScorePopup : MonoBehaviour
         // shape and paper place as the white receipt it replaces; Store/ui/receipt_2026-11-19/build.py)
         var restyled = backgroundSprite != null ? Resources.Load<Sprite>("UI/receipt_paper") : null;
         if (restyled != null) backgroundSprite = restyled;
+        var pillArt = backgroundSprite != null ? PillSprite(TipLevel.Ok) : null;   // the cookie pill (23 December 2026)
+        if (pillArt != null)
+        {
+            popup.pillMode = true; backgroundSprite = null; rectTransform.sizeDelta = new Vector2(PillW, PillH);
+            var bg = new GameObject("Background", typeof(RectTransform), typeof(Image)); bg.transform.SetParent(popupObj.transform, false);
+            var bgr = (RectTransform)bg.transform; bgr.anchorMin = Vector2.zero; bgr.anchorMax = Vector2.one; bgr.offsetMin = bgr.offsetMax = Vector2.zero;
+            popup.pillImage = bg.GetComponent<Image>(); popup.pillImage.sprite = pillArt; popup.pillImage.raycastTarget = false;
+            var sh = bg.AddComponent<Shadow>(); sh.effectColor = new Color(0.24f, 0.15f, 0.08f, 0.3f); sh.effectDistance = new Vector2(0f, -6f);
+            var coinArt = Resources.Load<Sprite>("UI/tab_coin");
+            if (coinArt != null)
+            {
+                var cgo = new GameObject("Coin", typeof(RectTransform), typeof(Image)); cgo.transform.SetParent(popupObj.transform, false);
+                var crt = (RectTransform)cgo.transform; crt.sizeDelta = Vector2.one * (PillH * 0.64f); crt.anchoredPosition = new Vector2(-PillW * 0.23f, PillH * 0.03f);
+                var ci = cgo.GetComponent<Image>(); ci.sprite = coinArt; ci.preserveAspect = true; ci.raycastTarget = false;
+            }
+        }
 
         // Create BACKGROUND child (separate GameObject)
         if (backgroundSprite != null)
@@ -410,9 +498,10 @@ public class SimpleScorePopup : MonoBehaviour
         // Above the white receipt's barcode (paper 4.png; the owner went back to the white receipt on 16 October
         // after the gingham note of 14 October, which had the text at (0, -24))
         textRect.anchoredPosition = new Vector2(-5f, 20f);
+        if (popup.pillMode) { textRect.offsetMin = new Vector2(PillW * 0.40f, 0f); textRect.offsetMax = new Vector2(-PillW * 0.06f, 0f); textRect.anchoredPosition = new Vector2(PillW * 0.17f, PillH * 0.03f); }
 
         var textComponent = textObj.AddComponent<TextMeshProUGUI>();
-        textComponent.fontSize = popup.fontSize;
+        textComponent.fontSize = popup.pillMode ? 64f : popup.fontSize;
         textComponent.fontStyle = popup.fontStyle;
         textComponent.alignment = TextAlignmentOptions.Center;
 

@@ -423,13 +423,14 @@ public class SessionManager : MonoBehaviour
     public static bool IsLockedInShop(string foodType)
     {
         if (foodType == null) return false;
-        if (foodType == StarChefName || foodType == StarTableName) return true;
+        if (foodType == StarChefName) return true;
+        if (foodType == StarTableName) return !IsChapterOpen(3);   // the cabin's second table, from chapter 3's opening (owner, 23 December 2026)
         if (foodType == YogaHire.ItemName) { var s = Instance != null ? Instance.GetCurrentSession() : null; return s == null || s.purchasedCharacters == null || !s.purchasedCharacters.Contains("Yoga"); }
         return UnlockChapter.TryGetValue(foodType, out var c) && !IsChapterOpen(c);
     }
     /// What a locked card says when something tries to buy it anyway.
     public static string LockReason(string key) =>
-        key == StarChefName || key == StarTableName ? "Coming soon" : key == YogaHire.ItemName ? "Hire her as a customer first" : "Opens with chapter 2";
+        key == StarChefName ? "Coming soon" : key == StarTableName ? "Opens with chapter 3" : key == YogaHire.ItemName ? "Hire her as a customer first" : "Opens with chapter 2";
 
     #region RECIPES BY DAY (owner, 18 December 2026)
 
@@ -1086,6 +1087,11 @@ public class SessionManager : MonoBehaviour
         var firstFill = !currentSession.journalFilled;
         currentSession.levelStars[levelIndex] = Mathf.Max(currentSession.levelStars[levelIndex], stars);
         EarnJournal(JournalOpen, levelIndex + 1);                      // the journal: the first finished day, the first three stars
+        if (Chapter.Of(levelIndex) == 3)                               // chapter 3's own pages: its first day, its tenth day (23 December 2026)
+        {
+            EarnJournal(JournalC3Open, levelIndex + 1);
+            if (levelIndex - Chapter.FirstDay(3) + 1 >= 10) EarnJournal(JournalC3Book, levelIndex + 1);
+        }
         if (stars >= 3)
         {
             // A save's first fill (FillJournal, run by the line above) reads today's stars too and files "three stars" as
@@ -1335,6 +1341,10 @@ public class SessionManager : MonoBehaviour
     // coffee machine"; "we will add more later"). A page is earned once and stays, in the order earned. The pictures
     // are Resources/Journal/page_<id> (Store/ui/journal_2026-11-19/build_game.py). ------------------------------------
     public const string JournalOpen = "open", JournalStar3 = "star3", JournalIceCream = "icecream", JournalCake = "cake", JournalChoux = "choux", JournalMachine = "machine", JournalKitchen = "kitchen";
+    /// Chapter 3's three pages (owner, 23 December 2026: "not for every new cookies ... 3 journal events for chapter 3,
+    /// design and pick them yourself"): the first day in the winter cabin, the first hot cocoa served, chapter 3's tenth
+    /// day (every cookie design made). Pictures: Store/ui/journal_2026-12-23_ch3.
+    public const string JournalC3Open = "c3open", JournalCocoa = "cocoa", JournalC3Book = "c3book";
 
     /// Earns a journal page (once). day: the day it happened, 1-based; below 0 = the day being played.
     public bool EarnJournal(string id, int day = -1)
