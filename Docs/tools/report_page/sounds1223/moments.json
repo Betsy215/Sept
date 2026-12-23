@@ -1,0 +1,534 @@
+[
+ {
+  "key": "oven",
+  "what": "Cookies come out of the oven",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/oven_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "two-note timer ding",
+    "file": "sounds1223/oven_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "little bell",
+    "file": "sounds1223/oven_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "soft xylophone",
+    "file": "sounds1223/oven_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "bright chime",
+    "file": "sounds1223/oven_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "short cute blip",
+    "file": "sounds1223/oven_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "down",
+  "what": "Cookie lands on the decorating tray",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/down_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "wooden clack",
+    "file": "sounds1223/down_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "small tick",
+    "file": "sounds1223/down_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "pop",
+    "file": "sounds1223/down_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "crisp tap",
+    "file": "sounds1223/down_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "slide and set down",
+    "file": "sounds1223/down_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "squeeze",
+  "what": "Icing bag squeeze (cream on the cookie)",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/squeeze_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "squish",
+    "file": "sounds1223/squeeze_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "soft pop",
+    "file": "sounds1223/squeeze_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "short pop",
+    "file": "sounds1223/squeeze_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "glassy pop",
+    "file": "sounds1223/squeeze_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "sprinkle",
+  "what": "Sprinkles from the jar",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/sprinkle_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "small rattle",
+    "file": "sounds1223/sprinkle_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "crumbly crunch",
+    "file": "sounds1223/sprinkle_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "crackle, cut short",
+    "file": "sounds1223/sprinkle_3.mp3"
+   }
+  ]
+ },
+ {
+  "key": "trash",
+  "what": "Throw a cookie away",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/trash_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "bin lid",
+    "file": "sounds1223/trash_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "squish",
+    "file": "sounds1223/trash_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "paper toss",
+    "file": "sounds1223/trash_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "click",
+    "file": "sounds1223/trash_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "plate",
+  "what": "Finished cookie to the serving plate, and cookie served",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/plate_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "slide and clink",
+    "file": "sounds1223/plate_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "double clink",
+    "file": "sounds1223/plate_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "ting",
+    "file": "sounds1223/plate_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "wood tap",
+    "file": "sounds1223/plate_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "cute blip",
+    "file": "sounds1223/plate_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "drink",
+  "what": "Milk or cocoa served to a table",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/drink_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "cup clink",
+    "file": "sounds1223/drink_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "mug clink",
+    "file": "sounds1223/drink_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "slid across",
+    "file": "sounds1223/drink_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "short pour",
+    "file": "sounds1223/drink_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "pour",
+  "what": "Kitchen milk bottle or cocoa bag refills the table",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/pour_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "real pour",
+    "file": "sounds1223/pour_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "powder pour (cocoa)",
+    "file": "sounds1223/pour_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "pop",
+    "file": "sounds1223/pour_3.mp3"
+   }
+  ]
+ },
+ {
+  "key": "stir",
+  "what": "Cocoa spoonful into a mug and stir",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/stir_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "spoon on mug",
+    "file": "sounds1223/stir_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "ting",
+    "file": "sounds1223/stir_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "clink",
+    "file": "sounds1223/stir_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "whisk, cut short",
+    "file": "sounds1223/stir_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "door",
+  "what": "Customer comes in",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/door_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "shop bell",
+    "file": "sounds1223/door_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "drawer and bell",
+    "file": "sounds1223/door_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "door chime",
+    "file": "sounds1223/door_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "xylophone",
+    "file": "sounds1223/door_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "chime",
+    "file": "sounds1223/door_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "bubble",
+  "what": "Order bubble or \"clean me\" sign pops up",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/bubble_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "soft pop",
+    "file": "sounds1223/bubble_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "glassy pop",
+    "file": "sounds1223/bubble_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "cute blip",
+    "file": "sounds1223/bubble_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "little \"yay\" chime",
+    "file": "sounds1223/bubble_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "wipe",
+  "what": "Wiping a table with the cloth",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/wipe_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "paper swish",
+    "file": "sounds1223/wipe_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "squish",
+    "file": "sounds1223/wipe_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "soft noise, cut short",
+    "file": "sounds1223/wipe_3.mp3"
+   }
+  ]
+ },
+ {
+  "key": "tip",
+  "what": "Table cleaned: the $5 tip",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/tip_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "coin in a jar",
+    "file": "sounds1223/tip_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "soft cha-ching",
+    "file": "sounds1223/tip_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "coin",
+    "file": "sounds1223/tip_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "cute blip",
+    "file": "sounds1223/tip_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "happy two notes",
+    "file": "sounds1223/tip_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "paid",
+  "what": "Order paid",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/paid_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "order perfect",
+    "file": "sounds1223/paid_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "order nice",
+    "file": "sounds1223/paid_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "soft cha-ching",
+    "file": "sounds1223/paid_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "cha-ching, short",
+    "file": "sounds1223/paid_4.mp3"
+   },
+   {
+    "n": 5,
+    "label": "cha-ching, deep and soft",
+    "file": "sounds1223/paid_5.mp3"
+   }
+  ]
+ },
+ {
+  "key": "eat",
+  "what": "Seated customer eats a cookie",
+  "opts": [
+   {
+    "n": 0,
+    "label": "now",
+    "file": "sounds1223/eat_0.mp3"
+   },
+   {
+    "n": 1,
+    "label": "cookie crunch",
+    "file": "sounds1223/eat_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "biscuit bite",
+    "file": "sounds1223/eat_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "nibble",
+    "file": "sounds1223/eat_3.mp3"
+   },
+   {
+    "n": 4,
+    "label": "chewing",
+    "file": "sounds1223/eat_4.mp3"
+   }
+  ]
+ },
+ {
+  "key": "nope",
+  "what": "Wrong tap (silent now)",
+  "opts": [
+   {
+    "n": 0,
+    "label": "silent now",
+    "file": null
+   },
+   {
+    "n": 1,
+    "label": "small click",
+    "file": "sounds1223/nope_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "soft crunch",
+    "file": "sounds1223/nope_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "squish",
+    "file": "sounds1223/nope_3.mp3"
+   }
+  ]
+ },
+ {
+  "key": "dayend",
+  "what": "Day finished (silent now, then the day card)",
+  "opts": [
+   {
+    "n": 0,
+    "label": "silent now",
+    "file": null
+   },
+   {
+    "n": 1,
+    "label": "little fanfare",
+    "file": "sounds1223/dayend_1.mp3"
+   },
+   {
+    "n": 2,
+    "label": "chime finale",
+    "file": "sounds1223/dayend_2.mp3"
+   },
+   {
+    "n": 3,
+    "label": "cookie finale",
+    "file": "sounds1223/dayend_3.mp3"
+   }
+  ]
+ }
+]
