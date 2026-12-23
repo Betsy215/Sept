@@ -52,8 +52,9 @@ public class MapScreen : MonoBehaviour
         // twelve days since 21 December 2026: the ten places as main days, two bonus places further on
         // spread over the page's height like chapters 1 and 2 (owner, 22 December 2026 evening: "the background is just
         // background ... right now the levels are squeezed down to the bottom"): the old places' heights 960-1560 mapped to 450-1520
-        new Vector2(170, 1520), new Vector2(320, 1288), new Vector2(470, 1199), new Vector2(610, 1056), new Vector2(650, 1324), new Vector2(850, 1360), new Vector2(880, 1056),
-        new Vector2(930, 771), new Vector2(790, 628), new Vector2(630, 700), new Vector2(480, 539), new Vector2(330, 450)
+        // fifteen days since 23 December 2026 (12 main, 3 bonus): fifteen places at even steps along the same path (the twelve
+        // places were 170,1520 320,1288 470,1199 610,1056 650,1324 850,1360 880,1056 930,771 790,628 630,700 480,539 330,450)
+        new Vector2(170, 1520), new Vector2(267, 1371), new Vector2(388, 1247), new Vector2(500, 1168), new Vector2(618, 1070), new Vector2(645, 1292), new Vector2(793, 1350), new Vector2(862, 1241), new Vector2(879, 1064), new Vector2(909, 888), new Vector2(889, 729), new Vector2(757, 643), new Vector2(604, 672), new Vector2(482, 542), new Vector2(330, 450)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
@@ -750,7 +751,7 @@ public class MapScreen : MonoBehaviour
         day9Rect = null; truckRect = null; arrowImage = null; curveDots.Clear();
         // the chapter's last three days are bonus days: hidden until the day before them is reached, then they appear
         // once with their animation (owner, 24 November 2026)
-        var bonusFrom = Mathf.Max(0, Mathf.Min(days, Stars.Length) - BonusDays);
+        var bonusFrom = Mathf.Max(0, Mathf.Min(days, Stars.Length) - Chapter.BonusDaysIn(page + 1));
         // chapter 1: they appear when the day before them (day 9, the star day) is reached. Chapter 2 (owner, 29 November
         // 2026: "hide them in map but only show when player finishes day 6"): when its star day, day 6, is finished.
         var revealAt = page == 1 ? SessionManager.Chapter2StarDay : bonusFrom - 1;
@@ -1088,7 +1089,7 @@ public class MapScreen : MonoBehaviour
     // ---- bonus days (owner, 24 November 2026) ----
     private const int BonusDays = Chapter.BonusDays;
     /// The last three days of the day's chapter
-    public static bool IsBonusDay(int day) { var c = Chapter.Of(day); return Chapter.DayInChapter(day) > Mathf.Min(Chapter.DaysIn(c), StarsOf(c - 1).Length) - BonusDays; }
+    public static bool IsBonusDay(int day) { var c = Chapter.Of(day); return Chapter.DayInChapter(day) > Mathf.Min(Chapter.DaysIn(c), StarsOf(c - 1).Length) - Chapter.BonusDaysIn(c); }
     private readonly System.Collections.Generic.List<RectTransform> bonusLines = new System.Collections.Generic.List<RectTransform>();
     private readonly System.Collections.Generic.List<RectTransform> bonusDots = new System.Collections.Generic.List<RectTransform>();
     private RectTransform bonusDay;   // the day before them: it announces them

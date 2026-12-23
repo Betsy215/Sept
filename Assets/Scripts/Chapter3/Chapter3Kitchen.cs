@@ -22,7 +22,7 @@ public class Chapter3Kitchen : MonoBehaviour, IPointerClickHandler
         foreach (var c in FindObjectsOfType<Canvas>()) if (c.gameObject.scene.name == "KitchenScene") bg = c.transform.Find("bg");
         if (bg == null || bg.GetComponentInChildren<Chapter3Kitchen>(true) != null) return;   // once per kitchen: every oven calls this, and KitchenArrange moves the pieces under its "Arrange"
         Make(bg, "c3milk", "bigmilk", 1, new Vector2(0.49f, 0.455f), new Vector2(150f, 272f));   // smaller since 23 December 2026 (owner: "the milk bottle in the kitchen is too big")   // on the counter, clear of the pull handle at the right edge
-        if (Chapter3Proto.CocoaOpen) Make(bg, "c3cocoa", "cocoabag", 2, new Vector2(0.735f, 0.455f), new Vector2(230f, 250f));   // from hot cocoa's day on: the cocoa bag (21 December 2026), a tap fills the table's jar
+        if (Chapter3Proto.CocoaOpen) Make(bg, "c3cocoa", "cocoabag", 2, new Vector2(0.735f, 0.455f), new Vector2(196f, 212f));   // a little larger than the bag on the table (140 x 152; owner, 23 December 2026 evening); was 230 x 250   // from hot cocoa's day on: the cocoa bag (21 December 2026), a tap fills the table's jar
     }
 
     private static void Make(Transform bg, string name, string picture, int kind, Vector2 at, Vector2 size)

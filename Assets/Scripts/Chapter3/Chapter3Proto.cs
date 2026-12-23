@@ -65,14 +65,14 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // 3, use the green chrismas tree, the colorful mitten. Then we unclock the others along the chapter"); the white tree
         // and the pink mitten, day 1 until then, took their days
         new Design { shape = 0, steps = "03j",  day = 3, name = "White Christmas tree", after = "30" },   // green frills since 22 December 2026 (owner: the yellow hid on the order icon)
-        new Design { shape = 1, steps = "50j",  day = 6, name = "Pink snowflake mitten" },   // the snowflakes from the jar since 23 December 2026 (owner: "the surface should be smooth and flat ... those little snows is decoration, not white cream")
+        new Design { shape = 1, steps = "50j",  day = 7, name = "Pink snowflake mitten" },   // the snowflakes from the jar since 23 December 2026 (owner: "the surface should be smooth and flat ... those little snows is decoration, not white cream")
         new Design { shape = 2, steps = "02j",  day = 2, name = "Gingerbread in a red dress" },
-        new Design { shape = 0, steps = "36j",  day = 1, name = "Green tree with ornaments", after = "63" },   // yellow cream light strings since 23 December 2026 afternoon (owner: "instead of red cream, we should use yellow cream ... lines around it like light strings"; Store/cchapter_2026-12-23_treelights); before that red balls, the jar's pearls and star since 23 December 2026 (owner picked Gemini's tree 3; was "36j", flat green with yellow lights)
+        new Design { shape = 0, steps = "32j",  day = 1, name = "Green tree with ornaments", after = "23" },   // red cream zig-zag garland, then colourful jar pieces (owner, 23 December 2026 evening)
         new Design { shape = 2, steps = "03j",  day = 4, name = "Gingerbread in overalls" },
         new Design { shape = 3, steps = "16",   day = 5, name = "Cabin with round windows", after = "61" },   // the owner's two cookie-style cabins since 23 December 2026 evening ("we had two cabin cookies with cookie style, not draft, use those two ... the ones without decos"; Store/cchapter_2026-12-23_cabins); the pink-hearts and heart-windows cabins went
         new Design { shape = 1, steps = "6450", day = 1, name = "Striped mitten", after = "54" },   // the white cuff like the pink mitten's since 23 December 2026 (owner: "the mitten with multi color should also have a white section on the bottom same as the other one")
-        new Design { shape = 2, steps = "102",  day = 7, name = "Chocolate gingerbread", after = "01 21" },   // no jar since 23 December 2026 (owner: "for chcolate gingerman, no blush, so we dont need deco, scarf is from red cream")
-        new Design { shape = 3, steps = "106",  day = 8, name = "Snowy cabin", after = "01 61" },
+        new Design { shape = 2, steps = "102",  day = 9, name = "Chocolate gingerbread", after = "01 21" },   // no jar since 23 December 2026 (owner: "for chcolate gingerman, no blush, so we dont need deco, scarf is from red cream")
+        new Design { shape = 3, steps = "106",  day = 11, name = "Snowy cabin", after = "01 61" },   // days 7, 9 and 11 since the chapter has fifteen days (23 December 2026; they were days 6, 7 and 8)
     };
     private int openDay = 1;   // the chapter day whose designs are open (all from day 9 on)
     /// Milk is the only drink at first; hot cocoa comes on its day as a new recipe (owner, 21 December 2026: "for chapter
@@ -163,9 +163,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private const int Creams = 7;
     /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
     /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
-    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7 };
+    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7 };
     private const float RackX = -396f, RackPitch = 132f, TrayW = 250f;   // the seven creams across the whole cabinet since 23 December 2026 (the trash can went on the table)
-    private const float BagW = 101f, BagH = 233f, BagUp = 130f;            // 1.15 times the bags of 22 December, standing a little higher (owner: "make them bigger in general, move them up a little")
+    private const float BagW = 108f, BagH = 249f, BagUp = 138f;   // the bags of 20-22 December back, 1.07 times the last size (owner, 23 December 2026 evening: "for cream pipe, use the previous design, just slightly bigger"; Store/cchapter_2026-12-23_round9); before:           // 1.15 times the bags of 22 December, standing a little higher (owner: "make them bigger in general, move them up a little")
     private static readonly string[] Who = { "Girl", "Boy", "Grandma", "Kid", "Chef", "Businessman", "Yoga" };
     private const int ToolJar = Creams, ToolTrash = Creams + 1;
 
@@ -213,11 +213,11 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // it should be barely visible because of the angle of the table"): round 4's table picture again (thin top, oval about
     // 0.21 of its width, its centre 26 px from the top of the 346 px picture), still before each customer; the plate and
     // crumbs flattened to 0.38 of their height (Store/cchapter_2026-12-22_room2/tableback.py).
-    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.40f, SmallTableW = 363f, SmallTableH = 458f, SmallTableTopAt = 42f / 328f;   // round 2, 23 December 2026 evening (owner: "move the table a bit higher so that the surface is a little above the plum seat"; thinner foot, bigger top: was 0.445, 330 x 456)   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.385f, SmallTableW = 363f, SmallTableH = 458f, SmallTableTopAt = 42f / 328f;   // round 2, 23 December 2026 evening (owner: "move the table a bit higher so that the surface is a little above the plum seat"; thinner foot, bigger top: was 0.445, 330 x 456)   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-104f, 44f), new Vector2(104f, 44f) };   // on the big board's top face (its centre 0.165 of the board's height above the middle; 23 December 2026 evening)   // on the wooden board's top face
-    private static readonly Vector2[] PlateSlot = { new Vector2(-64f, 34f), new Vector2(64f, 34f), new Vector2(0f, -44f) };
+    private static readonly Vector2[] PlateSlot = { new Vector2(-46f, 24f), new Vector2(46f, 24f), new Vector2(0f, -30f) };   // inside the scalloped plate's well (23 December 2026 evening; were +-64, 34 and 0, -44 at 116)
 
     // ---- opening and closing ----
     public static void Open()
@@ -251,8 +251,15 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The chapter's ten days (owner, 18 December 2026: "we unlock shapes along the days"): the cookie shapes open
     /// (the first DayShapes of Shapes: day 3 brings the star, day 5 the round one, each with a "New cookie!" card the
     /// first time) and the customers to serve for three stars. Provisional numbers.
-    public static readonly int[] DayShapes = { 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4 };   // the shapes of the designs open that day (Designs)
-    public static readonly int[] DayGuests = { 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9 };   // the three-star count of a 150 s day; 21 Dec 2026 night: lowered from 6,6,7,7,8,8,8,9,9,9,10,10 after a timing test (9 needed 12 s a customer, 10 needed 10.5 s; a cookie takes a player 12-15 s), bonus days still the hardest
+    public static readonly int[] DayShapes = { 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 };   // the shapes of the designs open that day (Designs)
+    /// The customers to serve at the counter for three stars, by the chapter's day: fifteen days since 23 December 2026
+    /// (12 main, 3 bonus; owner: "try to calculate how many cusotmer we need for each day"). From a model of the 150 s day
+    /// (Docs/tools/c3_day_model.py: a walk-in every 10 s at most, 1.4 cookies an order, baking, a drink and a wipe for
+    /// whoever sits): a slow player serves 5, an average one 7, a quick one 9, and one table or two changes that by less
+    /// than half a customer, so the stars count the counter only. 6 on the first days (the average player gets three
+    /// stars), 7 in the middle, 8 on the last main days, 9 on the bonus days. Two stars at 80 %, one at more than half
+    /// (EndDay). Was 6,6,7,7,7,7,8,8,8,8,9,9 over twelve days (timing test of 21 December 2026).
+    public static readonly int[] DayGuests = { 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9 };
     public static string ShapeName(string picture) => DesignName(picture);
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
     private const float ShelfX = 0.37f, ShelfTop = 194f / 1564f;   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
@@ -447,23 +454,35 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // bottle"; "the one on the serve table is too small"): both bigger, no painted shadows (the jars have none,
         // Store/cchapter_2026-12-23_land/milk_bottle.py); a tap on either picks the milk up
         milk2Img = null; milkHeld = false;
+        // a blue cloth lies under the carton and the bottle (owner, 23 December 2026 evening: "put a blue cloth under milk and
+        // milk bottle on serve table, use the blue cloth deisng in kitchen")
+        var milkCloth = P("milk_cloth"); if (milkCloth != null) { var mc = Img("MilkCloth", tableLayer, milkCloth, new Vector2(-428f, yFront + 22f + 40f), new Vector2(300f, 111f)); mc.raycastTarget = false; }
         cartonImg = Img("Carton", tableLayer, P("table_carton") ?? P("bigmilk"), new Vector2(-468f, yFront + 22f + 118f), new Vector2(128f, 236f)); Tap(cartonImg, () => TapDrink(1));
         // the shop's second milk bottle stands beside the first, a little behind (23 December 2026: it was bought but never
         // shown); it empties first (DrawDrinks), and the jar moves right to make room
-        if (CookieShop.Owned(CookieShop.Milk))
+        if (CookieShop.MilkServes > CookieShop.Serves)   // never since 23 December 2026: the second milk bottle is no longer sold
         {
             milk2Img = Img("Milk2", tableLayer, P("milk_4"), new Vector2(-318f, yFront + 22f + 104f), new Vector2(106f, 172f)); Tap(milk2Img, () => TapDrink(1));
             if (toolRt[ToolJar] != null) { toolRt[ToolJar].anchoredPosition += new Vector2(72f, 0f); toolHome[ToolJar] = toolRt[ToolJar].anchoredPosition; }
         }
         milkImg = Img("Milk", tableLayer, P("milk_4"), new Vector2(-392f, yFront + 22f + 96f), new Vector2(118f, 191f)); Tap(milkImg, () => TapDrink(1));
-        // hot cocoa (owner, 21 December 2026): a jar of cocoa powder with a red mug beside it; a tap on the jar stirs a
-        // cocoa in the empty mug, a tap on the full mug serves it, and an empty mug stands there again at once. The
-        // shop's extra mug (CookieShop.Mug) puts a second mug beside the first.
-        cocoaImg = Img("Cocoa", tableLayer, P("cocoajar_4"), new Vector2(290f, yFront + 22f + 72f), new Vector2(94f, 144f)); Tap(cocoaImg, TapCocoaJar);
-        cocoaImg.gameObject.SetActive(CocoaOn);   // the cocoa jar from its day on
+        // hot cocoa (owner, 23 December 2026 evening): the cocoa powder bag and an empty red mug stand together on a small
+        // tray, one object ("the powder and the mug is together. They are one object ... we can put this cocoa bag and the
+        // mug on the tray that's the same way the coffee machine is doing it"). A tap makes a cocoa: the bag pours its
+        // powder, the mug is stirred, and the player waits for it like the coffee machine's cup (MakeCocoa); a tap on the
+        // full mug, or on the station while somebody wants one, serves it. The shop's extra mug (CookieShop.Mug) puts a
+        // second mug on the tray. Before: a jar of powder with the mug beside it (21 December 2026).
+        var twoMugs = Mugs > 1; var cocoaY = yFront + 22f; var bagX = twoMugs ? 282f : 305f; pouring = false;
+        var trayPic = P(twoMugs ? "cocoa_tray2" : "cocoa_tray") ?? P("cocoa_tray");
+        cocoaTray = Img("CocoaTray", tableLayer, trayPic, new Vector2(twoMugs ? 370f : 354f, cocoaY + 38f), twoMugs ? new Vector2(344f, 88f) : new Vector2(280f, 88f));
+        if (trayPic == null) cocoaTray.color = new Color(1f, 1f, 1f, 0f);   // no picture yet: still the station's tap area
+        Tap(cocoaTray, () => TapCocoa(-1)); cocoaTray.gameObject.SetActive(CocoaOn);
+        cocoaImg = Img("Cocoa", tableLayer, P("cocoabag"), Vector2.zero, new Vector2(CocoaBagW, CocoaBagH)); Tap(cocoaImg, () => TapCocoa(-1));
+        cocoaImg.rectTransform.pivot = new Vector2(0.5f, 0f); cocoaImg.rectTransform.anchoredPosition = new Vector2(bagX, cocoaY + 30f);   // standing on its bottom edge: it tips from there
+        cocoaImg.gameObject.SetActive(CocoaOn);   // the cocoa station from its day on
         for (var m = 0; m < 2; m++)
         {
-            var mi = m; mugImg[m] = Img("Mug" + m, tableLayer, P("mug_empty"), new Vector2(384f + 86f * m, yFront + 22f + 41f), new Vector2(96f, 82f)); Tap(mugImg[m], () => TapMug(mi));
+            var mi = m; mugImg[m] = Img("Mug" + m, tableLayer, P("mug_empty"), new Vector2(bagX + 116f + 90f * m, cocoaY + 30f + 41f), new Vector2(96f, 82f)); Tap(mugImg[m], () => TapCocoa(mi));
             mugImg[m].gameObject.SetActive(CocoaOn && m < Mugs);
         }
         milkTxt = Txt("Left", milkImg.rectTransform, "", 44f, Color.white, new Vector2(44f, -80f), new Vector2(80f, 56f)); Outline(milkTxt);
@@ -499,7 +518,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             ovenTxt[o] = Txt("OvenText", ort, "Tap to bake", 40f, Color.white, Vector2.zero, new Vector2(400f, 80f)); Outline(ovenTxt[o]);
         }
         var bm = Img("BigMilk", kitchen, P("bigmilk"), Vector2.zero, new Vector2(150f, 272f)); Tap(bm, () => TapBig(1)); bm.rectTransform.pivot = new Vector2(0.5f, 0f); Corner(bm.rectTransform, new Vector2(0.60f, 0.455f), Vector2.zero);
-        var bc = Img("BigCocoa", kitchen, P("cocoabag"), Vector2.zero, new Vector2(230f, 250f)); bc.gameObject.SetActive(CocoaOn); Tap(bc, () => TapBig(2)); bc.rectTransform.pivot = new Vector2(0.5f, 0f); Corner(bc.rectTransform, new Vector2(0.83f, 0.455f), Vector2.zero);
+        var bc = Img("BigCocoa", kitchen, P("cocoabag"), Vector2.zero, new Vector2(196f, 212f)); bc.gameObject.SetActive(CocoaOn); Tap(bc, () => TapBig(2)); bc.rectTransform.pivot = new Vector2(0.5f, 0f); Corner(bc.rectTransform, new Vector2(0.83f, 0.455f), Vector2.zero);
         kitchenNote = Txt("Note", kitchen, "", 46f, Color.white, Vector2.zero, new Vector2(1000f, 70f)); Outline(kitchenNote); Corner(kitchenNote.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -150f));
         var hint = Txt("Hint", kitchen, "Tap an oven to bake. Tap the milk or the cocoa to refill.", 36f, Color.white, Vector2.zero, new Vector2(1040f, 60f)); Outline(hint); Corner(hint.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -230f));
         var back = Img("ToCafe", kitchen, Resources.Load<Sprite>("UI/handle_knob_table"), Vector2.zero, new Vector2(180f, 180f)); Tap(back, () => ShowKitchen(false)); Corner(back.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 190f));
@@ -607,7 +626,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             // with the plate: on to the serve plate
             var p = System.Array.IndexOf(plate, null); if (p < 0) { Nope(c.view); return; }
             FinishAnim(c); board[s] = null; plate[p] = c; Destroy(c.view.gameObject); var at = p;
-            c.view = CookieView(plateRt, c, false, 116f, PlateSlot[p]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapPlate(at), true);
+            c.view = CookieView(plateRt, c, false, 92f, PlateSlot[p]); Tap(c.view.gameObject.AddComponent<Image>(), () => TapPlate(at), true);
             StartCoroutine(Pop(c.view)); Sfx("IceCream/serve_clink"); return;
         }
         // any cream or the sprinkles, once each, in any order (23 December 2026: a wrong cookie goes in the trash can)
@@ -903,34 +922,84 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var front = milk2Img != null ? Mathf.Min(milk, per) : milk; var full = milk2Img != null ? per : CookieShop.MilkServes;
         milkImg.sprite = P("milk_" + Level4(front, full)); milkImg.color = Color.white;
         if (milk2Img != null) milk2Img.sprite = P("milk_" + Level4(milk - per, per)); milkTxt.text = milk.ToString(); cocoaTxt.text = cocoa.ToString();
-        cocoaImg.sprite = P("cocoajar_" + (cocoa <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(cocoa * 4f / Mathf.Max(1, CookieShop.Serves)), 1, 4)));   // the powder's level, a share of a full jar
+        // the bag slumps as it empties and greys when nothing is left (the jar's powder level before 23 December 2026)
+        cocoaImg.rectTransform.localScale = new Vector3(1f, cocoa <= 0 ? 0.74f : 0.86f + 0.14f * cocoa / Mathf.Max(1, CookieShop.Serves), 1f); cocoaImg.color = cocoa <= 0 ? new Color(0.78f, 0.78f, 0.78f) : Color.white;
         for (var m = 0; m < 2; m++) if (mugImg[m] != null) mugImg[m].sprite = P(mugFull[m] ? "mug_full" : mugStir[m] ? "mug_mix" : "mug_empty");
     }
 
     // ---- hot cocoa: the powder jar and the red mugs ----
-    private const float StirSeconds = 0.8f;
+    /// Making a cocoa takes about three seconds, like the coffee machine's cup: the bag tips over the mug and pours its
+    /// powder (CocoaPourSeconds), then the spoon stirs (CocoaStirSeconds)
+    public static float CocoaPourSeconds = 1.1f, CocoaStirSeconds = 1.9f;
+    private const float CocoaBagW = 140f, CocoaBagH = 152f;   // a little smaller than the kitchen's bag (196 x 212)
+    private bool pouring; private Image cocoaTray;
     private int Mugs => CookieShop.Owned(CookieShop.Mug) ? 2 : 1;
-    /// The cocoa jar: a spoonful into the first empty mug, a spoon stirs it, and the mug is full (one serve off the jar).
-    public void TapCocoaJar()
+    /// The cocoa station: the bag, the mugs and their tray are one object. A full mug that somebody ordered is served;
+    /// else a cocoa is made in an empty mug (m: the mug tapped, -1 the bag or the tray).
+    public void TapCocoa(int m)
     {
-        if (!running) return; var m = -1;
-        for (var i = 0; i < Mugs; i++) if (mugImg[i] != null && !mugFull[i] && !mugStir[i]) { m = i; break; }
-        if (m < 0 || cocoa <= 0) { Nope(cocoaImg.rectTransform); return; }   // every mug full or stirring, or the jar empty (the bag in the kitchen fills it)
-        cocoa--; mugStir[m] = true; DrawDrinks(); Sfx("Chapter3/sfx/stir", "Chapter3/sfx/sprinkle");
-        StartCoroutine(Stir(m));
+        if (!running || !CocoaOn) return;
+        if (m >= 0 && m < Mugs && mugFull[m]) { TapMug(m); return; }
+        if (m < 0 && Wanting(2)) for (var i = 0; i < Mugs; i++) if (mugFull[i]) { TapMug(i); return; }
+        var to = m >= 0 && m < Mugs && !mugFull[m] && !mugStir[m] ? m : -1;
+        if (to < 0 && m < 0) for (var i = 0; i < Mugs; i++) if (mugImg[i] != null && !mugFull[i] && !mugStir[i]) { to = i; break; }
+        if (to < 0)
+        {
+            for (var i = 0; i < Mugs; i++) if (mugStir[i]) return;   // being made: wait for it
+            for (var i = 0; i < Mugs; i++) if (mugFull[i]) { TapMug(i); return; }   // made, and nobody wants one: the mug says no
+            return;
+        }
+        if (pouring) return;   // the bag is over the other mug
+        if (cocoa <= 0) { Nope(cocoaImg.rectTransform); return; }   // the bag is empty: the big bag in the kitchen fills it
+        cocoa--; mugStir[to] = true; DrawDrinks(); StartCoroutine(MakeCocoa(to));
+    }
+    public void TapCocoaJar() => TapCocoa(-1);   // the name the test scripts know
+    private IEnumerator MakeCocoa(int m)
+    {
+        var bag = cocoaImg != null ? cocoaImg.rectTransform : null; var mug = mugImg[m] != null ? mugImg[m].rectTransform : null;
+        if (bag != null && mug != null)
+        {
+            // the bag lifts, tips over the mug and the powder falls in
+            pouring = true; var home = bag.anchoredPosition; var over = new Vector2(mug.anchoredPosition.x - 124f, home.y + 44f); var next = 0f;
+            bag.SetAsLastSibling(); Sfx("Chapter3/sfx/sprinkle");
+            for (var t = 0f; t < CocoaPourSeconds; t += Time.deltaTime)
+            {
+                if (bag == null || mug == null) break;
+                var k = t / CocoaPourSeconds; var lift = Mathf.SmoothStep(0f, 1f, k < 0.25f ? k / 0.25f : k > 0.8f ? (1f - k) / 0.2f : 1f);
+                bag.anchoredPosition = Vector2.Lerp(home, over, lift); bag.localEulerAngles = new Vector3(0f, 0f, -60f * lift);
+                if (lift > 0.9f && t >= next)
+                {
+                    next = t + 0.045f;
+                    var d = Img("Powder", tableLayer, null, mug.anchoredPosition + new Vector2(Random.Range(-14f, 6f), 74f), new Vector2(9f, 9f)); d.color = new Color(0.42f, 0.25f, 0.14f); d.raycastTarget = false;
+                    StartCoroutine(PowderFall(d.rectTransform, mug.anchoredPosition.y + 24f));
+                }
+                yield return null;
+            }
+            if (bag != null) { bag.anchoredPosition = home; bag.localEulerAngles = Vector3.zero; }
+            pouring = false;
+        }
+        Sfx("Chapter3/sfx/stir", "Chapter3/sfx/pour");
+        yield return Stir(m);
+    }
+    private static IEnumerator PowderFall(RectTransform rt, float toY)
+    {
+        var y0 = rt.anchoredPosition.y; rt.localEulerAngles = new Vector3(0f, 0f, 45f);
+        for (var t = 0f; t < 0.22f; t += Time.deltaTime) { if (rt == null) yield break; var k = t / 0.22f; rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, Mathf.Lerp(y0, toY, k * k)); yield return null; }
+        if (rt != null) Destroy(rt.gameObject);
     }
     private IEnumerator Stir(int m)
     {
         var mug = mugImg[m] != null ? mugImg[m].rectTransform : null; RectTransform rt = null;
         if (mug != null) { var sp = Img("Spoon", mug, P("spoon"), Vector2.zero, new Vector2(22f, 85f)); sp.raycastTarget = false; rt = sp.rectTransform; rt.pivot = new Vector2(0.5f, 0.12f); }
-        for (var t = 0f; t < StirSeconds; t += Time.deltaTime)
+        for (var t = 0f; t < CocoaStirSeconds; t += Time.deltaTime)
         {
-            var a = t / StirSeconds * Mathf.PI * 6f;   // three turns round the cocoa's middle (the mug picture's cocoa: 40 % across, a quarter down)
+            var a = t / CocoaStirSeconds * Mathf.PI * 12f;   // six turns round the cocoa's middle (the mug picture's cocoa: 40 % across, a quarter down)
             if (rt != null) { rt.anchoredPosition = new Vector2(-10f + 12f * Mathf.Cos(a), 20f + 4f * Mathf.Sin(a)); rt.localEulerAngles = new Vector3(0f, 0f, 10f * Mathf.Cos(a)); }
             yield return null;
         }
         if (rt != null) Destroy(rt.gameObject);
         mugStir[m] = false; mugFull[m] = true; DrawDrinks();
+        if (mug != null) { StartCoroutine(Pop(mug)); Sfx("Audio/pop"); }   // ready: the mug hops
     }
     /// A full mug: to the customer who wants a cocoa (it waits when nobody does); an empty mug stands there again at once.
     public void TapMug(int m)
@@ -1103,7 +1172,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private void MakeDirty(int s)
     {
         if (s < 0 || seatTop[s] == null) return;
-        dirty[s] = true; ShowTable(s, seatFood[s], true);
+        // the glass or the mug goes with the customer: only the empty plate waits for the wipe (owner, 23 December 2026:
+        // "right now the glass are full, or just remove the glass/mug off the table")
+        dirty[s] = true; seatFood[s].RemoveAll(i => i.kind != 0); ShowTable(s, seatFood[s], true);
         var sign = Img("CleanMe", seatTop[s], P("clean_sign") ?? Resources.Load<Sprite>("DailyTreats/sparkles"), new Vector2(0f, 150f), new Vector2(120f, 120f));
         Tap(sign, () => { if (running && !cleaning[s]) StartCoroutine(CleanTable(s)); });   // no tip after the day has ended (review, 22 December 2026)
         StartCoroutine(Pop(sign.rectTransform)); StartCoroutine(Bob(sign.rectTransform)); Sfx("Audio/pop");
@@ -1467,13 +1538,13 @@ public static class CookieShop
     public static int Batch => Owned(Sheet) ? 6 : Chapter3Proto.BatchSize;
     /// Cookies on the decorating board at once: one, two with the big decorating tray
     public static int BoardSlots => Owned(Board) ? 2 : 1;
-    public static int Serves => Owned(Pot) ? 8 : Chapter3Proto.DrinkServes;
+    public static int Serves => Chapter3Proto.DrinkServes;   // the big cocoa jar is gone (owner, 23 December 2026: "in shop, remove big coca jar item, remove second milk bottle item")
     /// Milk on the table: one bottle of Serves, two with the second bottle
-    public static int MilkServes => Serves * (Owned(Milk) ? 2 : 1);
+    public static int MilkServes => Serves;   // the second milk bottle is gone (23 December 2026)
     /// The serve plate is on the table: always since 23 December 2026 (owner: "where is the serve plate?" ... "add one, bright
     /// yellow color"); it was a shop card (Plate, kept in Defs for old saves, no longer sold: ShopManager skips it)
     public static bool PlateOn => true;
-    public static bool Sold(string name) => name != Plate;
+    public static bool Sold(string name) => name != Plate && name != Pot && name != Milk;   // Pot and Milk stay in Defs for old saves only
     /// The big decorating tray is sold once chapter 3's day 2 is done (owner, 23 December 2026: "somewhere around day three
     /// or day two to be unlocked"), so it is first used on day 3
     public static bool BoardOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= 2 || Owned(Board); } }

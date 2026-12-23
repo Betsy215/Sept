@@ -16,14 +16,19 @@ public static class Chapter
     /// Twelve days each since 21 December 2026, 10 main days and 2 bonus days (owner: "let's make each cahpter longer,
     /// chapter 1 and 2 to be 10 days by default and each has 2 bonus days"); chapter 3 the same. A save of the ten-day
     /// chapters keeps its days in place (SessionManager.MigrateToTwelveDays).
-    public static readonly int[] DaysPerChapter = { 12, 12, 12 };
+    /// Chapter 3 has fifteen days since 23 December 2026, 12 main days and 3 bonus days (owner: "i want to make chapter 3
+    /// longer than previous ones, maybe around 15 days total, 3 of them are bonus days"). It is the last chapter, so no
+    /// day index of a save moves.
+    public static readonly int[] DaysPerChapter = { 12, 12, 15 };
     /// The chapters of 18 to 21 December 2026: 7 main days and 3 bonus days, 10 each (the migrations count in them).
     public const int MidDays = 10, MidBonus = 3, MidMain = MidDays - MidBonus;
     /// The chapters' lengths before 18 December 2026: what an older save's day indexes count in (SessionManager's migration).
     public static readonly int[] OldDaysPerChapter = { 12, 16, 10 };   // chapter 3 never had other days
     /// Bonus days at a chapter's end (the map hides them until the last main day is reached).
     public const int BonusDays = 2;
-    public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDays;
+    /// A chapter's bonus days: two, chapter 3 three (23 December 2026).
+    public static int BonusDaysIn(int chapter) => chapter == 3 ? 3 : BonusDays;
+    public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDaysIn(chapter);
     /// The scene's LevelManager.allLevels still holds the 28 old days (Level1-12, then Level17-32). A day plays the old
     /// day at this place in that list: chapter 1 keeps days 1-7 and takes the three hardest (old 10-12) as its bonus
     /// days; chapter 2 keeps its first ten (they differ only on day 1).
