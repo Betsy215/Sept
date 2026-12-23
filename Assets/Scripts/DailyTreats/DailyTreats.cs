@@ -18,6 +18,11 @@ public class DailyTreats : MonoBehaviour
     public const string LastKey = "ftc.daily.last";       // yyyy-MM-dd of the last collect
     public const string StreakKey = "ftc.daily.streak";   // days collected in the current row, 1..RowDays
     public const string PendingKey = "ftc.daily.pending"; // coins collected with no game running
+    public const string PendingStarsKey = "ftc.daily.pendingStars"; // the gift day's star, paid with the coins
+    /// The last day of the row also gives a star to spend (owner, 23 December 2026, on the day 4 card: "show the star
+    /// reward with more effects so that player know there's a star being rewarded"; until then the trail's star was a
+    /// picture only).
+    public const int GiftStars = 1;
 
     public const int DailyCoins = 20;   // 50 until 20 December 2026: the amounts follow the new money rule (a day pays about 200)
     public const int RowDays = 4;       // the row's length; its last day gives the gift
@@ -79,6 +84,14 @@ public class DailyTreats : MonoBehaviour
     {
         var p = PlayerPrefs.GetInt(PendingKey, 0);
         if (p > 0) { PlayerPrefs.DeleteKey(PendingKey); PlayerPrefs.Save(); }
+        return p;
+    }
+
+    /// <summary>Stars from the gift day collected with no game running; Continue or a new game adds them.</summary>
+    public static int TakePendingStars()
+    {
+        var p = PlayerPrefs.GetInt(PendingStarsKey, 0);
+        if (p > 0) { PlayerPrefs.DeleteKey(PendingStarsKey); PlayerPrefs.Save(); }
         return p;
     }
 
@@ -204,6 +217,23 @@ public class DailyTreats : MonoBehaviour
             var g = NewImage("G" + ch, rewardImage.rectTransform, gs, AmountTint);
             Place(g.rectTransform, gx + gw / 2f, 0f, gw, 144f); gx += gw - 5f;
         }
+        if (day == RowDays && GiftStars > 0)
+        {
+            // the gift day: "+60" then the star and "+1", the row centred and a little smaller so it stays inside the card
+            gx += 46f;
+            var rs = NewImage("RewardStar", rewardImage.rectTransform, starSprite, Color.white);
+            Place(rs.rectTransform, gx + 66f, 6f, 132f, 132f); gx += 132f;
+            foreach (var ch in "+" + GiftStars)
+            {
+                var gs = Load(ch == '+' ? "glyph_plus" : "glyph_" + ch); if (gs == null) continue;
+                var gw = 144f * gs.rect.width / gs.rect.height;
+                var g = NewImage("GStar" + ch, rewardImage.rectTransform, gs, AmountTint);
+                Place(g.rectTransform, gx + gw / 2f, 0f, gw, 144f); gx += gw - 5f;
+            }
+            var shift = -(-220f + gx) / 2f;
+            foreach (RectTransform c in rewardImage.rectTransform) c.anchoredPosition += new Vector2(shift, 0f);
+            rewardImage.rectTransform.localScale = Vector3.one * (RewardScale / 0.8f) * 0.82f;
+        }
         rewardImage.gameObject.SetActive(false);
 
         collectButton = NewImage("Collect", canvasRect, collectSprite, Color.white);
@@ -296,6 +326,7 @@ public class DailyTreats : MonoBehaviour
         // Always held until the player taps Continue or New, which both pay it (paying into the running game here
         // lost it when the player then started a new game)
         PlayerPrefs.SetInt(PendingKey, PlayerPrefs.GetInt(PendingKey, 0) + amount);
+        if (day == RowDays && GiftStars > 0) PlayerPrefs.SetInt(PendingStarsKey, PlayerPrefs.GetInt(PendingStarsKey, 0) + GiftStars);
         // The day the popup was opened for, so a tap just after midnight doesn't use up the next day
         PlayerPrefs.SetString(LastKey, dueDate.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
         PlayerPrefs.SetInt(StreakKey, day);

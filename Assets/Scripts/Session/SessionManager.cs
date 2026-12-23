@@ -859,6 +859,7 @@ public class SessionManager : MonoBehaviour
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
+        currentSession.starsGranted += DailyTreats.TakePendingStars();   // the gift day's star (23 December 2026)
         SaveSession();
 
         // Kitchen bakes and cooldowns live in static/persistent helpers; a new game starts them fresh
@@ -880,6 +881,8 @@ public class SessionManager : MonoBehaviour
             // Daily Treats collected on the menu
             var treats = DailyTreats.TakePending();
             if (treats > 0) { currentSession.totalScore = RoundToCents(currentSession.totalScore + treats); SaveSession(); }
+            var treatStars = DailyTreats.TakePendingStars();   // the gift day's star (23 December 2026)
+            if (treatStars > 0) { currentSession.starsGranted += treatStars; SaveSession(); }
 
             // Set the level manager to continue from the correct level (only if available)
             if (levelManager != null) levelManager.SetCurrentLevel(currentSession.currentLevel);

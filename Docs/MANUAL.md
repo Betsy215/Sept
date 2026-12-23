@@ -317,6 +317,19 @@ The style rules, the looks per place and how to brief ChatGPT and Gemini are in 
 - Buttons and shop cards are iced cookies (Gemini's look, `Store/cookies_2026-11-17`); panels are paper.
 - Use `Store/artkit/venv/bin/python` for image scripts. Hand-offs go to the flat iCloud folder (section 3).
 
+**Visual check list** (owner, 23 December 2026: "add this kind of thing to your documentation so in the future ... these
+are the things you should check"). For every new or changed screen, in an editor shot at phone size:
+
+- **Inside the frame lines.** A card or panel with a drawn border or inner line: everything (buttons, text, icons)
+  stays inside that line with clear padding (about 4 % of the card width); nothing touches or crosses a line. Measure
+  the line's inside in the picture's pixels and size the content from it, as `MapScreen.OpenUnlockCard` does.
+- **Layers.** Bubbles, receipts and popups sit over the scene art and the hen; only the pause and settings panels go over
+  them. Check the canvases' sorting orders when a new layer is added.
+- **Fit to content.** Bubbles and badges hug what is in them; no big empty areas inside a frame.
+- **Perspective.** Things on a table follow that table's angle (a flat top shows its plates nearly edge-on).
+- **Surfaces.** Cream stages are smooth and flat; texture or dots only where the design adds a decoration.
+- Text fits its box at the longest wording; fonts match the screen's other buttons; nothing under the notch or the home bar.
+
 ## 9. Store and release
 
 The steps are in `Docs/ios-testing-and-release.md` (test build: setver/getver, `bash Docs/tools/test_build.sh

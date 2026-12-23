@@ -305,7 +305,49 @@ public class DailyTreatsPreview : MonoBehaviour
         ShowReward(reward, false);
         sparkles.gameObject.SetActive(true); StartCoroutine(PopIn(sparkles.transform, 0f, 1f, 0.3f));
         CoinSound();
+        var giftStar = reward.transform.Find("RewardStar") as RectTransform;
+        if (giftStar != null) yield return StarShine(giftStar);
         yield return Wait(0.8f);
+    }
+
+    /// The gift day's star (owner, 23 December 2026: the star reward was not obvious): after the coins it pops in big
+    /// with a turning gold glow behind it, a gold burst and the star chime, and the trail's star flashes with it
+    private IEnumerator StarShine(RectTransform star)
+    {
+        star.localScale = Vector3.zero;
+        yield return Wait(0.35f);
+        var glow = Img("StarGlow", star.parent, Disc, new Color(1f, 0.86f, 0.40f, 0f)); glow.transform.SetSiblingIndex(star.GetSiblingIndex());
+        var gr = glow.rectTransform; Place(gr, star.anchoredPosition.x, star.anchoredPosition.y, 250f, 250f);
+        var rays = Img("StarRays", star.parent, Sprites.Sparkle, new Color(1f, 0.93f, 0.60f, 0f)); rays.transform.SetSiblingIndex(star.GetSiblingIndex());
+        var rr = rays.rectTransform; Place(rr, star.anchoredPosition.x, star.anchoredPosition.y, 330f, 330f);
+        Sfx("Audio/Stars/chime_fin3");
+        var at = (Vector2)canvas.InverseTransformPoint(star.position);
+        Burst(at, Sprites.Sparkle, 14, 260f, 520f, 0f, 0.7f, 22f, 40f, new[] { Gold, Color.white, Cream }, 0f);
+        var trail = Find("Star");
+        if (trail != null) Burst(trail.anchoredPosition, Sprites.Sparkle, 8, 160f, 300f, 0f, 0.5f, 16f, 26f, new[] { Gold, Color.white }, 0f);
+        yield return Tween(0.45f, k =>
+        {
+            if (star == null) return;
+            star.localScale = Vector3.one * (1.45f * Back(k)); star.localRotation = Quaternion.Euler(0f, 0f, (1f - k) * 40f);
+            glow.color = new Color(1f, 0.86f, 0.40f, 0.75f * k); rays.color = new Color(1f, 0.93f, 0.60f, 0.85f * k);
+            if (trail != null) trail.localScale = Vector3.one * (1f + 0.5f * Mathf.Sin(k * Mathf.PI));
+        });
+        yield return Tween(0.3f, k => { if (star != null) star.localScale = Vector3.one * Mathf.Lerp(1.45f, 1.15f, k); });
+        StartCoroutine(StarGlowLoop(star, gr, rr, glow, rays));
+    }
+
+    /// The star keeps breathing and its rays keep turning while the card stays open
+    private IEnumerator StarGlowLoop(RectTransform star, RectTransform gr, RectTransform rr, Image glow, Image rays)
+    {
+        var t = 0f;
+        while (star != null && gr != null && rr != null)
+        {
+            t += Time.deltaTime; var b = 0.5f + 0.5f * Mathf.Sin(t * 4f);
+            star.localScale = Vector3.one * (1.12f + 0.08f * b);
+            gr.localScale = Vector3.one * (0.92f + 0.16f * b); glow.color = new Color(1f, 0.86f, 0.40f, 0.5f + 0.3f * b);
+            rr.localRotation = Quaternion.Euler(0f, 0f, t * 40f);
+            yield return null;
+        }
     }
 
     /// The last day's gift: shakes harder and harder, then opens in a burst

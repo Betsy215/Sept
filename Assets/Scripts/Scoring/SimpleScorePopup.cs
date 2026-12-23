@@ -39,6 +39,9 @@ public class SimpleScorePopup : MonoBehaviour
     /// Where the next receipt goes, on screen: the served customer's bubble (set by OrderSystem.CompleteOrder just before
     /// the points are awarded; used once). Unset: the old place in the middle.
     public static Vector2? NextAtScreen;
+    /// The next receipt rises from NextAtScreen itself, not from the mirrored place at the old height (chapter 3's
+    /// cleaned table, owner 23 December 2026: "show the receipt card above that table"); used once.
+    public static bool NextExact;
     /// The tutorial's tip lesson (30 November 2026): the next receipt stays this many seconds longer (used once), and where
     /// the receipt on screen is now, so the hand can point at its tips line and the note can sit right under it.
     public static float HoldNext;
@@ -347,6 +350,7 @@ public class SimpleScorePopup : MonoBehaviour
             {
                 // the parent's pivot to its centre, where a new RectTransform's anchors are
                 var r = parentRect.rect; local -= new Vector2(r.center.x, r.center.y);
+                if (NextExact) { rectTransform.anchoredPosition = local; popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer; NextAtScreen = null; NextExact = false; return popup; }
                 // the two places mirror each other about the screen's middle (owner, 18 November 2026: "position them
                 // symmetrically on the left and right. don't go too much towards the edge"): the served side picks the
                 // place; the receipt (300 wide at its full 1.2 size) stays 60 inside the edge
@@ -361,7 +365,7 @@ public class SimpleScorePopup : MonoBehaviour
                 popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer;
             }
         }
-        NextAtScreen = null;
+        NextAtScreen = null; NextExact = false;
 
         // The receipt restyled as a till receipt (owner, 19 November 2026: "restyle the receipt card too ... improve our
         // receipt using that style"; "don't put title text on receipt"): zigzag ends, dashed lines, no title (Resources/UI/receipt_paper, the same

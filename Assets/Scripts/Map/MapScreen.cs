@@ -588,15 +588,18 @@ public class MapScreen : MonoBehaviour
         popup = new GameObject("UnlockCard", typeof(RectTransform)); var root = popup.GetComponent<RectTransform>(); root.SetParent(canvasRect, false); Stretch(root);
         var dim = NewImage("Dim", root, null); dim.color = new Color(0.08f, 0.06f, 0.12f, 0.6f); Stretch(dim.rectTransform);
         var panel = NewImage("Panel", root, Load("day_paper")); panel.preserveAspect = false; Place(panel.rectTransform, new Vector2(0f, 40f), new Vector2(780f, 820f));
+        // Everything stays inside the paper's red inner line with room to spare (owner, 23 December 2026: the button
+        // crossed it). day_paper.png is 866 px with the line's inside at 77-789, so on this 780 x 820 card the inside is
+        // x -320..320, y -337..337; the cookie's visible part (530 x 260 of its 701 x 354 picture) ends at y -294.
         var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
         // owner, 22 December 2026 (qa.price3): no chapter name or other words on the card, only "Unlock with N stars"
         // and one unlock button at the bottom, enabled or disabled; a tap outside the card closes it
         dim.gameObject.AddComponent<Button>().onClick.AddListener(CloseDay);
-        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-125f, 150f), new Vector2(190f, 190f));   // a gap before the number (owner, 22 December 2026)
-        var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.MidlineLeft; Place(amount.rectTransform, new Vector2(160f, 150f), new Vector2(260f, 190f));
+        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-125f, 165f), new Vector2(190f, 190f));   // a gap before the number (owner, 22 December 2026)
+        var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.MidlineLeft; Place(amount.rectTransform, new Vector2(160f, 165f), new Vector2(260f, 190f));
         var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars", 56f, new Color(0.47f, 0.31f, 0.20f));
-        line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -30f), new Vector2(720f, 90f));
-        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -245f), new Vector2(560f, 283f));   // NEW GAME's cookie and lettering since 22 December 2026 evening (owner: "the text style still doesn't look exactly the same as the existing buttons"); was 481 x 299, 1.3 times the first one
+        line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -10f), new Vector2(600f, 90f));
+        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -200f), new Vector2(470f, 237f));   // NEW GAME's cookie and lettering since 22 December 2026 evening (owner: "the text style still doesn't look exactly the same as the existing buttons"); was 481 x 299, 1.3 times the first one
         var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
         if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });
         else b.color = new Color(0.62f, 0.62f, 0.62f, 0.75f);   // disabled: greyed, not pressable

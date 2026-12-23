@@ -58,7 +58,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private static readonly Design[] Designs =
     {
         new Design { shape = 0, steps = "03j",  day = 1, name = "White Christmas tree" },   // green frills since 22 December 2026 (owner: the yellow hid on the order icon)
-        new Design { shape = 1, steps = "50",   day = 1, name = "Pink snowflake mitten" },
+        new Design { shape = 1, steps = "50j",  day = 1, name = "Pink snowflake mitten" },   // the snowflakes from the jar since 23 December 2026 (owner: "the surface should be smooth and flat ... those little snows is decoration, not white cream")
         new Design { shape = 2, steps = "02j",  day = 2, name = "Gingerbread in a red dress" },
         new Design { shape = 0, steps = "36j",  day = 3, name = "Green tree with lights" },
         new Design { shape = 2, steps = "03j",  day = 4, name = "Gingerbread in overalls" },
@@ -137,7 +137,11 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // repainted table (Store/cchapter_2026-12-22_room2/table5.py: top oval 0.48 of its width, 250 wide on screen, food flattened to match) with
     // its top-oval centre at 44.5 % of the screen (the lap, just over the knee row 0.43), the feet on the floor at ~56 %. SmallTableTopAt = the oval's centre
     // from the picture's top. (Round 4: x 430 beside them, top 0.40, 280 x 373, the thin-topped recolour.)
-    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 278f, SmallTableH = 346f, SmallTableTopAt = 62f / 346f;
+    // round 6 (owner, 23 December 2026: "I want the table perspective like the previous one ... the plates and the things on
+    // it should be barely visible because of the angle of the table"): round 4's table picture again (thin top, oval about
+    // 0.21 of its width, its centre 26 px from the top of the 346 px picture), still before each customer; the plate and
+    // crumbs flattened to 0.38 of their height (Store/cchapter_2026-12-22_room2/tableback.py).
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 280f, SmallTableH = 373f, SmallTableTopAt = 26f / 346f;
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -225,6 +229,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             SpriteRenderer body = null; foreach (var r in hen.GetComponentsInChildren<SpriteRenderer>()) if (r.name == "Hen") body = r;
             var at = root.TransformPoint(new Vector3((ShelfX - 0.5f) * root.rect.width, (0.5f - ShelfTop) * root.rect.height, 0f));
             if (body != null) hen.transform.position += new Vector3(at.x - body.bounds.center.x, at.y - (body.bounds.min.y + body.bounds.size.y * HenFoot), 0f);
+            // on the shelf she stands where the receipts and the counter bubble pass: under them (owner, 23 December 2026:
+            // "the receipt card shows under the chicken ... the order bubble is also below the chicken"). The room's canvas is
+            // at -5, the bubbles at -1 (their own canvas, below), the game's canvas with the receipts at 0.
+            foreach (var r in hen.GetComponentsInChildren<Renderer>(true)) { r.sortingLayerName = "Default"; r.sortingOrder = -2; }
         }
         // a cream that opens today shines in its slot the first time the day is played
         if (day >= 2 && sm != null && !sm.IsDayDone(level.CurrentDayIndex))
@@ -300,7 +308,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var side = s == 0 ? -1f : 1f; var topY = hh * (0.5f - SmallTableTopLine);
             var st = Img("SeatTable" + s, cafe, P("smalltable_tall") ?? P("smalltable"), new Vector2(side * SmallTableX, topY - SmallTableH * (0.5f - SmallTableTopAt)), new Vector2(SmallTableW, SmallTableH)); st.raycastTarget = false; st.preserveAspect = false;
             var hold = new GameObject("OnTable" + s, typeof(RectTransform)); seatTop[s] = (RectTransform)hold.transform; seatTop[s].SetParent(cafe, false);
-            seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(230f, 110f);   // the top oval
+            seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(230f, 52f);   // the top oval
             seatTop[s].anchoredPosition = new Vector2(side * SmallTableX, topY);
             dirty[s] = cleaning[s] = false; seatFood[s].Clear();
         }
@@ -363,6 +371,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         cocoaTxt = Txt("Left", cocoaImg.rectTransform, "", 44f, Color.white, new Vector2(40f, -58f), new Vector2(80f, 56f)); Outline(cocoaTxt);
         DrawDrinks();
         bubbleLayer = Layer("Bubbles", cafe);
+        if (Real)
+        {
+            // over the hen on her shelf (round 6), under the game's canvas (pause, settings, receipts)
+            var bubCanvas = bubbleLayer.gameObject.AddComponent<Canvas>(); bubCanvas.overrideSorting = true; bubCanvas.sortingLayerName = "Default"; bubCanvas.sortingOrder = -1;
+            bubbleLayer.gameObject.AddComponent<GraphicRaycaster>();
+        }
         fxLayer = Layer("Working", cafe);   // the icing bag or the jar at work over a cookie
 
         // top line: money, customers, quit (the test screen only; in the game the hen, the pause and the settings buttons)
@@ -737,6 +751,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The counter customer's bubble: bigger since 22 December 2026 (owner: the cookies have a lot of detail; only the
     /// middle bubble is big, the seated customers order drinks in small ones). It was 0.9.
     public const float CounterBubble = 1.25f;
+    /// The white inside of each bubble picture { left, top, right, bottom } (measured 23 December 2026), for HugBox use.
+    private static readonly float[][] HugBox = { new[] { 48f, 46f, 234f, 236f }, new[] { 48f, 46f, 234f, 402f }, new[] { 48f, 46f, 398f, 402f } };
     private static readonly float[][] BubbleBox = { new[] { 282f, 320f, 44f, 40f, 238f, 215f }, new[] { 282f, 484f, 44f, 42f, 238f, 372f }, new[] { 446f, 484f, 48f, 42f, 398f, 372f } };
     private void Order(Guest g, bool first, Vector2 bubbleFoot, float size)
     {
@@ -755,13 +771,23 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         }
         else g.order.Add(new Item { kind = RandomDrink() });   // at the table only drinks (owner, 22 December 2026)
         g.patienceMax = g.patience = first ? StandPatience + PatiencePerExtraItem * (g.order.Count - 1) : SeatPatience; g.since = clock;
-        var n = g.order.Count; var box = BubbleBox[n - 1]; var bw = box[0] * size; var bh = box[1] * size;
+        var n = g.order.Count; var box = BubbleBox[n - 1];
+        var cols = n == 3 ? 2 : 1; var rows = n == 1 ? 1 : 2;
+        // the bubble hugs what is in it (owner, 23 December 2026: "too many empty spaces ... make the bubble hug the content
+        // more"): without the waiting bar the items fill the white inside (HugBox) and the bubble shrinks round them, the
+        // cookies keeping the size on screen they had
+        var oldSide = Mathf.Min((box[4] - box[2]) / cols, (box[5] - box[3] - 18f) / rows) * 0.84f;
+        float inL = box[2], inT = box[3], inR = box[4], inB = box[5] - 18f, fill = 0.84f;
+        if (NoPatience) { var hb = HugBox[n - 1]; inL = hb[0]; inT = hb[1]; inR = hb[2]; inB = hb[3]; fill = 0.95f; }
+        var cw = (inR - inL) / cols; var ch = (inB - inT) / rows; var newSide = Mathf.Min(cw, ch) * fill;
+        size *= oldSide / newSide;
+        var bw = box[0] * size; var bh = box[1] * size;
         var b = Img("Bubble", bubbleLayer, P("bubble" + n), bubbleFoot + new Vector2(0f, bh * 0.5f), new Vector2(bw, bh)); b.preserveAspect = false; b.raycastTarget = false; g.bubble = b.rectTransform;
         if (g.order.Exists(i => i.kind != 0)) Tap(b, () => TapBubble(g));   // drinks are served on the bubble (TapBubble)
-        var cols = n == 3 ? 2 : 1; var rows = n == 1 ? 1 : 2; var cw = (box[4] - box[2]) / cols; var ch = (box[5] - box[3] - 18f) / rows; var side = Mathf.Min(cw, ch) * 0.84f * size;
+        var side = newSide * size;
         for (var k = 0; k < n; k++)
         {
-            var it = g.order[k]; var at = new Vector2((box[2] + (k % cols + 0.5f) * cw - box[0] * 0.5f) * size, (box[1] * 0.5f - box[3] - (k / cols + 0.5f) * ch) * size);
+            var it = g.order[k]; var at = new Vector2((inL + (k % cols + 0.5f) * cw - box[0] * 0.5f) * size, (box[1] * 0.5f - inT - (k / cols + 0.5f) * ch) * size);
             if (it.kind == 0) it.view = CookieView(g.bubble, new Cookie { shape = it.shape, steps = Designs[it.design].steps }, true, side, at);
             else { var cup = Img("Cup", g.bubble, P(it.kind == 1 ? "cup_milk" : "mug_full"), at, new Vector2(side, side * 0.9f)); cup.raycastTarget = false; it.view = cup.rectTransform; }
         }
@@ -827,12 +853,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             for (var k = 0; k < drinks.Count; k++)
             {
                 var milk = drinks[k].kind == 1; var size = milk ? new Vector2(50f, 66f) : new Vector2(74f, 65f);
-                var x = plateOn ? 64f + k * 30f : -26f + k * 56f; var y = (plateOn ? 14f : 0f) + size.y * 0.5f;   // standing on the back half of the top
+                var x = plateOn ? 64f + k * 30f : -26f + k * 56f; var y = (plateOn ? 6f : -2f) + size.y * 0.5f;   // standing on the back half of the top
                 var cup = Img("Drink", t, P(milk ? "table_milk" : "table_cocoa") ?? P(milk ? "cup_milk" : "cup_cocoa"), new Vector2(x, y), size); cup.raycastTarget = false;
             }
         if (plateOn)
         {
-            var pl = Img(empty ? "Crumbs" : "Plate", t, P(empty ? "table_plate" : "table_cookies"), new Vector2(px, empty ? -4f : 2f), empty ? new Vector2(150f, 76f) : new Vector2(150f, 80f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
+            var pl = Img(empty ? "Crumbs" : "Plate", t, P(empty ? "table_plate" : "table_cookies"), new Vector2(px, empty ? -1f : 0f), empty ? new Vector2(150f, 36f) : new Vector2(150f, 38f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
         }
     }
 
@@ -873,7 +899,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (cloth != null) Destroy(cloth.gameObject);
         ShowTable(s, null, false); seatFood[s].Clear(); dirty[s] = false; cleaning[s] = false;
         // the seated customer's tip: $ 5 each (owner, 22 December 2026), with the game's receipt and sound
-        if (Real && running) { var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f); }
+        if (Real && running)
+        {
+            // the receipt rises from this table (owner, 23 December 2026), not the middle of the screen
+            SimpleScorePopup.NextAtScreen = SimpleScorePopup.ScreenPointOf(t); SimpleScorePopup.NextExact = true;
+            var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f);
+        }
         else money += SeatTip;
         Hud(); Sfx("Audio/Stars/chime_2");
     }
