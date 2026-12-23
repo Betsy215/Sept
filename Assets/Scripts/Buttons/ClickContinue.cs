@@ -121,6 +121,7 @@ public class ClickContinue : MonoBehaviour, IPointerDownHandler, IPointerUpHandl
         // Stop main menu music
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
 
+        MapScreen.EnterChapter = false;   // the game map, never a chapter's days (owner, 23 December 2026: "continue show game map too")
         SceneTransitionManager.Instance.TransitionToScene(_sceneName);
     }
 }

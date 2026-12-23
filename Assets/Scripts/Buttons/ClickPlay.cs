@@ -98,8 +98,10 @@ public class ClickPlay : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
 
-        // A new game opens with the tutorial (day 0) before the map ever shows; the tutorial ends on the map
-        var scene = TutorialDirector.IsDue(SessionManager.Instance) ? TutorialDirector.GameScene : _sceneName;
-        SceneTransitionManager.Instance.TransitionToScene(scene);
+        // A new game opens on the game map, the hand on chapter 1 (owner, 23 December 2026: "when a new game start, show game
+        // map first, continue show game map too"); the tutorial (day 0) runs when the player opens day 1 (LevelManager,
+        // TutorialDirector.IsDue), and ends on the map. It used to open straight in the tutorial.
+        MapScreen.EnterChapter = false;
+        SceneTransitionManager.Instance.TransitionToScene(_sceneName);
     }
 }
