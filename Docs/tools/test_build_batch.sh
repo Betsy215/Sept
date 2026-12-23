@@ -19,8 +19,9 @@ if [ "$2" != "upload" ]; then
   tail -3 $BUILDS/archives/archive-$V.log | grep -E "ARCHIVE (SUCCEEDED|FAILED)" || { echo "archive failed"; tail -20 $BUILDS/archives/archive-$V.log; exit 1; }
 fi
 [ -d "$A" ] || { echo "no archive $A"; exit 1; }
-# "Failed to Use Accounts" can come and go for minutes while Xcode is signed in (22 Dec 2026: failed 18:33, the same upload
-# went through 18:42 with nothing changed), so try up to four times, two minutes apart.
+# "Failed to Use Accounts" while Xcode shows the account signed in: Xcode's session lapsed. Opening Xcode > Settings >
+# Apple Accounts renews it (22 Dec 2026: failed 18:33, went through 18:42 after the owner opened that pane; failed four
+# times 19:08-19:17 with nobody at the Mac). Try four times, two minutes apart, then re-run with 'upload' after the renewal.
 for TRY in 1 2 3 4; do
   rm -rf /tmp/ftc-upload-$V
   xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist $BUILDS/archives/exportOptions-upload.plist -exportPath /tmp/ftc-upload-$V -allowProvisioningUpdates > $BUILDS/archives/upload-$V.log 2>&1
