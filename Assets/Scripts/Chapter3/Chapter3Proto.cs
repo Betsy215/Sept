@@ -430,8 +430,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         for (var b = 0; b < Creams; b++) MakeTool(b, P(CreamOn(b) ? BagNames[b] : "bag_white_stand"), new Vector2(RackX + b * RackPitch, shelfBase + BagUp), new Vector2(BagW, BagH));
         // the trash can on the table, right of the board (owner, 23 December 2026: "we will put the trash can on table";
         // shorter and chubbier), its picture's own shape
-        var bin = P("trashbin"); var binSize = bin != null ? new Vector2(140f * bin.rect.width / bin.rect.height, 140f) : new Vector2(120f, 150f);
-        MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(330f, yFront + 22f + binSize.y / 2f), binSize);
+        // between the board and the cocoa jar, the same place every day (the jar and the mugs stand at 290 and on from day 4)
+        var bin = P("trashbin"); var binSize = bin != null ? new Vector2(118f * bin.rect.width / bin.rect.height, 118f) : new Vector2(100f, 126f);
+        MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(196f, yFront + 22f + binSize.y / 2f), binSize);
         MakeTool(ToolJar, P("jar"), new Vector2(-300f, yFront + 22f + 77f), new Vector2(100f, 154f));
         // the paper milk carton stands a little behind the glass bottle, the two overlapping (owner, 21 December 2026: "put
         // the paper packaging milk on the serve table as well ... a little behind the glass bottle"); the bottle serves,

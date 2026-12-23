@@ -145,7 +145,7 @@ public static class KitchenArrange
             // looks for a place on the table too (owner, 24 November 2026: "the default position for mixer and the tray
             // should be on the kitchen table instead of in cabinet")
             var smk = SessionManager.Instance;
-            foreach (var n in new[] { "chouxplate", "mixer" })
+            foreach (var n in new[] { "chouxplate", "mixer", "c3milk", "c3cocoa" })
             {
                 var def = System.Array.Find(Defs, x => x.name == n);
                 var isNew = smk != null && (smk.IsNewToArrange("Food:Choux") || (n == "mixer" && smk.IsNewToArrange("Food:Cake")));
@@ -448,7 +448,7 @@ public static class KitchenArrange
         // were red and Ready did nothing until the player dragged one away (play test, 30 November 2026; the live version
         // has it too). The game moves its own seated piece to a free place on the table instead.
         if (AnyRed && fresh)
-            foreach (var n in new[] { "chouxplate", "mixer" })
+            foreach (var n in new[] { "chouxplate", "mixer", "c3milk", "c3cocoa" })
             {
                 var p = Find(n);
                 if (p == null || !p.red || p.rt == null || !p.rt.gameObject.activeInHierarchy) continue;
