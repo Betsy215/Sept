@@ -433,7 +433,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // between the board and the cocoa jar, the same place every day (the jar and the mugs stand at 290 and on from day 4)
         var bin = P("trashbin"); var binSize = bin != null ? new Vector2(118f * bin.rect.width / bin.rect.height, 118f) : new Vector2(100f, 126f);
         MakeTool(ToolTrash, bin ?? Resources.Load<Sprite>("IceCream/trash") ?? P("tray"), new Vector2(196f, yFront + 22f + binSize.y / 2f), binSize);
-        MakeTool(ToolJar, P("jar"), new Vector2(-300f, yFront + 22f + 77f), new Vector2(100f, 154f));
+        // the deco jar is the candy jar without its lid, shorter, big decorations inside (owner, 23 December 2026: "just use
+        // the candy jar but remove lid, and make it shorter"), sized from its picture's own shape, standing where it stood
+        var jarPic = P("jar"); var jarSize = jarPic != null ? new Vector2(120f, 120f * jarPic.rect.height / jarPic.rect.width) : new Vector2(100f, 154f);
+        MakeTool(ToolJar, jarPic, new Vector2(-300f, yFront + 22f + jarSize.y / 2f), jarSize);
         // the paper milk carton stands a little behind the glass bottle, the two overlapping (owner, 21 December 2026: "put
         // the paper packaging milk on the serve table as well ... a little behind the glass bottle"); the bottle serves,
         // the kitchen's carton fills it up again
