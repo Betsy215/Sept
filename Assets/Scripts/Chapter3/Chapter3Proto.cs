@@ -214,7 +214,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // it should be barely visible because of the angle of the table"): round 4's table picture again (thin top, oval about
     // 0.21 of its width, its centre 26 px from the top of the 346 px picture), still before each customer; the plate and
     // crumbs flattened to 0.38 of their height (Store/cchapter_2026-12-22_room2/tableback.py).
-    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 280f, SmallTableH = 373f, SmallTableTopAt = 26f / 346f;
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 330f, SmallTableH = 456f, SmallTableTopAt = 42f / 359f;   // table 13 since 23 December 2026 (owner: "use 13 Scalloped terracotta, fluted for table, make it bigger", a round foot; Store/options_2026-12-23_tables/t13_game.py)
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -407,8 +407,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         {
             // bigger since 22 December 2026 evening ("Make the cookie trays on the serve table bigger"); with the shop's serve
             // plate in the middle they stand a little closer together, as before
-            var tx = UsePlate ? (i < 2 ? -428f + i * 222f : 206f + (i - 2) * 222f) : (i < 2 ? -403f + i * 262f : 141f + (i - 2) * 262f);
-            var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(tx, yTop - 70f), UsePlate ? new Vector2(214f, 113f) : new Vector2(TrayW, TrayW * 113f / 214f));
+            var tx = CookieShop.PlateOn ? (i < 2 ? -428f + i * 222f : 206f + (i - 2) * 222f) : (i < 2 ? -403f + i * 262f : 141f + (i - 2) * 262f);   // room for the plate in the middle (the bought plate was covered by the trays before 23 December 2026)
+            var shape = i; var t = Img("Tray" + i, tableLayer, P("tray"), new Vector2(tx, yTop - 70f), CookieShop.PlateOn ? new Vector2(214f, 113f) : new Vector2(TrayW, TrayW * 113f / 214f));
             trayRt[i] = t.rectTransform; Tap(t, () => TapTray(shape));
         }
         var pl = Img("Plate", tableLayer, P("plate"), new Vector2(0f, yTop - 70f), new Vector2(200f, 160f)); plateRt = pl.rectTransform; pl.gameObject.SetActive(CookieShop.PlateOn);
@@ -762,6 +762,16 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         Vector2 N(float x, float y) => new Vector2(x / 720f, 1f - y / 1564f);
         var go = new GameObject("Line", typeof(RectTransform), typeof(RectMask2D)); lineMask = (RectTransform)go.transform; lineMask.SetParent(cafe, false);
         lineMask.anchorMin = N(GlassL, PaneBottom); lineMask.anchorMax = N(GlassR, PaneTop); lineMask.offsetMin = lineMask.offsetMax = Vector2.zero;
+        // the whole window frame laid over the line, the day's and the night's (owner, 23 December 2026: "make sure customer
+        // outside shows behind the window frames"): window_frame(_night).png, the room's frame and bars alone, stretched over
+        // the screen like the room; the night's fades with the night (LineTick, by its name). Without them: the three bars.
+        var frameDay = P("window_frame"); var frameNight = P("window_frame_night");
+        if (frameDay != null)
+        {
+            Full("Frame", cafe, frameDay);
+            if (frameNight != null) { barsNight = Full("BarNight", cafe, frameNight); barsNight.color = new Color(1f, 1f, 1f, 0f); }
+            return;
+        }
         // the three upright bars painted again over the line, the day's and the night's (the night's fades with the night)
         foreach (var night in new[] { false, true })
         {
@@ -1461,8 +1471,10 @@ public static class CookieShop
     public static int Serves => Owned(Pot) ? 8 : Chapter3Proto.DrinkServes;
     /// Milk on the table: one bottle of Serves, two with the second bottle
     public static int MilkServes => Serves * (Owned(Milk) ? 2 : 1);
-    /// The serve plate is on the table (bought; or UsePlate, the older mixed-order flow)
-    public static bool PlateOn => Chapter3Proto.UsePlate || Owned(Plate);
+    /// The serve plate is on the table: always since 23 December 2026 (owner: "where is the serve plate?" ... "add one, bright
+    /// yellow color"); it was a shop card (Plate, kept in Defs for old saves, no longer sold: ShopManager skips it)
+    public static bool PlateOn => true;
+    public static bool Sold(string name) => name != Plate;
     /// The big decorating tray is sold once chapter 3's day 2 is done (owner, 23 December 2026: "somewhere around day three
     /// or day two to be unlocked"), so it is first used on day 3
     public static bool BoardOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= 2 || Owned(Board); } }

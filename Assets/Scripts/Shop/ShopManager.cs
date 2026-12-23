@@ -1338,6 +1338,7 @@ public class ShopManager : MonoBehaviour
         if (template == null) return;
         foreach (var d in CookieShop.Defs)
         {
+            if (!CookieShop.Sold(d.name)) continue;   // the serving plate is on the table from the start (23 December 2026)
             var have = false; foreach (var c in GetAllShopItems()) if (c != null && c.itemName == d.name) { have = true; break; }
             if (have) continue;
             var go = Instantiate(template.gameObject, template.transform.parent);
