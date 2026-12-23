@@ -132,7 +132,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // the small tables (owner, 22 December 2026 evening: "the customer to sit directly on the cushion ... the table should be
     // close to it and somehow the height should be making sense"): a bistro table (smalltable_tall: the painted table, its
     // leg longer) beside each seat, its top at the sitter's elbow, its foot on the floor before the seat
-    private const float SeatX = 235f, SmallTableX = 430f, SmallTableTopLine = 0.40f, SmallTableW = 280f, SmallTableH = 373f, SmallTableTopAt = 26f / 346f;   // round 4 (owner: "the tables should sit on the floor"): the top at 40 % of the screen, the feet on the floor in front of the window seat (about 55 %)
+    // round 5 (owner, 22 December 2026 evening: "the two tables ... should be in front of the customer, not on their side";
+    // "the table surface is very tilted ... the plate should be very visible"): each table stands before its customer, the
+    // repainted table (Store/cchapter_2026-12-22_room2/table5.py: top oval 0.48 of its width, 250 wide on screen, food flattened to match) with
+    // its top-oval centre at 44.5 % of the screen (the lap, just over the knee row 0.43), the feet on the floor at ~56 %. SmallTableTopAt = the oval's centre
+    // from the picture's top. (Round 4: x 430 beside them, top 0.40, 280 x 373, the thin-topped recolour.)
+    private const float SeatX = 235f, SmallTableX = SeatX, SmallTableTopLine = 0.445f, SmallTableW = 278f, SmallTableH = 346f, SmallTableTopAt = 62f / 346f;
     private Vector2 StandPos, StandHead; private readonly Vector2[] SeatPos = new Vector2[2];   // set by BeginDay from the screen's height
     private const float SeatScale = 0.66f;   // round 4: a little farther back than the counter customer (was 0.72)   // bigger since 22 December 2026 evening: whole on the cushion, the feet down to the floor (was 0.533)   // a seated customer against the one at the counter (900 high there)
     private static readonly Vector2[] BoardSlot = { new Vector2(-108f, 40f), new Vector2(108f, 40f) };   // on the wooden board's top face
@@ -295,7 +300,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var side = s == 0 ? -1f : 1f; var topY = hh * (0.5f - SmallTableTopLine);
             var st = Img("SeatTable" + s, cafe, P("smalltable_tall") ?? P("smalltable"), new Vector2(side * SmallTableX, topY - SmallTableH * (0.5f - SmallTableTopAt)), new Vector2(SmallTableW, SmallTableH)); st.raycastTarget = false; st.preserveAspect = false;
             var hold = new GameObject("OnTable" + s, typeof(RectTransform)); seatTop[s] = (RectTransform)hold.transform; seatTop[s].SetParent(cafe, false);
-            seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(220f, 160f);
+            seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(230f, 110f);   // the top oval
             seatTop[s].anchoredPosition = new Vector2(side * SmallTableX, topY);
             dirty[s] = cleaning[s] = false; seatFood[s].Clear();
         }
@@ -817,17 +822,17 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // it and make sure it is correct from the perspective of the table"): a plate of cookies, the empty plate with
         // crumbs, a glass of milk, a mug of cocoa (Store/cchapter_2026-12-22_room2/food); the drinks stand behind the plate
         var cookies = items.FindAll(i => i.kind == 0); var drinks = items.FindAll(i => i.kind != 0);
-        var plateOn = cookies.Count > 0 || empty; var px = plateOn && drinks.Count > 0 && !empty ? -22f : 0f;
+        var plateOn = cookies.Count > 0 || empty; var px = plateOn && drinks.Count > 0 && !empty ? -28f : 0f;
         if (!empty)
             for (var k = 0; k < drinks.Count; k++)
             {
                 var milk = drinks[k].kind == 1; var size = milk ? new Vector2(50f, 66f) : new Vector2(74f, 65f);
-                var x = plateOn ? 58f + k * 30f : -26f + k * 56f; var y = (plateOn ? 18f : 6f) + size.y * 0.5f;
+                var x = plateOn ? 64f + k * 30f : -26f + k * 56f; var y = (plateOn ? 14f : 0f) + size.y * 0.5f;   // standing on the back half of the top
                 var cup = Img("Drink", t, P(milk ? "table_milk" : "table_cocoa") ?? P(milk ? "cup_milk" : "cup_cocoa"), new Vector2(x, y), size); cup.raycastTarget = false;
             }
         if (plateOn)
         {
-            var pl = Img(empty ? "Crumbs" : "Plate", t, P(empty ? "table_plate" : "table_cookies"), new Vector2(px, empty ? 0f : 10f), empty ? new Vector2(136f, 86f) : new Vector2(136f, 90f)); pl.raycastTarget = false;
+            var pl = Img(empty ? "Crumbs" : "Plate", t, P(empty ? "table_plate" : "table_cookies"), new Vector2(px, empty ? -4f : 2f), empty ? new Vector2(150f, 76f) : new Vector2(150f, 80f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
         }
     }
 
@@ -836,7 +841,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (s < 0 || seatTop[s] == null) return;
         dirty[s] = true; ShowTable(s, seatFood[s], true);
         var sign = Img("CleanMe", seatTop[s], P("clean_sign") ?? Resources.Load<Sprite>("DailyTreats/sparkles"), new Vector2(0f, 150f), new Vector2(120f, 120f));
-        Tap(sign, () => { if (!cleaning[s]) StartCoroutine(CleanTable(s)); });
+        Tap(sign, () => { if (running && !cleaning[s]) StartCoroutine(CleanTable(s)); });   // no tip after the day has ended (review, 22 December 2026)
         StartCoroutine(Pop(sign.rectTransform)); StartCoroutine(Bob(sign.rectTransform)); Sfx("Audio/pop");
     }
     private static IEnumerator Bob(RectTransform rt)
@@ -868,7 +873,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (cloth != null) Destroy(cloth.gameObject);
         ShowTable(s, null, false); seatFood[s].Clear(); dirty[s] = false; cleaning[s] = false;
         // the seated customer's tip: $ 5 each (owner, 22 December 2026), with the game's receipt and sound
-        if (Real) { var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f); }
+        if (Real && running) { var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f); }
         else money += SeatTip;
         Hud(); Sfx("Audio/Stars/chime_2");
     }
@@ -913,8 +918,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private IEnumerator SitAndEat(Guest g, int seat)
     {
         seats[seat] = g; g.seat = seat; if (standing == g) standing = null;
+        if (g.rt != null) g.rt.SetParent(seatLayer, true);   // behind the small tables from the first step (round 5: the table stands before the seat)
         var grow = StartCoroutine(Scale(g.rt, SeatScale, 0.9f)); yield return Move(g.rt, SeatPos[seat], 0.9f);
-        if (g.rt == null) yield break; g.rt.SetParent(seatLayer, true);   // seated: behind the small table, cut off at its top
+        if (g.rt == null) yield break;
         // the seated picture where there is one (else the standing one, cut off): its head as big as the standing head
         // (same pixels, so the standing picture's scale), the thighs on the cushion line
         seatFood[seat] = new List<Item>(g.order); ShowTable(seat, seatFood[seat], false);   // what they were served, on their table
@@ -944,7 +950,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (standing == g) standing = null;
         yield return new WaitForSeconds(happy ? (g.seat >= 0 ? SeatStay : 0.5f) : 0.2f);   // a seated customer enjoys the seat order a moment
         if (g.seat >= 0 && seats[g.seat] == g) { seats[g.seat] = null; MakeDirty(g.seat); }
-        if (g.rt != null && g.rt.parent == seatLayer) g.rt.SetParent(standLayer, true);   // up from the seat: whole again
+        // up from the seat they walk off behind the tables (round 5: the tables stand before the seats), so they stay in seatLayer
         if (g.rt != null && g.sitting)   // standing up: the standing picture again, where it was before sitting down
         {
             g.sitting = false; var stand = Face(g.who, happy); g.img.sprite = stand;
@@ -1045,7 +1051,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private static void Tap(Image img, UnityEngine.Events.UnityAction act, bool invisible = false)
     {
         img.raycastTarget = true; if (invisible) img.color = new Color(1f, 1f, 1f, 0f);
-        var b = img.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None; b.onClick.AddListener(act);
+        var b = img.gameObject.AddComponent<Button>(); b.transition = Selectable.Transition.None;
+        b.onClick.AddListener(() => { if (Time.timeScale == 0f) return; act(); });   // paused: the pause panel leaves the rest of the screen tappable (review, 22 December 2026), as Chapter3Kitchen
     }
     private static void Sfx(string path, string standIn = null)
     {

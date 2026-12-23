@@ -50,8 +50,10 @@ public class MapScreen : MonoBehaviour
     private static readonly Vector2[] StarsCh3 =
     {
         // twelve days since 21 December 2026: the ten places as main days, two bonus places further on
-        new Vector2(170, 1560), new Vector2(320, 1430), new Vector2(470, 1380), new Vector2(610, 1300), new Vector2(650, 1450), new Vector2(850, 1470), new Vector2(880, 1300),
-        new Vector2(930, 1140), new Vector2(790, 1060), new Vector2(630, 1100), new Vector2(480, 1010), new Vector2(330, 960)
+        // spread over the page's height like chapters 1 and 2 (owner, 22 December 2026 evening: "the background is just
+        // background ... right now the levels are squeezed down to the bottom"): the old places' heights 960-1560 mapped to 450-1520
+        new Vector2(170, 1520), new Vector2(320, 1288), new Vector2(470, 1199), new Vector2(610, 1056), new Vector2(650, 1324), new Vector2(850, 1360), new Vector2(880, 1056),
+        new Vector2(930, 771), new Vector2(790, 628), new Vector2(630, 700), new Vector2(480, 539), new Vector2(330, 450)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
@@ -594,7 +596,7 @@ public class MapScreen : MonoBehaviour
         var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.MidlineLeft; Place(amount.rectTransform, new Vector2(160f, 150f), new Vector2(260f, 190f));
         var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars", 56f, new Color(0.47f, 0.31f, 0.20f));
         line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -30f), new Vector2(720f, 90f));
-        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -245f), new Vector2(481f, 299f));   // 1.3 times (owner, 22 December 2026: "make the unlock button bigger")
+        var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -245f), new Vector2(560f, 283f));   // NEW GAME's cookie and lettering since 22 December 2026 evening (owner: "the text style still doesn't look exactly the same as the existing buttons"); was 481 x 299, 1.3 times the first one
         var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
         if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });
         else b.color = new Color(0.62f, 0.62f, 0.62f, 0.75f);   // disabled: greyed, not pressable
@@ -618,7 +620,7 @@ public class MapScreen : MonoBehaviour
         // the lock shakes, then breaks away (owner, 22 December 2026: opening a chapter is a big event, more drastic, with sound)
         if (lockPic != null)
             for (var t = 0f; t < 0.45f; t += Time.deltaTime) { lockPic.localRotation = Quaternion.Euler(0f, 0f, 14f * Mathf.Sin(t * 55f)); lockPic.localScale = Vector3.one * (1f + 0.25f * t); yield return null; }
-        PlayChime("chime_fin2");
+        PlayChime("unlock_fanfare");   // a celebration of its own as the lock breaks (owner, 22 December 2026 evening: "I don't hear a sound effect when unlock a chapter ... some kind of a celebration sound"; the soft chime_fin2 was lost under the music)
         for (var t = 0f; t < 0.7f; t += Time.deltaTime)
         {
             var k = t / 0.7f;

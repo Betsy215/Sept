@@ -131,9 +131,7 @@ public partial class Chapter3Proto
         // the day runs as usual from here
         tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
         var sm = SessionManager.Instance; if (sm != null) sm.MarkLessonSeen(TutorialId);
-        Guide("Nice! Keep everyone happy today", null);
-        var shownUntil = Time.time + 2.5f; while (Time.time < shownUntil) yield return null;
-        Guide(null, null);
+        Guide(null, null);   // no "keep everyone happy" note (owner, 22 December 2026 evening: "we don't need that")
 
         // ---- 12: the first table to clean, once ----
         for (var t = 0f; t < 120f && running && !dirty[0] && !dirty[1]; t += Time.deltaTime) yield return null;
