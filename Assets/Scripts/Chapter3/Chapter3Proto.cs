@@ -71,7 +71,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         new Design { shape = 2, steps = "03j",  day = 4, name = "Gingerbread in overalls" },
         new Design { shape = 3, steps = "156",  day = 5, name = "Cabin with pink hearts", after = "51 61" },
         new Design { shape = 1, steps = "645",  day = 1, name = "Striped mitten", after = "54" },
-        new Design { shape = 2, steps = "102j", day = 7, name = "Chocolate gingerbread", after = "01 21" },
+        new Design { shape = 2, steps = "102",  day = 7, name = "Chocolate gingerbread", after = "01 21" },   // no jar since 23 December 2026 (owner: "for chcolate gingerman, no blush, so we dont need deco, scarf is from red cream")
         new Design { shape = 3, steps = "106j", day = 8, name = "Snowy cabin", after = "01 61" },
         new Design { shape = 3, steps = "16j",  day = 9, name = "Cabin with heart windows", after = "61" },
     };
