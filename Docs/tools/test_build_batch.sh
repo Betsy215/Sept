@@ -19,7 +19,13 @@ if [ "$2" != "upload" ]; then
   tail -3 $BUILDS/archives/archive-$V.log | grep -E "ARCHIVE (SUCCEEDED|FAILED)" || { echo "archive failed"; tail -20 $BUILDS/archives/archive-$V.log; exit 1; }
 fi
 [ -d "$A" ] || { echo "no archive $A"; exit 1; }
-rm -rf /tmp/ftc-upload-$V
-xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist $BUILDS/archives/exportOptions-upload.plist -exportPath /tmp/ftc-upload-$V -allowProvisioningUpdates > $BUILDS/archives/upload-$V.log 2>&1
+# "Failed to Use Accounts" can come and go for minutes while Xcode is signed in (22 Dec 2026: failed 18:33, the same upload
+# went through 18:42 with nothing changed), so try up to four times, two minutes apart.
+for TRY in 1 2 3 4; do
+  rm -rf /tmp/ftc-upload-$V
+  xcodebuild -exportArchive -archivePath "$A" -exportOptionsPlist $BUILDS/archives/exportOptions-upload.plist -exportPath /tmp/ftc-upload-$V -allowProvisioningUpdates > $BUILDS/archives/upload-$V.log 2>&1
+  grep -q "Failed to Use Accounts" $BUILDS/archives/upload-$V.log || break
+  [ $TRY -lt 4 ] && { echo "upload try $TRY: Failed to Use Accounts, again in 2 minutes"; sleep 120; }
+done
 grep -E "EXPORT SUCCEEDED|EXPORT FAILED|Upload succeeded|Failed to Use Accounts|session has expired|PLA Update|Pre-Release Train" $BUILDS/archives/upload-$V.log | head -6
 echo "done $(date +%H:%M:%S)"

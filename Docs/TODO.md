@@ -1,15 +1,19 @@
 # TODO
 
-Open items as of 21 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
+Open items as of 22 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
 hold the owner's current asks; this file holds what is left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.21 (4)
-  (commit c1dd2cf0). Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
+- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.22 (5)
+  (commit 60f04aaf, the owner's fifth round of 22 December). Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
   release takes a new day's version (version rule). Header E3 on the new version, checked the live day.
-- [ ] **Store test (product page, A / B / C)** sent to review 21 December 2026: `asc_ppo.py start` once approved
-  (owner's yes given); results with the daily analysis.
+- [ ] **Store test (product page, A / B / C)**: APPROVED by Apple, NOT started. `asc_ppo.py start` only after a yes typed
+  in chat (a report note is not one); results with the daily analysis.
+- [ ] **Chapter 3, after round 5 (22 December):** gingerbread decorations on the two cabin cookies (snowless one gets
+  little flowers round the window as its deco step, `cur.c3cabin3.words`); the owner's picks from the option sheets
+  (`cur.opt1222.*`: pillows, board, trays, tables, cloths) still to come. Uploads: "Failed to Use Accounts" can come
+  and go while Xcode is signed in; `test_build_batch.sh` now retries four times.
 - [ ] **Chapter 3, art still open** (`Docs/chapter3-prototype.md`):
   - Game map place objects: `Resources/Map/place_ch1..3` are not drawn; the map shows the painting alone at each place.
   - Trash bin: `Chapter3/proto/trashbin` missing; the cabinet shows the ice cream station's trash (`IceCream/trash`).

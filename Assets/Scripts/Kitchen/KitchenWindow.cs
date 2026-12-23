@@ -33,15 +33,18 @@ public static class KitchenWindow
         rt.anchorMin = GlassMin; rt.anchorMax = GlassMax; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
         var view = new GameObject("Snow", typeof(RectTransform), typeof(Image)); view.transform.SetParent(rt, false);
         var vrt = (RectTransform)view.transform; vrt.anchorMin = vrt.anchorMax = new Vector2(0.5f, 0.5f);
+        // Fill the glass whatever its size when the kitchen lays out: a size read here once came out small when the
+        // kitchen canvas was not laid out yet (22 December 2026: a small snow square in the summer window).
         var aspect = snow.rect.width / snow.rect.height;
-        var w = rt.rect.width * 1.04f; var h = w / aspect; if (h < rt.rect.height * 1.04f) { h = rt.rect.height * 1.04f; w = h * aspect; }
-        vrt.sizeDelta = new Vector2(w, h); vrt.anchoredPosition = Vector2.zero;
+        var fit = view.AddComponent<AspectRatioFitter>(); fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; fit.aspectRatio = aspect;
+        vrt.localScale = new Vector3(1.04f, 1.04f, 1f); vrt.anchoredPosition = Vector2.zero;
         var vi = view.GetComponent<Image>(); vi.sprite = snow; vi.preserveAspect = true; vi.raycastTarget = false;
         var nightPic = Whole("kitchen_snow_night");
         if (nightPic != null)
         {
             var nv = new GameObject("SnowNight", typeof(RectTransform), typeof(Image)); nv.transform.SetParent(rt, false);
-            var nrt = (RectTransform)nv.transform; nrt.anchorMin = nrt.anchorMax = vrt.anchorMin; nrt.sizeDelta = vrt.sizeDelta; nrt.anchoredPosition = vrt.anchoredPosition;
+            var nrt = (RectTransform)nv.transform; nrt.anchorMin = nrt.anchorMax = vrt.anchorMin; nrt.anchoredPosition = vrt.anchoredPosition; nrt.localScale = vrt.localScale;
+            var nfit = nv.AddComponent<AspectRatioFitter>(); nfit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; nfit.aspectRatio = nightPic.rect.width / nightPic.rect.height;
             var ni = nv.GetComponent<Image>(); ni.sprite = nightPic; ni.preserveAspect = true; ni.raycastTarget = false; ni.color = new Color(1f, 1f, 1f, 0f);
             var fade = go.AddComponent<KitchenWindowNight>(); fade.night = ni; fade.chapter3 = true;
         }
