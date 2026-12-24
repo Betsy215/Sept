@@ -470,7 +470,7 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | 14 Dec | Analysis every few days instead of every day, run on its own and reported on the report | Monday and Thursday about noon (`Docs/analysis.md`, "The schedule"); first report 14 December |
 | 17 Dec | Ship 2026.12.16 ("Bug fixing."), which carries the ad reason logging and the second icon | Submitted 17 December 9:08 am Pacific; replaced the same day by 2026.12.17 (winter customers), submitted 4:22 pm, still waiting for review on 20 December |
 | 18 Dec | Between-days ad from day 2 again (no link found between the ad's first day and how far players go) | On main, in no build yet |
-| 24 Dec | New promotional line on the live page ("Now open: a warm cozy cabin! ..."), chat: "yes change it" | On the store since 24 December about 12:55 pm Pacific, on all three pages of the test alike; it leads the page, so read page-to-download before and after |
+| 24 Dec | New promotional line on the live page ("Now open: a warm cozy cabin! ..."), chat: "yes change it" | On the store since 24 December about 1 pm Pacific, on all three pages of the test alike; it leads the page, so read page-to-download before and after |
 
 ## 7. Entries
 
