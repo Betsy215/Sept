@@ -134,15 +134,19 @@ Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayMoney
 `Designs` (shape, `steps`, `after`) with a "NEW COOKIE!" card; hot cocoa on `CocoaDay` 4 with a "NEW RECIPE!" card.
 After the cards each new cookie is made once on the board by a hand, and the cocoa once in its mug
 (`Chapter3Demo.cs`, `NewDemo`, 24 December 2026: the game's own `TapTray`, `TapTool`, `TapBoard`, `TapCocoa`, with
-the clock held; the demo's cookie and cup are taken away again). The first-day tutorial then says "Your turn! Make
-the green tree" for the whole cookie, and when it ends the day starts from the beginning (`FreshDay`: trays, milk,
+the clock held; the demo's cookie and cup are taken away again). The first-day tutorial follows, as it was; when it ends the day starts from the beginning (`FreshDay`: trays, milk,
 board, tables, clock and the day's money as at a day's start, then "We're open!").
+**Words during a demo** (owner, 24 December 2026: "just some short ones, for short animation, just one line is fine, for
+longer ones, you can do a few"): the tutorials' taped note, `RecipeDemo.Say`: on the kitchen's floor at the bottom, at
+chapter 3's counter over the room's floor. One line for juice, coconut, cookies and the blender (`Words`); choux and cake
+go on with the oven, the mixer and the board (`CookWords`); a chapter 3 cookie names each cream and the jar as the hand
+takes it.
 The demo's hand is twice as quick as in the kitchen (`RecipeDemo.Pace` 2: two cookies on day 1 took 37 s, now about 24).
 
 **The shelf clock** (owner, 24 December 2026: "the full circle means a day, so it kind of tracks the progress of how
 much time is left"): `Chapter3Proto.ShelfClock` puts `Chapter3/proto/shelfclock_body`, `_passed` and `_hand` on the
 shelf right of the hen, over the night picture; `ClockTurn` turns the hand once round per day and tints the part gone.
-Design A of six (`Store/clock_ch3_2026-12-24/specs.txt` has every design's measurements): another design = its three
+Design E of six, the snowy cabin (the owner's pick, 24 December 2026) (`Store/clock_ch3_2026-12-24/specs.txt` has every design's measurements): another design = its three
 pictures under the same names and its `ClockPivot` / `ClockFoot`.
 
 **The counter bubble stays under the wall shelf** (`bubbleCeiling`, `ShelfUnder`): on an iPad a bubble of two cookies

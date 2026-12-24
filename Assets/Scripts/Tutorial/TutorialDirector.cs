@@ -106,8 +106,8 @@ public class TutorialDirector : MonoBehaviour
             yield return WaitForTapOnWorld(machine);
             station.OnTap(IceCreamTap.Kind.Waffle, 0);
             HideHand();
-            captionBox.gameObject.SetActive(false);                                 // no "Baking" note: the machine shows it (24 December 2026)
-            yield return new WaitForSeconds(1f);
+            Say("Baking. Meanwhile, the kitchen");
+            yield return new WaitForSeconds(1.2f);
         }
 
         if (KitchenSceneManager.Instance != null)
@@ -122,12 +122,12 @@ public class TutorialDirector : MonoBehaviour
             if (blender != null && anim != null)
             {
                 var brt = blender.GetComponent<RectTransform>();
-                Say("Ice cream low? Tap the blender");                               // one note for the two there were (24 December 2026)
+                Say("Tap the blender to refill the ice cream");
                 yield return PointAtRect(brt);
                 yield return WaitForTapOnRect(brt);
                 HideHand();
                 anim.Blend();                                                       // its whirr, the colours, and the wells full again
-                captionBox.gameObject.SetActive(false);
+                Say("The blender refills the ice cream when it runs low");
                 yield return new WaitForSeconds(0.3f);
                 while (anim != null && anim.IsBlending) yield return null;
                 yield return new WaitForSeconds(0.6f);
@@ -143,7 +143,8 @@ public class TutorialDirector : MonoBehaviour
         }
 
         while (station.IsBakingWaffles) yield return null;
-        yield return new WaitForSeconds(0.6f);                                       // the bowls have dropped into the glasses
+        Say("Ding! A waffle bowl in each glass");
+        yield return new WaitForSeconds(1.5f);
 
         var dish = station.transform.Find("Dish0");
         if (dish != null)
@@ -173,8 +174,8 @@ public class TutorialDirector : MonoBehaviour
         customerManager.enabled = false;                                           // no more customers; this one finishes its walk-out
         orderSystem.freezeTimer = false;
         HideHand();
-        captionBox.gameObject.SetActive(false);                                      // the receipt says the tip
-        yield return new WaitForSeconds(2.2f);
+        Say("Served! A tip for speed");
+        yield return new WaitForSeconds(3f);
         ShowEndCard();
     }
 
@@ -201,6 +202,9 @@ public class TutorialDirector : MonoBehaviour
     private Vector2 handBase;
     private Sprite arrowSprite;
     private CanvasGroup handGroup;
+    private readonly List<RectTransform> extraArrows = new();
+    private readonly List<Vector2> extraArrowBases = new();
+    private Coroutine extraBob;
     private GameObject endCard;
     private Coroutine pulse;
 
@@ -351,16 +355,13 @@ public class TutorialDirector : MonoBehaviour
                 var ovenScript = oven.GetComponent<OvenKitchenBase>();
                 if (ovenScript != null) ovenScript.OnPointerClick(EventFor(oven));
                 HideHand();
-                // the notes that only told what the player sees ("Bread is baking", "Beans are full again", "More kitchen
-                // upgrades available as you progress!" with its arrows, "Ding! Fresh bread") are gone since 24 December
-                // 2026 (owner: "remove some of the existing tutorial banners ... combine or clean up the tutorials for
-                // each chapter"): each later recipe shows its own place in the kitchen the day it comes (RecipeDemo)
-                captionBox.gameObject.SetActive(false);
-                yield return new WaitForSeconds(0.7f);
+                Say("Bread is baking");
+                yield return new WaitForSeconds(1.5f);
 
                 // While it bakes: the coffee bags refill the machine's beans (owner, 14 October)
                 var beans = FindInScene("KitchenScene", "coffee");
                 var beansScript = beans != null ? beans.GetComponent<CoffeeInKitchen>() : null;
+                var beansShown = false;
                 if (beansScript != null && beans.activeInHierarchy)
                 {
                     Say("Machine out of beans? Tap the coffee bags");
@@ -368,8 +369,9 @@ public class TutorialDirector : MonoBehaviour
                     yield return WaitForTapOnRect(beans.GetComponent<RectTransform>());
                     beansScript.OnPointerClick(EventFor(beans));
                     HideHand();
-                    captionBox.gameObject.SetActive(false);
-                    yield return new WaitForSeconds(0.8f);
+                    Say("Beans are full again");
+                    yield return new WaitForSeconds(1.5f);
+                    beansShown = true;
                 }
 
                 // The apple tree in the kitchen window: one apple picked (owner, 30 November 2026: "no need to wait for all
@@ -388,11 +390,28 @@ public class TutorialDirector : MonoBehaviour
                     yield return new WaitForSeconds(0.8f);
                 }
 
-                // the real bake, however long this oven takes; a word only while the player has to wait for it
-                if (ovenScript != null && ovenScript.IsBaking) Say("Bread is baking...");
+                // While it bakes, point at every other kitchen section the player can unlock later
+                Say("More kitchen upgrades available as you progress!");
+                var sections = new List<RectTransform>();
+                // Slots rather than the items: unpurchased items are inactive, their slots are always there
+                foreach (var name in new[] { "windowleft", "cableft", "cabright", "coffee", "cutboard", "cake", "spot2", "spot3" })   // the board and the cake themselves: KitchenArrange moves them out of their old slots
+                {
+                    if (name == "cabright" && SessionManager.IsHeldBack("Cookies")) continue;   // the Cookies plate's slot, not in this release
+                    if (name == "coffee" && beansShown) continue;   // just taught; the bags are not an upgrade
+                    var go = FindInScene("KitchenScene", name);
+                    if (go != null) sections.Add(go.GetComponent<RectTransform>());
+                }
+                ShowArrowsAt(sections);
+                yield return new WaitForSeconds(2.5f);   // long enough to read: picking every apple can outlast the bake (29 November 2026)
+
+                // The real bake, however long this oven takes
                 while (ovenScript != null && ovenScript.IsBaking) yield return null;
-                yield return new WaitForSeconds(0.4f);
+
+                HideExtraArrows();
+                Say("Ding! Fresh bread");
+                yield return new WaitForSeconds(2f);
             }
+
 
             HideHand();
             Say("Swipe back to serve");
@@ -1178,6 +1197,56 @@ public class TutorialDirector : MonoBehaviour
             foreach (var t in root.GetComponentsInChildren<Transform>(true))
                 if (t.name == name) return t.gameObject;
         return null;
+    }
+
+    /// One bobbing arrow over each target at once (used for the kitchen sections while the bread bakes).
+    private void ShowArrowsAt(List<RectTransform> targets)
+    {
+        HideExtraArrows();
+        foreach (var target in targets)
+        {
+            if (target == null) continue;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, ScreenPointOf(target), null, out var local);
+            var arrow = NewArrow("SectionArrow", 110f);
+            extraArrows.Add(arrow);
+            extraArrowBases.Add(local + new Vector2(0f, 40f));
+        }
+        if (extraArrows.Count > 0) extraBob = StartCoroutine(BobExtraArrows());
+    }
+
+    private IEnumerator BobExtraArrows()
+    {
+        var t = 0f;
+        while (true)
+        {
+            t += Time.unscaledDeltaTime * 5f;
+            var lift = 12f + 12f * Mathf.Sin(t);
+            for (var i = 0; i < extraArrows.Count; i++)
+                extraArrows[i].anchoredPosition = extraArrowBases[i] + new Vector2(0f, lift);
+            yield return null;
+        }
+    }
+
+    private void HideExtraArrows()
+    {
+        if (extraBob != null) { StopCoroutine(extraBob); extraBob = null; }
+        foreach (var a in extraArrows) if (a != null) Destroy(a.gameObject);
+        extraArrows.Clear();
+        extraArrowBases.Clear();
+    }
+
+    private RectTransform NewArrow(string name, float size)
+    {
+        var img = NewImage(name, canvasRect, Color.white);
+        var rt = img.rectTransform;
+        rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0f);
+        rt.sizeDelta = new Vector2(size, size);
+        img.sprite = arrowSprite;
+        img.preserveAspect = true;
+        img.raycastTarget = false;
+        GlowFx.Shine(img);
+        return rt;
     }
 
     private IEnumerator PointAtScreen(Vector2 screen)

@@ -1,0 +1,2 @@
+var lm = UnityEngine.Object.FindObjectOfType<LevelManager>(); var pn = lm != null ? lm.levelCompletePanel : null; if (pn == null) return "no panel";
+var sb = new System.Text.StringBuilder("panel " + pn.activeInHierarchy + " | "); foreach (var t in pn.GetComponentsInChildren<TMPro.TMP_Text>()) if (!string.IsNullOrEmpty(t.text)) sb.Append(t.name + "=" + t.text.Replace("\n", "/") + " | "); return sb.ToString();

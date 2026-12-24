@@ -13,3 +13,10 @@ top of the scripts. They drive the window-less editor of the worktree (`Docs/too
 | `c3tut.py`, `c3tap.cs`, `c3st.cs` | plays chapter 3's first-day tutorial by tapping what its hand points at, prints the state before and after `FreshDay` |
 | `c3ready.cs`, `c3force.cs`, `c3orders.cs` | chapter 3: the kitchen's Ready; a counter order of `WANT` things; the counter bubble's numbers |
 | `shot5.cs` | one picture, `NAME= SHOTW= SHOTH=` (2064 x 2752 for iPad) |
+| `tut12.py 1` / `tut12.py 2 natural` | plays chapter 1's or 2's tutorial to its end card and prints every note (`tutgo.cs`, `tutstep.cs`, `tut2due.cs`); chapter 2 from a fresh `boot.sh`, then `goday.cs DAY=12` |
+| `demolines.py NAME DAY FOODS` | plays one new-recipe demo and prints each banner line with its time and font size, a still at every line (`noteword.cs`) |
+| `fullcheck.sh`, `check2.sh` | the whole round of 24 December: tutorials, demos, clock. Chapter 3's day 1 needs its own fresh game (a later day opened first marks it done) |
+| `setclock.cs`, `settips.cs`, `endst.cs` | chapter 3: the day's clock, its tips, the day-end card's words |
+| `shopbook.cs`, `openbook.cs`, `closeopen.cs`, `jstate.cs` | the shop's journal: open a page, its state |
+| `oldsave.cs` | a save from before customers came by day |
+| `poll.py VERSION BUILD` | waits until App Store Connect has processed a TestFlight build |

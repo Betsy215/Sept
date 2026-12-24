@@ -1,0 +1,1 @@
+return "showing " + ShopCookies.ShowingJournal;

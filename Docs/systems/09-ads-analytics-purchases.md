@@ -78,7 +78,6 @@ marked below and when the app loses focus.
 | `tutorialStep` | `stepNumber` (int), `stepText` (string) | `TutorialDirector`, each caption | no |
 
 From the build after 2026.11.24 the tutorials open without the "A customer walks up" caption (the light drops in and the customer comes first; the first caption shows with the order bubble), so step 1 is "She wants a coffee and a bread" and chapter 1 has 14 steps; compare step numbers across versions by `stepText`.
-From the build after 2026.12.23 there are fewer captions again (24 December 2026, `Docs/systems/01`): chapter 1 loses three or four steps, chapter 2 four, so a lower `stepNumber` in `tutorialFinished` is the trim, not players leaving earlier.
 | `tutorialFinished` | `stepNumber` (captions shown) | `TutorialDirector`, chapter 1 tutorial's end | yes |
 | `dayStarted` | `day`, `foodsOn` (enabled foods, comma-separated) | `GamePhaseManager.StartPlayPhase`, not in a tutorial | yes |
 | `dayFinished` | `day`, `stars`, `dayEarnings` | `LevelManager.OnLevelComplete` | yes |

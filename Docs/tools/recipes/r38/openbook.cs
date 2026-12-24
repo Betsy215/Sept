@@ -1,0 +1,3 @@
+var f = typeof(ShopCookies).GetField("bookButton", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var rt = f.GetValue(null) as UnityEngine.RectTransform; if (rt == null) return "no book button";
+var b = rt.GetComponentInChildren<UnityEngine.UI.Button>(true); if (b == null) b = rt.GetComponentInParent<UnityEngine.UI.Button>(); if (b == null) return "no button on it"; b.onClick.Invoke();
+var p = typeof(ShopCookies).GetField("bookPanel", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null) as UnityEngine.GameObject; return "book open " + (p != null);

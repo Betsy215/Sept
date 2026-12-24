@@ -678,10 +678,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// A clock on the shelf, right of the hen (owner, 24 December 2026: "I want to add a clock object. We can put it on the
     /// shelf ... it doesn't have to have number, but it has the needles, the full circle means a day, so it kind of tracks
     /// the progress of how much time is left"): the hand goes round once a day, the part of the day that is gone is
-    /// tinted. No taps. The pictures are drawn at twice their size on a 1320 wide phone; their numbers and the five
+    /// tinted. Design E, the snowy cabin (owner, the same day: "for clock, use the house shape one"). No taps. The pictures are drawn at twice their size on a 1320 wide phone; their numbers and the five
     /// other designs are in Store/clock_ch3_2026-12-24 (specs.txt). Over the night picture, as the string lights.
     private const float ClockX = 0.630f, ClockY = 0.1248f, ClockPx = 0.409f;   // its foot on the shelf; canvas units per picture px
-    private static readonly Vector2 ClockPivot = new Vector2(147f, 147f), ClockFoot = new Vector2(147f, 305f);   // in the body picture, px from the top left
+    private static readonly Vector2 ClockPivot = new Vector2(173f, 237f), ClockFoot = new Vector2(173f, 367f);   // in the body picture, px from the top left
     private RectTransform clockHand; private Image clockGone;
 
     private void ShelfClock(float hh)

@@ -1,0 +1,1 @@
+var s = SessionManager.Instance.GetCurrentSession(); s.tutorial2Seen = false; s.levelsCompleted = UnityEngine.Mathf.Min(s.levelsCompleted, 12); return "due2 " + TutorialDirector.IsDue2(SessionManager.Instance) + " done in 2: " + SessionManager.Instance.DaysDoneIn(2);

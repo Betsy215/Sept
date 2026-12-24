@@ -102,15 +102,13 @@ public partial class Chapter3Proto
                     else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake", oven);
                     else Guide("Cookies are baking...", null);
                 }
-                else Guide(demoShown ? YourTurn : "Tap the tree tray to grab a cookie", trayRt[0]);
+                else Guide("Tap the tree tray to grab a cookie", trayRt[0]);
             }
             else if (c.steps.Length >= steps.Length) Guide("All done! Tap it to serve", c.view);
             else
             {
                 var next = steps[c.steps.Length]; var want = next == 'j' ? ToolJar : next - '0';
-                // the demo has just shown these steps: one note for the whole cookie, the hand still leads (24 December 2026)
-                var words = demoShown ? YourTurn
-                          : next == 'j' ? "Now the deco jar, then the cookie"
+                var words = next == 'j' ? "Now the deco jar, then the cookie"
                           : c.steps.Length == 0 ? "Tap the " + CreamName(want) + " cream, then the cookie"
                           : "Now the " + CreamName(want) + " cream, then the cookie";
                 Guide(words, tool == want ? c.view : toolRt[want]);
@@ -161,9 +159,9 @@ public partial class Chapter3Proto
                 {
                     var from = shapesOpen > 1 && tray[1] > 0 ? 1 : tray[0] > 0 ? 0 : -1;
                     var cream = onBoard != null && onBoard.steps.Length == 0 ? FirstCream(onBoard.shape) : -1;
-                    if (cream >= 0) Guide(OneMore, tool == cream ? onBoard.view : toolRt[cream]);   // one note for the tray and the cream; the hand leads (24 December 2026)
+                    if (cream >= 0) Guide("Tap the " + CreamName(cream) + " cream, then the cookie", tool == cream ? onBoard.view : toolRt[cream]);
                     else if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
-                    else if (from >= 0) Guide(OneMore, trayRt[from]);
+                    else if (from >= 0) Guide("One more thing! Tap a tray to grab a cookie", trayRt[from]);
                     else break;                                                        // no cookie left to show it with
                 }
                 else if (phase == 1) Guide("You can hold cookies here to use later", onPlate.view);   // the owner's words, 23 December 2026 night; the hand points at the cookie to tap
@@ -194,9 +192,6 @@ public partial class Chapter3Proto
         // the tutorial used cookies and milk and was paid: the real day starts from the beginning (FreshDay)
         FreshDay();
     }
-
-    private const string YourTurn = "Your turn! Make the green tree";
-    private const string OneMore = "One more thing! Start another cookie";
 
     /// The day as it starts, after the first-day tutorial (owner, 24 December 2026: "the tutorial is consuming the
     /// cookie in the game, so when the game starts, there's like no cookies left. After the tutorial in chapter 3, I

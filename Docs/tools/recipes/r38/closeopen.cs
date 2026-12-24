@@ -1,0 +1,1 @@
+ShopCookies.CloseBook(); return "closed";

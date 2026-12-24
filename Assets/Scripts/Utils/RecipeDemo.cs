@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -74,6 +75,33 @@ public static class RecipeDemo
         End(); Running = false; KitchenFlow.Demo = false; coconutsBefore = -1;
     }
 
+    /// Short words on a taped note while a demo plays (owner, 24 December 2026: "let's add banner tutorial during new
+    /// recipe animation then", "just some short ones, for short animation, just one line is fine, for longer ones, you
+    /// can do a few", "you can describe the recipe or describe the steps"). One line for a short demo; choux and cake
+    /// go on with the cooking (CookWords).
+    private static string Words(string food)
+    {
+        switch (food)
+        {
+            case "Juice": return "Juice low? Tap the bottle";
+            case "Choux": return "Tap the oven, pick choux";
+            case "Cake": return "Tap the oven, pick cake";
+            case "Cookies": return "Tap the oven, pick cookies";
+            case "Coconut": return "Tap the palm tree for a coconut";
+            case "IceCreamUpgrade": return "Ice cream low? Tap the blender";
+        }
+        return "";
+    }
+
+    /// The line for what choux and cake are at: in the oven, at the mixer, at the fruit board.
+    private static string CookWords(string food)
+    {
+        if (OvenKitchenBase.IsRecipeBaking(food)) return food == "Cake" ? "The sponge is baking" : "The choux are baking";
+        if (KitchenFlow.Mixing) return "The mixer adds the cream";
+        if (KitchenFlow.Cutting) return food == "Cake" ? "Fruit on top, and done!" : "A little fruit, and done!";
+        return "";
+    }
+
     private static IEnumerator Steps(List<string> foods)
     {
         yield return new WaitForSeconds(0.25f);
@@ -84,12 +112,15 @@ public static class RecipeDemo
         yield return new WaitForSeconds(0.7f);
         foreach (var food in foods)
         {
+            Say(Words(food), false);
+            yield return new WaitForSeconds(0.6f);          // a moment to read before the hand comes
             if (food == "Juice") yield return Juice();
             else if (food == "Coconut") yield return Coconut();
             else if (food == "IceCreamUpgrade") yield return Blender();
             else yield return Oven(food);
             yield return new WaitForSeconds(0.5f);
         }
+        Hush();
         yield return KitchenSwipe.SlideClose();
         yield return new WaitForSeconds(0.3f);
     }
@@ -118,7 +149,11 @@ public static class RecipeDemo
         // the kitchen cooks by itself now
         var from = Time.time;
         yield return new WaitForSeconds(0.3f);
-        while (Time.time - from < 25f && (OvenKitchenBase.IsRecipeBaking(food) || KitchenFlow.Busy(food))) yield return null;
+        while (Time.time - from < 25f && (OvenKitchenBase.IsRecipeBaking(food) || KitchenFlow.Busy(food)))
+        {
+            if (KitchenFlow.Handles(food)) Say(CookWords(food), false);
+            yield return null;
+        }
         Last += food + ":baked" + (Time.time - from).ToString("F1") + " ";
         yield return new WaitForSeconds(0.6f);
     }
@@ -155,6 +190,32 @@ public static class RecipeDemo
         Last += "Blender:blended ";
         yield return new WaitForSeconds(0.4f);
     }
+
+    /// The banner: the tutorials' taped note (TapedNote). In the kitchen on the floor at the bottom, clear of the counter,
+    /// the picker and the cabinets; at chapter 3's counter over the room's floor, above the trays (no customer is in).
+    /// The same words again leave the note as it is.
+    private static RectTransform note; private static TextMeshProUGUI noteWords;
+    private const float NoteWide = 860f, NoteHigh = 180f, NoteFloor = 34f, NoteCounter = 0.04f;
+
+    public static void Say(string text, bool counter)
+    {
+        if (canvasRect == null || string.IsNullOrEmpty(text)) return;
+        if (note == null)
+        {
+            var paper = NewImage("DemoNote", canvasRect, Color.white); paper.raycastTarget = false; note = paper.rectTransform;
+            var go = new GameObject("Words", typeof(RectTransform)); go.transform.SetParent(note, false);
+            noteWords = go.AddComponent<TextMeshProUGUI>(); noteWords.raycastTarget = false;
+            TapedNote.Dress(paper, noteWords, 54f); TapedNote.FitWords(noteWords.rectTransform);
+            note.SetSiblingIndex(1);                         // over the sheet, under the hand
+        }
+        else if (note.gameObject.activeSelf && noteWords.text == text) return;
+        note.anchorMin = note.anchorMax = new Vector2(0.5f, counter ? 0.5f : 0f); note.pivot = new Vector2(0.5f, counter ? 0.5f : 0f);
+        note.sizeDelta = new Vector2(NoteWide, NoteHigh); note.anchoredPosition = new Vector2(0f, counter ? canvasRect.rect.height * NoteCounter : NoteFloor);
+        noteWords.text = text; note.gameObject.SetActive(true);
+        note.GetComponent<TapedNote>().Appear();
+    }
+
+    public static void Hush() { if (note != null) note.gameObject.SetActive(false); }
 
     /// The hand comes down onto the thing, presses, the thing does its job, the hand goes.
     public static IEnumerator Tap(Transform target, System.Action act)
@@ -206,7 +267,7 @@ public static class RecipeDemo
     }
 
     /// The demo's sheet (nothing under it takes a tap) and its hand; End takes them away. Also used by chapter 3's demos.
-    public static void End() { if (canvasGo != null) Object.Destroy(canvasGo); canvasGo = null; hand = null; canvasRect = null; }
+    public static void End() { if (canvasGo != null) Object.Destroy(canvasGo); canvasGo = null; hand = null; canvasRect = null; note = null; noteWords = null; }
     public static void Begin()
     {
         End(); Pace = 1f;

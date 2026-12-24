@@ -12,9 +12,9 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`, a
   fast-forward, on the owner's yes). `FoodTruckCafe/` itself is open in the owner's Unity editor and still at
   `e8568af8`: `git pull --ff-only` there when the editor is closed.
-- **Banked (owner, 24 December 2026): a banner during the recipe demos**, one short sentence per demo on the tutorials'
-  taped note. Asked for, then "no its fine, let's bank it". The code is written and compiled, never played:
-  `git apply Docs/ideas/demo-banner.patch`. Not in the game until they ask.
+- [ ] **After the release: film the recipe demos again** (owner, 24 December 2026: "remove these recordings, but do
+  recordings again after the fix, and move them to visual tab ... do these after we are done with the release"): all
+  fourteen, with their words, on the report's Visuals page. Scripts: `Docs/tools/recipes/r38/film.py`, `film3.py`.
 - [ ] **Device check of a migrated save.** The live-save migration (`MigrateLiveToTwelveDays`) was never run on a
   REAL 2026.12.17 save on a device; players updating from 2026.12.17 go through it now. Watch the analysis for it
   (days played by app version, players stuck at a day) and ask the owner for a device with an old save if one exists.
@@ -38,10 +38,10 @@ hold the owner's current asks; this file holds what is left over in the code and
   pictures of the report (`gs_1223`) shot again after round 11; a visual check at iPad size.
 - [ ] **The release after 2026.12.23** (the owner's play feedback of 24 December 2026; the report's Current holds the
   cards): built on the branch: stars by tips in chapters 1 and 2, customers by day and no customer traits, recipe and
-  cookie demos, chapter 3's fresh day after its tutorial, fewer tutorial notes, the ticket receipt, the chalk-glass
+  cookie demos, words during the demos, chapter 3's fresh day after its tutorial, the ticket receipt, the chalk-glass
   jars, welcome notes on the map, coins and stars on the level maps, an ad every third day, the big decorating tray
-  from day 1, chapter 3's day 4 at $ 35 and bonus days at $ 50, iPad V1, V2, V4. The shelf clock is built with design A
-  (`Chapter3Proto.ShelfClock`; the owner may pick another: Store/clock_ch3_2026-12-24). Open: the star lines after the robot run, then release notes, App Store events, promotion.
+  from day 1, chapter 3's day 4 at $ 35 and bonus days at $ 50, iPad V1, V2, V4. The shelf clock is the snowy cabin,
+  design E, the owner's pick (`Chapter3Proto.ShelfClock`). Open: the star lines after the robot run, then release notes, App Store events, promotion.
 - [ ] **In build 2026.12.23 (11), small, found by the bug hunt of 23 December night, not fixed** (none blocks play):
   - Fixed on the branch on 24 December, in the next build: no "chapter complete" after chapter 3's day 15; a launch
     with only chapter 3 days never counted as "a day played" for the ad rule; a tip in a day's last 0.2 s left a

@@ -20,7 +20,6 @@ public partial class Chapter3Proto
     public static bool DemoRunning { get; private set; }
     /// For the play-test scripts: how many demos ran since start-up, and what the last one made.
     public static int DemosPlayed; public static string DemoLast = "";
-    private bool demoShown;                 // a cookie's demo has played today: the first-day tutorial says less
     private int demoShape = -1, demoHad;    // the tray the demo took from, and what it held
 
     private IEnumerator NewDemo(List<string> pictures)
@@ -43,6 +42,8 @@ public partial class Chapter3Proto
         yield return new WaitForSeconds(0.4f);
         foreach (var p in pictures)
         {
+            RecipeDemo.Say(p == CocoaCard ? "Tap the cocoa bag, fill a mug" : "Take a cookie from the tray", true);
+            yield return new WaitForSeconds(0.5f);
             if (p == CocoaCard) yield return DemoCocoa();
             else
             {
@@ -65,13 +66,14 @@ public partial class Chapter3Proto
         {
             var t = ch == 'j' ? ToolJar : ch - '0';
             if (t < 0 || t >= toolRt.Length || toolRt[t] == null || c.view == null) break;
+            var topping = t == ToolJar ? "deco jar" : CreamName(t) + " cream";
+            RecipeDemo.Say(c.steps.Length == 0 ? "Tap " + topping + ", then cookie" : "Now the " + topping, true);
             yield return RecipeDemo.Tap(toolRt[t], () => TapTool(t));
             yield return RecipeDemo.Tap(c.view, () => TapBoard(0));
             // no hand now: the bag or the jar works by itself
             yield return new WaitForSeconds((t == ToolJar ? SprinkleSeconds : FloodSeconds) + 2f * ToolFlySeconds + 0.1f);
         }
         DemoLast += Designs[d].name + ":" + c.steps + (Finished(c) == d ? ":done " : ":notDone ");
-        demoShown = true;
         if (c.view != null) StartCoroutine(Pop(c.view));   // done: the cookie hops
         yield return new WaitForSeconds(0.9f);
         DemoTidy();
