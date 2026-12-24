@@ -62,7 +62,7 @@ public class ShopManager : MonoBehaviour
         EnsureStarPackCard();    // 15 stars for money (owner, 15 November 2026)
         EnsureStarYogaCard();    // the star shop's first card: the yoga lady (owner, 14 November 2026)
         EnsureStarCard(SessionManager.StarChefName, SessionManager.StarChefPrice, "Coming soon", Resources.Load<Sprite>("Cookies/Chef"), "Chef");   // locked for now (owner, 20 November 2026)
-        EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "A second table\nin the cabin", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // locked for now (owner, 20 November 2026)
+        EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "Add one more dining\nset in the cabin", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // the words since 23 December 2026 (owner: "add one more dining set in cabin"); locked until chapter 3 is open
         EnsureKitchenUpgradeCard();   // 15 stars: the kitchen cooks faster (owner, 19 November 2026)
         EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
@@ -625,8 +625,10 @@ public class ShopManager : MonoBehaviour
         }
         if (t != null) t.gameObject.SetActive(locked);
         // a card for another chapter says which, under its lock, which moves up a little to make room (21 December 2026)
-        // no chapter words since 23 December 2026 (owner: "Don't show chapter three text on the lock shop item"); the day words stay
-        var reason = locked ? DayLockReason(card) : null;
+        // no chapter words since 23 December 2026 (owner: "Don't show chapter three text on the lock shop item"), and no day
+        // words either since that evening (owner: "remove the texts on locked items in shop. no need to explain why they are
+        // locked"): a locked card shows its lock and nothing else
+        string reason = null;
         var h = ((RectTransform)icon).rect.height;
         var words = icon.Find("LockWords");
         if (words == null && reason != null)
@@ -1033,9 +1035,7 @@ public class ShopManager : MonoBehaviour
     {
         if (IsLockedCard(item))   // a locked card opens nothing (20 November 2026); one for another chapter says which (21 December 2026)
         {
-            var why = ChapterLockReason(item); if (why != null && !IsPurchasePopupOpen) ShowScoreLabelMessage("Only in " + why, playerScoreOriginalColor);
-            var when = why == null ? DayLockReason(item) : null; if (when != null && !IsPurchasePopupOpen) ShowScoreLabelMessage(when, playerScoreOriginalColor);
-            return;
+            return;   // and says nothing since 23 December 2026 evening (owner: "no need to explain why they are locked"; it said "Only in Chapter 3", "After day 4")
         }
         if (item == null || purchaseConfirmationPopup == null) return;
 

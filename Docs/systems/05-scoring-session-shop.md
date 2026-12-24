@@ -160,7 +160,7 @@ change. Fields, by group:
 
   No longer sold (`Sold()` false; kept in `Defs` so an old save's entry still resolves): Big cocoa jar (`C3ShopPot`),
   Second milk bottle (`C3ShopMilk`), Serving plate (`C3ShopPlate`). `Serves` and `MilkServes` are 4 for everyone; the
-  serving plate is always on the table (`PlateOn`). Star shop: the Dining table (`StarTable`, 25 stars, locked "Opens
+  holding plate is always on the table (`PlateOn`). Locked cards show the lock only, no words, and a tap on one says nothing (23 December 2026; the reasons in the table above are the rules, not shown text). Test builds give $ 1000 once per game (`SessionManager.TestMoney`, `testMoneyGiven`). Star shop: the Dining table (`StarTable`, 12 stars since 23 December 2026, about five days of chapter 3, locked "Opens
   with chapter 3" until chapter 3 is open) adds the cabin's second table (`Chapter3Proto.Tables`).
 - Unity IAP starts here: `EnsureRemoveAdsCard` / `EnsureStarPackCard` call `RemoveAds.Init()` (`systems/09`).
 - `Utils/RatingPrompt.cs` asks for Apple's rating popup once, when the Shop loads with three or more days in the

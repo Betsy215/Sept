@@ -16,7 +16,7 @@ Five scenes in the build (`ProjectSettings/EditorBuildSettings.asset`): MainMenu
 MainMenu ──New game (asks first if a save exists)──▶ GameSceneOne as the tutorial ──Let's go──▶ Map (game map)
 MainMenu ──Continue──▶ Map (game map)
 Map: game map ──tap an open chapter──▶ that chapter's page (a locked one: unlock card, 15 stars)
-Map: chapter page ──tap a day, Play on its card──▶ (between-days ad: from day 2, any replay; never the first day after the app opens) ──▶ GameSceneOne
+Map: chapter page ──tap a day, Play on its card──▶ (between-days ad: from day 2, any replay; never the first day after the app opens; on the branch since 23 December 2026 replays only, every time) ──▶ GameSceneOne
 GameSceneOne ──day-end card, Next──▶ Shop ──Next──▶ Map (the chapter's page)
 GameSceneOne ──pause, Home──▶ Map (the chapter's page)            Map ──Home──▶ MainMenu
 GameSceneOne ⇄ KitchenScene (loaded additively over the table, unloaded on close)
@@ -101,7 +101,7 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
 | Change the star rule | `Scoring/StarRule.cs` |
 | Change bake or kitchen times | `OvenKitchenBase.BakeTimes`, `KitchenFlow.MixSeconds/CutSeconds`, `KitchenBlender.StepSeconds`, `IceCreamStation.WaffleSeconds`, `KitchenSpeed.Faster` |
 | Add a shop card | Shop.unity (a `ShopItemPrefab` instance), or a runtime card in `ShopManager.Start` (`Ensure...Card`) |
-| Change when the first ad shows | `MapScreen.FirstAdDay` (private const, 1); pacing in `InterstitialAdService` |
+| Change when the first ad shows | `MapScreen.FirstAdDay` (private const, 1); pacing in `InterstitialAdService`; `NewDayAdsOn` (false on the branch: replays only) |
 | Change the rewarded coin amount | `RewardedAdButton` in Shop.unity (`_coinsPerAd`, 50 in the scene and in code) |
 | Add an analytics event | `AnalyticsLog` and the Unity dashboard's Event Manager (undefined events are dropped) |
 | Version and build number | `Docs/ios-testing-and-release.md` |

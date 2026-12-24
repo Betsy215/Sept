@@ -957,6 +957,14 @@ public class MapScreen : MonoBehaviour
                 if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
                 SceneTransitionManager.Instance.TransitionToScene("Shop");
             });
+            if (c == 3)   // chapter 3: every cookie design open on any day (owner, 23 December 2026: "in the test build, give me a button to enable all the cookies in chapter 3"); stays as set until tapped again
+            {
+                var ac = NewImage("TestCookies", canvasRect, Load("pill")); ac.preserveAspect = false;
+                ac.rectTransform.anchorMin = ac.rectTransform.anchorMax = new Vector2(0f, 1f); ac.rectTransform.pivot = new Vector2(0f, 1f);
+                ac.rectTransform.anchoredPosition = new Vector2(36f, -410f); ac.rectTransform.sizeDelta = new Vector2(380f, 96f);   // under the SHOP button
+                var at = NewText("Label", ac.rectTransform, Chapter3Proto.TestAllCookies ? "COOKIES: ALL" : "COOKIES: BY DAY", 36f, new Color(0.43f, 0.24f, 0.08f)); Stretch(at.rectTransform); OnIcing(ac);
+                ac.gameObject.AddComponent<Button>().onClick.AddListener(() => { Chapter3Proto.TestAllCookies = !Chapter3Proto.TestAllCookies; at.text = Chapter3Proto.TestAllCookies ? "COOKIES: ALL" : "COOKIES: BY DAY"; });
+            }
         }
         if (sm != null && page == 0 && Chapter.Count >= 2 && (sm.CanUnlockChapter(2) || sm.CanUnlockChapter(3) || (SessionManager.IsChapterOpen(2) && sm.DaysDoneIn(2) == 0) || (SessionManager.IsChapterOpen(3) && sm.DaysDoneIn(3) == 0))) { NewTag.OnUI(home.rectTransform); GlowFx.Shine(home); }
         if (revealNow && bonusDots.Count > 0) { ceremonyRunning = true; StartCoroutine(RevealBonus(page + 1)); }
@@ -1278,7 +1286,8 @@ public class MapScreen : MonoBehaviour
         {
             // After a finished day: the ad, then the Shop; the Shop's Next starts the chosen day
             CameFromDay = false;
-            InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
+            if (InterstitialAdService.NewDayAdsOn) InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
+            else { InterstitialAdService.LogSkipped("afterDay", day, "betweenOff"); SceneTransitionManager.Instance.TransitionToScene("Shop"); }   // no ad between days (23 December 2026)
         }
         else
         {
@@ -1289,8 +1298,11 @@ public class MapScreen : MonoBehaviour
             // none before day 1: the first ad comes when day 2 is started (FirstAdDay); a replay of a day already
             // played shows it on any day (owner, 3 December 2026: "every replay show a intermediate ad (same one for between days)")
             var chapter = Chapter.Of(day); var replay = sm != null && day - Chapter.FirstDay(chapter) < sm.DaysDoneIn(chapter);
-            if (InterstitialAdService.Instance != null && (day >= FirstAdDay || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day);
-            else { InterstitialAdService.LogSkipped("dayStart", day, "earlyDay"); toDay(); }   // logged too, so every day start has its ad chance in the data
+            // 23 December 2026 (owner: "no between level ads but we will have ads on replay everytime"): a new day starts
+            // with no ad (InterstitialAdService.NewDayAdsOn); a replay has one every time
+            var newDayAd = InterstitialAdService.NewDayAdsOn && day >= FirstAdDay;
+            if (InterstitialAdService.Instance != null && (newDayAd || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day, replay);
+            else { InterstitialAdService.LogSkipped("dayStart", day, InterstitialAdService.NewDayAdsOn ? "earlyDay" : "betweenOff"); toDay(); }   // logged too, so every day start has its ad chance in the data
         }
     }
 

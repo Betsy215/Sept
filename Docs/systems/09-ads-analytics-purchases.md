@@ -23,6 +23,13 @@ Test mode: the Inspector flag or `IsTestFlightBuild()` (a sandbox receipt, `Asse
 
 ## The between-days ad (`Ads/InterstitialAdService.cs`, unit `Interstitial_iOS`)
 
+**23 December 2026 (owner, branch `worktree-recipe-flow`):** "for this release, i want no between level ads but we
+will have ads on replay everytime". `InterstitialAdService.NewDayAdsOn` is false: `MapScreen.PlayDay` shows no ad when a
+new day starts (logged `dayStart` / `betweenOff`) and none after a finished day before the shop (`afterDay` /
+`betweenOff`). Replays keep the ad: a finished day played again from the map (`dayStart`, `replay` true) and Restart
+inside a day (`restart`); for them `ShowAfterLevelThen(..., replay: true)` also skips the first-day-of-a-launch rule.
+The 45 s gap, Remove Ads and the TestFlight skip are unchanged. `NewDayAdsOn = true` brings everything below back.
+
 **18 December 2026 (owner):** the first between-days ad comes when day 2 starts (`MapScreen.FirstAdDay = 1`, "we used to show ads every day right after day 1 ... if no impact, let's add it back"; the analysis of 18 December found no link between the ad days and how far players go). **7 December 2026 (owner):** the first between-days ad comes when day 4 starts (`MapScreen.FirstAdDay = 3`, "i want to
 add between day ads starting day 4 instead of 6"; it was day 6 from 29 November, day 3 before). One switch turns the ad off altogether: `InterstitialAdService.BetweenDayAdsOn`
 (true now; false = nothing loaded or shown and Remove Ads leaves the shop, `RemoveAds.Available`). Where a line below
@@ -82,6 +89,7 @@ From the build after 2026.11.24 the tutorials open without the "A customer walks
 | --- | --- | --- |
 | `shown` | the ad came on screen (`OnUnityAdsShowStart`; Unity Ads counts an impression there) | no |
 | `earlyDay` | a first play of a day before `MapScreen.FirstAdDay` (day 1 since 18 December 2026; days 1 to 3 before) | by design |
+| `betweenOff` | a new day's start, or the end of a day, while `NewDayAdsOn` is false (branch, 23 December 2026) | by design |
 | `firstDay` | the first day after opening the app (`DayPlayedThisLaunch`) | by design |
 | `tooSoon` | under 45 s since the last ad (`MinSecondsBetweenAds`) | by design |
 | `removeAds` | Remove Ads is owned | by design |

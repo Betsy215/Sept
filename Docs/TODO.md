@@ -5,8 +5,7 @@ hold the owner's current asks; this file holds what is left over in the code and
 
 ## Now
 
-- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.23 (5);
-  what was committed after it on 23 December (among it rounds 8 and 9, commits c896f38c, a3a5030c) waits for build (6). Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
+- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.23 (7) with rounds 8 to 10. Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
   release takes a new day's version (version rule). Header E3 on the new version, checked the live day.
 - [ ] **Store test (product page, A / B / C)**: running since 22 December 2026 10:43 am Pacific (it started itself on
   approval; `Docs/analysis-log.md`); its numbers come with the daily analysis. No release of the new version until the
@@ -15,10 +14,22 @@ hold the owner's current asks; this file holds what is left over in the code and
   `cocoa_tray2` 320 x 82; picture only, the bag and the mugs take the taps), the blue-dot cloth under the milk
   (`milk_cloth`, 246 x 122; a plain towel version is in `Store/cchapter_2026-12-23_round9/art3`), the cleaning cloth
   redrawn whole (`clean_cloth`), the eating table's top at 41 % (the seated waist).
+- [x] **Chapter 3, round 10 (23 December 2026 afternoon):** fixed places on the serve table with the trash can at the
+  far right, gingham cloth under the milk, deeper cookie trays, plate 5, yellow zig-zag on the green tree, new trash
+  can, the big tray's own picture, boards on the cream wall and a half-circle window, milk levels with a moving
+  surface, the bubble on the standing customer's head (the head position had been lost in builds 5 and 6), the striped
+  mitten in any order. Later the same day: day 1 is the green tree and the pink snowflake mitten (four creams, was
+  five; the striped mitten went to day 7 and brings blue), the star shop's Dining table costs 12 stars (was 25) and
+  reads "Add one more dining set in the cabin". Scripts and option sheets: `Store/cchapter_2026-12-23_round10`.
+- [ ] **Shelf decorations for the shop**: banked for the next release (owner, 23 December 2026: "for this feature,
+  let's bank it, we will do in next release"); twelve drafts in `Store/cchapter_2026-12-23_shelfdeco` (report Backlog, K1).
+- [ ] The shop card `Cookies/C3ShopBoard` still shows the old stretched board, not `board_big`.
+- [ ] Pink first on a mitten when both mittens are open (from day 7): stripes when the customer at the counter wants a
+  striped mitten, the pink coat when they want the pink one; with neither or both ordered, the coat, which turns to
+  stripes when yellow or blue is added (told on the report, `qa.start1223.words`).
 - [ ] Sounds `Chapter3/sfx/trash` and `stir` have no file (stand-ins play; the cocoa's pour uses `sprinkle`).
 - [ ] **Chapter 3, open points for the owner** (23 December 2026):
   - Days 6, 8, 10 and 12 bring nothing new (the bonus days 13-15 neither): more cookies or shop items wanted?
-  - Shelf decoration drafts (`Store/cchapter_2026-12-23_shelfdeco`) wait on the owner's pick.
   - A seated customer who is never served keeps their table for the rest of the day (no patience in chapter 3,
     `Chapter3Proto.Tick`); with one table nobody else sits down that day. Noted, not changed.
   - The day ends at 150 s at once; a customer still at the counter is not counted (`Chapter3Proto.Update`).
@@ -179,3 +190,15 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 - **Owner's decisions, 8 December 2026 (report ticks):** balance of chapter 1 days 6-10 (B1 of review-2026-12-07-playtest.md): **keep as it is** (cur.bal1207.keep). Unity 6 + Xcode 27 TestFlight build 2026.12.07 (2): **looks good, use it from the next release** (cur.sdk1207.good): merge branch `sdk27-unity6` into main.
 - **Open, from the 8 December funnel analysis** (report Marketing card mkfunnel, numbers in Docs/history/report_analysis_marketing_2026-12-07.html): icon test old vs new with Apple's Product Page Optimization (both icons in one build; ticks mk.funnel1208.icontest / .oldicon, not answered yet); ideas for keeping players after day 1 (mk.funnel1208.day1).
 - **Parked 7 December 2026:** semi-realistic customer art (semi clay etc.); the owner said "never mind". Samples in ../Store/characters/style_2026-12-07.
+
+## 23 December 2026 night (branch worktree-recipe-flow)
+
+- **Store build must switch the test extras off in code.** `Chapter.TestBuild` is true for Apple's reviewer too (sandbox
+  receipt): 100 stars, $ 1000, the SHOP and COOKIES buttons. Before the store submission add a compile-time switch (or
+  a build define) so the store build has none; told to the owner on the report (Release, "Before release").
+- **Ads:** `InterstitialAdService.NewDayAdsOn` false for this release (owner). A retry from the map of a day not yet
+  finished counts as a new day (no ad); say so if the owner asks.
+- **Holding plate name:** the owner was not sure of the word; "holding plate" is in the tutorial and the docs, code
+  names keep `plate` / `PlateOn` / `C3ShopPlate`.
+- **Double tap on a part-made cookie** with an empty hand now moves it to the plate (it shook before); watch the
+  owner's test notes for accidental moves.

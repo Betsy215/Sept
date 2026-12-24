@@ -19,7 +19,9 @@ using UnityEngine.UI;
 ///  1 to the kitchen; 2 tap an oven; 3 while it bakes: the big milk refills the table's milk bottle; 4 wait for the
 ///  batch; 5 back to the counter; then the first customer walks in and orders the tree; 6 a tree from its tray onto the
 ///  board; 7 white cream; 8 green cream; 9 the sprinkles; 10 the finished cookie to the customer; 11 seated, they order
-///  milk: tap the milk bottle; then the day runs as usual, and 12 the first table to clean is shown once.
+///  milk: tap the milk bottle; then the holding plate and the trash can, each used once (a cookie from a tray, a tap
+///  rests it on the plate, a tap brings it back, the trash can takes it; 23 December 2026); then the day runs as
+///  usual, and 12 the first table to clean is shown once.
 /// </summary>
 public partial class Chapter3Proto
 {
@@ -81,11 +83,13 @@ public partial class Chapter3Proto
         yield return new WaitForSeconds(0.5f);
 
         // ---- 6-10: the tree from its tray, white cream, green cream, sprinkles, serve ----
-        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "32j";
+        var tree = TreeDesign(); var steps = tree >= 0 ? Designs[tree].steps : "36j";
         while (running && tutGuest != null && tutGuest.order.Exists(i => i.kind == 0 && !i.served))
         {
             var c = TutorialCookie(steps);
-            if (c == null)
+            var held = c == null ? System.Array.Find(plate, x => x != null && x.view != null && x.shape == 0 && steps.StartsWith(x.steps)) : null;   // the tree was set aside on the holding plate
+            if (held != null && (board[0] == null || (CookieShop.BoardSlots > 1 && board[1] == null))) Guide("Tap the cookie to bring it back", held.view);
+            else if (c == null)
             {
                 if (board[0] != null && (CookieShop.BoardSlots < 2 || board[1] != null))
                     Guide("Board's full! Tap the trash, then a cookie", tool == ToolTrash ? board[0].view : toolRt[ToolTrash]);
@@ -129,6 +133,38 @@ public partial class Chapter3Proto
                 else if (milk > 0) Guide("Swipe back to serve the milk", close != null ? close.GetComponent<RectTransform>() : null);
                 else if (!inKitchen) Guide("Out of milk! Get more in the kitchen", FindRect("KitchenButton"));
                 else Guide("Tap the big milk to fill up", KitchenMilk());
+                yield return null;
+            }
+        }
+
+        // ---- the holding plate and the trash can, each used once (owner, 23 December 2026: "The tutorial needs to
+        // mention trashcan and serve plate as well, direct player to use both in the tutorial"): a cookie from a tray, a
+        // tap rests it on the plate, a tap brings it back, the trash can takes it ----
+        if (running && CookieShop.PlateOn)
+        {
+            var phase = 0; var thrown = trashed;
+            while (running)
+            {
+                Cookie onBoard = null, onPlate = null;
+                foreach (var b in board) if (b != null && b.view != null) { onBoard = b; break; }
+                foreach (var b in plate) if (b != null && b.view != null) { onPlate = b; break; }
+                var full = board[0] != null && (CookieShop.BoardSlots < 2 || board[1] != null);
+                if (phase == 0) thrown = trashed; else if (trashed > thrown) break;   // the trash can used after the plate: done
+                if (phase == 0 && onPlate != null) phase = 1;
+                if (phase == 1 && (onPlate == null || full)) phase = 2;                // it is back (or cannot come back)
+                if (phase == 0)
+                {
+                    var from = shapesOpen > 1 && tray[1] > 0 ? 1 : tray[0] > 0 ? 0 : -1;
+                    if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
+                    else if (from >= 0) Guide("One more thing! Tap a tray to grab a cookie", trayRt[from]);
+                    else break;                                                        // no cookie left to show it with
+                }
+                else if (phase == 1) Guide("Tap the cookie to bring it back", onPlate.view);
+                else
+                {
+                    var bad = onBoard ?? onPlate; if (bad == null) break;
+                    Guide("Don't need it? Tap the trash can, then the cookie", tool == ToolTrash ? bad.view : toolRt[ToolTrash]);
+                }
                 yield return null;
             }
         }

@@ -111,6 +111,8 @@ public class SessionData
     public int starsBought;
     // Stars handed out by the "Chapter 2 test" button of test builds (15 November 2026). Only for spending; a new game drops them.
     public int starsGranted;
+    // The test builds' $ 1000 was given to this game (SessionManager.GiveTestMoney, 23 December 2026). Never set by a store build.
+    public bool testMoneyGiven;
     // Stars bought with coins in the shop (owner, 19 November 2026: "allow conversion between coins to star ... use 999
     // coin"). Only for spending, like the others; coins belong to one game, so a new game drops them.
     public int starsFromCoins;
@@ -417,7 +419,7 @@ public class SessionManager : MonoBehaviour
     public const string StarChefName = "StarChef"; public const int StarChefPrice = 20;
     /// A dining table set for the star shop (owner, 20 November 2026: "Add one more locked item in star shop, the icon
     /// looks like a dining table set"), locked like the chef.
-    public const string StarTableName = "StarTable"; public const int StarTablePrice = 25;
+    public const string StarTableName = "StarTable"; public const int StarTablePrice = 12;   // 12 stars since 23 December 2026 (owner: "i want this to be unlockable around 5 levels in chapter 3": five days of chapter 3 give 10 to 15 stars; it was 25)
     /// Locked cards still show in the shop, with a padlock, and take no taps (owner, 20 November 2026): a food until its
     /// chapter opens; the yoga lady's star card until she has been bought as a customer; the chef for now.
     public static bool IsLockedInShop(string foodType)
@@ -861,6 +863,7 @@ public class SessionManager : MonoBehaviour
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
         currentSession.starsGranted += DailyTreats.TakePendingStars();   // the gift day's star (23 December 2026)
+        GiveTestMoney();
         SaveSession();
 
         // Kitchen bakes and cooldowns live in static/persistent helpers; a new game starts them fresh
@@ -996,6 +999,17 @@ public class SessionManager : MonoBehaviour
     /// TestFlight and development builds only: stars to open the chapters and anything else (owner, 21 December 2026: "for
     /// test flight build, gave the player a bunch of stars"); never saved, never in the store game
     public static int TestStars => Chapter.TestBuild ? 100 : 0;
+    /// $ 1000 for a game played on a test build, once per game: a new game gets it at its start, a game begun before gets
+    /// it when it is loaded (owner, 23 December 2026: "in the test fight version, give 1000 money. make sure all of these
+    /// are only for test fight, the extra shop button etc"). Like the test stars and the map's SHOP button it hangs on
+    /// Chapter.TestBuild, false in a store build and in the editor. True when it was given now.
+    public const int TestMoney = 1000;
+    private bool GiveTestMoney()
+    {
+        if (!Chapter.TestBuild || currentSession == null || currentSession.testMoneyGiven) return false;
+        currentSession.testMoneyGiven = true; currentSession.totalScore = RoundToCents(currentSession.totalScore + TestMoney);
+        return true;
+    }
     public int StarsAvailable => Mathf.Max(0, GetTotalStars() + TestStars + (currentSession != null ? currentSession.starsBought + currentSession.starsGranted + currentSession.starsFromCoins : 0) - (currentSession != null ? currentSession.starsSpent : 0));
 
     /// One star for the star shop, paid in coins by the shop (which takes the coins first).
@@ -1254,7 +1268,8 @@ public class SessionManager : MonoBehaviour
                 MigrateToDayPay();
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
-                if (moved || (currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Count != before)) SaveSession();
+                var gift = GiveTestMoney();
+                if (gift || moved || (currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Count != before)) SaveSession();
             }
             catch (Exception e)
             {

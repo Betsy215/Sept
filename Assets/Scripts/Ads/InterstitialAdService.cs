@@ -26,6 +26,11 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// only temporarily"), then on again the same day with a later start (owner: "since we have the remove ads in
     /// shop, let's add ads some where, let's do every day after day 5 is finished": MapScreen.FirstAdDay).
     public static readonly bool BetweenDayAdsOn = true;
+    /// The ad between days (when a new day starts, and after a finished day before the shop): off since 23 December 2026
+    /// (owner: "for this release, i want no between level ads but we will have ads on replay everytime"). Replays keep
+    /// theirs: a day played again from the map and Restart in a day (the `replay` chances of ShowAfterLevelThen).
+    /// true brings the between-days ad back as it was (MapScreen.FirstAdDay).
+    public static readonly bool NewDayAdsOn = false;
 
     /// Show an ad after every N completed levels. 1 = after every level.
     public static int ShowEveryNLevels = 1;
@@ -180,7 +185,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     ///   showFailed, noCallback    an ad was ready and did not come up
     /// `place` says where the chance was (dayStart, restart, afterDay), `levelIndex` the day it belongs to.
     /// </summary>
-    public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1)
+    public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1, bool replay = false)
     {
         if (!BetweenDayAdsOn) { continuation?.Invoke(); return; }   // the switch above
         if (levelIndex < 0 && SessionManager.Instance != null) levelIndex = SessionManager.Instance.GetCurrentLevelIndex();
@@ -195,7 +200,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
             return;
         }
         if (RemoveAds.Owned) { AnalyticsLog.AdSlot(place, levelIndex, "removeAds"); continuation?.Invoke(); return; }   // Remove Ads bought (9 November 2026)
-        if (!DayPlayedThisLaunch)                                      // the first day after opening the app: no ad
+        if (!DayPlayedThisLaunch && !replay)                           // the first day after opening the app: no ad (a replay has its ad every time, 23 December 2026)
         {
             Debug.Log("[Interstitial] first day since the app opened: ad skipped.");
             AnalyticsLog.AdSlot(place, levelIndex, "firstDay");

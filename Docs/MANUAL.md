@@ -257,7 +257,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   (Coins first). Every card is an iced cookie; a bought cookie is eaten in bites with a crunch and the item leaves the
   shop for the book (`ShopManager.IsOwned`; candies, the star pack and the oven card until three ovens stay). NEW tags
   on unseen cards and tabs (`NewTag`); cards the player cannot afford show a red price and do not open. Locked cards
-  show a padlock: Chef (20 stars) and Dining table (25 stars) "Coming soon". Coin prices (chapter 1): Juice 110,
+  show a padlock: Chef (20 stars) "Coming soon" and Dining table (12 stars, "Opens with chapter 3"). Coin prices (chapter 1): Juice 110,
   Candies 100, Apple 300, Grandma 380, Extra cup 380, PotGreen 450, Cookies 600, Coffee machine 650, Chef customer 700,
   Choux 800, PotFlowers 900, Cake 1000, Businessman 1400 (the yoga customer card 220); chapter 2 adds Coconut 700,
   Oven 500 (x2), Two more flavours 900. Stars tab: the **yoga lady** (staff, 15 stars, `YogaHire`: poses in the
@@ -366,27 +366,59 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
 
 - **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
-  table; the star shop's Dining table, 25 stars, adds the second), order a drink and leave an empty plate to wipe.
+  table; the star shop's Dining table, 12 stars, "Add one more dining set in the cabin", adds the second), order a drink and leave an empty plate to wipe.
 - **Stars:** the customers served at the counter against `Chapter3Proto.DayGuests` = 6,6,6,7,7,7,7,7,8,8,8,8,9,9,9
   (3 stars = that many, 2 = 80 % rounded, 1 = more than half; `EndDay`). Table drinks and wiping pay the table's tip
   and never count. The numbers come from `Docs/tools/c3_day_model.py` (slow player about 5 customers, average 7,
   quick 9).
-- **New cookies by day** (`Designs`): day 1 green tree (green cream, red cream garland, jar: "32j") and striped mitten;
+- **New cookies by day** (`Designs`): day 1 green tree (green cream, yellow cream zig-zag, jar: "36j") and pink snowflake mitten (four creams on day
+  1: green, yellow, pink, white);
   day 2 gingerbread in a red dress; day 3 white tree; day 4 gingerbread in overalls and hot cocoa; day 5 cabin with
-  round windows ("16"); day 7 pink snowflake mitten; day 9 chocolate gingerbread; day 11 snowy cabin ("106"). Days 6,
+  round windows ("16"); day 7 striped mitten (yellow, blue, pink and the white cuff in any order, all stripes; brings blue); day 9 chocolate gingerbread; day 11 snowy cabin ("106"). Days 6,
   8, 10 and 12 to 15 bring nothing new.
 - **Drinks:** milk (carton and bottle, four serves: a tap picks the milk up, a tap on the seated customer pours;
   refilled from the kitchen's carton). Hot cocoa from day 4 at the cocoa station on the serve table (the powder bag
   and a red mug, one object: a tap makes a cocoa in about 3 s, the bag pours and the spoon stirs, like the coffee
   machine; a tap on the full mug serves it; four serves, refilled from the kitchen's cocoa bag; the shop's Extra mug
   adds a second mug). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
+- **Holding plate** (the plate between the trays; called the serve plate or serving plate before 23 December 2026;
+  owner: "i want the cookie can be put in serve plate at any state and bring back to deco plate"): three places. A tap
+  on a cookie on the decorating tray with nothing in the hand, or a tap on the plate itself with anything in the hand
+  (`TapPlateSpot`), rests it on the plate at any stage: plain, part made, or finished with nobody asking. A tap on a
+  plate cookie serves it when it is finished and ordered, and otherwise brings it back to the decorating tray (a shake
+  when no place is free). A finished, ordered cookie on the decorating tray is served straight away, as before. The
+  trash can takes a cookie from either place.
+- **Day 1 tutorial** (`Chapter3Tutorial`): after the example tree and the milk it has the player use the holding plate
+  and the trash can once each (owner, 23 December 2026): a cookie from a tray, "Tap the holding plate: the cookie
+  waits there", "Tap the cookie to bring it back", "Don't need it? Tap the trash can, then the cookie".
+- **Test builds only** (`Chapter.TestBuild`: TestFlight or a development build; never a store player): 100 stars
+  (`SessionManager.TestStars`), $ 1000 once per game (`TestMoney`, `SessionData.testMoneyGiven`), the map's SHOP
+  button, and on chapter 3's level map COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, PlayerPrefs): every
+  cookie design, shape and cream open on any day. Apple's reviewer also has a sandbox receipt: the build sent to the
+  store must have these switched off in code (open point, Docs/TODO.md).
+- **Locked shop cards** show the lock only, no words, and a tap says nothing (owner, 23 December 2026).
+- **Ads on the branch** (owner, 23 December 2026: "for this release, i want no between level ads but we will have ads
+  on replay everytime"): no ad when a new day starts or after a finished day (`InterstitialAdService.NewDayAdsOn`
+  false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
+  first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
 - **Shop** (`CookieShop`): Big decorating tray $ 150 (after day 2), Extra mug $ 200 (after day 4), Third oven $ 240
-  (after the second oven; works in every chapter), Big baking sheet $ 300. The serving plate is always on the table;
+  (after the second oven; works in every chapter), Big baking sheet $ 300. The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
-- **Art of 23 December 2026:** room with a curved arch window and a plank wall; dark green cookie trays; the cream
-  bags of 20-22 December (108 x 249); red mugs with an empty handle gap; the served milk is the juice icon's glass
-  (`cup_milk`, `table_milk`); the mustard scallop serving plate (`Store/cchapter_2026-12-23_plate2`, option 2 of
-  seven); small eating table 13, its top at 41 % of the screen, the seated waist (`SmallTableTopLine`; the knee row is 43 %).
+- **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper
+  wall and upright boards on the cream band (`Store/cchapter_2026-12-23_round10/wall`; the window numbers are in
+  `Chapter3Proto.MakeLine`); dark green cookie trays, drawn deeper than painted (220 x 146, cookies on the floor:
+  `TrayPlace`); the cream bags of 20-22 December (108 x 249); red mugs with an empty handle gap; the served milk is the
+  juice icon's glass (`cup_milk`, `table_milk`); serving plate 5, the enamel square with a saffron rim
+  (`Store/cchapter_2026-12-23_plate2`, option 5 of seven); small eating table 13, its top at 41 % of the screen, the
+  seated waist (`SmallTableTopLine`; the knee row is 43 %).
+- **Serve table, fixed places (23 December 2026, round 10):** nothing on the serve table is moved by the player (the
+  kitchen still is). Back row: four trays and the plate. Front row from the left: milk on its blue gingham cloth
+  (`milk_cloth`, the kitchen table's cloth; it bounds the carton and the bottle), deco jar, decorating tray, cocoa on
+  its tray, trash can at the far right; the gaps are equal and come from the pieces' widths (`BeginDay`, "the front
+  row"). The shop's Big decorating tray has its own picture (`board_big`, 350 x 225, two cookies 160 wide at -76 and
+  76; `Store/cchapter_2026-12-23_round10/bigboard`, designs 1 to 3, 1 in). Trash can redrawn (`bin`, 2 of 3 in). The
+  milk bottle's five levels carry the surface line at the milk's top (`milk`). The standing customer's bubble stands
+  on their own head (`HeadTop`, from the sprite's outline). The wiping cloth stays.
 
 Still open: `Docs/TODO.md`. Decisions that still hold (owner): one customer at a time in the middle of the serve table;
 a fixed menu of milk and cookies (hot cocoa added as a recipe on day 4); winter outfits for chapter 3 only (process and

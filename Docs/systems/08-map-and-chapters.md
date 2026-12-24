@@ -88,7 +88,11 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
   (day in its chapter, stars, Play, Cancel; "Bonus day!" on a bonus day, `IsBonusDay`). Today's card opens by itself
   (`OpenTodaySoon`).
 - **Play** (`PlayDay`): `SetCurrentLevel(day)`, music stops, the between-days ad from day index 1 on or on any replay
-  (`FirstAdDay` = 1, pacing in `InterstitialAdService`), then GameSceneOne.
+  (`FirstAdDay` = 1, pacing in `InterstitialAdService`), then GameSceneOne. On the branch since 23 December 2026 only a
+  replay has the ad (`InterstitialAdService.NewDayAdsOn` false; 09-ads-analytics-purchases.md).
+- **Test buttons** (`Chapter.TestBuild` or the editor): SHOP under the chapter title; on chapter 3's page also
+  COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, kept in PlayerPrefs, read when a day starts: every design,
+  all four trays and all seven creams on any day).
 - **Star days:** chapter 1's day 10 (`SpecialDay` = `Chapter2OpensAfterDays` - 1) is drawn as the big star; when it
   is reached the gift card gives one star (`StarGiftCard`, `GiveDay9Star`, `day9StarGiven`). Chapter 2's day 8 is a
   smaller star with its own gift star (`Chapter2StarDue`, `GiveChapter2Star`). Chapter 3 has none.
@@ -123,13 +127,13 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 
 | Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (customers served at the counter) |
 | --- | --- | --- | --- | --- |
-| 1 | Green tree with ornaments; Striped mitten | tree `32j`; mitten `6450` | tree, mitten | 6 / 5 / 4 |
+| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 6 / 5 / 4 |
 | 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 6 / 5 / 4 |
 | 3 | White Christmas tree | tree `03j` | 3 | 6 / 5 / 4 |
 | 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 7 / 6 / 4 |
 | 5 | Cabin with round windows | cabin `16` | + cabin | 7 / 6 / 4 |
 | 6 | nothing | | 4 | 7 / 6 / 4 |
-| 7 | Pink snowflake mitten | mitten `50j` | 4 | 7 / 6 / 4 |
+| 7 | Striped mitten | mitten `6450` | 4 | 7 / 6 / 4 |
 | 8 | nothing | | 4 | 7 / 6 / 4 |
 | 9 | Chocolate gingerbread | man `102` | 4 | 8 / 6 / 5 |
 | 10 | nothing | | 4 | 8 / 6 / 5 |
@@ -145,8 +149,12 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
   stars. 6 on days 1-3 (the average player gets three stars), 7 on days 4-8, 8 on days 9-12, 9 on the bonus days.
   Change a rule: change the model, run it, then `DayGuests` and the Mechanisms page.
 - Creams go on in any order, each once (`CanAdd`); a cookie is a design when its steps fit it (`Fits`: the `after`
-  pairs name creams that lie over others, the jar is last). The green tree is green cream, a red cream zig-zag garland,
-  then the jar. Chapter 3 has no star day.
+  pairs name creams that lie over others, the jar is last). The green tree is green cream, a yellow cream zig-zag,
+  then the jar. The striped mitten takes yellow, blue, pink and white in any order, each as stripes; a part-made cookie
+  remembers which design it is shown as (`Cookie.prefer`, `Prefer`): where two designs share their first creams (pink
+  on a mitten: the pink mitten's coat, day 1, or the striped mitten's pink stripes, day 7, `mitten_s5`), it is the one
+  the customer at the counter is waiting for; with neither or both ordered it is the first in `Designs` (the coat), and
+  it turns to stripes when yellow or blue joins it (`Canon`, `StageFile`). Chapter 3 has no star day.
 
 ## Before 18 December 2026 (live versions up to 2026.12.17)
 

@@ -474,7 +474,7 @@ public class LevelManager : MonoBehaviour
             Time.timeScale = 1f; KitchenClock.Resume();
             SceneTransitionManager.Instance.TransitionToScene(sceneName);
         };
-        if (InterstitialAdService.Instance != null && !TutorialDirector.DemoRunning) InterstitialAdService.Instance.ShowAfterLevelThen(reload, "restart", currentLevelIndex); else reload();
+        if (InterstitialAdService.Instance != null && !TutorialDirector.DemoRunning) InterstitialAdService.Instance.ShowAfterLevelThen(reload, "restart", currentLevelIndex, true); else reload();   // a replay: its ad every time
     }
 
     public bool IsPaused()
