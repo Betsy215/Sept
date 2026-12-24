@@ -164,7 +164,7 @@ public partial class Chapter3Proto
                     else if (from >= 0) Guide("One more thing! Tap a tray to grab a cookie", trayRt[from]);
                     else break;                                                        // no cookie left to show it with
                 }
-                else if (phase == 1) Guide("Tap the cookie to bring it back", onPlate.view);
+                else if (phase == 1) Guide("You can hold cookies here to use later", onPlate.view);   // the owner's words, 23 December 2026 night; the hand points at the cookie to tap
                 else
                 {
                     var bad = onBoard ?? onPlate; if (bad == null) break;
