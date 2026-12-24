@@ -1,6 +1,6 @@
 -- The analysis checks (Docs/analysis.md). Snowflake SQL for Unity's SQL Data Explorer, table EVENTS.
 -- Replace :FROM (first day, 'YYYY-MM-DD') in each query. EXCLUDED = the owner's, the editor's and Apple's devices.
--- EXCLUDED: ('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8')
+-- EXCLUDED: ('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8','22aefd','fe6f72')
 
 -- [C1] Ad chances against ads shown, per player. A row here = a player who played ad-eligible days and saw
 --      fewer than half the ads. `why` gives the reason the data can prove.
@@ -19,10 +19,14 @@ x as (
   select *, coalesce(max(iff(n='dayFinished', d, null)) over (partition by u order by t rows between unbounded preceding and 1 preceding), 0) donemax
   from e where n in ('dayStarted','dayFinished')
 ),
-st as (select *, row_number() over (partition by u, s order by t) k from x where n = 'dayStarted'),
+st as (select *, row_number() over (partition by u, s order by t) k, row_number() over (partition by u, d order by t) nth,
+              iff(d <= 24, mod(d - 1, 12) + 1, d - 24) dc   -- the day in its chapter (12, 12 and 15 days since 2026.12.23)
+       from x where n = 'dayStarted'),
 slot as (
   select *, iff(lag > 120, 1, 0) off,
-    case when v > '2026.12.17' then iff(k > 1 and (d >= 2 or d <= donemax), 1, 0)
+    case when v >= '2026.12.24' then iff(nth > 1 or d <= donemax or (k > 1 and dc in (4,7,10,13)), 1, 0)   -- replays and Restart, and before days 4, 7, 10, 13 of a chapter
+         when v >= '2026.12.23' then iff(nth > 1 or d <= donemax, 1, 0)                                     -- replays and Restart only
+         when v > '2026.12.17' then iff(k > 1 and (d >= 2 or d <= donemax), 1, 0)
          when v >= '2026.12.07' then iff(k > 1 and (d >= 4 or d <= donemax), 1, 0)
          when v >= '2026.11.30' then iff(d >= 6, 1, 0)
          else iff(d >= 3, 1, 0) end elig

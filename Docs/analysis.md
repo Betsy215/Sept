@@ -25,7 +25,7 @@ Days are UTC everywhere; count players on the same UTC day as Apple's numbers. E
 AND the rate per 1,000 impressions (owner, 10 December 2026).
 
 Devices left out of player numbers (first six characters of USER_ID): the owner `ec14c6`, `85d598`; the editor
-`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec). Unity Ads' report cannot
+`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec), `22aefd` (2026.12.17, 21 Dec), `fe6f72` (2026.12.23, 24 Dec). Unity Ads' report cannot
 leave them out, so check C4 keeps them in.
 
 ## The checks
@@ -63,7 +63,8 @@ Page Views (Unique Devices)), downloads in First-Time Downloads; also read Usage
 ## Unity Ads' numbers by day and country
 
 **Since December 2026 the dashboard is "Monetization" (`/monetization-v2/reporting/performance`) and the recipe below
-no longer fires.** Read the table view (Last 7 days, Daily) with `get_page_text`; for countries tick Country under
+no longer fires.** Since 24 December 2026 open it from the side menu (Monetization, then Performance): the address alone
+says "Page not found", the Event Manager's too (Analytics, Event Manager). Read the table view (Last 7 days, Daily) with `get_page_text`; for countries tick Country under
 Dimensions, expand a day's row, then untick Country again (the view is saved). Apple: the App Store Connect tab can
 POST `/analytics/api/v1/data/timeseries` itself (see the record, entry of 17 December 2026).
 
