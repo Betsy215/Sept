@@ -225,7 +225,7 @@ public static class ShopCookies
     private static readonly Dictionary<string, Vector3> DayTags = new Dictionary<string, Vector3> {
         { "open", new Vector3(630f, 290f, 8f) }, { "star3", new Vector3(600f, 900f, -6f) }, { "icecream", new Vector3(206f, 1030f, 4f) },
         { "cake", new Vector3(640f, 290f, -7f) }, { "choux", new Vector3(630f, 190f, 6f) }, { "machine", new Vector3(630f, 290f, 8f) }, { "kitchen", new Vector3(630f, 290f, -7f) },
-        { "c3open", new Vector3(630f, 290f, 8f) }, { "cocoa", new Vector3(630f, 290f, -6f) }, { "c3book", new Vector3(630f, 290f, 8f) } };
+        { "c3open", new Vector3(630f, 290f, 8f) }, { "cocoa", new Vector3(630f, 290f, -6f) }, { "c3book", new Vector3(510f, 300f, 8f) } };
     private static RectTransform lastRoot; private static List<Entry> lastOwned; private static TMP_FontAsset lastTitleFont, lastTextFont; private static Image lastPanelLook;
 
     private static RectTransform bookButton;

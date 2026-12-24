@@ -137,6 +137,17 @@ After the cards each new cookie is made once on the board by a hand, and the coc
 the clock held; the demo's cookie and cup are taken away again). The first-day tutorial then says "Your turn! Make
 the green tree" for the whole cookie, and when it ends the day starts from the beginning (`FreshDay`: trays, milk,
 board, tables, clock and the day's money as at a day's start, then "We're open!").
+The demo's hand is twice as quick as in the kitchen (`RecipeDemo.Pace` 2: two cookies on day 1 took 37 s, now about 24).
+
+**The shelf clock** (owner, 24 December 2026: "the full circle means a day, so it kind of tracks the progress of how
+much time is left"): `Chapter3Proto.ShelfClock` puts `Chapter3/proto/shelfclock_body`, `_passed` and `_hand` on the
+shelf right of the hen, over the night picture; `ClockTurn` turns the hand once round per day and tints the part gone.
+Design A of six (`Store/clock_ch3_2026-12-24/specs.txt` has every design's measurements): another design = its three
+pictures under the same names and its `ClockPivot` / `ClockFoot`.
+
+**The counter bubble stays under the wall shelf** (`bubbleCeiling`, `ShelfUnder`): on an iPad a bubble of two cookies
+shrinks to fit (at most to 0.68); a phone has the room and is unchanged.
+
 Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 6 yellow), `j` the decorating jar.
 
 | Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (the day's money, $) |

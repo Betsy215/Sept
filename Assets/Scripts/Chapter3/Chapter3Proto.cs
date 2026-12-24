@@ -455,6 +455,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // never dims them (owner, 23 December 2026: "we had some string light in game scene on the shelf before, put those
         // back and keep them light up all the time"; Store/cchapter_2026-12-23_round10/lights/lights.py)
         var lights = P("shelf_lights"); if (lights != null) Full("ShelfLights", cafe, lights);
+        ShelfClock(hh);
         MakeLine(hh);
         seatLayer = Layer("SeatGuests", cafe);   // whole, sitting on the cushion (no longer cut off at a table top)
         for (var s = 0; s < 2; s++)
@@ -668,8 +669,45 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (standing == null && (NoPatience ? clock < DaySeconds : spawned < GuestsPerDay) && spawnTimer >= SpawnGap) Spawn();
         Tick(standing); Tick(seats[0]); Tick(seats[1]);
         if (kitchenNote != null) kitchenNote.text = standing != null && standing.waiting ? (NoPatience ? "A customer is waiting" : "Customer waiting: " + Mathf.CeilToInt(standing.patience) + " s") : "";
+        ClockTurn();
         if (NoPatience) { Hud(); if (clock >= DaySeconds) EndDay(); }
         else if (spawned >= GuestsPerDay && gone >= GuestsPerDay && !dirty[0] && !dirty[1]) EndDay();
+    }
+
+    // ---- the shelf clock ----
+    /// A clock on the shelf, right of the hen (owner, 24 December 2026: "I want to add a clock object. We can put it on the
+    /// shelf ... it doesn't have to have number, but it has the needles, the full circle means a day, so it kind of tracks
+    /// the progress of how much time is left"): the hand goes round once a day, the part of the day that is gone is
+    /// tinted. No taps. The pictures are drawn at twice their size on a 1320 wide phone; their numbers and the five
+    /// other designs are in Store/clock_ch3_2026-12-24 (specs.txt). Over the night picture, as the string lights.
+    private const float ClockX = 0.630f, ClockY = 0.1248f, ClockPx = 0.409f;   // its foot on the shelf; canvas units per picture px
+    private static readonly Vector2 ClockPivot = new Vector2(147f, 147f), ClockFoot = new Vector2(147f, 305f);   // in the body picture, px from the top left
+    private RectTransform clockHand; private Image clockGone;
+
+    private void ShelfClock(float hh)
+    {
+        clockHand = null; clockGone = null;
+        var body = P("shelfclock_body"); var handPic = P("shelfclock_hand"); var gone = P("shelfclock_passed"); if (body == null || handPic == null) return;
+        var foot = new Vector2((ClockX - 0.5f) * root.rect.width, hh * (0.5f - ClockY));
+        var size = body.rect.size * ClockPx; var middle = body.rect.size * 0.5f;
+        var at = foot + new Vector2(middle.x - ClockFoot.x, ClockFoot.y - middle.y) * ClockPx;
+        var dial = foot + new Vector2(ClockPivot.x - ClockFoot.x, ClockFoot.y - ClockPivot.y) * ClockPx;
+        Img("ShelfClock", cafe, body, at, size).raycastTarget = false;
+        if (gone != null)
+        {
+            clockGone = Img("ShelfClockGone", cafe, gone, dial, gone.rect.size * ClockPx); clockGone.raycastTarget = false;
+            clockGone.type = Image.Type.Filled; clockGone.fillMethod = Image.FillMethod.Radial360; clockGone.fillOrigin = (int)Image.Origin360.Top; clockGone.fillClockwise = true; clockGone.fillAmount = 0f;
+        }
+        var hand = Img("ShelfClockHand", cafe, handPic, dial, handPic.rect.size * ClockPx); hand.raycastTarget = false; clockHand = hand.rectTransform;
+        ClockTurn();
+    }
+
+    private void ClockTurn()
+    {
+        if (clockHand == null) return;
+        var share = Mathf.Clamp01(clock / Mathf.Max(1f, DaySeconds));
+        clockHand.localRotation = Quaternion.Euler(0f, 0f, -360f * share);
+        if (clockGone != null) clockGone.fillAmount = share;
     }
 
     private void Hud()
