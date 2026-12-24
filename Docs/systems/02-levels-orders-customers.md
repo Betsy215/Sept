@@ -58,7 +58,7 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
 - **Cookies:** the kitchen's ovens bake a batch onto the trays (`OvenBatch`, `Deliver`); a tap on a tray puts a cookie
   on the decorating board (one place, two with the Big decorating tray); creams and the jar in any order, a wrong
   cookie goes in the trash can. A tap on a finished design sends it to the customer who ordered it; one nobody
-  ordered waits on the holding plate (three places, always on the table; "serving plate" before 23 December 2026).
+  ordered waits on the holding plate (two places since 23 December 2026 night, `PlateSlot`; always on the table; "serving plate" before 23 December 2026).
   Since 23 December 2026 any cookie can rest there: a tap on a decorating-tray cookie with an empty hand, or a tap on
   the plate itself (`TapPlateSpot`), moves it over at any stage; a tap on a plate cookie serves it when finished and
   ordered, else brings it back to the decorating tray (`TapPlate`).
