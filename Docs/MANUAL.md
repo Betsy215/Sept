@@ -417,7 +417,7 @@ change without the owner's yes each time.
   (`Assets/Scripts/Map/Chapter.cs`) in its own commit, compile, build from that commit, then set it back to false in
   the next commit. `Docs/ios-testing-and-release.md` section 2, "The store build".
 - **Store page now:** live **2026.12.23 (11)** since 24 December 2026 06:45 PST, with the texts of 2026.12.07 (subtitle "Cozy Cooking & Bakery Tycoon",
-  description `Docs/tools/store_texts/description_2026-12-07.txt`, promotional text "Now open at the beach"),
+  description `Docs/tools/store_texts/description_2026-12-07.txt`, promotional text "Now open: a warm cozy cabin!" since 24 December, owner's yes in chat),
   the What's New of 2026.12.23 (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
   `Store/screenshots/final_r37` (eight iPhone, eight iPad), preview `Store/video/FoodTruckCafe_preview_r37.mp4`,
   header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; NOT yet checked on this version: App Store

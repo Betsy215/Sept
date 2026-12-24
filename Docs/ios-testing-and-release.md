@@ -241,7 +241,7 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 - Checks before it: compile with `StoreBuild` true; chapter 3 day 4 by money in the editor (stars lit live, day end
   right); the receipt's flight in chapters 1 and 2 on film; a code review of the diff (no real bug); every run without
   an exception. Not run: the live-save migration on a real 2026.12.17 save on a device.
-- **Header E3:** checked on the live version 24 December 2026. **Open:** the description and the promotional text have lines that are no longer true
+- **Header E3:** checked on the live version 24 December 2026. **Open:** the description has lines that are no longer true (the promotional text was changed on the live page the same day, owner's yes)
   (`Docs/TODO.md`, "Store texts"); small known bugs in the build (`Docs/TODO.md`, "In build 2026.12.23 (11)").
 - After it: the 2026.12.23 train is closed; test builds take 2026.12.24 (0) on, with `StoreBuild` false
   (2026.12.24 (0) = the live game with the testers' extras, built 24 December morning for the owner's app test).

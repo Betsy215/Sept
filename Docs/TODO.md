@@ -35,7 +35,7 @@ hold the owner's current asks; this file holds what is left over in the code and
   if needed". For that release, with their words and yes: the description says "unlock new recipes" / "buy new
   recipes" (recipes come by day now), "Match the right oven to each unique bakery item" (any oven bakes any recipe),
   "patience daisies" (check the wording against the game), and nothing about chapter 3 or the game map; the
-  promotional text still says "Now open at the beach". The list is also on the report (Marketing, card `relwhatsnew`). Store words for the place: "warm cozy cabin", not "snowy cabin".
+  promotional text was changed on the live page on 24 December (owner's yes in chat; "Now open: a warm cozy cabin!"). The list is also on the report (Marketing, card `relwhatsnew`). Store words for the place: "warm cozy cabin", not "snowy cabin".
 - [ ] **For the owner's morning of 24 December** (check whether each was done; the report's Next says what was):
   a TestFlight test build WITH the testers' extras (2026.12.24 (0), `Chapter.StoreBuild` false); the Game scene
   pictures of the report (`gs_1223`) shot again after round 11; a visual check at iPad size.
