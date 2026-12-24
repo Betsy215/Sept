@@ -397,6 +397,15 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   cookie design, shape and cream open on any day. Apple's reviewer also has a sandbox receipt: the build sent to the
   store must have these switched off in code (open point, Docs/TODO.md).
 - **Locked shop cards** show the lock only, no words, and a tap says nothing (owner, 23 December 2026).
+- **Table shadows** (owner, 23 December 2026: "use that same style for chapter 3 items. everything on table"): every
+  thing on the serve table has the chapters 1 and 2 shadow: its own shape, (20,16,24) at 60 %, cast to the lower left,
+  a crisp edge. Separate pictures `Chapter3/proto/<item>_sh.png` (trays, both boards, carton, bottle, cocoa trays, bag,
+  mug, bin), placed by `Chapter3Proto.ShadeTable` / `Shade` from the pads in
+  `Store/cchapter_2026-12-23_round10/shadows/out/pads.json` (rules and measurements in its `notes.md`; rebuild with
+  `make_shadows.py`). The plate and the deco jar carry theirs painted in. A new table item needs its `_sh` picture
+  and a `Shade` line.
+- **Shelf string lights** (owner, 23 December 2026): `Chapter3/proto/shelf_lights.png`, a full-room layer over the
+  night picture, so they are lit day and night (`Store/cchapter_2026-12-23_round10/lights/lights.py`).
 - **Ads on the branch** (owner, 23 December 2026: "for this release, i want no between level ads but we will have ads
   on replay everytime"): no ad when a new day starts or after a finished day (`InterstitialAdService.NewDayAdsOn`
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the

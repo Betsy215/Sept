@@ -570,6 +570,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // no numbers: the bottle's and the jar's pictures show what is left (owner, 23 December 2026: "remove the number in milk")
         milkTxt.gameObject.SetActive(false); cocoaTxt.gameObject.SetActive(false);
         DrawDrinks();
+        ShadeTable();
         bubbleLayer = Layer("Bubbles", cafe);
         if (Real)
         {
@@ -638,6 +639,45 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (guestsTxt == null) return;
         var left = Mathf.Max(0, Mathf.CeilToInt(DaySeconds - clock));
         guestsTxt.text = NoPatience ? (left / 60) + ":" + (left % 60).ToString("00") + "   served " + servedAtCounter + (Real ? " / " + GuestsPerDay : "") : "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
+    }
+
+    // ---- the table's shadows ----
+    /// Every thing on the serve table has its shadow in the style of chapters 1 and 2 (owner, 23 December 2026: "put
+    /// shadows under serve table items in chapter 3 ... use that same style for chapter 3 items. everything on table"):
+    /// one shadow per thing in its own shape, (20,16,24) at 60 %, cast to the lower left, a crisp edge
+    /// (Docs/art-style.md). A shadow picture is its thing's own canvas, grown by a pad at the left or the bottom
+    /// (Store/cchapter_2026-12-23_round10/shadows: notes.md, out/pads.json). The plate and the deco jar carry theirs
+    /// painted in. Made once when the table is built; a thing that is lifted or tips leaves its shadow on the table.
+    private void ShadeTable()
+    {
+        Image first = null;
+        for (var i = 0; i < trayRt.Length; i++)   // all the trays' shadows under all the trays
+        {
+            var t = trayRt[i] != null ? trayRt[i].GetComponent<Image>() : null; if (t == null) continue;
+            first = first ?? t; Shade(t, "tray_sh", 8f, 0f, first);
+        }
+        var bd = boardRt != null ? boardRt.GetComponent<Image>() : null;
+        if (bd != null) Shade(bd, bd.sprite == P("board_big") ? "board_big_sh" : "board_sh", 0f, 0f, bd);
+        Shade(cartonImg, "table_carton_sh", 17f, 0f, cartonImg); Shade(milkImg, "milk_sh", 0f, 0f, cartonImg);   // both on the cloth, under the carton and the bottle
+        if (cocoaTray != null && cocoaTray.sprite != null) { var two = cocoaTray.sprite == P("cocoa_tray2"); Shade(cocoaTray, two ? "cocoa_tray2_sh" : "cocoa_tray_sh", two ? 7f : 4f, 0f, cocoaTray); }
+        Shade(cocoaImg, "cocoabag_sh", 8f, 0f, cocoaImg);
+        for (var m = 0; m < 2; m++) Shade(mugImg[m], "mug_sh", 0f, 11f, cocoaImg);   // on the tray, under the bag and the mugs
+        var bin = toolRt[ToolTrash] != null ? toolRt[ToolTrash].GetComponent<Image>() : null;
+        if (bin != null && bin.sprite == P("trashbin")) Shade(bin, "trashbin_sh", 0f, 0f, bin);
+    }
+    /// One shadow: `picture` drawn at its thing's own scale, the thing's canvas inside it lying on the thing's drawn
+    /// picture (the fitted one where the Image keeps its aspect), just under `under` in the drawing order.
+    private void Shade(Image item, string picture, float padLeft, float padBottom, Image under)
+    {
+        var sp = P(picture); if (sp == null || item == null || item.sprite == null || under == null || !item.gameObject.activeSelf) return;
+        var rt = item.rectTransform; var box = rt.rect; var size = box.size; var pic = item.sprite.rect;
+        if (item.preserveAspect) { var k = Mathf.Min(size.x / pic.width, size.y / pic.height); size = new Vector2(pic.width * k, pic.height * k); }
+        var corner = new Vector2(box.x + (box.width - size.x) * rt.pivot.x, box.y + (box.height - size.y) * rt.pivot.y);   // the fitted picture sits at the pivot's side
+        var ux = size.x / pic.width; var uy = size.y / pic.height;                                                       // screen units per picture pixel (the trays are drawn stretched)
+        var sh = Img(item.name + "Shadow", (RectTransform)rt.parent, sp, Vector2.zero, new Vector2(size.x + padLeft * ux, size.y + padBottom * uy));
+        sh.preserveAspect = false; sh.raycastTarget = false;
+        sh.rectTransform.localPosition = (Vector3)((Vector2)rt.localPosition + corner + size * 0.5f + new Vector2(-padLeft * ux * 0.5f, -padBottom * uy * 0.5f));
+        sh.rectTransform.SetSiblingIndex(under.rectTransform.GetSiblingIndex());
     }
 
     // ---- cookies: trays, the decorating board, the plate ----
