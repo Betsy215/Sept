@@ -19,4 +19,5 @@ top of the scripts. They drive the window-less editor of the worktree (`Docs/too
 | `setclock.cs`, `settips.cs`, `endst.cs` | chapter 3: the day's clock, its tips, the day-end card's words |
 | `shopbook.cs`, `openbook.cs`, `closeopen.cs`, `jstate.cs` | the shop's journal: open a page, its state |
 | `oldsave.cs` | a save from before customers came by day |
+| `adst.cs`, `unlock.cs CH=`, `tapplace.cs`, `adend.cs`, `noad.cs`, `ch1done.cs`, `toworld.cs ENTER=` | the ad before a new chapter's first day map: the state in one line; unlock a chapter with stars; end the editor's test ad; no ad ready; chapter 1 finished; the map again (`ENTER=true` as from the shop's Next) |
 | `poll.py VERSION BUILD` | waits until App Store Connect has processed a TestFlight build |

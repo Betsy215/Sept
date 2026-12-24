@@ -1,0 +1,8 @@
+var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public;
+var m = UnityEngine.Object.FindObjectOfType<MapScreen>(); var sm = SessionManager.Instance; var s = sm.GetCurrentSession(); var a = InterstitialAdService.Instance; var A = typeof(InterstitialAdService); var T = typeof(MapScreen);
+var music = AudioManager.Instance != null ? AudioManager.Instance.musicSource : null;
+return "t " + UnityEngine.Time.realtimeSinceStartup.ToString("F1") + " scene " + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name
+ + (m == null ? " no map" : " world " + T.GetField("world", F).GetValue(m) + " page " + T.GetField("page", F).GetValue(m) + " driving " + T.GetField("truckDriving", F).GetValue(m) + " canvas " + (T.GetField("canvasRect", F).GetValue(m) as UnityEngine.RectTransform != null) + " popup " + ((T.GetField("popup", F).GetValue(m) as UnityEngine.GameObject) != null ? (T.GetField("popup", F).GetValue(m) as UnityEngine.GameObject).name : "-"))
+ + " cover " + (UnityEngine.GameObject.Find("AdCover") != null) + " | visited [" + (s.chaptersVisited == null ? "null" : string.Join(",", s.chaptersVisited)) + "] open2 " + SessionManager.IsChapterOpen(2) + " open3 " + SessionManager.IsChapterOpen(3) + " due2 " + sm.FirstVisitDue(2) + " due3 " + sm.FirstVisitDue(3)
+ + " | ads init " + UnityEngine.Advertisements.Advertisement.isInitialized + " ready " + A.GetField("adReady", F).GetValue(a) + " pending " + (A.GetField("pendingContinuation", F).GetValue(a) != null) + " err " + A.GetField("lastLoadError", F).GetValue(a) + " lastShown " + A.GetField("lastAdShownAt", F).GetValue(a)
+ + " | music " + (music != null && music.isPlaying);

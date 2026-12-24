@@ -185,16 +185,18 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     ///   loading                   an ad was asked for and has not arrived yet
     ///   loadFailed                Unity Ads gave no ad (reason: NO_FILL, TIMEOUT, ...)
     ///   showFailed, noCallback    an ad was ready and did not come up
-    /// `place` says where the chance was (dayStart, restart, afterDay), `levelIndex` the day it belongs to.
+    /// `place` says where the chance was (dayStart, restart, afterDay, chapterOpen), `levelIndex` the day it belongs to.
+    /// `always` (a new chapter opened for the first time, 24 December 2026): also on the first screen after opening the
+    /// app, and in TestFlight builds as Unity's test ad, so the owner can see it there; it comes twice in a whole game.
     /// </summary>
-    public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1, bool replay = false)
+    public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1, bool replay = false, bool always = false)
     {
         if (!BetweenDayAdsOn) { continuation?.Invoke(); return; }   // the switch above
         if (levelIndex < 0 && SessionManager.Instance != null) levelIndex = SessionManager.Instance.GetCurrentLevelIndex();
         // TestFlight builds show only test ads, which never count (sandbox receipt), so the between-level ad is
         // skipped there altogether (owner, 25 October 2026: "bypass the intermediate every level ads in TestFlight").
         // The rewarded coin ad is untouched. Store builds are unchanged.
-        if (AdsInitializer.IsTestFlightBuild())
+        if (AdsInitializer.IsTestFlightBuild() && !always)
         {
             Debug.Log("[Interstitial] TestFlight build: between-level ad skipped.");
             AnalyticsLog.AdSlot(place, levelIndex, "testBuild");
@@ -202,7 +204,7 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
             return;
         }
         if (RemoveAds.Owned) { AnalyticsLog.AdSlot(place, levelIndex, "removeAds"); continuation?.Invoke(); return; }   // Remove Ads bought (9 November 2026)
-        if (!DayPlayedThisLaunch && !replay)                           // the first day after opening the app: no ad (a replay has its ad every time, 23 December 2026)
+        if (!DayPlayedThisLaunch && !replay && !always)                           // the first day after opening the app: no ad (a replay has its ad every time, 23 December 2026)
         {
             Debug.Log("[Interstitial] first day since the app opened: ad skipped.");
             AnalyticsLog.AdSlot(place, levelIndex, "firstDay");

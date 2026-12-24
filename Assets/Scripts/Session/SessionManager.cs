@@ -101,6 +101,7 @@ public class SessionData
     public bool chapter2StarGiven; // chapter 2's star day (day 6) gave its star on the gift card (29 November 2026)
     public bool chapter2MapSeen;   // chapter 2's map page had its first-time welcome (24 November 2026)
     public bool mapWelcomeSeen;    // the game map's welcome note was read (24 December 2026; false in older saves, who never see it: MapWelcomeDue)
+    public List<int> chaptersVisited;   // chapters whose day map was opened once: its ad came then (24 December 2026); null in older saves
     public List<string> kitchenAutoPlaced;   // kitchen pieces that had their one look for a place on the table (review, 24 November 2026)
     // Chapters whose three bonus days were revealed on the map (24 November 2026); null in older saves
     public List<int> bonusShown;
@@ -392,6 +393,18 @@ public class SessionManager : MonoBehaviour
     /// A new game's first look at the game map: the welcome note (owner, 24 December 2026). Not for a game that has
     /// already played a day.
     public bool MapWelcomeDue => currentSession != null && !currentSession.mapWelcomeSeen && GetCurrentLevelIndex() <= 0 && DaysDoneIn(1) == 0;
+    /// A chapter opened with stars (or by finishing the one before) whose day map has not been looked at yet: the one time
+    /// an ad comes before it (owner, 24 December 2026: "add an ad when a new chapter is unlocked, and opened up for the
+    /// first time ... but just for the first time always"). Never chapter 1, and never a chapter an older save has been in.
+    public bool FirstVisitDue(int chapter) => currentSession != null && chapter >= 2 && IsChapterOpen(chapter) && DaysDoneIn(chapter) == 0
+        && !(chapter == 2 && currentSession.chapter2MapSeen) && (currentSession.chaptersVisited == null || !currentSession.chaptersVisited.Contains(chapter));
+    public void MarkVisited(int chapter)
+    {
+        if (currentSession == null) return;
+        if (currentSession.chaptersVisited == null) currentSession.chaptersVisited = new List<int>();
+        if (currentSession.chaptersVisited.Contains(chapter)) return;
+        currentSession.chaptersVisited.Add(chapter); SaveSession();
+    }
     public void MarkMapWelcomeSeen() { if (currentSession == null || currentSession.mapWelcomeSeen) return; currentSession.mapWelcomeSeen = true; SaveSession(); }
     public void MarkChapter2MapSeen() { if (currentSession == null || currentSession.chapter2MapSeen) return; currentSession.chapter2MapSeen = true; SaveSession(); }
     /// Chapter 2's star day (owner, 29 November 2026: "make day 6 in chapter 2 to be star reward day. Reward 1 star also

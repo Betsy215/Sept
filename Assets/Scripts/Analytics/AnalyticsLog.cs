@@ -110,7 +110,7 @@ public static class AnalyticsLog
     public static bool Online => Application.internetReachability != NetworkReachability.NotReachable;
 
     /// One between-days ad chance and what became of it; exactly one per chance (see InterstitialAdService for the
-    /// results). `place`: dayStart, restart, afterDay. `reason`: Unity Ads' own error name when there is one.
+    /// results). `place`: dayStart, restart, afterDay, chapterOpen. `reason`: Unity Ads' own error name when there is one.
     /// "shown" is uploaded at once: players close the app to get away from an ad (27 November to 11 December 2026:
     /// Unity Ads counted 109 impressions, the game logged 83 ad ends), and an event still waiting would go with it.
     public static void AdSlot(string place, int levelIndex, string result, string reason = "", string detail = "")

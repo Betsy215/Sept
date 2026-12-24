@@ -79,6 +79,39 @@ public class MapScreen : MonoBehaviour
         // day 9's star still waits: chapter 1's page first, once per run of the game, whatever day the player is on; after
         // that the map opens on the player's own chapter again (23 November 2026)
         if (sm0 != null && sm0.Chapter2CeremonyDue && !starPageShown) { starPageShown = true; page = 0; }
+        if (sm0 != null && sm0.FirstVisitDue(page + 1)) StartCoroutine(FirstVisitThenPage()); else OpenPage();
+    }
+
+    /// The chapter before was just finished and the shop's Next leads straight into a new one: its ad first, on black.
+    private System.Collections.IEnumerator FirstVisitThenPage()
+    {
+        var cover = new GameObject("AdCover", typeof(RectTransform), typeof(Canvas)); cover.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+        var black = NewImage("Black", cover.GetComponent<RectTransform>(), null); black.color = Color.black; black.raycastTarget = false; Stretch(black.rectTransform);
+        yield return FirstVisitAd(page + 1);
+        Destroy(cover);
+        OpenPage();
+    }
+
+    /// The ad before a new chapter's day map, the first time it is opened and never again, whether an ad was there or not
+    /// (owner, 24 December 2026: "when a new chapter is unlocked, and opened up for the first time, we show an ads before
+    /// show the level map, but just for the first time always"). Not with Remove Ads, nor within 45 s of another ad.
+    private System.Collections.IEnumerator FirstVisitAd(int chapter)
+    {
+        var sm = SessionManager.Instance;
+        if (sm == null || !sm.FirstVisitDue(chapter)) yield break;
+        sm.MarkVisited(chapter);
+        var ads = InterstitialAdService.Instance; if (ads == null) yield break;
+        var music = AudioManager.Instance != null ? AudioManager.Instance.musicSource : null; var playing = music != null && music.isPlaying;
+        if (playing) music.Pause();
+        var over = false;
+        ads.ShowAfterLevelThen(() => over = true, "chapterOpen", Chapter.FirstDay(chapter), always: true);
+        while (!over) yield return null;
+        if (playing && music != null) music.UnPause();
+    }
+
+    /// The chapter's days, and what they do by themselves when they come up.
+    private void OpenPage()
+    {
         Build();
         // today's day card opens by itself once the map is up (owner, 20 November 2026: "Show the day start panel
         // automatically when the level map shows up"); Cancel closes it and the map is there as before
@@ -650,6 +683,8 @@ public class MapScreen : MonoBehaviour
 
             yield return new WaitForSecondsRealtime(0.15f);
         }
+        truckDriving = true;                  // Drive ended it; no taps until the page is there
+        yield return FirstVisitAd(chapter);   // a new chapter's first time: an ad before its day map
         truckDriving = false; worldTruckAt = chapter; world = false;
         page = chapter - 1;
         if (canvasRect != null) Destroy(canvasRect.gameObject);

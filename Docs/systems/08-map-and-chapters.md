@@ -81,6 +81,7 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   December 2026: "use one banner for each sentence instead of all at once"); then `MarkMapWelcomeSeen` and the map is
   the player's. No place opens while it shows.
 - **TapPlace:** open → the truck drives along the painted road (`WorldPath`, the view follows), then the chapter's page.
+  A chapter opened for the first time has an ad before its page (`FirstVisitAd`, 24 December 2026; `systems/09`).
   Locked → `OpenUnlockCard`: the price, "Unlock with 15 stars?" Yes / No, or "You have x of 15 stars" and "Earn stars
   by serving every customer". Yes → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
   redrawn with NEW). Refused while a card, a drive, a pinch or a ceremony is running.

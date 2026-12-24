@@ -1,0 +1,1 @@
+var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; typeof(InterstitialAdService).GetField("adReady", F).SetValue(InterstitialAdService.Instance, false); return "no ad ready";
