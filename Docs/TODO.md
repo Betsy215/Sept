@@ -49,7 +49,7 @@ hold the owner's current asks; this file holds what is left over in the code and
   cookie demos, words during the demos, chapter 3's fresh day after its tutorial, the ticket receipt, the chalk-glass
   jars, welcome notes on the map, coins and stars on the level maps, an ad every third day, the big decorating tray
   from day 1, chapter 3's day 4 at $ 35 and bonus days at $ 50, iPad V1, V2, V4. The shelf clock is the snowy cabin,
-  design E, the owner's pick (`Chapter3Proto.ShelfClock`). Open: the star lines after the robot run, then release notes, App Store events, promotion.
+  design E, the owner's pick (`Chapter3Proto.ShelfClock`). The star lines of all three chapters are set after two whole robot games (`Docs/economy-2026-12-23.md` section 10); an ad before a new chapter's first day map; cards and demos of a chapter 3 day once.
 - [ ] **In build 2026.12.23 (11), small, found by the bug hunt of 23 December night, not fixed** (none blocks play):
   - Fixed on the branch on 24 December, in the next build: no "chapter complete" after chapter 3's day 15; a launch
     with only chapter 3 days never counted as "a day played" for the ad rule; a tip in a day's last 0.2 s left a

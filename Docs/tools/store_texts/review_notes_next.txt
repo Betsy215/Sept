@@ -1,0 +1,9 @@
+No sign-in. The tutorial runs on first launch; tap Play to start a day.
+
+New in this version:
+1. New recipes show how they are made. The first time a recipe appears, the kitchen opens and an animated hand plays the steps once, with one or two short lines of text. First seen on day 2 of chapter 1 (juice).
+2. New customers join by themselves on days 4 and 7 of chapter 1.
+3. Stars are earned by the day's tips in every chapter. A day without a star can be played again until it brings one; the card at the end of the day names the tips needed.
+4. Chapter 3 (the cabin cafe) starts its first day fresh after its tutorial and has a wall clock that shows the day's progress. Chapters 2 and 3 open with 15 stars each, or for free when the chapter before is finished.
+
+Ads are Unity Ads. Full screen ads show before days 4, 7 and 10 of a chapter (and day 13 of chapter 3), when a finished day is played again or a day is restarted, and once when chapter 2 or 3 is opened for the first time. The one-time purchase "Remove Ads" in the shop removes them. Rewarded ads are optional.

@@ -11,6 +11,7 @@ python3 -I asc_release.py <version> auto              release by itself once app
 python3 -I asc_release.py <version> submit            create the review submission with the version and submit it
 python3 -I asc_release.py <version> release           release an approved version (PENDING_DEVELOPER_RELEASE) to the store
 python3 -I asc_release.py <version> cancel            pull the version's waiting review submission (it becomes DEVELOPER_REJECTED; owner's yes)
+python3 -I asc_release.py <version> reviewnotes <file>   the notes for Apple's reviewer (store_texts/review_notes_next.txt)
 python3 -I asc_release.py <version> rename <new>      give a not-yet-live version record a new version string (texts, header, screenshots stay)
 
 Screenshots and previews are copied by App Store Connect from the previous version when a version is created;
@@ -168,6 +169,15 @@ if __name__ == "__main__":
         loc = localization(ver["id"])
         api("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": text}}})
         print("whatsNew set:", text.replace("\n", " / "))
+
+    elif what == "reviewnotes":
+        # Notes for the reviewer: Apple wants new features named one by one (guideline 2.3.1(a), 24 December 2026)
+        if not ver: raise SystemExit(f"{v} does not exist")
+        text = open(sys.argv[3]).read().strip(); assert len(text) <= 4000, "Apple takes 4,000 characters"
+        det = api("GET", f"/appStoreVersions/{ver['id']}/appStoreReviewDetail").get("data")
+        if not det: raise SystemExit("no review detail on this version yet: open its page in App Store Connect once")
+        api("PATCH", f"/appStoreReviewDetails/{det['id']}", {"data": {"type": "appStoreReviewDetails", "id": det["id"], "attributes": {"notes": text}}})
+        print("review notes set:", len(text), "characters")
 
     elif what == "auto":
         if not ver: raise SystemExit(f"{v} does not exist")

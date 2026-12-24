@@ -177,7 +177,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | `FoodTruckCafe/Captures`, `Assets/Screenshots` | Capture logs; where the bridge's `shot` writes | no (gitignored) |
 | `Desktop/Sept/Builds` | Xcode exports `iOS-<ver>-<n>`, `archives/` (archives, logs, `exportOptions-upload.plist`) | no |
 | `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
-| `Desktop/Sept/Store/video` | Preview cuts: `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test | no |
+| `Desktop/Sept/Store/video` | Preview cuts: `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test. The raw takes of r29, r31 and r35 were deleted on 24 December 2026 (the owner's yes); the finished cuts and pictures are kept | no |
 | `Desktop/Sept/Store/report` | Visuals page builders (`visuals_r33.py` newest) and old report pictures | no |
 | `Desktop/Sept/Store/<topic>_<date>` | Art work per topic and day (e.g. `cookies_2026-11-17`, `cchapter_2026-11-24c`); each has its scripts and `prompts.md` for ChatGPT/Gemini briefs | no |
 | `Desktop/Sept/Store/redesign`, `Store/ui`, `Store/characters`, `Store/chapter2`, `Store/artkit` | Older art work: table items and kitchen flow (`redesign/ai`, `redesign/kitchen_flow_2026-11-20`), UI papers and glass, customer sprites (the 13 November 2026 repaints cut by `characters/cut_pil2.py`, the Boy's own head by `boy_headswap.py`), chapter 2 art, the art scripts and brush engine (`artkit/brush`) | no |
@@ -423,8 +423,7 @@ change without the owner's yes each time.
   description `Docs/tools/store_texts/description_2026-12-07.txt`, promotional text "Now open: a warm cozy cabin!" since 24 December, owner's yes in chat),
   the What's New of 2026.12.23 (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
   `Store/screenshots/final_r37` (eight iPhone, eight iPad), preview `Store/video/FoodTruckCafe_preview_r37.mp4`,
-  header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; NOT yet checked on this version: App Store
-  Connect was signed out, section 1). Before it, until 24 December: 2026.12.17 (0) with `final_r35` and preview r36.
+  header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; checked on this version, 24 December 2026). Before it, until 24 December: 2026.12.17 (0) with `final_r35` and preview r36.
   Apple's product page test (A as live, B sky icon, C red strip pictures and video)
   runs since 22 December 2026 and keeps running through a release (its numbers may shift; B still shows the old
   pictures). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).

@@ -149,7 +149,8 @@ change. Fields, by group:
   upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 700 since 20 December 2026; 2000 from 4 December,
   999 before), the kitchen decorations (`EnsureKitchenDecorCards`) and chapter 3's cards
   (`EnsureCookieShopCards`, `CookieShop`, only where `Chapter.Count` >= 3; below).
-- Recipe cards are gone from the shop (`RemovedCards`: Apple, Juice, Choux, Cake, Cookies, Coconut, IceCreamUpgrade):
+- Recipe cards are gone from the shop (`RemovedCards`: Apple, Juice, Choux, Cake, Cookies, Coconut, IceCreamUpgrade; since
+  24 December 2026 also Grandma and Businessman, who come with the days):
   they come with their day. Their cookies stay in the book once owned.
 - Tabs (`TabOf`): `RemoveAds` and `DollarStars` → $; a card whose `itemName` or GameObject name starts with `Star` →
   Stars (paid with `BuyWithStars`); everything else → Coins. The $ tab shows only while the App Store offers a

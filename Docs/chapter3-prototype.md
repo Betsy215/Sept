@@ -1,7 +1,9 @@
 # Chapter 3: the cookie cafe (winter cabin)
 
 Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (test build 2026.12.21 (4), the
-Christmas release). The file keeps its prototype name so links stay good; chapter 3 is a real chapter now. The
+Christmas release). **Changed since then, and kept up to date only in `systems/08`:** fifteen days (12 + 3), stars by the
+day's money (`DayMoney`, 24 December 2026), the demos of new cookies, the fresh day after the tutorial, the shelf clock,
+two places on the holding plate. The file keeps its prototype name so links stay good; chapter 3 is a real chapter now. The
 prototype's notes of 18 to 21 December are at the end (History).
 
 ## What it is
@@ -31,7 +33,8 @@ prototype's notes of 18 to 21 December are at the end (History).
    (`DayBoard`). The trays start with one batch.
 4. The day lasts `DaySeconds` 150 s. A customer walks in `SpawnGap` 10 s after the last one whenever the counter is
    free. At 150 s the day ends at once (a customer still waiting is not counted).
-5. Stars: customers served at the counter against `DayGuests` (3 = all, 2 = 80 % rounded, 1 = more than half, else 0).
+5. Stars: the day's tips against `DayMoney` (`StarRule.MoneyStars`: 3 at the line, 2 at 70 %, 1 at 55 %, else 0; until
+   23 December 2026 the customers served against `DayGuests`).
    `LevelManager.Chapter3DayDone(stars)`: `StarProgressBar.Force`, `OnLevelCompleted` (only with a star: the
    zero-star rule), `RecordLevelStars` (the day's pay 100 / 150 / 200, up to the day's best), `DayFinished`,
    `KitchenDay.End`, the game's day-end card (Day's pay, Tips).
