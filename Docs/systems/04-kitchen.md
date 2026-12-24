@@ -130,3 +130,34 @@ the store versions up to 2026.12.17; this note said 450 / 550 / 650 / 250); card
 set's own art. Save: `SessionData.kitchenDecor` (looks only; NOT `purchasedDecor`, which adds patience) and
 `kitchenDecorVersion`: a save from before this (version 0) with a finished day keeps all four; a new game has none.
 Art, places and proof: `Store/kitchen_decor_sets_2026-11-29` (`sets.json`, `notes.md`).
+
+
+## The new recipe's demo (`Utils/RecipeDemo.cs`, 24 December 2026)
+
+Owner: "first time when a new recipe is unlocked, after we show the new recipe card, go to kitchen and play the
+animation of the entire flow ... use a hand to click on wherever the player needs to interact with ... there's not
+gonna be any hand during the animation because it's automatic".
+
+- Started by `RecipeCard.Run` after the last card (time running again, `RecipeCard.Running` still true), for Juice,
+  Choux, Cake, Coconut, Cookies and `IceCreamUpgrade` (`RecipeDemo.Has`). Not in a guided tutorial, not on a chapter 3
+  day (its cookies have their own demo on the counter, `Chapter3/Chapter3Demo.cs`). `RecipeDemo.On` switches it off.
+- The kitchen slides open (`KitchenSwipe.SlideOpen`), a hand (`Tutorial/pointer_hand`, on an overlay canvas whose
+  sheet takes every tap) comes down on the thing and presses, the kitchen's own code does the rest, the kitchen
+  slides shut:
+  - oven foods: the hand taps the first idle owned oven, the real picker opens (`OvenPicker.Open`), the hand taps the
+    recipe's note (`Note_<recipe>`); then no hand until the bake and, for choux and cake, the mixer and the board are
+    done (`OvenKitchenBase.IsRecipeBaking`, `KitchenFlow.Busy`). One recipe on the menu: the oven starts at once.
+  - Juice: the hand taps the bottle (`JuiceInKitchen.OnPointerClick`: sound, pop, refill).
+  - Coconut: `CoconutInKitchen.DemoTake` (one coconut off the palm; the count is put back when the demo ends).
+  - `IceCreamUpgrade`: the hand taps the blender (`BlenderAnim.Blend`).
+- While it runs: `KitchenArrange.Arranging()` is false (no drag sheets, no Ready in the kitchen), the table's
+  arranging UI and the day 2 hint are put away and come back after; `KitchenFlow.Demo` keeps the demo's dessert from
+  earning the journal page.
+- It cannot hold the day: the steps run through `RecipeDemo.Safe` (an exception or 45 s on the wall clock,
+  `MaxSeconds`, ends it), and `RecipeCard.Prepare` calls `RecipeDemo.Reset` at the next day's load: a demo whose
+  coroutine died with a scene change would otherwise leave `Running` and `KitchenFlow.Demo` set, and no later demo
+  would play (seen 24 December 2026 when a test script changed the day under a running demo).
+- The demo's own waits count game time (`WaitForSeconds`, `Time.deltaTime`); the kitchen it drives counts real time
+  (`KitchenClock`). At time scale 1 they are the same. Filming it: record in real time, not with
+  `Time.captureFramerate` (the ovens' timers do not follow the capture clock; `Docs/tools/recipes/r38/README.md`).
+

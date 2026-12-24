@@ -70,7 +70,16 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   that shines and pulses once the player can pay.
 - **Truck and hand:** the truck stands at the chapter played last (`worldTruckAt`, reset by `ForgetTruck`) with a cream
   outline (`Map/truck_outline`); the tutorial's cookie hand bobs over today's chapter's place.
-- **Bottom row:** coins pill, stars pill (`StarsAvailable`), Home.
+- **Bottom row:** coins pill, stars pill (`StarsAvailable`), Home. The two pills are `BuildWallet`, drawn the same on
+  every chapter's page too (24 December 2026; the pages had the coins alone). A short screen (an iPad, a 16:9 phone: 1920 units
+  high against an iPhone's 2346) cannot hold the three places with their tags over the pills at the opening zoom of
+  0.88 (chapter 1's "36 / 36" stood half under the stars pill, the iPad check of 24 December 2026): there the map
+  opens further out (`WorldFit`, about 0.81) with the places between the top and the pills (`WorldOpening`). A tall
+  screen opens as before. Once the player pinches, the zoom is theirs (`worldPinched`).
+- **Welcome, once:** a new game's first look at the map (`SessionManager.MapWelcomeDue`: nothing played, not seen)
+  shows `WelcomeLines` on the tutorial's taped note, one sentence at a time, a tap anywhere for the next (owner, 24
+  December 2026: "use one banner for each sentence instead of all at once"); then `MarkMapWelcomeSeen` and the map is
+  the player's. No place opens while it shows.
 - **TapPlace:** open → the truck drives along the painted road (`WorldPath`, the view follows), then the chapter's page.
   Locked → `OpenUnlockCard`: the price, "Unlock with 15 stars?" Yes / No, or "You have x of 15 stars" and "Earn stars
   by serving every customer". Yes → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
@@ -123,6 +132,11 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
 Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayMoney`, `DayGuests`, `DayShapes` and `DayCreams`
 (`DayCreams` is not read: a cream is on the rack when an open design uses it). A design opens on its `day` in
 `Designs` (shape, `steps`, `after`) with a "NEW COOKIE!" card; hot cocoa on `CocoaDay` 4 with a "NEW RECIPE!" card.
+After the cards each new cookie is made once on the board by a hand, and the cocoa once in its mug
+(`Chapter3Demo.cs`, `NewDemo`, 24 December 2026: the game's own `TapTray`, `TapTool`, `TapBoard`, `TapCocoa`, with
+the clock held; the demo's cookie and cup are taken away again). The first-day tutorial then says "Your turn! Make
+the green tree" for the whole cookie, and when it ends the day starts from the beginning (`FreshDay`: trays, milk,
+board, tables, clock and the day's money as at a day's start, then "We're open!").
 Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 6 yellow), `j` the decorating jar.
 
 | Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (the day's money, $) |

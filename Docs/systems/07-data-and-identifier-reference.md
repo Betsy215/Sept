@@ -32,7 +32,8 @@ object exists in GameSceneOne.
 ## Customers
 
 `SessionData.purchasedCharacters` against the prefab name with "Customer" and "Prefab" removed:
-`Girl`, `Boy`, `Kid` (owned from the start), `Grandma`, `Chef`, `Yoga`, `Businessman`.
+`Girl`, `Boy`, `Kid` (owned from the start), `Grandma`, `Businessman` (given by day since 24 December 2026:
+`SessionManager.CustomersByDay` / `CustomerDays`, card key `Who:<name>`), `Chef`, `Yoga` (shop cards).
 
 ## Upgrades, decor, star items
 

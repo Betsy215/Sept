@@ -120,6 +120,7 @@ public class StarProgressBar : MonoBehaviour
     /// The same while the day runs: chapter 3's stars follow the day's money (23 December 2026).
     public void Live(int stars) { forced = Mathf.Clamp(stars, 0, 3); RefreshStars(); }
     private int forced = -1;
+    private ScoreManager moneySource;   // the day's tips, for the money stars of chapters 1 and 2
 
     /// A customer's order has closed (served or lost): the stars may have changed though the money has not.
     public void RefreshStars()
@@ -154,6 +155,14 @@ public class StarProgressBar : MonoBehaviour
                     levelManager.DayDuration - levelManager.DayTimeLeft, levelManager.DayTimeLeft);
             else if (!dayClosed) toCome = orderSystem.OpenOrders;
             earned = StarRule.StarsSoFar(orderSystem.CustomersServed, orderSystem.CustomersLost, toCome);
+        }
+        // Chapters 1 and 2 since 24 December 2026: the day's tips against the day's line (StarRule.MoneyStars); the stars
+        // now fill as the money comes in, as in chapter 3, instead of starting at three and falling
+        var session = SessionManager.Instance;
+        if (session != null && StarRule.MoneyDay(session.GetCurrentLevelIndex()))
+        {
+            if (moneySource == null) moneySource = FindObjectOfType<ScoreManager>();
+            earned = StarRule.MoneyStars(moneySource != null ? moneySource.PaidTipsToday : 0f, StarRule.MoneyTarget(session.GetCurrentLevelIndex()));
         }
         if (forced >= 0) earned = forced;
         bool[] newStarStates = { earned >= 1, earned >= 2, earned >= 3 };

@@ -34,12 +34,9 @@ public abstract class CustomerController : MonoBehaviour
     public abstract string[] PreferredFoods { get; }
     public abstract float OrderDelay { get; }
 
-    public virtual float TipMultiplier => 1.0f; // 1.0 = normal tip
-    public virtual int MinOrderItems => 1;
-    /// Items added on top of the level's minimum order size (Chef: 1). Clamped to the level maximum.
-    public virtual int ExtraOrderItems => 0;
-    /// Multiplies the level's order time for this customer (Yoga lady 1.5, Businessman 0.75).
-    public virtual float OrderTimeMultiplier => 1f;
+    // Every customer orders, waits and tips alike since 24 December 2026 (owner: "no one has anything special, remove
+    // all the sepcial features off all customers"): TipMultiplier, MinOrderItems, ExtraOrderItems and
+    // OrderTimeMultiplier are gone. A customer is a face; who comes is decided by SessionData.purchasedCharacters.
 
     protected virtual void Awake()
     {

@@ -88,9 +88,16 @@ public class SimpleScorePopup : MonoBehaviour
     // order paid, its icing in the tip's colour (Just OK or no tip: plain cream; Nice: butter; Perfect: mint), and it
     // comes with animation B, a pop with sparkles, then shrinks away. Pictures: Resources/UI/tip_pill_<level>
     // (Store/tip_designs_2026-12-23/pill_game.py). The paper receipt stays as the fallback when they are missing.
+    // Since 24 December 2026 the pill is a ticket (the owner picked style C of six: a paper ticket with a stub, the
+    // coin on the stub, the tip on the ticket; cream, butter or mint by the tip). Pictures: Resources/UI/tip_ticket_<level>
+    // with the coin painted in (Store/receipt_styles_2026-12-24, styles.py); same code, animation and colours' meaning.
+    // The cookie pill stays as the fallback when the tickets are missing.
     private bool pillMode; private Image pillImage;
-    private const float PillW = 280f, PillH = 128f;
-    private static Sprite PillSprite(TipLevel level) => Resources.Load<Sprite>("UI/tip_pill_" + (level == TipLevel.Perfect ? 2 : level == TipLevel.Nice ? 1 : 0));
+    private static int ticket = -1;
+    private static bool Ticket { get { if (ticket < 0) ticket = Resources.Load<Sprite>("UI/tip_ticket_0") != null ? 1 : 0; return ticket == 1; } }
+    private static float PillW => Ticket ? 275f : 280f;
+    private static float PillH => Ticket ? 125f : 128f;
+    private static Sprite PillSprite(TipLevel level) => Resources.Load<Sprite>((Ticket ? "UI/tip_ticket_" : "UI/tip_pill_") + (level == TipLevel.Perfect ? 2 : level == TipLevel.Nice ? 1 : 0));
     private static readonly Color PillInk = new Color32(92, 54, 32, 255);
     private static Sprite sparkSprite;
     private static Sprite SparkSprite()
@@ -486,8 +493,8 @@ public class SimpleScorePopup : MonoBehaviour
             var bg = new GameObject("Background", typeof(RectTransform), typeof(Image)); bg.transform.SetParent(popupObj.transform, false);
             var bgr = (RectTransform)bg.transform; bgr.anchorMin = Vector2.zero; bgr.anchorMax = Vector2.one; bgr.offsetMin = bgr.offsetMax = Vector2.zero;
             popup.pillImage = bg.GetComponent<Image>(); popup.pillImage.sprite = pillArt; popup.pillImage.raycastTarget = false;
-            var sh = bg.AddComponent<Shadow>(); sh.effectColor = new Color(0.24f, 0.15f, 0.08f, 0.3f); sh.effectDistance = new Vector2(0f, -6f);
-            var coinArt = Resources.Load<Sprite>("UI/tab_coin");
+            var sh = bg.AddComponent<Shadow>(); sh.effectColor = new Color(0.24f, 0.15f, 0.08f, Ticket ? 0.22f : 0.3f); sh.effectDistance = new Vector2(0f, Ticket ? -4f : -6f);
+            var coinArt = Ticket ? null : Resources.Load<Sprite>("UI/tab_coin");   // the ticket has its coin painted on the stub
             if (coinArt != null)
             {
                 var cgo = new GameObject("Coin", typeof(RectTransform), typeof(Image)); cgo.transform.SetParent(popupObj.transform, false);
@@ -534,9 +541,10 @@ public class SimpleScorePopup : MonoBehaviour
         // after the gingham note of 14 October, which had the text at (0, -24))
         textRect.anchoredPosition = new Vector2(-5f, 20f);
         if (popup.pillMode) { textRect.offsetMin = new Vector2(PillW * 0.40f, 0f); textRect.offsetMax = new Vector2(-PillW * 0.06f, 0f); textRect.anchoredPosition = new Vector2(PillW * 0.17f, PillH * 0.03f); }
+        if (popup.pillMode && Ticket) { textRect.offsetMin = new Vector2(PillW * 0.36f, 0f); textRect.offsetMax = new Vector2(-PillW * 0.06f, 0f); textRect.anchoredPosition = new Vector2(41f, 1f); }   // the middle of the ticket's long part
 
         var textComponent = textObj.AddComponent<TextMeshProUGUI>();
-        textComponent.fontSize = popup.pillMode ? 64f : popup.fontSize;
+        textComponent.fontSize = popup.pillMode ? (Ticket ? 54f : 64f) : popup.fontSize;
         textComponent.fontStyle = popup.fontStyle;
         textComponent.alignment = TextAlignmentOptions.Center;
 

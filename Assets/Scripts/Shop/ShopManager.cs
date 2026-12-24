@@ -654,7 +654,9 @@ public class ShopManager : MonoBehaviour
     /// The recipes left on 18 December 2026: they come with their day on a "New recipe!" card (SessionManager.RecipeDays),
     /// "and other things are being purchased" (owner). Their cookies stay in the book once the recipe is the player's.
     /// The big ice cream station left on 21 December 2026: it comes with chapter 2's day 7 (SessionManager.UpgradeDays).
-    private static readonly string[] RemovedCards = { "Apple", "Juice", "Choux", "Cake", "Cookies", "Coconut", "IceCreamUpgrade" };
+    /// Grandma and the Businessman left on 24 December 2026: they come with a day on a "New customer!" card
+    /// (SessionManager.CustomerDays); the shop sells the Yoga lady and the Chef, who can be hired later with stars.
+    private static readonly string[] RemovedCards = { "Apple", "Juice", "Choux", "Cake", "Cookies", "Coconut", "IceCreamUpgrade", "Grandma", "Businessman" };
     /// A card for another chapter is not hidden any more but shown locked (UsableChapters, 21 December 2026); before, the
     /// chapter-only foods' cards (SessionManager.IsHeldBack), the candies after a chapter 3 day and, in chapter 3, every
     /// coins card but chapter 3's own and the coin star were hidden here.

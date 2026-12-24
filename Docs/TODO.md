@@ -9,9 +9,9 @@ hold the owner's current asks; this file holds what is left over in the code and
   branch `worktree-recipe-flow`, submitted 23 December 2026 23:48 PST with the owner's yes; review and release took
   about seven hours (record: `Docs/ios-testing-and-release.md` section 6). 2026.12.17 (0) was live 21 to 24
   December. The follow-ups are the open items below.
-- [ ] **Main against the live game: the owner's decision.** The live game was built from the branch; main still
-  holds 2026.12.17 and is behind. Asked on the report (24 December). Until they answer: never merge or push main,
-  fixes for the live game go on the branch, no store build from main.
+- [ ] **Main brought up to the live game** (the owner's "yes" on the report, 24 December 2026): not done yet. The live
+  game was built from the branch; main still holds 2026.12.17. The main checkout is open in the owner's Unity editor.
+  Until it is done: fixes go on the branch, no store build from main.
 - [ ] **Device check of a migrated save.** The live-save migration (`MigrateLiveToTwelveDays`) was never run on a
   REAL 2026.12.17 save on a device; players updating from 2026.12.17 go through it now. Watch the analysis for it
   (days played by app version, players stuck at a day) and ask the owner for a device with an old save if one exists.
@@ -33,24 +33,20 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] **For the owner's morning of 24 December** (check whether each was done; the report's Next says what was):
   a TestFlight test build WITH the testers' extras (2026.12.24 (0), `Chapter.StoreBuild` false); the Game scene
   pictures of the report (`gs_1223`) shot again after round 11; a visual check at iPad size.
-- [ ] **Waiting on the owner (report, decisions card in Next, id `decide1223`):** the
-  star numbers of chapter 3 (card `c3econ1223`, box `cur.stars1223.words`); the balance options (card `bal1224`, box
-  `cur.bal1224.words`; `Docs/economy-2026-12-23.md` section 9: bonus days $ 55 to 50, day 4 $ 40 to 35, the Extra mug,
-  Third oven and Big baking sheet do little in chapter 3, money and stars pile up; nothing changed); the two missing
-  sounds; the tutorial's words (`qa.tut1223.words`); anything else (`next.other1223.words`). Release cards' boxes:
-  `rel.shots.words`, `rel.video.words`, `rel.whatsnew.words`.
+- [ ] **The release after 2026.12.23** (the owner's play feedback of 24 December 2026; the report's Current holds the
+  cards): built on the branch: stars by tips in chapters 1 and 2, customers by day and no customer traits, recipe and
+  cookie demos, chapter 3's fresh day after its tutorial, fewer tutorial notes, the ticket receipt, the chalk-glass
+  jars, welcome notes on the map, coins and stars on the level maps, an ad every third day, the big decorating tray
+  from day 1, chapter 3's day 4 at $ 35 and bonus days at $ 50, iPad V1, V2, V4. Open: the shelf clock (the owner picks
+  a design), the star lines after the robot run, a TestFlight build, then release notes, App Store events, promotion.
 - [ ] **In build 2026.12.23 (11), small, found by the bug hunt of 23 December night, not fixed** (none blocks play):
-  - No "chapter complete" after chapter 3's day 15: `LevelManager.cs:843`, `isLastLevel = !chapter3 && ...`.
-  - `InterstitialAdService.DayPlayedThisLaunch` is set only in `GamePhaseManager.cs:418` (the table's Ready), which
-    chapter 3 days skip: a launch that plays only chapter 3 days never counts as "a day played" for the ad rule.
-  - A tip in the last 0.2 s of a chapter 3 day can leave a stray receipt on the day-end card
-    (`ScoreManager.DelayedCombinedPopup` against `LevelManager.Chapter3DayDone`).
+  - Fixed on the branch on 24 December, in the next build: no "chapter complete" after chapter 3's day 15; a launch
+    with only chapter 3 days never counted as "a day played" for the ad rule; a tip in a day's last 0.2 s left a
+    receipt over the day-end card.
   - A comment at `KitchenArrange.cs:455` does not match the code (cosmetic).
-  - iPad layout, seen on 24 December in the 2064 x 2752 takes (report card `ipad1224`, pictures V1-V4, box `cur.ipad1224.words`; nothing
-    fixed, the owner decides): V1 game map, chapter 1's "36 / 36" badge under the star pill; V2 chapter 3, a two-cookie
-    counter bubble reaches over the shelf to the hen; V3 chapter 2 shop, glass panel taller than its three rows; V4 journal
-    (phone too), the close button covers half of the page's star sticker. Not looked at on iPad: new cookie and recipe
-    cards, day end card, stars tab, unlock card, pause, settings, tutorial.
+  - iPad layout (24 December): V1, V2 and V4 fixed on the branch (map opening zoom, chapter 3's bubble under the shelf,
+    the journal star sticker). V3, chapter 2's shop panel taller than its three rows, stays. Not looked at on iPad: new
+    cookie and recipe cards, day end card, stars tab, unlock card, pause, settings, tutorial.
   - Not verified by a run: the live-save migration (`MigrateLiveToTwelveDays`) on a REAL 2026.12.17 save on a device
     (the test checklist's "Old save" line); the start order `GamePhaseManager.Start` before `LevelManager.Start`
     (item (a) at the end of this file).

@@ -286,6 +286,26 @@ public class MapScreen : MonoBehaviour
     private RectTransform worldContent; private ScrollRect worldScroll; private Vector2 worldView; private Image worldHand;
     /// How far the country is zoomed (1 = as built); pinched with two fingers (MapPinch), kept between visits.
     private static float worldZoomNow = 0.88f;            // as it opens, the three chapters fit one screen (they lie close together since 21 December 2026)
+    private const float WorldOpenZoom = 0.88f;
+    private static bool worldPinched;                     // the player has set the zoom: it is theirs from then on
+    /// A short screen (an iPad, a 16:9 phone: 1920 units high against an iPhone's 2346) cannot hold the three places
+    /// with their tags over the wallet at 0.88: chapter 1's "36 / 36" stood half under the stars pill (the iPad check of
+    /// 24 December 2026). There the map opens a little further out, the places between the screen's top and the pills.
+    /// PlaceTop / PlaceBottom: a place's NEW tag above it and its star tag below it, from the place's middle;
+    /// WalletTop: the pills' top edge and a gap, from the screen's bottom; TopRoom: kept free at the top.
+    private const float PlaceTop = 286f, PlaceBottom = 280f, WalletTop = 253f, TopRoom = 60f;
+    private static float PlacesTop => M(WorldAreas[WorldAreas.Length - 1]).y + PlaceTop;
+    private static float PlacesBottom => M(WorldAreas[0]).y - PlaceBottom;
+    private float WorldFit => (worldView.y - WalletTop - TopRoom) / Mathf.Max(1f, PlacesTop - PlacesBottom);
+    private Vector2 WorldOpening
+    {
+        get
+        {
+            if (WorldFit >= WorldOpenZoom || worldContent == null) return WorldMiddle;   // a tall screen: the places' middle at the screen's middle, as ever
+            var free = (WalletTop - TopRoom) * 0.5f;                                      // the free part's middle, over the screen's middle
+            return new Vector2(WorldMiddle.x, (PlacesTop + PlacesBottom) * 0.5f - free / Mathf.Max(0.01f, worldContent.localScale.x));
+        }
+    }
     /// The middle of the chapters' places: where the game map opens, so all three show at once.
     private static Vector2 WorldMiddle => M((WorldAreas[0] + WorldAreas[WorldAreas.Length - 1]) * 0.5f);
     /// Test builds (TestFlight and development builds, never the store's): every chapter is open on the game map,
@@ -434,8 +454,9 @@ public class MapScreen : MonoBehaviour
         if (worldFar == null) worldFar = MapSprite("world_far");
         var far = NewImage("Far", worldContent, worldFar); far.preserveAspect = false; far.raycastTarget = true; if (worldFar == null) far.color = new Color(0.86f, 0.91f, 0.93f);
         Place(far.rectTransform, Vector2.zero, WorldAll * WorldZoom);
+        if (!worldPinched && WorldFit < worldZoomNow) worldZoomNow = WorldFit;                    // a short screen opens further out (WorldFit)
         worldZoomNow = Mathf.Clamp(worldZoomNow, least, MapPinch.Most); worldContent.localScale = Vector3.one * worldZoomNow;
-        scrollGo.AddComponent<MapPinch>().Set(worldScroll, worldContent, scrollRt, worldView, least, z => worldZoomNow = z);
+        scrollGo.AddComponent<MapPinch>().Set(worldScroll, worldContent, scrollRt, worldView, least, z => { worldZoomNow = z; worldPinched = true; });
         for (var i = 0; i < 2; i++)
         {
             if (worldLand[i] == null) { var tex = Resources.Load<Texture2D>("Map/world_map_" + (i == 0 ? "a" : "b")); if (tex != null) worldLand[i] = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f); }
@@ -523,14 +544,74 @@ public class MapScreen : MonoBehaviour
             var hh = 130f; Place(worldHand.rectTransform, handPlace.anchoredPosition + new Vector2(0f, top + hh * 0.5f + 6f), new Vector2(hh * handSprite.rect.width / handSprite.rect.height, hh));
             worldHand.gameObject.AddComponent<MapTodayBounce>();
         }
-        CentreWorldOn(WorldMiddle);
+        CentreWorldOn(WorldOpening);
         if (!ceremonyRunning && !TestOpen) StartCoroutine(CheerOpenedChapters());
+        if (sm != null && sm.MapWelcomeDue) StartCoroutine(WelcomeNote());
 
         // title, the player's stars and coins, home
         // no "GAME MAP" title (owner, 21 December 2026: "don't show the game map, the map itself should be intuitive enough").
         // The coins and the stars: the same height, their middles on the home button's (owner: "the UI right now isn't
         // aligned, make the UI aligned, the two boxes on the bottom"; the pills kept their picture's shape, so the
         // narrower stars pill came out lower and thinner)
+        BuildWallet(sm);
+        var home = NewImage("Home", canvasRect, homeSprite);
+        home.rectTransform.anchorMin = home.rectTransform.anchorMax = new Vector2(1f, 0f); home.rectTransform.pivot = new Vector2(1f, 0f);
+        home.rectTransform.anchoredPosition = new Vector2(-36f, 120f); home.rectTransform.sizeDelta = new Vector2(130f, 130f);
+        home.gameObject.AddComponent<Button>().onClick.AddListener(GoHome);
+    }
+
+    /// A new game's first look at the game map (owner, 24 December 2026: "when the new game starts for the first time
+    /// and the game map opens, let's actually show some quick notes ... a few sentences is fine, and then we just wait
+    /// for the player to interact with the map. We don't have to tell them what to do next"). The owner picked these
+    /// words the same day and how they show: "use the second one make sure to use one banner for each sentence instead
+    /// of all at once". So: the tutorial's taped note, one sentence at a time; a tap anywhere brings the next one, and
+    /// after the last the note is gone and the map is the player's. Shown once (SessionData.mapWelcomeSeen).
+    public static readonly string[] WelcomeLines =
+    {
+        "Welcome to\nFood Truck Cafe!",
+        "This little truck is yours.",
+        "Take it down the road, stop where you like, and serve something sweet.",
+        "New stops open as you go.",
+    };
+    private const float WelcomeNoteY = 110f, WelcomeNoteWidth = 940f, WelcomeNoteHeight = 240f, WelcomeMinSeconds = 0.5f;
+    private System.Collections.IEnumerator WelcomeNote()
+    {
+        while (SceneTransitionManager.Instance != null && SceneTransitionManager.Instance.IsTransitioning()) yield return null;   // the map fully in view first
+        yield return new WaitForSeconds(0.45f);
+        if (popup != null || leaving || !world || canvasRect == null) yield break;
+        popup = new GameObject("WelcomeNote", typeof(RectTransform)); var root = popup.GetComponent<RectTransform>(); root.SetParent(canvasRect, false); Stretch(root);
+        // a see-through sheet over the whole map takes the tap, so no place is opened meanwhile
+        var sheet = NewImage("Sheet", root, null); sheet.color = new Color(0f, 0f, 0f, 0f); sheet.raycastTarget = true; Stretch(sheet.rectTransform);
+        var tapped = false; var tap = sheet.gameObject.AddComponent<Button>(); tap.transition = Selectable.Transition.None; tap.onClick.AddListener(() => tapped = true);
+        // between the cabin and the orchard: no place and no truck under it
+        var paper = NewImage("Note", root, null); paper.raycastTarget = false; paper.preserveAspect = false; paper.color = Color.white;
+        Place(paper.rectTransform, new Vector2(0f, WelcomeNoteY), new Vector2(WelcomeNoteWidth, WelcomeNoteHeight));
+        var words = NewText("Words", paper.rectTransform, "", 58f, TapedNote.Ink); words.raycastTarget = false;
+        var taped = TapedNote.Dress(paper, words, 58f); TapedNote.FitWords(words.rectTransform);
+        var note = popup;
+        foreach (var line in WelcomeLines)
+        {
+            if (note == null) yield break;
+            words.text = line; if (taped != null) taped.Appear();
+            var shown = 0f; tapped = false;
+            while (note != null)
+            {
+                shown += Time.unscaledDeltaTime;
+                if (tapped) { if (shown > WelcomeMinSeconds) break; tapped = false; }   // a tap in the note's first half second is a slip
+                yield return null;
+            }
+        }
+        if (SessionManager.Instance != null) SessionManager.Instance.MarkMapWelcomeSeen();
+        if (note != null) Destroy(note);
+        if (popup == note) popup = null;
+    }
+
+    /// The player's coins and stars, bottom left: one look on the game map and on every chapter's day map (owner,
+    /// 24 December 2026: "do the same thing as the game map where we show the coin as well as a star ... they are the
+    /// same thing ... add that to all the level maps for each chapter"; the day maps had the coins alone). The same
+    /// height, their middles on the home cookie's (owner, 22 December 2026: "make the UI aligned, the two boxes on the bottom").
+    private void BuildWallet(SessionManager sm)
+    {
         var pillC = NewImage("Coins", canvasRect, Load("pill")); pillC.raycastTarget = false; pillC.preserveAspect = false;
         pillC.rectTransform.anchorMin = pillC.rectTransform.anchorMax = new Vector2(0f, 0f); pillC.rectTransform.pivot = new Vector2(0f, 0.5f);
         pillC.rectTransform.anchoredPosition = new Vector2(36f, 185f); pillC.rectTransform.sizeDelta = new Vector2(300f, 108f); Iced(pillC);
@@ -540,10 +621,6 @@ public class MapScreen : MonoBehaviour
         pillS.rectTransform.anchoredPosition = new Vector2(352f, 185f); pillS.rectTransform.sizeDelta = new Vector2(240f, 108f); Iced(pillS);
         var sIcon = NewImage("Star", pillS.rectTransform, starSprite); sIcon.raycastTarget = false; Place(sIcon.rectTransform, new Vector2(-56f, 2f), new Vector2(60f, 60f));
         var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f)); OnIcing(pillS);
-        var home = NewImage("Home", canvasRect, homeSprite);
-        home.rectTransform.anchorMin = home.rectTransform.anchorMax = new Vector2(1f, 0f); home.rectTransform.pivot = new Vector2(1f, 0f);
-        home.rectTransform.anchoredPosition = new Vector2(-36f, 120f); home.rectTransform.sizeDelta = new Vector2(130f, 130f);
-        home.gameObject.AddComponent<Button>().onClick.AddListener(GoHome);
     }
 
     /// A tap on a place: an open chapter is driven to and entered; a locked one shows its unlock card; the one that is
@@ -922,14 +999,7 @@ public class MapScreen : MonoBehaviour
         }
 
         // Coins and home, along the bottom
-        var pill = NewImage("Coins", canvasRect, Load("pill"));
-        pill.rectTransform.anchorMin = pill.rectTransform.anchorMax = new Vector2(0f, 0f);
-        pill.rectTransform.pivot = new Vector2(0f, 0f);
-        pill.rectTransform.anchoredPosition = new Vector2(36f, 130f);    // above the home indicator (owner, 13 October: too close to the bottom edge)
-        pill.rectTransform.sizeDelta = new Vector2(306f, 108f); Iced(pill);   // the same iced pill as the game map's (22 December 2026)
-        pill.raycastTarget = false;
-        var coins = NewText("Amount", pill.rectTransform, Money.Format(sm != null ? sm.GetTotalScore() : 0f), 52f, new Color(0.43f, 0.24f, 0.08f));
-        Stretch(coins.rectTransform); OnIcing(pill);
+        BuildWallet(sm);   // coins and stars, the game map's own two pills (owner, 24 December 2026: "on the level map, do the same thing as the game map where we show the coin as well as a star ... make sure these two UI look the same")
 
         // a chapter's page: the map cookie leads out to the game map, and the game map's home cookie leads home
         // (owner, 22 December 2026; it replaces this page's home cookie and the arrow on the left edge)
@@ -1272,7 +1342,13 @@ public class MapScreen : MonoBehaviour
     // "we used to show ads every day right after day 1 ... if no impact, let's add it back": the data showed the ad
     // days did not change how far players go). Was day 4 since 7 December, day 6 since 29 November, day 3 since 24 November.
     // The first day after opening the app still has none, and ads stay at least 45 s apart (InterstitialAdService).
-    private const int FirstAdDay = 1;
+    // (FirstAdDay, the first day with an ad, was 1 until 23 December 2026, when the between-days ad was switched off.)
+    /// Since 24 December 2026 the between-days ad is back, every third day (owner: "Let's still have between level ads
+    /// because we have the remove ads shop item, but I don't want it to be too frequent ... every three levels, like
+    /// after level three, level six, level nine"): a new day starts with the ad when three, six, nine (chapter 3: twelve)
+    /// days of its chapter lie before it, so before days 4, 7, 10 and 13. A chapter's first day has none.
+    public const int AdEveryDays = 3;
+    public static bool AdDueBefore(int day) { var before = Chapter.DayInChapter(day) - 1; return before > 0 && before % AdEveryDays == 0; }
 
     private void PlayDay(int day)
     {
@@ -1286,8 +1362,9 @@ public class MapScreen : MonoBehaviour
         {
             // After a finished day: the ad, then the Shop; the Shop's Next starts the chosen day
             CameFromDay = false;
-            if (InterstitialAdService.NewDayAdsOn) InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
-            else { InterstitialAdService.LogSkipped("afterDay", day, "betweenOff"); SceneTransitionManager.Instance.TransitionToScene("Shop"); }   // no ad between days (23 December 2026)
+            var ch = Chapter.Of(day); var again = sm != null && day - Chapter.FirstDay(ch) < sm.DaysDoneIn(ch);   // a day already done, picked right after a day: no ad here, as since 23 December 2026
+            if (InterstitialAdService.NewDayAdsOn && !again && AdDueBefore(day) && InterstitialAdService.Instance != null) InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
+            else { InterstitialAdService.LogSkipped("afterDay", day, !InterstitialAdService.NewDayAdsOn ? "betweenOff" : "notDue"); SceneTransitionManager.Instance.TransitionToScene("Shop"); }   // not every day: every third (24 December 2026)
         }
         else
         {
@@ -1295,14 +1372,14 @@ public class MapScreen : MonoBehaviour
             // player start on a new day, right after they click the start button on the start day panel"; every day).
             // Its own pacing still applies: Remove Ads, TestFlight, at least 45 s between ads, only when one is loaded.
             System.Action toDay = () => SceneTransitionManager.Instance.TransitionToScene("GameSceneOne");
-            // none before day 1: the first ad comes when day 2 is started (FirstAdDay); a replay of a day already
+            // a new day: every third one (AdDueBefore); a replay of a day already
             // played shows it on any day (owner, 3 December 2026: "every replay show a intermediate ad (same one for between days)")
             var chapter = Chapter.Of(day); var replay = sm != null && day - Chapter.FirstDay(chapter) < sm.DaysDoneIn(chapter);
             // 23 December 2026 (owner: "no between level ads but we will have ads on replay everytime"): a new day starts
             // with no ad (InterstitialAdService.NewDayAdsOn); a replay has one every time
-            var newDayAd = InterstitialAdService.NewDayAdsOn && day >= FirstAdDay;
+            var newDayAd = InterstitialAdService.NewDayAdsOn && !replay && AdDueBefore(day);   // every third day (24 December 2026; every day from FirstAdDay before 23 December)
             if (InterstitialAdService.Instance != null && (newDayAd || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day, replay);
-            else { InterstitialAdService.LogSkipped("dayStart", day, InterstitialAdService.NewDayAdsOn ? "earlyDay" : "betweenOff"); toDay(); }   // logged too, so every day start has its ad chance in the data
+            else { InterstitialAdService.LogSkipped("dayStart", day, InterstitialAdService.NewDayAdsOn ? "notDue" : "betweenOff"); toDay(); }   // logged too, so every day start has its ad chance in the data
         }
     }
 

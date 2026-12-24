@@ -100,6 +100,7 @@ public class SessionData
     public bool day9StarGiven;     // day 9's star came on its gift card when day 9 was reached (24 November 2026)
     public bool chapter2StarGiven; // chapter 2's star day (day 6) gave its star on the gift card (29 November 2026)
     public bool chapter2MapSeen;   // chapter 2's map page had its first-time welcome (24 November 2026)
+    public bool mapWelcomeSeen;    // the game map's welcome note was read (24 December 2026; false in older saves, who never see it: MapWelcomeDue)
     public List<string> kitchenAutoPlaced;   // kitchen pieces that had their one look for a place on the table (review, 24 November 2026)
     // Chapters whose three bonus days were revealed on the map (24 November 2026); null in older saves
     public List<int> bonusShown;
@@ -190,7 +191,7 @@ public class SessionManager : MonoBehaviour
     public int totalFoodItems = 7;   // Bread, Coffee, Juice, Apple, Choux, Cake, Cookies (back on 14 October)
 
     [Tooltip("Total number of characters available in the shop")]
-    public int totalCharacters = 7; // Girl, Boy, Kid (default) + Grandma, Chef, Yoga, Businessman (shop)
+    public int totalCharacters = 7; // Girl, Boy, Kid (default) + Grandma, Businessman (by day, CustomerDays) + Chef, Yoga (shop)
 
     // Session data
     private SessionData currentSession;
@@ -388,6 +389,10 @@ public class SessionManager : MonoBehaviour
         if (currentSession.kitchenAutoPlaced == null) currentSession.kitchenAutoPlaced = new List<string>();
         currentSession.kitchenAutoPlaced.Add(piece); SaveSession();
     }
+    /// A new game's first look at the game map: the welcome note (owner, 24 December 2026). Not for a game that has
+    /// already played a day.
+    public bool MapWelcomeDue => currentSession != null && !currentSession.mapWelcomeSeen && GetCurrentLevelIndex() <= 0 && DaysDoneIn(1) == 0;
+    public void MarkMapWelcomeSeen() { if (currentSession == null || currentSession.mapWelcomeSeen) return; currentSession.mapWelcomeSeen = true; SaveSession(); }
     public void MarkChapter2MapSeen() { if (currentSession == null || currentSession.chapter2MapSeen) return; currentSession.chapter2MapSeen = true; SaveSession(); }
     /// Chapter 2's star day (owner, 29 November 2026: "make day 6 in chapter 2 to be star reward day. Reward 1 star also
     /// make the day icon to be star, same way as day 9 in chapter 1"): one star on the gift card when day 6 of chapter 2 is
@@ -467,6 +472,35 @@ public class SessionManager : MonoBehaviour
     {
         foreach (var u in UpgradeDays) if (u.card == card) return GetFoodUpgradeLevel(u.food) >= u.level;
         return false;
+    }
+
+    /// Customers who come with a day, on a "New customer!" card like a recipe's (owner, 24 December 2026: "let's only
+    /// keep yoga lady and chef as new customer in shop ... for all customers, unlock them along the way, use a new
+    /// customer cards, just like new recipe ... spread them out in chapter 1, espiecally the days we don;'t have new
+    /// recipe shown , we can unlock customers"). Grandma and the Businessman left the shop (ShopManager.RemovedCards);
+    /// the Girl, the Boy and the Kid are there from the start (the owner's day 1 line, CustomerManager.Day1Line).
+    /// Every slot reached brings the next one of CustomersByDay the player does not have: chapter 1's days 4 and 7 (the
+    /// recipes come on days 2, 5 and 8), and chapter 2's days 2 and 4 for a player who went to the beach before those.
+    /// Chapter 3 seats everybody anyway. Whoever bought one of them before keeps them.
+    public static readonly string[] CustomersByDay = { "Grandma", "Businessman" };
+    public static readonly (int chapter, int day)[] CustomerDays = { (1, 4), (1, 7), (2, 2), (2, 4) };
+    public static bool IsCustomerByDay(string who) => System.Array.IndexOf(CustomersByDay, who) >= 0;
+    private bool HasCustomer(string who) => currentSession != null && currentSession.purchasedCharacters != null && currentSession.purchasedCharacters.Contains(who);
+
+    /// The customers who arrive when this day starts (RecipeCard.Prepare gives them and shows their cards).
+    public List<string> CustomersDueAt(int dayIndex)
+    {
+        var due = new List<string>(); if (currentSession == null) return due;
+        var ch = Chapter.Of(dayIndex); var day = Chapter.DayInChapter(dayIndex); if (ch >= 3) return due;
+        var reached = 0;
+        foreach (var s in CustomerDays) if ((s.chapter == ch && s.day <= day) || DaysDoneIn(s.chapter) >= s.day) reached++;
+        var have = 0; foreach (var who in CustomersByDay) if (HasCustomer(who)) have++;
+        foreach (var who in CustomersByDay)
+        {
+            if (have >= reached) break;
+            if (!HasCustomer(who)) { due.Add(who); have++; }
+        }
+        return due;
     }
 
     /// True for a food that comes with a day (its shop card is gone: ShopManager.RemovedCards).

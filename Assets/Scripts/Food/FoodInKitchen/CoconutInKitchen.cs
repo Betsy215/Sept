@@ -70,6 +70,17 @@ public class CoconutInKitchen : MonoBehaviour, IPointerClickHandler
         return true;
     }
 
+    /// The new recipe's demo (RecipeDemo, 24 December 2026): one coconut leaves the palm with its pop and sound, and
+    /// nothing else changes (no tray, no regrow timer); RecipeDemo puts the count back when the demo ends.
+    public void DemoTake()
+    {
+        if (Count <= 0) return;
+        Count--;
+        if (pickSound != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(pickSound);
+        StartCoroutine(Pop(1f));
+        Show();
+    }
+
     private IEnumerator HideAfter(float t) { yield return new WaitForSecondsRealtime(t); if (Count <= 0) Show(); }
 
     private void Regrow()

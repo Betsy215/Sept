@@ -9,6 +9,7 @@ using UnityEngine.UI;
 /// (SessionManager.RecipeDays). When such a day starts, LevelManager calls Prepare before the day is set up, so the
 /// food is already on the table and in the kitchen, and then Run shows one card per recipe over the arrangement; the
 /// day waits (time stands still) until Let's go. Built in code like the candy gift card (CandyGift), same paper.
+/// After the last card the kitchen plays the recipe's demo (RecipeDemo, 24 December 2026).
 public static class RecipeCard
 {
     /// Recipes given at this day's start, waiting for their card.
@@ -28,16 +29,23 @@ public static class RecipeCard
         { "IceCream", "Ice cream" }, { "Coconut", "Coconut" }, { "Cookies", "Cookies" },
         { "IceCreamUpgrade", "Chocolate and mint" },   // the big ice cream station, chapter 2's day 7 (21 December 2026)
     };
-    public static string NameOf(string food) => food != null && food.StartsWith(Chapter3Shape) ? Chapter3Proto.ShapeName(food.Substring(Chapter3Shape.Length)) : food != null && Names.TryGetValue(food, out var n) ? n : food;
+    public static string NameOf(string food) => IsCustomer(food) ? food.Substring(Customer.Length) : food != null && food.StartsWith(Chapter3Shape) ? Chapter3Proto.ShapeName(food.Substring(Chapter3Shape.Length)) : food != null && Names.TryGetValue(food, out var n) ? n : food;
     /// A chapter 3 cookie shape on the card: "C3:star" (21 December 2026); its picture is the plain baked cookie.
     private const string Chapter3Shape = "C3:";
+    /// A customer who comes with this day: "Who:Grandma" (24 December 2026). The card says "NEW CUSTOMER!" over the
+    /// iced cookie of their head (the shop's picture of them), with the name under it.
+    public const string Customer = "Who:";
+    public static bool IsCustomer(string key) => key != null && key.StartsWith(Customer);
 
     /// Gives the recipes that come with this day and lines up their cards. Before the day's objects are set up.
     public static void Prepare(int dayIndex)
     {
         Pending.Clear();
+        Running = false;   // a card or a demo cut off by a scene change must not hold the next day
+        RecipeDemo.Reset();
         var sm = SessionManager.Instance; if (sm == null || !sm.HasActiveSession()) return;
         foreach (var food in sm.RecipesDueAt(dayIndex)) { sm.GrantRecipe(food); Pending.Add(food); }
+        foreach (var who in sm.CustomersDueAt(dayIndex)) { sm.PurchaseCharacter(who); Pending.Add(Customer + who); }   // free: they come with the day
     }
 
     public static bool Due => Pending.Count > 0;
@@ -56,6 +64,8 @@ public static class RecipeCard
         for (var i = 0; i < foods.Count; i++) yield return Card(ui, dim, foods[i], i == 0, paused);
         Object.Destroy(ui.gameObject);
         if (paused) { Time.timeScale = oldScale == 0f ? 1f : oldScale; KitchenClock.Resume(); }
+        // the kitchen shows how each new recipe is made (owner, 24 December 2026); the day still waits (Running)
+        yield return RecipeDemo.Run(foods);
         Running = false;
     }
 
@@ -65,8 +75,9 @@ public static class RecipeCard
         // a chapter 3 cookie has no name under it, its title says it (owner, 23 December 2026: "for all the cookies in chapter 3,
         // don't put name, because we already say new cookie on these cards"); its picture a little bigger in the room
         var cookie = food.StartsWith(Chapter3Shape) && food != Chapter3Shape + Chapter3Proto.CocoaCard;
-        var title = Txt("Title", panel.rectTransform, Title(), 82f, Ink, cookie ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
-        var picY = cookie ? 40f : 80f; var picSize = cookie ? 380f : 310f;
+        var person = IsCustomer(food);
+        var title = Txt("Title", panel.rectTransform, Title(), person ? 76f : 82f, Ink, person ? "NEW CUSTOMER!" : cookie ? "NEW COOKIE!" : "NEW RECIPE!"); Place(title.rectTransform, new Vector2(0f, 290f), new Vector2(700f, 120f));
+        var picY = cookie ? 40f : person ? 72f : 80f; var picSize = cookie ? 380f : person ? 330f : 310f;
         var glow = Img("Glow", panel.rectTransform, SoftGlow(), new Color(1f, 0.86f, 0.42f, 0.9f)); Place(glow.rectTransform, new Vector2(0f, picY), new Vector2(picSize * 1.68f, picSize * 1.68f));
         // the food's picture alone: no sticker paper, no price (owner, 20 December 2026: "let's not show the sticker ... just
         // show the icon of the item, and we don't need to show the price anymore"); cut by Docs/tools/food_icons.py
@@ -137,9 +148,26 @@ public static class RecipeCard
     public static Sprite Icon(string food)
     {
         if (icons.TryGetValue(food, out var s) && s != null) return s;
+        if (IsCustomer(food)) return icons[food] = Person(food.Substring(Customer.Length));
         var tex = food.StartsWith(Chapter3Shape) ? Resources.Load<Texture2D>(Chapter3Proto.CardPicture(food.Substring(Chapter3Shape.Length))) : Resources.Load<Texture2D>("UI/icons/" + food);
         s = tex != null ? Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f) : Resources.Load<Sprite>("UI/stickers/" + food);
         return icons[food] = s;
+    }
+
+    /// The customer's picture: the iced cookie of their head, the one the shop showed for them (Resources/Cookies).
+    /// Their own standing picture was tried first (24 December 2026): a whole person is too thin and small on the card.
+    private static Sprite Person(string who)
+    {
+        var s = Resources.Load<Sprite>("Cookies/" + who); if (s != null) return s;
+        var cm = Object.FindObjectOfType<CustomerManager>();
+        if (cm != null && cm.customerPrefabs != null)
+            foreach (var p in cm.customerPrefabs)
+                if (p != null && p.name.Replace("Customer", "").Replace("Prefab", "").Trim() == who)
+                {
+                    var plain = p.sadSpriteRenderer != null ? p.sadSpriteRenderer : p.GetComponent<SpriteRenderer>(); if (plain != null) s = plain.sprite;
+                    break;
+                }
+        return s;
     }
 
     private static Sprite softGlow;

@@ -29,8 +29,10 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     /// The ad between days (when a new day starts, and after a finished day before the shop): off since 23 December 2026
     /// (owner: "for this release, i want no between level ads but we will have ads on replay everytime"). Replays keep
     /// theirs: a day played again from the map and Restart in a day (the `replay` chances of ShowAfterLevelThen).
-    /// true brings the between-days ad back as it was (MapScreen.FirstAdDay).
-    public static readonly bool NewDayAdsOn = false;
+    /// On again since 24 December 2026, every third day only (owner: "Let's still have between level ads because we
+    /// have the remove ads shop item, but I don't want it to be too frequent ... every three levels"): which days have
+    /// one is MapScreen.AdDueBefore (before days 4, 7, 10, 13 of a chapter).
+    public static readonly bool NewDayAdsOn = true;
 
     /// Show an ad after every N completed levels. 1 = after every level.
     public static int ShowEveryNLevels = 1;

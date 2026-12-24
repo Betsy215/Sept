@@ -54,7 +54,8 @@ All loads go through `SceneTransition/SceneTransitionManager.cs` `TransitionToSc
   finished, `tutorial2Seen` false). On other days it adds `MenuBook` (look-only since 18 December 2026:
   `MenuBook.LookOnly`, no switching, no carousel, no auto-open). It always adds `DayNightTint`. When recipes were
   granted, `RecipeCard.Run` shows one "NEW RECIPE!" card each with the game held (time scale 0); the menu book, day
-  lessons and chapter 2's demo wait for `RecipeCard.Running`.
+  lessons and chapter 2's demo wait for `RecipeCard.Running`. Since 24 December 2026 the card is followed, still under
+  `Running`, by the recipe's demo in the kitchen (`Utils/RecipeDemo.cs`, `systems/04`).
 - `LoadLevel` → `ApplyLevelSettings` (order settings from `LevelData`, which foods are on the table, hen board,
   customers) → `StartLevel` (`SnapshotScoreBeforeLevel`, `GamePhaseManager.StartArrangementPhase`).
 
@@ -110,6 +111,14 @@ also sets the time scale to 1.
   `MenuBook.Lesson`). Due by `SessionManager.MenuTutorialDue`: `menuTutorialSeen` false, at most day 1 finished and the
   menu never changed, so players who already used the menu skip it. A touch after the demo, Done or Ready removes the banner.
 - The tutorials' opening: under the "Welcome!" board, then `CustomerManager.HoldArrivals` lets the first customer walk up; she thinks as in a day, and the first caption shows with the order bubble. Since 9 December 2026 the tutorials play by day (`TutorialDirector.AtNight` = false: no night tint, no night light to wait for) and with no background music (`LevelManager`, `TutorialDay`). From 27 November to 9 December they played at night and waited for `NightLight.LightOn`; that code stays behind the switch.
+- **Fewer notes since 24 December 2026** (owner: with a demo for every new recipe "we can probably remove some of the
+  existing tutorial banners ... double-check and combine or clean up the tutorials for each chapter"). Chapter 1's Day 0:
+  "Beans are full again", "More kitchen upgrades available as you progress!" (with its arrows) and "Ding! Fresh bread"
+  are gone; "Bread is baking..." shows only while the player waits for the oven. Chapter 2's ice cream: "Baking.
+  Meanwhile, the kitchen", "The blender refills ... when it runs low", "Ding! A waffle bowl in each glass" and "Served! A
+  tip for speed" are gone; the blender's one note is "Ice cream low? Tap the blender". Chapter 3: one note for the whole
+  first cookie after its demo ("Your turn! Make the green tree"), one for the second ("One more thing! Start another
+  cookie"). The words the owner wrote (the welcome, the holding plate, the trash can) are untouched.
 - Every tutorial banner (TutorialDirector's caption, the menu lesson, the arrangement hint on the table and in the
   kitchen) is the taped note (`Tutorial/TapedNote.cs`, owner 27 November 2026): `Resources/Tutorial/note_paper`
   (9-sliced, 200 ppu) with `note_tape` centred on top, Delius bold. It slides in on a tilt and settles with a little

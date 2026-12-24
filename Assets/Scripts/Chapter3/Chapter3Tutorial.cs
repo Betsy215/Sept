@@ -54,7 +54,7 @@ public partial class Chapter3Proto
         yield return null;
         for (var pass = 0; pass < 2; pass++)   // twice: the "New cookie!" card hands over to the day board
         {
-            while (RecipeCard.Running || DayBoard.Showing) yield return null;
+            while (RecipeCard.Running || DayBoard.Showing || DemoRunning) yield return null;   // and the new cookies' demo (24 December 2026)
             yield return new WaitForSeconds(0.4f);
         }
         TutorialUi();
@@ -102,13 +102,15 @@ public partial class Chapter3Proto
                     else if (oven != null && !OvenBaking()) Guide("Tap the oven to bake", oven);
                     else Guide("Cookies are baking...", null);
                 }
-                else Guide("Tap the tree tray to grab a cookie", trayRt[0]);
+                else Guide(demoShown ? YourTurn : "Tap the tree tray to grab a cookie", trayRt[0]);
             }
             else if (c.steps.Length >= steps.Length) Guide("All done! Tap it to serve", c.view);
             else
             {
                 var next = steps[c.steps.Length]; var want = next == 'j' ? ToolJar : next - '0';
-                var words = next == 'j' ? "Now the deco jar, then the cookie"
+                // the demo has just shown these steps: one note for the whole cookie, the hand still leads (24 December 2026)
+                var words = demoShown ? YourTurn
+                          : next == 'j' ? "Now the deco jar, then the cookie"
                           : c.steps.Length == 0 ? "Tap the " + CreamName(want) + " cream, then the cookie"
                           : "Now the " + CreamName(want) + " cream, then the cookie";
                 Guide(words, tool == want ? c.view : toolRt[want]);
@@ -159,9 +161,9 @@ public partial class Chapter3Proto
                 {
                     var from = shapesOpen > 1 && tray[1] > 0 ? 1 : tray[0] > 0 ? 0 : -1;
                     var cream = onBoard != null && onBoard.steps.Length == 0 ? FirstCream(onBoard.shape) : -1;
-                    if (cream >= 0) Guide("Tap the " + CreamName(cream) + " cream, then the cookie", tool == cream ? onBoard.view : toolRt[cream]);
+                    if (cream >= 0) Guide(OneMore, tool == cream ? onBoard.view : toolRt[cream]);   // one note for the tray and the cream; the hand leads (24 December 2026)
                     else if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
-                    else if (from >= 0) Guide("One more thing! Tap a tray to grab a cookie", trayRt[from]);
+                    else if (from >= 0) Guide(OneMore, trayRt[from]);
                     else break;                                                        // no cookie left to show it with
                 }
                 else if (phase == 1) Guide("You can hold cookies here to use later", onPlate.view);   // the owner's words, 23 December 2026 night; the hand points at the cookie to tap
@@ -189,9 +191,34 @@ public partial class Chapter3Proto
                 Guide("Tap to clean the table", sign);
                 yield return null;
             }
-        // the day runs as usual from here
-        tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
+        // the tutorial used cookies and milk and was paid: the real day starts from the beginning (FreshDay)
+        FreshDay();
+    }
+
+    private const string YourTurn = "Your turn! Make the green tree";
+    private const string OneMore = "One more thing! Start another cookie";
+
+    /// The day as it starts, after the first-day tutorial (owner, 24 December 2026: "the tutorial is consuming the
+    /// cookie in the game, so when the game starts, there's like no cookies left. After the tutorial in chapter 3, I
+    /// want to level starts, so tutorial will not affect gameplay, basically reset the game after tutorial finished").
+    /// The trays have their first batch again, the milk is full, the board, the plate and the tables are clear, the
+    /// clock and the day's money start at zero (what the tutorial's customer paid leaves the wallet again), the kitchen
+    /// bakes nothing; then "We're open!". Not a coroutine: BeginDay stops every routine of this screen, the tutorial's too.
+    private void FreshDay()
+    {
         TutorialEnd();
+        var sc = level != null ? level.scoreManager : null;
+        if (sc != null)
+        {
+            var got = sc.PaidSaleToday + sc.PaidTipsToday;
+            if (got > 0f && SessionManager.Instance != null) SessionManager.Instance.AddScoreImmediately(-got);
+            sc.ResetScore();
+        }
+        var ksm = KitchenSceneManager.Instance; if (ksm != null && ksm.IsKitchenOpen) ksm.CloseKitchen();
+        KitchenDay.End();
+        liveStars = -1; trashed = 0;
+        BeginDay(shapesOpen, creamsOpen);
+        DayBoard.Show(false);
     }
 
     // The welcome, word for word (owner, 23 December 2026)
@@ -301,7 +328,7 @@ public partial class Chapter3Proto
     private void Guide(string words, RectTransform target)
     {
         if (tutCanvas == null) return;
-        var hidden = Time.timeScale == 0f || RecipeCard.Running || DayBoard.Showing;   // paused, or a card is up
+        var hidden = Time.timeScale == 0f || RecipeCard.Running || DayBoard.Showing || DemoRunning;   // paused, a card is up, or the demo plays
         tutTarget = target;
         var noteOn = !hidden && !string.IsNullOrEmpty(words);
         if (noteOn && words != tutSaid)

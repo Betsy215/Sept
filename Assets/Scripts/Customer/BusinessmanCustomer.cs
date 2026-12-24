@@ -1,6 +1,7 @@
 using UnityEngine;
 
-/// Shop customer ($700): tips triple, but his order stays open only 75 percent as long.
+/// He comes with a day (SessionManager.CustomerDays), no longer from the shop. No customer has a trait of their own since 24 December 2026 (owner: "chef has nothing special, no one has anything special, remove all the sepcial features off all customers").
+/// Before: a triple tip, and his order stayed open only 75 percent as long.
 public class BusinessmanCustomer : CustomerController
 {
     [Header("Businessman settings")]
@@ -11,8 +12,6 @@ public class BusinessmanCustomer : CustomerController
     public override float PatienceLevel => patienceLevel;
     public override string[] PreferredFoods => preferredFoods;
     public override float OrderDelay => orderDelay;
-    public override float TipMultiplier => 3f;
-    public override float OrderTimeMultiplier => 0.75f;
 
     protected override void Awake()
     {

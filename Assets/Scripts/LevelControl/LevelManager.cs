@@ -207,6 +207,7 @@ public class LevelManager : MonoBehaviour
     {
         if (isLevelEnding) return;
         if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelWin();
+        InterstitialAdService.DayPlayedThisLaunch = true;   // a chapter 3 day has no table Ready (GamePhaseManager), where the other days set it
         if (scoreManager != null) scoreManager.OnLevelEnd();
         if (scoreManager != null && scoreManager.starProgressBar != null) scoreManager.starProgressBar.Force(stars);
         threeStarBonusPaid = 0;
@@ -840,7 +841,8 @@ public class LevelManager : MonoBehaviour
             if (threeStarBonusPaid > 0) SetMoneyLine(totalEarned, "Earned:", Money.Format(totalScore));
         }
 
-        var isLastLevel = !chapter3 && !noStarDay && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex));
+        // chapter 3's day 15 too since 24 December 2026 (it was left out while chapter 3 was a prototype)
+        var isLastLevel = !noStarDay && (currentLevelIndex >= LastDayIndex || Chapter.IsLastDay(currentLevelIndex));
         if (isLastLevel)
         {
             yield return new WaitForSeconds(0.5f);
@@ -934,12 +936,14 @@ public class LevelManager : MonoBehaviour
         }
         if (starsPop == null) starsPop = StartCoroutine(PopStars(row, stars));
         ShowServedCountForTesters(host);
-        if (noStarDay) NoStarHint(host);
+        if (noStarDay || (stars < 3 && StarRule.MoneyDay(currentLevelIndex))) NoStarHint(host, stars);
         Debug.Log($"Level Complete: {stars} stars shown on the card");
     }
 
-    /// Under the three empty stars of a day that brought none: what opens the next day.
-    private void NoStarHint(RectTransform host)
+    /// Under the three empty stars of a day that brought none: what opens the next day. Chapters 1 and 2 since
+    /// 24 December 2026 (stars by the day's tips, StarRule): the line names the tips that would have done it, and a day
+    /// of one or two stars names the tips for three, so the player knows what to play for.
+    private void NoStarHint(RectTransform host, int stars)
     {
         if (host.Find("NoStarHint") != null) return;
         var go = new GameObject("NoStarHint", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -951,6 +955,13 @@ public class LevelManager : MonoBehaviour
         label.font = unlockedItemsText.font; label.fontSize = 34f; label.alignment = TextAlignmentOptions.Top;
         label.color = DayEndInk; label.raycastTarget = false; label.enableWordWrapping = false;
         label.text = "Earn a star to open the next day";
+        if (StarRule.MoneyDay(currentLevelIndex))
+        {
+            var target = StarRule.MoneyTarget(currentLevelIndex);
+            label.text = noStarDay ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips opens the next day"
+                : stars <= 0 ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips for a star"
+                : Money.Format(target) + " in tips for three stars";
+        }
     }
 
     /// Test builds only (editor and TestFlight, never the store): what the star rule counted, under the stars. The owner

@@ -116,6 +116,7 @@ public static class KitchenArrange
     {
         if (Chapter3Proto.KitchenArranging) return true;   // chapter 3: the kitchen arranged before the day (Chapter3Proto.ArrangeFirst)
         if (TutorialDirector.Guiding) return false;
+        if (RecipeDemo.Running) return false;   // the new recipe's demo shows the kitchen at work, during the arrangement (24 December 2026)
         var phases = Object.FindObjectOfType<GamePhaseManager>();
         return phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT && !phases.SkipsArrangement;
     }

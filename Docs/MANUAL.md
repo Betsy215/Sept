@@ -131,7 +131,11 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
    Current, Chapter 3 (its own section since 28 November 2026), MVP, Backlog, Analysis, Marketing; an answer to the owner's question goes in Q&A, cleared once read (Q&A's Clear box, tick qa.clear, hides it; the next session deletes it).
    **Release** (under Next, since 23 December 2026; owner: "add a release section in this report, we add release
    releated thing there"): everything of a release goes there (status, store pictures, video, What's New, what is ready).
-   Every decision the owner owes sits in ONE card in Next with its box and my pick. A choice that asks for words is a
+   **Since 24 December 2026 (owner: "all these should be in current seciton, that;s how we use report. keep each work
+   item together with its screenshtos if there is any, don't sperate them. for done things, remove. for things i say
+   build, or good, etc, just do it and remove off report"): every work item is ONE card in Current that holds its
+   pictures, its choice boxes with my pick and its one note box; no decisions card in Next (that was the rule of 23
+   December). A note that says build / good / ok: do it and delete the card. Done things are deleted.** A choice that asks for words is a
    feedback box (textarea + Submit), not a check box; after any change to the page's script, save two boxes in a row
    as a check (`Docs/tools/report_page/README.md`, the Submit bug of 23 December 2026).
    Never add, rename, remove or reorder a section unless the owner asks.
@@ -262,7 +266,12 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
 - **Money:** sale price per item (ScoreManager points table; Mechanisms has the list) plus a tip of price x seconds
   left x 5 % (was 10 % until 3 December 2026: "too much coin") x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); a star bonus
   of 10 / 30 / 60 for 1 / 2 / 3 stars, paid up to the day's best (a better replay pays the difference; `LevelManager.StarBonus`). `SessionManager` holds the wallet; the hen board (`MoneyFlipClock`) counts it.
-- **Stars:** from customers served whole, not money (`StarRule`, owner 14 November 2026): 3 = every customer, 2 = 80 %
+- **Stars, next release (built 24 December 2026, not live):** chapters 1 and 2 by the day's tips against a line per
+  day (`StarRule.DayMoney`; three stars at the line, two at 80 %, one at 60 %, else none and the next day stays shut);
+  no customer has a trait (no double tips, no hurry, no longer wait, no big order). Grandma and the Businessman are
+  not sold any more: they come by day with a "NEW CUSTOMER!" card (chapter 1 days 4 and 7); the shop keeps the Yoga
+  coach and the Chef. The tip receipt is a ticket (`Resources/UI/tip_ticket_0..2`). `Docs/economy-2026-12-23.md` section 10.
+- **Stars, live:** from customers served whole, not money (`StarRule`, owner 14 November 2026): 3 = every customer, 2 = 80 %
   (`TwoStarPercent`, rounded to whole customers), 1 = more than half. The hen shows the projected end of the day.
   `LevelData.starThreshold1..3` are no longer read. Stars are also a currency: earned stars + bought (15 Stars, US$0.99)
   + granted (day 9) + bought with coins (1 star for 2000; was 999 until 4 December 2026) - spent (`SessionManager.StarsAvailable`).
@@ -309,7 +318,7 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
 - **The book** (button above the shop's up arrow): a red book with three tabs: Journal (milestone pages, earned by
   `SessionManager.EarnJournal`: open, star3, icecream, cake, choux, machine, kitchen; `Resources/Journal`), Staff (once
   someone is hired), My cookies (owned things). A new page shows itself in the shop and flies into the book.
-- **Customers:** Girl, Boy, Kid, Grandma, Businessman, Chef, Yoga (`Assets/Scripts/Customer`); the repainted set of
+- **Customers:** Girl, Boy, Kid, Grandma, Businessman, Chef, Yoga (`Assets/Scripts/Customer`; next release: nobody has a trait, Grandma and the Businessman come by day, `Docs/systems/02`); the repainted set of
   13 November 2026 (faces kept). The Girl is forced only while a tutorial runs.
 - **Daily Treats** (`DailyTreats.cs`, MainMenu): a four-day row on a mint card, 30, 50 and 70 coins, then the 150 gift on day 4,
   paid into the next Continue or new game (`ftc.daily.*` PlayerPrefs), waits until the first tutorial is done; "One more
@@ -510,7 +519,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   on replay everytime"): no ad when a new day starts or after a finished day (`InterstitialAdService.NewDayAdsOn`
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
   first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
-- **Shop** (`CookieShop`): Big decorating tray $ 150 (after day 2), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
+- **Shop** (`CookieShop`): Big decorating tray $ 150 (from day 1 since 24 December 2026; after day 2 before), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
   (after the second oven; works in every chapter), Big baking sheet $ 300. The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper

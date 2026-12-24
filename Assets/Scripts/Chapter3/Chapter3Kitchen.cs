@@ -65,7 +65,7 @@ public partial class Chapter3Proto
 
     private IEnumerator ArrangeFirst(System.Collections.Generic.List<string> pictures)
     {
-        if (pictures.Count > 0) { RecipeCard.Pending.Clear(); foreach (var p in pictures) RecipeCard.Pending.Add("C3:" + p); yield return RecipeCard.Run(); }
+        if (pictures.Count > 0) { RecipeCard.Pending.Clear(); foreach (var p in pictures) RecipeCard.Pending.Add("C3:" + p); yield return RecipeCard.Run(); yield return NewDemo(pictures); }   // then each new cookie made once by a hand (Chapter3Demo.cs)
         KitchenArranging = true;
         var ksm = KitchenSceneManager.Instance;
         for (var t = 0f; t < 1f && ksm != null && !ksm.IsKitchenOpen; t += Time.unscaledDeltaTime) { if (Time.timeScale > 0f) ksm.OpenKitchen(); yield return null; }

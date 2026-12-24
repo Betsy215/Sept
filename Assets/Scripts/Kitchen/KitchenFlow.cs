@@ -34,6 +34,8 @@ public static class KitchenFlow
     /// each step follows the one before as soon as its tool is free.
     public static float AutoWaitSeconds = 0f;
     public static readonly string[] Foods = { "Choux", "Cake" };
+    /// The new recipe's demo is cooking (RecipeDemo, 24 December 2026): its dessert earns no journal page, the player's own first one does.
+    public static bool Demo;
 
     private class Line { public Stage stage; public float since; public bool working; }
     private static readonly Dictionary<string, Line> lines = new Dictionary<string, Line>();
@@ -130,7 +132,7 @@ public static class KitchenFlow
         if (food == "Choux") { var f = Object.FindObjectOfType<Choux>(); if (f != null) f.RefillToFull(); }
         else { var f = Object.FindObjectOfType<Cake>(); if (f != null) f.RefillToFull(); }
         // the journal: the first strawberry cake, the first choux (owner, 19 November 2026), now when it is really done
-        if (SessionManager.Instance != null) SessionManager.Instance.EarnJournal(food == "Cake" ? SessionManager.JournalCake : SessionManager.JournalChoux);
+        if (!Demo && SessionManager.Instance != null) SessionManager.Instance.EarnJournal(food == "Cake" ? SessionManager.JournalCake : SessionManager.JournalChoux);
         Refresh();
     }
 

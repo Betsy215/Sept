@@ -315,7 +315,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// a slow one about $ 40, a very slow one about $ 30, a careful one $ 80; a second table adds about $ 10. The numbers
     /// keep the chances the customer counts gave, with the owner's two easings of the same night (day 7 asks less, days
     /// 9 to 12 no more than days 4 to 8); day 1 is the gentlest; the bonus days ask what an average player earns.
-    public static readonly int[] DayMoney = { 30, 35, 35, 40, 40, 40, 35, 40, 40, 40, 40, 40, 55, 55, 55 };
+    // 24 December 2026 (owner's OK on the balance check): day 4 asks $ 35, not 40 (the cocoa lesson's day; the step
+    // to $ 40 comes on day 5), and the bonus days $ 50, not 55 (with one table an average player made 55 six times in ten)
+    public static readonly int[] DayMoney = { 30, 35, 35, 35, 40, 40, 35, 40, 40, 40, 40, 40, 50, 50, 50 };
     public static int MoneyForStars = 40;
     public static int MoneyStars(float earned, int target) => earned >= target ? 3 : earned >= Mathf.RoundToInt(target * 0.8f) ? 2 : earned * 2f > target ? 1 : 0;
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
@@ -323,6 +325,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private int liveStars = -1;
     public static string ShapeName(string picture) => DesignName(picture);
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
+    private const float ShelfUnder = 232f / 1564f;   // the wall shelf's underside in the room picture (its board: rows 183 to 230 of 1564)
+    private float bubbleCeiling = 9999f;             // the counter bubble's top stays under it (set with the day's layout)
     private const float ShelfX = 0.37f, ShelfTop = 194f / 1564f;   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
     // the wall shelf in the room picture: where the hen stands, shares from the left and the top
 
@@ -345,11 +349,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         RecipeCard.Pending.Clear(); foreach (var p in pictures) RecipeCard.Pending.Add("C3:" + p);
         yield return RecipeCard.Run();
-        DayBoard.Show(false);
+        yield return NewDemo(pictures);                          // each new cookie made once by a hand (Chapter3Demo.cs)
+        if (!TutorialDue(DayInChapter)) DayBoard.Show(false);    // with the first-day tutorial "We're open!" comes after it (FreshDay)
     }
 
     private IEnumerator BeginInGame()
     {
+        DemoRunning = false;                                                             // a demo cut off by a scene change must not hold this day's tutorial
         yield return null;                                                               // the canvas has its size from the second frame
         var day = DayInChapter; GuestsPerDay = DayGuests[day - 1]; MoneyForStars = DayMoney[day - 1]; liveStars = -1;
         openDay = day; allCookies = TestAllCookies; arrangeNext = day >= 2; BeginDay(allCookies ? 4 : DayShapes[day - 1], DayCreams[day - 1]);   // from day 2 the kitchen is arranged first (Chapter3Kitchen.cs)
@@ -381,7 +387,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             openDay = day - 1; var before = new bool[Creams]; for (var b = 0; b < Creams; b++) before[b] = CreamOn(b); openDay = day;
             for (var b = 0; b < Creams; b++) if (CreamOn(b) && !before[b] && toolRt[b] != null) GlowFx.Shine(toolRt[b].GetComponent<Image>());
         }
-        if (arrangeNext) StartCoroutine(ArrangeFirst(newOnes)); else if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else DayBoard.Show(false);   // "We're open!", as on every day
+        if (arrangeNext) StartCoroutine(ArrangeFirst(newOnes)); else if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else if (!TutorialDue(day)) DayBoard.Show(false);   // "We're open!", as on every day
         if (TutorialDue(day)) { tutHold = true; StartCoroutine(Tutorial()); }   // chapter 3 day 1, the first time (Chapter3Tutorial)
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
@@ -432,6 +438,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         Canvas.ForceUpdateCanvases(); var hh = root.rect.height; if (hh < 1900f) hh = Mathf.Max(1920f, 1080f * Screen.height / Mathf.Max(1, Screen.width));
         if (Application.isEditor && Screen.width > Screen.height) hh = 2346f;   // the window-less editor's 640 x 480 view: lay out for an iPhone, as the 1320 x 2868 test shots show it
         var yShelf = hh * (0.5f - ShelfLine); var yBottom = -hh * 0.5f;
+        bubbleCeiling = hh * (0.5f - ShelfUnder) - 10f;
         var yTop = hh * (0.5f - TableFrontTop); var yFront = yTop - hh * (1f - TableFrontTop) * TableSurface;
         // the counter customer: 900 high, 64 % of them above the counter (owner, 22 December 2026: "still only half body";
         // it was 47 %); the bubble's foot at the top of their picture
@@ -1298,6 +1305,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var cw = (inR - inL) / cols; var ch = (inB - inT) / rows; var newSide = Mathf.Min(cw, ch) * fill;
         size *= oldSide / newSide;
         var bw = box[0] * size; var bh = box[1] * size;
+        // the counter bubble stays under the wall shelf: an iPad's room is shorter (1920 against an iPhone's 2346) and a
+        // two-thing bubble reached over the shelf to the hen (the iPad check of 24 December 2026)
+        if (first && bubbleCeiling > bubbleFoot.y + 100f && bubbleFoot.y + bh > bubbleCeiling) { var fit = Mathf.Max(0.68f, (bubbleCeiling - bubbleFoot.y) / bh); size *= fit; bw *= fit; bh *= fit; }
         var b = Img("Bubble", bubbleLayer, P("bubble" + n), bubbleFoot + new Vector2(0f, bh * 0.5f), new Vector2(bw, bh)); b.preserveAspect = false; b.raycastTarget = false; g.bubble = b.rectTransform;
         if (g.order.Exists(i => i.kind != 0)) Tap(b, () => TapBubble(g));   // drinks are served on the bubble (TapBubble)
         var side = newSide * size;
@@ -1761,9 +1771,10 @@ public static class CookieShop
     /// yellow color"); it was a shop card (Plate, kept in Defs for old saves, no longer sold: ShopManager skips it)
     public static bool PlateOn => true;
     public static bool Sold(string name) => name != Plate && name != Pot && name != Milk;   // Pot and Milk stay in Defs for old saves only
-    /// The big decorating tray is sold once chapter 3's day 2 is done (owner, 23 December 2026: "somewhere around day three
-    /// or day two to be unlocked"), so it is first used on day 3
-    public static bool BoardOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= 2 || Owned(Board); } }
+    /// The big decorating tray is sold from chapter 3's first shop visit (owner, 24 December 2026: "the bigger deco plate
+    /// is locked. I don't think there is any reason to lock from level one ... It can be unlocked as soon as chapter 3
+    /// started"). From 23 December it waited for the chapter's day 2 to be done ("After day 2" on its card).
+    public static bool BoardOpen => true;
     /// The cocoa jar and the extra mug: once hot cocoa has come (its day done), or bought already (23 December 2026)
     public static bool CocoaShopOpen { get { var sm = SessionManager.Instance; return sm == null || sm.DaysDoneIn(3) >= Chapter3Proto.CocoaDay || Owned(Mug) || Owned(Pot); } }
 }

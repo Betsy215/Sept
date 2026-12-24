@@ -1,6 +1,7 @@
 using UnityEngine;
 
-/// Shop customer ($500): patient, her order stays open 50 percent longer.
+/// Shop customer ($130), bought so she can be hired later with stars (YogaHire). No customer has a trait of their own since 24 December 2026 (owner: "chef has nothing special, no one has anything special, remove all the sepcial features off all customers").
+/// Before: her order stayed open 50 percent longer.
 public class YogaCustomer : CustomerController
 {
     [Header("Yoga settings")]
@@ -11,7 +12,6 @@ public class YogaCustomer : CustomerController
     public override float PatienceLevel => patienceLevel;
     public override string[] PreferredFoods => preferredFoods;
     public override float OrderDelay => orderDelay;
-    public override float OrderTimeMultiplier => 1.5f;
 
     protected override void Awake()
     {

@@ -13,7 +13,7 @@ public class GrandmaCustomer : CustomerController
     public override float PatienceLevel => toadPatienceLevel;
     public override string[] PreferredFoods => toadPreferredFoods;
     public override float OrderDelay => toadOrderDelay;
-    public override float TipMultiplier => 2f; 
+    // No customer has a trait of their own since 24 December 2026 (owner: "chef has nothing special, no one has anything special, remove all the sepcial features off all customers"); she tipped double before.
     protected override void Awake()
     {
         base.Awake();

@@ -130,7 +130,7 @@ public class ScoreManager : MonoBehaviour
     {
         currentScore = 0;
         currentOrderItemPoints = 0; // Reset current order tracking
-        paidSaleToday = 0f; paidTipsToday = 0f;
+        paidSaleToday = 0f; paidTipsToday = 0f; dayEnded = false;
 
         // Clear popup when starting new level
         if (clearPopupOnLevelStart) ClearScorePopup();
@@ -238,11 +238,14 @@ public class ScoreManager : MonoBehaviour
         return totalTipsEarned;
     }
 
+    private bool dayEnded;   // OnLevelEnd has run and no new day has begun
+
     // NEW: Show one combined popup after order completion
     private IEnumerator DelayedCombinedPopup(float itemPoints, float timeBonus, SimpleScorePopup.TipLevel tipLevel = SimpleScorePopup.TipLevel.None)
     {
         // Wait for served item animation to finish
         yield return new WaitForSeconds(0.2f);
+        if (dayEnded) yield break;   // a tip in the day's last 0.2 s: paid, but no receipt over the day-end card (24 December 2026)
 
         // Show combined popup
         SimpleScorePopup.NextTip = tipLevel;
@@ -351,6 +354,7 @@ public class ScoreManager : MonoBehaviour
     {
         // Clear popup when level ends if enabled
         if (clearPopupOnLevelEnd) ClearScorePopup();
+        dayEnded = true;
 
         Debug.Log("ScoreManager: Level ended");
     }

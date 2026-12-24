@@ -78,3 +78,114 @@ effects, detailed "AI Christmas illustration" decoration, soft grey blob shadows
 iCloud Drive `FoodTruckCafe art/`: ONE flat folder, one object per PNG, named `<group>_<object>.png`, table items at 40
 degrees, no docs, PSDs or sheets. The owner's own `Updates/` subfolder is their drop place (check it at the start of an
 art batch; never delete owner folders). Bug screenshots arrive in `FoodTruckCafe art/bugs`.
+
+## 7. Glass: the chalk-glass style
+
+Studied 24 December 2026. The restyled jars are drafts in `Store/glass_style_2026-12-24/` until the owner says yes; nothing of it is in the game yet.
+
+The owner, 24 December 2026: "I like the style of the two juice bottles and the milk glass bottles. It has a chalk
+outline, a little bit hand-drawn, and the bottle itself has some transparent color on it ... change all the other
+glass objects to match the style."
+
+### The references
+
+| Reference | File | Where |
+| --- | --- | --- |
+| Kitchen juice bottle | `Assets/Images/Kitchen/IMG_4470 1.png` (95 x 210; the artist's layer `Art/kitchen_layers/IMG_4470.PNG`) | kitchen, in the dark cabinet |
+| Milk bottle | `Assets/Resources/Chapter3/proto/milk_0..4.png` (222 x 360; the artist's layer `IMG_4468.PNG`) | chapter 3 table |
+
+### What the style is
+
+Glass is drawn with a **thick white chalk line**, a **blue-grey band behind the line** (the glass wall) and an
+**almost clear middle**, so the table or shelf shows through. One or two **round white dabs** sit on the shoulders.
+There is **no dark line, no thin line, no reflection, no base ellipse**. What is inside (juice, milk, candies) is a
+flat, simple shape inside the wall. Lids and corks have no outline.
+
+### The numbers (measured from the references' pixels)
+
+Sizes are shares of the glass's **smaller side** (its width for a bottle or a jar). Script: `Docs/tools/glass/measure2.py`.
+
+| Part | Juice bottle (72 px wide) | Milk bottle (182 px wide) | Rule |
+| --- | --- | --- | --- |
+| White line, colour | (247,249,251) | (251,252,253) | (250,252,253) |
+| White line, how solid | 92 % | 97 % | 97 %, a little chalk grain |
+| White line, width | 5 to 6 px = 7 to 8 %, both sides | 9 px = 4.9 % left, 13 to 26 px = 7 to 14 % right, about 9 % at the foot | **5 % left, 6.5 to 7 % right and foot**; never under 4 % |
+| Width along the edge | 5 to 7 px | 8 to 9 px left | drifts slowly, about 15 % up and down |
+| Outer edge | 8 px soft white glow at 20 % (it stands in a dark cabinet) | hard, 1 px soft | hard and smooth; the glow only for kitchen things on dark |
+| Silhouette | slow wobble 0.7 px (0.9 %), grain 0.2 px | slow wobble 2.1 px (1.2 %), grain 0.2 px | smooth; under 1.5 % wobble |
+| Band behind the line | grey (208,209,210), solid, 4 to 5 px = 6 to 7 % | blue-grey (191,208,219), solid, 12 px = 6.6 % left, 2 to 6 px = 1 to 3 % right | **(191,208,219)**, solid; 4 to 6 % left, 2 % right and foot; its inner edge fades over about 3.5 % |
+| Middle of the glass | clear, a white veil at 19 % | (226,236,245) at 14 % (10 to 19 %) | **(226,236,245) at 14 %**, flat |
+| White marks | a second white line 3 to 5 px wide inside the right wall | two round white dabs on the shoulders, about 13 to 15 % across | one or two round dabs; or one white stroke down a tall bottle |
+| Dark pixels (darker than mid grey) | 0 % (only the soft shadow under the foot) | 0 % | **none** |
+| Contents | flat orange (230,162,80), a lighter oval on top | flat white (231,240,247), a pale blue band at the surface (207,223,234) | flat block inside the band |
+| Lid | cork, flat brown, no outline | white stopper, no outline | no outline |
+
+The same hand, already matching (measured, left as they are): the table juice pitcher (white line 14 px = 6 %) and
+juice glass (10 to 12 px = 5.4 to 6.5 %), the kitchen blender jug (12 px = 4.6 % with a blue band 3.5 %).
+
+What did not match, in numbers (before): the candy jar and the chapter 3 decorating jar had a white line of only
+2 to 5 px = 1 to 2 % on parts of the edge, blue-grey edge pixels (200,220,232), a body at **57 %** (four times the
+reference) and painted reflections and a base ellipse. The chapter 3 cocoa jar had a dark grey edge (139,152,154),
+a 1 to 2 px line and a solid body (100 %).
+
+### How to make a new glass object
+
+By script (what the drafts use): `Docs/tools/glass/glasskit.py`.
+
+1. Make the silhouette: one smooth mask of the whole vessel (the part under a lid included).
+2. `lay = glasskit.paint(sil, width=<smaller side in px>, dabs=[(cx, cy, rx, ry), ...])` paints the line, the band and
+   the dabs from the numbers above. For an open jar add the rim as one chalk stroke (`arcs=`) and thin the line at the
+   top (`top=-0.03`, `band_top=-0.03`).
+3. `glasskit.compose(lay, shadow=..., contents=..., keep=...)` stacks: shadow, the 14 % middle, the contents (inside
+   the band only), the band, the line, the dabs, then the kept parts (lid, cork) on top.
+4. Look at it at full size beside the milk bottle on the surface it will stand on.
+
+Rules that stay as they are: table things keep the one table shadow, (20,16,24) at 60 %, in the picture; kitchen
+things keep the artist's painted shadows; sprites keep a hard clean cut-out edge; shop cards and buttons are iced
+cookies, so a glass on a cookie icon is icing, not this style.
+
+Two things to know:
+
+- White chalk on a white or cream surface (the white gingham squares, the chapter 3 cloth) does not show; the
+  blue-grey band carries the shape there. The owner's own juice pitcher behaves the same.
+- The wall is thicker than a realistic glass edge (about 10 % against 3 %), so contents must sit a little further
+  from the edge.
+
+### What to tell ChatGPT or Gemini
+
+Attach the milk bottle (`milk_2.png`) and the kitchen juice bottle, plus the object to redraw. Text:
+
+> Redraw this jar in the hand-painted style of the two attached bottles. A thick white chalk outline all round the
+> glass, about one sixteenth of the jar's width, a little thicker on the right side and at the foot. The outer edge
+> of the outline is clean and smooth; its inner edge is slightly grainy like chalk. Just inside the outline, a soft
+> blue-grey band (the glass wall) that fades toward the middle. The middle of the glass is almost clear: only a very
+> faint pale blue veil, so the background shows through. Two small round white dabs on the shoulders. No dark
+> outline, no black or grey lines, no thin lines, no reflections, no shine streaks, no gradients, no ellipse for the
+> base. The things inside are flat and simple and stay inside the wall. The lid is a flat shape with no outline.
+> Same shape, same size, same position as the original. Flat plain grey background. No text.
+
+Words that hurt (section 4, plus what glass adds): "watercolour" alone, "realistic", "3D",
+"isometric", "cartoon", any text in the picture; for glass also "shiny", "glossy", "reflections", "crystal".
+
+### Inventory (24 December 2026)
+
+| Object | Files (under `Assets/`) | Place | Status |
+| --- | --- | --- | --- |
+| Kitchen juice bottle | `Images/Kitchen/IMG_4470 1.png` | kitchen | reference |
+| Milk bottle | `Resources/Chapter3/proto/milk_0..4.png` (+ `milk_sh.png`) | chapter 3 table | reference |
+| Juice pitcher and its fill frames | `Images/Juice/Untitled_Artwork 15..19.png` | table | owner's own, matches, left |
+| Juice glass | `Images/Juice/Untitled_Artwork 20.png` | table | owner's own, matches, left |
+| Ice cream glass dish | `Resources/IceCream/dish_back.png`, `dish_front.png` | chapter 2 table | owner's own drawing, white hand line but thin (3 px = 1.3 %), grey strokes; left for the owner |
+| Milk glass, cup of milk | `Resources/Chapter3/proto/table_milk.png`, `cup_milk.png` | chapter 3 | white, full of milk, no dark line; left |
+| Blender jug | `Resources/Kitchen/blender.png` (+ fill, churn frames) | kitchen | artist's own, matches, left |
+| Shelf jar and pump bottle | `Resources/Kitchen/decor/set_shelf.png` | kitchen | artist's own; pale line 7 % wide but cream-grey (206,203,196) with a thin dark sketch line; left (a script whitening left a speckled edge) |
+| **Candy jar** | `Resources/Decor/candy_jar_0..9.png` | table, chapters 1 and 2 | **restyled draft** |
+| **Decorating jar** | `Resources/Chapter3/proto/jar.png` | chapter 3 table | **restyled draft** |
+| Cocoa jar | `Resources/Chapter3/proto/cocoajar_0..4.png` | chapter 3, not loaded by any script | rough restyled draft |
+| Second blender | `Resources/Kitchen/blender2.png`, `blender2_fill.png` | kitchen, not loaded by any script | realistic silver blender; not restyled |
+| Coffee machine's bean bowl | part of `Images/coffee/*.png` (18 frames) | table | part of the machine's own painting; not restyled |
+| Cookie icons that show glass | `Resources/Cookies/Juice.png`, `C3ShopMilk.png`, `Candies.png` | shop | iced cookies by rule; not glass |
+
+Drafts: `Store/glass_style_2026-12-24/out/<path under Assets>`; untouched copies: `.../orig/<same path>`.
+Scripts in `Docs/tools/glass/`: `glasskit.py` (the painter), `restyle_candy_jar.py`, `restyle_deco_jar.py`, `restyle_cocoa_jar.py`,
+`measure2.py` (the numbers), `make_sheets.py` (the report pictures).

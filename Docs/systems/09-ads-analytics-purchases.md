@@ -23,6 +23,11 @@ Test mode: the Inspector flag or `IsTestFlightBuild()` (a sandbox receipt, `Asse
 
 ## The between-days ad (`Ads/InterstitialAdService.cs`, unit `Interstitial_iOS`)
 
+**24 December 2026 (owner, next release):** "between level ads. Let's actually add it back. Let's add it every three
+levels, like after level three, level six, level nine". `NewDayAdsOn` is true again and `MapScreen.AdDueBefore(day)`
+(`AdEveryDays` 3) lets a new day's ad come only before days 4, 7, 10 and 13 of a chapter; other new days log
+`dayStart` / `notDue`. Replays keep their ad every time.
+
 **23 December 2026 (owner, branch `worktree-recipe-flow`):** "for this release, i want no between level ads but we
 will have ads on replay everytime". `InterstitialAdService.NewDayAdsOn` is false: `MapScreen.PlayDay` shows no ad when a
 new day starts (logged `dayStart` / `betweenOff`) and none after a finished day before the shop (`afterDay` /
@@ -73,6 +78,7 @@ marked below and when the app loses focus.
 | `tutorialStep` | `stepNumber` (int), `stepText` (string) | `TutorialDirector`, each caption | no |
 
 From the build after 2026.11.24 the tutorials open without the "A customer walks up" caption (the light drops in and the customer comes first; the first caption shows with the order bubble), so step 1 is "She wants a coffee and a bread" and chapter 1 has 14 steps; compare step numbers across versions by `stepText`.
+From the build after 2026.12.23 there are fewer captions again (24 December 2026, `Docs/systems/01`): chapter 1 loses three or four steps, chapter 2 four, so a lower `stepNumber` in `tutorialFinished` is the trim, not players leaving earlier.
 | `tutorialFinished` | `stepNumber` (captions shown) | `TutorialDirector`, chapter 1 tutorial's end | yes |
 | `dayStarted` | `day`, `foodsOn` (enabled foods, comma-separated) | `GamePhaseManager.StartPlayPhase`, not in a tutorial | yes |
 | `dayFinished` | `day`, `stars`, `dayEarnings` | `LevelManager.OnLevelComplete` | yes |

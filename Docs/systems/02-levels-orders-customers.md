@@ -112,19 +112,35 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   `purchasedCharacters`, never the one already standing in the other slot; the Girl while a tutorial runs.
 - `OnCustomerReachedService` works out the order's values, then `HandleCustomerOrderDelay` waits the customer's
   `OrderDelay` and calls `StartOrderForCustomer`:
-  - minimum items = `max(level minimum + ExtraOrderItems, MinOrderItems)`, clamped to the level maximum;
-  - time = `orderDisplayTime` × `OrderTimeMultiplier` × decor bonus (`SessionManager.PatienceMultiplier`: +15 % per
+  - minimum items = the level's minimum, clamped to the level maximum;
+  - time = `orderDisplayTime` × decor bonus (`SessionManager.PatienceMultiplier`: +15 % per
     entry in `purchasedDecor`) × chapter bonus (4/3 in chapter 2, with the fourth flower).
 
-| Customer | Class | Differs from the base |
-| --- | --- | --- |
-| Girl, Boy, Kid | `GirlCustomer`, `BoyCustomer`, `KidCustomer` | nothing (the Kid's minimum of 4 was removed on 25 November 2026) |
-| Grandma | `GrandmaCustomer` | `TipMultiplier` 2 |
-| Businessman | `BusinessmanCustomer` | `TipMultiplier` 3, `OrderTimeMultiplier` 0.75 |
-| Yoga | `YogaCustomer` | `OrderTimeMultiplier` 1.5 |
-| Chef | `ChefCustomer` | `MinOrderItems` 99, so always the day's maximum; `TipMultiplier` 2 since 20 December 2026 |
+**No customer has a trait since 24 December 2026** (owner: "chef has nothing special, no one has anything special,
+remove all the sepcial features off all customers"). `GirlCustomer`, `BoyCustomer`, `KidCustomer`, `GrandmaCustomer`,
+`BusinessmanCustomer`, `YogaCustomer` and `ChefCustomer` differ only in their pictures; `CustomerController` has no
+`TipMultiplier`, `MinOrderItems`, `ExtraOrderItems` or `OrderTimeMultiplier` any more, and `Customer/CustomerPerks.cs`
+(the same day's short-lived candy / tray / one-item perks) is deleted. Until then: Grandma tipped double, the
+Businessman triple and hurried (0.75), the Yoga customer waited 1.5 times as long, the Chef ordered the level's biggest
+order and tipped double.
 
-Girl, Boy and Kid are owned from the start (`SessionData` constructor); the others are shop cards.
+**Who has which customer** (owner, 24 December 2026: "let's only keep yoga lady and chef as new customer in shop ...
+for all customers, unlock them along the way, use a new customer cards, just like new recipe ... spread them out in
+chapter 1, espiecally the days we don;'t have new recipe shown"):
+
+| Customer | How the player gets them |
+| --- | --- |
+| Girl, Boy, Kid | owned from the start (`SessionData` constructor); they are also the owner's day 1 line (`CustomerManager.Day1Line`) |
+| Grandma, Businessman | **by day**, free, with a "NEW CUSTOMER!" card: `SessionManager.CustomersByDay` in that order at `SessionManager.CustomerDays` = chapter 1 day 4 and day 7 (the recipes come on days 2, 5 and 8); a player who is at the beach before those days gets them on chapter 2's days 2 and 4. Their shop cards are in `ShopManager.RemovedCards`; whoever bought them keeps them |
+| Yoga coach, Chef | shop cards ($ 130, $ 290): the card shows the price and the green "Hire her / him later with stars" note, nothing else (the four `popupInfoText` values in `Shop.unity` are the price only) |
+
+`SessionManager.CustomersDueAt(dayIndex)`: none in chapter 3 (everybody is seated there anyway); a slot counts as
+reached when it is in the day's chapter at or before the day, or its day is finished (`DaysDoneIn`); the next missing
+customers of `CustomersByDay` are given until the player holds as many as slots are reached, so a save that is past
+both days gets both cards at its next day. `RecipeCard.Prepare` gives them (`PurchaseCharacter`, no charge) and queues
+a card with the key `RecipeCard.Customer + name` ("Who:Grandma"); the card's title is "NEW CUSTOMER!", its picture
+the shop's iced cookie of the customer (`Resources/Cookies/<name>`).
+
 The hired yoga lady in the background (`Customer/YogaHire.cs`, a star-shop item) is a different thing from the Yoga
 customer.
 

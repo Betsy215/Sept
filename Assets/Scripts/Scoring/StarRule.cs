@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// The day's stars (owner, 14 November 2026): from the customers served, no longer from money.
 /// "If all customers are served with all items then we consider it three star." "For two star, let's do a ratio, for
 /// example 90 percent (rounded to customer count) is served full order." "For one star, if more than 50% customers are
@@ -33,4 +35,38 @@ public static class StarRule
         if (started <= 0 || elapsed <= 0f || timeLeft <= 0f) return waiting;
         return waiting + (int)(timeLeft / (elapsed / started));
     }
+
+    // ---- Chapters 1 and 2 since 24 December 2026: the day's stars go by the day's tips, as in chapter 3 ----
+    // Owner, 24 December 2026: "since we don't really pay for the items but only the tips, I think we can just use money
+    // amount to measure stars for chapter one and two ... three stars should be almost perfect ... I want three star to
+    // be achievable but challenging", and "I want the case where player having no star and not able to progress to
+    // happen, you know, occasionally ... so they will need to upgrade to progress or replay to progress, but not too
+    // difficult". Three stars at the day's line (DayMoney), two at 80 % of it, one at 60 % (both rounded); under that
+    // no star, and the next day stays shut (LevelManager.NoStar). The line is what a careful player's customers tip at
+    // $5 each, less about two mid tips; the first two days ask less. The rule above (customers served) is kept for
+    // ByMoney = false. The numbers and what each kind of player gets: Docs/economy-2026-12-23.md section 10.
+    public static readonly bool ByMoney = true;
+    public const int MoneyTwoStarPercent = 80, MoneyOneStarPercent = 60;
+    public static readonly int[][] DayMoney =
+    {
+        new[] { 36, 40, 46, 46, 48, 48, 48, 48, 48, 48, 50, 50 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12; the last two are the bonus days)
+        new[] { 38, 52, 52, 52, 52, 54, 54, 54, 54, 54, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
+    };
+
+    /// True on the days whose stars go by money here (chapter 3 has its own line, Chapter3Proto.DayMoney)
+    public static bool MoneyDay(int dayIndex) => ByMoney && Chapter.Of(dayIndex) <= DayMoney.Length;
+
+    /// The tips that give three stars on that day
+    public static int MoneyTarget(int dayIndex)
+    {
+        var row = DayMoney[Mathf.Clamp(Chapter.Of(dayIndex) - 1, 0, DayMoney.Length - 1)];
+        return row[Mathf.Clamp(Chapter.DayInChapter(dayIndex) - 1, 0, row.Length - 1)];
+    }
+
+    /// The tips needed for that many stars (1 to 3) against a three-star line
+    public static int MoneyLine(int target, int stars) =>
+        stars >= 3 ? target : Mathf.RoundToInt(target * (stars == 2 ? MoneyTwoStarPercent : MoneyOneStarPercent) / 100f);
+
+    public static int MoneyStars(float tips, int target) =>
+        tips >= MoneyLine(target, 3) ? 3 : tips >= MoneyLine(target, 2) ? 2 : tips >= MoneyLine(target, 1) ? 1 : 0;
 }

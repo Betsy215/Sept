@@ -16,8 +16,8 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
   nothing shows any more.
 - A customer served whole leaves a tip (`Pay.Tip`) by the patience flowers left when the last item is served (a served
   item fills the bar to the next whole flower first, so the count is whole): all flowers $ 5, one $ 1, evenly between.
-  Chapter 1 (three flowers): 5 / 3 / 1. Chapter 2 (four): 5 / 4 / 2 / 1. Times the
-  customer's multiplier (Grandma 2, Chef 2 since this change, Businessman 3). `OrderSystem.CompleteOrder` passes the
+  Chapter 1 (three flowers): 5 / 3 / 1. Chapter 2 (four): 5 / 4 / 2 / 1. No customer
+  multiplies it since 24 December 2026 (before: Grandma 2, Chef 2, Businessman 3). `OrderSystem.CompleteOrder` passes the
   order's `displayTime`. A customer who leaves pays nothing, also for what was served.
 - The day's pay at the day's end: 100 / 150 / 200 for 1 / 2 / 3 stars (`Pay.DayPay`, through the old
   `LevelManager.StarBonus` and `SessionManager.RecordLevelStars`): a day pays up to its best, a better replay pays the
@@ -75,8 +75,18 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
 
 ## Stars (`Scoring/StarRule.cs`, `Scoring/StarProgressBar.cs`)
 
-Stars come from customers, not money. A customer counts when the order closes: served whole (`CustomersServed`) or
-lost (`CustomersLost`, including those served in part).
+**Chapters 1 and 2, since 24 December 2026: stars by the day's tips** (owner: "since we don't really pay for the items
+but only the tips, I think we can just use money amount to measure stars ... three stars should be almost perfect ...
+I want three star to be achievable but challenging"; and "I want the case where player having no star and not able to
+progress to happen, you know, occasionally"). `StarRule.ByMoney`; each day has a line (`StarRule.DayMoney[chapter][day]`,
+`MoneyTarget`): three stars at the line, two at `MoneyTwoStarPercent` 80 %, one at `MoneyOneStarPercent` 60 %
+(`MoneyLine`, `MoneyStars`), under that no star and the next day stays shut (`LevelManager.NoStar`). The bar
+(`StarProgressBar.UpdateStars`) reads `ScoreManager.PaidTipsToday`, so the hen's stars fill as the tips come in. The
+day-end card names the tips still needed (`LevelManager.NoStarHint`). How the lines were set and tested:
+`Docs/economy-2026-12-23.md`, section 10. `ByMoney = false` brings the rule below back.
+
+**Before (live up to 2026.12.23):** stars come from customers, not money. A customer counts when the order closes:
+served whole (`CustomersServed`) or lost (`CustomersLost`, including those served in part).
 
 - `StarRule.Stars(served, lost)`: nobody lost = 3; served ≥ `Needed(customers, TwoStarPercent)` = 2, with
   `TwoStarPercent` 80 and `Needed = (customers × percent + 49) / 100` in whole numbers; served more than half = 1;
@@ -158,7 +168,7 @@ change. Fields, by group:
 
   | Card (`itemName`) | Price | Effect | Locked until |
   | --- | --- | --- | --- |
-  | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | "After day 2" of chapter 3 (`BoardOpen`) |
+  | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | from chapter 3's first day (`BoardOpen` true since 24 December 2026; "After day 2" before) |
   | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station | "After day 4" (`CocoaShopOpen`) |
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
   | Big baking sheet (`C3ShopSheet`) | $ 300 | 6 cookies a batch, not 4 (`Batch`) | |

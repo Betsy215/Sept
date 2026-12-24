@@ -287,7 +287,7 @@ public class CustomerManager : MonoBehaviour
         if (levelOrderDisplayTime < 0f && orderSystem != null) levelOrderDisplayTime = orderSystem.orderDisplayTime;
 
         // This customer's order: never below the level's own minimum, clamped to the level's maximum
-        var minItems = ClampMinOrderItems(Mathf.Max(levelMinOrderItems + customer.ExtraOrderItems, customer.MinOrderItems));
+        var minItems = ClampMinOrderItems(levelMinOrderItems);   // the same for every customer (24 December 2026)
         // Patience: the level's time; the meter shows it falling at the customer's own pace (patient or hurried)
         var patience = levelOrderDisplayTime;
         // The flower pots (decor, owner 16 October): each one bought gives every customer 15 percent more time
@@ -303,10 +303,10 @@ public class CustomerManager : MonoBehaviour
             patience = warmUp ? WarmUpPatience : SoftOpeningPatience;
             if (warmUp) { maxItems = 1; minItems = 1; }
         }
-        var displayTime = patience * customer.OrderTimeMultiplier * decorBonus * chapterBonus;
-        DebugLog($"{customer.name}: min items {minItems}, max {maxItems}, time {displayTime:F1}s, tip x{customer.TipMultiplier}");
+        var displayTime = patience * decorBonus * chapterBonus;
+        DebugLog($"{customer.name}: min items {minItems}, max {maxItems}, time {displayTime:F1}s");
 
-        orderDelayCoroutines.Add(StartCoroutine(HandleCustomerOrderDelay(customer, minItems, displayTime, customer.TipMultiplier, petals, maxItems)));
+        orderDelayCoroutines.Add(StartCoroutine(HandleCustomerOrderDelay(customer, minItems, displayTime, 1f, petals, maxItems)));
     }
 
     public void OnCustomerExited(CustomerController customer)
