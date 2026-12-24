@@ -310,16 +310,16 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The stars go by the day's money, not by counted customers (owner, 23 December 2026 night: "use money to measure
     /// stars for chapter 3 so we don't have to count customers, for money, choose balance ... consider that most of
     /// customers sit on the table in a level"). The money = the day's tips: the counter's by speed ($ 1 to 5) and $ 5
-    /// for each table cleaned. Three stars at this many dollars, two at 80 % (rounded), one at more than half (MoneyStars).
-    /// From the day model (Docs/economy-2026-12-23.md, one table, two ovens): an average player earns $ 55 to 59 a day,
-    /// a slow one about $ 40, a very slow one about $ 30, a careful one $ 80; a second table adds about $ 10. The numbers
-    /// keep the chances the customer counts gave, with the owner's two easings of the same night (day 7 asks less, days
-    /// 9 to 12 no more than days 4 to 8); day 1 is the gentlest; the bonus days ask what an average player earns.
-    // 24 December 2026 (owner's OK on the balance check): day 4 asks $ 35, not 40 (the cocoa lesson's day; the step
-    // to $ 40 comes on day 5), and the bonus days $ 50, not 55 (with one table an average player made 55 six times in ten)
-    public static readonly int[] DayMoney = { 30, 35, 35, 35, 40, 40, 35, 40, 40, 40, 40, 40, 50, 50, 50 };
-    public static int MoneyForStars = 40;
-    public static int MoneyStars(float earned, int target) => earned >= target ? 3 : earned >= Mathf.RoundToInt(target * 0.8f) ? 2 : earned * 2f > target ? 1 : 0;
+    /// for each table cleaned. Three stars at this many dollars, two at 70 %, one at 55 % (StarRule.MoneyLine, the same
+    /// shares as chapters 1 and 2 since 24 December 2026; it was 80 % and more than half).
+    /// Raised on 24 December 2026 (owner: "we need the game to be moderate challenging ... to upgrade, to replay, to get
+    /// stuck occasionally"; it was 30 to 40, bonus days 50, and an average player had three stars every day). From the day
+    /// model (Docs/tools/c3_star_lines.py) and a robot's days: an average player has 30 of the 45 stars with one table and
+    /// 41 with every card; a slow one is held up on the later days until they buy some; a careful one has 43 to 45.
+    /// Day 7 asks less (a new recipe). Docs/economy-2026-12-23.md section 10.
+    public static readonly int[] DayMoney = { 50, 55, 55, 60, 70, 70, 65, 70, 75, 75, 75, 75, 80, 80, 80 };
+    public static int MoneyForStars = 50;
+    public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target);
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
     private int StarsNow() => MoneyStars(Real ? (level.scoreManager != null ? level.scoreManager.PaidTipsToday : 0f) : money, MoneyForStars);
     private int liveStars = -1;
@@ -364,8 +364,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var sm = SessionManager.Instance;
         // today's new designs: their "New cookie!" cards, the first time the day is played
         var newOnes = new System.Collections.Generic.List<string>();
-        if (sm != null && !sm.IsDayDone(level.CurrentDayIndex)) foreach (var d in Designs) if (d.day == day) newOnes.Add(StageName(d.shape, d.steps));
-        if (sm != null && !sm.IsDayDone(level.CurrentDayIndex) && day == CocoaDay) newOnes.Add(CocoaCard);   // hot cocoa: a new recipe
+        var showNew = sm != null && !sm.IsDayDone(level.CurrentDayIndex) && (!sm.LessonSeen(NewSeenId(day)) || TutorialDue(day));   // once (day 1: until its tutorial is done)
+        if (showNew) foreach (var d in Designs) if (d.day == day) newOnes.Add(StageName(d.shape, d.steps));
+        if (showNew && day == CocoaDay) newOnes.Add(CocoaCard);   // hot cocoa: a new recipe
         // the truck table's last pieces, made by the table's own code before the day starts: the coffee station's board, the cloth's front edge
         foreach (var n in new[] { "FixedStation", "ClothFront" }) { var o = GameObject.Find(n); if (o != null) o.SetActive(false); }
         // the hen (the wallet) on the wall shelf

@@ -75,8 +75,8 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   mug stands there again. The bag holds 4 serves and is refilled by the kitchen's cocoa bag (`TapBig`). The shop's
   Extra mug adds a second mug.
 - **Stars and the end:** at 150 s the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
-  today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 80 % rounded,
-  1 = more than half; `MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
+  today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 70 %,
+  1 = 55 %; `StarRule.MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
   against `DayGuests`). The star count follows the money during the day; the hen draws no stars, they show on the day end card (`StarProgressBar.Live`).
   Evening and night by `Chapter3Night` (65 % and 85 % of the day).
 

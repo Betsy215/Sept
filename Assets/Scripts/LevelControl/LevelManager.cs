@@ -936,13 +936,13 @@ public class LevelManager : MonoBehaviour
         }
         if (starsPop == null) starsPop = StartCoroutine(PopStars(row, stars));
         ShowServedCountForTesters(host);
-        if (noStarDay || (stars < 3 && StarRule.MoneyDay(currentLevelIndex))) NoStarHint(host, stars);
+        if (noStarDay || (stars < 3 && (chapter3 || StarRule.MoneyDay(currentLevelIndex)))) NoStarHint(host, stars);
         Debug.Log($"Level Complete: {stars} stars shown on the card");
     }
 
     /// Under the three empty stars of a day that brought none: what opens the next day. Chapters 1 and 2 since
     /// 24 December 2026 (stars by the day's tips, StarRule): the line names the tips that would have done it, and a day
-    /// of one or two stars names the tips for three, so the player knows what to play for.
+    /// of one or two stars names the tips for three, so the player knows what to play for. Chapter 3 too since that evening.
     private void NoStarHint(RectTransform host, int stars)
     {
         if (host.Find("NoStarHint") != null) return;
@@ -955,9 +955,9 @@ public class LevelManager : MonoBehaviour
         label.font = unlockedItemsText.font; label.fontSize = 34f; label.alignment = TextAlignmentOptions.Top;
         label.color = DayEndInk; label.raycastTarget = false; label.enableWordWrapping = false;
         label.text = "Earn a star to open the next day";
-        if (StarRule.MoneyDay(currentLevelIndex))
+        if (chapter3 || StarRule.MoneyDay(currentLevelIndex))
         {
-            var target = StarRule.MoneyTarget(currentLevelIndex);
+            var target = StarRule.LineOf(currentLevelIndex);
             label.text = noStarDay ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips opens the next day"
                 : stars <= 0 ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips for a star"
                 : Money.Format(target) + " in tips for three stars";

@@ -66,6 +66,10 @@ public static class StarRule
         return row[Mathf.Clamp(Chapter.DayInChapter(dayIndex) - 1, 0, row.Length - 1)];
     }
 
+    /// The three-star line of any day, chapter 3's too (the day-end card's hint)
+    public static int LineOf(int dayIndex) => Chapter.Of(dayIndex) <= DayMoney.Length ? MoneyTarget(dayIndex)
+        : Chapter3Proto.DayMoney[Mathf.Clamp(Chapter.DayInChapter(dayIndex) - 1, 0, Chapter3Proto.DayMoney.Length - 1)];
+
     /// The tips needed for that many stars (1 to 3) against a three-star line
     public static int MoneyLine(int target, int stars) =>
         stars >= 3 ? target : Mathf.RoundToInt(target * (stars == 2 ? MoneyTwoStarPercent : MoneyOneStarPercent) / 100f);

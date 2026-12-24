@@ -79,7 +79,7 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
 but only the tips, I think we can just use money amount to measure stars ... three stars should be almost perfect ...
 I want three star to be achievable but challenging"; and "I want the case where player having no star and not able to
 progress to happen, you know, occasionally"). `StarRule.ByMoney`; each day has a line (`StarRule.DayMoney[chapter][day]`,
-`MoneyTarget`): three stars at the line, two at `MoneyTwoStarPercent` 80 %, one at `MoneyOneStarPercent` 60 %
+`MoneyTarget`): three stars at the line, two at `MoneyTwoStarPercent` 70 %, one at `MoneyOneStarPercent` 55 %
 (`MoneyLine`, `MoneyStars`), under that no star and the next day stays shut (`LevelManager.NoStar`). The bar
 (`StarProgressBar.UpdateStars`) reads `ScoreManager.PaidTipsToday`, so the hen's stars fill as the tips come in. The
 day-end card names the tips still needed (`LevelManager.NoStarHint`). How the lines were set and tested:
@@ -101,8 +101,9 @@ served whole (`CustomersServed`) or lost (`CustomersLost`, including those serve
   or 3 on the game map spends 15 (`StarPrice`, `systems/08`).
 - A chapter 3 day counts its own stars (`Chapter3Proto.StarsNow`, `EndDay`) and puts them on the bar (`StarProgressBar.Live`
   while the day runs, `Force` at its end): since 23 December 2026 night by the day's money, `ScoreManager.PaidTipsToday`
-  (counter tips and the $ 5 of each table cleaned; not the day's pay), against `DayMoney` ($ 30 to 55 by day): 3 = that
-  many dollars, 2 = 80 % rounded, 1 = more than half (`MoneyStars`). The tables count now, through their tip: a second
+  (counter tips and the $ 5 of each table cleaned; not the day's pay), against `DayMoney` ($ 50 to 80 by day since 24 December 2026,
+  30 to 50 before): 3 = that many dollars, 2 = 70 %, 1 = 55 % (`StarRule.MoneyStars`, one rule for the whole game; it
+  was 80 % and more than half). The tables count now, through their tip: a second
   table is worth about $ 10 a day in the model. Before that night: the customers served at the counter against
   `DayGuests`. Day table: `systems/08`.
 - A day with no star is not saved as done (zero-star rule, `LevelManager.NoStar`; `systems/08`).

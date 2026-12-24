@@ -35,7 +35,11 @@ public partial class Chapter3Proto
         DemoTidy();
         running = wasRunning; tutHold = wasHold;
         DemoRunning = false; DemosPlayed++;
+        if (SessionManager.Instance != null) SessionManager.Instance.MarkLessonSeen(NewSeenId(DayInChapter));   // once: a day tried again starts at once
     }
+
+    /// A day's cards and demos are shown once, also when the day is tried again after no star or a Restart (24 December 2026)
+    private static string NewSeenId(int day) => "c3new" + day;
 
     private IEnumerator DemoSteps(List<string> pictures)
     {

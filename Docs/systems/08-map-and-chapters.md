@@ -157,31 +157,34 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 
 | Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (the day's money, $) |
 | --- | --- | --- | --- | --- |
-| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 30 / 24 / 16 |
-| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 35 / 28 / 18 |
-| 3 | White Christmas tree | tree `03j` | 3 | 35 / 28 / 18 |
-| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 40 / 32 / 21 |
-| 5 | Cabin with round windows | cabin `16` | + cabin | 40 / 32 / 21 |
-| 6 | nothing | | 4 | 40 / 32 / 21 |
-| 7 | Striped mitten | mitten `6450` | 4 | 35 / 28 / 18 |
-| 8 | nothing | | 4 | 40 / 32 / 21 |
-| 9 | Chocolate gingerbread | man `102` | 4 | 40 / 32 / 21 |
-| 10 | nothing | | 4 | 40 / 32 / 21 |
-| 11 | Snowy cabin | cabin `106` | 4 | 40 / 32 / 21 |
-| 12 | nothing | | 4 | 40 / 32 / 21 |
-| 13-15 (bonus) | nothing | | 4 | 55 / 44 / 28 |
+| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 50 / 35 / 28 |
+| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 55 / 38 / 30 |
+| 3 | White Christmas tree | tree `03j` | 3 | 55 / 38 / 30 |
+| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 60 / 42 / 33 |
+| 5 | Cabin with round windows | cabin `16` | + cabin | 70 / 49 / 38 |
+| 6 | nothing | | 4 | 70 / 49 / 38 |
+| 7 | Striped mitten | mitten `6450` | 4 | 65 / 46 / 36 |
+| 8 | nothing | | 4 | 70 / 49 / 38 |
+| 9 | Chocolate gingerbread | man `102` | 4 | 75 / 52 / 41 |
+| 10 | nothing | | 4 | 75 / 52 / 41 |
+| 11 | Snowy cabin | cabin `106` | 4 | 75 / 52 / 41 |
+| 12 | nothing | | 4 | 75 / 52 / 41 |
+| 13-15 (bonus) | nothing | | 4 | 80 / 56 / 44 |
 
 - **Stars** (`StarsNow`, `MoneyStars`, `EndDay`; since 23 December 2026 night, the owner: "use money to measure stars
-  for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 80 % of it
-  (rounded), 1 = more than half. The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
+  for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 70 % of it,
+  1 = 55 % (`StarRule.MoneyLine`, as in chapters 1 and 2; 80 % and more than half until 24 December 2026). A day under
+  three stars names the tips needed on its end card (`LevelManager.NoStarHint`). The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
   $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The star count follows the money
   all day but the hen draws no stars (`MoneyFlipClock.ShowStars` false); they show on the day end card (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
   serve at the counter, now only sets the length of the line outside the window (`FillLine`).
-- **Where the numbers come from:** the day model of the economy check (`Docs/economy-2026-12-23.md`, last section;
-  one table, two ovens): an average player earns $ 55 to 63 a day ($ 50 on day 7), a slow one about $ 40, a very slow one
-  about $ 30, a careful one about $ 80; a second table adds about $ 10 (the Dining table helps the stars now). $ 30 on day 1 (the
-  gentlest), 35 on days 2-3 and on day 7 (the striped mitten, the hardest cookie), 40 on the other main days, 55 on
-  the bonus days (what an average player earns). Change a rule: run the model, then `DayMoney` and the Mechanisms page.
+- **Where the numbers come from:** the day model (`Docs/tools/c3_star_lines.py` with `c3sim.py`) and a robot's days
+  (`Docs/economy-2026-12-23.md`, section 10). Raised on 24 December 2026: with the old lines ($ 30 to 50) an average
+  player had three stars every day. Now they have about 30 of 45 stars with one table and 41 with every card; a slow
+  player is held up on the later days until they buy some; a careful one has 43 to 45. Day 7 asks less (the striped
+  mitten, the hardest cookie). Change a rule: run the model, then `DayMoney` and the Mechanisms page.
+- **Cards and demos once:** a day's "New cookie!" cards and their demos are shown the first time only, also when the day
+  is tried again (`NewSeenId`, a lesson mark in the save; 24 December 2026). Day 1 keeps them until its tutorial is done.
 - Creams go on in any order, each once (`CanAdd`); a cookie is a design when its steps fit it (`Fits`: the `after`
   pairs name creams that lie over others, the jar is last). The green tree is green cream, a yellow cream zig-zag,
   then the jar. The striped mitten takes yellow, blue, pink and white in any order, each as stripes; a part-made cookie

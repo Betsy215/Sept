@@ -1420,7 +1420,7 @@ public class MapScreen : MonoBehaviour
 
     private void GoHome()
     {
-        if (leaving) return;
+        if (leaving || truckDriving) return;   // not under the truck's drive or a new chapter's first ad
         leaving = true;
         CameFromDay = false;
         SceneTransitionManager.Instance.TransitionToScene("MainMenu");

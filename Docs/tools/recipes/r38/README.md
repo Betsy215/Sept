@@ -16,6 +16,7 @@ top of the scripts. They drive the window-less editor of the worktree (`Docs/too
 | `tut12.py 1` / `tut12.py 2 natural` | plays chapter 1's or 2's tutorial to its end card and prints every note (`tutgo.cs`, `tutstep.cs`, `tut2due.cs`); chapter 2 from a fresh `boot.sh`, then `goday.cs DAY=12` |
 | `demolines.py NAME DAY FOODS` | plays one new-recipe demo and prints each banner line with its time and font size, a still at every line (`noteword.cs`) |
 | `fullcheck.sh`, `check2.sh` | the whole round of 24 December: tutorials, demos, clock. Chapter 3's day 1 needs its own fresh game (a later day opened first marks it done) |
+| `c3stars.py DAYINDEX TIPS...` | plays a chapter 3 day to its end once per amount of tips and prints the end card's words (first amount under one star). Do not edit any script meanwhile: the editor recompiles in the middle of the day |
 | `setclock.cs`, `settips.cs`, `endst.cs` | chapter 3: the day's clock, its tips, the day-end card's words |
 | `shopbook.cs`, `openbook.cs`, `closeopen.cs`, `jstate.cs` | the shop's journal: open a page, its state |
 | `oldsave.cs` | a save from before customers came by day |
