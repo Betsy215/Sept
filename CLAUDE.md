@@ -6,6 +6,7 @@ Unity 6.3 LTS (6000.3.30f1) 2D portrait cafe game, live on the App Store (2026.1
 
 ## Working rules
 
+- **Answers go in the report, never in chat** (owner, 24 December 2026). Each question they type gets a card in the report's Q&A in the same turn; results go in Current; builds that are ready and asks for a yes go in Next. The chat reply is one line with the link. Details: `Docs/MANUAL.md`, the owner's rules, rule 3.
 - **This game is live on the App Store and works.** Change code only to fix a real, confirmed bug. No refactors, no re-tuning, no clean-ups for their own sake; write those up in `Docs/TODO.md` instead. Keep every fix surgical and compile it (command below).
 - Things the owner has explicitly said to leave alone are listed under "Leave alone" in `Docs/TODO.md`.
 - Keep public method names stable. Only three are wired in scene YAML as Inspector `onClick` calls: `ShopManager.LoadNextGameLevel`, `ConfirmPurchase`, `CancelPurchase` (plus the Settings prefab's `Animator.SetTrigger("Show")`). Everything else (`LoadNextLevel`, `RestartLevel`, `GoToMainMenu`, `TogglePause`, `PurchaseItem`, `ToggleAudio`, `ToggleMusic`) is wired from code, but renaming still means updating those call sites.

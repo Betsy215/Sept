@@ -9,7 +9,7 @@
 The owner reads the report, not the terminal. It is the HTML artifact
 https://claude.ai/artifact/VeYt7HSLpyotQEW5sTMvPP (slug `e7fe0ca8-59d9-4f3f-b8c6-7ed7a3495e06`), built from the files in
 this folder. Style: the owner's bakery pages (Nunito, cream page, pastel cards, numbered circle headings, sticky section
-bar). Chat replies stay short (a few lines); the substance goes in the page. The old Claude Doc
+bar). Chat replies are one line with the link; every answer goes in the page (owner, 24 December 2026: "your answer needs to be in report not on chat"). The old Claude Doc
 726347e1-dd8c-42fd-917b-be80474ff9ae is history only (everything before 9 November 2026).
 
 ## Pages and sections (fixed; never add, rename, remove or reorder unless the owner asks)

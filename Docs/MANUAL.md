@@ -119,7 +119,10 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
    submission of 2026.12.23 was the owner's yes of 23 December 2026 night; the next one needs its own. **On a release
    only What's New changes** unless the owner names other texts (owner, 23 December 2026: "don't change other texts,
    just change what's new"). Store words say "warm cozy cabin", not "snowy cabin" (owner, same night).
-3. **The owner reads the report, not the terminal.** Since 9 November 2026 the report is the HTML page
+3. **The owner reads the report, not the terminal. Answers go in the report, never in chat** (owner, 24 December 2026:
+   "your answer needs to be in report not on chat, i use report to communicate with you"). Every question they type gets
+   a card in **Q&A** in the same turn, results go in Current, a build that is ready and any ask for a yes go in Next.
+   The chat reply is ONE line, "it is on the report", with the link: no summary, no list, no answer repeated. Since 9 November 2026 the report is the HTML page
    "Food Truck Cafe", https://claude.ai/artifact/VeYt7HSLpyotQEW5sTMvPP (slug `e7fe0ca8-59d9-4f3f-b8c6-7ed7a3495e06`),
    in the style of the owner's bakery pages (they asked for it: "the style is cuter"; the Claude Doc stopped
    scrolling on their MacBook). Source, structure and update recipe: `Docs/tools/report_page/README.md`.
@@ -149,7 +152,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
    Fewer words always; one picture beats a paragraph; real captures only; no instruction text in the page.
    The old Claude Doc "FoodTruckCafe Code Review", https://claude.ai/code/artifact/726347e1-dd8c-42fd-917b-be80474ff9ae,
    holds everything up to 9 November (Report and Visuals tabs) and is history only.
-   Chat replies are one or two lines plus the link; substance goes in the page.
+   Chat replies are one line plus the link; everything else goes in the page (rule 3).
 4. **Decide, don't ask**, except for real owner choices (store wording, art direction, anything outward-facing).
 5. **Never type passwords**; the owner signs in to App Store Connect, Unity and Apple themselves.
 6. Commit each working change with a message saying what was broken or added, push (main work to `origin main`;
