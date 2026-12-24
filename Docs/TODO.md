@@ -23,19 +23,17 @@ hold the owner's current asks; this file holds what is left over in the code and
   approval; `Docs/analysis-log.md`); its numbers come with the daily analysis (about noon, cron `7 12 * * *`,
   re-created each session). It keeps running through the release of 2026.12.23 (live 24 December 14:45 UTC): from then on A
   shows the new pictures and video, B (sky icon) still shows the old pictures, so its numbers mix two pages. Ending or changing it: the owner's yes.
-- [ ] **Header E3 on the live 2026.12.23: not checked.** App Store Connect was signed out in Chrome on the
-  submission night and on the live morning (only the owner signs in). Once signed in: the live version page,
-  "1 of 1 Header Asset"; if empty pick `header_E3_upload.png` again (standing yes for the same header).
+- [x] **Header E3 on the live 2026.12.23:** checked 24 December 2026, "1 of 1 Header Asset".
 - [ ] **Store texts no longer true** (not changed on 23 December: "don't change other texts, just change what's new").
   Owner: "tomorrow we will probably do another release, then we can update new event section and update other texts
   if needed". For that release, with their words and yes: the description says "unlock new recipes" / "buy new
   recipes" (recipes come by day now), "Match the right oven to each unique bakery item" (any oven bakes any recipe),
   "patience daisies" (check the wording against the game), and nothing about chapter 3 or the game map; the
-  promotional text still says "Now open at the beach". The list is also on the report (Release, card `relwhatsnew`). Store words for the place: "warm cozy cabin", not "snowy cabin".
+  promotional text still says "Now open at the beach". The list is also on the report (Marketing, card `relwhatsnew`). Store words for the place: "warm cozy cabin", not "snowy cabin".
 - [ ] **For the owner's morning of 24 December** (check whether each was done; the report's Next says what was):
   a TestFlight test build WITH the testers' extras (2026.12.24 (0), `Chapter.StoreBuild` false); the Game scene
   pictures of the report (`gs_1223`) shot again after round 11; a visual check at iPad size.
-- [ ] **Waiting on the owner (report, decisions card in Next, id `decide1223`):** sign in to App Store Connect; the
+- [ ] **Waiting on the owner (report, decisions card in Next, id `decide1223`):** the
   star numbers of chapter 3 (card `c3econ1223`, box `cur.stars1223.words`); the balance options (card `bal1224`, box
   `cur.bal1224.words`; `Docs/economy-2026-12-23.md` section 9: bonus days $ 55 to 50, day 4 $ 40 to 35, the Extra mug,
   Third oven and Big baking sheet do little in chapter 3, money and stars pile up; nothing changed); the two missing

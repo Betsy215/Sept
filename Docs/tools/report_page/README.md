@@ -1,6 +1,6 @@
 > **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). **28 November:** Chapter 3 pictures are capped at 300 px tall (`#ch3-sec`, owner: "too large, it's hard to view"); every picture on the page opens full screen on a tap (`#lightbox`). Chapter 3 is its own section after Current (owner: "move the chapter 3 section below current section"). Sections: Next, Q&A, Current, Chapter 3, MVP, Backlog, Analysis, Marketing (numbered 1 to 8; was 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. **28 November:** Q&A has a `qa.clear` box ("Clear: I have read this section"): ticked, the page hides `#qa-body` at once; the next session deletes the cards inside `#qa-body` and sets `qa.clear` back to false (db_write) before adding new Q&A content. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
 
-> **24 December 2026, TO DO FIRST:** the sections Release, Game scene, Backgrounds, Sound effects and Objects were added for the chapter 3 release rounds and were TEMPORARY (owner: "that was only temporary, it should go back to the previous structure"). Restore the structure documented below; see `Docs/MANUAL.md` section 1, point 4.
+> **24 December 2026 (owner): seven sections: Next, Q&A, Current, MVP, Backlog, Analysis, Marketing.** The temporary release sections (Release, Game scene, Backgrounds, Sound effects, Objects) are gone, and so is Chapter 3 ("remove chapter 3 section"). "Move the visual things to visual tabs": finished pictures, store pictures and video live on `visuals.html` (chapter 3 = its section 10, with the owner's two reference pictures); "keep the things I haven't reviewed on Current": each unreviewed thing keeps its box in Current, linking to Visuals when the pictures are there. This line wins over the 27-28 November note above.
 
 # The report: how to write it and how to use it
 
@@ -12,7 +12,7 @@ bar). Chat replies stay short (a few lines); the substance goes in the page. The
 
 ## Pages and sections (fixed; never add, rename, remove or reorder unless the owner asks)
 
-`index.html`, the report, eight sections (Chapter 3 its own since 28 November 2026) (Q&A back since 27 November 2026; an answer to
+`index.html`, the report, seven sections since 24 December 2026: the six below plus **Q&A** between Next and Current (an answer to
 the owner's question goes in Q&A):
 
 1. **Next**: two cards, **You** (what the owner should look at or decide, my questions with tick boxes) and **Me** (what

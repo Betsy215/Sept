@@ -115,8 +115,7 @@ new version page (Header > Browse Assets > `header_E3_upload.png` > Next); and o
 the live version page and check "1 of 1 Header Asset", else pick it again and Publish. This standing request is the
 owner's yes for re-selecting the SAME approved header; a different header still needs their yes.
 It did carry over once, on 2026.12.17, whose version record was the renamed 2026.12.16 (checked on the live day).
-**2026.12.23: NOT checked** (App Store Connect was signed out in Chrome on 23 December 2026 night; only the owner signs
-in): check the version page as soon as they have signed in, and the live page on the live day.
+It carried over again on 2026.12.23 (checked on the live version, 24 December 2026).
 
 Things with no API, done by the owner in the web UI: App Privacy (the label: Usage Data / Product Interaction, not
 linked, not tracking, for Unity Analytics), pricing and availability (China mainland is off sale since
@@ -242,8 +241,7 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 - Checks before it: compile with `StoreBuild` true; chapter 3 day 4 by money in the editor (stars lit live, day end
   right); the receipt's flight in chapters 1 and 2 on film; a code review of the diff (no real bug); every run without
   an exception. Not run: the live-save migration on a real 2026.12.17 save on a device.
-- **Open:** header E3 NOT checked on the live version (App Store Connect signed out in Chrome on the submission
-  night and the live morning; the owner signs in, then look for "1 of 1 Header Asset"); the description and the promotional text have lines that are no longer true
+- **Header E3:** checked on the live version 24 December 2026. **Open:** the description and the promotional text have lines that are no longer true
   (`Docs/TODO.md`, "Store texts"); small known bugs in the build (`Docs/TODO.md`, "In build 2026.12.23 (11)").
 - After it: the 2026.12.23 train is closed; test builds take 2026.12.24 (0) on, with `StoreBuild` false
   (2026.12.24 (0) = the live game with the testers' extras, built 24 December morning for the owner's app test).
