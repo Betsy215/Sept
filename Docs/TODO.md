@@ -1,6 +1,6 @@
 # TODO
 
-Open items as of 24 December 2026, morning (branch `worktree-recipe-flow`; the chapter 3 release, 2026.12.23 (11), is LIVE since 24 December 06:45 PST; the live game is this branch, main is behind it). The report's Next and Chapter 3
+Open items as of 24 December 2026, morning (branch `worktree-recipe-flow`; the chapter 3 release, 2026.12.23 (11), is LIVE since 24 December 06:45 PST; the live game is this branch; main on GitHub holds the store build). The report's Next and Chapter 3
 hold the owner's current asks; this file holds what is left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
@@ -9,9 +9,9 @@ hold the owner's current asks; this file holds what is left over in the code and
   branch `worktree-recipe-flow`, submitted 23 December 2026 23:48 PST with the owner's yes; review and release took
   about seven hours (record: `Docs/ios-testing-and-release.md` section 6). 2026.12.17 (0) was live 21 to 24
   December. The follow-ups are the open items below.
-- [ ] **Main brought up to the live game** (the owner's "yes" on the report, 24 December 2026): not done yet. The live
-  game was built from the branch; main still holds 2026.12.17. The main checkout is open in the owner's Unity editor.
-  Until it is done: fixes go on the branch, no store build from main.
+- [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`, a
+  fast-forward, on the owner's yes). `FoodTruckCafe/` itself is open in the owner's Unity editor and still at
+  `e8568af8`: `git pull --ff-only` there when the editor is closed.
 - [ ] **Device check of a migrated save.** The live-save migration (`MigrateLiveToTwelveDays`) was never run on a
   REAL 2026.12.17 save on a device; players updating from 2026.12.17 go through it now. Watch the analysis for it
   (days played by app version, players stuck at a day) and ask the owner for a device with an old save if one exists.

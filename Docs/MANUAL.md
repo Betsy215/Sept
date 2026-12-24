@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 24 December 2026, morning (sections 1, 6 head, 9, 10: **version 2026.12.23 (11), the chapter 3 release, is LIVE since 24 December 2026 06:45 PST**, built from branch `worktree-recipe-flow`, not from main; 23 December midnight, sections 1, 2, 3, 7, 9, 10: submitted to Apple at 23:48 PST; the store-build switch; the release pictures and video r37; before that the same day: chapter 3 has fifteen days, stars by money, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
+Last updated 24 December 2026, noon (section 1: the next release's build, main on GitHub; morning: sections 1, 6 head, 9, 10: **version 2026.12.23 (11), the chapter 3 release, is LIVE since 24 December 2026 06:45 PST**, built from branch `worktree-recipe-flow`, not from main; 23 December midnight, sections 1, 2, 3, 7, 9, 10: submitted to Apple at 23:48 PST; the store-build switch; the release pictures and video r37; before that the same day: chapter 3 has fifteen days, stars by money, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
 
 **Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
 the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
@@ -19,17 +19,20 @@ the October notes moved to `Docs/history/`.
 
 **THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.23 with store build (11), the
 chapter 3 release (Christmas 2026), is LIVE on the App Store since 24 December 2026 06:45 PST (submitted 23 December
-23:48 PST with the owner's yes in chat that night; review and release took about seven hours). The branch is not
-merged into main: main still holds 2026.12.17, the game that was live 21 to 24 December, and is BEHIND the live
-game. Never merge or push main from here; push the branch. Whether main is brought up to the live game is the
-owner's decision (asked on the report, 24 December). A fix for the live game is made on this branch. Every later
+23:48 PST with the owner's yes in chat that night; review and release took about seven hours). Main on GitHub was
+moved forward to the store build's commit (`c522f7c8`) on 24 December 2026, on the owner's yes; new work stays on this
+branch, which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at the old commit, because the
+owner's Unity editor has it open: `git pull --ff-only` there once they have closed it. A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
+
+**The next release** (the owner's play feedback of 24 December 2026) is built on this branch and goes to TestFlight as
+2026.12.24 (1): the list is in `Docs/TODO.md` ("The release after 2026.12.23"), the cards with pictures and films in the
+report's Current. Still to come: the star lines after the robot run, the owner's notes, then release notes, App Store
+events and promotion; the release itself needs their yes.
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
-   `worktree-recipe-flow`), NOT in `FoodTruckCafe/` on main. The live game is built from this branch; main holds the old
-   game (2026.12.17). No game change was made after the release: the tree differs from store build 11 only by
-   `Chapter.StoreBuild` = false and the test build's version number.
+   `worktree-recipe-flow`), NOT in `FoodTruckCafe/`, whose files are the old game (2026.12.17) until it is pulled.
 2. **Daily analysis.** The noon schedule (`7 12 * * *`) lives only inside a session: run `CronList` and create it again
    (`Docs/analysis.md`).
 3. **Report.** Edit `Docs/tools/report_page/index.html` by hand and update the artifact with only the changed files.
