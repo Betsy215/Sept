@@ -50,7 +50,7 @@ public static class Chapter
     /// extras: 100 stars, $ 1000, the map's SHOP and COOKIES buttons, the "Skip tutorial (test)" button, the served
     /// count line (bug scan, 23 December 2026). The ads' test mode, the interstitial skip and the analytics environment
     /// stay on the receipt check: they keep reviewer and tester runs out of the real numbers.
-    public static readonly bool StoreBuild = false;
+    public static readonly bool StoreBuild = true;   // 2026.12.23 (11): the store build of the chapter 3 release
     /// The testers' on-screen extras outside Chapter.TestBuild (the skip button, the count line).
     public static bool TestExtras => !StoreBuild && (Application.isEditor || AdsInitializer.IsTestFlightBuild());
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
