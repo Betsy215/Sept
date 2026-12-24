@@ -404,6 +404,10 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   `Store/cchapter_2026-12-23_round10/shadows/out/pads.json` (rules and measurements in its `notes.md`; rebuild with
   `make_shadows.py`). The plate and the deco jar carry theirs painted in. A new table item needs its `_sh` picture
   and a `Shade` line.
+- **Window, daylight to night** (owner, 23 December 2026: "outside of the window should be from daylight to night"):
+  `Chapter3/proto/room.png` shows a pale snowy day through the glass (only the glass differs from the earlier dark
+  view; made by `Store/cchapter_2026-12-23_round10/daywindow/build.py`, the earlier picture in its `orig/`);
+  `Chapter3Night` fades `room_night.png` over it at dusk and night as before. The window frame pictures are unchanged.
 - **Shelf string lights** (owner, 23 December 2026): `Chapter3/proto/shelf_lights.png`, a full-room layer over the
   night picture, so they are lit day and night (`Store/cchapter_2026-12-23_round10/lights/lights.py`).
 - **Ads on the branch** (owner, 23 December 2026: "for this release, i want no between level ads but we will have ads
