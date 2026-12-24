@@ -494,6 +494,11 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   46 % (4.2) against 12, 60 % (8.1); reached day 4 3 (2.1) against 3 (2.0); back the next day 2 (1.4) against 3 (2.0);
   Unity ads 22 (16) against 49 (33); income $0.50 ($0.35) against $0.18 ($0.12). Without 21 December (568 saw, 19 opened
   the page): page 168, downloads 18 per 1,000: near the week before.
+- **Asked by the owner, 24 December 21:30 UTC: "are you sure there is no time/day mismatch"** ($0.42 against the 37 days). Read again:
+  none. Unity Ads by hour and country: 23 December all 11 impressions and $0.42 in 15:00-16:00 UTC, Indonesia; 24 December to 20:00 UTC
+  US 17:00-18:00 one ($0.002), 18:00-19:00 four ($0.022), Indonesia 04:00-05:00 one ($0.014). Game: 3222db (ID, 2026.12.17)
+  23 December 15:01-15:52, d3b223 (US, 2026.12.23) 24 December 17:22-20:30; phone time and `collectInsertedTimestamp` equal to the minute.
+  New since the read: Saudi Arabia 394876 (2026.12.23), 20:58-21:00 UTC, day 1. Lesson: two players on two days never in one headline.
 - **2026.12.23, first six hours (24 December 14:45-20:45 UTC):** US d3b223 (above, F31, F32, F33); Vietnam eac379:
   tutorial and day 1, three stars, 4 minutes. Philippines 978ff5 (first launch 19:34 UTC) still got 2026.12.17
   (tutorial, day 1, three stars). Indonesia 3222db opened 2026.12.17 for a moment (04:40 UTC). 39 days ended: all three

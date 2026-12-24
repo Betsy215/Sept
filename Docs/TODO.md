@@ -13,8 +13,8 @@ hold the owner's current asks; this file holds what is left over in the code and
   fast-forward, on the owner's yes). `FoodTruckCafe/` itself is open in the owner's Unity editor and still at
   `e8568af8`: `git pull --ff-only` there when the editor is closed.
 - [ ] **Store texts of the next release** (owner's ticks, 24 December 2026): `Docs/tools/store_texts/whatsnew_next.txt` (What's New B)
-  and `description_next.txt` (three lines changed). Point `DESCRIPTION_FILE` in `asc_release.py` at the new file when the version is
-  created. Two more lines are proposed on the report (`cur.texts1224.two`): recipes and customers come with the days now, not with coins.
+  and `description_next.txt` (three lines changed), **approved** ("The new texts are good", 24 December 13:28). `asc_release.py`'s
+  WHATS_NEW and DESCRIPTION_FILE already hold them; the live page (2026.12.23) keeps `description_2026-12-07.txt`. Two more lines are proposed on the report (`cur.texts1224.two`): recipes and customers come with the days now, not with coins.
 - [ ] **The event is BUILT as a draft** in App Store Connect (24 December 2026, owner: "this page looks good, build it"; id 6851866704,
   `Docs/tools/asc_event.py status`). It has no dates and is not sent. On release day, with the owner's typed yes: dates, then submit.
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (owner's ticks, 24 December 2026; **picture: the day version**, chat; start it on the next release's day, up to 31 days): pictures, a mock-up of where it shows and the nomination draft in

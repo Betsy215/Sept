@@ -87,8 +87,8 @@ img.zoomable{cursor:zoom-in}
 <div class="grid">
 <div class="who p1"><h3>You</h3>
 <p><b>Nothing to test yet.</b> <!--BUILD-->When the test build is on TestFlight, it says so here.<!--/BUILD--></p>
-<p><b>New for you:</b> three answers in Q&amp;A, and in Current the old and new store texts side by side.</p>
-<p>Also in Current: the words of the recipe demos, the nomination.</p>
+<p><b>New for you:</b> six answers in Q&amp;A.</p>
+<p>In Current: two more lines of the store text, the words of the recipe demos, the nomination.</p>
 <p><b>The App Store event is built,</b> as a draft with your day picture. Nobody sees it yet. On release day I need your yes twice: for the version, and for the event.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
@@ -98,6 +98,31 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qamatch">
+<p style="margin-top:0"><b>Is the $0.42 really from the day before the 37-day player? Could the days be mixed up?</b> <small>24 December</small></p>
+<p><b>No mix-up, they are two different people.</b> I checked it again in both places, the ad income and the game&rsquo;s own data:</p>
+<table><tr><th></th><th>Player in Indonesia</th><th>Player in the US</th></tr>
+<tr><td>Played (our time)</td><td>23 December, 7:01 to 7:52 am</td><td>24 December, 9:22 am to 12:30 pm</td></tr>
+<tr><td>Version</td><td>2026.12.17, the old one</td><td>2026.12.23, the new one</td></tr>
+<tr><td>Days finished</td><td>6</td><td>37</td></tr>
+<tr><td>Ads watched to the end</td><td>8</td><td>0</td></tr>
+<tr><td>Ads counted by Unity</td><td>11</td><td>3 or 4</td></tr>
+<tr><td>Income</td><td>$0.42</td><td>about $0.02</td></tr></table>
+<p>All of the $0.42 came between 7 and 8 am on 23 December, from Indonesia. The new version, the only one with 39 days, came out a day later. The phones&rsquo; clocks and Unity&rsquo;s clock agree to the minute. My headline in Analysis put both in one sentence, which was confusing; it is clearer now.</p>
+</div>
+<div class="card" id="qaincome">
+<p style="margin-top:0"><b>Unity&rsquo;s income today: is that player counted in?</b> <small>24 December, 1:35 pm</small></p>
+<p>Yes. Today so far: <b>$0.04 from 6 ads</b> (Unity&rsquo;s numbers go up to noon).</p>
+<ul>
+<li><b>US: 5 ads, $0.024.</b> Three or four are this player&rsquo;s, one is from your own phone. Unity does not split them by person.</li>
+<li><b>Indonesia: 1 ad, $0.014.</b></li>
+</ul>
+<p>So 37 days brought about 2 cents: this player closed the first three Restart ads within seconds, and after that no ad started on that phone.</p>
+</div>
+<div class="card" id="qabetween">
+<p style="margin-top:0"><b>We had no ads between days in the version this player played, right?</b> <small>24 December</small></p>
+<p>Right. 2026.12.23 has ads only on Restart and when a day is played again. The next release brings them back before days 4, 7 and 10 of each chapter, and day 13 in the cabin. Someone who plays 37 days would get about ten more ads.</p>
+</div>
 <div class="card" id="qadays">
 <p style="margin-top:0"><b>Do we have 39 days in the game?</b> <small>24 December</small></p>
 <p>Yes, since the release of today: 12 at the bakery, 12 at the beach, 15 in the cabin.</p>
@@ -122,15 +147,14 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks"><li class="fb"><div class="fbrow"><textarea data-fb="cur.lines1224.words" rows="2" placeholder="Any line to change"></textarea><button type="button" data-fbsend="cur.lines1224.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.lines1224.words"></span></li></ul>
 </div>
 <div class="card" id="texts1224">
-<p style="margin-top:0"><b>Store texts of the next release: old and new.</b> <small>24 December.</small></p>
-<figure class="big" style="margin:0 0 10px"><img src="fb1224/release_texts.jpg" alt="Two phones side by side: the store texts now on the left with the old words in red, the texts of the next release on the right with the new words in green" style="width:100%"><figcaption>Red goes, green is new. The other parts of the description stay as they are.</figcaption></figure>
-<p><b>Two more lines no longer fit the game:</b> recipes and customers now come with the days, not with money.</p>
+<p style="margin-top:0"><b>Store texts: your new ones go in with the release. Two more lines?</b> <small>24 December.</small></p>
+<p>These two no longer fit the game: recipes and customers now come with the days, not with money.</p>
 <table><tr><th>Now</th><th>Better</th></tr>
 <tr><td>Earn coins to upgrade your equipment, unlock new recipes, and meet new customers!</td><td>Earn coins to upgrade your equipment, and find new recipes and new customers as the days go by!</td></tr>
 <tr><td>&hellip;decorate your kitchen, and invite new regulars to your truck.</td><td>&hellip;and decorate your kitchen.</td></tr></table>
 <ul class="checks">
-<li><label><input type="checkbox" data-id="cur.texts1224.good"> <span><strong>The new texts are good</strong></span></label></li>
-<li><label><input type="checkbox" data-id="cur.texts1224.two"> <span><strong>Change the two lines too</strong></span></label></li>
+<li><label><input type="checkbox" data-id="cur.texts1224.two"> <span><strong>Change these two too</strong></span></label></li>
+<li><label><input type="checkbox" data-id="cur.texts1224.keep"> <span><strong>Leave them</strong></span></label></li>
 <li class="fb"><div class="fbrow"><textarea data-fb="cur.texts1224.words" rows="2" placeholder="Other words"></textarea><button type="button" data-fbsend="cur.texts1224.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.texts1224.words"></span></li>
 </ul>
 </div>
@@ -191,7 +215,7 @@ img.zoomable{cursor:zoom-in}
 <h2 id="analysis"><span class="n">6</span>Analysis</h2>
 <p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every day about noon while the store test runs.</p>
 <div class="card" id="an1224">
-<p style="margin-top:0"><b>Yesterday, 23 December: a usual day in the store and the best ad day so far, $0.42. Today, the new version&rsquo;s first hours: 3 new players, and one of them played 37 of its 39 days in three hours, all with three stars.</b> <small>24 December, 12:45 pm, daily analysis. UTC days. In brackets: per 1,000 who saw the game. No crashes.</small></p>
+<p style="margin-top:0"><b>Yesterday, 23 December: a usual day in the store and the best ad day so far, $0.42, all from one player in Indonesia on the old version.</b><br><b>Today, 24 December, the new version&rsquo;s first hours: 3 new players. One of them, in the US, played 37 of its 39 days in three hours, all with three stars.</b> <small>24 December, 12:45 pm, daily analysis. UTC days. In brackets: per 1,000 who saw the game. No crashes.</small></p>
 <table><tr><th></th><th>23 Dec</th><th>A usual day (17 to 23 Dec)</th></tr>
 <tr><td>Saw the game</td><td>146</td><td>203</td></tr>
 <tr><td>Opened the page</td><td>23 (158)</td><td>23 (114)</td></tr>

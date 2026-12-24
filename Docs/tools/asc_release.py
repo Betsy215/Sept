@@ -22,7 +22,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "Chapter 3 is here: a cozy winter cafe! Decorate Christmas cookies in nine new designs, serve milk and hot cocoa, and watch the snow fall from the window seat. Open new chapters with stars, follow the truck on the new game map, and learn a new recipe as the days go by."   # 2026.12.23: the text the owner ticked "Text is good" on the report (23 December 2026; chat that night: "don't change other texts, just change what's new"); "nine" was "ten" in the ticked text, my miscount (Chapter3Proto.Designs has nine), corrected and told on the report
+WHATS_NEW = "Come in from the snow! The cabin cafe is open: decorate Christmas cookies and pour hot cocoa. New recipes now show you how they are made, new customers join as the days go by, and quick service earns your stars."   # the next release: the owner's ticks of 24 December 2026 (What's New B; "The new texts are good" on the old-and-new picture)
+WHATS_NEW_2026_12_23 = "Chapter 3 is here: a cozy winter cafe! Decorate Christmas cookies in nine new designs, serve milk and hot cocoa, and watch the snow fall from the window seat. Open new chapters with stars, follow the truck on the new game map, and learn a new recipe as the days go by."   # 2026.12.23: the text the owner ticked "Text is good" on the report (23 December 2026; chat that night: "don't change other texts, just change what's new"); "nine" was "ten" in the ticked text, my miscount (Chapter3Proto.Designs has nine), corrected and told on the report
 WHATS_NEW_2026_12_17 = "Winter outfits for customers.\nBug fixing."   # 2026.12.17: built from the owner's own words (30 Nov "New outfits for customers.", 17 Dec "bug fixing"; chat 17 Dec: "wrap up the winter customer sprites, apply ... ship it")
 WHATS_NEW_2026_12_16 = "Bug fixing."   # 2026.12.16: the owner's words of 17 December 2026 (chat: what's new "bug fixing"; capital and full stop mine)
 WHATS_NEW_2026_12_09 = "Update visual and light effect."   # 2026.12.09: the owner's words of 9 December 2026 (report box qa.ship1209.words: ship with this text : "update visual and light effect"; capital and full stop mine)
@@ -37,7 +38,7 @@ PROMO_TEXT = "Now open: a warm cozy cabin! Decorate winter cookies, pour hot coc
 PROMO_TEXT_2026_12_07 = "Now open at the beach: crack coconuts, scoop ice cream and serve a sunny crowd! Bake, brew, hire staff, decorate your kitchen and grow your cozy food truck."   # owner ticked mk.store1205b.promo, 7 December 2026 ("hire staff" added on their word); "" keeps the live one
 PROMO_TEXT_2026_11_24 = "Run a tiny bakery truck: brew coffee, bake bread and cake, gather fresh ingredients, hire staff, upgrade your kitchen, grow your bakery along the way!"   # owner, 24 November 2026
 # Whole-text replacements (owner's ticks mk.store1205b.desc/keys/sub, 7 December 2026). DESCRIPTION_FILE wins over DESCRIPTION_EDITS.
-DESCRIPTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "store_texts", "description_2026-12-07.txt")   # "" keeps the live one
+DESCRIPTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "store_texts", "description_next.txt")   # "" keeps the live one
 KEYWORDS = "restaurant,kitchen,chef,coffee,dessert,cake,pastry,diner,cute,sweet,waffle,ice,cream,time,management"   # "" keeps the live one
 SUBTITLE = "Cozy Cooking & Bakery Tycoon"   # app info (not the version); set with `subtitle` after `create`; "" = no change
 DESCRIPTION_EDITS = {}   # 2026.11.30: none (the edits of 24 November 2026 are in the live text already)
