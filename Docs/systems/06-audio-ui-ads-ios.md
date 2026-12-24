@@ -68,7 +68,9 @@ refused; when the manager is inactive the scene loads without a fade. `IsTransit
   into Info.plist on every export. `Assets/Editor/CommandLineBuild.cs` is the batchmode export entry.
 - `Assets/Plugins/iOS/TestFlightCheck.mm` backs `AdsInitializer.IsTestFlightBuild()` (test ads, the
   `development` analytics environment, no between-days ad; on the branch also `Chapter.TestBuild`: 100 test stars,
-  `SessionManager.TestStars`; the main-menu test buttons are off there).
+  `SessionManager.TestStars`; the main-menu test buttons are off there). `Chapter.StoreBuild` (a constant, true only in
+  a store build's commit) turns `TestBuild` and `TestExtras` off, because Apple's reviewer passes the same receipt
+  check; the ad test mode and the analytics environment do not look at it.
 - Notifications: `ProjectSettings/NotificationsSettings.asset` has
   `UnityNotificationRequestAuthorizationOnAppLaunch` = `False` (since 26 November 2026; this is the file the package
   reads, not the copy under `Assets/Editor/com.unity.mobile.notifications/`). The game sends no notifications.

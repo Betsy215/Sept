@@ -1,0 +1,1 @@
+var j = UnityEngine.PlayerPrefs.GetString("FoodTruckSession", ""); var s = UnityEngine.JsonUtility.FromJson<SessionData>(j); return "saved game now: flowVersion " + s.flowVersion + " level " + s.currentLevel + " done " + s.levelsCompleted + " money " + s.totalScore + " foods " + string.Join(",", s.purchasedFoodItems);

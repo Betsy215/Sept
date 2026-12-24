@@ -1,15 +1,52 @@
 # TODO
 
-Open items as of 23 December 2026 (branch `worktree-recipe-flow`, the chapter 3 release). The report's Next and Chapter 3
+Open items as of 23 December 2026, midnight (branch `worktree-recipe-flow`; the chapter 3 release, 2026.12.23 (11), is with Apple since 23:48 PST). The report's Next and Chapter 3
 hold the owner's current asks; this file holds what is left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **Chapter 3 release (Christmas).** Built on branch `worktree-recipe-flow`, newest TestFlight build 2026.12.23 (7) with rounds 8 to 10. Live is 2026.12.17 (0). No store submission and no release without the owner's yes; the store
-  release takes a new day's version (version rule). Header E3 on the new version, checked the live day.
+- [ ] **Chapter 3 release (Christmas): SUBMITTED, waiting for review.** Version 2026.12.23 (build 11) from branch
+  `worktree-recipe-flow`, submitted 23 December 2026 23:48 PST with the owner's yes, live by itself once approved
+  (record: `Docs/ios-testing-and-release.md` section 6). Live is 2026.12.17 (0). To do when it changes:
+  `asc_release.py 2026.12.23 status`; on the live day write the date into MANUAL section 1, the release record and
+  `Docs/analysis-log.md` section 2, and tell the owner on the report. A rejection: read Apple's note, tell the owner,
+  change nothing on the store without their yes.
 - [ ] **Store test (product page, A / B / C)**: running since 22 December 2026 10:43 am Pacific (it started itself on
-  approval; `Docs/analysis-log.md`); its numbers come with the daily analysis. No release of the new version until the
-  owner says.
+  approval; `Docs/analysis-log.md`); its numbers come with the daily analysis (about noon, cron `7 12 * * *`,
+  re-created each session). It keeps running through the release of 2026.12.23; B (sky icon) still shows the old
+  pictures. Ending or changing it: the owner's yes.
+- [ ] **Header E3 on 2026.12.23: not checked.** App Store Connect was signed out in Chrome (only the owner signs in).
+  Once signed in: version page, "1 of 1 Header Asset"; again on the live day; if empty pick `header_E3_upload.png`
+  again (standing yes for the same header).
+- [ ] **Store texts no longer true** (not changed on 23 December: "don't change other texts, just change what's new").
+  Owner: "tomorrow we will probably do another release, then we can update new event section and update other texts
+  if needed". For that release, with their words and yes: the description says "unlock new recipes" / "buy new
+  recipes" (recipes come by day now), "Match the right oven to each unique bakery item" (any oven bakes any recipe),
+  "patience daisies" (check the wording against the game), and nothing about chapter 3 or the game map; the
+  promotional text still says "Now open at the beach". The list is also on the report (Release, card `relwhatsnew`). Store words for the place: "warm cozy cabin", not "snowy cabin".
+- [ ] **For the owner's morning of 24 December** (check whether each was done; the report's Next says what was):
+  a TestFlight test build WITH the testers' extras (2026.12.24 (0), `Chapter.StoreBuild` false); the Game scene
+  pictures of the report (`gs_1223`) shot again after round 11; a visual check at iPad size.
+- [ ] **Waiting on the owner (report, decisions card in Next, id `decide1223`):** sign in to App Store Connect; the
+  star numbers of chapter 3 (card `c3econ1223`, box `cur.stars1223.words`); the balance options (card `bal1224`, box
+  `cur.bal1224.words`; `Docs/economy-2026-12-23.md` section 9: bonus days $ 55 to 50, day 4 $ 40 to 35, the Extra mug,
+  Third oven and Big baking sheet do little in chapter 3, money and stars pile up; nothing changed); the two missing
+  sounds; the tutorial's words (`qa.tut1223.words`); anything else (`next.other1223.words`). Release cards' boxes:
+  `rel.shots.words`, `rel.video.words`, `rel.whatsnew.words`.
+- [ ] **In build 2026.12.23 (11), small, found by the bug hunt of 23 December night, not fixed** (none blocks play):
+  - No "chapter complete" after chapter 3's day 15: `LevelManager.cs:843`, `isLastLevel = !chapter3 && ...`.
+  - `InterstitialAdService.DayPlayedThisLaunch` is set only in `GamePhaseManager.cs:418` (the table's Ready), which
+    chapter 3 days skip: a launch that plays only chapter 3 days never counts as "a day played" for the ad rule.
+  - A tip in the last 0.2 s of a chapter 3 day can leave a stray receipt on the day-end card
+    (`ScoreManager.DelayedCombinedPopup` against `LevelManager.Chapter3DayDone`).
+  - A comment at `KitchenArrange.cs:455` does not match the code (cosmetic).
+  - Not verified by a run: the live-save migration (`MigrateLiveToTwelveDays`) on a REAL 2026.12.17 save on a device
+    (the test checklist's "Old save" line); the start order `GamePhaseManager.Start` before `LevelManager.Start`
+    (item (a) at the end of this file).
+- [ ] **Report pictures that predate the build** (report audit, 23 December night): `gs_1223/g01`-`g78` (before
+  round 11; being shot again), `rel_1223/obj_seats.jpg`, `round10_1223/shadows.jpg`, `days1221/screens.jpg`; on the
+  Visuals page (`visuals.html`): the store set r35, `preview.gif`, the old maps, the old day-end card, the old shop
+  cards, `new_panels`, and no journal pages. Re-shoot when the owner asks for the Visuals page or after the next round.
 - [x] **Chapter 3, round 9 (23 December 2026):** all in: the cocoa trays (`Chapter3/proto/cocoa_tray` 276 x 92,
   `cocoa_tray2` 320 x 82; picture only, the bag and the mugs take the taps), the blue-dot cloth under the milk
   (`milk_cloth`, 246 x 122; a plain towel version is in `Store/cchapter_2026-12-23_round9/art3`), the cleaning cloth
@@ -50,13 +87,12 @@ hold the owner's current asks; this file holds what is left over in the code and
   10, `systems/02`, `systems/05`, `systems/08` and the report's Mechanisms page.
 - [ ] **Code scans** (`Docs/review-2026-12-07-code.md`, `Docs/review-2026-12-10-code.md`): C3-C6 and R15 still open
   (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (an ad that never reports its end
-  froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, in no build
-  yet.
+  froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
 - [ ] **Unity IAP 4 is unsupported since 8 June 2026** (Package Manager log, 4.15.1). It works today; a later Unity or
   Xcode step may force IAP 5 (a different API: `RemoveAds`, `RemoveAdsStore`). Plan the move before it is forced.
 - [ ] **Hot phones:** Unity 6's `adjustIOSFPSUsingThermalState` (on) drops to 30 / 15 fps when the phone is hot.
   Smoothness only; check once on a warm device.
-- [x] **Ice cream station overlap** (P1): FIXED ON MAIN 10 December 2026, in no build yet (see Known issues).
+- [x] **Ice cream station overlap** (P1): fixed on main 10 December 2026, live since 2026.12.17 (see Known issues).
 - [ ] **Funnel again** after 2026.12.07 / 2026.12.09 have been live 1-2 weeks (report Analysis, real numbers and per
   1,000 impressions, Apple's UTC days).
 - [ ] **Privacy label**: App Privacy should list Usage Data / Product Interaction (not linked, not tracking) for Unity
@@ -68,7 +104,7 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] Shop item: a clock on the table's back band that shows the day's time left (owner, 17 October 2026).
 - [ ] Roll cake (owner's spec of 15 November 2026: the oven bakes a roll, a tap cuts a slice, serve cut slices; memory
   note `roll-cake-feature`); art waits on the owner.
-- [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 25
+- [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 12
   stars, is the cabin's second table since 23 December 2026.)
 - [ ] Marketing: keywords, an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
   iPhone Duo screenshots before April 2027 (memory note `app-store-page-aso`).
@@ -151,7 +187,7 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
   Chapter 3: fifteen places on its page, bonus days 13-15 appear at day 12.
 - [ ] Game map: chapters 2 and 3 locked at 15 stars each, either order (each free once the chapter before is
   finished); unlock card, unlock show; TestFlight shows 100 extra stars.
-- [ ] Chapter 3: day 1 the tutorial, green tree and striped mitten (cards), milk only; from day 2 the kitchen arranged
+- [ ] Chapter 3: day 1 the tutorial (with the holding plate and trash can lesson), green tree and pink snowflake mitten (cards), milk only; from day 2 the kitchen arranged
   first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
   bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they
   leave, wipe and its tip; stars by the day's money (day 1: $ 30 / 24 / 16; the hen's stars light up during the day); the kitchen bakes onto the trays; evening and
@@ -195,16 +231,11 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 
 ## 23 December 2026 night (branch worktree-recipe-flow)
 
-- **Store build must switch the test extras off in code.** `Chapter.TestBuild` is true for Apple's reviewer too (sandbox
-  receipt): 100 stars, $ 1000, the SHOP and COOKIES buttons. Before the store submission add a compile-time switch (or
-  a build define) so the store build has none; told to the owner on the report (Release, "Before release").
-  The full list (bug scan, 23 December night): behind `Chapter.TestBuild`: `SessionManager.TestStars`, `GiveTestMoney`,
-  the map's SHOP and COOKIES buttons, `Chapter3Proto.TestAllCookies`; straight on `AdsInitializer.IsTestFlightBuild()`:
-  `TestTutorialSkip.Allowed` (red "Skip tutorial (test)" button), `LevelManager.ShowServedCountForTesters`, no
-  interstitials, Unity test ads, the development analytics environment. Proposed: one `Chapter.StoreBuild` constant;
-  `TestBuild` false when it is set, a `Chapter.TestExtras` for the skip button and the count line; leave the ad test
-  mode, the interstitial skip and the analytics environment on the receipt check (they keep reviewer and tester runs
-  out of the real numbers).
+- **Store build switch: DONE** (`Chapter.StoreBuild`, `Chapter.TestExtras`; first used for 2026.12.23 (11)). Off in a
+  store build: `SessionManager.TestStars`, `GiveTestMoney`, the map's SHOP and COOKIES buttons,
+  `Chapter3Proto.TestAllCookies`, `TestTutorialSkip.Allowed`, `LevelManager.ShowServedCountForTesters`. Left on the
+  receipt check on purpose: Unity test ads, no interstitials, the development analytics environment. The steps:
+  `Docs/ios-testing-and-release.md` section 2, step 0. Remember to set it back to false after every store build.
 - **Bug scan of rounds 6 to 10 (23 December night), fixed in round 11:** the cleaned-table tip showed no receipt and
   left an empty "ScorePopup" object (`SimpleScorePopup`, the `NextExact` branch returned before the receipt was built);
   the NEW labels were never cleared on chapter 3 days (`ClearNewToArrange` now in `Chapter3Proto.ArrangeDone`).

@@ -113,9 +113,13 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
   No `OnMouse*`; no 2D colliders on tappable things.
 - Pause sets `Time.timeScale = 0` and `KitchenClock.Pause()`. Anything that must move while paused uses unscaled time;
   anything in the kitchen uses `KitchenClock`.
-- Test builds (TestFlight, development): `Chapter.TestBuild` → 100 test stars (`SessionManager.TestStars`); the
-  main-menu chapter test buttons are off; the editor plays like the store (no test stars) unless a recipe sets
-  `MapScreen.OpenAllInEditor`.
+- Test builds (TestFlight, development): `Chapter.TestBuild` → 100 test stars (`SessionManager.TestStars`), $ 1000
+  once, the map's SHOP and COOKIES buttons; `Chapter.TestExtras` (TestFlight or the editor) → the tutorial's skip
+  button and the served-count line. Both are false when the constant `Chapter.StoreBuild` is true: it is true only in
+  the commit a store build is made from (Apple's reviewer has a sandbox receipt like TestFlight; first used for
+  2026.12.23 (11), `Docs/ios-testing-and-release.md` section 2). Test ads, no interstitials and the development
+  analytics environment stay on the receipt check alone. The main-menu chapter test buttons are off; the editor plays
+  like the store (no test stars) unless a recipe sets `MapScreen.OpenAllInEditor`.
 - Only three methods are called from scene files (Shop.unity buttons): `ShopManager.LoadNextGameLevel`,
   `ConfirmPurchase`, `CancelPurchase`. `ShopManager.Wire` adds no runtime listener to a button that has one.
 - Most newer UI (map, cards, tabs, book, tutorials, gift cards) is built at runtime; look for the builder class.

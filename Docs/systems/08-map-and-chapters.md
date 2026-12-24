@@ -37,7 +37,7 @@ game's rules (up to 2026.12.17) are in the last section.
 | `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed`, a chapter 2 day done, or all 12 chapter 1 days done. 3: `chapter3Claimed`, a chapter 3 day done, or all 12 chapter 2 days done (owner, 22 December 2026: free once chapter 2 is finished). False past `Chapter.Count` |
 | `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
 | `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable`: `starsSpent` += price, the claimed flag saved |
-| `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor), added to `StarsAvailable` |
+| `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor, never with `Chapter.StoreBuild` true), added to `StarsAvailable`. A game that spent test stars and is opened by a store build gets the missing stars added to `starsGranted` once on load (`SessionManager`, after `GiveTestMoney`), so its count is never below zero |
 | `OpenChapter2ForTest`, `OpenChapter3ForTest` | Free open, only from the map's `TestOpen` (the editor flag `MapScreen.OpenAllInEditor`) |
 | `ChaptersOpen`, `ChaptersStarted`, `ChaptersOpenMax` | Older helpers, still read in a few places |
 | `Chapter2OpensAfterDays` = 10 | Kept name: chapter 1's last main day, its star day (`Day9StarDue`: 9 days done, the gift star not given) |
@@ -90,7 +90,7 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
 - **Play** (`PlayDay`): `SetCurrentLevel(day)`, music stops, the between-days ad from day index 1 on or on any replay
   (`FirstAdDay` = 1, pacing in `InterstitialAdService`), then GameSceneOne. On the branch since 23 December 2026 only a
   replay has the ad (`InterstitialAdService.NewDayAdsOn` false; 09-ads-analytics-purchases.md).
-- **Test buttons** (`Chapter.TestBuild` or the editor): SHOP under the chapter title; on chapter 3's page also
+- **Test buttons** (`Chapter.TestBuild` or the editor; none in a store build, `Chapter.StoreBuild`): SHOP under the chapter title; on chapter 3's page also
   COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, kept in PlayerPrefs, read when a day starts: every design,
   all four trays and all seven creams on any day).
 - **Star days:** chapter 1's day 10 (`SpecialDay` = `Chapter2OpensAfterDays` - 1) is drawn as the big star; when it

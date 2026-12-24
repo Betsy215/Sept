@@ -1,7 +1,7 @@
 # Release guide: test builds, TestFlight and the App Store
 
 Our release process, step by step, as used since 18 November 2026. Written for Claude Code driving the open Unity
-editor through the bridge; the owner only signs in, tests and says yes. Refreshed 24 November 2026.
+editor through the bridge; the owner only signs in, tests and says yes. Refreshed 24 November 2026; 23 December 2026: the store build switch, the r37 media script, the release record (section 6).
 
 | Item | Value |
 | --- | --- |
@@ -10,7 +10,7 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Exports, archives, logs | `Desktop/Sept/Builds/iOS-<ver>-<n>`, `Builds/archives/` (`FoodTruckCafe-<ver>-<n>.xcarchive`, `archive-*.log`, `upload-*.log`, `exportOptions-upload.plist`) |
 | API key | `~/.private_keys/AuthKey_<id>.p8` and `asc.json` (key id, issuer). **Never** copy them or their values into the repo (it is public) |
-| Tools | `Docs/tools/test_build.sh`, `Docs/tools/asc_release.py`, `Docs/tools/asc_token.py`, `Docs/tools/asc_media_r33.py` (newest media script), recipes `Docs/tools/recipes/setver.cs`, `getver.cs` |
+| Tools | `Docs/tools/test_build.sh` (through the open editor), `Docs/tools/test_build_batch.sh` (editor closed; the route for branch `worktree-recipe-flow`), `Docs/tools/asc_release.py`, `Docs/tools/asc_token.py`, `Docs/tools/asc_media_r37.py` (newest media script), `Docs/tools/asc_ppo.py` (product page test), recipes `Docs/tools/recipes/setver.cs`, `getver.cs` |
 
 ## The rules
 
@@ -44,15 +44,17 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
    `test_build.sh` still suggests the checkout; ignore it). Since Unity 6 the export also flips
    `enableFrameTimingStats` to 1 in the same file and may touch `ProjectSettings/VersionControlSettings.asset`: set
    the first back to 0 by hand and `git checkout` the second (first seen 9 December 2026).
-5. **Commit and push**: `Version <ver> (<n>), test build: <what is in it>`, then `git push origin main`.
+5. **Commit and push**: `Version <ver> (<n>), test build: <what is in it>`, then `git push origin main` (a build from branch `worktree-recipe-flow`: push that branch, never main).
 6. **Processing**: Apple mails "ready to test" in 5 to 20 minutes, or poll
    `GET /v1/builds?filter[app]=6755611355&sort=-uploadedDate` (token from `python3 Docs/tools/asc_token.py`;
    `asc_release.py <ver> status` lists the newest builds) until `VALID`. The internal TestFlight group gets it
    by itself. Tell the owner plainly when a build they asked for did not reach TestFlight.
 7. **The owner tests on TestFlight.** TestFlight builds show Unity test ads (sandbox receipt check,
    `Assets/Plugins/iOS/TestFlightCheck.mm`, `AdsInitializer.IsTestFlightBuild`), skip the between-days ad, report
-   analytics to the `development` environment, and show the "Chapter 2 test" button on the main menu
-   (`Chapter2TestButton`). The owner's TestFlight device id (memory note `unity-analytics`) is left out of every
+   analytics to the `development` environment. Live game (main): the "Chapter 2 test" button on the main menu
+   (`Chapter2TestButton`). Branch `worktree-recipe-flow`: no test buttons on the menu; 100 stars, $ 1000 once, the
+   map's SHOP and COOKIES buttons, the tutorial's skip button (`Chapter.TestBuild`, `Chapter.TestExtras`; MANUAL
+   section 10), all of them off in a store build (section 2). The owner's TestFlight device id (memory note `unity-analytics`) is left out of every
    player count.
 
 Upload failures seen: "Failed to Use Accounts" or "session has expired" = the Apple ID in Xcode signed out (only the
@@ -70,6 +72,15 @@ the archives of store-released builds only.
 
 ## 2. A store release (owner's yes first)
 
+0. **The store build** (branch `worktree-recipe-flow`, from 2026.12.23 (11) on). Apple's reviewer passes the same
+   sandbox receipt check as TestFlight, so a plain test build would show them the testers' extras. Steps:
+   set `public static readonly bool StoreBuild = true;` in `Assets/Scripts/Map/Chapter.cs` and the build number in
+   `ProjectSettings/ProjectSettings.asset` (line `bundleVersion:` and `iPhone:` under `buildNumber`), compile
+   (CLAUDE.md), commit ("Store build <ver> (<n>): Chapter.StoreBuild on"), stop the window-less editor,
+   `bash Docs/tools/test_build_batch.sh <ver>-<n>` (the export reads the committed tree; archive and upload do not
+   need the project), then set `StoreBuild` back to `false` and reset `preloadedAssets: []` and
+   `enableFrameTimingStats: 0` in the next commit. Check the archive carries `AppIconSky` while the product page test
+   runs. Never upload a test build for the owner with `StoreBuild` true: they would lose the extras.
 1. **Texts**: put the owner's own words into the constants at the top of `Docs/tools/asc_release.py`: `WHATS_NEW`,
    `PROMO_TEXT` ("" keeps the live one), `DESCRIPTION_EDITS` (`{"old words": "new words"}`, only on the owner's word).
    Keep earlier What's New texts as `WHATS_NEW_<date>` lines for history.
@@ -85,9 +96,13 @@ the archives of store-released builds only.
    `asc_release.py <ver> release`. Once live, the date's train is closed: the next test build takes the next date.
 8. Update MANUAL section 1 (Live / In review) and the report.
 
-New screenshots or preview (owner's yes): capture with the editor (MANUAL section 7, `capture_r33.sh` is the newest
-set), compose into `Store/screenshots/final_<rNN>`, then copy the newest `Docs/tools/asc_media_rNN.py`, set `VERSION`,
-`SHOTS`, `VIDEO`, and run `status`, `screenshots`, `ipad`. Sizes: iPhone 6.9-inch `APP_IPHONE_67` 1320 x 2868, iPad
+New screenshots or preview (owner's yes, after they approved the pictures on the report's Release section): take the
+raw pictures in the editor (MANUAL section 7; the 2026.12.23 set was shot in the window-less editor with
+`Docs/tools/recipes/r37`, phone 1320 x 2868 and iPad 2064 x 2752), compose into `Store/screenshots/final_<rNN>`
+(`final_r37.py`: `iphone/N_key.png`, `ipad/N_key.png`), cut the video (`Store/video/cut_r37.py`), then copy the newest
+`Docs/tools/asc_media_rNN.py`, set `SHOTS` and `VIDEO`, and run `<ver> status`, then `screenshots`, `ipad`, `preview`:
+each prints a dry run; add `--go` to act. The preview goes into both iPhone slots (IPHONE_67, IPHONE_DUO). Up to ten
+pictures per device size (eight were sent on 23 December 2026). Sizes: iPhone 6.9-inch `APP_IPHONE_67` 1320 x 2868, iPad
 13-inch `APP_IPAD_PRO_3GEN_129` 2064 x 2752, preview 886 x 1920, 15 to 30 s of in-game footage (14.5 s failed
 processing). iPhone Duo screenshots are required from April 2027 (`asc_fill.py duo`).
 
@@ -99,6 +114,9 @@ Owner, 25 November 2026: keep the header on every release. So, every release: af
 new version page (Header > Browse Assets > `header_E3_upload.png` > Next); and on the day the version goes live, open
 the live version page and check "1 of 1 Header Asset", else pick it again and Publish. This standing request is the
 owner's yes for re-selecting the SAME approved header; a different header still needs their yes.
+It did carry over once, on 2026.12.17, whose version record was the renamed 2026.12.16 (checked on the live day).
+**2026.12.23: NOT checked** (App Store Connect was signed out in Chrome on 23 December 2026 night; only the owner signs
+in): check the version page as soon as they have signed in, and the live page on the live day.
 
 Things with no API, done by the owner in the web UI: App Privacy (the label: Usage Data / Product Interaction, not
 linked, not tracking, for Unity Analytics), pricing and availability (China mainland is off sale since
@@ -121,7 +139,10 @@ pass once.)
 - [ ] `preloadedAssets: []` restored by hand; version commit pushed
 - [ ] Build `VALID`, owner tested it on TestFlight
 - [ ] Owner's yes for the release, their What's New words in `asc_release.py`
-- [ ] `create`, `build <n>`, (`auto`), `submit`; status watched; MANUAL section 1 and the report updated
+- [ ] Store build made with `Chapter.StoreBuild` true in its own commit, and set back to false right after (section 2, step 0)
+- [ ] Only What's New changes unless the owner named other texts; pictures and video only after they approved them
+- [ ] `create`, `build <n>`, pictures and video (`asc_media_rNN.py ... --go`), (`auto`), `submit`; status watched; MANUAL section 1, the release record (section 6), `Docs/analysis-log.md` section 2 and the report's Release section updated
+- [ ] Header checked on the version page and on the live day
 - [ ] First release with the second icon (see 5): after it is live, set up the product page test in App Store Connect
 
 ## 4. Background
@@ -183,5 +204,39 @@ What the API taught (none of it is in Apple's help):
   them does not touch the live page). `media` deletes the copies whose checksum differs and uploads the wanted files.
   The live page has two preview slots (IPHONE_67, IPHONE_DUO); C replaces both.
 - Review is needed even for the icon-only treatment once another treatment has new pictures (`reviewRequired: true`).
-- After approval: `asc_ppo.py start` (owner's yes of 21 December covers it). Results: App Analytics, with the Monday
-  and Thursday analysis. Up to 90 days; a winning icon needs a release that ships it as the default.
+- It started by itself when Apple approved it: **running since 22 December 2026, 10:43 am Pacific** (`asc_ppo.py start`
+  was not needed; the API keeps the state `APPROVED` with a `startDate`). Results: App Analytics, with the daily
+  analysis (`Docs/analysis.md`). Up to 90 days; a winning icon needs a release that ships it as the default.
+- **A new app version does not end the test.** It keeps running when 2026.12.23 goes live; from then on A shows the new
+  pictures and video while B (the sky icon) still shows the ones it copied on 21 December, so the comparison is less
+  clean. Stopping, changing or restarting the test is a store change: the owner's yes.
+
+## 6. Release record (newest first)
+
+Older releases: MANUAL section 1 (rows "Live" and "Before it").
+
+**2026.12.23 (build 11): the chapter 3 release. SUBMITTED 23 December 2026, 23:48 PST; waiting for review.**
+
+- Owner's yes, in chat, 23 December 2026 night: "release and submit it after you are done" and "go ahead and submit
+  release after everything is done. don't change other texts, just change what's new."
+- From branch `worktree-recipe-flow` (not merged into main). Commits: `0a4425f9` (stars by the day's money, Extra mug
+  $ 100, receipt flight in chapters 1 and 2, the store-build switch), `c522f7c8` (the store build: `StoreBuild` true,
+  build number 11), `03e0ba7f` (`StoreBuild` back to false, What's New in `asc_release.py`), `cf5f0b2d` (report).
+- Build: export, archive and upload by `test_build_batch.sh 2026.12.23-11`; upload succeeded 23:15, VALID 23:17; the
+  archive carries `AppIconSky`.
+- App Store Connect: version id `aa6776b5-3313-4737-bd48-4f02a3fc5a12`, build id
+  `0fb03cca-e8bd-4db9-b33f-f7ccb2244dea`, review submission `5e8547e6-d0a3-49cf-ba3f-0eb4f8e6d397`; release type
+  AFTER_APPROVAL (live by itself).
+- Texts: copied from 2026.12.17; only What's New is new (`WHATS_NEW` in `asc_release.py`; the owner approved it with
+  "ten new designs", sent as "nine": the code has nine, `Chapter3Proto.Designs`; told on the report). The owner's word
+  for the place: "warm cozy cabin", not "snowy cabin".
+- Pictures: eight iPhone 6.9-inch and eight iPad 13-inch (`Store/screenshots/final_r37`), preview
+  `Store/video/FoodTruckCafe_preview_r37.mp4` (29.5 s) in both iPhone slots; uploaded with `asc_media_r37.py`, all
+  COMPLETE before the submission.
+- Checks before it: compile with `StoreBuild` true; chapter 3 day 4 by money in the editor (stars lit live, day end
+  right); the receipt's flight in chapters 1 and 2 on film; a code review of the diff (no real bug); every run without
+  an exception. Not run: the live-save migration on a real 2026.12.17 save on a device.
+- **Open:** header E3 not checked (signed out); live date unknown (write it here, in MANUAL section 1 and in
+  `Docs/analysis-log.md` section 2); the description and the promotional text have lines that are no longer true
+  (`Docs/TODO.md`, "Store texts"); small known bugs in the build (`Docs/TODO.md`, "In build 2026.12.23 (11)").
+- After it: test builds take 2026.12.24 (0) on, with `StoreBuild` false. When 2026.12.23 goes live its train closes.
