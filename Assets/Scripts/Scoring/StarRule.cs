@@ -41,16 +41,19 @@ public static class StarRule
     // amount to measure stars for chapter one and two ... three stars should be almost perfect ... I want three star to
     // be achievable but challenging", and "I want the case where player having no star and not able to progress to
     // happen, you know, occasionally ... so they will need to upgrade to progress or replay to progress, but not too
-    // difficult". Three stars at the day's line (DayMoney), two at 80 % of it, one at 60 % (both rounded); under that
+    // difficult". Three stars at the day's line (DayMoney), two at 70 % of it, one at 55 % (both rounded); under that
     // no star, and the next day stays shut (LevelManager.NoStar). The line is what a careful player's customers tip at
-    // $5 each, less about two mid tips; the first two days ask less. The rule above (customers served) is kept for
-    // ByMoney = false. The numbers and what each kind of player gets: Docs/economy-2026-12-23.md section 10.
+    // $5 each, less about two mid tips; the first three days ask less, and so do days 2 and 3 of chapter 2 (new foods).
+    // Tuned the same day on a robot's whole game (80 % and 60 % before: an average player had one star a day in chapter
+    // 1 and none on seven tries of 19; owner: "moderate challenging", "to upgrade, to replay, to get stuck occasionally").
+    // The rule above (customers served) is kept for ByMoney = false. The numbers and what each kind of player gets:
+    // Docs/economy-2026-12-23.md section 10.
     public static readonly bool ByMoney = true;
-    public const int MoneyTwoStarPercent = 80, MoneyOneStarPercent = 60;
+    public const int MoneyTwoStarPercent = 70, MoneyOneStarPercent = 55;
     public static readonly int[][] DayMoney =
     {
-        new[] { 36, 40, 46, 46, 48, 48, 48, 48, 48, 48, 50, 50 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12; the last two are the bonus days)
-        new[] { 38, 52, 52, 52, 52, 54, 54, 54, 54, 54, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
+        new[] { 34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12; the last two are the bonus days)
+        new[] { 38, 48, 50, 52, 52, 54, 54, 54, 54, 54, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
     };
 
     /// True on the days whose stars go by money here (chapter 3 has its own line, Chapter3Proto.DayMoney)
