@@ -1,4 +1,5 @@
 """Run a C# recipe in the worktree's editor: python3 wt.py file.cs [KEY=VALUE ...] ; or: python3 wt.py shot NAME ; python3 wt.py call TOOL JSON"""
+import signal; signal.alarm(120)   # a lost answer must not hold a whole test (24 December 2026)
 import sys, os, json, time
 os.environ["UNITY_INSTANCE"] = "recipe-flow@029760515f11e7fe"
 sys.path.insert(0, "/Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow/Docs/tools")
