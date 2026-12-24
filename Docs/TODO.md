@@ -12,6 +12,9 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`, a
   fast-forward, on the owner's yes). `FoodTruckCafe/` itself is open in the owner's Unity editor and still at
   `e8568af8`: `git pull --ff-only` there when the editor is closed.
+- **Banked (owner, 24 December 2026): a banner during the recipe demos**, one short sentence per demo on the tutorials'
+  taped note. Asked for, then "no its fine, let's bank it". The code is written and compiled, never played:
+  `git apply Docs/ideas/demo-banner.patch`. Not in the game until they ask.
 - [ ] **Device check of a migrated save.** The live-save migration (`MigrateLiveToTwelveDays`) was never run on a
   REAL 2026.12.17 save on a device; players updating from 2026.12.17 go through it now. Watch the analysis for it
   (days played by app version, players stuck at a day) and ask the owner for a device with an old save if one exists.

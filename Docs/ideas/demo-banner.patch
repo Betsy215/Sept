@@ -1,0 +1,105 @@
+diff --git a/Assets/Scripts/Chapter3/Chapter3Demo.cs b/Assets/Scripts/Chapter3/Chapter3Demo.cs
+index a7859003..ad5b3aa4 100644
+--- a/Assets/Scripts/Chapter3/Chapter3Demo.cs
++++ b/Assets/Scripts/Chapter3/Chapter3Demo.cs
+@@ -43,6 +43,8 @@ public partial class Chapter3Proto
+         yield return new WaitForSeconds(0.4f);
+         foreach (var p in pictures)
+         {
++            RecipeDemo.Say(p == CocoaCard ? "Tap the cocoa bag to fill the mug" : "Tap a topping, then the cookie", true);
++            yield return new WaitForSeconds(0.5f);
+             if (p == CocoaCard) yield return DemoCocoa();
+             else
+             {
+diff --git a/Assets/Scripts/Utils/RecipeDemo.cs b/Assets/Scripts/Utils/RecipeDemo.cs
+index ff908ff7..63bfd3b3 100644
+--- a/Assets/Scripts/Utils/RecipeDemo.cs
++++ b/Assets/Scripts/Utils/RecipeDemo.cs
+@@ -1,5 +1,6 @@
+ using System.Collections;
+ using System.Collections.Generic;
++using TMPro;
+ using UnityEngine;
+ using UnityEngine.EventSystems;
+ using UnityEngine.SceneManagement;
+@@ -74,6 +75,22 @@ public static class RecipeDemo
+         End(); Running = false; KitchenFlow.Demo = false; coconutsBefore = -1;
+     }
+ 
++    /// One short sentence on a taped note while a demo plays (owner, 24 December 2026: "do we have no tutorial banner
++    /// during the recipe animation is playing? add maybe one short sentence of banner text"). One per recipe.
++    private static string Words(string food)
++    {
++        switch (food)
++        {
++            case "Juice": return "Juice low? Tap the bottle to refill";
++            case "Choux": return "Tap the oven, then pick the choux";
++            case "Cake": return "Tap the oven, then pick the cake";
++            case "Cookies": return "Tap the oven, then pick the cookies";
++            case "Coconut": return "Tap the palm tree to pick a coconut";
++            case "IceCreamUpgrade": return "Tap the blender to refill the ice cream";
++        }
++        return "";
++    }
++
+     private static IEnumerator Steps(List<string> foods)
+     {
+         yield return new WaitForSeconds(0.25f);
+@@ -84,12 +101,15 @@ public static class RecipeDemo
+         yield return new WaitForSeconds(0.7f);
+         foreach (var food in foods)
+         {
++            Say(Words(food), false);
++            yield return new WaitForSeconds(0.6f);          // a moment to read before the hand comes
+             if (food == "Juice") yield return Juice();
+             else if (food == "Coconut") yield return Coconut();
+             else if (food == "IceCreamUpgrade") yield return Blender();
+             else yield return Oven(food);
+             yield return new WaitForSeconds(0.5f);
+         }
++        Hush();
+         yield return KitchenSwipe.SlideClose();
+         yield return new WaitForSeconds(0.3f);
+     }
+@@ -156,6 +176,32 @@ public static class RecipeDemo
+         yield return new WaitForSeconds(0.4f);
+     }
+ 
++    /// The banner: the tutorials' taped note (TapedNote). In the kitchen on the floor at the bottom, clear of the counter,
++    /// the picker and the cabinets; at chapter 3's counter over the room's floor, above the trays (no customer is in).
++    /// The same words again leave the note as it is.
++    private static RectTransform note; private static TextMeshProUGUI noteWords;
++    private const float NoteWide = 860f, NoteHigh = 180f, NoteFloor = 34f, NoteCounter = 0.04f;
++
++    public static void Say(string text, bool counter)
++    {
++        if (canvasRect == null || string.IsNullOrEmpty(text)) return;
++        if (note == null)
++        {
++            var paper = NewImage("DemoNote", canvasRect, Color.white); paper.raycastTarget = false; note = paper.rectTransform;
++            var go = new GameObject("Words", typeof(RectTransform)); go.transform.SetParent(note, false);
++            noteWords = go.AddComponent<TextMeshProUGUI>(); noteWords.raycastTarget = false;
++            TapedNote.Dress(paper, noteWords, 54f); TapedNote.FitWords(noteWords.rectTransform);
++            note.SetSiblingIndex(1);                         // over the sheet, under the hand
++        }
++        else if (note.gameObject.activeSelf && noteWords.text == text) return;
++        note.anchorMin = note.anchorMax = new Vector2(0.5f, counter ? 0.5f : 0f); note.pivot = new Vector2(0.5f, counter ? 0.5f : 0f);
++        note.sizeDelta = new Vector2(NoteWide, NoteHigh); note.anchoredPosition = new Vector2(0f, counter ? canvasRect.rect.height * NoteCounter : NoteFloor);
++        noteWords.text = text; note.gameObject.SetActive(true);
++        note.GetComponent<TapedNote>().Appear();
++    }
++
++    public static void Hush() { if (note != null) note.gameObject.SetActive(false); }
++
+     /// The hand comes down onto the thing, presses, the thing does its job, the hand goes.
+     public static IEnumerator Tap(Transform target, System.Action act)
+     {
+@@ -206,7 +252,7 @@ public static class RecipeDemo
+     }
+ 
+     /// The demo's sheet (nothing under it takes a tap) and its hand; End takes them away. Also used by chapter 3's demos.
+-    public static void End() { if (canvasGo != null) Object.Destroy(canvasGo); canvasGo = null; hand = null; canvasRect = null; }
++    public static void End() { if (canvasGo != null) Object.Destroy(canvasGo); canvasGo = null; hand = null; canvasRect = null; note = null; noteWords = null; }
+     public static void Begin()
+     {
+         End(); Pace = 1f;
