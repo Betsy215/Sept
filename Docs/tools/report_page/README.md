@@ -1,5 +1,7 @@
 > **27 November 2026:** Q&A is back (removed by mistake 26 Nov; the owner meant clear its read content). **28 November:** Chapter 3 pictures are capped at 300 px tall (`#ch3-sec`, owner: "too large, it's hard to view"); every picture on the page opens full screen on a tap (`#lightbox`). Chapter 3 is its own section after Current (owner: "move the chapter 3 section below current section"). Sections: Next, Q&A, Current, Chapter 3, MVP, Backlog, Analysis, Marketing (numbered 1 to 8; was 1 to 7). Answers to the owner's questions go in Q&A; cleared once read. **28 November:** Q&A has a `qa.clear` box ("Clear: I have read this section"): ticked, the page hides `#qa-body` at once; the next session deletes the cards inside `#qa-body` and sets `qa.clear` back to false (db_write) before adding new Q&A content. In tick lists write `<span><strong>Title</strong> rest</span>`, never `<b>` (it is styled as a 22 px letter column).
 
+> **24 December 2026, TO DO FIRST:** the sections Release, Game scene, Backgrounds, Sound effects and Objects were added for the chapter 3 release rounds and were TEMPORARY (owner: "that was only temporary, it should go back to the previous structure"). Restore the structure documented below; see `Docs/MANUAL.md` section 1, point 4.
+
 # The report: how to write it and how to use it
 
 The owner reads the report, not the terminal. It is the HTML artifact

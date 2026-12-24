@@ -25,6 +25,26 @@ game. Never merge or push main from here; push the branch. Whether main is broug
 owner's decision (asked on the report, 24 December). A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
+**Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
+1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
+   `worktree-recipe-flow`), NOT in `FoodTruckCafe/` on main. The live game is built from this branch; main holds the old
+   game (2026.12.17). No game change was made after the release: the tree differs from store build 11 only by
+   `Chapter.StoreBuild` = false and the test build's version number.
+2. **Daily analysis.** The noon schedule (`7 12 * * *`) lives only inside a session: run `CronList` and create it again
+   (`Docs/analysis.md`).
+3. **Report.** Edit `Docs/tools/report_page/index.html` by hand and update the artifact with only the changed files.
+   The helper that wrote the 23-24 December regions (`report_night.py`) was a scratch script and is gone.
+
+4. **Report structure: go back to the previous one.** Owner, 24 December: "we changed how report is but that was only
+   temporary, it should go back to the previous structure". The report now has twelve sections (Next, Release, Game
+   scene, Backgrounds, Sound effects, Objects, Q&A, Current, MVP, Backlog, Analysis, Marketing); the extra ones were
+   added for the chapter 3 release rounds. The documented structure is in `Docs/tools/report_page/README.md` ("Pages and
+   sections"): Next, Q&A, Current, Chapter 3, MVP, Backlog, Analysis, Marketing, plus the pages Visuals and Mechanisms.
+   NOT DONE YET: restoring it is the new session's first report job. Before moving things, ask the owner once what
+   happens to the Release section (they asked for it on 23 December) and where the content of the temporary sections
+   goes (my suggestion: Game scene, Backgrounds and Objects pictures to the Visuals page, the sound list to Current,
+   open boxes stay reachable); never drop a box that still waits for their answer.
+
 **A new session does this first:** (1) read the report's ticks and feedback boxes (`db_get` doc `ticks/state`) and the
 decisions card in Next; (2) the header, STILL OPEN on the live version: App Store Connect was signed out in Chrome on 23 December night
 and on the live day's morning, so header E3 was NOT checked on 2026.12.23: once the owner has signed in, look for
