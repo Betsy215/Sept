@@ -12,6 +12,9 @@ hold the owner's current asks; this file holds what is left over in the code and
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`, a
   fast-forward, on the owner's yes). `FoodTruckCafe/` itself is open in the owner's Unity editor and still at
   `e8568af8`: `git pull --ff-only` there when the editor is closed.
+- [ ] **App Store event "Winter Cabin Cafe Opens"** (owner's ticks, 24 December 2026): pictures and the nomination draft in
+  `Store/event_2026-12-24`; the game's link is `foodtruckcafe://` (`iOSURLSchemes`, first in build 2026.12.24 (1)): it only
+  opens the game. Created in App Store Connect after the owner's yes in chat; Apple reviews it by itself.
 - [ ] **After the release: film the recipe demos again** (owner, 24 December 2026: "remove these recordings, but do
   recordings again after the fix, and move them to visual tab ... do these after we are done with the release"): all
   fourteen, with their words, on the report's Visuals page. Scripts: `Docs/tools/recipes/r38/film.py`, `film3.py`.
