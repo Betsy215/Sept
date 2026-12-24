@@ -382,15 +382,23 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   machine; a tap on the full mug serves it; four serves, refilled from the kitchen's cocoa bag; the shop's Extra mug
   adds a second mug). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
 - **Holding plate** (the plate between the trays; called the serve plate or serving plate before 23 December 2026;
-  owner: "i want the cookie can be put in serve plate at any state and bring back to deco plate"): three places. A tap
+  owner: "i want the cookie can be put in serve plate at any state and bring back to deco plate"): two places side by
+  side (three until 23 December 2026 night). A tap
   on a cookie on the decorating tray with nothing in the hand, or a tap on the plate itself with anything in the hand
   (`TapPlateSpot`), rests it on the plate at any stage: plain, part made, or finished with nobody asking. A tap on a
   plate cookie serves it when it is finished and ordered, and otherwise brings it back to the decorating tray (a shake
   when no place is free). A finished, ordered cookie on the decorating tray is served straight away, as before. The
   trash can takes a cookie from either place.
 - **Day 1 tutorial** (`Chapter3Tutorial`): after the example tree and the milk it has the player use the holding plate
-  and the trash can once each (owner, 23 December 2026): a cookie from a tray, "Tap the holding plate: the cookie
-  waits there", "Tap the cookie to bring it back", "Don't need it? Tap the trash can, then the cookie".
+  and the trash can once each (owner, 23 December 2026): a cookie from a tray, one cream on it ("Tap the pink cream,
+  then the cookie": the cream an open design of that shape starts with, `FirstCream`), "Tap the holding plate: the
+  cookie waits there", "Tap the cookie to bring it back", "Don't need it? Tap the trash can, then the cookie". The day
+  stays held (`tutHold`) to the end of the tutorial, the first table cleaned: one customer only, nobody else walks in
+  before that (owner, 23 December 2026 night). All its words: report, Q&A, "Chapter 3 tutorial texts".
+- **Receipts in chapter 3** (owner, 23 December 2026 night): the pill shows over the person (over the seat they go to
+  when served at the counter, over their head at the counter when no seat is free, over the seat of the table just
+  cleaned), stays 0.35 s after its pop and flies to the hen, shrinking (`Chapter3Proto.ReceiptOver`,
+  `SimpleScorePopup.NextFlyToScreen`, `FlyAndDestroy`). Chapters 1 and 2 keep their receipt as it was.
 - **Test builds only** (`Chapter.TestBuild`: TestFlight or a development build; never a store player): 100 stars
   (`SessionManager.TestStars`), $ 1000 once per game (`TestMoney`, `SessionData.testMoneyGiven`), the map's SHOP
   button, and on chapter 3's level map COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, PlayerPrefs): every
@@ -419,17 +427,25 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper
   wall and upright boards on the cream band (`Store/cchapter_2026-12-23_round10/wall`; the window numbers are in
-  `Chapter3Proto.MakeLine`); dark green cookie trays, drawn deeper than painted (220 x 146, cookies on the floor:
+  `Chapter3Proto.MakeLine`); dark green cookie trays, drawn deeper than painted (208 x 146 since 23 December night, 220 before; cookies on the floor:
   `TrayPlace`); the cream bags of 20-22 December (108 x 249); red mugs with an empty handle gap; the served milk is the
   juice icon's glass (`cup_milk`, `table_milk`); serving plate 5, the enamel square with a saffron rim
-  (`Store/cchapter_2026-12-23_plate2`, option 5 of seven); small eating table 13, its top at 41 % of the screen, the
+  (`Store/cchapter_2026-12-23_plate2`, option 5 of seven), drawn at the table's angle since 23 December night (0.654
+  of its depth, 230 wide on the table, two cookies of 100 side by side: `PlateSlot`); small eating table 13, its top at 41 % of the screen, the
   seated waist (`SmallTableTopLine`; the knee row is 43 %).
 - **Serve table, fixed places (23 December 2026, round 10):** nothing on the serve table is moved by the player (the
   kitchen still is). Back row: four trays and the plate. Front row from the left: milk on its blue gingham cloth
   (`milk_cloth`, the kitchen table's cloth; it bounds the carton and the bottle), deco jar, decorating tray, cocoa on
-  its tray, trash can at the far right; the gaps are equal and come from the pieces' widths (`BeginDay`, "the front
-  row"). The shop's Big decorating tray has its own picture (`board_big`, 350 x 225, two cookies 160 wide at -76 and
-  76; `Store/cchapter_2026-12-23_round10/bigboard`, designs 1 to 3, 1 in). Trash can redrawn (`bin`, 2 of 3 in). The
+  its tray, trash can at the far right (`BeginDay`, "the front row"). **Since round 11 (23 December night) the
+  decorating tray stands on the table's middle, whatever its size**: milk and jar at its left with three equal gaps,
+  the cocoa station and the bin at its right with three equal gaps; that side is the tight one, so the station and the
+  bin are drawn smaller there when they must (`cocoaScale`, 0.8 to 1: the second mug, the wider board). The default
+  board is 336 x 211 (cookie 190; it was 290 x 182 and the cookie's top stuck out). The shop's Big decorating tray is
+  the same wooden board made wider (`board_big`, 961 x 447 drawn 365 wide, two cookies of 150 at -78 and 78;
+  `Store/cchapter_2026-12-23_round11/board/wide_board.py`; the paper-lined tray of round 10 is in its `orig/`). Trash
+  can 3 of 3, the pot without handles (`Store/cchapter_2026-12-23_round11/bin/bin3.py`, 127 high). The milk's cloth
+  lies 9 to the left of the milk's middle, so the carton and the bottle stand in its middle. Wall pattern 2
+  (snowflakes) and the window seat run into the arch frame (`round11/wall/wall2.py`, `round11/seat`). The
   milk bottle's five levels carry the surface line at the milk's top (`milk`). The standing customer's bubble stands
   on their own head (`HeadTop`, from the sprite's outline). The wiping cloth stays.
 

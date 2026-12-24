@@ -43,6 +43,10 @@ public class SimpleScorePopup : MonoBehaviour
     /// The next receipt rises from NextAtScreen itself, not from the mirrored place at the old height (chapter 3's
     /// cleaned table, owner 23 December 2026: "show the receipt card above that table"); used once.
     public static bool NextExact;
+    /// With NextExact: after a short stay the receipt flies to this place on screen and shrinks into it (chapter 3: the
+    /// hen; owner, 23 December 2026 night: "make the receipt card show up, stay for just a bit and fly to chicken"); used once.
+    public static Vector2? NextFlyToScreen;
+    private Vector2? flyTo; private const float StayBeforeFlight = 0.35f, FlightSeconds = 0.45f;
     /// The tutorial's tip lesson (30 November 2026): the next receipt stays this many seconds longer (used once), and where
     /// the receipt on screen is now, so the hand can point at its tips line and the note can sit right under it.
     public static float HoldNext;
@@ -190,7 +194,8 @@ public class SimpleScorePopup : MonoBehaviour
     public void ShowCombinedPopup(float basePoints, float bonusPoints = 0)
     {
         // Destroy previous popup if it exists
-        if (currentPopup != null && currentPopup != this) Destroy(currentPopup.gameObject);
+        // a receipt on its way to the hen is not cut off by the next one: it leaves at once
+        if (currentPopup != null && currentPopup != this) { if (currentPopup.flyTo.HasValue) currentPopup.DestroyPopup(); else Destroy(currentPopup.gameObject); }
 
         currentPopup = this;
 
@@ -360,8 +365,26 @@ public class SimpleScorePopup : MonoBehaviour
             return;
         }
 
-        // Quick fade out before destroying
+        // Quick fade out before destroying (or the flight to the hen)
+        if (flyTo.HasValue) { StopAllCoroutines(); StartCoroutine(FlyAndDestroy()); return; }
         StartCoroutine(FadeOutAndDestroy());
+    }
+
+    /// The receipt flies to flyTo (the hen) in a low arc, shrinking, and is gone there.
+    private IEnumerator FlyAndDestroy()
+    {
+        if (currentPopup == this) currentPopup = null;
+        foreach (Transform child in transform) if (child.name == "Sparkle") Destroy(child.gameObject);
+        var from = rectTransform.anchoredPosition; var to = flyTo.Value; var s0 = rectTransform.localScale.x; canvasGroup.alpha = 1f;
+        for (var t = 0f; t < FlightSeconds; t += Time.deltaTime)
+        {
+            var k = t / FlightSeconds; var e = k * k;   // slow away, fast in
+            rectTransform.anchoredPosition = Vector2.Lerp(from, to, e) + new Vector2(0f, 50f * Mathf.Sin(k * Mathf.PI));
+            rectTransform.localScale = Vector3.one * Mathf.Lerp(s0, s0 * 0.28f, e);
+            canvasGroup.alpha = k < 0.85f ? 1f : 1f - (k - 0.85f) / 0.15f;
+            yield return null;
+        }
+        Destroy(gameObject);
     }
 
     /// <summary>
@@ -422,7 +445,15 @@ public class SimpleScorePopup : MonoBehaviour
             {
                 // the parent's pivot to its centre, where a new RectTransform's anchors are
                 var r = parentRect.rect; local -= new Vector2(r.center.x, r.center.y);
-                if (NextExact) { rectTransform.anchoredPosition = local; popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer; NextAtScreen = null; NextExact = false; return popup; }
+                if (NextExact)
+                {
+                    // (this branch returned here until 23 December 2026 night, before the receipt was built: nothing showed)
+                    rectTransform.anchoredPosition = local; popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer;
+                    if (NextFlyToScreen.HasValue && RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, NextFlyToScreen.Value, cam, out var goal))
+                    { popup.flyTo = goal - new Vector2(r.center.x, r.center.y); popup.stayDuration = StayBeforeFlight; }
+                }
+                else
+                {
                 // the two places mirror each other about the screen's middle (owner, 18 November 2026: "position them
                 // symmetrically on the left and right. don't go too much towards the edge"): the served side picks the
                 // place; the receipt (300 wide at its full 1.2 size) stays 60 inside the edge
@@ -435,9 +466,10 @@ public class SimpleScorePopup : MonoBehaviour
                 local.y = popup.defaultSpawnPosition.y - 40f;
                 rectTransform.anchoredPosition = local;
                 popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer;
+                }
             }
         }
-        NextAtScreen = null; NextExact = false;
+        NextAtScreen = null; NextExact = false; NextFlyToScreen = null;
 
         // The receipt restyled as a till receipt (owner, 19 November 2026: "restyle the receipt card too ... improve our
         // receipt using that style"; "don't put title text on receipt"): zigzag ends, dashed lines, no title (Resources/UI/receipt_paper, the same

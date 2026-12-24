@@ -137,6 +137,9 @@ public partial class Chapter3Proto
             }
         }
 
+        // Since 23 December 2026 night the cookie gets a cream first, so what the plate and the trash can are for shows
+        // (owner: "show it with a cookie that put a cream on it, so it's more clear what it is used for"; "make a cookie,
+        // put it in serve plate, take it back to deco plate then trash it, the tutorial should be this way").
         // ---- the holding plate and the trash can, each used once (owner, 23 December 2026: "The tutorial needs to
         // mention trashcan and serve plate as well, direct player to use both in the tutorial"): a cookie from a tray, a
         // tap rests it on the plate, a tap brings it back, the trash can takes it ----
@@ -155,7 +158,9 @@ public partial class Chapter3Proto
                 if (phase == 0)
                 {
                     var from = shapesOpen > 1 && tray[1] > 0 ? 1 : tray[0] > 0 ? 0 : -1;
-                    if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
+                    var cream = onBoard != null && onBoard.steps.Length == 0 ? FirstCream(onBoard.shape) : -1;
+                    if (cream >= 0) Guide("Tap the " + CreamName(cream) + " cream, then the cookie", tool == cream ? onBoard.view : toolRt[cream]);
+                    else if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
                     else if (from >= 0) Guide("One more thing! Tap a tray to grab a cookie", trayRt[from]);
                     else break;                                                        // no cookie left to show it with
                 }
@@ -169,13 +174,13 @@ public partial class Chapter3Proto
             }
         }
 
-        // the day runs as usual from here
-        tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
         var sm = SessionManager.Instance; if (sm != null) sm.MarkLessonSeen(TutorialId);
         Guide(null, null);   // no "keep everyone happy" note (owner, 22 December 2026 evening: "we don't need that")
 
-        // ---- 12: the first table to clean, once ----
-        for (var t = 0f; t < 120f && running && !dirty[0] && !dirty[1]; t += Time.deltaTime) yield return null;
+        // ---- 12: the first table to clean, once. The day is still held: nobody else walks in before the tutorial ends
+        // (owner, 23 December 2026 night: "just use one customer in tutorial, don't let another comes in during tutorial");
+        // it waits for the seated customer to leave (at most 60 s), not for a table nobody sits at ----
+        for (var t = 0f; t < 60f && running && !dirty[0] && !dirty[1] && (seats[0] != null || seats[1] != null); t += Time.deltaTime) yield return null;
         var s = dirty[0] ? 0 : dirty[1] ? 1 : -1;
         if (s >= 0)
             for (var t = 0f; t < 20f && running && dirty[s]; t += Time.deltaTime)
@@ -184,6 +189,8 @@ public partial class Chapter3Proto
                 Guide("Tap to clean the table", sign);
                 yield return null;
             }
+        // the day runs as usual from here
+        tutHold = false; tutGuest = null; spawnTimer = SpawnGap;
         TutorialEnd();
     }
 
@@ -232,6 +239,12 @@ public partial class Chapter3Proto
         Cookie best = null;
         foreach (var c in board) if (c != null && c.view != null && c.shape == 0 && steps.StartsWith(c.steps) && (best == null || c.steps.Length > best.steps.Length)) best = c;
         return best;
+    }
+    /// The cream an open design of this shape starts with (the tutorial's day lets a cookie follow an open design only), or -1.
+    private int FirstCream(int shape)
+    {
+        for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == shape && Designs[d].steps.Length > 0 && Designs[d].steps[0] != 'j') { var b = Designs[d].steps[0] - '0'; if (b >= 0 && b < Creams && toolRt[b] != null) return b; }
+        return -1;
     }
     private static string CreamName(int b) => b switch { 0 => "white", 1 => "chocolate", 2 => "red", 3 => "green", 4 => "blue", 5 => "pink", 6 => "yellow", _ => "" };
 

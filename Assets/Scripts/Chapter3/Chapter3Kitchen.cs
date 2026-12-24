@@ -87,6 +87,10 @@ public partial class Chapter3Proto
     {
         if (!KitchenArranging || KitchenArrange.AnyRed || Time.timeScale == 0f) return;
         KitchenArrange.Commit();
+        // arranged: the NEW labels are done, as the truck days clear them when their play phase starts (GamePhaseManager.
+        // StartPlayPhase, which a chapter 3 day never reaches; before 23 December 2026 night a decoration bought between
+        // chapter 3 days kept its NEW label and glow on every later day)
+        if (SessionManager.Instance != null) SessionManager.Instance.ClearNewToArrange();
         KitchenArranging = false;
         if (readyCanvas != null) Destroy(readyCanvas);
         readyCanvas = null; readyButton = null;

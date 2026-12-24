@@ -196,6 +196,21 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 - **Store build must switch the test extras off in code.** `Chapter.TestBuild` is true for Apple's reviewer too (sandbox
   receipt): 100 stars, $ 1000, the SHOP and COOKIES buttons. Before the store submission add a compile-time switch (or
   a build define) so the store build has none; told to the owner on the report (Release, "Before release").
+  The full list (bug scan, 23 December night): behind `Chapter.TestBuild`: `SessionManager.TestStars`, `GiveTestMoney`,
+  the map's SHOP and COOKIES buttons, `Chapter3Proto.TestAllCookies`; straight on `AdsInitializer.IsTestFlightBuild()`:
+  `TestTutorialSkip.Allowed` (red "Skip tutorial (test)" button), `LevelManager.ShowServedCountForTesters`, no
+  interstitials, Unity test ads, the development analytics environment. Proposed: one `Chapter.StoreBuild` constant;
+  `TestBuild` false when it is set, a `Chapter.TestExtras` for the skip button and the count line; leave the ad test
+  mode, the interstitial skip and the analytics environment on the receipt check (they keep reviewer and tester runs
+  out of the real numbers).
+- **Bug scan of rounds 6 to 10 (23 December night), fixed in round 11:** the cleaned-table tip showed no receipt and
+  left an empty "ScorePopup" object (`SimpleScorePopup`, the `NextExact` branch returned before the receipt was built);
+  the NEW labels were never cleared on chapter 3 days (`ClearNewToArrange` now in `Chapter3Proto.ArrangeDone`).
+  **Still open, small:** (a) latent: `GamePhaseManager.Start` always runs `StartArrangementPhase`; if it ever ran after
+  `LevelManager.Start` a chapter 3 day would fall back to ARRANGEMENT (today it runs first; fix idea: in
+  `PlayWithoutTable` also set `firstDaySkipped = true`); (b) cosmetic: `MapScreen.CheerOpenedChapters` keeps its flags
+  in global PlayerPrefs (`ftc_chapter_cheered_<n>`), so after New Game an opened chapter gets no fanfare (fix: delete
+  the keys in `SessionManager.StartNewSession`); (c) `MapScreen.CameFromDay` is never set true (dead branch).
 - **Ads:** `InterstitialAdService.NewDayAdsOn` false for this release (owner). A retry from the map of a day not yet
   finished counts as a new day (no ad); say so if the owner asks.
 - **Holding plate name:** the owner was not sure of the word; "holding plate" is in the tutorial and the docs, code

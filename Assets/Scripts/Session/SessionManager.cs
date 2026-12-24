@@ -352,8 +352,8 @@ public class SessionManager : MonoBehaviour
         currentSession.starsSpent += Chapter2StarPrice; currentSession.chapter2Claimed = true; SaveSession();
         return true;
     }
-    /// Chapter 3 costs 20 stars on the game map, once chapter 2 is open (owner's tick qa.star.a, 21 December 2026: with a
-    /// star a day needed to go on, a chapter brings 7 to 10 stars, so the price asks for replays).
+    /// Chapter 3 costs 15 stars on the game map, as chapter 2 does, in either order (21 December 2026 night; it was 20
+    /// that afternoon, owner's tick qa.star.a: with a star a day needed to go on, a chapter brings 7 to 10 stars).
     public const int Chapter3StarPrice = 15;
     public static int StarPrice(int chapter) => chapter >= 3 ? Chapter3StarPrice : Chapter2StarPrice;
     /// Whether the chapter is the next one to open and the player has its stars.
