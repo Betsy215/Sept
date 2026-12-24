@@ -214,6 +214,26 @@ What the API taught (none of it is in Apple's help):
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
+**2026.12.24 (build 2): the owner's play feedback of 24 December. SUBMITTED 24 December 2026, 14:48 PST; WAITING_FOR_REVIEW.**
+
+- Owner's yes, in chat, 24 December 2026: "i think everything looks good, we can draft the release once everything is
+  ready", "after all your above tasks", "submit it automatically after you are done with everything".
+- In it: stars by the day's tips in the whole game with new lines (`Docs/economy-2026-12-23.md` section 10), customers by
+  day and without traits, a demo for every new recipe and cookie with its words, chapter 3's fresh day after its tutorial,
+  the shelf clock, ticket receipts, chalk-glass jars, welcome notes, coins and stars on the level maps, ads before days 4,
+  7, 10 (13) and once before a new chapter's first day map, the `foodtruckcafe://` link.
+- Checked on the final code: the three tutorials, every demo, chapter 3's day-end card at five amounts of tips, the
+  new-chapter ad (first visit, second visit, no ad, Remove Ads, the shop's Next); two whole robot games without a game
+  fault; an independent read of the whole diff (three small finds, fixed). The owner did not play it on TestFlight first.
+- Commits: `d07ccb15` (the ad), `5f58fc47` and `8ceabdf4` (star lines, fixes), `d6455457` (the store build: `StoreBuild`
+  true, build number 2), `2a8e2746` (`StoreBuild` back to false, test build 3).
+- Build: `test_build_batch.sh 2026.12.24-2`; upload succeeded 14:44, VALID 14:47; `AppIconSky` and the link are in it.
+- App Store Connect: version id `6ad3b106-4ac2-40d9-a6e3-bbcb97627ab3`, build id `f130ae2a-1aa2-4ea4-a513-5ccdeda948cd`, review
+  submission `33374534-125e-4cec-9872-e0e9d4e5cc3f`. Header E3 carried over ("1 of 1 Header Asset").
+- Texts: What's New B and three description lines (owner: "The new texts are good"), compared line by line with the live
+  page; keywords, promotional text, subtitle, pictures and video as live. Notes for the reviewer name each new feature
+  (`Docs/tools/store_texts/review_notes_next.txt`, new command `reviewnotes`).
+
 **2026.12.23 (build 11): the chapter 3 release. LIVE since 24 December 2026, 06:45 PST (14:45 UTC). Submitted
 23 December 2026, 23:48 PST; review and release took about seven hours.**
 

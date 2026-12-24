@@ -16,7 +16,7 @@ hold the owner's current asks; this file holds what is left over in the code and
   and `description_next.txt` (three lines changed), **approved** ("The new texts are good", 24 December 13:28). `asc_release.py`'s
   WHATS_NEW and DESCRIPTION_FILE already hold them; the live page (2026.12.23) keeps `description_2026-12-07.txt`. Two more lines are proposed on the report (`cur.texts1224.two`): recipes and customers come with the days now, not with coins.
 - [ ] **The event is BUILT as a draft** in App Store Connect (24 December 2026, owner: "this page looks good, build it"; id 6851866704,
-  `Docs/tools/asc_event.py status`). It has no dates and is not sent. On release day, with the owner's typed yes: dates, then submit.
+  `Docs/tools/asc_event.py status`). It has no dates and is not sent. **The owner's yes is given** (chat, 24 December 2026: "Shall I send it to Apple with the release, for 31 days?" - "yes"). Send it only once 2026.12.24 is LIVE (Apple reviews it against the newest live version, and its link works from that version on): `asc_event.py dates <start> 31 --go`, `submit --go`, start at least a day ahead.
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (owner's ticks, 24 December 2026; **picture: the day version**, chat; start it on the next release's day, up to 31 days): pictures, a mock-up of where it shows and the nomination draft in
   `Store/event_2026-12-24`; the game's link is `foodtruckcafe://` (`iOSURLSchemes`, first in build 2026.12.24 (1)): it only
   opens the game. Created in App Store Connect after the owner's yes in chat; Apple reviews it by itself.
