@@ -48,6 +48,11 @@ hold the owner's current asks; this file holds what is left over in the code and
   - A tip in the last 0.2 s of a chapter 3 day can leave a stray receipt on the day-end card
     (`ScoreManager.DelayedCombinedPopup` against `LevelManager.Chapter3DayDone`).
   - A comment at `KitchenArrange.cs:455` does not match the code (cosmetic).
+  - iPad layout, seen on 24 December in the 2064 x 2752 takes (report card `ipad1224`, pictures V1-V4, box `cur.ipad1224.words`; nothing
+    fixed, the owner decides): V1 game map, chapter 1's "36 / 36" badge under the star pill; V2 chapter 3, a two-cookie
+    counter bubble reaches over the shelf to the hen; V3 chapter 2 shop, glass panel taller than its three rows; V4 journal
+    (phone too), the close button covers half of the page's star sticker. Not looked at on iPad: new cookie and recipe
+    cards, day end card, stars tab, unlock card, pause, settings, tutorial.
   - Not verified by a run: the live-save migration (`MigrateLiveToTwelveDays`) on a REAL 2026.12.17 save on a device
     (the test checklist's "Old save" line); the start order `GamePhaseManager.Start` before `LevelManager.Start`
     (item (a) at the end of this file).
@@ -198,7 +203,7 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 - [ ] Chapter 3: day 1 the tutorial (with the holding plate and trash can lesson), green tree and pink snowflake mitten (cards), milk only; from day 2 the kitchen arranged
   first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
   bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they
-  leave, wipe and its tip; stars by the day's money (day 1: $ 30 / 24 / 16; the hen's stars light up during the day); the kitchen bakes onto the trays; evening and
+  leave, wipe and its tip; stars by the day's money (day 1: $ 30 / 24 / 16; shown on the day end card, the hen draws no stars); the kitchen bakes onto the trays; evening and
   night, snowy kitchen window; day-end card, shop with chapter 3 background and its cards (Big decorating tray after day
   2, Extra mug after day 4, Third oven after the second, Big baking sheet); Restart, Home.
 - [ ] Shop in each chapter: every card listed, the others locked with their chapter.

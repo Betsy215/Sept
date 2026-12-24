@@ -427,8 +427,9 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   don't have to count customers, for money, choose balance ... consider that most of customers sit on the table in a
   level"). The money = the day's tips (`ScoreManager.PaidTipsToday`): the counter's $ 1 to 5 by speed and $ 5 for
   each table cleaned; not the day's pay. `Chapter3Proto.DayMoney` = 30,35,35,40,40,40,35,40,40,40,40,40,55,55,55
-  (3 stars = that many dollars, 2 = 80 % rounded, 1 = more than half; `MoneyStars`, `StarsNow`, `EndDay`). The hen's
-  stars light up during the day as the money grows (`Hud` → `StarProgressBar.Live`). From the day model (one table,
+  (3 stars = that many dollars, 2 = 80 % rounded, 1 = more than half; `MoneyStars`, `StarsNow`, `EndDay`). The count
+  follows the money during the day, but the hen draws no stars (`MoneyFlipClock.ShowStars` is false, owner 14 November):
+  they show on the day end card (`Hud` → `StarProgressBar.Live`). From the day model (one table,
   two ovens; `Docs/economy-2026-12-23.md`, last section): an average player earns $ 55 to 63 a day ($ 50 on day 7), a slow one
   about $ 40, a very slow one about $ 30, a careful one about $ 80; a second table adds about $ 10, so the Dining table now helps
   the stars. `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9) is no longer the star rule: it only sets the length of the

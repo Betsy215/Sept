@@ -144,8 +144,8 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 - **Stars** (`StarsNow`, `MoneyStars`, `EndDay`; since 23 December 2026 night, the owner: "use money to measure stars
   for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 80 % of it
   (rounded), 1 = more than half. The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
-  $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The hen's stars light up as the money
-  grows (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
+  $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The star count follows the money
+  all day but the hen draws no stars (`MoneyFlipClock.ShowStars` false); they show on the day end card (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
   serve at the counter, now only sets the length of the line outside the window (`FillLine`).
 - **Where the numbers come from:** the day model of the economy check (`Docs/economy-2026-12-23.md`, last section;
   one table, two ovens): an average player earns $ 55 to 63 a day ($ 50 on day 7), a slow one about $ 40, a very slow one

@@ -77,7 +77,7 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
 - **Stars and the end:** at 150 s the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
   today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 80 % rounded,
   1 = more than half; `MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
-  against `DayGuests`). The hen's stars follow the money during the day (`StarProgressBar.Live`).
+  against `DayGuests`). The star count follows the money during the day; the hen draws no stars, they show on the day end card (`StarProgressBar.Live`).
   Evening and night by `Chapter3Night` (65 % and 85 % of the day).
 
 ## Orders (`ItemsAndOrders/OrderSystem.cs`)
