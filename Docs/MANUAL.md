@@ -397,7 +397,9 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   before that (owner, 23 December 2026 night). All its words: report, Q&A, "Chapter 3 tutorial texts".
 - **Receipts in chapter 3** (owner, 23 December 2026 night): the pill shows over the person (over the seat they go to
   when served at the counter, over their head at the counter when no seat is free, over the seat of the table just
-  cleaned), stays 0.35 s after its pop and flies to the hen, shrinking (`Chapter3Proto.ReceiptOver`,
+  cleaned; `SeatReceipt` 345 over the seat's place; on the tutorial day, while the day is held, over the counter
+  head so the lesson's note does not cover it), stays 0.35 s after its pop and flies to the hen, shrinking
+  (`Chapter3Proto.ReceiptOver`,
   `SimpleScorePopup.NextFlyToScreen`, `FlyAndDestroy`). Chapters 1 and 2 keep their receipt as it was.
 - **Test builds only** (`Chapter.TestBuild`: TestFlight or a development build; never a store player): 100 stars
   (`SessionManager.TestStars`), $ 1000 once per game (`TestMoney`, `SessionData.testMoneyGiven`), the map's SHOP
@@ -440,8 +442,8 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   decorating tray stands on the table's middle, whatever its size**: milk and jar at its left with three equal gaps,
   the cocoa station and the bin at its right with three equal gaps; that side is the tight one, so the station and the
   bin are drawn smaller there when they must (`cocoaScale`, 0.8 to 1: the second mug, the wider board). The default
-  board is 336 x 211 (cookie 190; it was 290 x 182 and the cookie's top stuck out). The shop's Big decorating tray is
-  the same wooden board made wider (`board_big`, 961 x 447 drawn 365 wide, two cookies of 150 at -78 and 78;
+  board is 336 x 211 (cookie 184 at (0, 24); it was 290 x 182 and the cookie's top stuck out). The shop's Big decorating tray is
+  the same wooden board made wider (`board_big`, 961 x 447 drawn 365 wide, two cookies of 150 at (-78, 15) and (78, 15);
   `Store/cchapter_2026-12-23_round11/board/wide_board.py`; the paper-lined tray of round 10 is in its `orig/`). Trash
   can 3 of 3, the pot without handles (`Store/cchapter_2026-12-23_round11/bin/bin3.py`, 127 high). The milk's cloth
   lies 9 to the left of the milk's middle, so the carton and the bottle stand in its middle. Wall pattern 2
