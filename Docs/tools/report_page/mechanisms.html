@@ -99,7 +99,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 </tbody></table>
 <p><small>Ads keep their coins: 50 in the shop, 20 to 50 for one more treat.</small></p>
 </div>
-<div class="card"><p style="margin-top:0"><b>The live game (2026.12.09): the sale price of each item</b></p>
+<div class="card"><p style="margin-top:0"><b>The live game (2026.12.17): the sale price of each item</b></p>
 <ul>
 <li><b>Chapter 1:</b> coffee $10, bread $15, apple $20, juice $20, cookies $30, strawberry cake $35 a slice, choux $35.</li>
 <li><b>Chapter 2:</b> coconut $30, ice cream $15 per scoop (a three-scoop glass is $45).</li>
@@ -134,7 +134,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <h2 id="days"><span class="n">3</span>Days and chapters</h2>
 <div class="card">
 <p style="margin-top:0"><b>What comes on which day, and the money.</b> <small>21 December, your notes; chapter 3 brought up to 23 December (fifteen days, new cookie days, shop). Kept here as the rule, updated with any balance change.</small></p>
-<figure class="big"><img src="days1221/screens.jpg" alt="Chapter 3 table with milk and cocoa on it; chapter 3 unlock card at 15 stars; chapter 3 shop with its three cards"><figcaption>1. Chapter 3&rsquo;s table: only creams and the bin below, milk and cocoa on top, bigger trays. 2. Chapter 3 opens for 15 stars with chapter 2 still shut. 3. Chapter 3&rsquo;s shop. Pictures of 21 December: the room, the drinks and the shop cards have changed since.</figcaption></figure>
+<figure class="big"><img src="days1221/screens.jpg" alt="Chapter 3 table with milk and cocoa on it; chapter 3 unlock card at 15 stars; chapter 3 shop with its three cards"><figcaption>1. Chapter 3&rsquo;s table: only creams and the bin below, milk and cocoa on top, bigger trays. 2. Chapter 3 opens for 15 stars with chapter 2 still shut. 3. Chapter 3&rsquo;s shop. Pictures of 21 December: the room, the drinks and the shop cards have changed since (the table and room now: report, Objects O1 and Backgrounds B1).</figcaption></figure>
 <p><b>Chapters 1 and 2: 12 days</b>, 10 main days and 2 bonus days. <b>Chapter 3: 15 days</b>, 12 main days and 3 bonus days (23 December). Chapters 2 and 3 each cost <b>15 stars</b> and open in either order; each is free once the chapter before it is finished.</p>
 <table class="mini"><tr><th>Day</th><th>Chapter 1 (truck)</th><th>Chapter 2 (beach)</th><th>Chapter 3 (cabin): new cookie</th></tr>
 <tr><td>1</td><td>Apple, bread, coffee</td><td>Ice cream (2 flavours)</td><td>Green tree (green cream, yellow cream line, jar); pink snowflake mitten</td></tr>
@@ -159,12 +159,11 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <li><b>Chapter 3 tutorial</b> (23 December): after the tree and the milk, the player rests a cookie on the holding plate, brings it back, and throws it in the trash can.</li>
 <li><b>Ads in this release</b> (23 December): none between days. A finished day played again, and Restart inside a day, show an ad every time (45 s apart at least; none with Remove Ads).</li>
 <li><b>Locked shop cards</b> (23 December): the lock only, no words.</li>
-<li><b>Test builds only</b>: 100 stars, $ 1000, the map&rsquo;s SHOP button, COOKIES: ALL on chapter 3&rsquo;s map. Store players get none.</li>
-<li><b>Chapter 3 shop</b> (23 December): four coin cards, $890 in all, about four days of chapter 3; the table is in the next card. No longer sold: the big cocoa jar and the second milk bottle (milk and cocoa serve 4 for everyone); the serving plate is on the table from the start. The warm oven card became the third oven.</li>
+<li><b>Test builds only</b>: 100 stars, $ 1000, the map&rsquo;s SHOP button, COOKIES: ALL on chapter 3&rsquo;s map, the Skip tutorial button, the served count on the day-end card. Store players get none; the store build (2026.12.23 (11)) has them switched off in the code, so Apple&rsquo;s reviewer gets none either.</li>
+<li><b>Chapter 3 shop</b> (23 December): four coin cards, $790 in all (the Extra mug is $ 100 since 23 December night), about three days of chapter 3; the table is in the next card. No longer sold: the big cocoa jar and the second milk bottle (milk and cocoa serve 4 for everyone); the serving plate is on the table from the start. The warm oven card became the third oven.</li>
 <li><b>Stars:</b> up to 36 in chapters 1 and 2, 45 in chapter 3. At 2 to 3 stars a day, the first 15 come around chapter 1&rsquo;s day 6, the second chapter&rsquo;s by the end of chapter 1, if you spend none in the star shop.</li>
 </ul>
 <p><b>Saves:</b> a player&rsquo;s days stay where they are (day 6 stays day 6); a player who finished chapter 1 keeps chapter 2 open. Checked on your own save in the editor.</p>
-<p><b>Not drawn yet (23 December):</b> the small tray under the cocoa bag and mug, the blue cloth under the milk, the new cleaning cloth. The rules above work without them.</p>
 
 </div>
 <div class="card">
@@ -208,7 +207,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <li><b>Thinking:</b> a customer thinks 2 s (three dots) before the order shows; nothing can be served meanwhile and patience starts after.</li>
 <li><b>Patience and serving:</b> every served item fills the customer's patience up to the next whole flower.</li>
 <li><b>Tip levels</b> (shown on the receipt; the money is not changed): by the flowers left when the order is finished. Perfect = all (chapter 2: three or four), green with a PERFECT! tag; Nice = two, yellow with a NICE! tag; Just OK = one, grey. The perfect sound goes with Perfect. In every chapter the receipt shows for a moment (0.35 s) and flies to the hen (chapter 3 since 23 December, chapters 1 and 2 since that night).</li>
-<li><b>Stars for a day:</b> 3 = every customer served whole, 2 = 80 % (rounded; 90 % until 19 November), 1 = more than half.</li>
+<li><b>Stars for a day</b> (chapters 1 and 2): 3 = every customer served whole, 2 = 80 % (rounded; 90 % until 19 November), 1 = more than half. Chapter 3 goes by the day&rsquo;s money (section 3).</li>
 <li><b>Day's pay at the day's end:</b> 1 star $ 100, 2 stars $ 150, 3 stars $ 200 (since 20 December; before: $ 10, $ 30, $ 60). A day pays up to its best: a better result later pays only the difference.</li>
 <li><b>A day's end, restart or leaving</b> stops the whole kitchen: ovens, mixer and board are cleared, trees are full again.</li>
 <li><b>Map:</b> when a new day has been finished the truck drives along the line to the next day, then the day card opens.</li>
@@ -250,7 +249,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 10</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
 <tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 11 (bonus)</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
 <tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 12 (bonus)</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr><td colspan="7" style="padding:6px 6px 2px"><b>Chapter 3</b> (23 December; one customer at the counter, no patience; customers for each star by day in section 3)</td></tr>
+<tr><td colspan="7" style="padding:6px 6px 2px"><b>Chapter 3</b> (23 December; one customer at the counter, no patience; the money for each star by day in section 3)</td></tr>
 <tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch3 days 1 to 15</td><td>150 s</td><td>10 s or more</td><td>11 to 14 (15 can walk in)</td><td>none</td><td>1 to 2 cookies</td><td>none</td></tr>
 </table>
 <p style="font-size:13px">The "order count in the day's data" (9 to 20) is left over from before 13 October: it no longer ends the day, limits customers or sets dusk. Dusk and night follow the clock (65 % and 85 % of the day). Switching days back to an order count is a small change if you want it. The real number of customers each day is not logged yet.</p>
