@@ -44,7 +44,15 @@ public static class Chapter
     public static float PayFactor(int chapter) => Pay.TipsOnly ? 1f : PayFactors[Mathf.Clamp(chapter - 1, 0, PayFactors.Length - 1)];   // no factor with tips and a day's pay (20 December 2026)
     public static int Count = 3;                   // chapter 3 is on since 21 December 2026 (the owner: the Christmas release with chapter 3); a field so a recipe can still flip it
     /// Test builds (TestFlight and development builds, never the store's) run with chapter 3 on (21 December 2026).
-    public static bool TestBuild => !Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild());
+    public static bool TestBuild => !StoreBuild && !Application.isEditor && (Debug.isDebugBuild || AdsInitializer.IsTestFlightBuild());
+    /// Set to true for the build that goes to the store (and back to false after it): Apple's reviewer runs the store
+    /// build with a sandbox receipt, which reads as a TestFlight build, so without this they would get the testers'
+    /// extras: 100 stars, $ 1000, the map's SHOP and COOKIES buttons, the "Skip tutorial (test)" button, the served
+    /// count line (bug scan, 23 December 2026). The ads' test mode, the interstitial skip and the analytics environment
+    /// stay on the receipt check: they keep reviewer and tester runs out of the real numbers.
+    public static readonly bool StoreBuild = false;
+    /// The testers' on-screen extras outside Chapter.TestBuild (the skip button, the count line).
+    public static bool TestExtras => !StoreBuild && (Application.isEditor || AdsInitializer.IsTestFlightBuild());
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void TestChapters() { if (TestBuild) Count = Mathf.Max(Count, 3); }
 

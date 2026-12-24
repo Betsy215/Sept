@@ -18,9 +18,10 @@ the October notes moved to `Docs/history/`.
 ## 1. State of the project
 
 **THIS BRANCH (`worktree-recipe-flow`) holds the chapter 3 release (Christmas 2026). Not merged into main; TestFlight
-test builds 2026.12.21 (0) to 2026.12.23 (5). What was committed after (5) on 23 December 2026 waits for build (6):
-among it rounds 8 and 9 (commits c896f38c, a3a5030c: the third oven card, chapter 3's fifteen days and star counts,
-the new cookie days, the cocoa station). Live is 2026.12.17 (0) from main. No store submission or release of the branch without the owner's yes.** On this branch
+test builds 2026.12.21 (0) to 2026.12.23 (10), the last two, (9) and (10), VALID on TestFlight on 23 December 2026 night (build (10)
+has the holding-plate lesson's line "You can hold cookies here to use later"). Made after (10), the same night, and
+in no build yet: chapter 3's stars by the day's money, the Extra mug at $ 100, the receipt's flight to the hen in
+chapters 1 and 2 (section 10). Live is 2026.12.17 (0) from main. No store submission or release of the branch without the owner's yes.** On this branch
 `Docs/architecture.md` and `Docs/systems/*.md` describe the branch (each says which parts and when); section 6
 below still describes the live game. What the branch changes, and where it is written:
 
@@ -44,9 +45,9 @@ below still describes the live game. What the branch changes, and where it is wr
   CLAUDE.md money rule (whole dollars, `Money.Whole`, `Money.Format`, `CanAfford`) is unchanged. `systems/05`.
 - **Chapter 3, the cookie cafe** (winter cabin): fifteen days of 150 s; nine cookie designs that come on days 1 to 11
   (`Chapter3Proto.Designs`), cream rack, decorating board and jar, ovens of the game's kitchen, customers who sit down
-  at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars count the customers served at
-  the counter against `DayGuests` (6 to 9 by day; from the model `Docs/tools/c3_day_model.py`); the tables pay a tip
-  and never count. Four coin cards (`CookieShop`) and the star shop's second table. Section 10 has the state; the day
+  at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars go by the day's money (its tips,
+  the tables' $ 5 included) against `DayMoney` ($ 30 to 55 by day; since 23 December 2026 night, before that by the
+  customers served at the counter). Four coin cards (`CookieShop`) and the star shop's second table. Section 10 has the state; the day
   table is in `systems/08`, shop and money in `systems/05`. `Docs/chapter3-prototype.md` (the flow of a day, art, code
   map) was last verified on 21 December 2026: where it differs, these are newer.
 - **Shop by chapter**: every card listed in every chapter; cards for another chapter locked with their chapter
@@ -358,7 +359,7 @@ owner's yes each time.
 ## 10. Open work
 
 See the report's Next and MVP and `Docs/TODO.md`. On 23 December 2026: 2026.12.17 (0) is live; the product page test
-runs since 22 December; the chapter 3 release (branch `worktree-recipe-flow`, test builds up to 2026.12.23 (5)) waits
+runs since 22 December; the chapter 3 release (branch `worktree-recipe-flow`, test builds up to 2026.12.23 (10)) waits
 on the owner's test rounds and yes.
 
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
@@ -367,10 +368,17 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
 - **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
   table; the star shop's Dining table, 12 stars, "Add one more dining set in the cabin", adds the second), order a drink and leave an empty plate to wipe.
-- **Stars:** the customers served at the counter against `Chapter3Proto.DayGuests` = 6,6,6,7,7,7,7,7,8,8,8,8,9,9,9
-  (3 stars = that many, 2 = 80 % rounded, 1 = more than half; `EndDay`). Table drinks and wiping pay the table's tip
-  and never count. The numbers come from `Docs/tools/c3_day_model.py` (slow player about 5 customers, average 7,
-  quick 9).
+- **Stars:** by the day's money since 23 December 2026 night (owner: "use money to measure stars for chapter 3 so we
+  don't have to count customers, for money, choose balance ... consider that most of customers sit on the table in a
+  level"). The money = the day's tips (`ScoreManager.PaidTipsToday`): the counter's $ 1 to 5 by speed and $ 5 for
+  each table cleaned; not the day's pay. `Chapter3Proto.DayMoney` = 30,35,35,40,40,40,35,40,40,40,40,40,55,55,55
+  (3 stars = that many dollars, 2 = 80 % rounded, 1 = more than half; `MoneyStars`, `StarsNow`, `EndDay`). The hen's
+  stars light up during the day as the money grows (`Hud` → `StarProgressBar.Live`). From the day model (one table,
+  two ovens; `Docs/economy-2026-12-23.md`, last section): an average player earns $ 55 to 63 a day ($ 50 on day 7), a slow one
+  about $ 40, a very slow one about $ 30, a careful one about $ 80; a second table adds about $ 10, so the Dining table now helps
+  the stars. `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9) is no longer the star rule: it only sets the length of the
+  line outside the window (`FillLine`). Until that night the stars counted the customers served at the counter
+  against `DayGuests`.
 - **New cookies by day** (`Designs`): day 1 green tree (green cream, yellow cream zig-zag, jar: "36j") and pink snowflake mitten (four creams on day
   1: green, yellow, pink, white);
   day 2 gingerbread in a red dress; day 3 white tree; day 4 gingerbread in overalls and hot cocoa; day 5 cabin with
@@ -392,7 +400,8 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
 - **Day 1 tutorial** (`Chapter3Tutorial`): after the example tree and the milk it has the player use the holding plate
   and the trash can once each (owner, 23 December 2026): a cookie from a tray, one cream on it ("Tap the pink cream,
   then the cookie": the cream an open design of that shape starts with, `FirstCream`), "Tap the holding plate: the
-  cookie waits there", "Tap the cookie to bring it back", "Don't need it? Tap the trash can, then the cookie". The day
+  cookie waits there", "You can hold cookies here to use later" (the owner's words, 23 December 2026 night; the hand
+  points at the cookie to tap back; it said "Tap the cookie to bring it back"), "Don't need it? Tap the trash can, then the cookie". The day
   stays held (`tutHold`) to the end of the tutorial, the first table cleaned: one customer only, nobody else walks in
   before that (owner, 23 December 2026 night). All its words: report, Q&A, "Chapter 3 tutorial texts".
 - **Receipts in chapter 3** (owner, 23 December 2026 night): the pill shows over the person (over the seat they go to
@@ -400,7 +409,11 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   cleaned; `SeatReceipt` 345 over the seat's place; on the tutorial day, while the day is held, over the counter
   head so the lesson's note does not cover it), stays 0.35 s after its pop and flies to the hen, shrinking
   (`Chapter3Proto.ReceiptOver`,
-  `SimpleScorePopup.NextFlyToScreen`, `FlyAndDestroy`). Chapters 1 and 2 keep their receipt as it was.
+  `SimpleScorePopup.NextFlyToScreen`, `FlyAndDestroy`). Chapters 1 and 2 since the same night (owner: "did we change
+  the receipt card style to all chapters? if so, apply fly to all chapters"; it is the same card): their receipt
+  shows where it always did (the served side, the old height), stays the same 0.35 s and flies to the hen
+  (`OrderSystem.CompleteOrder` sets `NextFlyToScreen` from `MoneyFlipClock.HenScreenPoint`); the Day 0 tutorial's
+  `HoldNext` still keeps it for the tip note first.
 - **Test builds only** (`Chapter.TestBuild`: TestFlight or a development build; never a store player): 100 stars
   (`SessionManager.TestStars`), $ 1000 once per game (`TestMoney`, `SessionData.testMoneyGiven`), the map's SHOP
   button, and on chapter 3's level map COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, PlayerPrefs): every
@@ -424,7 +437,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   on replay everytime"): no ad when a new day starts or after a finished day (`InterstitialAdService.NewDayAdsOn`
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
   first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
-- **Shop** (`CookieShop`): Big decorating tray $ 150 (after day 2), Extra mug $ 200 (after day 4), Third oven $ 240
+- **Shop** (`CookieShop`): Big decorating tray $ 150 (after day 2), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
   (after the second oven; works in every chapter), Big baking sheet $ 300. The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper

@@ -33,7 +33,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// A second way to play, switched on the start card (owner, 20 December 2026: "I am thinking we would remove the
     /// patient system for this chapter, and since we have a fixed amount of time per day ..."): nobody has a waiting
     /// bar and nobody leaves unserved; the day lasts DaySeconds; customers keep walking in SpawnGap after the last
-    /// one, whenever the counter is free; the stars count the customers served at the counter against GuestsPerDay.
+    /// one, whenever the counter is free; the stars go by the day's money (DayMoney, 23 December 2026; they counted
+    /// the customers served at the counter against GuestsPerDay before).
     public static bool NoPatience = true; public static float DaySeconds = 150f;
     private int servedAtCounter;
     /// The simpler flow (owner, 20 December 2026: "The place the cookies goes on serve plate and then go to serve. It's a
@@ -306,6 +307,20 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// stars), 7 in the middle, 8 on the last main days, 9 on the bonus days. Two stars at 80 %, one at more than half
     /// (EndDay). Was 6,6,7,7,7,7,8,8,8,8,9,9 over twelve days (timing test of 21 December 2026).
     public static readonly int[] DayGuests = { 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9 };
+    /// The stars go by the day's money, not by counted customers (owner, 23 December 2026 night: "use money to measure
+    /// stars for chapter 3 so we don't have to count customers, for money, choose balance ... consider that most of
+    /// customers sit on the table in a level"). The money = the day's tips: the counter's by speed ($ 1 to 5) and $ 5
+    /// for each table cleaned. Three stars at this many dollars, two at 80 % (rounded), one at more than half (MoneyStars).
+    /// From the day model (Docs/economy-2026-12-23.md, one table, two ovens): an average player earns $ 55 to 59 a day,
+    /// a slow one about $ 40, a very slow one about $ 30, a careful one $ 80; a second table adds about $ 10. The numbers
+    /// keep the chances the customer counts gave, with the owner's two easings of the same night (day 7 asks less, days
+    /// 9 to 12 no more than days 4 to 8); day 1 is the gentlest; the bonus days ask what an average player earns.
+    public static readonly int[] DayMoney = { 30, 35, 35, 40, 40, 40, 35, 40, 40, 40, 40, 40, 55, 55, 55 };
+    public static int MoneyForStars = 40;
+    public static int MoneyStars(float earned, int target) => earned >= target ? 3 : earned >= Mathf.RoundToInt(target * 0.8f) ? 2 : earned * 2f > target ? 1 : 0;
+    /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
+    private int StarsNow() => MoneyStars(Real ? (level.scoreManager != null ? level.scoreManager.PaidTipsToday : 0f) : money, MoneyForStars);
+    private int liveStars = -1;
     public static string ShapeName(string picture) => DesignName(picture);
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
     private const float ShelfX = 0.37f, ShelfTop = 194f / 1564f;   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
@@ -336,7 +351,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private IEnumerator BeginInGame()
     {
         yield return null;                                                               // the canvas has its size from the second frame
-        var day = DayInChapter; GuestsPerDay = DayGuests[day - 1];
+        var day = DayInChapter; GuestsPerDay = DayGuests[day - 1]; MoneyForStars = DayMoney[day - 1]; liveStars = -1;
         openDay = day; allCookies = TestAllCookies; arrangeNext = day >= 2; BeginDay(allCookies ? 4 : DayShapes[day - 1], DayCreams[day - 1]);   // from day 2 the kitchen is arranged first (Chapter3Kitchen.cs)
         // a shape that opens today has its card, the first time the day is played (below, in its own routine: BeginDay
         // stops every routine of this screen, so nothing may wait in this one after it)
@@ -653,6 +668,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private void Hud()
     {
         if (moneyTxt != null) moneyTxt.text = Money.Format(money);
+        // the hen's stars light up as the day's money grows (the stars go by money since 23 December 2026)
+        if (Real && running && level.scoreManager != null && level.scoreManager.starProgressBar != null) { var now = StarsNow(); if (now != liveStars) { liveStars = now; level.scoreManager.starProgressBar.Live(now); } }
         if (guestsTxt == null) return;
         var left = Mathf.Max(0, Mathf.CeilToInt(DaySeconds - clock));
         guestsTxt.text = NoPatience ? (left / 60) + ":" + (left % 60).ToString("00") + "   served " + servedAtCounter + (Real ? " / " + GuestsPerDay : "") : "Customer " + Mathf.Min(spawned, GuestsPerDay) + " / " + GuestsPerDay;
@@ -1521,7 +1538,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         running = false;
         if (NoPatience) wholeServed = servedAtCounter;
-        var stars = wholeServed >= GuestsPerDay ? 3 : wholeServed >= Mathf.RoundToInt(GuestsPerDay * 0.8f) ? 2 : wholeServed * 2 > GuestsPerDay ? 1 : 0;
+        var stars = StarsNow();   // by the day's money (it counted wholeServed against GuestsPerDay until 23 December 2026)
         if (Real) { level.Chapter3DayDone(stars); return; }   // the game's own day-end card
         var dim = Full("Dim", root, null); dim.color = new Color(0f, 0f, 0f, 0.6f); dim.raycastTarget = true;
         var paper = Img("Paper", dim.rectTransform, Resources.Load<Sprite>("Map/day_paper"), new Vector2(0f, 40f), new Vector2(800f, 860f)); paper.preserveAspect = false;
@@ -1529,7 +1546,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         Txt("Title", paper.rectTransform, "DAY DONE", 90f, ink, new Vector2(0f, 270f), new Vector2(700f, 120f));
         var star = Resources.Load<Sprite>("UI/star_icon");
         for (var k = 0; k < 3; k++) { var st = Img("Star", paper.rectTransform, star, new Vector2(-150f + k * 150f, 130f), new Vector2(120f, 120f)); st.color = k < stars ? Color.white : new Color(0.3f, 0.3f, 0.3f, 0.5f); }
-        Txt("Line1", paper.rectTransform, NoPatience ? "Served: " + wholeServed + "  (" + GuestsPerDay + " for three stars)" : "Served in full: " + wholeServed + " of " + GuestsPerDay, 50f, ink, new Vector2(0f, 0f), new Vector2(700f, 70f));
+        Txt("Line1", paper.rectTransform, NoPatience ? "Served: " + wholeServed + "  (" + Money.Format(MoneyForStars) + " for three stars)" : "Served in full: " + wholeServed + " of " + GuestsPerDay, 50f, ink, new Vector2(0f, 0f), new Vector2(700f, 70f));
         Txt("Line2", paper.rectTransform, "Earned: " + Money.Format(money), 50f, ink, new Vector2(0f, -80f), new Vector2(700f, 70f));
         var again = Img("Again", paper.rectTransform, Resources.Load<Sprite>("UI/cookie_replay"), new Vector2(0f, -250f), new Vector2(190f, 186f)); Tap(again, () => BeginDay(shapesOpen));
         var menu = Img("Menu", paper.rectTransform, Resources.Load<Sprite>("UI/cross"), new Vector2(340f, 360f), new Vector2(96f, 96f)); Tap(menu, StartCard);
@@ -1722,7 +1739,7 @@ public static class CookieShop
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
         new Def { name = Oven,  price = 240, shownName = "Third oven",       words = "One more oven\nin the kitchen",   icon = "Cookies/C3ShopOven" },   // the third oven since 23 December 2026 evening (owner: "This one should just be the third oven ... use the name and description similar to the second oven"); the old card sells the second only; was the warm oven, $120, ovens a third faster
         new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },
-        new Def { name = Mug,   price = 200, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
+        new Def { name = Mug,   price = 100, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
         // ordered waits on it) and a second milk bottle (twice the milk before a kitchen trip)
         new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Two cookies wait\nfor their orders", icon = "Cookies/C3ShopPlate" },

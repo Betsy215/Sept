@@ -36,7 +36,8 @@ hold the owner's current asks; this file holds what is left over in the code and
   - The "NEW COOKIE!" cards show on every play of a day not yet done (no seen flag), so again after a zero-star day.
   - The day model (`Docs/tools/c3_day_model.py`) bakes 8 s and makes a cocoa in 0.8 s; the game bakes 3 s and the cocoa
     station takes 3 s. With the game's values the counts rise by about 0.3 and two tables cost up to 0.7 of a customer
-    (the model says about 0.5): `DayGuests` still fits; update the model when the numbers are next touched.
+    (the model says about 0.5). Since 23 December 2026 night the stars go by the day's money (`DayMoney`, from the
+    economy check's model, not this one): this file's model no longer sets a rule; bring it to the code or drop it.
   - `Chapter3Proto.DayCreams` is not read (the rack fills by the open designs).
 - [ ] **Chapter 3, art still open** (`Docs/chapter3-prototype.md`):
   - Seated sprites (`Resources/Customers/Winter/Sit`, `Store/characters/seated_2026-12-21/notes.md`): the Chef's apron
@@ -153,7 +154,7 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 - [ ] Chapter 3: day 1 the tutorial, green tree and striped mitten (cards), milk only; from day 2 the kitchen arranged
   first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
   bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they
-  leave, wipe and its tip; stars by counter customers (day 1: 6 / 5 / 4); the kitchen bakes onto the trays; evening and
+  leave, wipe and its tip; stars by the day's money (day 1: $ 30 / 24 / 16; the hen's stars light up during the day); the kitchen bakes onto the trays; evening and
   night, snowy kitchen window; day-end card, shop with chapter 3 background and its cards (Big decorating tray after day
   2, Extra mug after day 4, Third oven after the second, Big baking sheet); Restart, Home.
 - [ ] Shop in each chapter: every card listed, the others locked with their chapter.
@@ -161,7 +162,8 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 
 - [ ] Fresh install: tracking prompt once; the tutorial plays (apple tree tap, kitchen swipe); Let's go opens the map.
 - [ ] Day 1 has no arrangement; day 2 shows the arranging lesson; no ad before day 3, one after Play from day 3.
-- [ ] Two customers, thinking dots, flowers wilt and refill on each serve; receipt tip levels right.
+- [ ] Two customers, thinking dots, flowers wilt and refill on each serve; receipt tip levels right; the receipt flies
+      to the hen (chapters 1 and 2 since 23 December 2026 night; on Day 0 it waits for the tip note first).
 - [ ] Day ends after the clock and the last customer; dusk and night on the way; stars by customers served.
 - [ ] Kitchen: ovens and the picker, choux and cake flow (mixer, board), arranging (red blocks Ready); stops at day end.
 - [ ] Day 3 candy gift once; candies in the shop after day 3.

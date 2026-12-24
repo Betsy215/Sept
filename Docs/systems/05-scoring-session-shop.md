@@ -24,6 +24,9 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
   gain. Tips are paid in full on a replay (`payFactor` is 1); `Chapter.PayFactor` is 1 for every chapter.
 - The day-end card: first row "Day's pay" (what was paid now), second row "Tips"; no star line
   (`DayEndPreview.SaleWords`, `LevelManager.ShowLevelCompletePopup`). The receipt over a customer: one line, "Tip: $ 5".
+  In every chapter it stays 0.35 s and flies to the hen, shrinking (0.45 s; `SimpleScorePopup.NextFlyToScreen`,
+  `FlyAndDestroy`): chapter 3 since 23 December 2026 (`Chapter3Proto.ReceiptOver`), chapters 1 and 2 since that night
+  (`OrderSystem.CompleteOrder`, `MoneyFlipClock.HenScreenPoint`); a `HoldNext` (the Day 0 tip note) is waited out first.
 - Old saves (`SessionData.payVersion` 0): `MigrateToDayPay` counts every finished day as paid for its best stars; the
   coins stay. Analytics `dayEarnings` = tips + the day's pay paid now (it was the level score).
 - Prices went to about a third (a day pays about 150 to 280): the scene's cards by `Docs/tools/shop_prices.py`
@@ -86,10 +89,12 @@ lost (`CustomersLost`, including those served in part).
   purchase) + `starsGranted` (the day 9 gift, the test button) + `starsFromCoins` (the `CoinStar` card) − `starsSpent`.
   A new game keeps only `starsBought` (`StartNewSession`). Test builds add `TestStars` (100) on top; opening chapter 2
   or 3 on the game map spends 15 (`StarPrice`, `systems/08`).
-- A chapter 3 day counts its own stars (`Chapter3Proto.EndDay`) and forces them on the bar (`StarProgressBar.Force`):
-  the customers served at the counter against `DayGuests` (6 to 9 by day), 3 = all, 2 = 80 % rounded, 1 = more than
-  half. The tables' drinks and wipes never count: in the day model (`Docs/tools/c3_day_model.py`) one table against
-  two moves the count by about half a customer, so only the counter is fair to every player. Day table: `systems/08`.
+- A chapter 3 day counts its own stars (`Chapter3Proto.StarsNow`, `EndDay`) and puts them on the bar (`StarProgressBar.Live`
+  while the day runs, `Force` at its end): since 23 December 2026 night by the day's money, `ScoreManager.PaidTipsToday`
+  (counter tips and the $ 5 of each table cleaned; not the day's pay), against `DayMoney` ($ 30 to 55 by day): 3 = that
+  many dollars, 2 = 80 % rounded, 1 = more than half (`MoneyStars`). The tables count now, through their tip: a second
+  table is worth about $ 10 a day in the model. Before that night: the customers served at the counter against
+  `DayGuests`. Day table: `systems/08`.
 - A day with no star is not saved as done (zero-star rule, `LevelManager.NoStar`; `systems/08`).
 
 ## The save (`Session/SessionManager.cs`)
@@ -154,7 +159,7 @@ change. Fields, by group:
   | Card (`itemName`) | Price | Effect | Locked until |
   | --- | --- | --- | --- |
   | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | "After day 2" of chapter 3 (`BoardOpen`) |
-  | Extra mug (`C3ShopMug`) | $ 200 | A second red mug at the cocoa station | "After day 4" (`CocoaShopOpen`) |
+  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station | "After day 4" (`CocoaShopOpen`) |
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
   | Big baking sheet (`C3ShopSheet`) | $ 300 | 6 cookies a batch, not 4 (`Batch`) | |
 

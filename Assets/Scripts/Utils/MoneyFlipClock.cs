@@ -10,6 +10,14 @@ using UnityEngine;
 /// on 13 October: the flipping looked odd.)
 public class MoneyFlipClock : MonoBehaviour
 {
+    /// Where the hen is on the screen: a receipt flies there (chapters 1 and 2 as chapter 3, owner, 23 December 2026
+    /// night: "did we change the receipt card style to all chapters? if so, apply fly to all chapters").
+    public static Vector2? HenScreenPoint()
+    {
+        var clock = FindObjectOfType<MoneyFlipClock>(); var cam = Camera.main; if (clock == null || cam == null) return null;
+        foreach (var r in clock.GetComponentsInChildren<SpriteRenderer>()) if (r.name == "Hen") return cam.WorldToScreenPoint(r.bounds.center);
+        return null;
+    }
     public static Vector3 Position = new Vector3(-0.12f, -0.02f, 0f);  // just right of the truck button, its bottom on the truck's line, a little lower (owner, 13 October)
     public const float Width = 1.15f, Height = 0.5f;                  // world units, the fallback board; the truck button is about 1.0 x 0.6
     public const float HenScale = 0.5f;                               // the owner's 236 x 222 hen (her kitchen layer export, 2x) at 100 px per unit: 1.18 x 1.11 units

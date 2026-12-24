@@ -73,7 +73,7 @@ the next Map), `worldTruckAt`, `worldZoomNow`, `truckStoodAt`; `Chapter3Proto.Da
 | Customers | `Customer/CustomerManager.cs`, `CustomerController.cs`, `*Customer.cs` | One arrival per beat while the clock runs, two slots | `systems/02` |
 | Food on the table | `ItemsAndOrders/ServeableItem.cs`, `DraggableFood.cs`, `Refill/*`, `Utils/TableLayer.cs`, `Utils/FixedStation.cs`, `Food/*` | Tap serves, drag only while arranging | `systems/03` |
 | Kitchen | `Kitchen/*`, `Food/FoodInKitchen/*` | Ovens with a recipe picker, the choux and cake flow, fruit, blender, arranging, the kitchen clock | `systems/04` |
-| Money and stars | `Scoring/ScoreManager.cs`, `Utils/Money.cs` (`Pay`), `StarRule.cs`, `StarProgressBar.cs`, `SimpleScorePopup.cs` | A tip of $ 1-5 per order (food pays nothing, `Pay.TipsOnly`) and the day's pay 100 / 150 / 200 by stars; stars from customers served | `systems/05` |
+| Money and stars | `Scoring/ScoreManager.cs`, `Utils/Money.cs` (`Pay`), `StarRule.cs`, `StarProgressBar.cs`, `SimpleScorePopup.cs` | A tip of $ 1-5 per order (food pays nothing, `Pay.TipsOnly`) and the day's pay 100 / 150 / 200 by stars; stars from customers served (chapter 3: from the day's money, `Chapter3Proto.DayMoney`); the receipt flies to the hen in every chapter | `systems/05` |
 | Save | `Session/SessionManager.cs` (`SessionData`) | One JSON blob in PlayerPrefs | `systems/05` |
 | Shop | `Shop/ShopManager.cs`, `ShopCookies.cs`, `ShopGlass.cs`, `ShopFlourish.cs` | Tabs Stars / Coins / $, cookie cards, the book; every card listed, those for other chapters locked (`UsableChapters`) | `systems/05`, `Docs/shop-chapters-2026-12-21.md` |
 | Map and chapters | `Map/MapScreen.cs`, `Map/Chapter.cs` | The game map, unlock with stars, chapter pages, days per chapter, star days, bonus days | `systems/08` |
@@ -92,7 +92,7 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
 
 | Want to | Go to |
 | --- | --- |
-| Tune a day (length, beat, order size, patience) | `Assets/Entity/Level<N>Data.asset`; the scene's `LevelManager.allLevels` holds Level1..12 then Level17..32, picked by `Chapter.LevelSlotOf`. Chapter 3: the statics at the top of `Chapter3Proto` (`DaySeconds`, `DayGuests`, `Designs`, ...); `DayGuests` comes from the model `Docs/tools/c3_day_model.py` (change the rule there too and run it). Update the Mechanisms page |
+| Tune a day (length, beat, order size, patience) | `Assets/Entity/Level<N>Data.asset`; the scene's `LevelManager.allLevels` holds Level1..12 then Level17..32, picked by `Chapter.LevelSlotOf`. Chapter 3: the statics at the top of `Chapter3Proto` (`DaySeconds`, `DayMoney`, `Designs`, ...); `DayMoney` (the dollars a day asks for three stars, 23 December 2026) comes from the day model of `Docs/economy-2026-12-23.md` (last section); `DayGuests` now only sets the line outside the window. Update the Mechanisms page |
 | Change days per chapter or add a chapter | `Map/Chapter.cs` (`DaysPerChapter`, `BonusDaysIn`, `Count`, `LevelSlot`), the assets in `allLevels`, `Resources/Chapter<n>`, a star list (one place per day) and place in `MapScreen`; chapter 3 also `DayGuests`, `DayShapes`, `DayCreams` in `Chapter3Proto` (one entry per day). A changed length needs a save move like `SessionManager.MigrateToTwelveDays`, except in the last chapter (chapter 3 went from 12 to 15 days on 23 December 2026 with none) |
 | Change which day brings a recipe | `SessionManager.RecipeDays` / `UpgradeDays` |
 | Change a chapter's star price | `SessionManager.Chapter2StarPrice` / `Chapter3StarPrice` |

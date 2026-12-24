@@ -1269,6 +1269,14 @@ public class SessionManager : MonoBehaviour
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
                 var gift = GiveTestMoney();
+                // A game that spent a test build's 100 stars and is now opened by the store game (a tester's phone after the
+                // release) would show 0 stars and lose the next ones it earns to the hidden debt: the debt is forgiven once
+                // (23 December 2026). A store player never has one.
+                if (!Chapter.TestBuild && !Application.isEditor)
+                {
+                    var owed = currentSession.starsSpent - (GetTotalStars() + currentSession.starsBought + currentSession.starsGranted + currentSession.starsFromCoins);
+                    if (owed > 0) { currentSession.starsGranted += owed; gift = true; }
+                }
                 if (gift || moved || (currentSession.purchasedFoodItems != null && currentSession.purchasedFoodItems.Count != before)) SaveSession();
             }
             catch (Exception e)

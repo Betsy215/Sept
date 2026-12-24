@@ -120,34 +120,38 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
 
 ## Chapter 3's days (`Chapter3/Chapter3Proto.cs`)
 
-Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayGuests`, `DayShapes` and `DayCreams`
+Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayMoney`, `DayGuests`, `DayShapes` and `DayCreams`
 (`DayCreams` is not read: a cream is on the rack when an open design uses it). A design opens on its `day` in
 `Designs` (shape, `steps`, `after`) with a "NEW COOKIE!" card; hot cocoa on `CocoaDay` 4 with a "NEW RECIPE!" card.
 Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 6 yellow), `j` the decorating jar.
 
-| Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (customers served at the counter) |
+| Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (the day's money, $) |
 | --- | --- | --- | --- | --- |
-| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 6 / 5 / 4 |
-| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 6 / 5 / 4 |
-| 3 | White Christmas tree | tree `03j` | 3 | 6 / 5 / 4 |
-| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 7 / 6 / 4 |
-| 5 | Cabin with round windows | cabin `16` | + cabin | 7 / 6 / 4 |
-| 6 | nothing | | 4 | 7 / 6 / 4 |
-| 7 | Striped mitten | mitten `6450` | 4 | 7 / 6 / 4 |
-| 8 | nothing | | 4 | 7 / 6 / 4 |
-| 9 | Chocolate gingerbread | man `102` | 4 | 8 / 6 / 5 |
-| 10 | nothing | | 4 | 8 / 6 / 5 |
-| 11 | Snowy cabin | cabin `106` | 4 | 8 / 6 / 5 |
-| 12 | nothing | | 4 | 8 / 6 / 5 |
-| 13-15 (bonus) | nothing | | 4 | 9 / 7 / 5 |
+| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 30 / 24 / 16 |
+| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 35 / 28 / 18 |
+| 3 | White Christmas tree | tree `03j` | 3 | 35 / 28 / 18 |
+| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 40 / 32 / 21 |
+| 5 | Cabin with round windows | cabin `16` | + cabin | 40 / 32 / 21 |
+| 6 | nothing | | 4 | 40 / 32 / 21 |
+| 7 | Striped mitten | mitten `6450` | 4 | 35 / 28 / 18 |
+| 8 | nothing | | 4 | 40 / 32 / 21 |
+| 9 | Chocolate gingerbread | man `102` | 4 | 40 / 32 / 21 |
+| 10 | nothing | | 4 | 40 / 32 / 21 |
+| 11 | Snowy cabin | cabin `106` | 4 | 40 / 32 / 21 |
+| 12 | nothing | | 4 | 40 / 32 / 21 |
+| 13-15 (bonus) | nothing | | 4 | 55 / 44 / 28 |
 
-- **Stars** (`EndDay`): 3 = `DayGuests` customers served at the counter, 2 = 80 % of it (rounded), 1 = more than half.
-  Only counter customers count (`servedAtCounter`); a table's drink and wipe pay the table's tip and never count.
-- **Where the numbers come from:** `Docs/tools/c3_day_model.py`, a model of the 150 s day (a walk-in every 10 s at
-  most, 1.4 cookies an order, baking, a drink and a wipe for whoever sits): a slow player serves about 5, an average
-  one 7, a quick one 9; one table against two changes that by about half a customer, so the tables stay out of the
-  stars. 6 on days 1-3 (the average player gets three stars), 7 on days 4-8, 8 on days 9-12, 9 on the bonus days.
-  Change a rule: change the model, run it, then `DayGuests` and the Mechanisms page.
+- **Stars** (`StarsNow`, `MoneyStars`, `EndDay`; since 23 December 2026 night, the owner: "use money to measure stars
+  for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 80 % of it
+  (rounded), 1 = more than half. The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
+  $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The hen's stars light up as the money
+  grows (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
+  serve at the counter, now only sets the length of the line outside the window (`FillLine`).
+- **Where the numbers come from:** the day model of the economy check (`Docs/economy-2026-12-23.md`, last section;
+  one table, two ovens): an average player earns $ 55 to 63 a day ($ 50 on day 7), a slow one about $ 40, a very slow one
+  about $ 30, a careful one about $ 80; a second table adds about $ 10 (the Dining table helps the stars now). $ 30 on day 1 (the
+  gentlest), 35 on days 2-3 and on day 7 (the striped mitten, the hardest cookie), 40 on the other main days, 55 on
+  the bonus days (what an average player earns). Change a rule: run the model, then `DayMoney` and the Mechanisms page.
 - Creams go on in any order, each once (`CanAdd`); a cookie is a design when its steps fit it (`Fits`: the `after`
   pairs name creams that lie over others, the jar is last). The green tree is green cream, a yellow cream zig-zag,
   then the jar. The striped mitten takes yellow, blue, pink and white in any order, each as stripes; a part-made cookie

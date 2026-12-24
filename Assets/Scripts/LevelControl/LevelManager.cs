@@ -958,7 +958,7 @@ public class LevelManager : MonoBehaviour
     /// keeps none, so the receipt says it: customers served whole, and of the lost, how many left with part.
     private void ShowServedCountForTesters(RectTransform host)
     {
-        if (!(Application.isEditor || AdsInitializer.IsTestFlightBuild()) || orderSystem == null || chapter3) return;
+        if (!Chapter.TestExtras || orderSystem == null || chapter3) return;   // testers and the editor, never the store build (Chapter.StoreBuild)
         var t = host.Find("ServedCount");
         TMPro.TextMeshProUGUI label;
         if (t == null)

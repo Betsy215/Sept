@@ -466,6 +466,9 @@ public class SimpleScorePopup : MonoBehaviour
                 local.y = popup.defaultSpawnPosition.y - 40f;
                 rectTransform.anchoredPosition = local;
                 popup.moveUpDistance = RiseOverCustomer; popup.stayDuration = StayOverCustomer;
+                // chapters 1 and 2: the same short stay, then the flight to the hen (23 December 2026 night)
+                if (NextFlyToScreen.HasValue && RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, NextFlyToScreen.Value, cam, out var goal2))
+                { popup.flyTo = goal2 - new Vector2(r.center.x, r.center.y); popup.stayDuration = StayBeforeFlight; }
                 }
             }
         }

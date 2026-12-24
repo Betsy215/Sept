@@ -807,7 +807,7 @@ public class OrderSystem : MonoBehaviour
         // The receipt shows where this customer's bubble was and rises away (owner, 18 November 2026: "show it over the
         // served customer, rising away"); before, it sat in the middle and lay over the next customer's bubble
         var bubbleRoot = slots != null && order.slot >= 0 && order.slot < slots.Length ? slots[order.slot].root : null;
-        if (bubbleRoot != null) SimpleScorePopup.NextAtScreen = SimpleScorePopup.ScreenPointOf(bubbleRoot);
+        if (bubbleRoot != null) { SimpleScorePopup.NextAtScreen = SimpleScorePopup.ScreenPointOf(bubbleRoot); SimpleScorePopup.NextFlyToScreen = MoneyFlipClock.HenScreenPoint(); }   // then to the hen, as in chapter 3
 
         // The tip's level, by the flowers left now that the last item is served (23 November 2026): all of them (three
         // or four in chapter 2) = Perfect, two = Nice, one = Just OK; the receipt shows it (SimpleScorePopup)

@@ -117,6 +117,8 @@ public class StarProgressBar : MonoBehaviour
 
     /// The day's stars as counted elsewhere (a chapter 3 day counts its own customers; 21 December 2026).
     public void Force(int stars) { forced = Mathf.Clamp(stars, 0, 3); dayClosed = true; RefreshStars(); }
+    /// The same while the day runs: chapter 3's stars follow the day's money (23 December 2026).
+    public void Live(int stars) { forced = Mathf.Clamp(stars, 0, 3); RefreshStars(); }
     private int forced = -1;
 
     /// A customer's order has closed (served or lost): the stars may have changed though the money has not.

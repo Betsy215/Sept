@@ -15,7 +15,7 @@ public class TestTutorialSkip : MonoBehaviour
     private const string GameScene = "GameSceneOne";
 
     /// Only where our own testing happens: TestFlight builds (sandbox receipt) and the editor.
-    public static bool Allowed => Application.isEditor || AdsInitializer.IsTestFlightBuild();
+    public static bool Allowed => Chapter.TestExtras;   // was Application.isEditor || AdsInitializer.IsTestFlightBuild() until the store switch of 23 December 2026
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()

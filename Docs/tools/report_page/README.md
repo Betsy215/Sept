@@ -80,6 +80,13 @@ and have a submit button next to the input." So:
 
 ## Publishing
 
+- **The save script must not depend on an element that a clean-up can remove** (23 December 2026): the `#saved` status
+  label was deleted from the page that morning; after it the first Submit of a page load saved, then
+  `saved.textContent` threw, `busy` stayed true and every later Submit hung on "saving…" (the owner's answers of that
+  evening never reached `ticks/state`; they sent a screenshot). Fixed: `const saved=document.getElementById('saved')||{};`
+  and the catch body in its own `try`. After any change to the page's scripts or status elements, submit two boxes in a
+  row and read both back with `db_get`.
+
 - **The tick script saves only what was clicked** (4 December 2026): it re-reads `ticks/state` and writes the clicked ids on top. Before that it saved its whole in-memory copy, so a page left open undid any `db_write` I made after it loaded (the Q&A clear reset came back). After a `db_write`, read the doc again at the next session to confirm it held.
 
 - **Keep `<div id="lightbox"><img alt=""></div>` right before the scripts** (the 1 December clean-up deleted it and picture zoom was dead until 4 December). The same page's parts are handed to the 26 agent as `docs/report-kit/` in Betsy215/26 (4 December 2026).
