@@ -80,9 +80,11 @@ The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) an
 the AB test. I want to leave this test on for a while ... do analysis every day once a day"). Cron `7 12 * * *`.
 Each daily analysis carries the test's numbers (`Docs/tools/asc_ppo.py status`, App Store Connect's test page), and
 the days that ended with no star (`dayFinished`, `stars` 0). The new version on the recipe-flow branch waited for the owner's word; it came on
-23 December 2026 night: version 2026.12.23 (11) was submitted (23:48 PST) and goes live by itself once approved. The test keeps running through the
-release; from the live day on its numbers mix two versions of the page (new pictures and video on A, the old ones on
-B), so say so in each read. When the test ends the
+23 December 2026 night: version 2026.12.23 (11) was submitted (23:48 PST) and went live on 24 December 2026 at 06:45 PST
+(14:45 UTC; Apple's analytics days are UTC, so 24 December UTC is a mixed day: before / after comparisons use 23
+December UTC and earlier against 25 December UTC and later, and every day table is split by app version). The test
+keeps running through the release; from 24 December on its numbers mix two versions of the page (new pictures and
+video on A, the old ones still on B), so say so in each read. When the test ends the
 schedule below returns.
 
 Since 14 December 2026 the analysis is no longer made every day (owner: "in stead of doing analysis everyday, let's

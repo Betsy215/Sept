@@ -231,12 +231,12 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   the truck's shape grown 96 px a side) and the tutorial's cookie hand bobbing above it, hidden once it drives. After a
   day and the shop the player still goes straight to the chapter's days. (2) "chapter 1 customers are winter sprites,
   fix it": `Chapter.IsWinter` no longer adds chapter 1 in December and January (the holiday rule shipped in
-  2026.12.17); winter outfits are chapter 3's only. Live 2026.12.17 keeps the rule until a new release.
+  2026.12.17); winter outfits are chapter 3's only. 2026.12.17 kept the rule while it was live (until 24 December 2026); 2026.12.23 dropped it.
 - **23 December 2026, night: the branch went to Apple.** Rounds 6 to 11 of the owner's notes (chapter 3 with fifteen
   days, the cocoa station, fixed places on the serve table, the holding plate, receipts that fly to the hen, stars by
   the day's money) are written up in `MANUAL.md` section 10 and `systems/05`, `systems/08`. With the owner's yes in
   chat, store build 2026.12.23 (11) was made (`Chapter.StoreBuild` true in its commit only) and the version submitted
-  at 23:48 PST with new pictures, a new preview video and a new What's New; release by itself once approved. Record:
-  `Docs/ios-testing-and-release.md` section 6. The branch is still not merged into main: when the version is live,
-  ask the owner whether main should become this branch (main still holds the 2026.12.17 game and a newer report
-  source lives here).
+  at 23:48 PST with new pictures, a new preview video and a new What's New. **It went live on 24 December 2026 at 06:45 PST** (review about seven hours). Record:
+  `Docs/ios-testing-and-release.md` section 6. The branch is still not merged into main, so main is behind the
+  live game (it holds the 2026.12.17 game; the newer report source lives here): whether main becomes this branch
+  is asked of the owner on the report, 24 December.

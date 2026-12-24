@@ -51,8 +51,8 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
    by itself. Tell the owner plainly when a build they asked for did not reach TestFlight.
 7. **The owner tests on TestFlight.** TestFlight builds show Unity test ads (sandbox receipt check,
    `Assets/Plugins/iOS/TestFlightCheck.mm`, `AdsInitializer.IsTestFlightBuild`), skip the between-days ad, report
-   analytics to the `development` environment. Live game (main): the "Chapter 2 test" button on the main menu
-   (`Chapter2TestButton`). Branch `worktree-recipe-flow`: no test buttons on the menu; 100 stars, $ 1000 once, the
+   analytics to the `development` environment. Main (2026.12.17 and older): the "Chapter 2 test" button on the main menu
+   (`Chapter2TestButton`). Branch `worktree-recipe-flow` (the live game since 2026.12.23): no test buttons on the menu; 100 stars, $ 1000 once, the
    map's SHOP and COOKIES buttons, the tutorial's skip button (`Chapter.TestBuild`, `Chapter.TestExtras`; MANUAL
    section 10), all of them off in a store build (section 2). The owner's TestFlight device id (memory note `unity-analytics`) is left out of every
    player count.
@@ -207,7 +207,7 @@ What the API taught (none of it is in Apple's help):
 - It started by itself when Apple approved it: **running since 22 December 2026, 10:43 am Pacific** (`asc_ppo.py start`
   was not needed; the API keeps the state `APPROVED` with a `startDate`). Results: App Analytics, with the daily
   analysis (`Docs/analysis.md`). Up to 90 days; a winning icon needs a release that ships it as the default.
-- **A new app version does not end the test.** It keeps running when 2026.12.23 goes live; from then on A shows the new
+- **A new app version does not end the test.** It kept running when 2026.12.23 went live (24 December 2026 14:45 UTC); from then on A shows the new
   pictures and video while B (the sky icon) still shows the ones it copied on 21 December, so the comparison is less
   clean. Stopping, changing or restarting the test is a store change: the owner's yes.
 
@@ -215,7 +215,13 @@ What the API taught (none of it is in Apple's help):
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.23 (build 11): the chapter 3 release. SUBMITTED 23 December 2026, 23:48 PST; waiting for review.**
+**2026.12.23 (build 11): the chapter 3 release. LIVE since 24 December 2026, 06:45 PST (14:45 UTC). Submitted
+23 December 2026, 23:48 PST; review and release took about seven hours.**
+
+- Live: Apple's public lookup (`itunes.apple.com/lookup?id=6755611355`) shows version 2026.12.23 with
+  `currentVersionReleaseDate` 2026-12-24T14:45:55Z and the new What's New; `asc_release.py 2026.12.23 status` reads
+  READY_FOR_DISTRIBUTION (both read 24 December 08:08 PST). 2026.12.17 (0) was live 21 to 24 December. The live game
+  now comes from the branch, not from main (main is behind; the owner decides whether main is brought up to it).
 
 - Owner's yes, in chat, 23 December 2026 night: "release and submit it after you are done" and "go ahead and submit
   release after everything is done. don't change other texts, just change what's new."
@@ -236,7 +242,8 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 - Checks before it: compile with `StoreBuild` true; chapter 3 day 4 by money in the editor (stars lit live, day end
   right); the receipt's flight in chapters 1 and 2 on film; a code review of the diff (no real bug); every run without
   an exception. Not run: the live-save migration on a real 2026.12.17 save on a device.
-- **Open:** header E3 not checked (signed out); live date unknown (write it here, in MANUAL section 1 and in
-  `Docs/analysis-log.md` section 2); the description and the promotional text have lines that are no longer true
+- **Open:** header E3 NOT checked on the live version (App Store Connect signed out in Chrome on the submission
+  night and the live morning; the owner signs in, then look for "1 of 1 Header Asset"); the description and the promotional text have lines that are no longer true
   (`Docs/TODO.md`, "Store texts"); small known bugs in the build (`Docs/TODO.md`, "In build 2026.12.23 (11)").
-- After it: test builds take 2026.12.24 (0) on, with `StoreBuild` false. When 2026.12.23 goes live its train closes.
+- After it: the 2026.12.23 train is closed; test builds take 2026.12.24 (0) on, with `StoreBuild` false
+  (2026.12.24 (0) = the live game with the testers' extras, built 24 December morning for the owner's app test).

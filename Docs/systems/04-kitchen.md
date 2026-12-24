@@ -126,7 +126,7 @@ of the 1080 x 1920 picture: `set_top` (vase, plant pot, bunny plate), `set_rail`
 255; the rug's rim up to 47). A set bought since the last day wears NEW (`newThings` key `Decor:<name>`).
 Shop: four coin cards, all named "Decoration" with the words "For kitchen" (`ShopManager.EnsureKitchenDecorCards`):
 `KDecorTop` 230, `KDecorRail` 260, `KDecorShelf` 300, `KDecorRug` 140 since 21 December 2026 (550 / 650 / 750 / 350 in
-the live game; this note said 450 / 550 / 650 / 250); card picture `Resources/Cookies/<name>`, else the
+the store versions up to 2026.12.17; this note said 450 / 550 / 650 / 250); card picture `Resources/Cookies/<name>`, else the
 set's own art. Save: `SessionData.kitchenDecor` (looks only; NOT `purchasedDecor`, which adds patience) and
 `kitchenDecorVersion`: a save from before this (version 0) with a finished day keeps all four; a new game has none.
 Art, places and proof: `Store/kitchen_decor_sets_2026-11-29` (`sets.json`, `notes.md`).

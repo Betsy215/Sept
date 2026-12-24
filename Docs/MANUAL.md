@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 23 December 2026, midnight (sections 1, 2, 3, 7, 9, 10: version 2026.12.23 (11), the chapter 3 release, was submitted to Apple at 23:48 PST and waits for review; the store-build switch; the release pictures and video r37; before that the same day: chapter 3 has fifteen days, stars by money, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
+Last updated 24 December 2026, morning (sections 1, 6 head, 9, 10: **version 2026.12.23 (11), the chapter 3 release, is LIVE since 24 December 2026 06:45 PST**, built from branch `worktree-recipe-flow`, not from main; 23 December midnight, sections 1, 2, 3, 7, 9, 10: submitted to Apple at 23:48 PST; the store-build switch; the release pictures and video r37; before that the same day: chapter 3 has fifteen days, stars by money, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
 
 **Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
 the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
@@ -17,17 +17,20 @@ the October notes moved to `Docs/history/`.
 
 ## 1. State of the project
 
-**THIS BRANCH (`worktree-recipe-flow`) holds the chapter 3 release (Christmas 2026). Not merged into main (never
-merge or push main from it; push the branch). Version 2026.12.23 with store build (11) was SUBMITTED to Apple on
-23 December 2026 at 23:48 PST (owner's yes in chat that night), release by itself once approved; it waits for review
-(row "In review" below). Live is still 2026.12.17 (0) from main. Every later submission, release or store-text change
-needs the owner's yes again.**
+**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.23 with store build (11), the
+chapter 3 release (Christmas 2026), is LIVE on the App Store since 24 December 2026 06:45 PST (submitted 23 December
+23:48 PST with the owner's yes in chat that night; review and release took about seven hours). The branch is not
+merged into main: main still holds 2026.12.17, the game that was live 21 to 24 December, and is BEHIND the live
+game. Never merge or push main from here; push the branch. Whether main is brought up to the live game is the
+owner's decision (asked on the report, 24 December). A fix for the live game is made on this branch. Every later
+submission, release or store-text change needs the owner's yes again.**
 
 **A new session does this first:** (1) read the report's ticks and feedback boxes (`db_get` doc `ticks/state`) and the
-decisions card in Next; (2) `python3 -I Docs/tools/asc_release.py 2026.12.23 status`: if it is live, write the live
-date here, in `Docs/ios-testing-and-release.md` (release record) and `Docs/analysis-log.md`, and tell the owner on the
-report; (3) the header: App Store Connect was signed out in Chrome on 23 December night, so header E3 was NOT checked on
-2026.12.23: once the owner has signed in, look for "1 of 1 Header Asset" on the version page, and again on the live day
+decisions card in Next; (2) the header, STILL OPEN on the live version: App Store Connect was signed out in Chrome on 23 December night
+and on the live day's morning, so header E3 was NOT checked on 2026.12.23: once the owner has signed in, look for
+"1 of 1 Header Asset" on the live version page; if it is missing, pick `header_E3_upload.png` again and Publish;
+(3) the owner's app test of 24 December (TestFlight build 2026.12.24 (0): the live game with the testers' extras on):
+their notes come by chat and the report's boxes
 (`Docs/ios-testing-and-release.md` section 2); (4) `CronList`, re-create the daily analysis job (`Docs/analysis.md`);
 (5) `Docs/TODO.md`, section "Now". Test builds from 24 December 2026 take that day's date (2026.12.24 (0) on; see
 `asc_release.py <ver> status` for what is on TestFlight); `Chapter.StoreBuild` must be false in them (it is false in the
@@ -35,7 +38,7 @@ tree).
 
 On this branch
 `Docs/architecture.md` and `Docs/systems/*.md` describe the branch (each says which parts and when); section 6
-below still describes the live game. What the branch changes, and where it is written:
+below still describes the game of main (2026.12.17, live until 24 December 2026), NOT today's live game. What the branch changes, and where it is written:
 
 - **Recipes unlock by day** (18 December 2026): no recipe cards in the shop; each comes on a "NEW RECIPE!" card at the
   start of its day (`Utils/RecipeCard.cs`, `SessionManager.RecipeDays`: chapter 1 day 2 Juice, 5 Choux, 8 Cake;
@@ -70,7 +73,7 @@ below still describes the live game. What the branch changes, and where it is wr
   longer wear winter outfits (winter is chapter 3's).
 - Robot play tests: `Docs/tools/autoplay/driver_pt1218.py` + `analyze_pt1218.py` (results in the plan's log; they
   predate the twelve-day chapters). Studies: `Docs/progression-study-2026-12-21.md`. Open items: `Docs/TODO.md`.
-- Analytics: `day` 25-39 is chapter 3 on the branch; 25-28 is also chapter 2's old days 13-16 in the live game: split by app
+- Analytics: `day` 25-39 is chapter 3 from 2026.12.23 on; 25-28 is chapter 2's old days 13-16 in 2026.12.17 and older: split by app
   version (`systems/09`).
 
 | Item | Value |
@@ -80,14 +83,15 @@ below still describes the live game. What the branch changes, and where it is wr
 | Owner | Betsy (GitHub Betsy215, developer name BetzzzGame). Use they/them unless told otherwise |
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Repo | https://github.com/Betsy215/Sept (**public**: never commit keys, issuer ids or tokens), branch `main` |
-| Live | **2026.12.17 (0)**, live since 21 December 2026 03:31 PST (submitted 17 December 16:23, auto release; What's New "Winter outfits for customers. / Bug fixing."; the 2026.12.16 submission was pulled and its version record renamed, so texts and header carried over; header checked on the live day). In it since 2026.12.09 (1): the winter customers (all seven, `Resources/Customers/Winter`, same baked outline) worn in chapter 1 in December and January (`Chapter.HolidaySeason`; the branch drops this rule), the second app icon AppIconSky for Apple's product page test (`IOSPostBuild.AddAlternateIcon`; test builds 2026.12.16 (0), 2026.12.12 (0), 2026.12.11 (0) led up to it), candy effect 5 (`CandyEffect.cs`), and: **Ad reason logging, 11 December 2026** (owner asked): events `adSlot` (one per between-days ad chance and what became of it; coin and treat ads when they start) and `adProblem` (Unity Ads' own start, load and show errors), schemas live in both Unity environments, read by the checks in `Docs/analysis.md` (`Docs/systems/09-ads-analytics-purchases.md`). And five game fixes since 2026.12.09 (1), 10 December 2026: a handle left at the top or bottom of its edge now moves through the whole handle lesson, on the side with room (`PullHandle.LessonBegin/LessonAt`, review D1; stepped in the editor); the ice cream station no longer covers a food after "Two more flavours" (`FixedStation.PushOthersOff` + `Repack`, P1 of 7 December; re-tested in the editor); the candy jar keeps its candy when every customer is already full (`OrderSystem.GiveFlowerToLowest`, R13); an ad that never reports its end no longer freezes the day or Restart: the game goes on after 90 s (`InterstitialAdService.ShownWatchdog`, R6 / C2); a newly bought Cake no longer starts the morning red on the Bread (`GamePhaseManager.KeepBoxesOnTable` before the push-off, found by the 10 December play test). The product page test (A now, B sky icon, C red strip pictures and video) was sent to review 21 December 2026 and runs since 22 December 2026 (`Docs/tools/asc_ppo.py`, `Docs/ios-testing-and-release.md` section 5, numbers in `Docs/analysis-log.md`). |
-| In review | **2026.12.23 (build 11)**, the chapter 3 release, from branch `worktree-recipe-flow` (store build commit `c522f7c8`, `Chapter.StoreBuild` true in that commit only). Submitted 23 December 2026 23:48 PST, state WAITING_FOR_REVIEW, release AFTER_APPROVAL (goes live by itself). Version id `aa6776b5-3313-4737-bd48-4f02a3fc5a12`, review submission `5e8547e6-d0a3-49cf-ba3f-0eb4f8e6d397`. What's New (owner approved; "nine new designs", the code has nine): constant `WHATS_NEW` in `Docs/tools/asc_release.py`. New with it: eight iPhone and eight iPad pictures (`Store/screenshots/final_r37`), preview `Store/video/FoodTruckCafe_preview_r37.mp4` in both iPhone slots. NOT changed (owner: "don't change other texts, just change what's new"): description, promotional text, keywords, subtitle; several lines of them are no longer true for this version (`Docs/TODO.md`, "Store texts"). Header E3 not checked (App Store Connect signed out). When it goes live the 2026.12.23 train closes |
-| Before it | **2026.12.09 (build 1)**, live 10 to 21 December 2026 (submitted 9 December 16:15, auto release; header E3 checked the live day). What's New: "Update visual and light effect." In it: customer outlines, the new night light, shop card notes, the 9 December test notes; first store build from Unity 6.3 + Xcode 27. Before it: **2026.12.07 (build 1)**, live since 8 December 2026 06:15 PST (auto release after approval; built with Unity 2022.3.50f1 / Xcode 26.3). In it since 2026.11.30: half tips and new prices (star 2000), beach days (day 1 58 s, the rest 75 s), no between-day ad on the first day after opening the app, ads from day 4 (was 6), ad on every replay, New game asks first, the day 3 handle lesson, release-review fixes, Remove Ads checked at day start. Store texts new with it: subtitle "Cozy Cooking & Bakery Tycoon", single-word keywords, evergreen description with a Hire Staff section (`Docs/tools/store_texts/description_2026-12-07.txt`), beach promo, What's New (owner): "Change game balance, update promotional texts." Header E3 showed "1 of 1 Header Asset" on the version before submission; NOT re-checked on the live day (owner, 8 December: "never miind"). Before it: **2026.11.30 (build 4)**, live since 2 December 2026 (auto release after approval; header E3 checked on the live version that day: "1 of 1 Header Asset"). What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." In it: kitchen decorations for coins, beach outfits in chapter 2, the Day 0 tutorial (Welcome board, tip note, flowers note), red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon, chapter 2 kitchen Home fallback and the Coconut drag-rule fix. Store set `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`. Before it: 2026.11.24 (1), 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, 15 Stars purchase), 26.11.21 (28, Remove Ads US$1.99), 26.11.13 (24) |
+| Live | **2026.12.23 (build 11)**, the chapter 3 release, live since **24 December 2026 06:45 PST** (14:45 UTC), from branch `worktree-recipe-flow` (store build commit `c522f7c8`, `Chapter.StoreBuild` true in that commit only; NOT from main). Submitted 23 December 2026 23:48 PST, release AFTER_APPROVAL; review and release took about seven hours. Version id `aa6776b5-3313-4737-bd48-4f02a3fc5a12`, review submission `5e8547e6-d0a3-49cf-ba3f-0eb4f8e6d397`. What's New (owner approved; "nine new designs", the code has nine): constant `WHATS_NEW` in `Docs/tools/asc_release.py`. New with it: eight iPhone and eight iPad pictures (`Store/screenshots/final_r37`), preview `Store/video/FoodTruckCafe_preview_r37.mp4` in both iPhone slots. NOT changed (owner: "don't change other texts, just change what's new"): description, promotional text, keywords, subtitle; several lines of them are no longer true for this version (`Docs/TODO.md`, "Store texts"). **Header E3 not checked** on it (App Store Connect signed out; first-steps list above). The 2026.12.23 train is closed: test builds are 2026.12.24 (n) |
+| Before it | **2026.12.17 (0)**, live 21 to 24 December 2026, from main (live since 21 December 2026 03:31 PST; submitted 17 December 16:23, auto release; What's New "Winter outfits for customers. / Bug fixing."; the 2026.12.16 submission was pulled and its version record renamed, so texts and header carried over; header checked on the live day). In it since 2026.12.09 (1): the winter customers (all seven, `Resources/Customers/Winter`, same baked outline) worn in chapter 1 in December and January (`Chapter.HolidaySeason`; the branch drops this rule), the second app icon AppIconSky for Apple's product page test (`IOSPostBuild.AddAlternateIcon`; test builds 2026.12.16 (0), 2026.12.12 (0), 2026.12.11 (0) led up to it), candy effect 5 (`CandyEffect.cs`), and: **Ad reason logging, 11 December 2026** (owner asked): events `adSlot` (one per between-days ad chance and what became of it; coin and treat ads when they start) and `adProblem` (Unity Ads' own start, load and show errors), schemas live in both Unity environments, read by the checks in `Docs/analysis.md` (`Docs/systems/09-ads-analytics-purchases.md`). And five game fixes since 2026.12.09 (1), 10 December 2026: a handle left at the top or bottom of its edge now moves through the whole handle lesson, on the side with room (`PullHandle.LessonBegin/LessonAt`, review D1; stepped in the editor); the ice cream station no longer covers a food after "Two more flavours" (`FixedStation.PushOthersOff` + `Repack`, P1 of 7 December; re-tested in the editor); the candy jar keeps its candy when every customer is already full (`OrderSystem.GiveFlowerToLowest`, R13); an ad that never reports its end no longer freezes the day or Restart: the game goes on after 90 s (`InterstitialAdService.ShownWatchdog`, R6 / C2); a newly bought Cake no longer starts the morning red on the Bread (`GamePhaseManager.KeepBoxesOnTable` before the push-off, found by the 10 December play test). The product page test (A now, B sky icon, C red strip pictures and video) was sent to review 21 December 2026 and runs since 22 December 2026 (`Docs/tools/asc_ppo.py`, `Docs/ios-testing-and-release.md` section 5, numbers in `Docs/analysis-log.md`). |
+| In review | Nothing (24 December 2026) |
+| Earlier | **2026.12.09 (build 1)**, live 10 to 21 December 2026 (submitted 9 December 16:15, auto release; header E3 checked the live day). What's New: "Update visual and light effect." In it: customer outlines, the new night light, shop card notes, the 9 December test notes; first store build from Unity 6.3 + Xcode 27. Before it: **2026.12.07 (build 1)**, live since 8 December 2026 06:15 PST (auto release after approval; built with Unity 2022.3.50f1 / Xcode 26.3). In it since 2026.11.30: half tips and new prices (star 2000), beach days (day 1 58 s, the rest 75 s), no between-day ad on the first day after opening the app, ads from day 4 (was 6), ad on every replay, New game asks first, the day 3 handle lesson, release-review fixes, Remove Ads checked at day start. Store texts new with it: subtitle "Cozy Cooking & Bakery Tycoon", single-word keywords, evergreen description with a Hire Staff section (`Docs/tools/store_texts/description_2026-12-07.txt`), beach promo, What's New (owner): "Change game balance, update promotional texts." Header E3 showed "1 of 1 Header Asset" on the version before submission; NOT re-checked on the live day (owner, 8 December: "never miind"). Before it: **2026.11.30 (build 4)**, live since 2 December 2026 (auto release after approval; header E3 checked on the live version that day: "1 of 1 Header Asset"). What's New (owner): "New outfits for customers. New deco item for kitchen. UI changes and bug fixes." In it: kitchen decorations for coins, beach outfits in chapter 2, the Day 0 tutorial (Welcome board, tip note, flowers note), red NEW label, bonus-day label, chapter 2 star day, between-day ads from day 6, new app icon, chapter 2 kitchen Home fallback and the Coconut drag-rule fix. Store set `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`. Before it: 2026.11.24 (1), 2026.11.23 (2), 2026.11.20 (0), 2026.11.18 (3), 26.11.22 (35, 15 Stars purchase), 26.11.21 (28, Remove Ads US$1.99), 26.11.13 (24) |
 | Build route | **Unity 6.3 LTS + Xcode 27 (iOS 27 SDK) is the build route** since 9 December 2026 (branch `sdk27-unity6` merged into main, 410c37b1; 2026.12.09 is the first store build from it). Open main only with 6000.3.30f1; opening it with 2022.3.50f1 would be a downgrade. After each export reset `preloadedAssets: []` and `enableFrameTimingStats: 0` in ProjectSettings.asset and `git checkout ProjectSettings/VersionControlSettings.asset` |
-| On main, in no store build | Between-days ad from day 2 again (`MapScreen.FirstAdDay` = 1, 18 December 2026); the branch carries it too. Main is the live game otherwise; the chapter 3 release is the branch (note above the table). |
+| Main | Main holds 2026.12.17 plus the between-days ad from day 2 (`MapScreen.FirstAdDay` = 1, 18 December 2026; the branch and the live game carry it). **Main is BEHIND the live game**: the live game is the branch (note above the table). Do not build a store version from main |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
 | Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it; pictures and video `Docs/tools/asc_media_r37.py` (dry run unless `--go`). No submission, release or store-text change without the owner's yes each time |
-| Next | **The chapter 3 release is with Apple** (row "In review"). The owner reviews the report, then plays a TestFlight test build with the testers' extras; their decisions wait on the report's decisions card (star numbers, balance, sounds, tutorial words). Owner, 23 December night: "tomorrow we will probably do another release, then we can update new event section and update other texts if needed": the next release is where the store texts get brought up to chapter 3 (their words, their yes). Open items: `Docs/TODO.md`. See section 10 |
+| Next | **The chapter 3 release is live** (row "Live"). On 24 December the owner reviews the report and plays TestFlight test build 2026.12.24 (0) (the live game with the testers' extras); their decisions wait on the report's decisions card (star numbers, balance, sounds, tutorial words). Owner, 23 December night: "tomorrow we will probably do another release, then we can update new event section and update other texts if needed": the next release is where the store texts get brought up to chapter 3 (their words, their yes). Open items: `Docs/TODO.md`. See section 10 |
 | Unity Ads | Dashboard project 568be95c, game id 6074412, placements `Interstitial_iOS` and `Rewarded_iOS`; TestFlight builds show test ads (sandbox receipt check) |
 
 ## 2. The owner's rules
@@ -150,8 +154,8 @@ below still describes the live game. What the branch changes, and where it is wr
 | `FoodTruckCafe/Art/kitchen_layers` | The owner's kitchen painting as 21 layer PNGs | yes |
 | `FoodTruckCafe/Captures`, `Assets/Screenshots` | Capture logs; where the bridge's `shot` writes | no (gitignored) |
 | `Desktop/Sept/Builds` | Xcode exports `iOS-<ver>-<n>`, `archives/` (archives, logs, `exportOptions-upload.plist`) | no |
-| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, in review. `final_r35`: the live set (since 2026.11.30). `final_r33`: the red strip set, treatment C of the product page test | no |
-| `Desktop/Sept/Store/video` | Preview cuts: `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; 2026.12.23, in review; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` is the live preview; `_r31` is treatment C of the product page test | no |
+| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
+| `Desktop/Sept/Store/video` | Preview cuts: `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test | no |
 | `Desktop/Sept/Store/report` | Visuals page builders (`visuals_r33.py` newest) and old report pictures | no |
 | `Desktop/Sept/Store/<topic>_<date>` | Art work per topic and day (e.g. `cookies_2026-11-17`, `cchapter_2026-11-24c`); each has its scripts and `prompts.md` for ChatGPT/Gemini briefs | no |
 | `Desktop/Sept/Store/redesign`, `Store/ui`, `Store/characters`, `Store/chapter2`, `Store/artkit` | Older art work: table items and kitchen flow (`redesign/ai`, `redesign/kitchen_flow_2026-11-20`), UI papers and glass, customer sprites (the 13 November 2026 repaints cut by `characters/cut_pil2.py`, the Boy's own head by `boy_headswap.py`), chapter 2 art, the art scripts and brush engine (`artkit/brush`) | no |
@@ -204,8 +208,10 @@ below still describes the live game. What the branch changes, and where it is wr
 
 ## 6. The game as it is now (24 November 2026)
 
-This section is the live game (main, 2026.12.17). Branch `worktree-recipe-flow` (the chapter 3 release) differs in
-recipes, chapter lengths, the map, money, the shop and chapter 3: section 1's branch note and the docs it names.
+**This section describes main (2026.12.17), which was the live game until 24 December 2026. It is NOT today's live
+game.** The live game (2026.12.23, branch `worktree-recipe-flow`) differs in recipes, chapter lengths, the map, money,
+the shop and chapter 3: read section 1's branch note, `Docs/architecture.md` and `Docs/systems/*.md` for it; what
+is not named there (customers, patience, the table, the kitchen pieces, ads, purchases) still plays as written here.
 
 Numbers players feel (sale prices, kitchen times, customers per day, day lengths, money) are on the report's
 Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it current when they change.
@@ -386,11 +392,13 @@ change without the owner's yes each time.
   receipt like TestFlight, so the testers' extras would show. Set `Chapter.StoreBuild = true`
   (`Assets/Scripts/Map/Chapter.cs`) in its own commit, compile, build from that commit, then set it back to false in
   the next commit. `Docs/ios-testing-and-release.md` section 2, "The store build".
-- **Store page now:** live 2026.12.17 (0) with the texts of 2026.12.07 (subtitle "Cozy Cooking & Bakery Tycoon",
+- **Store page now:** live **2026.12.23 (11)** since 24 December 2026 06:45 PST, with the texts of 2026.12.07 (subtitle "Cozy Cooking & Bakery Tycoon",
   description `Docs/tools/store_texts/description_2026-12-07.txt`, promotional text "Now open at the beach"),
-  screenshots `Store/screenshots/final_r35`, preview `Store/video/FoodTruckCafe_preview_r36.mp4`, header E3
-  (`Store/store_header_2026-11-24/tray/header_E3_upload.png`). In review, 2026.12.23: the same texts, new What's New,
-  pictures `final_r37`, preview r37. Apple's product page test (A as live, B sky icon, C red strip pictures and video)
+  the What's New of 2026.12.23 (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
+  `Store/screenshots/final_r37` (eight iPhone, eight iPad), preview `Store/video/FoodTruckCafe_preview_r37.mp4`,
+  header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; NOT yet checked on this version: App Store
+  Connect was signed out, section 1). Before it, until 24 December: 2026.12.17 (0) with `final_r35` and preview r36.
+  Apple's product page test (A as live, B sky icon, C red strip pictures and video)
   runs since 22 December 2026 and keeps running through a release (its numbers may shift; B still shows the old
   pictures). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).
   App Store page analysis and ideas: memory note `app-store-page-aso`.
@@ -401,9 +409,10 @@ change without the owner's yes each time.
 
 ## 10. Open work
 
-See the report's Next, Release and MVP and `Docs/TODO.md`. On 23 December 2026 midnight: 2026.12.17 (0) is live; the
-product page test runs since 22 December; the chapter 3 release (branch `worktree-recipe-flow`) is with Apple as
-2026.12.23 (11), waiting for review. What follows is what that build plays. Waiting on the owner (report, decisions
+See the report's Next, Release and MVP and `Docs/TODO.md`. On 24 December 2026, morning: **2026.12.23 (11), the
+chapter 3 release (branch `worktree-recipe-flow`), is live** since 06:45 PST; the product page test runs since
+22 December; main is behind the live game (the owner decides whether main is brought up to it). What follows is
+what the live build plays. Waiting on the owner (report, decisions
 card in Next and the cards beside it): the star numbers (`DayMoney`), four balance options from the check of build
 (11) (`Docs/economy-2026-12-23.md` section 9: bonus days $ 55 to 50, day 4 $ 40 to 35, the mug, oven and sheet cards
 do little in chapter 3, money and stars pile up; nothing changed), two missing sounds, the tutorial's words.
