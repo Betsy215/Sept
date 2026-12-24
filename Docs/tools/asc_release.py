@@ -22,7 +22,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "Winter outfits for customers.\nBug fixing."   # 2026.12.17: built from the owner's own words (30 Nov "New outfits for customers.", 17 Dec "bug fixing"; chat 17 Dec: "wrap up the winter customer sprites, apply ... ship it")
+WHATS_NEW = "Chapter 3 is here: a cozy winter cafe! Decorate Christmas cookies in nine new designs, serve milk and hot cocoa, and watch the snow fall from the window seat. Open new chapters with stars, follow the truck on the new game map, and learn a new recipe as the days go by."   # 2026.12.23: the text the owner ticked "Text is good" on the report (23 December 2026; chat that night: "don't change other texts, just change what's new"); "nine" was "ten" in the ticked text, my miscount (Chapter3Proto.Designs has nine), corrected and told on the report
+WHATS_NEW_2026_12_17 = "Winter outfits for customers.\nBug fixing."   # 2026.12.17: built from the owner's own words (30 Nov "New outfits for customers.", 17 Dec "bug fixing"; chat 17 Dec: "wrap up the winter customer sprites, apply ... ship it")
 WHATS_NEW_2026_12_16 = "Bug fixing."   # 2026.12.16: the owner's words of 17 December 2026 (chat: what's new "bug fixing"; capital and full stop mine)
 WHATS_NEW_2026_12_09 = "Update visual and light effect."   # 2026.12.09: the owner's words of 9 December 2026 (report box qa.ship1209.words: ship with this text : "update visual and light effect"; capital and full stop mine)
 WHATS_NEW_2026_12_07 = "Change game balance, update promotional texts."   # 2026.12.07: the owner's words of 7 December 2026
