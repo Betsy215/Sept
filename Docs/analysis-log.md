@@ -511,6 +511,18 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
 
+### 25 December 2026, noon job (read 20:59-21:01 UTC): nothing new since the two reads of the morning
+
+- **Read:** Unity Analytics production (per day, per player, per version, C2-C7 and C10; C1 not run again, no new ad chance since the morning), Event Manager, Unity Ads (last updated 17:00 UTC),
+  Apple (newest day still 24 December), the product page test. All signed in.
+- **Players:** the last event of any player is still TW c64086, 16:33 UTC. 25 December so far: 1 new, 3 players, 2 day ends (both three stars),
+  2 ads. Nobody has opened 2026.12.24, live since 20:16 UTC. The save migration has still one case, France e98f7c, fine.
+- **Store and test:** unchanged. A 35 unique impressions 3.99 %, B 28 5.95 % (confidence 0.3 %), C 19 10.84 % (0.5 %): "Collecting Data".
+  Unity Ads 18-24 December: 27 impressions, $0.53, as in the morning.
+- **Checks:** no new flag. C1 to C4 and C10 as in the entries below; C5, C7, C8 clear (0 invalid events in the last 24 hours); C6 clear, the 36 hours of
+  2026.12.24 end on 27 December 08:16 UTC. C9 waits for Apple's 25 December.
+- **Next:** the first players of 2026.12.24 on 26 December; its first full UTC day is 26 December, read on the 27th.
+
 ### 25 December 2026, second read: 24 and 25 December player by player, asked by the owner ("redo the analysis more carefully about yesterday and today, player by player")
 
 - **One line:** four first-time players in two days, all four finished day 1 with three stars and stopped there; the two who
