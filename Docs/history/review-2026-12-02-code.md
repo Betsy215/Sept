@@ -3,7 +3,7 @@
 # Code review, 2 December 2026
 
 A read-only review of `main` at `96993e4a`, the day 2026.11.30 (build 4) went live. It covers the ~250 commits since
-the review of 25 November (`06bccc1f`, `Docs/review-2026-11-25.md`). Nothing in the code was changed by this review.
+the review of 25 November (`06bccc1f`, `Docs/history/review-2026-11-25.md`). Nothing in the code was changed by this review.
 The things the 25 November review listed as "Checked and clean" were not checked again.
 Compile check (the csc command in `CLAUDE.md`, `900b0aEDbg.dag`): **0 errors**.
 

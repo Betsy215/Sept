@@ -20,6 +20,10 @@ left over in the code and the store. Done items are removed (git history and `Do
 - [ ] **Cabin decorations** (owner, 24 December 2026: "for new deco items in chapter 3, design more , use gpt/gemni"): 48
   pieces in `Store/cchapter_2026-12-24_deco`; eight are built (`CabinDecor`, coin cards of chapter 3's shop). Swap or add
   pieces by the owner's pick on the report (`cur.deco1224.*`): `game_art.py` there makes the files and the rows.
+- [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): the eight
+  cabin decorations; Extra mug with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11); the settings
+  buttons open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare
+  back; the choux tray and the mixer never red together on a full counter.
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.
@@ -48,17 +52,13 @@ left over in the code and the store. Done items are removed (git history and `Do
     station takes 3 s. With the game's values the counts rise by about 0.3 and two tables cost up to 0.7 of a customer
     (the model says about 0.5). Since 23 December 2026 night the stars go by the day's money (`DayMoney`, from the
     economy check's model, not this one): this file's model no longer sets a rule; bring it to the code or drop it.
-  - `Chapter3Proto.DayCreams` is not read (the rack fills by the open designs).
 - [ ] **Chapter 3, art still open** (`Docs/chapter3-prototype.md`):
   - Seated sprites (`Resources/Customers/Winter/Sit`, `Store/characters/seated_2026-12-21/notes.md`): the Chef's apron
     differs between rest and bite; a sliver of the Businessman's collar; the Kid's pale hand; the bite pose holds no
     cookie (`Chapter3Proto.SitBite` shows an empty hand at the mouth).
   - Test-only `Chapter3/proto/kitchen.png` (the old test screen's kitchen) shows grass. The screen is unreachable now
     (`Chapter3TestButton.Allowed` false), so players never see it.
-- [ ] **Docs behind the code:** `Docs/chapter3-prototype.md` and `Docs/shop-chapters-2026-12-21.md` are as of
-  21 December 2026 (twelve days, ten designs, the cocoa jar, Warm oven, Big cocoa jar). Current: `MANUAL.md` section
-  10, `systems/02`, `systems/05`, `systems/08` and the report's Mechanisms page.
-- [ ] **Code scans** (`Docs/review-2026-12-07-code.md`, `Docs/review-2026-12-10-code.md`): C3-C6 and R15 still open
+- [ ] **Code scans** (`Docs/history/review-2026-12-07-code.md`, `Docs/history/review-2026-12-10-code.md`): C3-C6 and R15 still open
   (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (an ad that never reports its end
   froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
 - [ ] **Unity IAP 4 is unsupported since 8 June 2026** (Package Manager log, 4.15.1). It works today; a later Unity or
@@ -97,13 +97,11 @@ left over in the code and the store. Done items are removed (git history and `Do
 - From the 7 to 8 October review and the 13 October play test, not rechecked since:
   - Leaving a day through Pause, Home keeps the coins earned so far and the day replays; Restart rolls them back.
   - Players from 26.03.29 lost bought coffee upgrades in that build (it never saved them); nothing to recover.
-  - The item-served sound plays twice per correct serve; several clips are unassigned (button click, item pickup,
-    wrong item, level win).
   - Bread and Cake reject a wrong tap silently; other foods buzz.
-  - Play and Continue clicks ignore Sound Off.
+  - The old click clips (button click, item pickup, Play and Continue) were deleted in February 2026; the cookie crunch
+    (`CookiePress`) sounds for every button and obeys Sound Off. No clip: wrong item, level win.
   - Rewarded ad status labels are unassigned in the Shop scene, so they never show.
   - `drag.anim` has an animation event with an empty function name.
-  - Settings panel animator runs on scaled time, so it freezes while paused.
   - The ringer switch mutes the game (Ambient audio session). Standard for casual games.
   - Editor only: "AudioManager: Cannot play music. Clip: False" once at menu start; Unity Ads shows a Placeholder ad.
 
@@ -183,7 +181,7 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
   - More ad networks for better pay in Asia.
   - Store page in Indonesian, Vietnamese and Thai.
   - Short videos, a Reddit post and a press email at the winter launch.
-- **Owner's decisions, 8 December 2026 (report ticks):** balance of chapter 1 days 6-10 (B1 of review-2026-12-07-playtest.md): **keep as it is** (cur.bal1207.keep). Unity 6 + Xcode 27 TestFlight build 2026.12.07 (2): **looks good, use it from the next release** (cur.sdk1207.good): merge branch `sdk27-unity6` into main.
+- **Owner's decisions, 8 December 2026 (report ticks):** balance of chapter 1 days 6-10 (B1 of Docs/history/review-2026-12-07-playtest.md): **keep as it is** (cur.bal1207.keep). Unity 6 + Xcode 27 TestFlight build 2026.12.07 (2): **looks good, use it from the next release** (cur.sdk1207.good): merge branch `sdk27-unity6` into main.
 - **Open, from the 8 December funnel analysis** (report Marketing card mkfunnel, numbers in Docs/history/report_analysis_marketing_2026-12-07.html): icon test old vs new with Apple's Product Page Optimization (both icons in one build; ticks mk.funnel1208.icontest / .oldicon, not answered yet); ideas for keeping players after day 1 (mk.funnel1208.day1).
 - **Parked 7 December 2026:** semi-realistic customer art (semi clay etc.); the owner said "never mind". Samples in ../Store/characters/style_2026-12-07.
 

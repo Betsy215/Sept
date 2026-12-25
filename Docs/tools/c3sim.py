@@ -8,7 +8,7 @@ Rules copied from the code:
  - oven bake 3 s (x0.75 with the Kitchen upgrade), one batch per oven, ovens = SessionManager.OvensOwned (1..3)
  - decorating: a tap on the tool, a tap on the cookie; the cream counts at the tap (the code never waits for the animation)
  - serve: a tap on the finished cookie; counter tip by speed (Pay.Tip, four flowers, 45 s + 25 s for a second cookie)
- - tables: sit if a table is free and clean; drink asked 2.9 s after sitting (0.4 fade + 2.5), eats until 10.4 s, leaves 3 s after both; wipe 1.6 s, $5
+ - tables: sit if a table is free and clean; drink asked 2.9 s after sitting (0.4 fade + 2.5), eats until 10.4 s, leaves 3 s after both; wipe 1.6 s, $5 ($6 for a cocoa with the Extra mug)
  - milk 4 serves, cocoa bag 4 serves (kitchen refill); cocoa from day 4: a tap = 3 s to make (bag busy 1.1 s), a tap on the full mug = serve
 """
 import math, random, statistics
@@ -87,7 +87,7 @@ class Sim:
         self.oven = [None] * ovens
         self.milk = 4; self.cocoa = 4
         self.mug = ['E'] * self.mugs_n; self.mug_ready = [0.0] * self.mugs_n; self.pour_free = 0.0
-        self.seat = [None] * tables; self.dirty = [False] * tables; self.clean_at = [None] * tables
+        self.seat = [None] * tables; self.dirty = [False] * tables; self.clean_at = [None] * tables; self.had_cocoa = [False] * tables
         self.cust = None; self.last_spawn = None
         self.served = 0; self.tips = 0; self.table_tips = 0; self.trips = 0; self.sat = 0; self.drinks = 0; self.baked = 0
         self.deliver()
@@ -131,9 +131,9 @@ class Sim:
         for i in range(self.tables):
             s = self.seat[i]
             if s is not None and s['served'] is not None and t >= max(s['eat_end'], s['served']) + 3.0:
-                self.seat[i] = None; self.dirty[i] = True
+                self.seat[i] = None; self.dirty[i] = True; self.had_cocoa[i] = s['drink'] == 2
             if self.clean_at[i] is not None and self.clean_at[i] <= t:
-                if self.clean_at[i] < DAY: self.table_tips += 5
+                if self.clean_at[i] < DAY: self.table_tips += 6 if self.had_cocoa[i] and self.mugs_n > 1 else 5   # $ 1 more for a cocoa with the Extra mug (24 December 2026)
                 self.clean_at[i] = None; self.dirty[i] = False
 
     def next_event(self, t):

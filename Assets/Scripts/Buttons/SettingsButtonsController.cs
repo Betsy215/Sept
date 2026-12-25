@@ -53,6 +53,8 @@ public class SettingsButtonsController : MonoBehaviour
     {
         if (settingsAnimator == null)
             settingsAnimator = GetComponent<Animator>();
+        // it slides on real time: opened during a pause (the clock stands still) its buttons stuck half-way until the day went on (24 December 2026)
+        if (settingsAnimator != null) settingsAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
 
         if (audioButtonImage == null && audioButton != null)
             audioButtonImage = audioButton.GetComponent<Image>();

@@ -168,7 +168,7 @@ G4 [ ] art drafts on the report; G5 [ ] saves: players already in chapter 2 keep
   Checked in play: the page from the game map, day 1 to its day-end card and back to the page, the cards of days 3 and
   5, Restart, the bonus days at day 7, all ten done, a regular chapter 1 day afterwards.
 - **Owner's idea of 21 December** (harder days, a star to open the next day, ads only on replays): nothing built.
-  Study in `Docs/progression-study-2026-12-21.md`; my plan in seven steps on the report (card qahard, ticks qa.hard.*).
+  Study in `Docs/history/progression-study-2026-12-21.md`; my plan in seven steps on the report (card qahard, ticks qa.hard.*).
 - Owner's ticks of 21 December: recipe card good (cur.flow1218.card), replay ads stay as they are (an.1217.keep),
   seated sprites for all seven (cur.seat1220.good; Store/characters/seated_2026-12-21).
 - **Seated and eating sprites** (21 December): 14 sprites (seven people, rest and bite) in

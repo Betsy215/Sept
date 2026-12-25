@@ -171,9 +171,15 @@ change. Fields, by group:
   | Card (`itemName`) | Price | Effect | Locked until |
   | --- | --- | --- | --- |
   | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | from chapter 3's first day (`BoardOpen` true since 24 December 2026; "After day 2" before) |
-  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station | "After day 4" (`CocoaShopOpen`) |
+  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station; since 24 December 2026 a guest who had a hot cocoa leaves $ 6, not $ 5, when their table is wiped (`hadCocoa`, `CleanTable`) | "After day 4" (`CocoaShopOpen`) |
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
-  | Big baking sheet (`C3ShopSheet`) | $ 300 | 6 cookies a batch, not 4 (`Batch`) | |
+  | Big baking sheet (`C3ShopSheet`) | $ 150 ($ 300 until 24 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
+
+  **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026; not live yet): eight coin cards, looks only, each with its
+  own place in the cafe, usable in chapter 3 only: Orange wreath $ 120 (`C3DecoWreath`), Stockings $ 120 (`C3DecoStockings`), Winter dolls $ 140 (`C3DecoDolls`), Snow globe $ 160 (`C3DecoGlobe`), Snowy village $ 180 (`C3DecoVillage`), Sleepy cat $ 240 (`C3DecoCat`), Christmas tree $ 260 (`C3DecoTree`), Cabin stove $ 300 (`C3DecoStove`).
+  Kept in `kitchenDecor` like the cards above; `ShopManager.EnsureCabinDecorCards` makes the cards, `CabinDecor.Build` draws
+  the bought ones (the cat in a second call, before the tables' feet), `CabinDecorNight` dims them at night except the village
+  and the stove, `CabinDecorNew` hangs a NEW label on them for the first 12 s of the day.
 
   No longer sold (`Sold()` false; kept in `Defs` so an old save's entry still resolves): Big cocoa jar (`C3ShopPot`),
   Second milk bottle (`C3ShopMilk`), Serving plate (`C3ShopPlate`). `Serves` and `MilkServes` are 4 for everyone; the

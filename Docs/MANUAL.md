@@ -5,12 +5,12 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 24 December 2026, noon (section 1: the next release's build, main on GitHub; morning: sections 1, 6 head, 9, 10: **version 2026.12.23 (11), the chapter 3 release, is LIVE since 24 December 2026 06:45 PST**, built from branch `worktree-recipe-flow`, not from main; 23 December midnight, sections 1, 2, 3, 7, 9, 10: submitted to Apple at 23:48 PST; the store-build switch; the release pictures and video r37; before that the same day: chapter 3 has fifteen days, stars by money, cookie days, shop and cocoa station; 21 December: 2026.12.17 (0) live, branch `worktree-recipe-flow` holds the chapter 3 release, sections 3-5 brought up to the branch). The whole manual was refreshed against the code on 24 November 2026.
+Last updated 24 December 2026, evening. What happened when is in git and in `Docs/history/`; the releases are in section 1 and in
+`Docs/ios-testing-and-release.md` section 6.
 
-**Review of 25 November 2026:** `Docs/review-2026-11-25.md` lists the open bugs (R1-R19), surprises for newcomers and
-the market research. Read it before changing code. The out-of-date docs it found were cleaned up on 26 November 2026:
-`Docs/architecture.md` and `Docs/systems/*.md` were rewritten against the code (each says when it was last verified),
-the October notes moved to `Docs/history/`.
+**Known bugs and ideas** are in `Docs/TODO.md`, nowhere else. The dated reviews, economy notes and play tests of November and
+December 2026 they came from are finished and lie in `Docs/history/`; `Docs/architecture.md` and `Docs/systems/*.md` describe
+the code (each says when it was last checked).
 
 **Chapter 3 (winter) and the secret chapter (Day of the Dead):** the owner's plan for the rest of 2026 is in
 `Docs/chapter3-and-secret-plan.md` (15 November 2026). Read it before any work on either.
@@ -79,7 +79,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   and chapter 3 test buttons are gone. A STORE build has none of them: `Chapter.StoreBuild` (section 9). Chapter 1 customers no
   longer wear winter outfits (winter is chapter 3's).
 - Robot play tests: `Docs/tools/autoplay/driver_pt1218.py` + `analyze_pt1218.py` (results in the plan's log; they
-  predate the twelve-day chapters). Studies: `Docs/progression-study-2026-12-21.md`. Open items: `Docs/TODO.md`.
+  predate the twelve-day chapters). Studies: `Docs/history/progression-study-2026-12-21.md`. Open items: `Docs/TODO.md`.
 - Analytics: `day` 25-39 is chapter 3 from 2026.12.23 on; 25-28 is chapter 2's old days 13-16 in 2026.12.17 and older: split by app
   version (`systems/09`).
 
@@ -192,7 +192,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | `Docs/chapter3-and-secret-plan.md` | Before any chapter 3 (winter) or secret chapter work: the owner's plan of 15 November 2026 |
 | `Docs/chapter3-prototype.md` | Chapter 3 as built on the branch: the flow of a day, art, the code map (the prototype's notes at the end). Last verified 21 December 2026: its day table, shop and cocoa parts are older than section 10, `systems/05` and `systems/08` |
 | `Docs/shop-chapters-2026-12-21.md` | Which shop card works in which chapter, with prices (branch) |
-| `Docs/recipe-flow-plan.md`, `Docs/progression-study-2026-12-21.md` | The branch's plan and dated log (recipes by day, game map, money); the owner's harder-days idea, studied, not built |
+| `Docs/recipe-flow-plan.md`, `Docs/history/progression-study-2026-12-21.md` | The branch's plan and dated log (recipes by day, game map, money); the owner's harder-days idea, studied, not built |
 | `Docs/TODO.md` | Open items, Leave alone, known issues |
 | `Docs/history/` | History only, never the current state: dated logs, the old manual and TODO, the October 2026 system notes (`systems_2026-10/`, `maintenance_2026-10-07.md`), the finished plans for chapter 2 and the menu book (`chapter2-plan_2026-10-14.md`, `menu-book-plan_2026-10-14.md`) and the October economy model (`economy_sim_2026-10-12.py`) |
 | Memory notes (`~/.claude/projects/-Users-betzthebest-Desktop-Sept/memory/`) | The owner's picks and the detail behind each feature, by topic; code wins where they disagree |
@@ -462,7 +462,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   refilled from the kitchen's carton). Hot cocoa from day 4 at the cocoa station on the serve table (the powder bag
   and a red mug, one object: a tap makes a cocoa in about 3 s, the bag pours and the spoon stirs, like the coffee
   machine; a tap on the full mug serves it; four serves, refilled from the kitchen's cocoa bag; the shop's Extra mug
-  adds a second mug). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
+  adds a second mug and $ 1 to the table tip of a guest who had a cocoa). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
 - **Holding plate** (the plate between the trays; called the serve plate or serving plate before 23 December 2026;
   owner: "i want the cookie can be put in serve plate at any state and bring back to deco plate"): two places side by
   side (three until 23 December 2026 night). A tap
@@ -517,7 +517,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
   first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
 - **Shop** (`CookieShop`): Big decorating tray $ 150 (from day 1 since 24 December 2026; after day 2 before), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
-  (after the second oven; works in every chapter), Big baking sheet $ 300. The holding plate is always on the table;
+  (after the second oven; works in every chapter), Big baking sheet $ 150 ($ 300 until 24 December 2026), and eight cabin decorations, $ 120 to $ 300, looks only (`CabinDecor`; `systems/05`). The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper
   wall and upright boards on the cream band (`Store/cchapter_2026-12-23_round10/wall`; the window numbers are in

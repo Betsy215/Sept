@@ -1403,6 +1403,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private readonly RectTransform[] seatTop = new RectTransform[2];
     private readonly bool[] dirty = new bool[2], cleaning = new bool[2];
     private readonly List<Item>[] seatFood = { new List<Item>(), new List<Item>() };
+    private readonly bool[] hadCocoa = new bool[2];   // the guest who sat here had a hot cocoa: $ 1 more with the shop's Extra mug (CleanTable)
     public const float SeatTip = 5f, SeatStay = 3f, CleanSeconds = 1.6f;
     private int FreeSeat() { for (var i = 0; i < Tables; i++) if (seats[i] == null && !dirty[i]) return i; return -1; }
     /// One table in the cabin until the star shop's dining table is bought (owner, 23 December 2026: "by default chapter 3 has
@@ -1436,7 +1437,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (s < 0 || seatTop[s] == null) return;
         // the glass or the mug goes with the customer: only the empty plate waits for the wipe (owner, 23 December 2026:
         // "right now the glass are full, or just remove the glass/mug off the table")
-        dirty[s] = true; seatFood[s].RemoveAll(i => i.kind != 0); ShowTable(s, seatFood[s], true);
+        dirty[s] = true; hadCocoa[s] = seatFood[s].Exists(i => i.kind == 2 && i.served); seatFood[s].RemoveAll(i => i.kind != 0); ShowTable(s, seatFood[s], true);
         var sign = Img("CleanMe", seatTop[s], P("clean_sign") ?? Resources.Load<Sprite>("DailyTreats/sparkles"), new Vector2(0f, 150f), new Vector2(120f, 120f));
         Tap(sign, () => { if (running && !cleaning[s]) StartCoroutine(CleanTable(s)); });   // no tip after the day has ended (review, 22 December 2026)
         StartCoroutine(Pop(sign.rectTransform)); StartCoroutine(Bob(sign.rectTransform)); Sfx("Audio/pop");
@@ -1476,7 +1477,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         {
             // the receipt shows over the place of the person who sat here, then flies to the hen (ReceiptOver)
             ReceiptOver(SeatPos[s] + new Vector2(0f, SeatReceipt));
-            var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f);
+            // $ 6 for a guest who had a cocoa, with the Extra mug (24 December 2026: the second mug alone changed nothing in a day)
+            var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, hadCocoa[s] && CookieShop.Owned(CookieShop.Mug) ? 1.2f : 1f);
         }
         else money += SeatTip;
         Hud(); Sfx("Audio/Stars/chime_2");
@@ -1789,8 +1791,8 @@ public static class CookieShop
         new Def { name = Board, price = 150, shownName = "Big decorating tray", words = "Decorate two\ncookies at once", icon = "Cookies/C3ShopBoard" },
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
         new Def { name = Oven,  price = 240, shownName = "Third oven",       words = "One more oven\nin the kitchen",   icon = "Cookies/C3ShopOven" },   // the third oven since 23 December 2026 evening (owner: "This one should just be the third oven ... use the name and description similar to the second oven"); the old card sells the second only; was the warm oven, $120, ovens a third faster
-        new Def { name = Sheet, price = 300, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },
-        new Def { name = Mug,   price = 100, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
+        new Def { name = Sheet, price = 150, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },   // $ 300 until 24 December 2026: it adds about $ 1 a day
+        new Def { name = Mug,   price = 100, shownName = "Extra mug",        words = "Two hot cocoas at once\n$ 1 more tip for a cocoa", icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026); the tip since 24 December 2026 (CleanTable)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
         // ordered waits on it) and a second milk bottle (twice the milk before a kitchen trip)
         new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Two cookies wait\nfor their orders", icon = "Cookies/C3ShopPlate" },
