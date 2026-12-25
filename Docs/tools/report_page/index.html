@@ -88,21 +88,34 @@ img.zoomable{cursor:zoom-in}
 <div class="who p1"><h3>You</h3>
 <p><b>Your play test today:</b> on TestFlight, <b>2026.12.24 (3)</b>. It is the game that is with Apple, with your extras. Worth a look: a new recipe&rsquo;s demo, the stars at the end of a day, chapter 3&rsquo;s tutorial and its fresh start, the ad when a new chapter opens.</p>
 <p><b>Something bad in it?</b> Tell me: I can pull the release back while Apple has not approved it.</p>
-<p><b>Rather test the next version&rsquo;s changes too</b> (the mug, the sheet, the pause fix, the notes)? They are not in (3). Type <b>test build</b> in chat.</p>
-<p><b>Two choices in <a href="#an1225">Analysis</a>:</b> a new end card for day 1? All four new people stopped right there. And take the ad off Restart? 5 of 6 times the player left.</p>
+<p><b>Rather test the next version&rsquo;s changes too?</b> They are in <a href="#mvp">MVP</a>, not in (3). Type <b>test build</b> in chat.</p>
+<p><b>Three choices:</b> one ad or two when a player goes back to replay (<a href="#qaswitch">Q&amp;A</a>); a new end card for day 1, and the ad on Restart (<a href="#an1225">Analysis</a>).</p>
 <p><b>The release is with Apple:</b> 2026.12.24 (2), sent 24 December, 2:48 pm. It goes live by itself once they approve it.</p>
-<p>In Current: <b>the plan for chapters of 15 days</b>, the tutorial notes and the new films. In Backlog: your nine decorations.</p>
+<p>In Current: <b>the plan for chapters of 15 days</b>. In Backlog: your nine decorations.</p>
 <p>A personal PDF of yours lies in the iCloud folder FoodTruckCafe art/bugs. I did not open it; you may want to move it.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<ol style="margin:4px 0 6px 20px;padding:0"><li><b>The release:</b> still waiting for Apple (25 December, 10 am). It goes live by itself. The event goes to Apple right after, for 31 days.</li><li><b>Chapters of 15 days:</b> two robots play the final star lines now, a typical and a slow player, and pay for every upgrade this time. Their numbers come to Current today.</li><li><b>Yesterday and today, player by player:</b> done, in <a href="#analysis">Analysis</a>.</li></ol>
-<p style="margin-bottom:0"><b>In this release, new since your last look:</b></p>
-<ul style="margin:4px 0 6px 20px;padding:0"><li><b>Ad when a new chapter is opened for the first time:</b> after the truck arrives, before the level map. Once for the beach, once for the cabin. None with Remove Ads.</li><li><b>Balance, all three chapters:</b> a robot played the whole game twice. An average player now gets mostly 2 stars and is stuck on a day now and then; a careful one gets 3 stars on most days. Chapter 3 was far too easy: it asks $50 to $80 a day for 3 stars, before $30 to $55. Upgrades help now. <a href="mechanisms.html#days">All numbers</a></li><li><b>Tested on the final game:</b> the three tutorials, every recipe demo, the fresh start after chapter 3&rsquo;s tutorial, the day-end cards. No errors. A second reader checked all the new code: nothing serious, three small things fixed.</li></ul>
+<ol style="margin:4px 0 6px 20px;padding:0"><li><b>Ad at every chapter switch:</b> built, in test now. Then it is ready for the next build.</li><li><b>The release:</b> still waiting for Apple (25 December, 11:15 am). The event goes to Apple right after it is live, for 31 days.</li><li><b>Chapters of 15 days:</b> two robots play the final star lines now, a typical and a slow player, and pay for every upgrade this time. Their numbers come to Current today.</li></ol>
 </div>
 </div>
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qaswitch">
+<p style="margin-top:0"><b>Is it easy to add an ad every time the player switches to another chapter, before its level map?</b> <small>25 December, your note in Analysis</small></p>
+<p><b>Yes. It is built for the next release</b> and tested, 15 cases:</p>
+<ul>
+<li><b>Every switch,</b> either way: 1 to 2, 2 to 3, back to 1. The truck drives there, the ad plays, the level map opens.</li>
+<li><b>Only at a switch:</b> opening the same chapter again brings no ad, however often. Nor does the first chapter opened after starting the app, if it is the one played last.</li>
+<li><b>No ad</b> with Remove Ads, within 45 seconds of the last ad, or when none has loaded. The game never waits for one.</li>
+<li><b>Who closes the app during the ad</b> does not get it again when they come back.</li>
+</ul>
+<p><b>One thing to decide:</b> a player who goes back to an old chapter to replay a day meets two ads, one at the switch and one at Play. I would leave out the second.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.switch.one"> <span><strong>One ad:</strong> no ad at the first Play after a switch. My pick</span></label></li>
+<li><label><input type="checkbox" data-id="qa.switch.two"> <span><strong>Both ads</strong></span></label></li>
+</ul>
+</div>
 <div class="card" id="qadevice">
 <p style="margin-top:0"><b>I tested too, yesterday or the day before. Do you know which phone is mine?</b> <small>25 December</small></p>
 <p><b>Yes, and it is saved for good:</b> your iPhone is player <b>85d598</b>, on TestFlight and on the App Store copy. You are in none of the player numbers. You played on both days:</p>
@@ -159,75 +172,20 @@ img.zoomable{cursor:zoom-in}
 <li class="fb"><div class="fbrow"><textarea data-fb="cur.ch15.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.ch15.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.ch15.words"></span></li>
 </ul>
 </div>
-<div class="card" id="note1224">
-<p style="margin-top:0"><b>Tutorial notes: back in the middle.</b> <small>24 December, found while filming. Pictures from the game.</small></p>
-<figure class="big"><img src="note1224/note.jpg" alt="The kitchen during the cake demo twice, with the taped note Fruit on top, and done!: before, the note lies close to the left edge of the screen; now it lies in the middle"><figcaption><b>1</b> before, <b>2</b> now.</figcaption></figure>
-<p>A rounding fault pushed the taped notes 2 to 6&nbsp;% of the screen to the left. The words were always readable. It is that way in the live game and in the release with Apple; repaired for the next version.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="cur.note1224.good"> <span><strong>Good</strong></span></label></li>
-<li class="fb"><div class="fbrow"><textarea data-fb="cur.note1224.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.note1224.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.note1224.words"></span></li>
-</ul>
-</div>
-<div class="card" id="films1224">
-<p style="margin-top:0"><b>Recipe demos, filmed again with their words.</b> <small>24 December, your note.</small></p>
-<p>All fourteen are on the <a href="visuals.html#demos">Visuals page</a>.</p>
-<ul class="checks">
-<li><label><input type="checkbox" data-id="cur.films1224.good"> <span><strong>Good</strong></span></label></li>
-<li class="fb"><div class="fbrow"><textarea data-fb="cur.films1224.words" rows="2" placeholder="What to change, with the number"></textarea><button type="button" data-fbsend="cur.films1224.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.films1224.words"></span></li>
-</ul>
-</div>
+
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
-<p><b>The version after 2026.12.24</b>, built and tested in Unity, in no build yet:</p>
-<ol style="margin:4px 0 6px 20px;padding:0">
-<li>Extra mug: a guest who had a cocoa tips $6, not $5. Big baking sheet: $150, was $300 (your Good, 24 December).</li>
-<li>Settings open while the game is paused; the sound and music buttons stuck off the screen before.</li>
-<li>Food on the table and the coffee machine keep their exact places from day to day; they crept a little every morning.</li>
-<li>New Game: each chapter gets its opening fanfare again.</li>
-<li>Kitchen: with a full counter, the choux tray and the mixer no longer land on each other in red.</li>
-<li>The Big decorating tray&rsquo;s shop picture is the tray from the game.</li>
-<li>Tutorial notes lie in the middle of the screen (Current).</li>
-<li>Store description: the two lines on recipes and customers that come with the days (your tick, 24 December).</li>
-</ol>
-<p><b>2026.12.24 (2), with Apple, from your notes of 24 December:</b></p>
-<ol style="margin:4px 0 6px 20px;padding:0">
-<li>Chapters 1 and 2: stars by the day&rsquo;s tips. Three at the day&rsquo;s line, two at 70 %, one at 55 %; under that no star and the day is played again. The lines are on the Mechanisms page.</li>
-<li>Coins and stars on every day map.</li>
-<li>An ad between days before days 4, 7 and 10 of a chapter; a day played again keeps its ad.</li>
-<li>Chapter 3: the Big decorating tray is on sale from day 1.</li>
-</ol>
-<ol start="5" style="margin:4px 0 6px 20px;padding:0">
-<li>Tip receipt: the ticket (your pick C), cream, butter or mint by the tip.</li>
-<li>Glass: the candy jar and chapter 3&rsquo;s decorating jar in the chalk-glass style.</li>
-<li>Chapter 3 stars: $50 to $80 a day for three (before: $30 to $55).</li>
-<li>A demo for every new recipe and cookie: the kitchen shows it, a hand taps, short words on a note.</li>
-<li>Chapter 3: the cabin clock on the shelf (your pick); the day starts fresh after the tutorial. The tutorials themselves stay as they were.</li>
-<li>Customers by day with a &ldquo;New customer!&rdquo; card; nobody has a special feature; the shop sells the Yoga coach and the Chef.</li>
-<li>Welcome banners on the first look at the game map; iPad: the map&rsquo;s places, the order bubble and the journal&rsquo;s star fit.</li>
-</ol>
-<p>Left as it is: the candy jar&rsquo;s second tap, the chapter 3 sounds.</p>
-<p><small>Before it: 2026.12.17 (0), live 21 to 24 December.</small></p>
-<p><b>2026.12.23 (11), live on the App Store since 24 December 06:45 PST</b> (branch <code>worktree-recipe-flow</code>; the testers&rsquo; extras are off in it):</p>
-<ol style="margin:4px 0 6px 20px;padding:0">
-<li>Recipes unlock by day, with a recipe card when a day opens one.</li>
-<li>Chapters 1 and 2 of 12 days (10 and 2 bonus), chapter 3 of 15 (12 and 3 bonus); the game map; chapters 2 and 3 open for 15 stars each, chapter 3 free once chapter 2 is done.</li>
-<li>Money: tips of $1 to $5, a day&rsquo;s pay of $100, $150 or $200 by stars; a day with no star does not open the next.</li>
-<li>Chapter 3, the cookie cafe: nine cookie designs, creams and jar, seated customers who order a drink while eating, glass milk bottle and carton, then hot cocoa from day 4, clean tables, the line outside the window, its own shop with the big decorating tray, level map and outside pictures.</li>
-<li>Daily treats: day 4 gives a star.</li>
-<li>Approved 23 December: the game map after New Game, chapter 3&rsquo;s day card, the kitchen window, the shop and level map backgrounds.</li>
-<li>Chapter 3 outside: zoomed out, less sky (your Good, 23 December).</li>
-<li>Chapter 3 round 7 (builds 2026.12.23 (4) and (5)): creams any order, six welcome stickers and kitchen tour, recipe cards without names, tip pills, journals, open deco jar, bin on the table, pillows on the seat, whole pines outside, arrange milk and cocoa.</li>
-<li>Chapter 3 mittens (striped, pink snowflake) and trees (green with ornaments, white): good (your note, 23 December).</li>
-<li>Gingerbread cookies with gold bows and shimmer cheeks from the jar: good (your tick, 23 December).</li>
-<li>Chapter 3 shop items: good (your note, 23 December).</li>
-<li>Chapter 3 day 1: green tree and pink snowflake mitten (four creams); striped mitten on day 7; Dining table 12 stars (your notes, 23 December).</li>
-<li>Chapter 3 round 10 (build 2026.12.23 (7)): fixed places on the serve table with the trash can at the far right, gingham cloth under the milk, deeper cookie trays, plate 5, yellow lines on the green tree, new trash can, the big tray&rsquo;s own look, boards on the cream wall, arch window, milk level line, bubble on the customer&rsquo;s head, striped mitten in any order.</li>
-<li>The smooth pink mitten; the two sounds that played twice play once (your Good, 23 December).</li>
-<li>Rounds 8 and 9 (build 2026.12.23 (6)): the cocoa station (tap, pour and stir, tap to serve; an extra mug in the shop), shop without the big cocoa jar and the second milk bottle, green trays, plate 2, milk glass, blue cloth, cleaning cloth, eating table at the seated waist, drinks leave with the customer, New Game and Continue open the game map.</li>
-<li>Build 2026.12.23 (8): shadows under everything on the serve table, string lights on the shelf, the daylight window, the holding plate (a cookie waits there at any stage), no ad between days (ads on replays only).</li>
-<li>Round 11 (builds 2026.12.23 (9) and (10)): decorating tray in the middle and bigger, the wide wooden big board, trash can 3, the flat holding plate for two cookies, the receipt over the person and then flying to the hen, the tutorial&rsquo;s holding plate and trash can lesson (&ldquo;You can hold cookies here to use later&rdquo;), milk on its cloth, the seat running into the arch, wall pattern 2.</li>
-<li>23 December night (store build 2026.12.23 (11)): chapter 3 stars by the day&rsquo;s money ($ 30 to $ 55 for three stars; shown on the day end card), Extra mug $ 100, the receipt flies to the hen in chapters 1 and 2 too; the testers&rsquo; extras are off in the store build.</li>
-</ol>
-<p><b>Release:</b> you said yes in chat on 23 December night (only What&rsquo;s New changes); sent that night, live since 24 December 06:45 PST. The next release: store texts and the event section, as you said.</p>
+<p><b>In the next release, after 2026.12.24.</b> Built, not on TestFlight yet:</p>
+<!--NEXTRELEASE--><ol style="margin:4px 0 6px 20px;padding:0">
+<li><b>Ad at every chapter switch,</b> before that chapter&rsquo;s level map Never when the same chapter opens again.</li>
+<li><b>Extra mug:</b> a guest who had a cocoa tips $6, not $5. <b>Big baking sheet:</b> $150, was $300.</li>
+<li><b>Settings</b> open while the game is paused.</li>
+<li><b>Food on the table and the coffee machine</b> keep their exact places from day to day.</li>
+<li><b>New Game:</b> each chapter gets its opening fanfare again.</li>
+<li><b>Kitchen:</b> on a full counter the choux tray and the mixer no longer land on each other.</li>
+<li><b>Big decorating tray:</b> its shop picture is the tray from the game.</li>
+<li><b>Tutorial notes</b> lie in the middle of the screen.</li>
+<li><b>Store description:</b> the two lines on recipes and customers that come with the days.</li>
+</ol><!--/NEXTRELEASE-->
 
 <h2 id="backlog"><span class="n">5</span>Backlog</h2>
 <div class="card" id="deco1224">
@@ -241,63 +199,17 @@ img.zoomable{cursor:zoom-in}
 <ul class="checks"><li class="fb"><div class="fbrow"><textarea data-fb="bl.nom1224.words" rows="2" placeholder="Theme and month"></textarea><button type="button" data-fbsend="bl.nom1224.words">Submit</button></div><span class="fbsaved" data-fbsaved="bl.nom1224.words"></span></li></ul>
 </div>
 <h2 id="analysis"><span class="n">6</span>Analysis</h2>
-<p class="sub">24 and 25 December, player by player. The full record is in Docs/analysis-log.md.</p>
+<p class="sub">24 and 25 December: read. The full record is in Docs/analysis-log.md.</p>
 <div class="card" id="an1225">
-<p style="margin-top:0"><b>Four new people played in two days. All four finished day 1 with three stars, and all four have stopped there so far.</b><br><b>The two who played on, both in the US, had the game before.</b> <small>25 December, 10:45 am. Times are Pacific.</small></p>
-<p><small>This corrects this morning&rsquo;s card: it counted the two US players as new.</small></p>
-<div class="tw"><table><tr><th>Who</th><th>When</th><th>What they did</th><th>How they left</th></tr>
-<tr><th colspan="4">New people</th></tr>
-<tr><td><b>Vietnam</b>, iPhone</td><td>24 Dec, 10:14 to 10:18 am</td><td>Tutorial, day 1: 3 stars</td><td>1&frac12; minutes after the day ended, nothing bought</td></tr>
-<tr><td><b>Philippines</b>, iPad</td><td>24 Dec, 11:34 to 11:36 am</td><td>Tutorial, day 1: 3 stars (version 2026.12.17)</td><td>As the day ended</td></tr>
-<tr><td><b>Saudi Arabia</b>, iPad</td><td>24 Dec, 12:58 to 1:00 pm</td><td>Tutorial, day 1: 3 stars</td><td>2 seconds after the day ended</td></tr>
-<tr><td><b>Taiwan</b>, iPad</td><td>25 Dec, 8:15 to 8:33 am</td><td>Closed the tutorial after 19 seconds, came back, day 1: 3 stars (version 2026.12.09, probably downloaded on 9 December)</td><td>9 seconds after the day ended</td></tr>
-<tr><th colspan="4">Had the game before, downloaded it again</th></tr>
-<tr><td><b>US</b>, iPhone 12</td><td>24 Dec, 9:22 am to 1:53 pm, four visits</td><td>37 days, 3 stars on each: chapters 1 and 2, and chapter 3 to day 13. 27 things bought</td><td>Pressed Restart on chapter 3, day 14, and left when the ad came. Not back yet</td></tr>
-<tr><td><b>US</b>, iPhone 16</td><td>24 Dec, 1:56 to 2:02 pm; 25 Dec, 5:08 to 5:20 am</td><td>Days 1 to 3, 3 stars on each. Watched a coin video and a treat video. Nothing bought</td><td>Pressed Restart on day 4, the ad came, and nothing after it. Not back yet</td></tr>
-<tr><th colspan="4">Playing already</th></tr>
-<tr><td><b>France</b>, iPhone</td><td>25 Dec, 4:56 to 5:19 am</td><td>First old save on the new version: went on at day 6, 3 stars. Watched the Restart ad. Two kitchen decorations bought</td><td>After the shop</td></tr>
-<tr><td><b>Indonesia</b>, iPhone</td><td>23 Dec, 8:40 pm</td><td>Opened the game for a moment (the $0.42 player of 23 December)</td><td>At once</td></tr></table></div>
-<p>One more person, in Georgia, downloaded it and has not opened it. Not counted: <a href="#qadevice">you</a> and Apple&rsquo;s two reviewers.</p>
-<p><b>How I know the two US players came back:</b></p>
+<p style="margin-top:0"><b>Still open from it:</b></p>
 <ul>
-<li><b>iPhone 12, almost certain.</b> A &ldquo;new&rdquo; player on this phone model and iOS came on 31 October (16 days played), 21 November (all 28) and 2 December (19 days). Apple counts a US re-download on that iOS on 21 November, 2 December and 24 December. One person, who comes back for our releases and plays them through.</li>
-<li><b>iPhone 16, likely.</b> Same phone model and iOS as the player of 13 December who started day 2 five times.</li>
-</ul>
-<p><b>What stands out</b></p>
-<ul>
-<li><b>Day 1 is where new people stop.</b> Not only these four: since 27 November, 60 new people finished day 1 and 27 never started day 2. 18 of the 27 were gone within 15 seconds, so hardly any of them saw the shop.</li>
-<li><b>Who buys something in that first shop goes on:</b> 16 of 18, against 17 of 42 who bought nothing. It does not prove that buying keeps them.</li>
-<li><b>The ad on Restart:</b> 6 shown, 1 watched, 5 times the player left the app (4 certain, 1 likely). For both US players it is the last thing they did.</li>
-</ul>
-<p><b>The ads, one by one.</b> Unity counts 12 in the two days, $0.11:</p>
-<div class="tw"><table><tr><th></th><th>Ads</th><th>Watched</th><th>Left the app</th></tr>
-<tr><td>Restart (US iPhone 12: 4, US iPhone 16: 1, France: 1)</td><td>6</td><td>1</td><td>5</td></tr>
-<tr><td>Coin and treat videos (US iPhone 16: 2, France: 1)</td><td>3</td><td>2</td><td>1</td></tr>
-<tr><td>Yours, 24 Dec, 10:13 am</td><td>1</td><td colspan="2">skipped</td></tr>
-<tr><td>Not matched to a player (Indonesia 1, US 1)</td><td>2</td><td>?</td><td>?</td></tr></table></div>
-<p><b>The store.</b> In brackets: per 1,000 who saw the game. UTC days; Apple shows 25 December tomorrow.</p>
-<div class="tw"><table><tr><th></th><th>24 Dec, release day</th><th>21 Dec, release day before</th><th>18 to 24 Dec</th><th>11 to 17 Dec</th></tr>
-<tr><td>Saw the game</td><td>481</td><td>568</td><td>1,751</td><td>1,266</td></tr>
-<tr><td>Opened the page</td><td>35 (73)</td><td>19 (33)</td><td>165 (94)</td><td>248 (196)</td></tr>
-<tr><td>Downloaded, first time</td><td>3 (6.2)</td><td>2 (3.5)</td><td>16 (9.1)</td><td>24 (19)</td></tr>
-<tr><td>New people who finished day 1</td><td>3 (6.2)</td><td>1 (1.8)</td><td>7 (4.0)</td><td>13 (10)</td></tr>
-<tr><td>And day 2</td><td>0</td><td>1 (1.8)</td><td>2 (1.1)</td><td>9 (7.1)</td></tr>
-<tr><td>Ads (Unity)</td><td>8 (17)</td><td>2 (3.5)</td><td>27 (15)</td><td>44 (35)</td></tr>
-<tr><td>Income</td><td>$0.05 ($0.10)</td><td>$0.02 ($0.03)</td><td>$0.53 ($0.30)</td><td>$0.19 ($0.15)</td></tr></table></div>
-<p>Day 2 fell from 9 people to 2. Too few to call it a change; the next days will tell. $0.42 of the $0.53 is the Indonesian player.</p>
-<p><b>Store test, day 4:</b> A (now) 35 people, 4.0&nbsp;% downloaded; B (sky icon) 28, 6.0&nbsp;%; C (red strip) 19, 10.8&nbsp;%. Far too few to choose. It keeps running.</p>
-<p><b>Checks:</b> no crash on the 24th, no lost event, nobody stuck on an old version. Flagged: the Restart ads and the two unmatched ads above. For three hours no ad would start on the iPhone 12 player&rsquo;s phone; that is over.</p>
-<p><b>Worth doing</b></p>
-<ul>
-<li><b>Show what comes next on day 1&rsquo;s end card</b> (tomorrow&rsquo;s new recipe, a first thing to buy). Most who stop close the game on that card.</li>
-<li><b>Take the ad off Restart.</b> Days played again from the map keep theirs.</li>
+<li><b>Day 1&rsquo;s end card shows what comes next.</b> Of 60 new people who finished day 1, 27 stopped there, 18 of them on that card.</li>
+<li><b>The ad on Restart.</b> 5 of 6 times the player left the app.</li>
 </ul>
 <ul class="checks">
 <li><label><input type="checkbox" data-id="an.1225.day1"> <span><strong>Draft day 1&rsquo;s end card</strong> (pictures first, nothing in the game)</span></label></li>
 <li><label><input type="checkbox" data-id="an.1225.restart"> <span><strong>Take the ad off Restart</strong></span></label></li>
 <li><label><input type="checkbox" data-id="an.1225.keep"> <span><strong>Keep the ad on Restart</strong></span></label></li>
-<li><label><input type="checkbox" data-id="an.1225.seen"> <span><strong>Seen</strong></span></label></li>
-<li class="fb"><div class="fbrow"><textarea data-fb="an.1225.words" rows="2" placeholder="Your words, questions"></textarea><button type="button" data-fbsend="an.1225.words">Submit</button></div><span class="fbsaved" data-fbsaved="an.1225.words"></span></li>
 </ul>
 </div>
 <h2 id="marketing"><span class="n">7</span>Marketing</h2>

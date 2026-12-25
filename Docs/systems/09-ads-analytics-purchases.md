@@ -38,6 +38,16 @@ finished day, or chapter 2 once welcomed in an older save, never gets it. `ShowA
 also comes on the first screen after opening the app and, as Unity's test ad, in TestFlight builds. Remove Ads and the
 45 s gap hold. Logged as `adSlot` place `chapterOpen`, `day` = the chapter's first day.
 
+**Every switch to another chapter, 25 December 2026 (owner, for the release after 2026.12.24):** "everytime the player
+swithes chapter to play, i want an ads before opening up the level map"; "make sure the ads is not for everytime open a
+chatper, but only when we swtiches a chapter". `MapScreen.ChapterAd(chapter)` (was `FirstVisitAd`) runs for a first visit
+(place `chapterOpen`) or a switch (place `chapterSwitch`). `IsSwitch(chapter)`: another chapter than the one whose days were
+opened last (`SessionManager.MapChapter`, saved as `mapChapter`, set by `Build()` whenever a chapter's days open). Opening the
+same chapter again never brings one; nor does the first chapter opened after a launch when it is the one last opened or the
+one the current level is in. The switch is saved before the ad, so closing the app during it does not repeat it. The page
+the game opens by itself for the star ceremony is no switch. Same `always: true`: it shows in TestFlight as Unity's test ad.
+Tested in the editor, 15 cases (`Docs/tools/recipes/r38/sw*.sh`).
+
 **23 December 2026 (owner, branch `worktree-recipe-flow`):** "for this release, i want no between level ads but we
 will have ads on replay everytime". `InterstitialAdService.NewDayAdsOn` is false: `MapScreen.PlayDay` shows no ad when a
 new day starts (logged `dayStart` / `betweenOff`) and none after a finished day before the shop (`afterDay` /
@@ -116,7 +126,7 @@ From the build after 2026.11.24 the tutorials open without the "A customer walks
 | `loadFailed` | Unity Ads gave no ad; `reason` = `NO_FILL`, `TIMEOUT`, `NO_ANSWER`, ... | yes |
 | `showFailed`, `noCallback` | an ad was ready and did not come up | yes |
 
-`place` is `dayStart`, `restart` or `afterDay` (between days), `chapterOpen` (a new chapter's first time, 24 December 2026), `shop` (coin ad), `treats` (treat ad). `online` is
+`place` is `dayStart`, `restart` or `afterDay` (between days), `chapterOpen` (a new chapter's first time, 24 December 2026), `chapterSwitch` (another chapter than the last one, 25 December 2026), `shop` (coin ad), `treats` (treat ad). `online` is
 `Application.internetReachability != NotReachable` (`AnalyticsLog.Online`). Offline events are kept by Unity's SDK
 and uploaded later, so an offline day shows as events that arrive hours late (`collectInsertedTimestamp` against
 `eventTimestamp`). How these are read: `Docs/analysis.md`.

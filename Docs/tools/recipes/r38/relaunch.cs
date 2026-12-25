@@ -1,0 +1,1 @@
+var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static; typeof(MapScreen).GetField("daysShown", F).SetValue(null, false); typeof(MapScreen).GetField("worldTruckAt", F).SetValue(null, -1); MapScreen.EnterChapter = false; SceneTransitionManager.Instance.TransitionToScene(MapScreen.SceneName); return "as after opening the app";

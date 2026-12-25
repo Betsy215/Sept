@@ -1,0 +1,1 @@
+var m = UnityEngine.Object.FindObjectOfType<MapScreen>(); var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; typeof(MapScreen).GetMethod("CloseDay", F).Invoke(m, null); m.ShowWorld(); return "world";

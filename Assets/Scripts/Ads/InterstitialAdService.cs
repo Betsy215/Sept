@@ -185,9 +185,10 @@ public class InterstitialAdService : MonoBehaviour, IUnityAdsLoadListener, IUnit
     ///   loading                   an ad was asked for and has not arrived yet
     ///   loadFailed                Unity Ads gave no ad (reason: NO_FILL, TIMEOUT, ...)
     ///   showFailed, noCallback    an ad was ready and did not come up
-    /// `place` says where the chance was (dayStart, restart, afterDay, chapterOpen), `levelIndex` the day it belongs to.
-    /// `always` (a new chapter opened for the first time, 24 December 2026): also on the first screen after opening the
-    /// app, and in TestFlight builds as Unity's test ad, so the owner can see it there; it comes twice in a whole game.
+    /// `place` says where the chance was (dayStart, restart, afterDay, chapterOpen, chapterSwitch), `levelIndex` the day it belongs to.
+    /// `always` (a new chapter opened for the first time, 24 December 2026, and every switch to another chapter, 25
+    /// December 2026): also on the first screen after opening the app, and in TestFlight builds as Unity's test ad, so
+    /// the owner can see it there.
     /// </summary>
     public void ShowAfterLevelThen(Action continuation, string place = "dayStart", int levelIndex = -1, bool replay = false, bool always = false)
     {

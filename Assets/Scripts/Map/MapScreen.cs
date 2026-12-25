@@ -78,35 +78,50 @@ public class MapScreen : MonoBehaviour
         if (!enter || (sm0 != null && sm0.DaysDoneIn(page + 1) >= Chapter.DaysIn(page + 1))) { BuildWorld(); return; }
         // day 9's star still waits: chapter 1's page first, once per run of the game, whatever day the player is on; after
         // that the map opens on the player's own chapter again (23 November 2026)
-        if (sm0 != null && sm0.Chapter2CeremonyDue && !starPageShown) { starPageShown = true; page = 0; }
-        if (sm0 != null && sm0.FirstVisitDue(page + 1)) StartCoroutine(FirstVisitThenPage()); else OpenPage();
+        var star = sm0 != null && sm0.Chapter2CeremonyDue && !starPageShown;
+        if (star) { starPageShown = true; page = 0; }
+        if (sm0 != null && (sm0.FirstVisitDue(page + 1) || (!star && IsSwitch(page + 1)))) StartCoroutine(ChapterAdThenPage()); else OpenPage();
     }
 
-    /// The chapter before was just finished and the shop's Next leads straight into a new one: its ad first, on black.
-    private System.Collections.IEnumerator FirstVisitThenPage()
+    /// The chapter before was just finished and the shop's Next leads straight into another one: its ad first, on black.
+    private System.Collections.IEnumerator ChapterAdThenPage()
     {
         var cover = new GameObject("AdCover", typeof(RectTransform), typeof(Canvas)); cover.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
         var black = NewImage("Black", cover.GetComponent<RectTransform>(), null); black.color = Color.black; black.raycastTarget = false; Stretch(black.rectTransform);
-        yield return FirstVisitAd(page + 1);
+        yield return ChapterAd(page + 1);
         Destroy(cover);
         OpenPage();
     }
 
     /// The ad before a new chapter's day map, the first time it is opened and never again, whether an ad was there or not
     /// (owner, 24 December 2026: "when a new chapter is unlocked, and opened up for the first time, we show an ads before
-    /// show the level map, but just for the first time always"). Not with Remove Ads, nor within 45 s of another ad.
-    private System.Collections.IEnumerator FirstVisitAd(int chapter)
+    /// show the level map, but just for the first time always"), and since 25 December 2026 at every switch to another
+    /// chapter (owner: "everytime the player swithes chapter to play, i want an ads before opening up the level map").
+    /// Not with Remove Ads, nor within 45 s of another ad. The switch is saved before the ad: who closes the app during it
+    /// does not meet it again on the way back in.
+    private System.Collections.IEnumerator ChapterAd(int chapter)
     {
-        var sm = SessionManager.Instance;
-        if (sm == null || !sm.FirstVisitDue(chapter)) yield break;
-        sm.MarkVisited(chapter);
+        var sm = SessionManager.Instance; if (sm == null) yield break;
+        var first = sm.FirstVisitDue(chapter);
+        if (!first && !IsSwitch(chapter)) yield break;
+        if (first) sm.MarkVisited(chapter);
+        sm.SetMapChapter(chapter);
         var ads = InterstitialAdService.Instance; if (ads == null) yield break;
         var music = AudioManager.Instance != null ? AudioManager.Instance.musicSource : null; var playing = music != null && music.isPlaying;
         if (playing) music.Pause();
         var over = false;
-        ads.ShowAfterLevelThen(() => over = true, "chapterOpen", Chapter.FirstDay(chapter), always: true);
+        ads.ShowAfterLevelThen(() => over = true, first ? "chapterOpen" : "chapterSwitch", Chapter.FirstDay(chapter), always: true);
         while (!over) yield return null;
         if (playing && music != null) music.UnPause();
+    }
+
+    /// Another chapter than the one whose days were opened last. Right after opening the app the chapter the truck stands
+    /// at (the one played last) is no switch either.
+    private static bool daysShown;   // some chapter's days were on screen since the app was opened
+    private static bool IsSwitch(int chapter)
+    {
+        var sm = SessionManager.Instance;
+        return sm != null && chapter != sm.MapChapter && (daysShown || chapter != Chapter.Of(sm.GetCurrentLevelIndex()));
     }
 
     /// The chapter's days, and what they do by themselves when they come up.
@@ -211,7 +226,7 @@ public class MapScreen : MonoBehaviour
     private int truckSpot = -1, truckDays; private float truckW;   // where it stands on this page now (a day's place, or `truckDays` for the spot above the last day)
 
     /// A new game: the truck has stood nowhere yet (it must not drive in from the old game's day).
-    public static void ForgetTruck() { for (var i = 0; i < truckStoodAt.Length; i++) truckStoodAt[i] = -1; worldTruckAt = -1; }
+    public static void ForgetTruck() { for (var i = 0; i < truckStoodAt.Length; i++) truckStoodAt[i] = -1; worldTruckAt = -1; daysShown = false; }
 
     /// The truck's resting place beside a day (or above the last day once the chapter is done), as an offset from the day's star.
     /// The truck parks on top of the day's circle, its wheels just overlapping the circle's top (owner, 24 November
@@ -684,7 +699,7 @@ public class MapScreen : MonoBehaviour
             yield return new WaitForSecondsRealtime(0.15f);
         }
         truckDriving = true;                  // Drive ended it; no taps until the page is there
-        yield return FirstVisitAd(chapter);   // a new chapter's first time: an ad before its day map
+        yield return ChapterAd(chapter);      // another chapter than the last one: an ad before its day map
         truckDriving = false; worldTruckAt = chapter; world = false;
         page = chapter - 1;
         if (canvasRect != null) Destroy(canvasRect.gameObject);
@@ -826,6 +841,7 @@ public class MapScreen : MonoBehaviour
 
     private void Build()
     {
+        daysShown = true; if (SessionManager.Instance != null) SessionManager.Instance.SetMapChapter(page + 1);   // the chapter the player is at now (IsSwitch)
         var go = new GameObject("MapCanvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = go.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;

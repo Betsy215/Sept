@@ -22,7 +22,10 @@ the owner's question goes in Q&A):
 2. **Current**: the work in progress and the answers to the owner's questions, newest first: a card per piece of work
    with a short bold lead, pictures, one line per option, then tick boxes for the owner's choice. Since 24 November 2026
    the C chapter work lives here too.
-3. **MVP**: what goes into the next release, an ordered list. Approved Current cards move here (one line each).
+3. **MVP**: only the changes that go into the NEXT release, one line each (owner, 25 December 2026: "this section is to
+   track the current changes so we know what changes we have for next release, so clear and only keep record of this").
+   Approved Current cards move here. Once a version is sent to Apple its lines leave; its record is in
+   `Docs/ios-testing-and-release.md` section 6. Older text: `Docs/history/report_mvp_2026-12-25.html`.
 4. **Backlog**: one check list; items leave only when the owner says so.
 5. **Analysis**: store and ads numbers only (App Store Connect, Unity Analytics/Ads), UTC; each refresh replaces the
    last. Exclude the owner's own phone from player counts (production USER_ID `ec14c6a5031c84057b578cfdccaa95c1`).

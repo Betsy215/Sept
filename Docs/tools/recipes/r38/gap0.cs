@@ -1,0 +1,1 @@
+var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; typeof(InterstitialAdService).GetField("lastAdShownAt", F).SetValue(InterstitialAdService.Instance, -999f); return "45 s gap over";

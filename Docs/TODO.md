@@ -30,7 +30,8 @@ left over in the code and the store. Done items are removed (git history and `Do
   with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11; the owner: Good); the settings buttons
   open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare back; the
   choux tray and the mixer never red together on a full counter; the taped notes lie in the middle of the screen (`TapedNote.Moved`:
-  Unity's rounding pushed them 2 to 6 % left, in the live game and in 2026.12.24 too).
+  Unity's rounding pushed them 2 to 6 % left, in the live game and in 2026.12.24 too); an ad at every switch to another
+  chapter (25 December, `systems/09`).
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.

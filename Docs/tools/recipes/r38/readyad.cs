@@ -1,0 +1,1 @@
+var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; return "ready " + typeof(InterstitialAdService).GetField("adReady", F).GetValue(InterstitialAdService.Instance) + " init " + UnityEngine.Advertisements.Advertisement.isInitialized;

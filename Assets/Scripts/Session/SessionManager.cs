@@ -102,6 +102,7 @@ public class SessionData
     public bool chapter2MapSeen;   // chapter 2's map page had its first-time welcome (24 November 2026)
     public bool mapWelcomeSeen;    // the game map's welcome note was read (24 December 2026; false in older saves, who never see it: MapWelcomeDue)
     public List<int> chaptersVisited;   // chapters whose day map was opened once: its ad came then (24 December 2026); null in older saves
+    public int mapChapter;         // the chapter (from 1) whose day map was opened last: another one brings an ad (25 December 2026); 0 in older saves
     public List<string> kitchenAutoPlaced;   // kitchen pieces that had their one look for a place on the table (review, 24 November 2026)
     // Chapters whose three bonus days were revealed on the map (24 November 2026); null in older saves
     public List<int> bonusShown;
@@ -405,6 +406,10 @@ public class SessionManager : MonoBehaviour
         if (currentSession.chaptersVisited.Contains(chapter)) return;
         currentSession.chaptersVisited.Add(chapter); SaveSession();
     }
+    /// The chapter whose day map was opened last (an older save: the one the player is in). Opening another one is a
+    /// switch, and an ad comes before it (owner, 25 December 2026; MapScreen.IsSwitch).
+    public int MapChapter => currentSession != null && currentSession.mapChapter > 0 ? currentSession.mapChapter : Chapter.Of(GetCurrentLevelIndex());
+    public void SetMapChapter(int chapter) { if (currentSession == null || currentSession.mapChapter == chapter) return; currentSession.mapChapter = chapter; SaveSession(); }
     public void MarkMapWelcomeSeen() { if (currentSession == null || currentSession.mapWelcomeSeen) return; currentSession.mapWelcomeSeen = true; SaveSession(); }
     public void MarkChapter2MapSeen() { if (currentSession == null || currentSession.chapter2MapSeen) return; currentSession.chapter2MapSeen = true; SaveSession(); }
     /// Chapter 2's star day (owner, 29 November 2026: "make day 6 in chapter 2 to be star reward day. Reward 1 star also

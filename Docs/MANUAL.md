@@ -120,7 +120,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
    scrolling on their MacBook). Source, structure and update recipe: `Docs/tools/report_page/README.md`.
    The structure is fixed (owner, 9 November: "the report had fixed sections ... stop keep changing it"):
    **Next** (You / Me), **Q&A** (the owner's questions, newest first), **Current** (today's work, newest first),
-   **MVP**, **Backlog**, **Analysis** (store and ads numbers only), **Marketing** (since 18 November 2026: the App
+   **MVP** (only the changes for the next release, owner 25 December 2026), **Backlog**, **Analysis** (store and ads numbers only), **Marketing** (since 18 November 2026: the App
    Store page, ratings, keywords, events; always there), plus two pages that "clear the report" never touches:
    **Visuals** (real captures) and **Mechanisms** (game data in numbers: prices, kitchen times, days, customers per
    day, day lengths and money). The C chapter page existed 19 to 24 November 2026; the owner removed it ("this becomes
