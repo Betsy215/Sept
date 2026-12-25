@@ -84,6 +84,14 @@ public class AudioManager : MonoBehaviour
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (mode != LoadSceneMode.Single) return;
+        // every screen needs one listener: the Map scene was made without one, so nothing on it was ever heard, not the
+        // unlock's fanfare, not the chimes, not the music (owner, 25 December 2026: "I still don't hear any sound effect when
+        // a chapter is unlocked ... Maybe that scene doesn't have sound wired up")
+        if (FindObjectOfType<AudioListener>() == null)
+        {
+            var cam = Camera.main != null ? Camera.main.gameObject : null;
+            (cam != null ? cam : new GameObject("Listener")).AddComponent<AudioListener>();
+        }
         if (autoStartMainMenuMusic && scene.name == mainMenuSceneName) PlayMainMenuMusic();
     }
 
@@ -149,6 +157,14 @@ public class AudioManager : MonoBehaviour
 
         Debug.Log($"AudioManager: Playing SFX: {sfxClip.name}");
         sfxSource.PlayOneShot(sfxClip);
+    }
+
+    /// The same, softer (0 to 1): a clip that was made louder than the others
+    public void PlaySFX(AudioClip sfxClip, float volume)
+    {
+        if (sfxClip == null || sfxSource == null || !sfxEnabled) return;
+        Debug.Log($"AudioManager: Playing SFX: {sfxClip.name}");
+        sfxSource.PlayOneShot(sfxClip, volume);
     }
 
     // NEW: Arrangement phase music

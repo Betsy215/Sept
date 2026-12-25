@@ -69,6 +69,18 @@ public static class KitchenArrange
     private static readonly Dictionary<string, Vector2> Home = MakeHome();
     private static Dictionary<string, Vector2> MakeHome() { var d = new Dictionary<string, Vector2>(); foreach (var x in Defs) d[x.name] = x.foot; return d; }
 
+    /// Chapter 2's kitchen starts from these (owner, 25 December 2026: "the positioning looks kind of weird, like some
+    /// overlapping ... we can just have a default position for each item so that they don't overlap"): the blender is new
+    /// there and stood against the shelf's egg basket with the mixer pushed in beside it. The coffee bags' shelf is empty at
+    /// the beach, so the baskets stand on it, the mixer in the baskets' place, and the blender has the corner to itself.
+    /// Only a chapter 2 kitchen nobody has arranged yet; every chapter keeps its own (SessionManager.TakeKitchenOf).
+    private static readonly Dictionary<string, Vector2> Beach = new Dictionary<string, Vector2>
+    {
+        { "Blender", new Vector2(0.115f, 0.5035f) }, { "basket", new Vector2(0.2722f, 0.6859f) },
+    };
+    private static readonly Vector2 BeachMixer = new Vector2(0.575f, 0.5077f);   // tried first, once the choux tray has its place (FreeTableSpot)
+    private static Vector2 OwnPlace(Def d) => SessionManager.CurrentChapter == 2 && Beach.TryGetValue(d.name, out var b) ? b : d.foot;
+
     /// Raised when the game's own places change: places kept under an older number are dropped once (2: 16 November 2026, the places above).
     public const int LayoutVersion = 2;
 
@@ -139,7 +151,7 @@ public static class KitchenArrange
         {
             working = new Dictionary<string, Vector2>();
             var kept = SessionManager.Instance != null ? SessionManager.Instance.GetKitchenPlaces() : null;
-            foreach (var d in Defs) working[d.name] = kept != null && kept.TryGetValue(d.name, out var p) ? p : d.foot;
+            foreach (var d in Defs) working[d.name] = kept != null && kept.TryGetValue(d.name, out var p) ? p : OwnPlace(d);
             needSpot.Clear();   // never placed by the player: they start on the table
             // the flat tray first: it needs the most room on the counter. The save keeps every piece's place, also of a piece
             // not bought yet, at its fallback in the cabinet; so a piece just bought, or still on that untouched fallback,
@@ -413,6 +425,7 @@ public static class KitchenArrange
         foot = p.def.foot; if (AreaSize.x <= 0f) return false;
         // the mixer keeps to the counter's left end whatever the depth (it was its whisk's place); the rest go front first
         var spots = new List<Vector2>();
+        if (p.def.name == "mixer" && SessionManager.CurrentChapter == 2) spots.Add(BeachMixer);
         if (p.def.name == "mixer") { foreach (var x in LeftFirst) for (var y = TableLow + 0.004f; y <= TableHigh; y += 0.01f) spots.Add(new Vector2(x, y)); }
         else for (var y = TableLow + 0.004f; y <= TableHigh; y += 0.01f) foreach (var x in p.def.flat ? FineMiddleFirst : MiddleFirst) spots.Add(new Vector2(x, y));
         foreach (var spot in spots)
@@ -460,7 +473,7 @@ public static class KitchenArrange
             }
         if (AnyRed && fresh)
         {
-            foreach (var p in pieces) { working[p.def.name] = p.def.foot; Place(p, p.def.foot); }
+            foreach (var p in pieces) { working[p.def.name] = OwnPlace(p.def); Place(p, OwnPlace(p.def)); }
             Sort(); Check();
         }
         fresh = false;

@@ -144,6 +144,7 @@ public class LevelManager : MonoBehaviour
 
         // Level 0: a self-playing tutorial before the first real day (or a requested replay)
         CandyJar.Ensure();                                                              // the candy jar on the table's back band (owner, 26 October 2026)
+        TableClock.Ensure(this);                                                        // the day clock beside the hen (owner, 25 December 2026)
         if (CandyGift.Due) CandyGift.HideJarForShow(FindObjectOfType<CandyJar>());     // day 3: it arrives when the day begins (24 November 2026)
         if (currentLevelIndex == 0 && TutorialDirector.SoftOpening && orderSystem != null) orderSystem.maxConcurrentOrders = 1;   // the soft opening's day 1: one customer at a time (28 November 2026); off with the Day 0 demo back (29 November)
         if (currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance))   // a new player's day 1 is the soft opening (28 November 2026)

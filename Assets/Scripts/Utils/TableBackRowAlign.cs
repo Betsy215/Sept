@@ -86,6 +86,13 @@ public static class TableBackRowAlign
         var henSr = hen != null ? hen.GetComponent<SpriteRenderer>() : null;
         if (henSr != null && henSr.sprite != null) Lift(clock.transform, VisibleBottom(henSr), line);
 
+        var dayClock = Object.FindObjectOfType<TableClock>();
+        if (dayClock != null && dayClock.Body != null)
+        {
+            if (henSr != null) { var p = dayClock.transform.position; p.x = henSr.bounds.center.x - TableClock.LeftOfHen; dayClock.transform.position = p; }   // the hen stands further left on an iPad
+            Lift(dayClock.transform, VisibleBottom(dayClock.Body), line);
+        }
+
         var truck = GameObject.Find("KitchenButton");
         var rt = truck != null ? truck.GetComponent<RectTransform>() : null;
         var img = truck != null ? truck.GetComponent<UnityEngine.UI.Image>() : null;

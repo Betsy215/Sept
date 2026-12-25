@@ -264,9 +264,11 @@ public class MapScreen : MonoBehaviour
         var dur = Mathf.Clamp(total / 380f, 0.9f, 2.4f); var lift = new Vector2(0f, truck.sizeDelta.y * 0.35f);
         var scale = truck.localScale; truck.anchoredPosition = path[0] + restFrom;
         if (wait > 0f) yield return new WaitForSecondsRealtime(wait);   // when the map has just come up: it shows first
+        Engine(true);
         for (var t = 0f; t < dur; t += Time.unscaledDeltaTime)
         {
-            if (truck == null) { truckDriving = false; yield break; }   // the page was changed meanwhile
+            if (truck == null) { truckDriving = false; Engine(false); yield break; }   // the page was changed meanwhile
+            if (engine != null) engine.volume = engineVolume * Mathf.Clamp01(Mathf.Min(t / 0.15f, (dur - t) / 0.35f));   // it comes and goes with the drive
             var k = Mathf.SmoothStep(0f, 1f, t / dur); var left = k * total; var p = path[path.Count - 1]; var dir = Vector2.right;
             for (var i = 1; i < path.Count; i++)
             {
@@ -281,7 +283,21 @@ public class MapScreen : MonoBehaviour
             yield return null;
         }
         if (truck != null) { truck.anchoredPosition = path[path.Count - 1] + restTo; truck.localScale = scale; }
-        truckDriving = false;
+        truckDriving = false; Engine(false);
+    }
+
+    /// The truck's motor while it drives, on both maps (owner, 25 December 2026: "when the truck is on the road driving, I
+    /// kind of want to add a driving sound effect"). The clip loops; Store/audio/clean_drive_2026-12-25 has the others.
+    private AudioSource engine; private float engineVolume;
+    private void Engine(bool on)
+    {
+        if (!on) { if (engine != null) engine.Stop(); return; }
+        var am = AudioManager.Instance; var clip = Resources.Load<AudioClip>("Map/truck_drive");
+        if (clip == null || am == null || !am.IsSFXEnabled()) return;
+        if (engine == null) { engine = gameObject.AddComponent<AudioSource>(); engine.playOnAwake = false; engine.loop = true; }
+        engineVolume = am.sfxSource != null ? am.sfxSource.volume : am.sfxVolume;
+        engine.clip = clip; engine.volume = 0f; engine.Play();
+        Debug.Log("AudioManager: Playing SFX: truck_drive");
     }
 
     private int todayDay = -1;
@@ -1299,7 +1315,8 @@ public class MapScreen : MonoBehaviour
         StarCelebration.LastSound = name; StarCelebration.LastSoundAt = Time.time; StarCelebration.SoundCount++;   // for the preview recordings
         var clip = Resources.Load<AudioClip>("Audio/Stars/" + name);
         if (clip != null && clip.loadState != AudioDataLoadState.Loaded) clip.LoadAudioData();   // not preloaded: loaded now, before it plays
-        if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip);
+        // the fanfare is 5 dB louder than the other chimes (made so while the map had no listener and it "was not heard")
+        if (clip != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(clip, name == "unlock_fanfare" ? 0.7f : 1f);
     }
 
     // ---- day popup on the pause board ----

@@ -91,6 +91,8 @@ public class TutorialDirector : MonoBehaviour
         orderSystem.freezeTimer = true;
         orderSystem.forcedNextOrder = new List<string> { "IceCream" }; orderSystem.forcedIceCreamVariant = want;
 
+        var game = SessionManager.Instance != null ? SessionManager.Instance.GetCurrentSession() : null;
+        if (game == null || !game.tutorial2Seen) yield return WelcomeLines(Welcome2);   // the first time only, not on a replay
         yield return LightFirst();   // as chapter 1's: light, customer, then the first banner with the order bubble
         yield return new WaitUntil(() => customerManager.HasCustomerAtService());
         yield return new WaitUntil(() => orderSystem.IsOrderActive());
@@ -259,6 +261,8 @@ public class TutorialDirector : MonoBehaviour
         DayBoard.Show("welcome");
         yield return null;
         while (DayBoard.Showing) yield return null;
+        var game = SessionManager.Instance != null ? SessionManager.Instance.GetCurrentSession() : null;
+        if (game == null || !game.tutorialSeen) yield return WelcomeLines(Welcome1);   // the first time only, not on a replay
 
         // the opening (owner, 28 November 2026): the light drops in and comes on, then the customer walks up and thinks as
         // in a real day, and the first banner shows with the order bubble
@@ -503,6 +507,7 @@ public class TutorialDirector : MonoBehaviour
         var apple = FindItem("Apple"); var bread = FindItem("Bread"); var coffee = FindItem("Coffee");
         SetCount(apple, 1); SetCount(bread, 1); SetCount(coffee, 0);          // one apple and one bread in the baskets, no coffee yet
         while (DayBoard.Showing) yield return null;                           // the Soft opening board first (29 November 2026)
+        yield return WelcomeLines(Welcome1);
         CustomerManager.HoldArrivals = false;
 
         // 1. the Girl: an apple and a bread
@@ -1145,11 +1150,46 @@ public class TutorialDirector : MonoBehaviour
         return rt;
     }
 
+    // The welcome to chapters 1 and 2, the first time (owner, 25 December 2026: "add a few lines just like chapter 3 to
+    // introduce this chapter ... these lines should show up one by one same as chapter 3"), in the owner's words
+    private static readonly string[] Welcome1 =
+    {
+        "What a quiet little apple farm!",
+        "A perfect spot for a picnic!",
+        "I am craving a brunch with coffee and fresh bakeries…",
+        "Let's get ready to start our first food truck sale!",
+    };
+    private static readonly string[] Welcome2 =
+    {
+        "We arrived at the beach!",
+        "Do you hear the wind, feel the sun, and…",
+        "How about we serve some ice cream?",
+    };
+
+    /// The lines one by one on the taped note, a tap anywhere for the next (Chapter3Tutorial.Sticker): each slides in anew;
+    /// a tap in its first half second does not count. Not in the tutorial's numbered steps, so the steps in the analytics
+    /// keep their numbers.
+    private IEnumerator WelcomeLines(string[] lines)
+    {
+        foreach (var line in lines)
+        {
+            Write(line); var since = Time.unscaledTime;
+            yield return WaitForTap(_ => Time.unscaledTime - since > 0.5f);
+            captionBox.gameObject.SetActive(false);
+            yield return new WaitForSeconds(0.15f);
+        }
+    }
+
     private void Say(string text)
     {
         AnalyticsLog.TutorialStep(++saidCount, text);
+        Write(text);
+    }
+
+    private void Write(string text)
+    {
         caption.text = text;
-        captionBox.anchoredPosition = new Vector2(0f, CaptionY);                      // its own place; PointAtScreen moves it if the arrow would cover it
+        captionBox.anchoredPosition = new Vector2(0f, NotePlace());                   // its own place; PointAtScreen moves it if the arrow would cover it
         var wasShown = captionBox.gameObject.activeSelf;
         captionBox.gameObject.SetActive(true);                                       // shown again after the chapter 2 demo hides it at the table
         caption.gameObject.SetActive(true);
@@ -1162,6 +1202,18 @@ public class TutorialDirector : MonoBehaviour
         // the page sound plays only then, with the slide (owner, 30 November 2026: "only when a note slides in"; on 29
         // November it also played on every change of words)
         if (!wasShown && captionNote != null) captionNote.Appear();
+    }
+
+    /// Chapter 2's ice cream station stands at the top of the table since 25 December 2026, where the note was: there the
+    /// note goes under the station it speaks of. In the kitchen and in chapter 1 it keeps its place.
+    private float NotePlace()
+    {
+        if (SessionManager.CurrentChapter != 2 || (KitchenSceneManager.Instance != null && KitchenSceneManager.Instance.IsKitchenOpen)) return CaptionY;
+        var station = FindObjectOfType<IceCreamStation>(); var drag = station != null ? station.GetComponent<DraggableFood>() : null; var cam = Camera.main;
+        if (drag == null || cam == null || canvasRect == null) return CaptionY;
+        var foot = cam.WorldToScreenPoint(new Vector3(0f, drag.RectBottom(), 0f));
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, foot, null, out var at)) return CaptionY;
+        return Mathf.Clamp(at.y - canvasRect.rect.yMax - 30f, NoteHeight1 + 60f - canvasRect.rect.height, CaptionY);
     }
 
     /// The taped note's size (TapedNote, owner 27 November 2026): 900 x 170 of paper for one line, plus the shadow margin.

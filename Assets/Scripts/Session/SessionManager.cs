@@ -64,6 +64,7 @@ public class SessionData
     [Serializable]
     public class FoodItemPosition
     {
+        public int chapter;   // only used in otherTables
         public string foodType;
         public float x, y; // Only X and Y for 2D game
 
@@ -81,6 +82,9 @@ public class SessionData
     }
 
     public List<FoodItemPosition> savedFoodPositions;
+    // the tables of the chapters not being played, each entry with its chapter; savedFoodPositions is the table of
+    // foodPlacesChapter (0 in saves from before 25 December 2026). SessionManager.TakeTableOf swaps them
+    public List<FoodItemPosition> otherTables; public int foodPlacesChapter;
     // Where the player dragged each sticker on the menu paper (owner, 14 October 2026); null in older saves
     public List<FoodItemPosition> menuStickerPositions;
 
@@ -122,6 +126,7 @@ public class SessionData
     // Where the player put the pull handles on their edges (15 November 2026): world heights, used only when set.
     // The kitchen's movable pieces (owner, 16 November 2026): each piece's foot as a share of the kitchen picture; null in older saves
     public List<FoodItemPosition> kitchenPlaces;
+    public List<FoodItemPosition> otherKitchens; public int kitchenChapter;   // the other chapters' kitchens, as otherTables (25 December 2026)
     public int kitchenLayout;   // KitchenArrange.LayoutVersion the places were kept under
     public float handleTableY, handleKitchenY;
     public bool handleTableSet, handleKitchenSet;
@@ -835,9 +840,28 @@ public class SessionManager : MonoBehaviour
         return currentSession.purchasedFoodItems.Contains(foodType);
     }
 
+    /// Every chapter keeps its own table (25 December 2026). There was one list, cleared and written each morning with that
+    /// day's foods: a chapter 2 day forgot where the coffee stood, a chapter 1 day where the ice cream stood, and the
+    /// foods of both came along at the other chapter's places. Called before the day's places are read.
+    public void TakeTableOf(int chapter)
+    {
+        var s = currentSession; if (s == null || s.foodPlacesChapter == chapter) return;
+        if (s.savedFoodPositions == null) s.savedFoodPositions = new List<SessionData.FoodItemPosition>();
+        if (s.otherTables == null) s.otherTables = new List<SessionData.FoodItemPosition>();
+        var from = s.foodPlacesChapter;
+        if (from == 0)   // an older save: its foods say whose table it is
+            from = s.savedFoodPositions.Exists(p => p.foodType == "IceCream") ? 2 : s.savedFoodPositions.Count > 0 ? 1 : chapter;
+        s.foodPlacesChapter = chapter; if (from == chapter) return;
+        s.otherTables.RemoveAll(p => p.chapter == from);
+        foreach (var p in s.savedFoodPositions) { p.chapter = from; s.otherTables.Add(p); }
+        s.savedFoodPositions = s.otherTables.FindAll(p => p.chapter == chapter);
+        s.otherTables.RemoveAll(p => p.chapter == chapter);
+    }
+
     public void UpdateFoodPositions(ServeableItem[] foodItems)
     {
         if (currentSession == null) return;
+        TakeTableOf(CurrentChapter);
 
         currentSession.savedFoodPositions.Clear();
 
@@ -1082,9 +1106,28 @@ public class SessionManager : MonoBehaviour
         worldY = currentSession.handleTableY; return currentSession.handleTableSet;
     }
 
+    /// Every chapter keeps its own kitchen, as its own table (TakeTableOf; 25 December 2026). A kitchen kept before that
+    /// day is every chapter's, but not chapter 2's for a player who has not been there: that one starts tidy
+    /// (KitchenArrange.Beach).
+    private void TakeKitchenOf(int chapter)
+    {
+        var s = currentSession; if (s == null || s.kitchenChapter == chapter) return;
+        if (s.kitchenPlaces == null) s.kitchenPlaces = new List<SessionData.FoodItemPosition>();
+        if (s.otherKitchens == null) s.otherKitchens = new List<SessionData.FoodItemPosition>();
+        for (var c = 1; c <= 3; c++)
+        {
+            if (s.kitchenChapter == 0 ? c == 2 && !s.tutorial2Seen && DaysDoneIn(2) == 0 : c != s.kitchenChapter) continue;
+            s.otherKitchens.RemoveAll(p => p.chapter == c);
+            foreach (var p in s.kitchenPlaces) s.otherKitchens.Add(new SessionData.FoodItemPosition(p.foodType, new Vector3(p.x, p.y, 0f)) { chapter = c });
+        }
+        s.kitchenPlaces = s.otherKitchens.FindAll(p => p.chapter == chapter);
+        s.otherKitchens.RemoveAll(p => p.chapter == chapter); s.kitchenChapter = chapter;
+    }
+
     /// The kitchen pieces' places from the save (name to foot); null when none were ever kept.
     public Dictionary<string, Vector2> GetKitchenPlaces()
     {
+        TakeKitchenOf(CurrentChapter);
         if (currentSession == null || currentSession.kitchenPlaces == null || currentSession.kitchenPlaces.Count == 0) return null;
         if (currentSession.kitchenLayout != KitchenArrange.LayoutVersion) return null;   // kept for older game places
         var d = new Dictionary<string, Vector2>();
@@ -1095,6 +1138,7 @@ public class SessionManager : MonoBehaviour
     public void SetKitchenPlaces(Dictionary<string, Vector2> places)
     {
         if (currentSession == null || places == null) return;
+        TakeKitchenOf(CurrentChapter);
         currentSession.kitchenPlaces = new List<SessionData.FoodItemPosition>();
         currentSession.kitchenLayout = KitchenArrange.LayoutVersion;
         foreach (var kv in places) currentSession.kitchenPlaces.Add(new SessionData.FoodItemPosition(kv.Key, new Vector3(kv.Value.x, kv.Value.y, 0f)));

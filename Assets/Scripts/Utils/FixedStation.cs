@@ -13,6 +13,8 @@ public static class FixedStation
     /// (owner, 29 November 2026: "move the three default items up on table, around the center"). The bread and apple
     /// baskets' default places (GamePhaseManager.DefaultPlaces) are lifted by the same amount. A saved spot wins.
     public const float DefaultLift = 0.9f;
+    /// Chapter 2's station starts this far under the table's top edge: under the hen and the candy jar
+    public const float IceCreamTop = 0.32f;
 
     /// True for the table objects that belong to the chapter's fixed food
     public static bool IsFixed(Component c)
@@ -38,7 +40,10 @@ public static class FixedStation
     {
         if (!IsFixed(item) || IsHandle(item)) return Vector3.zero;
         var machine = Object.FindObjectOfType<CoffeeMachine>(); var d = machine != null ? machine.GetComponent<DraggableFood>() : null;
-        return d != null ? d.transform.position - d.RestPosition : Vector3.zero;
+        // only the wiggle, a hundredth of a unit: in the first frame of the Day 0 tutorial the machine is still drawn at the
+        // scene's place, a whole unit off, and that went into the save: the coffee stood higher each time the tutorial ran
+        // and pushed the apples away (found 25 December 2026, never released)
+        var off = d != null ? d.transform.position - d.RestPosition : Vector3.zero; return off.sqrMagnitude < 0.0025f ? off : Vector3.zero;
     }
 
     /// Places the fixed food's objects at the bottom left of the table and puts the station under them
@@ -149,7 +154,16 @@ public static class FixedStation
         {
             var old = GameObject.Find("FixedStation"); if (old != null) old.SetActive(false);
             // the whole station (box, glasses, waffle machine) inside the area a drag allows, so its starting place is one it can be dragged back to
-            var whole = food != null ? food.GetComponent<DraggableFood>() : null; if (whole != null) whole.KeepRectOnTable();
+            var whole = food != null ? food.GetComponent<DraggableFood>() : null;
+            // no spot of its own yet: the top centre of the table, just under the hen's row (owner, 25 December 2026: "It's kind
+            // of close to the bottom of the table. I want you to move this up so it's on the top center"); it was the bottom left corner
+            if (whole != null && !hasSpot)
+            {
+                whole.RectBottom();   // a fresh measure of the whole station: box, glasses, waffle machine
+                var to = new Vector3(bounds.center.x - whole.CentreOffset.x, bounds.max.y - IceCreamTop - whole.HalfSize.y - whole.CentreOffset.y, food.transform.position.z);
+                whole.SetRestPosition(to);
+            }
+            if (whole != null) whole.KeepRectOnTable();
             return;
         }
         var sprite = Resources.Load<Sprite>("Table/coffee_station");

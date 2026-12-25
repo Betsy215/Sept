@@ -595,24 +595,34 @@ public class GamePhaseManager : MonoBehaviour
         { "Bread", new Vector2(1.25f, -3.99f + FixedStation.DefaultLift) }, { "Apple", new Vector2(1.30f, -1.74f) },
         { "Cake", new Vector2(1.50f, -4.05f) },
     };
+    // Chapter 2 (owner, 25 December 2026: "move this up so it's on the top center of the table for the ice cream station. The
+    // other things needs to move around to make space for it"): the station stands under the hen (FixedStation.Place), the
+    // tall things in a row under it, the plates that come later (coconut on day 3, cookies on day 6) in front.
+    private static readonly Dictionary<string, Vector2> DefaultPlaces2 = new Dictionary<string, Vector2>
+    {
+        { "Choux", new Vector2(-1.15f, -2.66f) }, { "Juice", new Vector2(0.20f, -3.02f) }, { "Cake", new Vector2(1.50f, -3.20f) },
+        { "Cookies", new Vector2(-1.15f, -3.95f) }, { "Coconut", new Vector2(0.55f, -4.08f) },
+    };
 
     private void ApplyDefaultPlaces()
     {
         EnsureFoodItems(); if (allFoodItems == null) return;
+        var beach = SessionManager.CurrentChapter == 2; var places = beach ? DefaultPlaces2 : DefaultPlaces;
         var saved = SessionManager.Instance != null && SessionManager.Instance.HasSavedPositions() ? SessionManager.Instance.GetCurrentSession().savedFoodPositions : null;
         foreach (var item in allFoodItems)
         {
             if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
-            if (!DefaultPlaces.TryGetValue(item.GetFoodType(), out var place)) continue;
+            if (!places.TryGetValue(item.GetFoodType(), out var place)) continue;
             if (saved != null && saved.Find(p => p.foodType == item.GetFoodType()) != null) continue;   // the player's own place
             // a game that has arranged its table keeps the scene places for foods it has none for (apples after a
             // chapter 2 day): only the cake, bought later, still takes its new corner (review, 30 November 2026)
-            if (saved != null && item.GetFoodType() != "Cake") continue;
+            if (saved != null && !beach && item.GetFoodType() != "Cake") continue;
             var drag = item.GetComponent<DraggableFood>(); if (drag == null) continue;
             var taken = false;
             foreach (var other in allFoodItems)
             {
                 if (other == null || other == item || !other.gameObject.activeInHierarchy) continue;
+                if (beach && (saved == null || FixedStation.IsFixed(other))) continue;   // a new table: every food gets its own place, and the station is placed after them
                 var od = other.GetComponent<DraggableFood>(); if (od == null) continue;
                 var om = (Vector2)other.transform.position + od.CentreOffset; var mine = place + drag.CentreOffset;
                 if (Mathf.Abs(om.x - mine.x) < od.HalfSize.x + drag.HalfSize.x && Mathf.Abs(om.y - mine.y) < od.HalfSize.y + drag.HalfSize.y) { taken = true; break; }
@@ -636,6 +646,7 @@ public class GamePhaseManager : MonoBehaviour
 
     private void LoadSavedFoodPositions()
     {
+        if (SessionManager.Instance != null) SessionManager.Instance.TakeTableOf(SessionManager.CurrentChapter);   // every chapter its own table
         if (SessionManager.Instance == null || !SessionManager.Instance.HasSavedPositions())
         {
             DebugLog("No saved positions found - using scene default positions");

@@ -1157,7 +1157,14 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (g.order.Exists(i => i.kind == 2 && !i.served)) for (var m = 0; m < Mugs; m++) if (mugFull[m]) { TapMug(m); return; }
         if (g.order.Exists(i => i.kind == 1 && !i.served) && milkImg != null) StartCoroutine(Shake(milkImg.rectTransform));   // the carton first
     }
-    public void TapBig(int kind) { if (!running) return; bigTaps++; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    public void TapBig(int kind) { if (!running) return; bigTaps++; if (kind == 1) milk = CookieShop.MilkServes; else cocoa = CookieShop.Serves; DrawDrinks(); if (kind == 1 || !BeansSound()) Sfx("Chapter3/sfx/pour", "Audio/pop"); }
+    /// The kitchen's cocoa bag sounds as its coffee bags do (owner, 25 December 2026: "just use the same sound effect when we
+    /// click on the coffee bag"): the clip set on the coffee bags in the kitchen, which are hidden on a chapter 3 day
+    private static bool BeansSound()
+    {
+        var bags = FindObjectOfType<CoffeeInKitchen>(true); if (bags == null || bags.refillSound == null || AudioManager.Instance == null) return false;
+        AudioManager.Instance.PlaySFX(bags.refillSound); return true;
+    }
     private static int Level4(int left, int full) => left <= 0 ? 0 : Mathf.Clamp(Mathf.CeilToInt(left * 4f / Mathf.Max(1, full)), 1, 4);
     private void DrawDrinks()
     {
@@ -1205,12 +1212,29 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         {
             // the bag lifts, tips over the mug and the powder falls in
             pouring = true; var home = bag.anchoredPosition; var over = new Vector2(mug.anchoredPosition.x - 124f * cocoaScale, home.y + 44f * cocoaScale); var next = 0f;
+            // its shadow on the board while it is in the air (owner, 25 December 2026: "the cocoa bag is lifted, so the shadow
+            // under it is shown and that shadow isn't even complete. It's just a small block"): the standing bag's shadow is
+            // only the piece that shows beside it, so it fades as the bag lifts, and the whole shadow of the tipped bag
+            // comes, a little lighter and further from the bag the higher it is
+            var stood = bag.parent.Find(cocoaImg.name + "Shadow"); var stoodImg = stood != null ? stood.GetComponent<Image>() : null; Image air = null;
+            if (stoodImg != null && P("cocoabag_air_sh") != null)
+            {
+                air = Img("CocoaAirShadow", (RectTransform)bag.parent, P("cocoabag_air_sh"), home, new Vector2(172f, 40f) * cocoaScale); air.raycastTarget = false;
+                air.preserveAspect = false; air.transform.SetSiblingIndex(stood.GetSiblingIndex() + 1);
+            }
             bag.SetAsLastSibling(); Sfx("Chapter3/sfx/sprinkle");
             for (var t = 0f; t < CocoaPourSeconds; t += Time.deltaTime)
             {
                 if (bag == null || mug == null) break;
                 var k = t / CocoaPourSeconds; var lift = Mathf.SmoothStep(0f, 1f, k < 0.25f ? k / 0.25f : k > 0.8f ? (1f - k) / 0.2f : 1f);
                 bag.anchoredPosition = Vector2.Lerp(home, over, lift); bag.localEulerAngles = new Vector3(0f, 0f, -60f * lift);
+                if (air != null)
+                {
+                    stoodImg.color = new Color(1f, 1f, 1f, 1f - Mathf.Clamp01(lift * 2.5f));
+                    air.color = new Color(1f, 1f, 1f, Mathf.Clamp01(lift * 2.5f) * Mathf.Lerp(1f, 0.7f, lift));
+                    air.rectTransform.anchoredPosition = home + new Vector2(Mathf.Lerp(-6f, 34f, lift), Mathf.Lerp(13f, 7f, lift)) * cocoaScale;
+                    air.rectTransform.localScale = new Vector3(Mathf.Lerp(0.82f, 1f, lift), 1f, 1f);
+                }
                 if (lift > 0.9f && t >= next)
                 {
                     next = t + 0.045f;
@@ -1220,6 +1244,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
                 yield return null;
             }
             if (bag != null) { bag.anchoredPosition = home; bag.localEulerAngles = Vector3.zero; }
+            if (stoodImg != null) stoodImg.color = Color.white;
+            if (air != null) Destroy(air.gameObject);
             pouring = false;
         }
         Sfx("Chapter3/sfx/stir", "Chapter3/sfx/pour");
@@ -1455,7 +1481,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // don't remove it")
         var cloth = Img("Cloth", t, P("clean_cloth") ?? P("clean_sign"), new Vector2(0f, 30f), new Vector2(120f, 96f)); cloth.raycastTarget = false;
         var sparkle = Resources.Load<Sprite>("DailyTreats/sparkles"); var nextSpark = 0f;
-        Sfx("Audio/paper_flip");
+        // a cloth on wood, as long as the wipe (owner, 25 December 2026: "table cleaning sound sounds a little weird"; it was
+        // the page flip again and again); the other samples are in Store/audio/clean_drive_2026-12-25
+        Sfx("Chapter3/sfx/clean", "Audio/paper_flip");
         for (var x = 0f; x < CleanSeconds; x += Time.deltaTime)
         {
             if (cloth == null) yield break;
@@ -1466,7 +1494,6 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             {
                 nextSpark += 0.18f; var sp = Img("Spark", t, sparkle, new Vector2(Random.Range(-90f, 90f), Random.Range(0f, 90f)), new Vector2(54f, 54f)); sp.raycastTarget = false;
                 StartCoroutine(FadeAway(sp, 0.6f));
-                if (Random.value < 0.4f) Sfx("Audio/paper_flip");
             }
             yield return null;
         }
@@ -1490,11 +1517,16 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (img != null) Destroy(img.gameObject);
     }
 
+    /// The shop's eaten cookie (ShopCookies.EatRoutine): its first two bites, at its own pace
+    private IEnumerator TwoBites() { Sfx("UI/button_crunch_go"); yield return new WaitForSeconds(0.34f); Sfx("UI/button_crunch_tap"); }
+
     private Guest GuestOf(Item item) { foreach (var g in new[] { standing, seats[0], seats[1] }) if (g != null && g.order.Contains(item)) return g; return null; }
 
     private void Serve(Guest g, Item item)
     {
-        item.served = true; if (item.kind == 0) Sfx("IceCream/serve_clink"); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
+        // a cookie served is a cookie bitten: two of the shop's bites (owner, 25 December 2026: "change it to the cookie eaten
+        // sound we already have, like in the shop ... two bite is fine"); it was a glass clink
+        item.served = true; if (item.kind == 0) StartCoroutine(TwoBites()); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
         // a tick in its place (owner, 22 December 2026 evening: a faded picture in the bubble was confusing)
         if (item.view != null)
         {
