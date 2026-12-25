@@ -95,6 +95,9 @@ and have a submit button next to the input." So:
 
 - **Keep `<div id="lightbox"><img alt=""></div>` right before the scripts** (the 1 December clean-up deleted it and picture zoom was dead until 4 December). The same page's parts are handed to the 26 agent as `docs/report-kit/` in Betsy215/26 (4 December 2026).
 
+- **Old pictures (24 December 2026):** 514 files no page shows any more were taken out of this folder; every one is in git at `eac25a7f`
+  (`git show eac25a7f:Docs/tools/report_page/<path>`). `Docs/history/report_ch3_cards_dropped_2026-12-22.html` and
+  `report_chapter3_drafts_2026-12-09.html` point at 111 of them. Take a picture out, here and on the page, when its card goes.
 - Pictures go in a dated subfolder here (e.g. `c24/`, `bonus/`, `stars/`, `visuals/`), JPEG, sheets about 900 px tall.
 - Before `publish_files` on the existing artifact, call `list_files` (or use the last publish result) and pass
   `base_version` = the live version. Default patch mode keeps files not named; list deleted pictures in `remove`.
