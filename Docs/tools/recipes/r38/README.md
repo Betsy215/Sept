@@ -22,3 +22,7 @@ top of the scripts. They drive the window-less editor of the worktree (`Docs/too
 | `oldsave.cs` | a save from before customers came by day |
 | `adst.cs`, `unlock.cs CH=`, `tapplace.cs`, `adend.cs`, `noad.cs`, `ch1done.cs`, `toworld.cs ENTER=` | the ad before a new chapter's first day map: the state in one line; unlock a chapter with stars; end the editor's test ad; no ad ready; chapter 1 finished; the map again (`ENTER=true` as from the shop's Next) |
 | `poll.py VERSION BUILD` | waits until App Store Connect has processed a TestFlight build |
+| `visuals_demos.py` | puts the fourteen films on the report's Visuals page (section 11). The films of chapters 1 and 2 then get a strip under the picture (`ffmpeg -vf "pad=iw:ih+170"`, posters too): the player's buttons covered the words on the floor |
+
+All fourteen in one go: a fresh `boot.sh`, the six of chapters 1 and 2 (days 1, 4, 7, 14, 17, 19), another fresh `boot.sh`, chapter 3's
+eight (days 24 to 28, 30, 32, 34): about ten minutes. If a taped note is missing in a film, look at `TapedNote.Moved` first (24 December 2026).
