@@ -79,28 +79,38 @@ img.zoomable{cursor:zoom-in}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">25 December. <b>2026.12.23 (11), the chapter 3 Christmas release, is live on the App Store</b> since 24 December 06:45 PST.</p>
+<p class="sub">25 December. <b>2026.12.24 (2) is live on the App Store</b> since 25 December, 12:16 pm.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#mvp"><b>4</b>MVP</a><a href="#backlog"><b>5</b>Backlog</a><a href="#analysis"><b>6</b>Analysis</a><a href="#marketing"><b>7</b>Marketing</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><span id="saved"></span></nav>
 
 <h2 id="next"><span class="n">1</span>Next</h2>
 <div class="grid">
 <div class="who p1"><h3>You</h3>
-<p><b>Your play test today:</b> on TestFlight, <b>2026.12.24 (3)</b>. It is the game that is with Apple, with your extras. Worth a look: a new recipe&rsquo;s demo, the stars at the end of a day, chapter 3&rsquo;s tutorial and its fresh start, the ad when a new chapter opens.</p>
-<p><b>Something bad in it?</b> Tell me: I can pull the release back while Apple has not approved it.</p>
-<p><b>Rather test the next version&rsquo;s changes too?</b> They are in <a href="#mvp">MVP</a>, not in (3). Type <b>test build</b> in chat.</p>
+<p><b>Your twelve notes are done.</b> Look at them in <a href="#pt25clock">Current</a>, each with its pictures or a film with sound.</p>
+<p><b>Pick two sounds:</b> <a href="#pt25clean">table cleaning</a> and <a href="#pt25truck">the truck</a>.</p>
+<p><b>Ready to play them?</b> Type <b>test build</b> in chat and I send all of <a href="#mvp">MVP</a> to TestFlight.</p>
 <p><b>Three choices:</b> one ad or two when a player goes back to replay (<a href="#qaswitch">Q&amp;A</a>); a new end card for day 1, and the ad on Restart (<a href="#an1225">Analysis</a>).</p>
-<p><b>The release is with Apple:</b> 2026.12.24 (2), sent 24 December, 2:48 pm. It goes live by itself once they approve it.</p>
+<p><b>Your release is live:</b> 2026.12.24 (2), since 25 December, 12:16 pm. The header picture is on its page.</p>
 <p>In Current: <b>the plan for chapters of 15 days</b>. In Backlog: your nine decorations.</p>
 <p>A personal PDF of yours lies in the iCloud folder FoodTruckCafe art/bugs. I did not open it; you may want to move it.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<ol style="margin:4px 0 6px 20px;padding:0"><li><b>Ad at every chapter switch:</b> built, in test now. Then it is ready for the next build.</li><li><b>The release:</b> still waiting for Apple (25 December, 11:15 am). The event goes to Apple right after it is live, for 31 days.</li><li><b>Chapters of 15 days:</b> two robots play the final star lines now, a typical and a slow player, and pay for every upgrade this time. Their numbers come to Current today.</li></ol>
+<ol style="margin:4px 0 6px 20px;padding:0"><li><b>App Store event:</b> sent to Apple today, with your yes of 24 December. It shows from 27 December, 6 am, to 27 January, once they approve it.</li><li><b>Chapters of 15 days:</b> the typical robot has played all 45 days on the final star lines; the slow one is on the last day. Their numbers come to Current today.</li></ol>
 </div>
 </div>
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qamap">
+<p style="margin-top:0"><b>Why is there no sound when a chapter is unlocked?</b> <small>25 December</small></p>
+<p><b>The map scene had nothing to hear with.</b> The sound was played each time, but Unity needs a listener in every scene, and the map had none. So every sound on the map was silent: the fanfare, the stars, the taps.</p>
+<p>It is fixed for the next release and checked on a recording. The live game, 2026.12.24, still has the silent map.</p>
+</div>
+<div class="card" id="qakit">
+<p style="margin-top:0"><b>Does the game save where the player puts things in the kitchen?</b> <small>25 December</small></p>
+<p><b>Yes, each piece, when the day starts.</b> But all chapters shared one kitchen, and one table. So chapter 1&rsquo;s places came along to the beach, and that made the overlaps.</p>
+<p>Now each chapter keeps its own. The beach starts tidy, and a player&rsquo;s own places come back every time.</p>
+</div>
 <div class="card" id="qaswitch">
 <p style="margin-top:0"><b>Is it easy to add an ad every time the player switches to another chapter, before its level map?</b> <small>25 December, your note in Analysis</small></p>
 <p><b>Yes. It is built for the next release</b> and tested, 15 cases:</p>
@@ -149,6 +159,47 @@ img.zoomable{cursor:zoom-in}
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <!--INPROGRESS-->
+<p><b>Your twelve notes of 25 December: all in the game,</b> for the next build.</p>
+<div class="card" id="pt25clock">
+<p style="margin-top:0"><b>Clock: drawn like the hen, and in every chapter</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:330px"><img src="pt25/clock_before.jpg" alt="Chapter 3, before" style="width:100%"><figcaption>Chapter 3, before</figcaption></figure><figure style="flex:1 1 220px;max-width:330px"><img src="pt25/clock_after.jpg" alt="Chapter 3, now" style="width:100%"><figcaption>Chapter 3, now</figcaption></figure></div><div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:330px"><img src="pt25/clock_ch1.jpg" alt="Chapter 1, late in the day" style="width:100%"><figcaption>Chapter 1, late in the day</figcaption></figure><figure style="flex:1 1 220px;max-width:360px"><img src="pt25/clock_ch2.jpg" alt="Chapter 2" style="width:100%"><figcaption>Chapter 2</figcaption></figure></div><p>It stands on one line with the hen, the jar and the pots, on iPhone and iPad.</p><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25clock.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25clock.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25clock.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25clock.words"></span></li></ul>
+</div>
+<div class="card" id="pt25bite">
+<p style="margin-top:0"><b>A served cookie: two crispy bites</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 200px;max-width:230px"><video src="pt25/bite.mp4" poster="pt25/bite.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>Real game, with sound</figcaption></figure></div><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25bite.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25bite.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25bite.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25bite.words"></span></li></ul>
+</div>
+<div class="card" id="pt25clean">
+<p style="margin-top:0"><b>Table cleaning: pick a sound</b></p>
+<p>Before, it was a turning page. A is in the game now.</p><div class="two" style="margin:8px 0"><figure style="flex:1 1 200px;max-width:200px"><video src="pt25/clean.mp4" poster="pt25/clean.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>A in the real game</figcaption></figure></div><ul class="checks"><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.a"> <span><strong>A</strong> cloth on wood. My pick</span></label><audio controls preload="none" src="pt25/clean_A.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.b"> <span><strong>B</strong> wipe and scrub</span></label><audio controls preload="none" src="pt25/clean_B.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.c"> <span><strong>C</strong> wet rag</span></label><audio controls preload="none" src="pt25/clean_C.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.d"> <span><strong>D</strong> broom, two strokes</span></label><audio controls preload="none" src="pt25/clean_D.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.e"> <span><strong>E</strong> eraser</span></label><audio controls preload="none" src="pt25/clean_E.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25clean.f"> <span><strong>F</strong> window cloth</span></label><audio controls preload="none" src="pt25/clean_F.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25clean.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25clean.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25clean.words"></span></li></ul>
+</div>
+<div class="card" id="pt25plates">
+<p style="margin-top:0"><b>Decorating plates: thick hand-drawn line, no white edge</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/plate_before.jpg" alt="First plate, before" style="width:100%"><figcaption>First plate, before</figcaption></figure><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/plate_after.jpg" alt="First plate, now" style="width:100%"><figcaption>First plate, now</figcaption></figure></div><div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/big_before.jpg" alt="Bigger plate, before" style="width:100%"><figcaption>Bigger plate, before</figcaption></figure><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/big_after.jpg" alt="Bigger plate, now" style="width:100%"><figcaption>Bigger plate, now</figcaption></figure></div><div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/shop_before.jpg" alt="Its shop cookie, before" style="width:100%"><figcaption>Its shop cookie, before</figcaption></figure><figure style="flex:1 1 220px;max-width:300px"><img src="pt25/shop_after.jpg" alt="Its shop cookie, now" style="width:100%"><figcaption>Its shop cookie, now</figcaption></figure></div><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25plates.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25plates.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25plates.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25plates.words"></span></li></ul>
+</div>
+<div class="card" id="pt25cocoa">
+<p style="margin-top:0"><b>Cocoa bag: whole shadow, coffee bag sound</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 200px;max-width:330px"><video src="pt25/cocoa.mp4" poster="pt25/cocoa.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>The shadow lies under the lifted bag</figcaption></figure><figure style="flex:1 1 200px;max-width:200px"><video src="pt25/refill.mp4" poster="pt25/refill.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>Refill in the kitchen, the coffee bag&rsquo;s sound</figcaption></figure></div><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25cocoa.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25cocoa.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25cocoa.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25cocoa.words"></span></li></ul>
+</div>
+<div class="card" id="pt25unlock">
+<p style="margin-top:0"><b>A chapter unlocks: now you hear it</b></p>
+<p>You were right: the map had no sound wired up at all. <a href="#qamap">Why</a></p><div class="two" style="margin:8px 0"><figure style="flex:1 1 200px;max-width:230px"><video src="pt25/unlock.mp4" poster="pt25/unlock.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>Chapter 3 unlocked with stars</figcaption></figure></div><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25unlock.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25unlock.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25unlock.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25unlock.words"></span></li></ul>
+</div>
+<div class="card" id="pt25truck">
+<p style="margin-top:0"><b>Truck on the road: pick a motor</b></p>
+<p>1 is in the game now. It starts and stops with the truck.</p><div class="two" style="margin:8px 0"><figure style="flex:1 1 200px;max-width:200px"><video src="pt25/truck.mp4" poster="pt25/truck.jpg" controls playsinline preload="none" style="width:100%;border-radius:8px"></video><figcaption>1 in the real game</figcaption></figure></div><ul class="checks"><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n1"> <span><strong>1</strong> cartoon car. My pick</span></label><audio controls preload="none" src="pt25/drive_1.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n2"> <span><strong>2</strong> cartoon game car</span></label><audio controls preload="none" src="pt25/drive_2.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n3"> <span><strong>3</strong> old car</span></label><audio controls preload="none" src="pt25/drive_3.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n4"> <span><strong>4</strong> tractor</span></label><audio controls preload="none" src="pt25/drive_4.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n5"> <span><strong>5</strong> steady truck</span></label><audio controls preload="none" src="pt25/drive_5.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li style="margin:8px 0"><label><input type="checkbox" data-id="cur.pt25truck.n6"> <span><strong>6</strong> toy truck</span></label><audio controls preload="none" src="pt25/drive_6.mp3" style="width:100%;max-width:340px;height:36px;margin:4px 0 0 27px"></audio></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25truck.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25truck.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25truck.words"></span></li></ul>
+</div>
+<div class="card" id="pt25table">
+<p style="margin-top:0"><b>Chapter 2 table: ice cream at the top centre</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:220px"><img src="pt25/table_before.jpg" alt="Before" style="width:100%"><figcaption>Before</figcaption></figure><figure style="flex:1 1 220px;max-width:220px"><img src="pt25/table_first.jpg" alt="Now, first day" style="width:100%"><figcaption>Now, first day</figcaption></figure><figure style="flex:1 1 220px;max-width:220px"><img src="pt25/table_after.jpg" alt="Now, everything bought" style="width:100%"><figcaption>Now, everything bought</figcaption></figure></div><p>A player who placed things at the beach before keeps those places.</p><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25table.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25table.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25table.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25table.words"></span></li></ul>
+</div>
+<div class="card" id="pt25kitchen">
+<p style="margin-top:0"><b>Chapter 2 kitchen: nothing overlaps</b></p>
+<div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:220px"><img src="pt25/kit_before.jpg" alt="Before" style="width:100%"><figcaption>Before</figcaption></figure><figure style="flex:1 1 220px;max-width:220px"><img src="pt25/kit_after.jpg" alt="Now" style="width:100%"><figcaption>Now</figcaption></figure></div><p><b>My opinion:</b> worth it, it was small. The baskets go on the empty coffee shelf, so the blender has the corner to itself. Moved pieces stay where the player put them. <a href="#qakit">How it is saved</a></p><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25kitchen.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25kitchen.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25kitchen.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25kitchen.words"></span></li></ul>
+</div>
+<div class="card" id="pt25lines">
+<p style="margin-top:0"><b>Welcome lines, chapters 1 and 2</b></p>
+<p>One by one, a tap for the next. First visit only.</p><div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line1_1.jpg" alt="Chapter 1, line 1" style="width:100%"><figcaption>Chapter 1, line 1</figcaption></figure><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line1_2.jpg" alt="Chapter 1, line 2" style="width:100%"><figcaption>Chapter 1, line 2</figcaption></figure><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line1_3.jpg" alt="Chapter 1, line 3" style="width:100%"><figcaption>Chapter 1, line 3</figcaption></figure><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line1_4.jpg" alt="Chapter 1, line 4" style="width:100%"><figcaption>Chapter 1, line 4</figcaption></figure></div><div class="two" style="margin:8px 0"><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line2_1.jpg" alt="Chapter 2, line 1" style="width:100%"><figcaption>Chapter 2, line 1</figcaption></figure><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line2_2.jpg" alt="Chapter 2, line 2" style="width:100%"><figcaption>Chapter 2, line 2</figcaption></figure><figure style="flex:1 1 220px;max-width:250px"><img src="pt25/line2_3.jpg" alt="Chapter 2, line 3" style="width:100%"><figcaption>Chapter 2, line 3</figcaption></figure></div><p>I corrected two small things: <b>quiet</b> (was quite) and <b>a</b> picnic. A bakery is a shop, so I would write &ldquo;fresh pastries&rdquo; in line 3.</p><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25lines.pastry"> <span><strong>Fresh pastries.</strong> My pick</span></label></li><li><label><input type="checkbox" data-id="cur.pt25lines.keep"> <span><strong>Keep &ldquo;fresh bakeries&rdquo;</strong></span></label></li></ul><ul class="checks"><li><label><input type="checkbox" data-id="cur.pt25lines.good"> <span><strong>Good</strong></span></label></li><li class="fb"><div class="fbrow"><textarea data-fb="cur.pt25lines.words" rows="2" placeholder="What to change"></textarea><button type="button" data-fbsend="cur.pt25lines.words">Submit</button></div><span class="fbsaved" data-fbsaved="cur.pt25lines.words"></span></li></ul>
+</div>
 <div class="card" id="ch15">
 <p style="margin-top:0"><b>Chapters of 15 days: the plan.</b> <small>24 December, your ask. Nothing of it is in the game.</small></p>
 <!--CH15CHART--><style>.ch15row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.ch15{--s1:#257de0;--s2:#f47230;--s3:#00b894}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch15{--s1:#338ced;--s2:#e76624;--s3:#00a888}}:root[data-theme="dark"] .ch15{--s1:#338ced;--s2:#e76624;--s3:#00a888}
@@ -176,7 +227,7 @@ img.zoomable{cursor:zoom-in}
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
 <p><b>In the next release, after 2026.12.24.</b> Built, not on TestFlight yet:</p>
 <!--NEXTRELEASE--><ol style="margin:4px 0 6px 20px;padding:0">
-<li><b>Ad at every chapter switch,</b> before that chapter&rsquo;s level map Never when the same chapter opens again.</li>
+<li><b>Ad at every chapter switch,</b> before that chapter&rsquo;s level map. Never when the same chapter opens again.</li>
 <li><b>Extra mug:</b> a guest who had a cocoa tips $6, not $5. <b>Big baking sheet:</b> $150, was $300.</li>
 <li><b>Settings</b> open while the game is paused.</li>
 <li><b>Food on the table and the coffee machine</b> keep their exact places from day to day.</li>
@@ -185,6 +236,14 @@ img.zoomable{cursor:zoom-in}
 <li><b>Big decorating tray:</b> its shop picture is the tray from the game.</li>
 <li><b>Tutorial notes</b> lie in the middle of the screen.</li>
 <li><b>Store description:</b> the two lines on recipes and customers that come with the days.</li>
+<li><b>Clock:</b> redrawn in our style, in all three chapters.</li>
+<li><b>Decorating plates:</b> redrawn with the thick line.</li>
+<li><b>Chapter 3 sounds:</b> two bites for a served cookie, a cloth for table cleaning, the coffee bag&rsquo;s sound for the cocoa refill.</li>
+<li><b>Cocoa bag:</b> its whole shadow while it pours.</li>
+<li><b>Map:</b> you hear it now, the unlock fanfare too. A motor while the truck drives.</li>
+<li><b>Chapter 2:</b> ice cream at the top centre of the table, a kitchen without overlaps.</li>
+<li><b>Each chapter</b> keeps its own table and kitchen.</li>
+<li><b>Welcome lines</b> at the start of chapters 1 and 2.</li>
 </ol><!--/NEXTRELEASE-->
 
 <h2 id="backlog"><span class="n">5</span>Backlog</h2>
