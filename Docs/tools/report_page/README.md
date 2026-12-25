@@ -33,7 +33,7 @@ Two more pages that "clear/clean up the report" never touches:
   tutorial, chapter change, screen sizes, shop, journal).
 - `mechanisms.html` **Mechanisms** (owner, 23 Nov 2026: "keep it forever ... game data and information"): the game in
   numbers (sale prices, kitchen times, days and chapters, customers per day, day lengths and money). Keep it current
-  whenever a number changes.
+  whenever a number changes. Section 8 (the plan for longer chapters) is written by `Docs/tools/chapters15/page15.py`: change it there.
 
 The **C chapter** page existed 19 to 24 November 2026 and was removed by the owner ("this becomes the main focus now,
 let's put updates on the report itself").

@@ -1,0 +1,73 @@
+using System.Collections.Generic; using UnityEngine;
+public static class DayPlan15
+{
+    public class Day { public float len, gap, patience; public int min, max, three, two, one; public (string, float)[] w;
+        public Day(float l, float g, float p, int a, int b, int s3, int s2, int s1, (string, float)[] ww) { len = l; gap = g; patience = p; min = a; max = b; three = s3; two = s2; one = s1; w = ww; } }
+    public static readonly Day[][] Days = { new[] {
+            new Day(48f, 4f, 7f, 1, 3, 39, 30, 20, null),
+            new Day(48f, 4f, 7f, 2, 3, 33, 25, 16, null),
+            new Day(58f, 4f, 7f, 2, 3, 41, 31, 20, null),
+            new Day(58f, 4f, 7f, 2, 3, 44, 34, 23, null),
+            new Day(58f, 3f, 7f, 1, 2, 61, 47, 32, null),
+            new Day(58f, 4f, 7f, 2, 4, 44, 34, 24, null),
+            new Day(58f, 4f, 7f, 2, 3, 47, 36, 25, new[]{ ("Coffee", 2f) }),
+            new Day(58f, 4f, 6f, 2, 4, 47, 37, 26, null),
+            new Day(65f, 4f, 7f, 3, 4, 45, 36, 27, null),
+            new Day(65f, 4f, 6f, 2, 4, 57, 46, 35, null),
+            new Day(65f, 4f, 6f, 3, 4, 52, 42, 32, null),
+            new Day(65f, 4f, 6f, 3, 4, 54, 44, 33, null),
+            new Day(70f, 3f, 5f, 1, 2, 85, 71, 56, null),
+            new Day(75f, 4f, 7f, 4, 4, 59, 48, 37, null),
+            new Day(90f, 4f, 5f, 3, 4, 66, 55, 44, null) }, new[] {
+            new Day(58f, 6f, 5f, 1, 2, 34, 25, 15, null),
+            new Day(65f, 5f, 5f, 2, 3, 31, 23, 14, null),
+            new Day(70f, 5f, 5f, 2, 3, 41, 31, 20, null),
+            new Day(65f, 4f, 5f, 1, 2, 55, 42, 28, null),
+            new Day(75f, 5f, 5f, 2, 3, 35, 27, 18, new[]{ ("IceCream", 3f) }),
+            new Day(75f, 5f, 5f, 2, 4, 46, 35, 24, null),
+            new Day(75f, 5f, 5f, 2, 4, 48, 37, 26, null),
+            new Day(75f, 5f, 5f, 2, 3, 55, 43, 31, null),
+            new Day(75f, 5f, 5f, 2, 4, 52, 41, 30, null),
+            new Day(75f, 5f, 5f, 3, 4, 47, 37, 27, null),
+            new Day(75f, 5f, 5f, 2, 4, 52, 42, 31, new[]{ ("IceCream", 2f) }),
+            new Day(80f, 5f, 5f, 3, 4, 54, 44, 33, null),
+            new Day(75f, 4f, 4.5f, 1, 2, 81, 67, 53, null),
+            new Day(85f, 5f, 5f, 4, 4, 60, 48, 35, null),
+            new Day(100f, 5f, 4.5f, 3, 4, 68, 55, 42, null) } };
+    public static readonly (float two, float three, float gap, float cocoa, int s3, int s2, int s1)[] C3 = {
+            (0.2f, 0f, 10f, 0.5f, 62, 45, 28),
+            (0.3f, 0f, 10f, 0.5f, 70, 51, 32),
+            (0.4f, 0f, 10f, 0.5f, 74, 54, 33),
+            (0.4f, 0f, 10f, 0.6f, 78, 57, 35),
+            (0.4f, 0f, 10f, 0.5f, 84, 62, 40),
+            (0.2f, 0f, 8f, 0.5f, 100, 75, 50),
+            (0.4f, 0f, 10f, 0.5f, 88, 66, 44),
+            (0.5f, 0f, 10f, 0.5f, 92, 70, 48),
+            (0.5f, 0f, 10f, 1f, 98, 74, 49),
+            (0.6f, 0f, 10f, 0.5f, 96, 74, 52),
+            (0.5f, 0.1f, 10f, 0.5f, 93, 72, 50),
+            (0.5f, 0.2f, 10f, 0.5f, 90, 70, 49),
+            (0.1f, 0f, 7f, 0.5f, 112, 89, 65),
+            (0.4f, 0.4f, 10f, 0.5f, 83, 64, 45),
+            (0.5f, 0.3f, 9f, 0.7f, 90, 70, 50) };
+    public static int Fails; public static int Bowls = 2;
+    public static int Index => SessionManager.Instance != null ? SessionManager.Instance.GetCurrentLevelIndex() : 0;
+    public static Day Of(int day) { var c = Chapter.Of(day); return c > 2 ? null : Days[c - 1][Mathf.Clamp(Chapter.DayInChapter(day) - 1, 0, 14)]; }
+    public static Day Now { get { var lm = Object.FindObjectOfType<LevelManager>(); return Of(lm != null ? lm.CurrentIndex15 : Index); } }
+    public static (float two, float three, float gap, float cocoa, int s3, int s2, int s1) Now3 => C3[Mathf.Clamp(Chapter.DayInChapter(Index) - 1, 0, 14)];
+    public static int Line(int target, int stars)
+    {
+        int two = 0, one = 0;
+        foreach (var c in Days) foreach (var d in c) if (d.three == target && two == 0) { two = d.two; one = d.one; }
+        var n = Of(Index); if (n != null && n.three == target) { two = n.two; one = n.one; }
+        if (Chapter.Of(Index) == 3) { two = Now3.s2; one = Now3.s1; }
+        return stars >= 3 ? target : stars == 2 ? two : Mathf.RoundToInt(one * Mathf.Max(0.4f, 1f - 0.15f * Fails));
+    }
+    public static string Pick(List<string> foods, int day)
+    {
+        var d = Of(day); if (d == null || d.w == null) return foods[Random.Range(0, foods.Count)];
+        float W(string f) { foreach (var x in d.w) if (x.Item1 == f) return x.Item2; return 1f; }
+        var sum = 0f; foreach (var f in foods) sum += W(f); var r = Random.value * sum;
+        foreach (var f in foods) { r -= W(f); if (r <= 0f) return f; } return foods[foods.Count - 1];
+    }
+}

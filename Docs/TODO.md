@@ -22,6 +22,10 @@ left over in the code and the store. Done items are removed (git history and `Do
   `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
   `Store/cchapter_2026-12-24_deco/items`. The code (`CabinDecor`) stays, without art it makes nothing; when they decide, put the
   pieces and places in `game_art.py`'s SET, run it, paste its rows. The eight as built: commit `37dc0eb9`.
+- [ ] **Chapters of 15 days (12 main, 3 bonus): a plan, NOT in the game** (the owner, 24 December 2026: "i am not going to change yet,
+  but i might in future"). Days, star lines, prices, seven new upgrades, what building it takes: `Docs/chapters-15-days-2026-12-24.md`;
+  tools in `Docs/tools/chapters15/`; report: Mechanisms section 8 and a card in Current (`cur.ch15.*`). Build only on the owner's word.
+  Before building: play the final star lines once more (they were moved after the robots' runs).
 - [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): Extra mug
   with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11; the owner: Good); the settings buttons
   open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare back; the
