@@ -103,6 +103,17 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qaadclose">
+<p style="margin-top:0"><b>Why is an ad not counted when the player closes the app? Doesn&rsquo;t Unity count it as soon as it starts?</b> <small>25 December</small></p>
+<p><b>You are right: Unity counts it from the start.</b> All 8 ads of 24 December are in Unity&rsquo;s number, the closed ones too. Only our own game&rsquo;s log misses them.</p>
+<ul>
+<li><b>Why our log misses them:</b> the iPhone pauses the game while an ad is on screen. The game hears &ldquo;the ad started&rdquo; only when the ad is over. If the player closes the app during the ad, the game never hears it.</li>
+<li><b>Money:</b> a closed ad is counted, but it can earn less. Unity pays some ads from the start, others only when watched to the end, clicked or installed. <small><a href="https://docs.unity3d.com/Packages/com.unity.ads@3.4/manual/MonetizationResourcesRevenueAndPayment.html">Unity&rsquo;s page on payment</a></small></li>
+<li><b>So the problem with the Restart ad</b> is not a lost count. It is that the player leaves.</li>
+</ul>
+<p>I can make the game write a line just before an ad opens. Then we see every closed ad, and who closed it.</p>
+<ul class="checks"><li><label><input type="checkbox" data-id="qa.adlog.do"> <span><strong>Add that line, next version</strong></span></label></li></ul>
+</div>
 <div class="card" id="qach15">
 <p style="margin-top:0"><b>If each chapter gets 15 days, how must the balance change?</b> <small>24 December</small></p>
 <p><b>Four things:</b> orders grow through the chapter, each day gets its own star line, prices go up (about a quarter in chapter 1, half or more later), and the shop gets seven new upgrades. With only more days, a typical player has bought everything by the end of chapter 1 and ends with $ 8,000 left over. The plan is in Current.</p>
@@ -245,7 +256,7 @@ img.zoomable{cursor:zoom-in}
 <tr><td>US, the 37 days</td><td>4</td><td>0</td><td>4; not back since the last one, on day 38</td></tr>
 <tr><td>US, day 4</td><td>1</td><td>0</td><td>1; not back so far</td></tr>
 <tr><td>France, day 6</td><td>1</td><td>1</td><td>0, played on</td></tr></table></div>
-<p>An ad that is closed this way leaves no trace in the game; I matched the last thing each player did with Unity&rsquo;s count. The next release still has this ad.</p>
+<p>Unity counts these ads; our game&rsquo;s own log misses them (<a href="#qaadclose">why</a>). So I matched the last thing each player did with Unity&rsquo;s count. The next release still has this ad.</p>
 <p><b>Last 7 days against the 7 before:</b></p>
 <div class="tw"><table><tr><th></th><th>18 to 24 Dec</th><th>11 to 17 Dec</th></tr>
 <tr><td>Saw the game</td><td>1,751</td><td>1,266</td></tr>
