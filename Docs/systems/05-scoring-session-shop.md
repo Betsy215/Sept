@@ -175,7 +175,8 @@ change. Fields, by group:
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
   | Big baking sheet (`C3ShopSheet`) | $ 150 ($ 300 until 24 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
 
-  **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026; not live yet): eight coin cards, looks only, each with its
+  **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026): **NOT in the game**: the owner decides later ("don't ship in game
+  yet"), so their art is out of `Assets/Resources` and no card and no piece is made. Built and tested before that: eight coin cards, looks only, each with its
   own place in the cafe, usable in chapter 3 only: Orange wreath $ 120 (`C3DecoWreath`), Stockings $ 120 (`C3DecoStockings`), Winter dolls $ 140 (`C3DecoDolls`), Snow globe $ 160 (`C3DecoGlobe`), Snowy village $ 180 (`C3DecoVillage`), Sleepy cat $ 240 (`C3DecoCat`), Christmas tree $ 260 (`C3DecoTree`), Cabin stove $ 300 (`C3DecoStove`).
   Kept in `kitchenDecor` like the cards above; `ShopManager.EnsureCabinDecorCards` makes the cards, `CabinDecor.Build` draws
   the bought ones (the cat in a second call, before the tables' feet), `CabinDecorNight` dims them at night except the village

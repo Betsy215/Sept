@@ -6,6 +6,9 @@ using UnityEngine.UI;
 /// own place in the chapter 3 cafe: three on the shelf, two on the wall, three on the floor. Looks
 /// only: kept in SessionData.kitchenDecor like the kitchen's (KitchenDecor), so they add no patience.
 /// Art, the forty other pieces and game_art.py, which makes these files and rows: Store/cchapter_2026-12-24_deco.
+/// NOT IN THE GAME for now (owner, 24 December 2026: "don't ship in game yet. I still need to decide later"): the art is out
+/// of Assets/Resources, and without art no card and no piece is made. Their pick, nine pieces, is on the report; when they
+/// decide, game_art.py makes the art and the rows of the chosen ones.
 public static class CabinDecor
 {
     public class Def

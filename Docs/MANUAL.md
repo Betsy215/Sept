@@ -27,7 +27,7 @@ submission, release or store-text change needs the owner's yes again.**
 
 **The next release, 2026.12.24 (2), is with Apple** since 24 December 2026 14:48 PST (the owner's play feedback of that
 day; section 1, row "In review"). TestFlight has the same game with the testers' extras as 2026.12.24 (3). When it is live:
-header check, the App Store event (`Docs/TODO.md`), then the recipe demos filmed again for the Visuals page.
+header check, the App Store event (`Docs/TODO.md`). The recipe demos were filmed again on 24 December (Visuals page, section 11).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
@@ -98,7 +98,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | Main | On GitHub main is the live game (`c522f7c8`, moved forward 24 December 2026 on the owner's yes). New work and store builds are on `worktree-recipe-flow`, which is ahead of it. The owner's local checkout is older until its editor is closed and it is pulled |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
 | Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it; pictures and video `Docs/tools/asc_media_r37.py` (dry run unless `--go`). No submission, release or store-text change without the owner's yes each time |
-| Next | After 2026.12.24 is live: the App Store event, the recipe demos on film (`Docs/TODO.md`, "Now"). Built on the branch for the version after it: the cabin decorations in chapter 3's shop (`Chapter3/CabinDecor.cs`). The owner's picks wait on the report |
+| Next | After 2026.12.24 is live: the App Store event (`Docs/TODO.md`, "Now"; what the version after it holds is there too). The owner plays 2026.12.24 (3) on 25 December. Their nine cabin decorations wait in the report's Backlog, not in the game |
 | Unity Ads | Dashboard project 568be95c, game id 6074412, placements `Interstitial_iOS` and `Rewarded_iOS`; TestFlight builds show test ads (sandbox receipt check) |
 
 ## 2. The owner's rules
@@ -517,7 +517,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
   first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
 - **Shop** (`CookieShop`): Big decorating tray $ 150 (from day 1 since 24 December 2026; after day 2 before), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
-  (after the second oven; works in every chapter), Big baking sheet $ 150 ($ 300 until 24 December 2026), and eight cabin decorations, $ 120 to $ 300, looks only (`CabinDecor`; `systems/05`). The holding plate is always on the table;
+  (after the second oven; works in every chapter), Big baking sheet $ 150 ($ 300 until 24 December 2026) (the cabin decorations of 24 December 2026 are not in the game: `systems/05`). The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper
   wall and upright boards on the cream band (`Store/cchapter_2026-12-23_round10/wall`; the window numbers are in

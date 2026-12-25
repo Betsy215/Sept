@@ -112,6 +112,11 @@ public class TapedNote : MonoBehaviour
         else if (swaying) { waited += Dt; Sway(); }
     }
 
+    /// Someone else put the note elsewhere since this wrote its place. Not by "!=": Unity hands the place back rounded (36.82605
+    /// for 36.82609, now and then), and each of those took the spot in the middle of the slide or the sway for the new rest
+    /// place, so a note sat up to 6 % of the screen left of its middle (found while filming the demos, 24 December 2026).
+    private bool Moved => (rt.anchoredPosition - written).sqrMagnitude > 0.01f;
+
     private static Vector2 Turn(Vector2 v, float degrees)
     {
         var r = degrees * Mathf.Deg2Rad; var c = Mathf.Cos(r); var s = Mathf.Sin(r);
@@ -121,7 +126,7 @@ public class TapedNote : MonoBehaviour
     private void Sway()
     {
         if (rt == null) return;
-        if (rt.anchoredPosition != written) home = rt.anchoredPosition;   // placed anew by its owner: the new rest place
+        if (Moved) home = rt.anchoredPosition;   // placed anew by its owner: the new rest place
         if (rt.localScale != writtenScale) baseScale = rt.localScale;
         var beat = Mathf.Sin(2f * Mathf.PI * waited / SwayPeriod);
         var turn = SwayDegrees * beat * Mathf.Clamp01(waited / SwayGrow);
@@ -158,7 +163,7 @@ public class TapedNote : MonoBehaviour
     private void Pose()
     {
         // someone else moved or sized the note while it plays (its place for this screen): that is the new rest place
-        if (time > 0f && rt.anchoredPosition != written) home = rt.anchoredPosition;
+        if (time > 0f && Moved) home = rt.anchoredPosition;
         if (time > 0f && rt.localScale != writtenScale) baseScale = rt.localScale;
         if (time >= FlutterFrom + FlutterSeconds) { Settle(); return; }
         var u = Mathf.Clamp01(time / SlideSeconds); var e = 1f - Mathf.Pow(1f - u, 3f);
@@ -180,7 +185,7 @@ public class TapedNote : MonoBehaviour
     {
         playing = false;
         if (rt == null) return;
-        if (rt.anchoredPosition != written) home = rt.anchoredPosition;
+        if (Moved) home = rt.anchoredPosition;
         if (rt.localScale != writtenScale) baseScale = rt.localScale;
         rt.anchoredPosition = home; rt.localScale = baseScale; rt.localRotation = Quaternion.Euler(0f, 0f, Tilt);
         if (group != null) group.alpha = 1f;

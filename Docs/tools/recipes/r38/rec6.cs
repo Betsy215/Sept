@@ -23,13 +23,20 @@ System.Action<int> shoot = k =>
         cam.targetTexture = old;
         capCam.CopyFrom(cam); capCam.clearFlags = UnityEngine.CameraClearFlags.Depth; capCam.cullingMask = 1 << 31; capCam.enabled = false;
         var moved = new System.Collections.Generic.List<UnityEngine.Canvas>(); var subs = new System.Collections.Generic.List<UnityEngine.GameObject>(); var lay = new System.Collections.Generic.List<int>();
+        // the taped notes keep their place to the last digit: a moved note takes its new place for its home (TapedNote.Pose), and slid out of the picture while filmed (24 December 2026)
+        var notes = UnityEngine.Object.FindObjectsOfType<TapedNote>(); var nr = new UnityEngine.RectTransform[notes.Length]; var np = new UnityEngine.Vector2[notes.Length]; var ns = new UnityEngine.Vector3[notes.Length];
+        for (int n0 = 0; n0 < notes.Length; n0++) { nr[n0] = (UnityEngine.RectTransform)notes[n0].transform; np[n0] = nr[n0].anchoredPosition; ns[n0] = nr[n0].localScale; }
         foreach (var c in UnityEngine.Object.FindObjectsOfType<UnityEngine.Canvas>()) if (c.isRootCanvas && c.renderMode == UnityEngine.RenderMode.ScreenSpaceOverlay)
         {
             foreach (var cc in c.GetComponentsInChildren<UnityEngine.Canvas>(true)) { subs.Add(cc.gameObject); lay.Add(cc.gameObject.layer); cc.gameObject.layer = 31; }
             c.renderMode = UnityEngine.RenderMode.ScreenSpaceCamera; c.worldCamera = capCam; c.planeDistance = capCam.nearClipPlane + 0.5f; moved.Add(c);
         }
+        UnityEngine.Canvas.ForceUpdateCanvases();
+        for (int n1 = 0; n1 < notes.Length; n1++) { nr[n1].anchoredPosition = np[n1]; nr[n1].localScale = ns[n1]; }
         UnityEngine.Canvas.ForceUpdateCanvases(); capCam.targetTexture = big; capCam.Render(); capCam.targetTexture = null;
         foreach (var c2 in moved) c2.renderMode = UnityEngine.RenderMode.ScreenSpaceOverlay;
+        UnityEngine.Canvas.ForceUpdateCanvases();
+        for (int n2 = 0; n2 < notes.Length; n2++) { nr[n2].anchoredPosition = np[n2]; nr[n2].localScale = ns[n2]; }
         for (int i2 = 0; i2 < subs.Count; i2++) if (subs[i2] != null) subs[i2].layer = lay[i2];
         UnityEngine.Graphics.Blit(big, small);
         UnityEngine.RenderTexture.active = small; tex.ReadPixels(new UnityEngine.Rect(0, 0, w, h), 0, 0); tex.Apply(); UnityEngine.RenderTexture.active = null;

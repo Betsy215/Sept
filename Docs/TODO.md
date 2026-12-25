@@ -8,26 +8,28 @@ left over in the code and the store. Done items are removed (git history and `Do
 
 - [ ] **2026.12.24 (build 2) is with Apple**, sent 24 December 2026 14:48 PST, goes live by itself. On the day it is live:
   check "1 of 1 Header Asset" (E3) on its page, send the event, write the record (`Docs/ios-testing-and-release.md` section 6,
-  `MANUAL.md` section 1, `Docs/analysis-log.md` section 2), then film the recipe demos.
+  `MANUAL.md` section 1, `Docs/analysis-log.md` section 2).
 - [ ] **App Store event "Winter Cabin Cafe Opens"**: built as a draft (id 6851866704, picture: the day version, no dates yet).
   **The owner's yes is given** (chat, 24 December 2026) for 31 days. Send it only once 2026.12.24 is LIVE:
   `Docs/tools/asc_event.py dates <start> 31 --go`, `submit --go`; start at least a day ahead. Pictures and the nomination
-  draft: `Store/event_2026-12-24`. The nomination waits for the theme and month of the next chapter.
-- [ ] **After the release: film the recipe demos again** (owner, 24 December 2026): all fourteen, with their words, on the
-  report's Visuals page. Scripts: `Docs/tools/recipes/r38/film.py`, `film3.py`.
-- [ ] **Store texts, two more lines** for the version after 2026.12.24, if the owner ticks `cur.texts1224.two`: recipes and
-  customers come with the days now, not with coins. The words are on the report's card.
-- [ ] **Cabin decorations** (owner, 24 December 2026: "for new deco items in chapter 3, design more , use gpt/gemni"): 48
-  pieces in `Store/cchapter_2026-12-24_deco`; eight are built (`CabinDecor`, coin cards of chapter 3's shop). Swap or add
-  pieces by the owner's pick on the report (`cur.deco1224.*`): `game_art.py` there makes the files and the rows.
-- [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): the eight
-  cabin decorations; Extra mug with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11); the settings
-  buttons open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare
-  back; the choux tray and the mixer never red together on a full counter.
+  draft: `Store/event_2026-12-24`. The nomination's text is approved (24 December 2026) and waits for the theme and month of
+  the next chapter.
+- [ ] **Store description of the version after 2026.12.24:** the owner ticked the two lines (recipes and customers come with the
+  days), they are in `Docs/tools/store_texts/description_next.txt` (`asc_release.py` reads it); the text of 2026.12.24 is
+  `description_2026-12-24.txt`.
+- [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later").
+  Their nine, on the report's Backlog: S1 `c13_village`, S2 `c14_globe`, S3 `c08b_two_dolls` (without the ginger man), S17
+  `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
+  `Store/cchapter_2026-12-24_deco/items`. The code (`CabinDecor`) stays, without art it makes nothing; when they decide, put the
+  pieces and places in `game_art.py`'s SET, run it, paste its rows. The eight as built: commit `37dc0eb9`.
+- [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): Extra mug
+  with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11; the owner: Good); the settings buttons
+  open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare back; the
+  choux tray and the mixer never red together on a full counter; the taped notes lie in the middle of the screen (`TapedNote.Moved`:
+  Unity's rounding pushed them 2 to 6 % left, in the live game and in 2026.12.24 too).
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.
-- [ ] **Old builds on the Mac, 50 GB** (asked on the report, 24 December 2026): delete only on the owner's words in chat.
 - [ ] **Store test (product page, A / B / C)**: running since 22 December 2026 10:43 am Pacific; its numbers come with the
   daily analysis (about noon, cron `7 12 * * *`, re-created each session). A shows the new pictures and video since 24
   December, B (sky icon) still the old ones, so its numbers mix two pages. Ending or changing it: the owner's yes.
@@ -38,7 +40,7 @@ left over in the code and the store. Done items are removed (git history and `Do
 - [ ] **iPad:** chapter 2's shop panel is taller than its three rows (V3, stays). Not looked at on iPad: the cookie and
   recipe cards, day end card, stars tab, unlock card, pause, settings, tutorial.
 - [ ] **Visuals page behind the game** (`visuals.html`): the store set r35, `preview.gif`, the old maps, day-end card and shop
-  cards, `new_panels`, no journal pages. Re-shoot when the owner asks for the page, or with the recipe films.
+  cards, `new_panels`, no journal pages. Re-shoot when the owner asks for the page.
 - [ ] Pink first on a mitten when both mittens are open (from day 7): stripes when the customer at the counter wants a
   striped mitten, the pink coat when they want the pink one; with neither or both ordered, the coat, which turns to
   stripes when yellow or blue is added (told on the report, `qa.start1223.words`).

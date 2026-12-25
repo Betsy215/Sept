@@ -29,14 +29,6 @@ waiting bars, no candy jar, no night light (`NightLight` is not added), no hired
 | Extra mug (C3ShopMug) | $ 100 | 3 | A second red mug, and $ 1 more tip from a guest who had a cocoa |
 | Big decorating tray (C3ShopBoard) | $ 150 | 3 | Two cookies on the board at once |
 | Big baking sheet (C3ShopSheet) | $ 150 | 3 | Six cookies a batch in chapter 3 |
-| Orange wreath (C3DecoWreath) | $ 120 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Stockings (C3DecoStockings) | $ 120 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Winter dolls (C3DecoDolls) | $ 140 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Snow globe (C3DecoGlobe) | $ 160 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Snowy village (C3DecoVillage) | $ 180 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Sleepy cat (C3DecoCat) | $ 240 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Christmas tree (C3DecoTree) | $ 260 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
-| Cabin stove (C3DecoStove) | $ 300 | 3 | Looks only, in the cabin (`CabinDecor`, 24 December 2026) |
 | Kitchen decoration, top (KDecorTop) | $ 230 | 1, 2, 3 | As the rug |
 | Grandma | $ 240 | 1, 2 | Truck customer, tips double; chapter 3 tips have no multiplier |
 | Second oven (Upgrade, Oven), Third oven (C3ShopOven, after the second) | $ 240 each | 1, 2, 3 | More ovens in the game's kitchen; chapter 3 bakes cookies in them |
