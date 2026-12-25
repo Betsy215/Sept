@@ -24,9 +24,26 @@ update check" from memory; `UpdateGate.cs` had been in every build since 2026.11
 Days are UTC everywhere; count players on the same UTC day as Apple's numbers. Every table shows the real counts
 AND the rate per 1,000 impressions (owner, 10 December 2026).
 
-Devices left out of player numbers (first six characters of USER_ID): the owner `ec14c6`, `85d598`; the editor
+Devices left out of player numbers (first six characters of USER_ID): the owner `85d598` (since 3 December 2026; the same id
+on TestFlight and on the App Store copy) and `ec14c6` (before); the editor
 `4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec), `22aefd` (2026.12.17, 21 Dec), `fe6f72` (2026.12.23, 24 Dec), `e8ab9e` (2026.12.24, 24 Dec). Unity Ads' report cannot
 leave them out, so check C4 keeps them in.
+
+**The owner's own play** (owner, 25 December 2026: "save my device id so you know it's me"): every analysis says when and
+what the owner played, from both environments, and never counts it. After a reinstall the id can change: look for the
+phone's model in `clientDevice` and for play in `development` at the same hours. Going from TestFlight back to the store copy
+shows at Apple as a US redownload.
+
+**New or returning?** `newPlayer` only means a new install. Before calling a player new (25 December 2026: two US
+"new" players were not):
+1. Apple's redownloads of that day by country (`storefront`) and by iOS version (`platformVersion`; with a
+   `dimensionFilters` of `{dimensionKey:'storefront', optionKeys:['143441']}` both at once for the US).
+2. The phone in `clientDevice`: `EVENT_JSON:deviceModel`, `osVersion`, `timezoneOffset`, and earlier players with the
+   same model and iOS in that country. `idfv` changes when the game is deleted, so it cannot link them.
+3. `timezoneOffset` is an hour off at times (the same phone reports -0700 and -0800): use it as a hint only.
+
+**Reading long results:** JavaScript answers are cut at 1,000 characters. Write the output into a `<pre>` in the tab's own body
+and read it with `get_page_text`.
 
 ## The checks
 

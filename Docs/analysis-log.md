@@ -25,11 +25,13 @@ again, each entry with the test's numbers; the new version waits for meaningful 
 | Ads shown, income | Unity Ads' own report. It cannot leave the owner's store-build tests out |
 
 - **Days are UTC days** at Apple, Unity Analytics and Unity Ads: a "day" runs 4 pm to 4 pm Pacific.
-- **Left out of player numbers:** the owner `ec14c6`, `85d598`; the editor `4cc8b6`; Apple's review `a443a7`,
+- **Left out of player numbers:** the owner `85d598` (both environments, since 3 December) and `ec14c6` (before); the editor `4cc8b6`; Apple's review `a443a7`,
   `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16), `1ba4a8` and `22aefd` (2026.12.17), `fe6f72` (2026.12.23), `e8ab9e` (2026.12.24).
 - **Country:** Unity's country is where the phone is (its network); Apple's is the account's store. A "China" player
   is usually a person in China with another country's Apple account. China mainland is off sale since 18 November.
 - **Small numbers:** 2 to 9 downloads a day. One day proves nothing; compare weeks.
+- **A `newPlayer` is a new install, not always a new person** (25 December): who deletes the game and downloads it again gets a
+  new id. How to tell: `Docs/analysis.md`, "New or returning?". Rows before 24 December were not checked for this.
 - **`gameEnded` before a launch:** Unity's SDK sends `gameEnded` only when the app quits in order
   (`Application.quitting`), never on a crash. A reopen after `gameEnded` = the player closed the app (23 December).
 
@@ -175,8 +177,8 @@ By period, players and ads (query P2 and Unity Ads; read 14 December). The store
 | 22 Dec: one day | 2 | 0 | 0 | 0 | 0 | 0 | 5 | $0.038 |
 | 16-22 Dec: seven days | 14 | 6 (43 %) | 4 | 3 | 3 | 1 | 13 | $0.084 |
 | 9-15 Dec: seven days | 27 | 17 (63 %) | 10 | 6 | 2 | 5 | 50 | $0.20 |
-| 24 Dec: one day (release day) | 5 | 5 (100 %) | 2 | 2 | 2 | 1 | 8 | $0.05 |
-| 18-24 Dec: seven days | 16 | 9 (56 %) | 4 | 4 | 4 | 3 | 27 | $0.53 |
+| 24 Dec: one day (release day; 2 of the 5 had the game before) | 5 | 5 (100 %) | 2 | 2 | 2 | 1 | 8 | $0.05 |
+| 18-24 Dec: seven days (2 of the 16 had the game before; without them 14, 7, 2) | 16 | 9 (56 %) | 4 | 4 | 4 | 3 | 27 | $0.53 |
 | 11-17 Dec: seven days | 21 | 13 (62 %) | 9 | 6 | 4 | 3 | 44 | $0.19 |
 
 7-13 Dec read again on 21 December: 20 finished day 1 (56 %) and 11 day 2; the row keeps the 19 and 10 read on 14
@@ -379,7 +381,7 @@ ad (d3b223, Unity Ads not started, F33); of the 6 with an ad **1 was watched and
 
 | When (UTC) | Player | Day | What happened |
 | --- | --- | ---: | --- |
-| 24 Dec 18:30, 18:31, 18:51 | US d3b223 | 14 and later | app closed within 4 s, opened again within 5 s |
+| 24 Dec 18:30, 18:31, 18:51 | US d3b223 | 14, 14, 23 | app closed within 4 s, opened again within 5 s |
 | 24 Dec 21:53:26 | US d3b223 | 38 | app closed 2 s later; not back since |
 | 25 Dec 13:17:21 | France e98f7c | 6 | watched (59 s), played on, three stars |
 | 25 Dec 13:20:10 | US 3ccc94 | 4 | no event after Restart; not back at the read. Unity counts 2 US ads that hour, the game logged one (the daily treat, 13:17) |
@@ -433,7 +435,7 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | --- | --- | --- | --- |
 | F1 | **The store decides most of it: few people see the game, and what they see comes from release days.** Impressions come mostly from Browse, and spike on release days with weaker visitors | 14-25 Nov: 9,135 saw it, 11 downloads per 1,000, against 23 in the calm week after. 2 Dec 550 and 8 Dec 614 against about 220 on the days around | open |
 | F2 | **Downloads per 1,000 fell after the new icon** (23 to 14). Likely real, not proven (z about 1.8) | 26 Nov-1 Dec against 2-7 Dec, table 3.1 | open: the owner's choice between an icon test, the old icon, or leaving it (ticks `mk.funnel1208.*`) |
-| F3 | **The biggest loss inside the game is right after day 1.** Of 173 downloads, 76 finished day 1 and 40 day 2; day-1 retention 10 % against 25.6 % at Apple's 25th percentile | Table 3.1; benchmarks | open: the owner may ask for ideas (`mk.funnel1208.day1`) |
+| F3 | **The biggest loss inside the game is right after day 1.** Of 173 downloads, 76 finished day 1 and 40 day 2; day-1 retention 10 % against 25.6 % at Apple's 25th percentile | Table 3.1; benchmarks | open: the owner may ask for ideas (`mk.funnel1208.day1`) **25 December:** still so. 60 first-time players finished day 1 since 27 November, 27 never started day 2, 18 of them gone within 15 seconds of the day's end. All four first-time players of 24-25 December stopped there. Proposed: day 1's end card shows what comes next (`an.1225.day1`) |
 | F4 | **About a third of new players leave before finishing day 1, on every version** | Table 3.4: 33 %, 36 %, 50 %, 60 % (the last two on 14 and 5 players) | watching: 14 December 2026.12.09 stands at 46 % of 13 (50 % on 2026.12.07): not worse; still small numbers |
 | F5 | **Players closed the app to get away from the between-days ad** when it came right after opening the game. One lost five days by pressing Play afterwards | 18 of 29 players on 2026.11.24, 5 of 30 on 2026.11.30 closed and reopened within 10 seconds; US player 488062, 5 December | acted in 2026.12.07 (no ad on the first day after opening): 0 of 16 there, 0 real cases on 2026.12.09. Play now asks before erasing |
 | F6 | **The price of F5's rule: almost no between-days ad chances** | 2026.12.07: 13 day starts gave 1 chance; most ads are now coin and treat ads (7 against 1) | open: income per player to be compared once 2026.12.07 and later have a few weeks |
@@ -461,7 +463,7 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | F28 | **On 2026.12.07 and later 7 in 10 between-days ads come with a day played again; 3 in 10 come before a new day** | 27 ads: 17 before a replay of a finished day, 2 before a retry, 8 before a new day; most from two US players (3ee971, 444ae2). On 2026.11.24 and 2026.11.30, 56 of 64 came before a new day (table in 3.5) | open: for the owner's choice on card `qahard` (ads on replays only). Two players carry the share. 23 December noon: 33 ads, 20 before a replay, 2 before a retry, 11 before a new day (a third); 2026.12.17 alone 9 ads, 5 before a new day, 4 with a replay (3 on the Restart button); chosen ads apart: 14 coin videos, 6 daily treats |
 | F29 | **On the iPhone the game logs an ad's start only when the ad ends.** The 2026.12.17 logging was meant to record each ad when it comes up (F7), but iOS pauses the game while an ad is on screen, so Unity Ads' "show started" reaches the game at the end | 12 of 12 ads on 2026.12.17 (22-23 December): `adSlot` shown and `adWatched` in the same second. 22 December: Unity counted 5 ads in France, the game 4 | open: an ad closed by quitting stays invisible to the game, on every version; check C4's tolerance of 2 a day stays. Worth a look in code only if the owner wants ad escapes counted (Backlog, not a game bug). 23 December: Unity 11 ads, the game 8 (all Indonesia 3222db): 3 more, outside check C4's 2. Two app closes fit at most part of it (15:23:08 during day 4, 15:31:42 14 s after day 6 ended); not explained. Noon read (20:50 UTC): the same 11 against 8 25 December, owner's question: Unity counts the impression at the start, so the closed ads are in its number; what they pay depends on the campaign (Unity's docs: start, completed view, click or install), so a closed ad can pay less or nothing. Offered on the report (`qa.adlog.do`): an event just before `Show`, so that closed ads are in the game's log too |
 | F30 | **23 December (partial): the highest ad income of any day since at least 27 November, $0.42, from one new player in Indonesia, because Unity paid about 50 times its usual price per ad there** | Unity Ads to 16:00 UTC: 11 ads, $0.42, $38.08 per 1,000, all Indonesia, all 15:00-16:00 UTC; between-days ads $40.51 per 1,000, coin videos $27.15 (Indonesia 9-15 Dec: $0.81 and $0.78). Analytics: one production player, 3222db (ID, new, 2026.12.17, 15:01-15:52 UTC, days 1-6, 6 between-days ads + 2 coin videos, 7 buys); no other player that day. 16-22 Dec: $0.012 a day, 1.9 ads, $6.49 per 1,000; 9-15 Dec $0.029, 7.1 ads, $4.08. Not the owner (the owner's iPhone 85d598 and the editor 4cc8b6 were in the development environment, 0 ads, and Unity has no US ad today), not Apple's review, not a logging loop, not the product page test (approved, not started), no release (2026.12.17 since 21 Dec). Unity's auction pays more for an ad that is clicked or leads to an install (Unity's own help pages: ad start, completed view, click, install, in rising order); with 11 ads one such ad, or one advertiser bidding high for this phone in the year-end season, moves the day. Which one cannot be seen in the dashboard | open: one player; expect the usual cents a day again. Unity labels the number "Est. Revenue"; earlier days have not changed between reads (21 and 22 Dec, 9-15 Dec), so a large cut is not expected, but the next report reads 23 December again as a full day. **Noon read, 20:50 UTC: unchanged** ($0.42, 11 ads, 40 requests, data still to 16:00 UTC). 3222db has not come back (last event 15:52 UTC) and nobody else played, so it has not grown either **24 December: closed.** Unity kept the $0.42 (40 requests, 11 ads) on the full day. Indonesia's only ad on 24 December paid $14.28 per 1,000: still above its usual $0.80, one ad |
-| F31 | **A good player finishes the whole new game in three hours, with three stars every day: 2026.12.23 is too easy at the top** | US d3b223, 24 December, 17:22-20:30 UTC, new, iPhone 12: days 1 to 37 of 39, three stars on all 37, 27 buys. 17 restarts, all their own choice (days 14, 23, 25-27, 29, 31, 33, 37). Tips a day (`dayEarnings` less the day's pay): chapter 1 $48-70, chapter 2 $65-112, chapter 3 $100-140, where three stars ask $30-50. The robot's careful player makes $105-135 there. The owner's phone, same version: $33-53 in chapter 1, five days with three stars, three with two | acting: the next release raises chapter 3's lines (owner, 24 December: "moderate challenging") **25 December:** both US players had had the game before (3 US redownloads, no first-time US download): a player who knows the game, not a beginner. Counted on the lines of 2026.12.24, d3b223's tips give three stars on all 37 days again (the nearest day 15 % over the line; chapter 3 $100-140 against $50-80; special guests tip a little less there): the best players stay at three stars, as the careful robot does; the average player is the one the new lines reach. Judge on 2026.12.24's own players |
+| F31 | **A good player finishes the whole new game in three hours, with three stars every day: 2026.12.23 is too easy at the top** | US d3b223, 24 December, 17:22-20:30 UTC, new, iPhone 12: days 1 to 37 of 39, three stars on all 37, 27 buys. 17 restarts, all their own choice (days 14, 23, 25-27, 29, 31, 33, 37). Tips a day (`dayEarnings` less the day's pay): chapter 1 $48-70, chapter 2 $65-112, chapter 3 $100-140, where three stars ask $30-50. The robot's careful player makes $105-135 there. The owner's phone, same version: $33-53 in chapter 1, five days with three stars, three with two | acting: the next release raises chapter 3's lines (owner, 24 December: "moderate challenging") **25 December:** both US players had had the game before (3 US redownloads, no first-time US download): a player who knows the game, not a beginner. Counted on the lines of 2026.12.24, d3b223's tips give three stars on all 37 days again (the nearest day 15 % over the line; chapter 3 $100-140 against $50-80; special guests tip a little less there): the best players stay at three stars, as the careful robot does; the average player is the one the new lines reach. Judge on 2026.12.24's own players **Second read, 25 December:** d3b223 is almost certainly 03f864, 2131ab and a40c24, a player who has finished every release before: this says how strong an old hand is, nothing about beginners |
 | F32 | **On the new version one player closed the app each time Restart should bring an ad (3 of 3)** | US d3b223, 24 December 18:30, 18:31 and 18:51 UTC: Restart, the app closed 2 to 4 seconds later and opened again within 5; Unity counts 3 ads that fit, the game none (F29). The first case since 2026.12.07 (F5, C10). 2026.12.23 has ads on replays and Restart only | watching: one player. Harder days bring more restarts; if a second player does it, propose no ad on Restart (replays from the map keep theirs) **25 December: a second player.** US 3ccc94, day 4, 13:20:10 UTC: Restart, then no event; Unity counts the ad. d3b223 a fourth time (24 December 21:53, day 38, not back since). In all 5 of 6 Restart ads ended with the player leaving, 1 was watched (France e98f7c); table in 3.5. For both US players it is the last thing they did in the game. **Proposed on the report (`an.1225.restart`): no ad on Restart; replays from the map keep theirs.** The rule is the owner's of 23 December; 2026.12.24, with Apple, still has the Restart ad |
 | F33 | **For one player Unity Ads stopped starting in the middle of a visit** | US d3b223, from 18:52 UTC to the end (20:30): two launches with `adProblem` UNKNOWN, "UnityAds.GatewayResponseError error 0", no `adsStarted`, 14 Restart chances `notStarted`; the phone was online (events arrived within a minute) and the game keeps trying (AdsInitializer: after 5, 15, 30, 60, then every 120 s). Four starts before it were fine, and Vietnam and the Philippines started normally the same day | watching: an ad blocker or the player's network would look like this, a refusal by Unity too; not proven 25 December: over. The same player's next launch (24 December 21:51 UTC) started Unity Ads in the first second; no new case on 24-25 December: closed unless it comes back |
 | F34 | **A release still brings a day of Search impressions, and this one brought visits too** | 24 December: 481 saw the game (Search 430, about 95 a day before; US 137, India 64), 35 opened the page (73 per 1,000), 3 downloaded and 3 came back (redownloads). The release day before, 21 December: 568, 19 (33), 2 and 1. New on the page that day: the pictures, the video and, from 21:00 UTC, the promotional line | watching: one day; read 25-27 December for what stays |
@@ -507,7 +509,41 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
 
+### 25 December 2026, second read: 24 and 25 December player by player, asked by the owner ("redo the analysis more carefully about yesterday and today, player by player")
+
+- **One line:** four first-time players in two days, all four finished day 1 with three stars and stopped there; the two who
+  played on, both in the US, had had the game before.
+- **Corrects the first read below:** "5 new players on 24 December, all finished day 1" were 3 first-time players (VN, PH, SA) and 2
+  returning ones (US d3b223, 3ccc94). The first read took "two reached day 4" as a good sign; no first-time player did.
+- **Read:** 25 December, 18:35-18:45 UTC: every event of every player of the two days, the phones (`clientDevice`), Apple's
+  redownloads by country and iOS version since 28 October, first-time downloads by country since 8 December.
+- **First-time players:** VN eac379 (24 December 18:14-18:18 UTC, closed 92 s after the day), PH 978ff5 (19:34-19:36, 2026.12.17,
+  nothing after the day's end), SA 394876 (20:58-21:00, closed 2 s after), TW c64086 (25 December 16:15-16:33, 2026.12.09,
+  closed 9 s after; probably Apple's one Taiwanese download of 9 December, opened 16 days later). Nobody bought anything.
+  Georgia's download has not been opened.
+- **Returning:** d3b223 is almost certainly 03f864 (31 October), 2131ab (21-22 November) and a40c24 (2-3 December): `iPhone13,2` on
+  iOS 26.7.x each time, nearly all three stars, the whole game in a day or two; Apple counts a US redownload on iOS 26.7 on 21
+  November, 2 December and 24 December, the first days of the last three ids. 3ccc94 is likely 444ae2 (13 December):
+  `iPhone17,3`, iOS 27.2.1, a US redownload on iOS 27.2 on 24 December.
+- **The third US redownload of 24 December** (iOS 27.2) is very likely the owner's phone: on TestFlight until 23 December 21:06
+  Pacific, on the store copy from 24 December 08:32.
+- **The owner's play (Pacific; not counted):** 23 December 08:39-21:06 TestFlight (days 25, 26, 1, 2), 24 December 08:32-10:13 store
+  copy (days 1-7, 25), 25 December 10:13-10:28 TestFlight 2026.12.24 (3) (days 26, 27, 28 with 3, 3, 2 stars).
+- **After day 1, first-time players since 27 November** (left-out ids and the three returning ids of the US players away): 60
+  finished day 1; 27 never started day 2; 18 of them have no event later than 15 seconds after the day's end. Bought
+  something between day 1 and day 2: 16 of 18 went on; bought nothing: 17 of 42. By newest version: 2026.11.24 6 of 15 went
+  on, 2026.11.30 7 of 14, 2026.12.07 3 of 6, 2026.12.09 15 of 20, 2026.12.17 1 of 2, 2026.12.23 1 of 3.
+- **Seven days without the two returning players:** finished day 1 7 of 14 new players (4.0 per 1,000), day 2 2 (1.1); 11-17
+  December 13 (10) and 9 (7.1), not checked for returning players. Too few to call a change.
+- **The 12 ads, matched:** Restart 6 (d3b223 4, 3ccc94 1, e98f7c 1): 1 watched, 4 closed with the app, 1 without any event after it (likely
+  closed). Chosen videos 3 (3ccc94 2 watched, e98f7c 1 closed with the app). The owner 1, skipped. Not matched 2: Indonesia
+  24 December 04:00-05:00 UTC, US 17:00-18:00 UTC.
+- **Proposed:** day 1's end card shows what comes next (`an.1225.day1`), no ad on Restart (`an.1225.restart` / `.keep`).
+- Card: `an1225`, rewritten.
+
 ### 25 December 2026: 24 December (whole day) and 25 December so far, asked by the owner ("do a new analysis for data yesterday and today")
+
+*First read; the second read above corrects who is new.*
 
 - **One line:** the release day brought 481 people who saw the game, 35 on the page, 3 downloads and 3 returning players; all 5 new
   players finished day 1. On 2026.12.23, 5 of 6 Restart ads ended with the player leaving the app (F32).
@@ -1065,10 +1101,10 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
 | 5062fd | Vietnam | 2026.11.30: restarted day 13 again and again; 13 of 24 ads shown |
 | 55e1dc | Malaysia | 5-6 December: days 1 to 7, 13 buys, watched all four ads (F16) |
 | e77557 | Vietnam | 10 December: seven ads in one sitting, about one cent in all (F11) |
-| 444ae2 | United States | 13 December: day 2 started five times, 7 ads, $0.062 in one evening (F20) |
+| 444ae2 | United States | 13 December: day 2 started five times, 7 ads, $0.062 in one evening (F20). Likely back as 3ccc94 on 24-25 December (days 1-3, then the Restart ad on day 4) |
 | 31d01d, e3fd4f, 5d37c5, bcb9d5 | China | Play without ads (F10) |
 | e98f7c | France | New 21 December on 2026.12.09 (day 1); 22 December the first player back on 2026.12.17: days 2-5, a replay, 7 buys, 4 ads, all with their start and end logged. 25 December the first save moved to 2026.12.23 (day 6) |
-| d3b223 | United States | 24 December, 2026.12.23: days 1-37 in three hours, three stars on every one (F31); closed the app on all four of its Restart ads (F32) |
+| d3b223 | United States | 24 December, 2026.12.23: days 1-37 in three hours, three stars on every one (F31); closed the app on all four of its Restart ads (F32). Almost certainly also 03f864 (31 October, 16 days), 2131ab (21 November, all 28) and a40c24 (2 December, 19 days): downloads the game again for a release and plays it through |
 
 **Decision, 21 December 2026 (owner's tick an.1217.keep):** replay ads stay as they are (not spaced out). The owner
 is weighing a larger change the same day: no ad between days, ads on replays only (report card qahard); the next
