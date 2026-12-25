@@ -762,6 +762,8 @@ public class MapScreen : MonoBehaviour
     /// chapter is unlocked": only the star unlock had one). The first map after this update counts the chapters already
     /// open as celebrated.
     private const string CheerKey = "ftc_chapter_cheered_";
+    /// New Game: its chapters open again, so each gets its fanfare again (the flags are the phone's, not the save's)
+    public static void ForgetCheers() { for (var c = 2; c <= Chapter.Count; c++) PlayerPrefs.DeleteKey(CheerKey + c); }
     private static void MarkCheered(int chapter) { PlayerPrefs.SetInt(CheerKey + chapter, 1); PlayerPrefs.Save(); }
     private System.Collections.IEnumerator CheerOpenedChapters()
     {

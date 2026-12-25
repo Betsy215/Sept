@@ -32,6 +32,15 @@ public static class FixedStation
         var item = c as ServeableItem; return item != null && item.GetFoodType() == "IceCream" && IsFixed(c);
     }
 
+    /// How far the coffee cups are off their place right now: they hang on the machine (StationGroup) and swing with its
+    /// wiggle, not their own. Taken off what the save keeps, or the station creeps a little every morning (24 December 2026)
+    public static Vector3 Swing(ServeableItem item)
+    {
+        if (!IsFixed(item) || IsHandle(item)) return Vector3.zero;
+        var machine = Object.FindObjectOfType<CoffeeMachine>(); var d = machine != null ? machine.GetComponent<DraggableFood>() : null;
+        return d != null ? d.transform.position - d.RestPosition : Vector3.zero;
+    }
+
     /// Places the fixed food's objects at the bottom left of the table and puts the station under them
     public static void Place(TableLayer table, ServeableItem[] items)
     {

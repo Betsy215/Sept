@@ -453,7 +453,9 @@ public static class KitchenArrange
             {
                 var p = Find(n);
                 if (p == null || !p.red || p.rt == null || !p.rt.gameObject.activeInHierarchy) continue;
-                if (!FreeTableSpot(p, out var spot)) spot = Home[n];             // a full table: its own place under the counter
+                // a full table: its own place under the counter; the choux tray to the opening's left half, clear of the
+                // mixer's place there (0.40): at its old middle place (0.2861) the two were red together (30 November 2026)
+                if (!FreeTableSpot(p, out var spot)) spot = n == "chouxplate" ? new Vector2(0.172f, Home[n].y) : Home[n];
                 p.def.foot = spot; working[n] = spot; Place(p, spot); Sort(); Check();
             }
         if (AnyRed && fresh)

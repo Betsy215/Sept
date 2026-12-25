@@ -68,6 +68,7 @@ public class ShopManager : MonoBehaviour
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EnsureCookieShopCards();     // chapter 3's three cookie upgrades (21 December 2026)
+        EnsureCabinDecorCards();     // the cabin's decorations, eight coin cards (24 December 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
         EnsureTabs();            // Stars | Coins | $ (owner, 10 November 2026); Coins is the default
@@ -663,7 +664,7 @@ public class ShopManager : MonoBehaviour
     private static bool IsHeldBackCard(ShopItemController card) =>
         card != null && ((card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
-                         || (CookieShop.Is(card.itemName) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
+                         || ((CookieShop.Is(card.itemName) || CabinDecor.Is(card.itemName)) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     /// The chapters a card's item works in (owner, 21 December 2026: "double check the shop items before we release. Make
@@ -678,7 +679,7 @@ public class ShopManager : MonoBehaviour
         if (c == null) return null;
         var name = c.itemName?.Trim(); var upgrade = c.upgradeFoodType?.Trim();
         if (name == CookieShop.Oven) return null;                                      // the third oven: every chapter's kitchen (owner, 23 December 2026)
-        if (CookieShop.Is(name)) return Ch3Only;                                       // the cookie cafe's own upgrades
+        if (CookieShop.Is(name) || CabinDecor.Is(name)) return Ch3Only;                // the cookie cafe's own upgrades and its cabin's decorations
         var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
         if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
         if (c.itemType == ItemType.Upgrade && upgrade == "CoffeeMachine") return Ch1Only;   // the coffee machine stands with the coffee (LevelManager)
@@ -1354,6 +1355,32 @@ public class ShopManager : MonoBehaviour
             var icon = CookieShop.Icon(d);
             var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
             if (img != null && icon != null) { img.sprite = icon; img.preserveAspect = true; }
+            var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (price != null) price.text = Money.Format(d.price);
+            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = d.shownName;
+        }
+    }
+
+    /// The cabin's decorations (CabinDecor), coin cards cloned from the Candies card like the kitchen's.
+    private void EnsureCabinDecorCards()
+    {
+        if (itemContainer == null) return;
+        ShopItemController template = null;
+        foreach (var c in GetAllShopItems()) if (c != null && c.itemName == "Candies") { template = c; break; }
+        if (template == null) return;
+        foreach (var d in CabinDecor.Defs)
+        {
+            var have = false; foreach (var c in GetAllShopItems()) if (c != null && c.itemName == d.name) { have = true; break; }
+            var icon = CabinDecor.Picture("Cookies/" + d.name); if (have || icon == null) continue;   // no art in the build: nothing to sell
+            var go = Instantiate(template.gameObject, template.transform.parent);
+            go.name = d.name; go.SetActive(true);
+            var card = go.GetComponent<ShopItemController>();
+            card.itemName = d.name; card.itemType = ItemType.Decor; card.price = d.price; card.isPurchased = false;
+            card.upgradeFoodType = ""; card.specialNote = "";
+            card.popupInfoText = Money.Format(d.price) + "\n" + CabinDecor.ShopWords;
+            card.purchaseButtonText = Money.Format(d.price);
+            var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
+            if (img != null) { img.sprite = icon; img.preserveAspect = true; }
             var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
             if (price != null) price.text = Money.Format(d.price);
             if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = d.shownName;

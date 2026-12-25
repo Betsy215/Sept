@@ -611,6 +611,10 @@ public class DraggableFood : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         return transform.position.y + centreOffset.y - halfSize.y;
     }
 
+    /// Where the item rests in the world, without the wiggle it may be in the middle of: what the save keeps (24 December
+    /// 2026; Ready saved the wiggled place, so every food crept by up to 0.01 a day)
+    public Vector3 RestPosition => !isWiggling ? transform.position : transform.parent != null ? transform.parent.TransformPoint(originalPosition) : originalPosition;
+
     public void SetRestPosition(Vector3 world)
     {
         world.z = transform.position.z;

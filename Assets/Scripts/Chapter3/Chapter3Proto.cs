@@ -458,6 +458,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var lights = P("shelf_lights"); if (lights != null) Full("ShelfLights", cafe, lights);
         ShelfClock(hh);
         MakeLine(hh);
+        CabinDecor.Build(cafe, root.rect.width, hh, false);   // the bought decorations (24 December 2026)
         seatLayer = Layer("SeatGuests", cafe);   // whole, sitting on the cushion (no longer cut off at a table top)
         for (var s = 0; s < 2; s++)
         {
@@ -474,6 +475,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             zone.color = new Color(1f, 1f, 1f, 0f); var zs = s; Tap(zone, () => TapSeat(zs));
             if (s >= Tables) { st.gameObject.SetActive(false); zone.gameObject.SetActive(false); }   // not bought yet: no second table
         }
+        CabinDecor.Build(cafe, root.rect.width, hh, true);    // the ones that stand before the tables' feet
         standLayer = Layer("StandGuest", cafe);
         tableLayer = Layer("Table", cafe);
         // the table and its cabinet again, over the customers: the same painting from the cloth's far edge down

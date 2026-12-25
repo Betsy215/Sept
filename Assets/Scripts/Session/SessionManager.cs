@@ -839,9 +839,10 @@ public class SessionManager : MonoBehaviour
         foreach (var item in foodItems)
             if (item != null && item.gameObject.activeInHierarchy)
             {
+                var drag = item.GetComponent<DraggableFood>();
                 var position = new SessionData.FoodItemPosition(
                     item.GetFoodType(),
-                    item.transform.position
+                    (drag != null ? drag.RestPosition : item.transform.position) - FixedStation.Swing(item)
                 );
                 currentSession.savedFoodPositions.Add(position);
             }
@@ -918,6 +919,7 @@ public class SessionManager : MonoBehaviour
         CooldownRegistry.ClearAll();
         CoconutInKitchen.Count = CoconutInKitchen.Full;   // the palm's coconuts are static too (21 October)
         MapScreen.ForgetTruck();                         // and the map's truck: it does not drive in from the old game's day
+        MapScreen.ForgetCheers();                        // and the chapters' fanfares: they play again in the new game (24 December 2026)
 
         Debug.Log("New session started!");
 
@@ -1369,7 +1371,7 @@ public class SessionManager : MonoBehaviour
     {
         var s = GetCurrentSession(); if (s == null) return false;
         if (decorName == CookieShop.Oven && OvensOwned >= 3) return true;   // three ovens from the old card (before 23 December 2026 evening): the third oven is had
-        if (KitchenDecor.Is(decorName) || CookieShop.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
+        if (KitchenDecor.Is(decorName) || CookieShop.Is(decorName) || CabinDecor.Is(decorName)) return s.kitchenDecor != null && s.kitchenDecor.Contains(decorName);
         return s.purchasedDecor != null && s.purchasedDecor.Contains(decorName);
     }
 
@@ -1499,9 +1501,9 @@ public class SessionManager : MonoBehaviour
     public bool PurchaseDecor(string decorName)
     {
         if (currentSession == null) return false;
-        if (KitchenDecor.Is(decorName))
+        if (KitchenDecor.Is(decorName) || CabinDecor.Is(decorName))
         {
-            // a kitchen decoration: its own list (no patience), new in the kitchen until the next day starts
+            // a kitchen decoration, or one of the cabin's (24 December 2026): its own list (no patience), new until the next day starts
             if (currentSession.kitchenDecor == null) currentSession.kitchenDecor = new List<string>();
             if (currentSession.kitchenDecor.Contains(decorName)) return false;
             currentSession.kitchenDecor.Add(decorName);
