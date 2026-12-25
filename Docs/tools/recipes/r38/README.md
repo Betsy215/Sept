@@ -23,6 +23,10 @@ top of the scripts. They drive the window-less editor of the worktree (`Docs/too
 | `adst.cs`, `unlock.cs CH=`, `tapplace.cs`, `adend.cs`, `noad.cs`, `ch1done.cs`, `toworld.cs ENTER=` | the ad before a new chapter's first day map: the state in one line; unlock a chapter with stars; end the editor's test ad; no ad ready; chapter 1 finished; the map again (`ENTER=true` as from the shop's Next) |
 | `poll.py VERSION BUILD` | waits until App Store Connect has processed a TestFlight build |
 | `visuals_demos.py` | puts the fourteen films on the report's Visuals page (section 11). The films of chapters 1 and 2 then get a strip under the picture (`ffmpeg -vf "pad=iw:ih+170"`, posters too): the player's buttons covered the words on the floor |
+| `rec7.cs`, `clip.sh SECTION FROM TO OUT` | 25 December: films WITH the game's own sound (`AudioRenderer`, 30 frames a second in game time; not for the kitchen's ovens, which run on real time); the mp4. `mapsheet.py SECTION STEP`: contact sheet and loudness, to see whether a sound really played |
+| `c3film.py NAME`, `trays.cs` | plays a chapter 3 day for the film: orders, wiping, cocoa, refill |
+| `ears.cs` | which objects listen and play in the open scene |
+| `seepos.cs`, `kopen.cs`, `savepos.cs`, `legacy.cs` | table and kitchen places per chapter, and an old save's |
 
 All fourteen in one go: a fresh `boot.sh`, the six of chapters 1 and 2 (days 1, 4, 7, 14, 17, 19), another fresh `boot.sh`, chapter 3's
 eight (days 24 to 28, 30, 32, 34): about ten minutes. If a taped note is missing in a film, look at `TapedNote.Moved` first (24 December 2026).

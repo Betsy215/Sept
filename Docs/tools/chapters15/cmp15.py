@@ -1,7 +1,7 @@
 """robot's days against the model with the same cards: python3 cmp15.py A typ typical"""
 import sys, re, json, random, statistics as st
 from plan15 import *
-X, TAG, P = sys.argv[1:4]; L = {int(k): v for k, v in json.load(open('lines15.json')).items()}
+X, TAG, P = sys.argv[1:4]; L = {int(k): v for k, v in json.load(open('lines15_final.json')).items()}
 NM = {'Yoga':'Yoga','KDecorRug':'Rug','Coffee':'Extra cup','PotGreen':'Small plant','v:Bread':'Bread basket','v:Apple':'Apple basket','Oven':'Second oven','KDecorTop':'Kitchen top','CoffeeMachine':'Coffee machine','v:Juice':'Juice jug','Chef':'Chef','v:Coconut':'Coconut tray','KDecorRail':'Kitchen rail','v:Choux':'Choux tray','v:Wells':'Deep wells','C3ShopOven':'Third oven','KDecorShelf':'Kitchen shelf','v:Waffle':'Waffle plate','PotFlowers':'Flower pot','C3ShopBoard':'Decorating tray','C3ShopMug':'Extra mug','C3ShopSheet':'Baking sheet'}
 own = set(); kits = []; cur = None
 for l in open(f'ftc15{X}/Captures/r15/pt_{TAG}_run.log'):

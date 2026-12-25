@@ -190,118 +190,151 @@ Played time of the days alone: chapter 1 16 minutes (now 11), chapter 2 19 (now 
 
 ## 7. The robots in the real game
 
-| Robot | Days | Tips a day | Model | 3 stars | 2 | 1 | None | Coins at the end |
+| Robot | Days played | Tips a day | Model | 3 stars | 2 | 1 | Tries without a star | Coins at the end |
 |---|---|---|---|---|---|---|---|---|
-| Typical, chapter 1 | 15 | $ 51 | $ 53 | 7 | 8 | 0 | 0 | $ 359 |
-| Typical, chapter 2 | 15 | $ 54 | $ 55 | 12 | 3 | 0 | 0 | $ 617 |
-| Typical, chapter 3 | 15 | $ 108 | $ 95 | 11 | 4 | 0 | 0 | $ 4,379 |
-| Steady, chapter 1 | 15 | $ 48 | $ 48 | 6 | 8 | 1 | 0 | $ 569 |
-| Steady, chapter 2 | 15 | $ 51 | $ 47 | 10 | 4 | 1 | 0 | $ 430 |
-| Steady, chapter 3 | 15 | $ 84 | $ 69 | 3 | 8 | 4 | 0 | $ 3,154 |
+| Typical, chapter 1 | 15 | $ 50 | $ 52 | 6 | 9 | 0 | 0 | $ 354 |
+| Typical, chapter 2 | 15 | $ 55 | $ 52 | 12 | 3 | 0 | 0 | $ 839 |
+| Typical, chapter 3 | 15 | $ 105 | $ 95 | 10 | 5 | 0 | 0 | $ 4,127 |
+| Slow, chapter 1 | 29 | $ 28 | $ 27 | 0 | 1 | 14 | 14 | $ 278 |
+| Slow, chapter 2 | 17 | $ 43 | $ 37 | 4 | 6 | 5 | 2 | $ 426 |
+| Slow, chapter 3 | 32 | $ 46 | $ 43 | 0 | 0 | 15 | 17 | $ 1,755 |
 
-- Both robots played all 45 days. No day without a star, nobody stuck, no errors. Typical: 120 of 135 stars. Steady: 103.
-- The stars are counted on the final lines. The robots made less than calculated on the rush days and more in chapter 3, so I moved those lines after the runs, and most one-star lines too. Nothing was played again on the new lines.
-- My test had a slip: the seven new upgrades came free in chapters 1 and 2 and were paid for only before chapter 3. The coins shown for chapters 1 and 2 are corrected for it. Paid in time, chapter 2 gives the typical robot 9 three-star days, not 12.
-- The coins of chapter 3 are high because your cabin decorations were not in the test.
+- Played on the final star lines, with every upgrade paid for. Both robots finished all 45 days without an error. Typical: 118 of 135 stars (the calculation said 119), no day played again. Slow: 60.
+- The slow robot had 33 tries without a star and never needed more than 4 for one day, so nobody gets stuck. 17 of them are in chapter 3, mostly from day 8 on.
+- My pick if you build it: from day 8 on, chapter 3's one-star line $ 6 lower. The same days would then give the slow robot about 8 tries without a star there, not 17.
+- An earlier run on 24 December, before the lines were final, had a typical and a steady player: 120 and 103 of 135 stars.
 
 Day by day:
 
 ```
-Typical  1.01                 tips $ 39  line [39, 30, 20]  stars 3
-Typical  1.02                 tips $ 39  line [33, 25, 16]  stars 3
-Typical  1.03                 tips $ 47  line [41, 31, 20]  stars 3
-Typical  1.04                 tips $ 42  line [44, 34, 23]  stars 2
-Typical  1.05 Breakfast rush  tips $ 58  line [57, 44, 34]  stars 3
-Typical  1.06                 tips $ 37  line [44, 34, 26]  stars 2
-Typical  1.07 Coffee morning  tips $ 51  line [47, 36, 28]  stars 3
-Typical  1.08                 tips $ 46  line [47, 37, 28]  stars 2
-Typical  1.09 Big orders      tips $ 51  line [45, 36, 30]  stars 3
-Typical  1.10                 tips $ 53  line [57, 46, 38]  stars 2
-Typical  1.11                 tips $ 49  line [52, 42, 35]  stars 2
-Typical  1.12 Star day        tips $ 51  line [54, 44, 36]  stars 2
-Typical  1.13 Rush hour       tips $ 75  line [79, 66, 58]  stars 2
-Typical  1.14 Family day      tips $ 54  line [59, 48, 43]  stars 2
-Typical  1.15 The big day     tips $ 69  line [66, 55, 48]  stars 3
-Typical  2.01                 tips $ 35  line [34, 25, 15]  stars 3
-Typical  2.02                 tips $ 40  line [31, 23, 14]  stars 3
-Typical  2.03                 tips $ 54  line [41, 31, 20]  stars 3
-Typical  2.04 Beach rush      tips $ 58  line [51, 39, 26]  stars 3
-Typical  2.05 Ice cream day   tips $ 49  line [35, 27, 20]  stars 3
-Typical  2.06                 tips $ 58  line [46, 35, 27]  stars 3
-Typical  2.07                 tips $ 52  line [48, 37, 28]  stars 3
-Typical  2.08                 tips $ 59  line [55, 43, 33]  stars 3
-Typical  2.09 Star day        tips $ 54  line [52, 41, 35]  stars 3
-Typical  2.10 Picnic day      tips $ 53  line [47, 37, 31]  stars 3
-Typical  2.11                 tips $ 56  line [52, 42, 31]  stars 3
-Typical  2.12                 tips $ 48  line [54, 44, 36]  stars 2
-Typical  2.13 Heat wave       tips $ 65  line [72, 60, 53]  stars 2
-Typical  2.14 Beach party     tips $ 67  line [60, 48, 41]  stars 3
-Typical  2.15 Sunset          tips $ 64  line [68, 55, 49]  stars 2
-Typical  3.01                 tips $ 92  line [66, 48, 30]  stars 3
-Typical  3.02                 tips $107  line [78, 57, 35]  stars 3
-Typical  3.03                 tips $101  line [86, 63, 39]  stars 3
-Typical  3.04                 tips $113  line [94, 68, 42]  stars 3
-Typical  3.05                 tips $120  line [100, 73, 46]  stars 3
-Typical  3.06 Quick bites     tips $128  line [116, 85, 53]  stars 3
-Typical  3.07                 tips $107  line [101, 74, 47]  stars 3
-Typical  3.08                 tips $108  line [108, 80, 51]  stars 3
-Typical  3.09 Cocoa night     tips $126  line [112, 83, 54]  stars 3
-Typical  3.10                 tips $108  line [109, 81, 53]  stars 2
-Typical  3.11                 tips $ 93  line [105, 79, 52]  stars 2
-Typical  3.12                 tips $103  line [103, 78, 52]  stars 3
-Typical  3.13 Full house      tips $130  line [123, 94, 64]  stars 3
-Typical  3.14 Gift boxes      tips $ 86  line [95, 73, 50]  stars 2
-Typical  3.15 Christmas Eve   tips $ 94  line [102, 79, 55]  stars 2
-Steady   1.01                 tips $ 43  line [39, 30, 20]  stars 3
-Steady   1.02                 tips $ 35  line [33, 25, 16]  stars 3
-Steady   1.03                 tips $ 51  line [41, 31, 20]  stars 3
-Steady   1.04                 tips $ 37  line [44, 34, 23]  stars 2
-Steady   1.05 Breakfast rush  tips $ 60  line [57, 44, 34]  stars 3
-Steady   1.06                 tips $ 44  line [44, 34, 26]  stars 3
-Steady   1.07 Coffee morning  tips $ 42  line [47, 36, 28]  stars 2
-Steady   1.08                 tips $ 41  line [47, 37, 28]  stars 2
-Steady   1.09 Big orders      tips $ 46  line [45, 36, 30]  stars 3
-Steady   1.10                 tips $ 41  line [57, 46, 38]  stars 1
-Steady   1.11                 tips $ 49  line [52, 42, 35]  stars 2
-Steady   1.12 Star day        tips $ 51  line [54, 44, 36]  stars 2
-Steady   1.13 Rush hour       tips $ 70  line [79, 66, 58]  stars 2
-Steady   1.14 Family day      tips $ 56  line [59, 48, 43]  stars 2
-Steady   1.15 The big day     tips $ 60  line [66, 55, 48]  stars 2
-Steady   2.01                 tips $ 40  line [34, 25, 15]  stars 3
-Steady   2.02                 tips $ 45  line [31, 23, 14]  stars 3
-Steady   2.03                 tips $ 49  line [41, 31, 20]  stars 3
-Steady   2.04 Beach rush      tips $ 56  line [51, 39, 26]  stars 3
-Steady   2.05 Ice cream day   tips $ 46  line [35, 27, 20]  stars 3
-Steady   2.06                 tips $ 47  line [46, 35, 27]  stars 3
-Steady   2.07                 tips $ 49  line [48, 37, 28]  stars 3
-Steady   2.08                 tips $ 59  line [55, 43, 33]  stars 3
-Steady   2.09 Star day        tips $ 56  line [52, 41, 35]  stars 3
-Steady   2.10 Picnic day      tips $ 51  line [47, 37, 31]  stars 3
-Steady   2.11                 tips $ 43  line [52, 42, 31]  stars 2
-Steady   2.12                 tips $ 53  line [54, 44, 36]  stars 2
-Steady   2.13 Heat wave       tips $ 66  line [72, 60, 53]  stars 2
-Steady   2.14 Beach party     tips $ 47  line [60, 48, 41]  stars 1
-Steady   2.15 Sunset          tips $ 65  line [68, 55, 49]  stars 2
-Steady   3.01                 tips $ 82  line [66, 48, 30]  stars 3
-Steady   3.02                 tips $ 88  line [78, 57, 35]  stars 3
-Steady   3.03                 tips $ 77  line [86, 63, 39]  stars 2
-Steady   3.04                 tips $ 81  line [94, 68, 42]  stars 2
-Steady   3.05                 tips $110  line [100, 73, 46]  stars 3
-Steady   3.06 Quick bites     tips $107  line [116, 85, 53]  stars 2
-Steady   3.07                 tips $ 91  line [101, 74, 47]  stars 2
-Steady   3.08                 tips $ 86  line [108, 80, 51]  stars 2
-Steady   3.09 Cocoa night     tips $ 78  line [112, 83, 54]  stars 1
-Steady   3.10                 tips $ 82  line [109, 81, 53]  stars 2
-Steady   3.11                 tips $ 77  line [105, 79, 52]  stars 1
-Steady   3.12                 tips $ 64  line [103, 78, 52]  stars 1
-Steady   3.13 Full house      tips $111  line [123, 94, 64]  stars 2
-Steady   3.14 Gift boxes      tips $ 53  line [95, 73, 50]  stars 1
-Steady   3.15 Christmas Eve   tips $ 79  line [102, 79, 55]  stars 2
+Typical  1.01                tips $ 30  line [39, 30, 20]  stars 2
+Typical  1.02                tips $ 39  line [33, 25, 16]  stars 3
+Typical  1.03                tips $ 47  line [41, 31, 20]  stars 3
+Typical  1.04                tips $ 44  line [44, 34, 23]  stars 3
+Typical  1.05 Breakfast rush tips $ 53  line [57, 44, 34]  stars 2
+Typical  1.06                tips $ 49  line [44, 34, 26]  stars 3
+Typical  1.07 Coffee morning tips $ 51  line [47, 36, 28]  stars 3
+Typical  1.08                tips $ 46  line [47, 37, 28]  stars 2
+Typical  1.09 Big orders     tips $ 49  line [45, 36, 30]  stars 3
+Typical  1.10                tips $ 54  line [57, 46, 38]  stars 2
+Typical  1.11                tips $ 43  line [52, 42, 35]  stars 2
+Typical  1.12 Star day       tips $ 47  line [54, 44, 36]  stars 2
+Typical  1.13 Rush hour      tips $ 75  line [79, 66, 58]  stars 2
+Typical  1.14 Family day     tips $ 54  line [59, 48, 43]  stars 2
+Typical  1.15 The big day    tips $ 63  line [66, 55, 48]  stars 2
+Typical  2.01                tips $ 46  line [34, 25, 15]  stars 3
+Typical  2.02                tips $ 50  line [31, 23, 14]  stars 3
+Typical  2.03                tips $ 42  line [41, 31, 20]  stars 3
+Typical  2.04 Beach rush     tips $ 61  line [51, 39, 26]  stars 3
+Typical  2.05 Ice cream day  tips $ 48  line [35, 27, 20]  stars 3
+Typical  2.06                tips $ 52  line [46, 35, 27]  stars 3
+Typical  2.07                tips $ 50  line [48, 37, 28]  stars 3
+Typical  2.08                tips $ 58  line [55, 43, 33]  stars 3
+Typical  2.09 Star day       tips $ 63  line [52, 41, 35]  stars 3
+Typical  2.10 Picnic day     tips $ 52  line [47, 37, 31]  stars 3
+Typical  2.11                tips $ 57  line [52, 42, 31]  stars 3
+Typical  2.12                tips $ 50  line [54, 44, 36]  stars 2
+Typical  2.13 Heat wave      tips $ 70  line [72, 60, 53]  stars 2
+Typical  2.14 Beach party    tips $ 55  line [60, 48, 41]  stars 2
+Typical  2.15 Sunset         tips $ 71  line [68, 55, 49]  stars 3
+Typical  3.01                tips $ 95  line [66, 48, 30]  stars 3
+Typical  3.02                tips $108  line [78, 57, 35]  stars 3
+Typical  3.03                tips $109  line [86, 63, 39]  stars 3
+Typical  3.04                tips $102  line [94, 68, 42]  stars 3
+Typical  3.05                tips $121  line [100, 73, 46]  stars 3
+Typical  3.06 Quick bites    tips $131  line [116, 85, 53]  stars 3
+Typical  3.07                tips $113  line [101, 74, 47]  stars 3
+Typical  3.08                tips $ 99  line [108, 80, 51]  stars 2
+Typical  3.09 Cocoa night    tips $ 84  line [112, 83, 54]  stars 2
+Typical  3.10                tips $ 92  line [109, 81, 53]  stars 2
+Typical  3.11                tips $106  line [105, 79, 52]  stars 3
+Typical  3.12                tips $104  line [103, 78, 52]  stars 3
+Typical  3.13 Full house     tips $137  line [123, 94, 64]  stars 3
+Typical  3.14 Gift boxes     tips $ 77  line [95, 73, 50]  stars 2
+Typical  3.15 Christmas Eve  tips $ 90  line [102, 79, 55]  stars 2
+Slow     1.01                tips $ 25  line [39, 30, 20]  stars 1
+Slow     1.02                tips $ 15  line [33, 25, 16]  stars 0
+Slow     1.02                tips $ 23  line [33, 25, 16]  stars 1
+Slow     1.03                tips $ 16  line [41, 31, 20]  stars 0
+Slow     1.03                tips $ 22  line [41, 31, 20]  stars 1
+Slow     1.04                tips $ 20  line [44, 34, 23]  stars 0
+Slow     1.04                tips $ 22  line [44, 34, 23]  stars 1
+Slow     1.05 Breakfast rush tips $ 41  line [57, 44, 34]  stars 1
+Slow     1.06                tips $ 25  line [44, 34, 26]  stars 0
+Slow     1.06                tips $ 28  line [44, 34, 26]  stars 1
+Slow     1.07 Coffee morning tips $ 28  line [47, 36, 28]  stars 1
+Slow     1.08                tips $ 26  line [47, 37, 28]  stars 0
+Slow     1.08                tips $ 30  line [47, 37, 28]  stars 1
+Slow     1.09 Big orders     tips $ 22  line [45, 36, 30]  stars 0
+Slow     1.09 Big orders     tips $ 25  line [45, 36, 30]  stars 1
+Slow     1.10                tips $ 28  line [57, 46, 38]  stars 0
+Slow     1.10                tips $ 35  line [57, 46, 38]  stars 1
+Slow     1.11                tips $ 30  line [52, 42, 35]  stars 0
+Slow     1.11                tips $ 15  line [52, 42, 35]  stars 0
+Slow     1.11                tips $ 21  line [52, 42, 35]  stars 1
+Slow     1.12 Star day       tips $ 30  line [54, 44, 36]  stars 0
+Slow     1.12 Star day       tips $ 40  line [54, 44, 36]  stars 1
+Slow     1.13 Rush hour      tips $ 60  line [79, 66, 58]  stars 1
+Slow     1.14 Family day     tips $ 25  line [59, 48, 43]  stars 0
+Slow     1.14 Family day     tips $ 17  line [59, 48, 43]  stars 0
+Slow     1.14 Family day     tips $ 22  line [59, 48, 43]  stars 0
+Slow     1.14 Family day     tips $ 28  line [59, 48, 43]  stars 1
+Slow     1.15 The big day    tips $ 44  line [66, 55, 48]  stars 0
+Slow     1.15 The big day    tips $ 55  line [66, 55, 48]  stars 2
+Slow     2.01                tips $ 41  line [34, 25, 15]  stars 3
+Slow     2.02                tips $ 39  line [31, 23, 14]  stars 3
+Slow     2.03                tips $ 40  line [41, 31, 20]  stars 2
+Slow     2.04 Beach rush     tips $ 53  line [51, 39, 26]  stars 3
+Slow     2.05 Ice cream day  tips $ 30  line [35, 27, 20]  stars 2
+Slow     2.06                tips $ 44  line [46, 35, 27]  stars 2
+Slow     2.07                tips $ 46  line [48, 37, 28]  stars 2
+Slow     2.08                tips $ 56  line [55, 43, 33]  stars 3
+Slow     2.09 Star day       tips $ 35  line [52, 41, 35]  stars 1
+Slow     2.10 Picnic day     tips $ 44  line [47, 37, 31]  stars 2
+Slow     2.11                tips $ 40  line [52, 42, 31]  stars 1
+Slow     2.12                tips $ 46  line [54, 44, 36]  stars 2
+Slow     2.13 Heat wave      tips $ 43  line [72, 60, 53]  stars 0
+Slow     2.13 Heat wave      tips $ 49  line [72, 60, 53]  stars 1
+Slow     2.14 Beach party    tips $ 46  line [60, 48, 41]  stars 1
+Slow     2.15 Sunset         tips $ 42  line [68, 55, 49]  stars 0
+Slow     2.15 Sunset         tips $ 44  line [68, 55, 49]  stars 1
+Slow     3.01                tips $ 43  line [66, 48, 30]  stars 1
+Slow     3.02                tips $ 47  line [78, 57, 35]  stars 1
+Slow     3.03                tips $ 36  line [86, 63, 39]  stars 0
+Slow     3.03                tips $ 45  line [86, 63, 39]  stars 1
+Slow     3.04                tips $ 65  line [94, 68, 42]  stars 1
+Slow     3.05                tips $ 55  line [100, 73, 46]  stars 1
+Slow     3.06 Quick bites    tips $ 47  line [116, 85, 53]  stars 0
+Slow     3.06 Quick bites    tips $ 60  line [116, 85, 53]  stars 1
+Slow     3.07                tips $ 61  line [101, 74, 47]  stars 1
+Slow     3.08                tips $ 47  line [108, 80, 51]  stars 0
+Slow     3.08                tips $ 47  line [108, 80, 51]  stars 1
+Slow     3.09 Cocoa night    tips $ 44  line [112, 83, 54]  stars 0
+Slow     3.09 Cocoa night    tips $ 59  line [112, 83, 54]  stars 1
+Slow     3.10                tips $ 50  line [109, 81, 53]  stars 0
+Slow     3.10                tips $ 40  line [109, 81, 53]  stars 0
+Slow     3.10                tips $ 45  line [109, 81, 53]  stars 1
+Slow     3.11                tips $ 48  line [105, 79, 52]  stars 0
+Slow     3.11                tips $ 35  line [105, 79, 52]  stars 0
+Slow     3.11                tips $ 48  line [105, 79, 52]  stars 1
+Slow     3.12                tips $ 47  line [103, 78, 52]  stars 0
+Slow     3.12                tips $ 37  line [103, 78, 52]  stars 0
+Slow     3.12                tips $ 40  line [103, 78, 52]  stars 1
+Slow     3.13 Full house     tips $ 48  line [123, 94, 64]  stars 0
+Slow     3.13 Full house     tips $ 42  line [123, 94, 64]  stars 0
+Slow     3.13 Full house     tips $ 60  line [123, 94, 64]  stars 1
+Slow     3.14 Gift boxes     tips $ 39  line [95, 73, 50]  stars 0
+Slow     3.14 Gift boxes     tips $ 36  line [95, 73, 50]  stars 0
+Slow     3.14 Gift boxes     tips $ 42  line [95, 73, 50]  stars 1
+Slow     3.15 Christmas Eve  tips $ 39  line [102, 79, 55]  stars 0
+Slow     3.15 Christmas Eve  tips $ 28  line [102, 79, 55]  stars 0
+Slow     3.15 Christmas Eve  tips $ 32  line [102, 79, 55]  stars 0
+Slow     3.15 Christmas Eve  tips $ 47  line [102, 79, 55]  stars 1
 ```
 
 ## 8. Tools
 
 `Docs/tools/chapters15/`: `plan15.py` (plan, shop, solver, whole game), `tablesim.py`, `c3x.py`, `cards.py` (what an upgrade is worth), `today_shop.py`,
-`collect.py` (final.json), `correct15.py`, `solve3.py`, `final_lines.py`, `one15.py` (the corrections after the robots, in that order), `paid15.py`, `robot15.py` (the robots' table), `page15.py` (the page's section), `paper15.py` (this file), `patch15.py` + `mkdrivers.py` + `chain15.sh` (a throwaway copy
+`collect.py` (final.json), `correct15.py`, `solve3.py`, `final_lines.py`, `one15.py` (the corrections after the robots, in that order), `paid15.py`, `robot15.py` / `robot15b.py` + `robot_notes2.py` (the robots' table, first and second run), `page15.py` (the page's section), `paper15.py` (this file), `patch15.py` + `mkdrivers.py` + `chain15.sh` (a throwaway copy
 of the game with the plan, and its robots), `cmp15.py`, `cmp15c3.py` (robot against model). Change a day in `plan15.py`, run `plan15.py`, `collect.py`,
 `page15.py`, `paper15.py`.

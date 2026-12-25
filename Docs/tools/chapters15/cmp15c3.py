@@ -2,7 +2,7 @@
 import sys, re, json, random, os, statistics as st
 from collections import Counter
 from plan15 import *
-X, TAG, P = sys.argv[1:4]; L = json.load(open('lines15.json'))['3']; f = f'ftc15{X}/Captures/r15/pt_{TAG}_c3days.tsv'
+X, TAG, P = sys.argv[1:4]; L = json.load(open('lines15_final.json'))['3']; f = f'ftc15{X}/Captures/r15/pt_{TAG}_c3days.tsv'
 C = Counter(); D = []; TI = []
 if os.path.exists(f):
     for r in (l.split('\t') for l in open(f)):

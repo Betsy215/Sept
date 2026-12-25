@@ -104,13 +104,13 @@ Played time of the days alone: chapter 1 {sum(d[0] for d in D1) / 60:.0f} minute
    the analysis must count days by chapter and day, since the running day number moves for chapters 2 and 3.
 ''')
 if RB:
-    o.append('## 7. The robots in the real game\n\n| Robot | Days | Tips a day | Model | 3 stars | 2 | 1 | None | Coins at the end |\n|---|---|---|---|---|---|---|---|---|')
+    o.append('## 7. The robots in the real game\n\n| Robot | Days played | Tips a day | Model | 3 stars | 2 | 1 | Tries without a star | Coins at the end |\n|---|---|---|---|---|---|---|---|---|')
     o += ['| ' + ' | '.join(str(x) for x in r) + ' |' for r in RB['rows']]; o += [''] + ['- ' + plain(x) for x in RB['notes']] + ['']
     if RB.get('days'): o += ['Day by day:', '', '```'] + RB['days'] + ['```', '']
 o.append('''## 8. Tools
 
 `Docs/tools/chapters15/`: `plan15.py` (plan, shop, solver, whole game), `tablesim.py`, `c3x.py`, `cards.py` (what an upgrade is worth), `today_shop.py`,
-`collect.py` (final.json), `correct15.py`, `solve3.py`, `final_lines.py`, `one15.py` (the corrections after the robots, in that order), `paid15.py`, `robot15.py` (the robots' table), `page15.py` (the page's section), `paper15.py` (this file), `patch15.py` + `mkdrivers.py` + `chain15.sh` (a throwaway copy
+`collect.py` (final.json), `correct15.py`, `solve3.py`, `final_lines.py`, `one15.py` (the corrections after the robots, in that order), `paid15.py`, `robot15.py` / `robot15b.py` + `robot_notes2.py` (the robots' table, first and second run), `page15.py` (the page's section), `paper15.py` (this file), `patch15.py` + `mkdrivers.py` + `chain15.sh` (a throwaway copy
 of the game with the plan, and its robots), `cmp15.py`, `cmp15c3.py` (robot against model). Change a day in `plan15.py`, run `plan15.py`, `collect.py`,
 `page15.py`, `paper15.py`.
 ''')

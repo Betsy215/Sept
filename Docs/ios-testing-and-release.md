@@ -214,7 +214,14 @@ What the API taught (none of it is in Apple's help):
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.24 (build 2): the owner's play feedback of 24 December. SUBMITTED 24 December 2026, 14:48 PST; WAITING_FOR_REVIEW.**
+**2026.12.24 (build 2): the owner's play feedback of 24 December. LIVE since 25 December 2026, 12:16 pm PST (20:16 UTC). Submitted
+24 December 2026, 14:48 PST; review and release took 21.5 hours.**
+
+- Live: Apple's lookup shows 2026.12.24, `currentVersionReleaseDate` 2026-12-25T20:16:20Z; `asc_release.py 2026.12.24 status` reads
+  READY_FOR_DISTRIBUTION. Header E3 read on the live version's page ("1 of 1 Header Asset").
+- **App Store event "Winter Cabin Cafe Opens"** sent to review 25 December, about 12:50 pm PST, in a submission of its own
+  (`77f2ea6d-6ee0-41af-bdcc-141a5e12561a`): 27 December 2026 14:00 UTC to 27 January 2027 14:00 UTC, 174 countries (not China
+  mainland). The owner's yes: chat, 24 December. State: `python3 -I Docs/tools/asc_event.py status`.
 
 - Owner's yes, in chat, 24 December 2026: "i think everything looks good, we can draft the release once everything is
   ready", "after all your above tasks", "submit it automatically after you are done with everything".
@@ -234,7 +241,7 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
   page; keywords, promotional text, subtitle, pictures and video as live. Notes for the reviewer name each new feature
   (`Docs/tools/store_texts/review_notes_next.txt`, new command `reviewnotes`).
 
-**2026.12.23 (build 11): the chapter 3 release. LIVE since 24 December 2026, 06:45 PST (14:45 UTC). Submitted
+**2026.12.23 (build 11): the chapter 3 release. Live 24 December 2026, 06:45 PST (14:45 UTC) to 25 December. Submitted
 23 December 2026, 23:48 PST; review and release took about seven hours.**
 
 - Live: Apple's public lookup (`itunes.apple.com/lookup?id=6755611355`) shows version 2026.12.23 with

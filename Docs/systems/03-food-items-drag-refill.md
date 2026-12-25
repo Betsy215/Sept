@@ -38,7 +38,9 @@ A chapter 3 day has no truck table: its trays, board, milk and cocoa station are
 - Items wiggle while arranging; an item overlapping another turns red and keeps Ready off
   (`GamePhaseManager.AnyItemsOverlapping`, `UpdateDoneButtonState`).
 - Positions are saved per food type in `SessionData.savedFoodPositions` when the day starts
-  (`SessionManager.UpdateFoodPositions`) and applied at the next arrangement (`LoadSavedFoodPositions`);
+  (`SessionManager.UpdateFoodPositions`) and applied at the next arrangement (`LoadSavedFoodPositions`). **Each chapter keeps its
+  own table** since 25 December 2026: `SessionManager.TakeTableOf(chapter)` swaps `savedFoodPositions` with `otherTables`
+  (`foodPlacesChapter`, 0 in older saves);
   `KeepRectOnTable` then pulls each item's whole box inside the drag area.
 
 ## The table: `Utils/TableLayer.cs`
@@ -49,8 +51,9 @@ Sizes the cloth to the camera and safe area once at start, defines the drag boun
 ## The fixed station: `Utils/FixedStation.cs`, `Utils/StationGroup.cs`
 
 `SessionManager.FixedFood` names each chapter's fixed food: Coffee (chapter 1), IceCream (chapter 2).
-`GamePhaseManager.StartArrangementPhase` calls `FixedStation.Place` (machine and cups in a row on a tray, bottom
-left) and `PushOthersOff`. The station moves as one piece: the handle (`FixedStation.IsHandle`: the coffee machine,
+`GamePhaseManager.StartArrangementPhase` calls `FixedStation.Place` (machine and cups in a row on a tray) and `PushOthersOff`.
+The ice cream station starts at the TOP CENTRE of chapter 2's table since 25 December 2026 (owner), the other foods below it
+(`GamePhaseManager.DefaultPlaces2`); a player who has placed things there keeps their places. The station moves as one piece: the handle (`FixedStation.IsHandle`: the coffee machine,
 or the ice cream station) is dragged and `StationGroup` moves the others with it.
 `PushOthersOff` moves any food that touches the station to the nearest free place (fresh boxes first, the same
 rectangle test as a drag). When a food has no free place (a full table after "Two more flavours" makes the ice cream

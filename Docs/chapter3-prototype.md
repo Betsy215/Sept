@@ -142,7 +142,9 @@ decorating jar, milk bottle and paper carton at the left, cocoa jar and mug(s) a
   (`Store/characters/seated_2026-12-21`; `SitRow` = the row where the thighs meet the seat).
 - `Chapter3/kitchen_snow_day`, `kitchen_snow_night` (`window_view` is the fallback), `Chapter3/shop_bg`, `Map/bg_ch3`,
   `Map/title_ch3`.
-- Sounds `Chapter3/sfx`: squeeze, sprinkle, cookie_down, oven_done, pour, drink (`Docs/tools/c3_sounds.sh`). `trash` and
+- The two decorating boards (`board`, `board_big`, shop cookie `Resources/Cookies/C3ShopBoard`) were redrawn on 25 December 2026 with a
+  thick hand-drawn line and no white edge (`Store/kitchen_redraw_2026-12-25/boards.py`, `shopcard.py`; old ones in its `old/`).
+- Sounds `Chapter3/sfx`: squeeze, sprinkle, cookie_down, oven_done, pour, drink (`Docs/tools/c3_sounds.sh`), clean (25 December 2026). `trash` and
   `stir` have no file (stand-ins `Audio/paper_flip`, `Chapter3/sfx/sprinkle`).
 - Not drawn yet (TODO): `proto/trashbin` (falls back to `IceCream/trash`), `Map/place_ch1..3`.
 

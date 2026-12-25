@@ -2,7 +2,7 @@
 import sys, re, json, os, shutil
 R, NAME = sys.argv[1], sys.argv[2]; assert '/scratchpad/r15/ftc15' in R
 from plan15 import D1, D2, D3
-L = {int(k): v for k, v in json.load(open('lines15.json')).items()}; S = R + '/Assets/Scripts/'
+L = {int(k): v for k, v in json.load(open('lines15_final.json')).items()}; S = R + '/Assets/Scripts/'
 def sub(path, pairs):
     t = open(S + path).read()
     for a, b in pairs:
@@ -33,7 +33,7 @@ public static class DayPlan15
         foreach (var c in Days) foreach (var d in c) if (d.three == target && two == 0) { two = d.two; one = d.one; }
         var n = Of(Index); if (n != null && n.three == target) { two = n.two; one = n.one; }
         if (Chapter.Of(Index) == 3) { two = Now3.s2; one = Now3.s1; }
-        return stars >= 3 ? target : stars == 2 ? two : Mathf.RoundToInt(one * Mathf.Max(0.4f, 1f - 0.15f * Fails));
+        return stars >= 3 ? target : stars == 2 ? two : Mathf.RoundToInt(one * Mathf.Max(0.4f, 1f - 0.20f * Fails));
     }
     public static string Pick(List<string> foods, int day)
     {

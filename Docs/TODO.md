@@ -1,19 +1,20 @@
 # TODO
 
-Open items as of 24 December 2026, evening. Branch `worktree-recipe-flow` is the live game (2026.12.23 (11)) plus the next
-version, 2026.12.24 (2), which is with Apple. The report's Next and Current hold the owner's asks; this file holds what is
+Open items as of 25 December 2026, afternoon. Branch `worktree-recipe-flow` is the live game (2026.12.24 (2)) plus the next
+version, in no build yet. The report's Next and Current hold the owner's asks; this file holds what is
 left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
-- [ ] **2026.12.24 (build 2) is with Apple**, sent 24 December 2026 14:48 PST, goes live by itself. On the day it is live:
-  check "1 of 1 Header Asset" (E3) on its page, send the event, write the record (`Docs/ios-testing-and-release.md` section 6,
-  `MANUAL.md` section 1, `Docs/analysis-log.md` section 2).
-- [ ] **App Store event "Winter Cabin Cafe Opens"**: built as a draft (id 6851866704, picture: the day version, no dates yet).
-  **The owner's yes is given** (chat, 24 December 2026) for 31 days. Send it only once 2026.12.24 is LIVE:
-  `Docs/tools/asc_event.py dates <start> 31 --go`, `submit --go`; start at least a day ahead. Pictures and the nomination
-  draft: `Store/event_2026-12-24`. The nomination's text is approved (24 December 2026) and waits for the theme and month of
-  the next chapter.
+- [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): sent to Apple 25 December 2026, WAITING_FOR_REVIEW then; shows 27
+  December 14:00 UTC to 27 January 2027. Look with `asc_event.py status`; if Apple refuses it, tell the owner on the report with a proposal and
+  send nothing again without their word. The nomination's text is approved (24 December 2026) and waits for the theme and month of the next
+  chapter (`Store/event_2026-12-24`).
+- [ ] **The owner's twelve play-test notes of 25 December 2026: all built and tested on the branch** (`005b37f3`, `e425e0ad`), shown on the
+  report's Current (`cur.pt25*`). Open: their pick of the cleaning sound (a to f; A is in the game) and the motor (1 to 6; 1 is in), "fresh
+  pastries" or "fresh bakeries". A pick replaces `Resources/Chapter3/sfx/clean.wav` or `Resources/Map/truck_drive.wav` by the wav in
+  `Store/audio/clean_drive_2026-12-25/cut`. The samples (mp3) stay out of git: Mixkit's licence forbids passing the raw file on.
+- [ ] **TestFlight build of all this**: when the owner types "test build" in chat.
 - [ ] **Store description of the version after 2026.12.24:** the owner ticked the two lines (recipes and customers come with the
   days), they are in `Docs/tools/store_texts/description_next.txt` (`asc_release.py` reads it); the text of 2026.12.24 is
   `description_2026-12-24.txt`.
@@ -25,13 +26,14 @@ left over in the code and the store. Done items are removed (git history and `Do
 - [ ] **Chapters of 15 days (12 main, 3 bonus): a plan, NOT in the game** (the owner, 24 December 2026: "i am not going to change yet,
   but i might in future"). Days, star lines, prices, seven new upgrades, what building it takes: `Docs/chapters-15-days-2026-12-24.md`;
   tools in `Docs/tools/chapters15/`; report: Mechanisms section 8 and a card in Current (`cur.ch15.*`). Build only on the owner's word.
-  Before building: play the final star lines once more (they were moved after the robots' runs).
+  Played on the final star lines by two robots, 25 December: they hold (typical 118 of 135 stars, slow 60, at most 4 tries a day). My
+  suggestion: chapter 3's one-star line $ 6 lower from day 8 on.
 - [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): Extra mug
   with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11; the owner: Good); the settings buttons
   open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare back; the
   choux tray and the mixer never red together on a full counter; the taped notes lie in the middle of the screen (`TapedNote.Moved`:
   Unity's rounding pushed them 2 to 6 % left, in the live game and in 2026.12.24 too); an ad at every switch to another
-  chapter (25 December, `systems/09`).
+  chapter (25 December, `systems/09`); every chapter keeps its own table and kitchen; sound on the game map.
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.

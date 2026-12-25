@@ -115,6 +115,12 @@ no tutorial). A place is the piece's foot as a share of the kitchen picture. The
 static `working` and written to the save at Ready (`Commit` → `SessionData.kitchenPlaces`, `kitchenLayout` =
 `LayoutVersion`). A piece that overlaps or does not fit turns red; `AnyRed` keeps the day from starting.
 
+**Every chapter keeps its own kitchen** (25 December 2026; the owner asked whether places are saved: they are):
+`SessionManager.TakeKitchenOf(chapter)` swaps `kitchenPlaces` with `otherKitchens` (`kitchenChapter`). A save from before that: its
+one kitchen counts for every chapter, except chapter 2's if the player has not been there. Chapter 2 starts from places of its own
+(`KitchenArrange.Beach`: the blender alone in its corner, the baskets on the shelf where chapter 1 has the coffee bags;
+`BeachMixer` is tried first for the mixer), so nothing overlaps, on iPad too. The choux tray is seated before the mixer.
+
 ## Kitchen decorations (29 November 2026)
 
 `Kitchen/KitchenDecor.cs`. The owner sells the kitchen's decorations: "leave the egg basket in it, leave the awning in

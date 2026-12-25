@@ -21,7 +21,10 @@ and version sections are out of date.)
   return;`, owner 9 December 2026).
 - The whole game's loudness: `AudioManager.MasterVolume` = 0.6, set on `AudioListener.volume` at start (owner 9 December
   2026, "slightly lower"; 1 = as before). Ads play outside it.
-- One-shot sounds go through `PlaySFX(clip)`; newer features load their clips by name from `Resources/Audio`,
+- **A scene without an AudioListener is silent.** MapScene had none, so no chapter-unlock sound was ever heard there (found
+  25 December 2026; in every version up to 2026.12.24). `AudioManager` now puts a listener on the camera of any scene that has none.
+  Test sounds with `Docs/tools/recipes/r38/rec7.cs`, which records what the listener hears, not with the log.
+- One-shot sounds go through `PlaySFX(clip)`, or `PlaySFX(clip, volume)`; newer features load their clips by name from `Resources/Audio`,
   `Resources/Kitchen` and `Resources/UI`.
 - The sound and music switches are saved by `Buttons/SettingsButtonsController.cs` in PlayerPrefs `GlobalAudioState`
   and `GlobalMusicState` (1 = on) and applied through `SetSFXEnabled` / `SetMusicEnabled`.

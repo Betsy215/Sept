@@ -106,6 +106,8 @@ also sets the time scale to 1.
   owner 29 November 2026; the glow is a sibling picture `NoteGlow`, `Resources/Tutorial/note_glow`). A new game's
   coffee station and baskets start around the middle of the table (`FixedStation.DefaultLift`,
   `GamePhaseManager.DefaultPlaces`).
+- **Welcome lines** (owner, 25 December 2026, "these lines should show up one by one same as chapter 3"): the first day of chapters 1
+  and 2 opens its tutorial with `TutorialDirector.Welcome1` (four notes) and `Welcome2` (three), a tap for the next, first visit only.
 - (Off since 18 December 2026: `SessionManager.MenuTutorialDue` is false, there is no menu to change.) The first menu (day 2, when the menu book first opens): the banner "You can remove or add items to today's menu" under
   the paper and a hand that peels one sticker off to the strip and puts it back (pictures only, the save is untouched;
   `MenuBook.Lesson`). Due by `SessionManager.MenuTutorialDue`: `menuTutorialSeen` false, at most day 1 finished and the
