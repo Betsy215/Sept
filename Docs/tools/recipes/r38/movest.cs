@@ -1,0 +1,1 @@
+foreach (var it in UnityEngine.Object.FindObjectsOfType<ServeableItem>()) if (it.GetFoodType() == "FOOD") { var d = it.GetComponent<DraggableFood>(); d.SetRestPosition(new UnityEngine.Vector3(PX, PY, it.transform.position.z)); d.KeepRectOnTable(); return "moved " + it.GetFoodType() + " to " + ((UnityEngine.Vector2)d.RestPosition).ToString("F2"); } return "none";

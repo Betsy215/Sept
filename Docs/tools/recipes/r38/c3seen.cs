@@ -1,0 +1,1 @@
+var s = SessionManager.Instance.GetCurrentSession(); foreach (var f in s.GetType().GetFields()) if (f.FieldType == typeof(bool) && (f.Name.Contains("3") || f.Name.ToLower().Contains("tutorial")) ) f.SetValue(s, true); var o = ""; foreach (var f in s.GetType().GetFields()) if (f.FieldType == typeof(bool)) o += f.Name + "=" + f.GetValue(s) + " "; return o;

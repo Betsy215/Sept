@@ -1,0 +1,1 @@
+var g = UnityEngine.Object.FindObjectOfType<GamePhaseManager>(); g.OnDoneButtonClicked(); return "phase " + g.GetCurrentPhase() + " kitchen open " + KitchenSceneManager.Instance.IsKitchenOpen + " red " + KitchenArrange.AnyRed;

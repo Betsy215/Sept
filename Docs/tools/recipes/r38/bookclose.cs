@@ -1,0 +1,1 @@
+var b = UnityEngine.Object.FindObjectOfType<MenuBook>(); if (b == null) return "no book"; var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public; var m = typeof(MenuBook).GetMethod("Close", F); m.Invoke(b, new object[m.GetParameters().Length]); return "book closed";

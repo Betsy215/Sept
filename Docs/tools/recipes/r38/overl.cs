@@ -1,0 +1,1 @@
+var g = UnityEngine.Object.FindObjectOfType<GamePhaseManager>(); var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; var m = typeof(GamePhaseManager).GetMethod("AnyItemsOverlapping", F); return "phase " + g.GetCurrentPhase() + " overlapping " + m.Invoke(g, null);

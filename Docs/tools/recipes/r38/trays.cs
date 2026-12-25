@@ -1,0 +1,1 @@
+var p = Chapter3Proto.Instance; var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance; var T = typeof(Chapter3Proto); var t = T.GetField("tray", F).GetValue(p) as int[]; for (int i = 0; i < 4; i++) { t[i] = 3; T.GetMethod("DrawTray", F).Invoke(p, new object[] { i }); } return "trays 3";
