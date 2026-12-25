@@ -89,12 +89,13 @@ img.zoomable{cursor:zoom-in}
 <p><b>Your play test today:</b> on TestFlight, <b>2026.12.24 (3)</b>. It is the game that is with Apple, with your extras. Worth a look: a new recipe&rsquo;s demo, the stars at the end of a day, chapter 3&rsquo;s tutorial and its fresh start, the ad when a new chapter opens.</p>
 <p><b>Something bad in it?</b> Tell me: I can pull the release back while Apple has not approved it.</p>
 <p><b>Rather test the next version&rsquo;s changes too</b> (the mug, the sheet, the pause fix, the notes)? They are not in (3). Type <b>test build</b> in chat.</p>
+<p><b>One choice in <a href="#an1225">Analysis</a>:</b> take the ad off Restart? 5 of 6 times the player left the app instead of watching (two players).</p>
 <p><b>The release is with Apple:</b> 2026.12.24 (2), sent 24 December, 2:48 pm. It goes live by itself once they approve it.</p>
 <p>In Current: <b>the plan for chapters of 15 days</b>, the tutorial notes and the new films. In Backlog: your nine decorations.</p>
 <p>A personal PDF of yours lies in the iCloud folder FoodTruckCafe art/bugs. I did not open it; you may want to move it.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
-<ol style="margin:4px 0 6px 20px;padding:0"><li><b>The release:</b> still waiting for Apple (25 December, 10 am). It goes live by itself. The event goes to Apple right after, for 31 days.</li><li><b>Chapters of 15 days:</b> two robots play the final star lines now, a typical and a slow player, and pay for every upgrade this time. Their numbers come to Current today.</li><li><b>Today&rsquo;s analysis:</b> after noon.</li></ol>
+<ol style="margin:4px 0 6px 20px;padding:0"><li><b>The release:</b> still waiting for Apple (25 December, 10 am). It goes live by itself. The event goes to Apple right after, for 31 days.</li><li><b>Chapters of 15 days:</b> two robots play the final star lines now, a typical and a slow player, and pay for every upgrade this time. Their numbers come to Current today.</li><li><b>Yesterday and today in numbers:</b> done, in <a href="#analysis">Analysis</a>.</li></ol>
 <p style="margin-bottom:0"><b>In this release, new since your last look:</b></p>
 <ul style="margin:4px 0 6px 20px;padding:0"><li><b>Ad when a new chapter is opened for the first time:</b> after the truck arrives, before the level map. Once for the beach, once for the cabin. None with Remove Ads.</li><li><b>Balance, all three chapters:</b> a robot played the whole game twice. An average player now gets mostly 2 stars and is stuck on a day now and then; a careful one gets 3 stars on most days. Chapter 3 was far too easy: it asks $50 to $80 a day for 3 stars, before $30 to $55. Upgrades help now. <a href="mechanisms.html#days">All numbers</a></li><li><b>Tested on the final game:</b> the three tutorials, every recipe demo, the fresh start after chapter 3&rsquo;s tutorial, the day-end cards. No errors. A second reader checked all the new code: nothing serious, three small things fixed.</li></ul>
 </div>
@@ -220,7 +221,67 @@ img.zoomable{cursor:zoom-in}
 </div>
 <h2 id="analysis"><span class="n">6</span>Analysis</h2>
 <p class="sub">The full record of every analysis (tables, findings, open questions) is kept in the project, in Docs/analysis-log.md. The newest analysis is shown here; a new one comes every day about noon while the store test runs.</p>
-<p>Nothing open. The next analysis comes on 25 December, about noon.</p>
+<div class="card" id="an1225">
+<p style="margin-top:0"><b>24 December, release day: 481 people saw the game, 3 downloaded it, 3 came back to it. All 5 new players finished day 1.</b><br><b>One problem: the ad on Restart. 5 of 6 times the player left the app instead of watching it (two players).</b> <small>25 December, 10:15 am. UTC days. In brackets: per 1,000 who saw the game. No crashes on the 24th.</small></p>
+<div class="tw"><table><tr><th></th><th>24 Dec, release day</th><th>21 Dec, the release day before</th><th>A usual day (18 to 24 Dec)</th></tr>
+<tr><td>Saw the game</td><td>481</td><td>568</td><td>250</td></tr>
+<tr><td>Opened the page</td><td>35 (73)</td><td>19 (33)</td><td>24 (94)</td></tr>
+<tr><td>Downloaded</td><td>3 (6.2)</td><td>2 (3.5)</td><td>2.3 (9.1)</td></tr>
+<tr><td>New players</td><td>5 (10)</td><td>4 (7.0)</td><td>2.3 (9.1)</td></tr>
+<tr><td>Finished day 1</td><td>5 (10)</td><td>1 (1.8)</td><td>1.3 (5.1)</td></tr>
+<tr><td>Ads shown (Unity)</td><td>8 (17)</td><td>2 (3.5)</td><td>3.9 (15)</td></tr>
+<tr><td>Income</td><td>$0.05 ($0.10)</td><td>$0.02 ($0.03)</td><td>$0.08 ($0.30)</td></tr></table></div>
+<p>The usual day holds both release days. On the five other days, 158 per 1,000 opened the page and 16 downloaded.</p>
+<p><b>Today, 25 December, to 10:15 am:</b> 3 players, 1 of them new; 4 ads, $0.06. Apple shows today&rsquo;s store numbers tomorrow.</p>
+<p><b>The new version, 2026.12.23, its first 27 hours:</b></p>
+<ul>
+<li><b>4 new players, all finished day 1.</b> Two, both in the US, went past day 3. The other two are in Vietnam and Saudi Arabia.</li>
+<li><b>Those two US players had the game before:</b> Apple counts 3 US redownloads that day and no first US download. One is yesterday&rsquo;s player of 37 days.</li>
+<li><b>The first old save moved over well:</b> a player in France went on at day 6, three stars, two things bought.</li>
+<li><b>All 43 days ended with three stars.</b> On the next release&rsquo;s star lines it would be 42 of 43. Good players stay at three stars there too; the new lines reach the average player.</li>
+</ul>
+<p><b>The Restart ad:</b></p>
+<div class="tw"><table><tr><th>Player</th><th>Restart ads</th><th>Watched</th><th>Closed the app</th></tr>
+<tr><td>US, the 37 days</td><td>4</td><td>0</td><td>4; not back since the last one, on day 38</td></tr>
+<tr><td>US, day 4</td><td>1</td><td>0</td><td>1; not back so far</td></tr>
+<tr><td>France, day 6</td><td>1</td><td>1</td><td>0, played on</td></tr></table></div>
+<p>An ad that is closed this way leaves no trace in the game; I matched the last thing each player did with Unity&rsquo;s count. The next release still has this ad.</p>
+<p><b>Last 7 days against the 7 before:</b></p>
+<div class="tw"><table><tr><th></th><th>18 to 24 Dec</th><th>11 to 17 Dec</th></tr>
+<tr><td>Saw the game</td><td>1,751</td><td>1,266</td></tr>
+<tr><td>Opened the page</td><td>165 (94)</td><td>248 (196)</td></tr>
+<tr><td>Downloaded</td><td>16 (9.1)</td><td>24 (19)</td></tr>
+<tr><td>New players</td><td>16 (9.1)</td><td>21 (17)</td></tr>
+<tr><td>Finished day 1</td><td>9, 56&nbsp;% (5.1)</td><td>13, 62&nbsp;% (10)</td></tr>
+<tr><td>Reached day 4</td><td>4 (2.3)</td><td>4 (3.2)</td></tr>
+<tr><td>Back the next day</td><td>3 (1.7)</td><td>3 (2.4)</td></tr>
+<tr><td>Ads shown (Unity)</td><td>27 (15)</td><td>44 (35)</td></tr>
+<tr><td>Income</td><td>$0.53 ($0.30)</td><td>$0.19 ($0.15)</td></tr></table></div>
+<p>$0.42 of the $0.53 is the one player in Indonesia on 23 December.</p>
+<p><b>Store test</b>, day 4. 82 people so far, still far too few to choose:</p>
+<div class="tw"><table><tr><th></th><th>People</th><th>Downloaded</th><th>Apple&rsquo;s confidence</th></tr>
+<tr><td>A, the page as now</td><td>35</td><td>4.0&nbsp;%</td><td>&ndash;</td></tr>
+<tr><td>B, sky icon</td><td>28</td><td>6.0&nbsp;%</td><td>0.3&nbsp;%</td></tr>
+<tr><td>C, red strip pictures</td><td>19</td><td>10.8&nbsp;%</td><td>0.5&nbsp;%</td></tr></table></div>
+<p>Since the release, A shows the new pictures and video, B still the old ones.</p>
+<p><b>Checks:</b> five of ten clear. The others:</p>
+<ul>
+<li><b>Restart ads closed with the app,</b> as above. They also explain most of the gap between Unity&rsquo;s 12 ads and the game&rsquo;s 4 over the two days. Two ads of the 24th stay unexplained.</li>
+<li><b>Ads that did not start</b> on the 37-day player&rsquo;s phone: over. They started again the same evening.</li>
+</ul>
+<p><b>Worth doing:</b></p>
+<ul>
+<li><b>Take the ad off Restart.</b> Days played again from the map keep theirs. It earns a few cents a day now, and both US players stopped at that ad. For the version after 2026.12.24.</li>
+<li>Judge the star lines on the next release&rsquo;s own players, not on these.</li>
+<li>Leave the store test running.</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="an.1225.restart"> <span><strong>Take the ad off Restart</strong></span></label></li>
+<li><label><input type="checkbox" data-id="an.1225.keep"> <span><strong>Keep it</strong></span></label></li>
+<li><label><input type="checkbox" data-id="an.1225.seen"> <span><strong>Seen</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="an.1225.words" rows="2" placeholder="Your words, questions"></textarea><button type="button" data-fbsend="an.1225.words">Submit</button></div><span class="fbsaved" data-fbsaved="an.1225.words"></span></li>
+</ul>
+</div>
 <h2 id="marketing"><span class="n">7</span>Marketing</h2>
 <div class="card" id="mkicon">
 <p style="margin-top:0"><b>Still open: keeping players after day 1.</b> The store test has been running since 22 December (it started when Apple approved it): the page as now, the sky icon, and the red strip screenshots and video, a third of visitors each. Results come with the daily analysis. Downloads per 1,000 who saw the game fell from 23 to 14 after the new icon (26 November-1 December against 2-7 December); likely real, not proven. Of 173 who downloaded in 30 days, 76 finished day 1 and 40 finished day 2.</p>

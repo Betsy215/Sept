@@ -3,7 +3,7 @@
 Usage: python3 build_checks.py 2026-12-01 [C1 C4 ...] > run.js ; paste run.js into the page, then read __f('C1') ...
 The period queries: python3 build_checks.py period.sql 2026-12-01 [P1 P3 ...] > run_period.js"""
 import json, re, sys
-EX = "('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8','22aefd','fe6f72')"
+EX = "('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8','22aefd','fe6f72','e8ab9e')"
 here = __file__.rsplit('/', 1)[0]
 args = sys.argv[1:]
 name = args.pop(0) if args[0].endswith('.sql') else 'checks.sql'
