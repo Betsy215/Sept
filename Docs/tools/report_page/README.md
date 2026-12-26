@@ -52,6 +52,10 @@ let's put updates on the report itself").
   the cloth from the screen middle, the drop at the cloth's edge row). One place per picture (table, kitchen, shop or UI;
   never a shop icon in a kitchen sheet); the caption names it.
 - **Comparisons side by side**: e.g. a new shop page next to chapter 1's and chapter 2's.
+- **Every card has a box that closes it** (owner, 26 December 2026: "each item card should have at least a checkbox for
+  either seen/good/no it's fine depends on the context, but basically for me say this is ok and remove this card off
+  report"): Seen, Good or No, it's fine, in the words that fit the card, in every section. Ticked = the card goes. Before
+  publishing, look that no card is without one (a note box alone is not enough).
 - **Every option gets its own tick**; add "More ideas" when brainstorming.
 - **Approved → MVP**: when the owner ticks a choice or says "good", drop the card from Current and add a line to MVP.
   Questions answered or "Seen" are removed.
