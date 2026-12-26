@@ -26,7 +26,7 @@ AND the rate per 1,000 impressions (owner, 10 December 2026).
 
 Devices left out of player numbers (first six characters of USER_ID): the owner `85d598` (since 3 December 2026; the same id
 on TestFlight and on the App Store copy) and `ec14c6` (before); the editor
-`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec), `22aefd` (2026.12.17, 21 Dec), `fe6f72` (2026.12.23, 24 Dec), `e8ab9e` (2026.12.24, 24 Dec). Unity Ads' report cannot
+`4cc8b6`; Apple's reviewers `a443a7`, `a481a5`, `780d66`, `9610b1`, `01811e`, `bd097a`, `aec58c` (2026.12.16, 17 Dec), `1ba4a8` (2026.12.17, 18 Dec), `22aefd` (2026.12.17, 21 Dec), `fe6f72` (2026.12.23, 24 Dec), `e8ab9e` (2026.12.24, 24 Dec), `2d36a3` (2026.12.25, 25 Dec; a launch within minutes of a submission, with no tutorial step, is Apple's check). Unity Ads' report cannot
 leave them out, so check C4 keeps them in.
 
 **The owner's own play** (owner, 25 December 2026: "save my device id so you know it's me"): every analysis says when and

@@ -1,6 +1,6 @@
 -- The analysis checks (Docs/analysis.md). Snowflake SQL for Unity's SQL Data Explorer, table EVENTS.
 -- Replace :FROM (first day, 'YYYY-MM-DD') in each query. EXCLUDED = the owner's, the editor's and Apple's devices.
--- EXCLUDED: ('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8','22aefd','fe6f72','e8ab9e')
+-- EXCLUDED: ('ec14c6','85d598','4cc8b6','a443a7','a481a5','780d66','9610b1','01811e','bd097a','aec58c','1ba4a8','22aefd','fe6f72','e8ab9e','2d36a3')
 
 -- [C1] Ad chances against ads shown, per player. A row here = a player who played ad-eligible days and saw
 --      fewer than half the ads. `why` gives the reason the data can prove.
