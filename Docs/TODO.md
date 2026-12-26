@@ -20,6 +20,11 @@ left over in the code and the store. Done items are removed (git history and `Do
   Capricorn (title, `StarsCh3`); the guest's plate shows the ordered cookies, is yellow and lies further back, a small candle (`table_candle`, from
   the drafts of 24 December) stands before it, the mug's handle is cut free (`Store/cchapter_2026-12-26_table`). In no test build yet. The store's preview video shows
   the old Big Dipper map for a moment.
+- [ ] **The owner's notes of 26 December 2026, later morning.** Built for the release after 2026.12.25: day 2's tutorial in one order (`85f8716d`), the choux platter with a side
+  (`Store/redesign/choux_long/platter_side.py`, `side_frames.py`; `Untitled_Artwork 5..9`), no "in tips for three stars" on the day-end card (it was in the store game since
+  2026.12.24; the no-star line stays), no text under the $ 700 star. **Waiting for a pick on the report:** the shop as a window with the journal above it, no arrows (`cur.shop26.*`; mock-ups A, B, C in
+  `Store/ui/shop_window_2026-12-26`; the shop's panel is scaled 1 x 0.8, so its cookies are drawn a fifth too flat today), and one style for wood, baskets and china
+  (`cur.style26.*`; painters and samples in `Store/style_unify_2026-12-26`: `wood.py`, `basket.py`, `china.py`, `lid.py`, `cocoa1.py`; the baskets have only their full frames).
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
   analysis-log section 2, the report's Next (its MVP already holds only what comes after it). Refused: plain words in the report's Next, nothing sent again without the owner.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
