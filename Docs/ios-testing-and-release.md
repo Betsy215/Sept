@@ -214,6 +214,23 @@ What the API taught (none of it is in Apple's help):
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
+**2026.12.25 (build 0): the owner's play-test notes of 25 December. SUBMITTED 25 December 2026, 5:57 pm PST (26 December 01:57 UTC),
+WAITING_FOR_REVIEW then; live by itself once approved.**
+
+- Owner's yes, in chat, 25 December 2026: "let's draft rlease and send it out, for what's new, keep the same as last time."
+- In it: the wooden day clock in all chapters, the redrawn decorating plates, chapter 3's sounds, sound and a quiet motor on the map, the
+  beach table and kitchen, every chapter its own table and kitchen, welcome lines in chapters 1 and 2, an ad at every switch to
+  another chapter, the small fixes of 24 December (the report's MVP is the full list).
+- Checks: every note was tested in the editor the same day; a second reader went through the whole diff (nothing that blocks; two small
+  things, `Docs/TODO.md`); a save in the live version's format (`session_pt_m24f`: chapter 2 day 4, $ 211, 41 stars) loaded into the
+  store build's code: money, stars, foods and chapter 2's table kept, chapter 1 opens on its default table once, both kept from then on, the kitchen
+  copied, no exception, testers' extras off. NOT done: a play on a phone; the owner has not played these changes on TestFlight.
+- Build: commit `08bdeef3` (`StoreBuild` true); `test_build_batch.sh 2026.12.25-0`, uploaded 17:53, VALID 17:55; `AppIconSky`, the link and the motor's sound are in it.
+- App Store Connect: version id `2b22ecd7-dd6d-42f4-bd07-5c8eeb24011c`, build id `26ab59ea-5e6e-4125-aeed-40c123622a82`, review submission
+  `8b123d6c-455b-418e-a19a-940fb40164b7`. Header E3 carried over ("1 of 1 Header Asset").
+- Texts: What's New the same as 2026.12.24, compared with the live text; the description has the two lines the owner ticked on 24 December
+  (`store_texts/description_2026-12-25.txt`); keywords, promotional text, subtitle, pictures and video as live.
+
 **2026.12.24 (build 2): the owner's play feedback of 24 December. LIVE since 25 December 2026, 12:16 pm PST (20:16 UTC). Submitted
 24 December 2026, 14:48 PST; review and release took 21.5 hours.**
 

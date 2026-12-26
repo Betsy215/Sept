@@ -1,7 +1,7 @@
 # TODO
 
-Open items as of 25 December 2026, afternoon. Branch `worktree-recipe-flow` is the live game (2026.12.24 (2)) plus the next
-version, in no build yet. The report's Next and Current hold the owner's asks; this file holds what is
+Open items as of 25 December 2026, evening. Branch `worktree-recipe-flow` is 2026.12.25 (0), with Apple since 5:57 pm PST; the live
+game is 2026.12.24 (2) until it is approved. The report's Next and Current hold the owner's asks; this file holds what is
 left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
@@ -14,10 +14,12 @@ left over in the code and the store. Done items are removed (git history and `Do
   one bite, motor 4 and quiet, "fresh pastries", cloth sound A stays, both ads at a replay after a switch). Shown again on the report's
   Current: `cur.pt26clock`, `cur.pt26bite`, `cur.pt26truck`. The motor is a Mixkit sound and stays out of git (public repo);
   `UI/button_crunch_back.wav` (0.1 s, Mixkit too, since November 2026) is in it.
-- [ ] **TestFlight build of all this**: when the owner types "test build" in chat.
-- [ ] **Store description of the version after 2026.12.24:** the owner ticked the two lines (recipes and customers come with the
-  days), they are in `Docs/tools/store_texts/description_next.txt` (`asc_release.py` reads it); the text of 2026.12.24 is
-  `description_2026-12-24.txt`.
+- [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
+  analysis-log section 2, the report (Next, MVP cleared). Refused: plain words in the report's Next, nothing sent again without the owner.
+- [ ] **Small, found by the second reader of 2026.12.25:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay (`TutorialDirector`,
+  `tutorialSeen` is only set by Let's go, so "not on a replay" is not true). A few extra taps; nobody gets stuck.
+  And once, after the update, a player who has been in chapters 1 and 2 finds the table of the chapter not played last at the
+  default places (the old save held one table only); from then on both are kept.
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later").
   Their nine, on the report's Backlog: S1 `c13_village`, S2 `c14_globe`, S3 `c08b_two_dolls` (without the ginger man), S17
   `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
@@ -28,12 +30,6 @@ left over in the code and the store. Done items are removed (git history and `Do
   tools in `Docs/tools/chapters15/`; report: Mechanisms section 8 and a card in Current (`cur.ch15.*`). Build only on the owner's word.
   Played on the final star lines by two robots, 25 December: they hold (typical 118 of 135 stars, slow 60, at most 4 tries a day). My
   suggestion: chapter 3's one-star line $ 6 lower from day 8 on.
-- [ ] **For the version after 2026.12.24, built on the branch 24 December 2026** (in no build yet; tested in the editor): Extra mug
-  with its cocoa tip and the baking sheet at $ 150 (`economy-2026-12-23.md` section 11; the owner: Good); the settings buttons
-  open during a pause; food and coffee keep their exact places overnight; New Game brings each chapter's opening fanfare back; the
-  choux tray and the mixer never red together on a full counter; the taped notes lie in the middle of the screen (`TapedNote.Moved`:
-  Unity's rounding pushed them 2 to 6 % left, in the live game and in 2026.12.24 too); an ad at every switch to another
-  chapter (25 December, `systems/09`); every chapter keeps its own table and kitchen; sound on the game map.
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.
