@@ -228,6 +228,9 @@ WAITING_FOR_REVIEW then; live by itself once approved.**
 - Build: commit `08bdeef3` (`StoreBuild` true); `test_build_batch.sh 2026.12.25-0`, uploaded 17:53, VALID 17:55; `AppIconSky`, the link and the motor's sound are in it.
 - App Store Connect: version id `2b22ecd7-dd6d-42f4-bd07-5c8eeb24011c`, build id `26ab59ea-5e6e-4125-aeed-40c123622a82`, review submission
   `8b123d6c-455b-418e-a19a-940fb40164b7`. Header E3 carried over ("1 of 1 Header Asset").
+- Test build 2026.12.25 (1), commit `8333487e`: the same game with the testers' extras and no welcome lines on a tutorial Replay; VALID 26 December
+  09:03. Its uploads of the night failed with "Failed to Use Accounts" because the Mac was locked with the lid closed: Xcode cannot read
+  its sign-in then ("Invalid credentials in keychain"). Unlocked, the same archive went up on the first try, with no new sign-in.
 - Texts: What's New the same as 2026.12.24, compared with the live text; the description has the two lines the owner ticked on 24 December
   (`store_texts/description_2026-12-25.txt`); keywords, promotional text, subtitle, pictures and video as live.
 
