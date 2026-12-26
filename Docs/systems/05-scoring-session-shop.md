@@ -172,7 +172,7 @@ change. Fields, by group:
   | Card (`itemName`) | Price | Effect | Locked until |
   | --- | --- | --- | --- |
   | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | from chapter 3's first day (`BoardOpen` true since 24 December 2026; "After day 2" before) |
-  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station; since 24 December 2026 a guest who had a hot cocoa leaves $ 6, not $ 5, when their table is wiped (`hadCocoa`, `CleanTable`) | "After day 4" (`CocoaShopOpen`) |
+  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station. In 2026.12.24 and 2026.12.25 a guest who had a hot cocoa also left $ 6, not $ 5, when their table was wiped; out again since 26 December 2026 (owner: "Take the $ 1 out in the next release"), every guest leaves $ 5 (`CleanTable`) | "After day 4" (`CocoaShopOpen`) |
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
   | Big baking sheet (`C3ShopSheet`) | $ 150 ($ 300 until 24 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
 

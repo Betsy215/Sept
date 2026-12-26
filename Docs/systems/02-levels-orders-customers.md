@@ -75,7 +75,8 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   object. A tap makes a cocoa in the empty mug: the bag pours (`CocoaPourSeconds` 1.1 s), the spoon stirs
   (`CocoaStirSeconds` 1.9 s), about 3 s like the coffee machine's cup; a tap on the full mug serves it and an empty
   mug stands there again. The bag holds 4 serves and is refilled by the kitchen's cocoa bag (`TapBig`). The shop's
-  Extra mug adds a second mug and $ 1 to the tip of a guest who had a cocoa (paid when their table is wiped).
+  Extra mug adds a second mug (in 2026.12.24 and 2026.12.25 it also added $ 1 to the table tip of a guest who had a cocoa; the owner took
+  that out again on 26 December 2026, for the release after 2026.12.25).
 - **Stars and the end:** at 150 s the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
   today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 70 %,
   1 = 55 %; `StarRule.MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter

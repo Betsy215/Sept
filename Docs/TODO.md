@@ -30,13 +30,13 @@ left over in the code and the store. Done items are removed (git history and `Do
   (`cur.c3happy2.*`; `Docs/chapter3-prototype.md`, Seats and Money). The owner ticked the recipe order and the lamp as good, and picked hearts over the head for the seat: built the same
   afternoon (`SeatHearts`). **Waiting for a pick:** the style study element by element
   (`cur.style26b.*`; the bread basket's frames 1 to 5 are not painted, the coconuts keep a trace of the old tray, `Images/b.png` is not covered).
-- [ ] **The owner's notes of 26 December 2026, afternoon.** Built for the release after 2026.12.25, in no test build yet: the guest's plate in chapter 3 is white again with a yellow band
-  (`cur.plate26w.*`; two more decorations drawn). **Waiting for a pick:** the shop is B2, the white case; four price tags for it and B3 without the gingham runner (`cur.shop26c.*`; painters in
-  `Store/ui/shop_window_2026-12-26/round3`: `tags.py` on `more.py` and `mock.py`). In those drawings a price the wallet can pay is dark and the others red, as `ShopItemController` does.
+- [ ] **The owner's notes of 26 December 2026, afternoon.** Built for the release after 2026.12.25, in no test build yet: the guest's plate in chapter 3 is white again with two thin yellow lines
+  (the owner's pick of three), and the Extra mug's $ 1 for a cocoa is out again (every guest leaves $ 5 at the wiped table). **Picked, being built:** the shop as B2, the white case, with paper price labels
+  (`cur.shop26c.t2`; the mock's painters are in `Store/ui/shop_window_2026-12-26/round3`: `tags.py` on `more.py` and `mock.py`). A price the wallet can pay is dark and the others red, as `ShopItemController` does.
   **"yes icons" came at 1:32 pm:** the product page test is stopped; the icon-only test (A the red icon, B the sky icon on the live pictures, half each) is with Apple's review since 1:48 pm
   (it had to wait until 2026.12.25 was live: Apple reviews two submissions at a time). `python3 -I Docs/tools/asc_ppo.py status` until it runs, `start --icons` if it is approved without a start
   (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
-  review and sending it again. The owner asked why the Extra mug adds $ 1 (answer on the report; `qa.mug26.out` would take it out in the next release).
+  review and sending it again.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
   (`TutorialDirector.replay`), first in test build 2026.12.25 (1). And once, after the update, a player who has been in chapters 1 and 2 finds the
   table of the chapter not played last at the default places (the old save held one table only); from then on both are kept.

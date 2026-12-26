@@ -73,11 +73,11 @@ prototype's notes of 18 to 21 December are at the end (History).
   picture `proto/seat_heart`, painted by `Store/cchapter_2026-12-26_table/heart.py`; the owner's pick of four ideas,
   26 December 2026). They are drawn in the bubble layer, so they lie over the hen and under the game's own canvas.
   **The guest's plate** on the small table (`table_plate_clean` with the ordered cookies, `table_plate` with crumbs) is
-  white with a yellow band on its rim since 26 December 2026 (it was all yellow for a few hours: "the yellow one looks
-  weird, change it back to white, but add yellow decorations on plate ... make sure angel stays the same"). The band is
-  painted on the white plate of 23 December in its own perspective and multiplied in, so shape, angle and shading stay
-  (`Store/cchapter_2026-12-26_table/plate_white.py`; two more decorations, a line with hearts and two lines, lie in
-  `white/` beside it for the owner's pick).
+  white with two thin yellow lines on its rim since 26 December 2026 (it was all yellow for a few hours: "the yellow one looks
+  weird, change it back to white, but add yellow decorations on plate ... make sure angel stays the same"; then a yellow band;
+  the owner picked "Use 3, two lines" the same afternoon). The lines are painted on the white plate of 23 December in its own
+  perspective and multiplied in, so shape, angle and shading stay (`Store/cchapter_2026-12-26_table/plate_white.py`; the band
+  and the line with hearts lie in `white/` beside it).
 - **Milk.** Glass bottle on the table, `CookieShop.Serves` (4, or 8 with the big cocoa jar); a tap serves the oldest
   milk order. The kitchen carton refills it. The paper carton behind the bottle is decoration.
 - **Hot cocoa** (from day 4, `CocoaDay`; before it the seat drink is always milk). Cocoa powder jar (4 or 8 serves)

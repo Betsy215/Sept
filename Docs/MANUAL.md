@@ -463,7 +463,7 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars (free once 
   refilled from the kitchen's carton). Hot cocoa from day 4 at the cocoa station on the serve table (the powder bag
   and a red mug, one object: a tap makes a cocoa in about 3 s, the bag pours and the spoon stirs, like the coffee
   machine; a tap on the full mug serves it; four serves, refilled from the kitchen's cocoa bag; the shop's Extra mug
-  adds a second mug and $ 1 to the table tip of a guest who had a cocoa). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
+  adds a second mug; its $ 1 on the table tip after a cocoa, in 2026.12.24 and 2026.12.25, is out again since 26 December 2026). A customer's glass or mug leaves the table with them; the empty plate waits for the wipe.
 - **Holding plate** (the plate between the trays; called the serve plate or serving plate before 23 December 2026;
   owner: "i want the cookie can be put in serve plate at any state and bring back to deco plate"): two places side by
   side (three until 23 December 2026 night). A tap
