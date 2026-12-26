@@ -15,8 +15,9 @@ left over in the code and the store. Done items are removed (git history and `Do
   too, since November 2026) is in it.
 - Idea, asked on the report 25 December 2026, Q&A cleared 26 December without a tick: a log line just before an ad opens, so an ad the player
   closes the app on is in our own data (`InterstitialAdService`; today the line comes after the ad). Not built.
-- [ ] **For the release after 2026.12.25, built 26 December 2026, shown on the report (`cur.capri26.*`, `cur.plate26.*`):** chapter 3 is
-  Capricorn (title, `StarsCh3`), the guest's plate shows the ordered cookies. In no test build yet. The store's preview video shows
+- [ ] **For the release after 2026.12.25, built 26 December 2026, shown on the report (`cur.capri26.*`, `cur.plate26b.*`):** chapter 3 is
+  Capricorn (title, `StarsCh3`); the guest's plate shows the ordered cookies, is yellow and lies further back, a small candle (`table_candle`, from
+  the drafts of 24 December) stands before it, the mug's handle is cut free (`Store/cchapter_2026-12-26_table`). In no test build yet. The store's preview video shows
   the old Big Dipper map for a moment.
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
   analysis-log section 2, the report's Next (its MVP already holds only what comes after it). Refused: plain words in the report's Next, nothing sent again without the owner.

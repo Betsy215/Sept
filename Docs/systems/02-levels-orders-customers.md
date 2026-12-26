@@ -65,7 +65,8 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
 - **Tables:** a customer served at the counter sits down if a table is free and clean (`Tables`: one, two with the
   star shop's Dining table), asks for one drink `DrinkAfter` 2.5 s later, eats `EatSeconds` 10 s, and leaves
   `SeatStay` 3 s after both. The plate shows the ordered cookies themselves
-  (`OnGuestPlate`, the order bubble's pictures turned and flattened on `table_plate_clean`; 26 December 2026, before that one fixed picture, `table_cookies`). The table is then dirty (empty plate, crumbs, a cleaning sign): a tap wipes it in
+  (`OnGuestPlate`, the order bubble's pictures turned and flattened on `table_plate_clean`; 26 December 2026, before that one fixed picture, `table_cookies`); a small candle
+  (`table_candle`) stands at the front of each table. The table is then dirty (empty plate, crumbs, a cleaning sign): a tap wipes it in
   `CleanSeconds` 1.6 s and pays the table's tip. A seated customer has no patience either: left unserved, they keep
   the table for the rest of the day.
 - **Drinks:** milk until day 3, milk or hot cocoa from `CocoaDay` 4. Milk: a tap on the carton or the bottle picks it

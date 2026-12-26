@@ -467,6 +467,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var hold = new GameObject("OnTable" + s, typeof(RectTransform)); seatTop[s] = (RectTransform)hold.transform; seatTop[s].SetParent(cafe, false);
             seatTop[s].anchorMin = seatTop[s].anchorMax = new Vector2(0.5f, 0.5f); seatTop[s].sizeDelta = new Vector2(230f, 52f);   // the top oval
             seatTop[s].anchoredPosition = new Vector2(side * SmallTableX, topY);
+            // a small candle at the front of the table, always there, before the plate (owner, 26 December 2026: "Put a small
+            // candle on the bottom center of the table, move the plate towards the top")
+            var candle = P("table_candle"); if (candle != null && s < Tables) { var ca = Img("Candle" + s, cafe, candle, new Vector2(side * SmallTableX, topY - 16f), new Vector2(32f, 46f)); ca.raycastTarget = false; }
             dirty[s] = cleaning[s] = false; seatFood[s].Clear();
             // the whole seat is one big tap (owner, 23 December 2026: "when serving a drink to table ... the clickbox to be much
             // bigger, clicking on the customer or the table or the bubble, that entire section"): from the table's foot to
@@ -1449,29 +1452,30 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         for (var k = 0; k < drinks.Count; k++)
             {
                 var milk = drinks[k].kind == 1; var size = milk ? new Vector2(50f, 66f) : new Vector2(74f, 65f);
-                var x = plateOn ? 64f + k * 30f : -26f + k * 56f; var y = (plateOn ? 6f : -2f) + size.y * 0.5f;   // standing on the back half of the top
+                var x = plateOn ? 64f + k * 30f : -26f + k * 56f; var y = (plateOn ? 10f : -2f) + size.y * 0.5f;   // standing on the back half of the top
                 var cup = Img("Drink", t, P(milk ? "table_milk" : "table_cocoa") ?? P(milk ? "cup_milk" : "cup_cocoa"), new Vector2(x, y), size); cup.raycastTarget = false;
             }
         if (plateOn)
         {
             var clean = empty ? null : P("table_plate_clean");
-            var pl = Img(empty ? "Crumbs" : "Plate", t, empty ? P("table_plate") : clean ?? P("table_cookies"), new Vector2(px, empty ? -1f : 0f), empty ? new Vector2(150f, 36f) : new Vector2(150f, 38f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
+            var pl = Img(empty ? "Crumbs" : "Plate", t, empty ? P("table_plate") : clean ?? P("table_cookies"), new Vector2(px, empty ? 19f : 20f), empty ? new Vector2(150f, 36f) : new Vector2(150f, 38f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
             if (clean != null) for (var k = 0; k < cookies.Count && k < 2; k++) OnGuestPlate(pl.rectTransform, cookies[k], k, cookies.Count);
         }
     }
     /// The cookies this guest ordered, on their own plate (owner, 26 December 2026: "show the cookies customer orders to be on
     /// the plate on table instead of a fixed sprite"; until then one painted picture of a tree, a man and a mitten): the
     /// order bubble's pictures, turned a little and then flattened to the plate's angle, each on a soft shadow. An order has
-    /// one or two cookies.
+    /// one or two cookies. Smaller on a yellow plate since the same day ("Make the cookies smaller in plate, change plate to
+    /// a yellow color"; 88 and 74 before).
     private void OnGuestPlate(RectTransform plateRect, Item it, int k, int count)
     {
-        var two = count > 1; var at = !two ? new Vector2(0f, 2f) : k == 0 ? new Vector2(-27f, 3f) : new Vector2(27f, 1f);
+        var two = count > 1; var at = !two ? new Vector2(0f, 2f) : k == 0 ? new Vector2(-24f, 3f) : new Vector2(24f, 1f);
         var turn = !two ? 12f : k == 0 ? 14f : -12f;
         for (var shade = 1; shade >= 0; shade--)
         {
             var go = new GameObject(shade == 1 ? "CookieShade" : "GuestCookie", typeof(RectTransform)); var lie = (RectTransform)go.transform; lie.SetParent(plateRect, false);
             lie.anchorMin = lie.anchorMax = new Vector2(0.5f, 0.5f); lie.anchoredPosition = at + shade * new Vector2(-1.5f, -1.7f); lie.sizeDelta = Vector2.zero; lie.localScale = new Vector3(1f, 0.48f, 1f);
-            var v = CookieView(lie, new Cookie { shape = it.shape, steps = Designs[it.design].steps }, true, two ? 74f : 88f, Vector2.zero);
+            var v = CookieView(lie, new Cookie { shape = it.shape, steps = Designs[it.design].steps }, true, two ? 54f : 64f, Vector2.zero);
             v.localRotation = Quaternion.Euler(0f, 0f, turn);
             if (shade == 1) v.Find("base").GetComponent<Image>().color = new Color(0.12f, 0.07f, 0.04f, 0.3f);
         }
