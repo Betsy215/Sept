@@ -305,7 +305,8 @@ Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it curren
   waffle machine behind the station (tap: a session bakes two); build a cone by tapping wells (up to three scoops), a
   tap on the cone serves the matching order (count and flavours, `OrderItemInstance.variant`). **Coconut** (700): picked
   from the palm in the chapter 2 kitchen, five on the tray.
-- **Shop** (`ShopManager`, `ShopCookies`, `ShopGlass`): a liquid-glass panel with three glass tab buttons, Stars | Coins | $
+- **Shop** (`ShopManager`, `ShopCookies`, `ShopCase`; since 26 December 2026, not released yet: a white glass case with mint shelves,
+  paper price labels, no arrows, the book on top; `ShopGlass` is the pane before it and the fallback): three pill tabs, Stars | Coins | $
   (Coins first). Every card is an iced cookie; a bought cookie is eaten in bites with a crunch and the item leaves the
   shop for the book (`ShopManager.IsOwned`; candies, the star pack and the oven card until three ovens stay). NEW tags
   on unseen cards and tabs (`NewTag`); cards the player cannot afford show a red price and do not open. Locked cards

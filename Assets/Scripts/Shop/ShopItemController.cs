@@ -79,6 +79,7 @@ public class ShopItemController : MonoBehaviour
     private static readonly Color CannotAffordLook = new Color(0f, 0f, 0f, 0.4f);   // was black 0.8 under the grey half tint (not used since 19 November)
     private static readonly Color CannotAffordPrice = new Color(0.86f, 0.14f, 0.12f);   // the price of a card that cannot be bought yet
     private Color priceColour; private bool priceColourKept;
+    public static Color? PriceInk;   // on the shop's paper labels (ShopCase, 26 December 2026) a price the wallet can pay is this dark ink; null = the card's own colour
     private static Color normalPrice; private static bool normalPriceKnown;
 
     private void UpdateVisualState(bool canAfford)
@@ -128,7 +129,7 @@ public class ShopItemController : MonoBehaviour
                 else priceColour = normalPriceKnown ? normalPrice : Color.black;
                 priceColourKept = true;
             }
-            priceLabel.color = !isPurchased && !canAfford ? CannotAffordPrice : priceColour;
+            priceLabel.color = !isPurchased && !canAfford ? CannotAffordPrice : PriceInk ?? priceColour;
         }
         if (iconImage != null) iconImage.canvasRenderer.SetColor(Color.white);   // the button's own tint back to neutral, hidden or not
     }

@@ -31,12 +31,20 @@ left over in the code and the store. Done items are removed (git history and `Do
   afternoon (`SeatHearts`). **Waiting for a pick:** the style study element by element
   (`cur.style26b.*`; the bread basket's frames 1 to 5 are not painted, the coconuts keep a trace of the old tray, `Images/b.png` is not covered).
 - [ ] **The owner's notes of 26 December 2026, afternoon.** Built for the release after 2026.12.25, in no test build yet: the guest's plate in chapter 3 is white again with two thin yellow lines
-  (the owner's pick of three), and the Extra mug's $ 1 for a cocoa is out again (every guest leaves $ 5 at the wiped table). **Picked, being built:** the shop as B2, the white case, with paper price labels
-  (`cur.shop26c.t2`; the mock's painters are in `Store/ui/shop_window_2026-12-26/round3`: `tags.py` on `more.py` and `mock.py`). A price the wallet can pay is dark and the others red, as `ShopItemController` does.
+  (the owner's pick of three), and the Extra mug's $ 1 for a cocoa is out again (every guest leaves $ 5 at the wiped table). **Built the same evening, in no test build yet:** the shop as B2, the white case, with paper price labels
+  (the owner's tick `cur.shop26c.t2`; `ShopCase`, `systems/05` "The shop"; pieces by `Store/ui/shop_window_2026-12-26/round3/case_sprites.py`; checked on phone and iPad sizes, all three chapters,
+  a purchase, the book, a drag). The owner's look at it: `cur.shop26d.*`.
   **"yes icons" came at 1:32 pm:** the product page test is stopped; the icon-only test (A the red icon, B the sky icon on the live pictures, half each) is with Apple's review since 1:48 pm
   (it had to wait until 2026.12.25 was live: Apple reviews two submissions at a time). `python3 -I Docs/tools/asc_ppo.py status` until it runs, `start --icons` if it is approved without a start
   (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
   review and sending it again.
+- [ ] **The owner's asks of 26 December 2026, evening. Drafts on the report, nothing built:** wood round three, the line's colour from the wood
+  (`cur.style26c.*`; `Store/style_unify_2026-12-26`: `wood3.py`, `table3.py`, `report3.py`, `out3/`; rule: the wood's colour, 7 degrees redder, brightness x 0.53 on light wood and x 0.29 on dark;
+  at the build the cocoa trays' `_sh` shadows are redone; `Images/blackboard.png` is on `Canvas/Board` in `GameSceneOne`, hidden by `LevelManager`, only the sprite can go);
+  baskets come after, in the kitchen basket's style, the apple basket's handle joints as wrapped lines. Thirteen trash cans for chapter 3 (`cur.bin26.*`; `Store/cchapter_2026-12-26_bin`).
+  The chapter 3 window seat, three redraws (`cur.win26.*`) and the serving table's pink woodwork, five designs (`cur.skirt26.*`; both in `Store/cchapter_2026-12-26_window`; a window pick also needs
+  `room_night.png` and both `window_frame` overlays redrawn; the AI pictures are screen captures, full size is fetched at the build). Fourteen cafe tracks (`cur.music26.*`; the files are fetched only on
+  "yes music" typed in chat). The game map: roads toward the clouds and a road sign that more is coming (`cur.map26.*`; `Store/map_roads_2026-12-26`). Cooking Fever study: `Docs/history/cooking-fever-2026-12-26.md` (`qa.cf26.*`).
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
   (`TutorialDirector.replay`), first in test build 2026.12.25 (1). And once, after the update, a player who has been in chapters 1 and 2 finds the
   table of the chapter not played last at the default places (the old save held one table only); from then on both are kept.

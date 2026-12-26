@@ -144,6 +144,18 @@ change. Fields, by group:
 
 - Opened by the day-end card's Next (chapter 3 days too); its Next (`LoadNextGameLevel`) opens the Map on the
   chapter's page (`MapScreen.EnterChapter`). The background is the chapter's (`Chapter.Art(.., "shop_bg")`).
+- The look (`Shop/ShopCase.cs`, since 26 December 2026; the owner's pick "B2 with 2, paper label"): a white glass
+  case. Cream posts, a mint top board and base board, a square pane of glass (the background blurred, a white veil,
+  light streaks), three pill tabs in its top, three columns of cookies, a mint shelf under every row (empty shelves fill
+  the rest), each price on a paper label with a dotted mint line (`case_label_N`, picked by the words' width). A price
+  the wallet can pay is dark ink (`ShopItemController.PriceInk`), the others red. No arrow buttons: a finger drags the
+  rows anywhere in the window (an unseen `Image` on the content), which fade at its top and bottom (`RectMask2D`
+  softness). The journal book stands on the top board (`ShopCase.PlaceBook`, `ShopCookies.StandBookOn`). The case has
+  its true shape: `ShopCase.Frame` sets the group's scale to 1 (the glass pane's group was 1 x 0.8, cookies a fifth
+  too flat) and fits the case between the EARNED line and the buttons (as tall as the drawing on a phone, shorter on
+  an iPad, where the EARNED line moves up for the book). Every size is the drawing's pixel times `ShopCase.U` (0.74).
+  Pieces: `Resources/UI/case_*`, made by `Store/ui/shop_window_2026-12-26/round3/case_sprites.py`. Without the pieces
+  the shop falls back to the glass pane of 19 November (`ShopGlass`), and without those to the flat panel.
 - Cards are `ShopItemController`s (`itemName`, `price`, `itemType` Food / Character / Upgrade / Decor,
   `upgradeFoodType`). Scene cards are `ShopItemPrefab` instances; `ShopManager.Start` also builds runtime cards by
   cloning the Candies card: Remove Ads, 15 Stars, the star cards (yoga lady, Chef and Dining table locked, Kitchen

@@ -108,7 +108,7 @@ public static class ShopGlass
     // ---- pieces ----
 
     /// The shop's background picture: the canvas' "bg", the image the pane lies on.
-    private static Image Background(RectTransform group)
+    internal static Image Background(RectTransform group)
     {
         var canvas = group.GetComponentInParent<Canvas>(); if (canvas == null) return null;
         var t = canvas.rootCanvas.transform.Find("bg");
@@ -117,7 +117,7 @@ public static class ShopGlass
 
     /// A blurred copy of a picture at a quarter of its size: halved four times (each halving averages four pixels),
     /// then doubled twice, which leaves a smooth blur of about sixteen pixels. Works on pictures that cannot be read.
-    private static RenderTexture Blur(Texture source)
+    internal static RenderTexture Blur(Texture source)
     {
         if (source == null) return null;
         int w = Mathf.Max(8, source.width / 2), h = Mathf.Max(8, source.height / 2);
@@ -137,7 +137,7 @@ public static class ShopGlass
         return result;
     }
 
-    private static Transform Backdrop(RectTransform parent, Image bg, Texture blurred)
+    internal static Transform Backdrop(RectTransform parent, Image bg, Texture blurred)
     {
         var go = new GameObject("GlassBack", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage));
         go.transform.SetParent(parent, false);
@@ -148,7 +148,7 @@ public static class ShopGlass
         return go.transform;
     }
 
-    private static Image NewImage(string name, RectTransform parent, Sprite sprite, Color color)
+    internal static Image NewImage(string name, RectTransform parent, Sprite sprite, Color color)
     {
         var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         go.transform.SetParent(parent, false);
@@ -156,12 +156,12 @@ public static class ShopGlass
         return img;
     }
 
-    private static void Stretch(RectTransform rt)
+    internal static void Stretch(RectTransform rt)
     {
         rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
     }
 
-    private static void Box(RectTransform rt, float x, float y, float w, float h)
+    internal static void Box(RectTransform rt, float x, float y, float w, float h)
     {
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f); rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = new Vector2(x, y); rt.sizeDelta = new Vector2(w, h);

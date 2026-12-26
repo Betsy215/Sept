@@ -253,6 +253,18 @@ public static class ShopCookies
         RefreshBookTag();
     }
 
+    /// On the white case (26 December 2026) the book stands on the case's top board, behind it: ShopCase.PlaceBook.
+    public static void StandBookOn(RectTransform parent, int sibling, Vector2 centre, float side)
+    {
+        if (bookButton == null || parent == null) return;
+        bookButton.SetParent(parent, false); bookButton.SetSiblingIndex(sibling);
+        bookButton.anchorMin = bookButton.anchorMax = new Vector2(0.5f, 0.5f); bookButton.pivot = new Vector2(0.5f, 0.5f);
+        bookButton.sizeDelta = new Vector2(side, side); bookButton.anchoredPosition = centre; bookButton.localScale = Vector3.one;
+        // its NEW label was set for the arrows' column (top left, at the screen's edge): set it again for the middle
+        var tag = bookButton.Find(NewTag.Name); if (tag != null) { tag.SetParent(null, false); Object.Destroy(tag.gameObject); }
+        RefreshBookTag();
+    }
+
     private static bool bookGlowing;
     public static bool HoldBookTag;      // while a new journal page is showing itself: the book's NEW comes when the page has flown in
     public static bool ShowingJournal;

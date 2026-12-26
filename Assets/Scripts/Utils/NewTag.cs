@@ -8,7 +8,7 @@ using UnityEngine.UI;
 /// sprites. What counts as new is kept in the save (SessionManager.NoteNew).
 public static class NewTag
 {
-    private const string Name = "NewTag";
+    internal const string Name = "NewTag";
     private static Sprite sprite;
     private static Sprite Picture { get { if (sprite == null) sprite = Resources.Load<Sprite>("UI/new_tag"); return sprite; } }
     private static readonly List<GameObject> world = new List<GameObject>();

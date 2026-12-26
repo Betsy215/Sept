@@ -74,6 +74,7 @@ public class ShopManager : MonoBehaviour
         EnsureTabs();            // Stars | Coins | $ (owner, 10 November 2026); Coins is the default
         LayoutCards();
         EnsureCookieBook();      // owned things live in a book that is always in the shop (owner, 17 November 2026)
+        if (caseLook) ShopCase.PlaceBook(panelGroup);   // on the case it stands on the top board
         // a journal page earned since the last visit shows itself, then flies into the book (owner, 19 November 2026)
         if (shopPanel != null) { var showRoot = shopPanel.GetComponentInParent<Canvas>(); if (showRoot != null) StartCoroutine(ShopCookies.ShowNewJournalPages(showRoot.rootCanvas.transform as RectTransform)); }
         ShopFlourish.BeginVisit(); ShopFlourish.ApplyTags(GetAllShopItems());   // NEW tags on cards first open this visit (owner, 9 November 2026)
@@ -765,6 +766,7 @@ public class ShopManager : MonoBehaviour
             if (la != lb) return la ? 1 : -1;                                   // locked cards (another chapter, a later day) after the open ones (21, 23 December 2026)
             return a.price != b.price ? a.price.CompareTo(b.price) : string.CompareOrdinal(a.itemName, b.itemName);
         });
+        if (caseLook) { LayoutCase(cards, cont, keepScroll, scrolledTo); return; }
         var bounds = new List<Rect>(); var priceX = new List<float>();
         foreach (var c in cards)
         {
@@ -808,6 +810,38 @@ public class ShopManager : MonoBehaviour
         scrollAmount = rowPitch;
         // after a purchase the cards close up where the player was looking; a fresh layout starts at the top
         cont.anchoredPosition = new Vector2(cont.anchoredPosition.x, keepScroll ? Mathf.Clamp(scrolledTo, topBoundary, bottomBoundary) : topBoundary);
+    }
+
+    /// The grid on the white case (owner, 26 December 2026; ShopCase): three columns across the whole window, every row on a
+    /// shelf, each card's price on a paper label under its cookie. The rows' places are the drawing's, not measured from
+    /// the cards. The content fills the window's width and takes a finger drag anywhere on it (the case has no arrows).
+    private void LayoutCase(List<ShopItemController> cards, RectTransform cont, bool keepScroll, float scrolledTo)
+    {
+        var viewport = cont.parent as RectTransform;
+        if (itemScrollRect != null && viewport != null) { itemScrollRect.viewport = viewport; itemScrollRect.content = cont; }
+        var viewH = viewport != null ? viewport.rect.height : 1100f; var viewW = viewport != null ? viewport.rect.width : 840f;
+        var rows = Mathf.CeilToInt(cards.Count / (float)Columns);
+        rowPitch = ShopCase.RowPitch;
+        var contentH = Mathf.Max(viewH, ShopCase.FirstRow + Mathf.Max(0, rows - 1) * rowPitch + ShopCase.BelowLastRow);
+        cont.anchorMin = cont.anchorMax = new Vector2(0.5f, 0.5f); cont.pivot = new Vector2(0.5f, 0.5f);
+        cont.sizeDelta = new Vector2(viewW, contentH);
+        var touch = cont.GetComponent<Graphic>();
+        if (touch == null) { var img = cont.gameObject.AddComponent<Image>(); img.color = new Color(1f, 1f, 1f, 0f); }   // unseen, but a finger between the cookies drags the rows too
+        ShopCase.Shelves(cont, rows, contentH);
+        for (var i = 0; i < cards.Count; i++)
+        {
+            var rt = (RectTransform)cards[i].transform;
+            rt.localScale = Vector3.one * ShopCase.CardScale; ShopCase.DressCard(rt);
+            var price = rt.Find("PriceText") as RectTransform; if (price == null) continue;
+            var line = contentH * 0.5f - ShopCase.FirstRow - (i / Columns) * rowPitch;   // the row's shelf line
+            var slot = new Vector2((i % Columns - 1) * ShopCase.ColumnPitch, line - ShopCase.PriceUnderLine);
+            Vector2 at = cont.InverseTransformPoint(price.TransformPoint(price.rect.center));
+            rt.localPosition += (Vector3)(slot - at);
+        }
+        var span = Mathf.Max(0f, (contentH - viewH) / 2f);
+        topBoundary = -span; bottomBoundary = span;
+        scrollAmount = rowPitch;
+        cont.anchoredPosition = new Vector2(0f, keepScroll ? Mathf.Clamp(scrolledTo, topBoundary, bottomBoundary) : topBoundary);
     }
 
     /// Every card the same way up (owner, 20 November 2026: "Align shop items"): its picture fitted into one box (its own
@@ -1507,6 +1541,7 @@ public class ShopManager : MonoBehaviour
     private static readonly string[] TabIcons = { "tab_star", "tab_coin", "tab_dollar" };   // the tabs' pictures, in the order Stars, Coins, $   // 104 touched the EARNED line above (review captures, 11 November)
     private const float ScoreLift = 56f + 34f;   // the EARNED line still sat on the open tab's top edge (owner, 13 November: "add some space between earned text line and the shop panel"): half a letter height of air
     private ShopGlass.Parts glass;      // the panel as liquid glass with a tab pill (owner, 19 November 2026); null = the flat panel and folder tabs
+    private bool caseLook;              // the panel as the white glass case with shelves and paper labels (owner, 26 December 2026; ShopCase): the tabs' parts are in `glass` too
     private RectTransform panelGroup;   // the panel and its tabs live in this one object; the slide-in moves it (owner, round 1: "make tab and panel a whole")
 
     /// On a squarer screen (iPad) the panel reaches higher and the EARNED line, lifted a fixed amount, lay on the tabs and
@@ -1564,6 +1599,9 @@ public class ShopManager : MonoBehaviour
         viewport.SetParent(panelGroup, false);
         viewport.anchorMin = viewport.anchorMax = new Vector2(0.5f, 0.5f); viewport.pivot = new Vector2(0.5f, 0.5f); viewport.anchoredPosition = Vector2.zero;
         viewport.localScale = Vector3.one;   // the group carries the panel's scale now; left on both, the panel shrank a fifth inside the group (found 10 November)
+        caseLook = ShopCase.Ready && panelImage != null;
+        ShopItemController.PriceInk = caseLook ? ShopCase.Ink : (Color?)null;
+        if (caseLook) ShopCase.Frame(panelGroup, viewport, playerScoreText);   // the case's own place and size, not squashed
         var parent = panelGroup;
         // the panel's edges in the group's space (the group is the panel's rectangle)
         var tl = new Vector2(-parent.rect.width * 0.5f, parent.rect.height * 0.5f); var br = new Vector2(parent.rect.width * 0.5f, -parent.rect.height * 0.5f);
@@ -1573,6 +1611,7 @@ public class ShopManager : MonoBehaviour
         // closed ones sit lower and a shade darker behind
         var panelW = br.x - tl.x; var gap = 0f; var tabW = Mathf.Floor(panelW / 3f); var tabH = TabHeight; var overlap = 1f;   // 1 px into the panel: no seam
         tabRowLeft = tl.x - pivotOff.x; tabRowWidth = panelW;
+        if (caseLook) { tabRowLeft = -ShopCase.TabRowHalf; tabRowWidth = 2f * ShopCase.TabRowHalf; }   // the pills stand clear of the posts
         string[] labels = { "Stars", "Coins", "$" };
         for (var i = 0; i < 3; i++)
         {
@@ -1611,8 +1650,14 @@ public class ShopManager : MonoBehaviour
         nrt.anchoredPosition = new Vector2((tl.x + br.x) * 0.5f, (tl.y + br.y) * 0.5f) - pivotOff; nrt.sizeDelta = new Vector2(800f, 120f);
         tabNote = ngo.GetComponent<TextMeshProUGUI>(); tabNote.fontSize = 44f; tabNote.alignment = TextAlignmentOptions.Center;
         tabNote.color = new Color(0.30f, 0.22f, 0.18f, 0.85f); if (font != null) tabNote.font = font; tabNote.text = ""; ngo.SetActive(false);
-        if (ShopGlass.Ready && panelImage != null) glass = ShopGlass.Build(panelGroup, viewport, panelImage);
-        if (glass != null)
+        if (caseLook) glass = ShopCase.Build(panelGroup, viewport, panelImage);
+        else if (ShopGlass.Ready && panelImage != null) glass = ShopGlass.Build(panelGroup, viewport, panelImage);
+        if (caseLook)
+        {
+            // no arrow buttons on the case: a finger drags the rows
+            foreach (var b in new[] { scrollUpButton, scrollDownButton }) if (b != null) b.gameObject.SetActive(false);
+        }
+        else if (glass != null)
         {
             // the arrows (and the book above them, which takes its place and size from the up arrow) come in from the
             // pane's right edge and are a little smaller
@@ -1624,7 +1669,7 @@ public class ShopManager : MonoBehaviour
         }
         if (glass != null) ngo.transform.SetAsLastSibling();
         PaintTabs();
-        FitScoreAboveTabs();
+        if (!caseLook) FitScoreAboveTabs();   // the case has made its own room under the EARNED line (ShopCase.Frame)
     }
 
     private void SetTab(ShopTab tab)
@@ -1683,7 +1728,7 @@ public class ShopManager : MonoBehaviour
         {
             var visible = i != (int)ShopTab.Dollars || dollarShown;
             tabButtons[i].gameObject.SetActive(visible);
-            if (!visible) { if (glass != null) ShopGlass.PaintTab(glass, i, 0f, 0f, false, false); continue; }
+            if (!visible) { if (caseLook) ShopCase.PaintTab(glass, i, 0f, 0f, false, false); else if (glass != null) ShopGlass.PaintTab(glass, i, 0f, 0f, false, false); continue; }
             var prt = tabButtons[i].GetComponent<RectTransform>();
             prt.anchoredPosition = new Vector2(Mathf.Round(tabRowLeft + w * (slot + 0.5f)), prt.anchoredPosition.y); prt.sizeDelta = new Vector2(w, prt.sizeDelta.y); slot++;
             var on = i == (int)currentTab;
@@ -1692,12 +1737,12 @@ public class ShopManager : MonoBehaviour
             {
                 // on the glass pane: the tab itself is only its picture and its touch area; its glass button is drawn behind it
                 if (img != null) img.color = new Color(1f, 1f, 1f, 0f);
-                prt.anchoredPosition = new Vector2(prt.anchoredPosition.x, glass.barBottom); prt.sizeDelta = new Vector2(w, ShopGlass.BarHeight);
+                prt.anchoredPosition = new Vector2(prt.anchoredPosition.x, glass.barBottom); prt.sizeDelta = new Vector2(w, caseLook ? ShopCase.BarHeight : ShopGlass.BarHeight);
                 var gico = tabButtons[i].transform.Find("Icon"); var gimg = gico != null ? gico.GetComponent<Image>() : null;
                 var squash = panelGroup != null && panelGroup.localScale.x > 0f ? panelGroup.localScale.y / panelGroup.localScale.x : 1f;   // the group is drawn squashed: the picture is stretched back
-                if (gimg != null) { gimg.color = Color.white; var k = on ? 0.70f : 0.64f; gico.localScale = new Vector3(k, k / squash, 1f); ((RectTransform)gico).anchoredPosition = new Vector2(0f, -3f); }   // every tab's picture in full colour: each is a button
+                if (gimg != null) { gimg.color = Color.white; var k = caseLook ? (on ? 0.55f : 0.51f) : on ? 0.70f : 0.64f; gico.localScale = new Vector3(k, k / squash, 1f); ((RectTransform)gico).anchoredPosition = new Vector2(0f, -3f); }   // every tab's picture in full colour: each is a button
                 var glbl = tabButtons[i].GetComponentInChildren<TextMeshProUGUI>(); if (glbl != null) glbl.alpha = on ? 1f : 0.6f;
-                ShopGlass.PaintTab(glass, i, prt.anchoredPosition.x, w, on, true);
+                if (caseLook) ShopCase.PaintTab(glass, i, prt.anchoredPosition.x, w, on, true); else ShopGlass.PaintTab(glass, i, prt.anchoredPosition.x, w, on, true);
                 continue;
             }
             if (img != null) img.color = on ? baseCol : closed;
@@ -1731,7 +1776,7 @@ public class ShopManager : MonoBehaviour
         tabNote.text = owned ? "All yours! Find them in the cookie book" : currentTab == ShopTab.Stars ? "The star shop opens soon" : "";
         // over the card columns, clear of the book and the arrows on the right; two lines when it is long
         var nrt = tabNote.rectTransform;
-        if (panelRect != null) { nrt.sizeDelta = new Vector2(panelRect.rect.width * 0.62f, 200f); nrt.anchoredPosition = new Vector2(panelRect.anchoredPosition.x - panelRect.rect.width * 0.12f, nrt.anchoredPosition.y); }
+        if (panelRect != null) { nrt.sizeDelta = new Vector2(panelRect.rect.width * (caseLook ? 0.78f : 0.62f), 200f); nrt.anchoredPosition = new Vector2(caseLook ? 0f : panelRect.anchoredPosition.x - panelRect.rect.width * 0.12f, nrt.anchoredPosition.y); }   // the case has no arrows' column: the line is in its middle
         tabNote.enableWordWrapping = true;
         tabNote.gameObject.SetActive(!any && tabNote.text.Length > 0);
     }
