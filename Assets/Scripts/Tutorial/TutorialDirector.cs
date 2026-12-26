@@ -26,6 +26,7 @@ public class TutorialDirector : MonoBehaviour
     /// Set by the Replay button before the scene reloads.
     public static bool ReplayRequested;
     public static bool ReplayRequested2;   // the chapter 2 tutorial's Replay button (26 October 2026)
+    private bool replay;                   // this run came from the end card's Replay: no welcome lines again (25 December 2026)
     private bool chapter2;                 // this run is the chapter 2 tutorial: its end card restarts chapter 2's first day
 
     private bool softDay;                  // this run is chapter 1's day 1 soft opening, a real day (not a demo)
@@ -67,7 +68,7 @@ public class TutorialDirector : MonoBehaviour
         levelManager = lm; phaseManager = gpm; orderSystem = os; customerManager = cm; chapter2 = true;
         PatienceMeter.HoldFourth = SessionManager.Instance != null && SessionManager.Instance.Chapter2GiftDue;   // this customer is handed the fourth flower (FlowerGift)
         if (os != null) os.maxConcurrentOrders = 1;   // a demo like chapter 1's: one customer, no clock, coins given back at the end (owner, 26 October 2026)
-        ReplayRequested2 = false;
+        replay = ReplayRequested2; ReplayRequested2 = false;
         if (lm != null && lm.levelInfoText != null) lm.levelInfoText.text = "Tutorial";
         CustomerManager.HoldArrivals = true;
         BuildUi();
@@ -92,7 +93,7 @@ public class TutorialDirector : MonoBehaviour
         orderSystem.forcedNextOrder = new List<string> { "IceCream" }; orderSystem.forcedIceCreamVariant = want;
 
         var game = SessionManager.Instance != null ? SessionManager.Instance.GetCurrentSession() : null;
-        if (game == null || !game.tutorial2Seen) yield return WelcomeLines(Welcome2);   // the first time only, not on a replay
+        if (!replay && (game == null || !game.tutorial2Seen)) yield return WelcomeLines(Welcome2);   // the first time only, not on a replay
         yield return LightFirst();   // as chapter 1's: light, customer, then the first banner with the order bubble
         yield return new WaitUntil(() => customerManager.HasCustomerAtService());
         yield return new WaitUntil(() => orderSystem.IsOrderActive());
@@ -228,7 +229,7 @@ public class TutorialDirector : MonoBehaviour
         softDay = SoftOpening;
         if (softDay) CustomerManager.SoftLine = cm;    // the day's first six customers come in a set order
         if (os != null) os.maxConcurrentOrders = 1;   // one customer at a time: the demo's one customer, or all of the soft opening's day 1
-        ReplayRequested = false;
+        replay = ReplayRequested; ReplayRequested = false;
         if (!softDay && lm != null && lm.levelInfoText != null) lm.levelInfoText.text = "Day 0";   // the tutorial is day 0, not counted
         CustomerManager.HoldArrivals = true;           // until the light is on (demo) or the table is set (soft opening)
         BuildUi();
@@ -262,7 +263,7 @@ public class TutorialDirector : MonoBehaviour
         yield return null;
         while (DayBoard.Showing) yield return null;
         var game = SessionManager.Instance != null ? SessionManager.Instance.GetCurrentSession() : null;
-        if (game == null || !game.tutorialSeen) yield return WelcomeLines(Welcome1);   // the first time only, not on a replay
+        if (!replay && (game == null || !game.tutorialSeen)) yield return WelcomeLines(Welcome1);   // the first time only, not on a replay
 
         // the opening (owner, 28 November 2026): the light drops in and comes on, then the customer walks up and thinks as
         // in a real day, and the first banner shows with the order bubble

@@ -16,10 +16,9 @@ left over in the code and the store. Done items are removed (git history and `Do
   `UI/button_crunch_back.wav` (0.1 s, Mixkit too, since November 2026) is in it.
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
   analysis-log section 2, the report (Next, MVP cleared). Refused: plain words in the report's Next, nothing sent again without the owner.
-- [ ] **Small, found by the second reader of 2026.12.25:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay (`TutorialDirector`,
-  `tutorialSeen` is only set by Let's go, so "not on a replay" is not true). A few extra taps; nobody gets stuck.
-  And once, after the update, a player who has been in chapters 1 and 2 finds the table of the chapter not played last at the
-  default places (the old save held one table only); from then on both are kept.
+- [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
+  (`TutorialDirector.replay`), first in test build 2026.12.25 (1). And once, after the update, a player who has been in chapters 1 and 2 finds the
+  table of the chapter not played last at the default places (the old save held one table only); from then on both are kept.
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later").
   Their nine, on the report's Backlog: S1 `c13_village`, S2 `c14_globe`, S3 `c08b_two_dolls` (without the ginger man), S17
   `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
