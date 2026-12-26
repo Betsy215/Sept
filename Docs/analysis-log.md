@@ -135,7 +135,7 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 22 Dec | 127 | 16 | 3 | 2 | 0 | 0 | 5 | $0.038 | **Fewest who saw the game and opened the page in this table** (Apple read 23 December 20:50 UTC; it was not read in the morning, signed out). Search 88 saw, Browse 47; page views Browse 14, Search 2; downloads Browse 1, Search 1, Unavailable 1; crashes 0. The release-day Search spike is gone (F27). 3 players, all on 2026.12.17: France e98f7c (back, days 2-5, 4 ads logged, Unity 5), Ukraine 768c1e (opened, under a second), Vietnam 2a8855 (left at tutorial step 5). All 5 day ends three stars |
 | 23 Dec | 146 | 23 | 2 | 1 | 1 | 1 | 11 | **$0.42** | **Highest ad income of any day since at least 27 November** (F30); final, read 24 December. Search 97 saw, Browse 55; page views Browse 22, Search 1; both downloads from Search; crashes 0. One player, Indonesia 3222db (new, 2026.12.17, 15:01-15:52 UTC): days 1-6, 6 between-days ads and 2 coin videos logged, Unity 11 ads |
 | 24 Dec | 481 | 35 | 3 | 5 | 5 | 2 | 8 | $0.05 | **2026.12.23 live at 14:45 UTC (release day).** Search 430 saw, Browse 56; page views Browse 26, Search 9; downloads Browse 2, Search 1 (Vietnam, Saudi Arabia, Georgia); 3 redownloads, all US; 26 updates; crashes 0. New: US d3b223 (days 1-37, F31), US 3ccc94 (days 1-3), Vietnam eac379, Saudi Arabia 394876 and Philippines 978ff5 (2026.12.17) day 1. All 43 days ended with three stars |
-| 25 Dec | 257 | 16 | 1 | 2 | 2 | 1 | 5 | $0.08 | **2026.12.24 live at 20:16 UTC.** Apple read 26 December 21:40 UTC: Search 232 saw, Browse 32; page views Browse 12, Search 4; the download US, Search, iOS 27.2 (US 516e10); 0 redownloads, 26 updates, crashes 0; saw by country US 108, Indonesia 23, Malaysia 17, Philippines 15, Vietnam 11. Game and Unity Ads final: 4 players, 7 day ends. France e98f7c, the first save moved from 2026.12.17 to 2026.12.23: day 6. US 3ccc94 back: day 4, left on the Restart ad (F32). Taiwan c64086, new, on 2026.12.09: day 1. US 516e10, new, the first player of 2026.12.24 (21:50 UTC): days 1-5, two stars on each (F35) |
+| 25 Dec | 257 | 16 | 1 | 2 | 2 | 1 | 5 | $0.08 | **2026.12.24 live at 20:16 UTC.** Apple read 26 December 20:33 UTC: Search 232 saw, Browse 32; page views Browse 12, Search 4; the download US, Search, iOS 27.2 (US 516e10); 0 redownloads, 26 updates, crashes 0; saw by country US 108, Indonesia 23, Malaysia 17, Philippines 15, Vietnam 11. Game and Unity Ads final: 4 players, 7 day ends. France e98f7c, the first save moved from 2026.12.17 to 2026.12.23: day 6. US 3ccc94 back: day 4, left on the Restart ad (F32). Taiwan c64086, new, on 2026.12.09: day 1. US 516e10, new, the first player of 2026.12.24 (21:50 UTC): days 1-5, two stars on each (F35) |
 | 26 Dec (partial: the game to 20:10 UTC, Unity Ads to 16:00) | ? | ? | ? | 3 | 3 | 2 | 15 | $0.24 | New: Georgia 89e5b1 (2026.12.23, all 12 days of chapter 1 in 37 minutes), Vietnam 694588 (2026.12.24, day 1), US c174aa (2026.12.24, days 1-9, 7 ads watched, $0.20). Back: US 516e10 (days 6-11), Malaysia 32078a (first played 19 November; old save on 2026.12.23, days 3-4). 38 day ends. Stars on 2026.12.24: F35. Both US players closed the app on the ad before day 10 (F32) |
 
 Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC); 17-19 December read 20 December (17:30 UTC; Apple now gives 303 for 11 December, the row keeps the 301 read then). Cohort columns for the last three days can still grow.
@@ -557,7 +557,7 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
 - **Changed in the tools:** 2d36a3 joins the devices left out (`build_checks.py`, `checks.sql`, `Docs/analysis.md`).
 - **New / grown:** F35 new; F32 grows (the ad before day 10). No game change proposed: two players.
 - Card: `an1226` in the report's Analysis.
-- **Second read, 21:40-21:50 UTC, after the owner signed in to App Store Connect and asked for more detail** ("on the analysis, do it more
+- **Second read, 20:33-20:40 UTC (12:33 pm Pacific), after the owner signed in to App Store Connect and asked for more detail** ("on the analysis, do it more
   in details", "how does the ab test go so far?"). Apple's timeseries (12-25 December, by source, country, iOS version), the page test's
   page, and every event of every player since 25 December again. No game event after 26 December 15:47 UTC.
   - **Apple, 12 to 25 December, a day:** saw 184, 171, 145, 151, 163, 149, 150, 135, 144, 568, 127, 147, 481, 257; page 36, 45, 31, 31, 28,
@@ -590,6 +590,8 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   - **89e5b1's last event** is `adSlot` 13 `dayStart` `betweenOff`, 15 seconds after day 12: Play on chapter 2's first day, no `dayStarted`
     after it. Whether chapter 2's tutorial steps were seen was not read.
   - Card: `an1226`, rewritten player by player; the answers on the ads' places and the page test are Q&A cards `qaads`, `qaab`.
+  - The day's noon job fired late, at 21:04 UTC, 25 minutes after this read: nothing read a third time; this entry is the day's analysis.
+    2026.12.25 and the App Store event were both still WAITING_FOR_REVIEW then.
 
 ### 25 December 2026, noon job (read 20:59-21:01 UTC): nothing new since the two reads of the morning
 
