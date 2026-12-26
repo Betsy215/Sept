@@ -1,7 +1,7 @@
 # TODO
 
-Open items as of 25 December 2026, evening. Branch `worktree-recipe-flow` is 2026.12.25 (0), with Apple since 5:57 pm PST; the live
-game is 2026.12.24 (2) until it is approved. The report's Next and Current hold the owner's asks; this file holds what is
+Open items as of 26 December 2026, afternoon. The live game is 2026.12.25 (0), since 26 December 1:46 pm PST, from branch
+`worktree-recipe-flow`; the branch is ahead of it (the report's MVP lists by what). The report's Next and Current hold the owner's asks; this file holds what is
 left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
@@ -33,12 +33,10 @@ left over in the code and the store. Done items are removed (git history and `Do
 - [ ] **The owner's notes of 26 December 2026, afternoon.** Built for the release after 2026.12.25, in no test build yet: the guest's plate in chapter 3 is white again with a yellow band
   (`cur.plate26w.*`; two more decorations drawn). **Waiting for a pick:** the shop is B2, the white case; four price tags for it and B3 without the gingham runner (`cur.shop26c.*`; painters in
   `Store/ui/shop_window_2026-12-26/round3`: `tags.py` on `more.py` and `mock.py`). In those drawings a price the wallet can pay is dark and the others red, as `ShopItemController` does.
-  **"yes icons" came at 1:32 pm:** the product page test is stopped; the icon-only test (A the red icon, B the sky icon on the live pictures, half each) is made but not with Apple yet: two
-  submissions were in review already (the release and the event). `python3 -I Docs/tools/asc_ppo.py submit --icons` once one is through, then `status` until it runs
-  (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it is sent and when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
+  **"yes icons" came at 1:32 pm:** the product page test is stopped; the icon-only test (A the red icon, B the sky icon on the live pictures, half each) is with Apple's review since 1:48 pm
+  (it had to wait until 2026.12.25 was live: Apple reviews two submissions at a time). `python3 -I Docs/tools/asc_ppo.py status` until it runs, `start --icons` if it is approved without a start
+  (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
   review and sending it again. The owner asked why the Extra mug adds $ 1 (answer on the report; `qa.mug26.out` would take it out in the next release).
-- [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
-  analysis-log section 2, the report's Next (its MVP already holds only what comes after it). Refused: plain words in the report's Next, nothing sent again without the owner.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
   (`TutorialDirector.replay`), first in test build 2026.12.25 (1). And once, after the update, a player who has been in chapters 1 and 2 finds the
   table of the chapter not played last at the default places (the old save held one table only); from then on both are kept.

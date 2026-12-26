@@ -220,9 +220,11 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 - `reviewRequired` is true for it too, although it has no pictures of its own.
 - **Apple takes two review submissions of a platform at a time** (`MAX_IN_REVIEW_SUBMISSIONS_PER_PLATFORM_LIMIT_REACHED`,
   "maximum limit of 2 in-flight"). On 26 December the release 2026.12.25 (in review) and the App Store event (waiting)
-  filled both, so the test's submission `bd16f3ef-2124-45bf-adf5-f65549f38353` stays open, `READY_FOR_REVIEW`, with the experiment in
-  it. `submit --icons` again once one of the two is through (an hourly job of the session tries; it reuses the open
-  submission). Until the test runs, every visitor sees A.
+  filled both, so the test's submission `bd16f3ef-2124-45bf-adf5-f65549f38353` stayed open, `READY_FOR_REVIEW`, with the experiment in
+  it (the experiment's own state read `READY_FOR_REVIEW` too). `submit --icons` again reuses the open submission.
+- **Sent 26 December 2026, 1:48 pm Pacific** (21:48:38 UTC), two minutes after 2026.12.25 went live and freed a place: submission and
+  experiment `WAITING_FOR_REVIEW`. The first test started by itself on approval; if this one reads `APPROVED` without a `startDate`,
+  `start --icons`. Until the test runs, every visitor sees A.
 - Not known yet: whether Apple accepts a treatment without a localization at review. If it is refused for that, add an
   en-US localization (it copies the live pictures; they then stay as they were on that day, as B's did in the first test).
 
@@ -230,8 +232,12 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.25 (build 0): the owner's play-test notes of 25 December. SUBMITTED 25 December 2026, 5:57 pm PST (26 December 01:57 UTC),
-WAITING_FOR_REVIEW then; live by itself once approved.**
+**2026.12.25 (build 0): the owner's play-test notes of 25 December. LIVE since 26 December 2026, 1:46 pm PST (21:46 UTC). Submitted
+25 December 2026, 5:57 pm PST (26 December 01:57 UTC); review and release took 19.8 hours (in review from about 1:30 pm).**
+
+- Live: Apple's lookup shows 2026.12.25, `currentVersionReleaseDate` 2026-12-26T21:46:27Z; `asc_release.py 2026.12.25 status` reads
+  READY_FOR_DISTRIBUTION. Header E3 read on the live version's page ("1 of 1 Header Asset"). Its train is closed: the next test
+  build takes its build day as the version.
 
 - Owner's yes, in chat, 25 December 2026: "let's draft rlease and send it out, for what's new, keep the same as last time."
 - In it: the wooden day clock in all chapters, the redrawn decorating plates, chapter 3's sounds, sound and a quiet motor on the map, the
