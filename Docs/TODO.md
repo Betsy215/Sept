@@ -10,10 +10,9 @@ left over in the code and the store. Done items are removed (git history and `Do
   December 14:00 UTC to 27 January 2027. Look with `asc_event.py status`; if Apple refuses it, tell the owner on the report with a proposal and
   send nothing again without their word. The nomination's text is approved (24 December 2026) and waits for the theme and month of the next
   chapter (`Store/event_2026-12-24`).
-- [ ] **The owner's twelve play-test notes of 25 December 2026: built, and their second look of the same evening built too** (wooden clock,
-  one bite, motor 4 and quiet, "fresh pastries", cloth sound A stays, both ads at a replay after a switch). Shown again on the report's
-  Current: `cur.pt26clock`, `cur.pt26bite`, `cur.pt26truck`. The motor is a Mixkit sound and stays out of git (public repo);
-  `UI/button_crunch_back.wav` (0.1 s, Mixkit too, since November 2026) is in it.
+- The owner's twelve play-test notes of 25 December 2026 are done and seen (their ticks, 26 December, 9:02 am: clock, one bite, motor
+  good). They are in 2026.12.25. The motor is a Mixkit sound and stays out of git (public repo); `UI/button_crunch_back.wav` (0.1 s, Mixkit
+  too, since November 2026) is in it.
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
   analysis-log section 2, the report (Next, MVP cleared). Refused: plain words in the report's Next, nothing sent again without the owner.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
@@ -25,8 +24,9 @@ left over in the code and the store. Done items are removed (git history and `Do
   `Store/cchapter_2026-12-24_deco/items`. The code (`CabinDecor`) stays, without art it makes nothing; when they decide, put the
   pieces and places in `game_art.py`'s SET, run it, paste its rows. The eight as built: commit `37dc0eb9`.
 - [ ] **Chapters of 15 days (12 main, 3 bonus): a plan, NOT in the game** (the owner, 24 December 2026: "i am not going to change yet,
-  but i might in future"). Days, star lines, prices, seven new upgrades, what building it takes: `Docs/chapters-15-days-2026-12-24.md`;
-  tools in `Docs/tools/chapters15/`; report: Mechanisms section 8 and a card in Current (`cur.ch15.*`). Build only on the owner's word.
+  but i might in future"; 26 December, tick: "Good: keep this as the plan"). Not answered: the seven upgrades, the special days, the easier try
+  after a day without a star (my pick: yes to all three); ask when it is built. Days, star lines, prices, seven new upgrades, what building it takes: `Docs/chapters-15-days-2026-12-24.md`;
+  tools in `Docs/tools/chapters15/`; report: Mechanisms section 8 and a line in Backlog. Build only on the owner's word.
   Played on the final star lines by two robots, 25 December: they hold (typical 118 of 135 stars, slow 60, at most 4 tries a day). My
   suggestion: chapter 3's one-star line $ 6 lower from day 8 on.
 - [ ] **Local main checkout behind GitHub.** Main on GitHub is the live game since 24 December 2026 (`c522f7c8`).
