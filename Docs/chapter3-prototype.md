@@ -322,7 +322,7 @@ First stage: the same play, inside `GameSceneOne`.
   chapter past `Count`, so the store game counts as before. `LevelManager.Start` runs `Chapter3Start` when the
   session's current day lies in chapter 3 (`IsChapter3Day`); `Chapter3DayDone` saves the day like `OnLevelComplete`
   (`OnLevelCompleted`, `RecordLevelStars`, `AnalyticsLog.DayFinished`). Restart and the day-end card are the game's.
-- **Map:** chapter 3's page is `MapScreen` page 2: `StarsCh3` (the Big Dipper, seven main days and three bonus days),
+- **Map:** chapter 3's page is `MapScreen` page 2: `StarsCh3` (Capricorn since 26 December 2026; it was the Big Dipper),
   `Resources/Map/bg_ch3` (Gemini's winter cabin at night, provisional) and `title_ch3` (made by `Docs/tools/ch3map_art.py`: the job script
   of 21 December, from chapter 2's banner). In test builds a tap on the place opens it free
   (`SessionManager.OpenChapter3ForTest`, save field `chapter3Claimed`); it has no price in stars yet.

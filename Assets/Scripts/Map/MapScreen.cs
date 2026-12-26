@@ -45,16 +45,17 @@ public class MapScreen : MonoBehaviour
         new Vector2(760, 700), new Vector2(860, 650), new Vector2(650, 520), new Vector2(560, 450), new Vector2(480, 560),
         new Vector2(420, 680), new Vector2(360, 800)
     };
-    // Chapter 3's constellation (21 December 2026, provisional): the Big Dipper over the snow, its seven stars the seven
-    // main days (handle first), the three bonus days above it. 1080x1920 design space.
+    // Chapter 3's constellation: Capricorn, the winter sign, a mountain goat (owner, 26 December 2026: "give chapter 3 a zodiac
+    // name as well same as other chapter and make the shape of level map to match that zodiac"); it was the Big Dipper, no
+    // zodiac sign. The real stars as they stand in the sky, stretched to the page's height, the steps evened out: 1 Algedi (the
+    // horn), 2 Dabih, 5 psi, 6 omega (the foot), 7 star 24, 8 zeta, 9 epsilon, 10 Deneb Algedi (the tail), 11 Nashira, 12 iota,
+    // 13 theta; 3, 4, 14 and 15 lie on the lines between. Capricorn is a closed shape: one more line leads from day 15 back
+    // to day 2 (Build). Twelve main days, three bonus days. 1080x1920 design space.
     private static readonly Vector2[] StarsCh3 =
     {
-        // twelve days since 21 December 2026: the ten places as main days, two bonus places further on
-        // spread over the page's height like chapters 1 and 2 (owner, 22 December 2026 evening: "the background is just
-        // background ... right now the levels are squeezed down to the bottom"): the old places' heights 960-1560 mapped to 450-1520
-        // fifteen days since 23 December 2026 (12 main, 3 bonus): fifteen places at even steps along the same path (the twelve
-        // places were 170,1520 320,1288 470,1199 610,1056 650,1324 850,1360 880,1056 930,771 790,628 630,700 480,539 330,450)
-        new Vector2(170, 1520), new Vector2(267, 1371), new Vector2(388, 1247), new Vector2(500, 1168), new Vector2(618, 1070), new Vector2(645, 1292), new Vector2(793, 1350), new Vector2(862, 1241), new Vector2(879, 1064), new Vector2(909, 888), new Vector2(889, 729), new Vector2(757, 643), new Vector2(604, 672), new Vector2(482, 542), new Vector2(330, 450)
+        new Vector2(955, 470), new Vector2(925, 625), new Vector2(850, 835), new Vector2(775, 1045), new Vector2(700, 1255),
+        new Vector2(630, 1420), new Vector2(480, 1290), new Vector2(320, 1130), new Vector2(220, 960), new Vector2(120, 765),
+        new Vector2(255, 800), new Vector2(400, 815), new Vector2(535, 840), new Vector2(665, 775), new Vector2(795, 700)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
@@ -923,6 +924,17 @@ public class MapScreen : MonoBehaviour
             line.raycastTarget = false;
             if (revealNow && i + 1 >= bonusFrom) { bonusLines.Add(rt); rt.localScale = new Vector3(0f, 1f, 1f); }   // grows in the reveal
         }
+        // Capricorn closes: from its last day back to day 2, there with the bonus days (26 December 2026)
+        if (page == 2 && bonusOpen && Stars.Length > 2)
+        {
+            var a = P(Stars[Stars.Length - 1]); var b = P(Stars[1]);
+            var line = NewImage("LineClose", canvasRect, null); line.raycastTarget = false;
+            line.color = allDone ? new Color(1f, 0.965f, 0.86f, 1f) : new Color(0.9f, 0.88f, 0.82f, 0.55f);
+            var rt = line.rectTransform; rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(Vector2.Distance(a, b), allDone ? 6f : 4f); rt.anchoredPosition = (a + b) / 2f;
+            rt.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg);
+            if (revealNow) { bonusLines.Add(rt); rt.localScale = new Vector3(0f, 1f, 1f); }   // after the last bonus day (RevealBonus)
+        }
 
         // Days
         for (var i = 0; i < Stars.Length; i++)
@@ -1305,6 +1317,12 @@ public class MapScreen : MonoBehaviour
             }
             dot.localScale = Vector3.one; dot.localRotation = Quaternion.identity;
             yield return new WaitForSeconds(0.12f);
+        }
+        // a line more than days: the one that closes the shape (chapter 3)
+        for (var d = bonusDots.Count; d < bonusLines.Count; d++)
+        {
+            for (var t = 0f; t < 0.32f && bonusLines[d] != null; t += Time.deltaTime) { bonusLines[d].localScale = new Vector3(Mathf.SmoothStep(0f, 1f, t / 0.32f), 1f, 1f); yield return null; }
+            if (bonusLines[d] != null) bonusLines[d].localScale = Vector3.one;
         }
         yield return new WaitForSeconds(0.9f);
         for (var t = 0f; t < 0.3f && banner != null; t += Time.deltaTime) { banner.rectTransform.localScale = Vector3.one * (1f - t / 0.3f); yield return null; }

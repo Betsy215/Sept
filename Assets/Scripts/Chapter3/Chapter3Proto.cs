@@ -1454,7 +1454,26 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             }
         if (plateOn)
         {
-            var pl = Img(empty ? "Crumbs" : "Plate", t, P(empty ? "table_plate" : "table_cookies"), new Vector2(px, empty ? -1f : 0f), empty ? new Vector2(150f, 36f) : new Vector2(150f, 38f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
+            var clean = empty ? null : P("table_plate_clean");
+            var pl = Img(empty ? "Crumbs" : "Plate", t, empty ? P("table_plate") : clean ?? P("table_cookies"), new Vector2(px, empty ? -1f : 0f), empty ? new Vector2(150f, 36f) : new Vector2(150f, 38f)); pl.raycastTarget = false;   // flattened to the table top's oval (round 5)
+            if (clean != null) for (var k = 0; k < cookies.Count && k < 2; k++) OnGuestPlate(pl.rectTransform, cookies[k], k, cookies.Count);
+        }
+    }
+    /// The cookies this guest ordered, on their own plate (owner, 26 December 2026: "show the cookies customer orders to be on
+    /// the plate on table instead of a fixed sprite"; until then one painted picture of a tree, a man and a mitten): the
+    /// order bubble's pictures, turned a little and then flattened to the plate's angle, each on a soft shadow. An order has
+    /// one or two cookies.
+    private void OnGuestPlate(RectTransform plateRect, Item it, int k, int count)
+    {
+        var two = count > 1; var at = !two ? new Vector2(0f, 2f) : k == 0 ? new Vector2(-27f, 3f) : new Vector2(27f, 1f);
+        var turn = !two ? 12f : k == 0 ? 14f : -12f;
+        for (var shade = 1; shade >= 0; shade--)
+        {
+            var go = new GameObject(shade == 1 ? "CookieShade" : "GuestCookie", typeof(RectTransform)); var lie = (RectTransform)go.transform; lie.SetParent(plateRect, false);
+            lie.anchorMin = lie.anchorMax = new Vector2(0.5f, 0.5f); lie.anchoredPosition = at + shade * new Vector2(-1.5f, -1.7f); lie.sizeDelta = Vector2.zero; lie.localScale = new Vector3(1f, 0.48f, 1f);
+            var v = CookieView(lie, new Cookie { shape = it.shape, steps = Designs[it.design].steps }, true, two ? 74f : 88f, Vector2.zero);
+            v.localRotation = Quaternion.Euler(0f, 0f, turn);
+            if (shade == 1) v.Find("base").GetComponent<Image>().color = new Color(0.12f, 0.07f, 0.04f, 0.3f);
         }
     }
 

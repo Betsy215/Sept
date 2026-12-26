@@ -92,7 +92,9 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
 
 One page per chapter on its own canvas (1080 x 1920, Expand), pictures in `Resources/Map` (`bg_ch1..3`,
 `title_ch1..3`). Star positions, one place per day: `Stars` (Scorpio) and `StarsCh2` (Cancer) 12 each, `StarsCh3`
-15 (fifteen places at even steps along the path of its old twelve, 23 December 2026). A page draws as many days as
+15 (Capricorn since 26 December 2026, the owner's wish for a zodiac sign like the others; the Big Dipper before: the real stars as they
+stand in the sky, evened out, day 1 the horn, 6 the foot, 10 the tail; the line `LineClose` leads from day 15 back to day 2 and comes with
+the bonus days; the title is painted by `Docs/tools/ch3map_art.py --title`). A page draws as many days as
 its list has places, so a longer chapter needs a longer list. No page arrows (`ChapterArrows` false); a button at the left edge leads back to the game map
 (`BackToWorldButton`).
 
