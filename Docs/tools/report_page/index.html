@@ -98,50 +98,16 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
-<div class="card" id="qasame">
-<p style="margin-top:0"><b>Is the test build the same as the one in the App Store right now?</b> <small>26 December</small></p>
-<p><b>No. Please test the one on TestFlight.</b> The App Store still has the older game, without your notes of 25 December.</p>
-<ul>
-<li><b>App Store, 2026.12.24:</b> the old game. No new clock, a silent map, the old beach table.</li>
-<li><b>With Apple, 2026.12.25 (0):</b> all your notes. It replaces the one in the store once approved.</li>
-<li><b>TestFlight, 2026.12.25 (1):</b> the same game as (0), plus the test buttons, stars and money, and no welcome lines on a tutorial Replay.</li>
-</ul>
-<p><b>To see exactly what players will get,</b> take 2026.12.25 (0) on TestFlight: open the game there, then Previous Builds.</p>
-</div>
-<div class="card" id="qaadclose">
-<p style="margin-top:0"><b>Why is an ad not counted when the player closes the app?</b> <small>25 December</small></p>
-<p><b>Unity counts it. Only our own log misses it:</b> the iPhone pauses the game during an ad, so a player who closes the app then leaves no line. I can write one just before each ad opens.</p>
-<ul class="checks"><li><label><input type="checkbox" data-id="qa.adlog.do"> <span><strong>Add that line, next version</strong></span></label></li></ul>
-</div>
 </div>
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <!--INPROGRESS-->
 <p>Nothing waits for you here.</p>
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
-<p><b>In 2026.12.25, with Apple since 25 December:</b></p>
+<p><b>New since 2026.12.25, not released yet:</b></p>
 <!--NEXTRELEASE--><ol style="margin:4px 0 6px 20px;padding:0">
-<li><b>Ad at every chapter switch,</b> before that chapter&rsquo;s level map. Never when the same chapter opens again.</li>
-<li><b>Extra mug:</b> a guest who had a cocoa tips $6, not $5. <b>Big baking sheet:</b> $150, was $300.</li>
-<li><b>Settings</b> open while the game is paused.</li>
-<li><b>Food on the table and the coffee machine</b> keep their exact places from day to day.</li>
-<li><b>New Game:</b> each chapter gets its opening fanfare again.</li>
-<li><b>Kitchen:</b> on a full counter the choux tray and the mixer no longer land on each other.</li>
-<li><b>Big decorating tray:</b> its shop picture is the tray from the game.</li>
-<li><b>Tutorial notes</b> lie in the middle of the screen.</li>
-<li><b>Store description:</b> the two lines on recipes and customers that come with the days.</li>
-<li><b>Clock:</b> the wooden cabin, redrawn in our style, in all three chapters.</li>
-<li><b>Decorating plates:</b> redrawn with the thick line.</li>
-<li><b>Chapter 3 sounds:</b> one bite for a served cookie, a cloth for table cleaning, the coffee bag&rsquo;s sound for the cocoa refill.</li>
-<li><b>Cocoa bag:</b> its whole shadow while it pours.</li>
-<li><b>Map:</b> you hear it now, the unlock fanfare too. A quiet motor while the truck drives.</li>
-<li><b>Chapter 2:</b> ice cream at the top centre of the table, a kitchen without overlaps.</li>
-<li><b>Each chapter</b> keeps its own table and kitchen.</li>
-<li><b>Welcome lines</b> at the start of chapters 1 and 2.</li>
+<li><b>Tutorial Replay,</b> chapters 1 and 2: no welcome lines the second time.</li>
 </ol><!--/NEXTRELEASE-->
-<p><small>Once, right after the update: a player who has been in chapters 1 and 2 finds the food in one of them back at its starting places.</small></p>
-<p><b>In the one after it:</b></p>
-<ol style="margin:4px 0 6px 20px;padding:0"><li><b>Tutorial Replay</b> in chapters 1 and 2 without the welcome lines. In the test build already.</li></ol>
 
 <h2 id="backlog"><span class="n">5</span>Backlog</h2>
 <div class="card" id="bl15">

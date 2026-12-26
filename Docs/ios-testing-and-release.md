@@ -91,6 +91,7 @@ the archives of store-released builds only.
 5. `python3 -I Docs/tools/asc_release.py <ver> auto`: release by itself once approved (AFTER_APPROVAL), when the owner
    wants that (they did for 2026.11.20 and 2026.11.24). Without it the version waits for `release`.
 6. `python3 -I Docs/tools/asc_release.py <ver> submit`: creates (or reuses) the review submission and submits.
+   **The same turn, the report's MVP:** the sent version's list moves to its record in section 6, MVP keeps only what is not in it (owner, 26 December 2026).
 7. **Watch** with `asc_release.py <ver> status` (WAITING_FOR_REVIEW, IN_REVIEW, PENDING_DEVELOPER_RELEASE,
    READY_FOR_DISTRIBUTION). Review took hours to a day so far. A manual-release version goes out with
    `asc_release.py <ver> release`. Once live, the date's train is closed: the next test build takes the next date.
@@ -140,7 +141,7 @@ pass once.)
 - [ ] Owner's yes for the release, their What's New words in `asc_release.py`
 - [ ] Store build made with `Chapter.StoreBuild` true in its own commit, and set back to false right after (section 2, step 0)
 - [ ] Only What's New changes unless the owner named other texts; pictures and video only after they approved them
-- [ ] `create`, `build <n>`, pictures and video (`asc_media_rNN.py ... --go`), (`auto`), `submit`; status watched; MANUAL section 1, the release record (section 6), `Docs/analysis-log.md` section 2 and the report's Release section updated
+- [ ] `create`, `build <n>`, pictures and video (`asc_media_rNN.py ... --go`), (`auto`), `submit`; the report's MVP updated the same turn (only unreleased changes stay); status watched; MANUAL section 1, the release record (section 6), `Docs/analysis-log.md` section 2 and the report's Release section updated
 - [ ] Header checked on the version page and on the live day
 - [ ] First release with the second icon (see 5): after it is live, set up the product page test in App Store Connect
 
@@ -220,7 +221,24 @@ WAITING_FOR_REVIEW then; live by itself once approved.**
 - Owner's yes, in chat, 25 December 2026: "let's draft rlease and send it out, for what's new, keep the same as last time."
 - In it: the wooden day clock in all chapters, the redrawn decorating plates, chapter 3's sounds, sound and a quiet motor on the map, the
   beach table and kitchen, every chapter its own table and kitchen, welcome lines in chapters 1 and 2, an ad at every switch to
-  another chapter, the small fixes of 24 December (the report's MVP is the full list).
+  another chapter, the small fixes of 24 December. The full list, as it stood in the report's MVP:
+  1. Ad at every chapter switch, before that chapter's level map. Never when the same chapter opens again.
+  2. Extra mug: a guest who had a cocoa tips $6, not $5. Big baking sheet: $150, was $300.
+  3. Settings open while the game is paused.
+  4. Food on the table and the coffee machine keep their exact places from day to day.
+  5. New Game: each chapter gets its opening fanfare again.
+  6. Kitchen: on a full counter the choux tray and the mixer no longer land on each other.
+  7. Big decorating tray: its shop picture is the tray from the game.
+  8. Tutorial notes lie in the middle of the screen.
+  9. Store description: the two lines on recipes and customers that come with the days.
+  10. Clock: the wooden cabin, redrawn in our style, in all three chapters.
+  11. Decorating plates: redrawn with the thick line.
+  12. Chapter 3 sounds: one bite for a served cookie, a cloth for table cleaning, the coffee bag's sound for the cocoa refill.
+  13. Cocoa bag: its whole shadow while it pours.
+  14. Map: you hear it now, the unlock fanfare too. A quiet motor while the truck drives.
+  15. Chapter 2: ice cream at the top centre of the table, a kitchen without overlaps.
+  16. Each chapter keeps its own table and kitchen.
+  17. Welcome lines at the start of chapters 1 and 2.
 - Checks: every note was tested in the editor the same day; a second reader went through the whole diff (nothing that blocks; two small
   things, `Docs/TODO.md`); a save in the live version's format (`session_pt_m24f`: chapter 2 day 4, $ 211, 41 stars) loaded into the
   store build's code: money, stars, foods and chapter 2's table kept, chapter 1 opens on its default table once, both kept from then on, the kitchen

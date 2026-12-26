@@ -24,8 +24,10 @@ the owner's question goes in Q&A):
    the C chapter work lives here too.
 3. **MVP**: only the changes that go into the NEXT release, one line each (owner, 25 December 2026: "this section is to
    track the current changes so we know what changes we have for next release, so clear and only keep record of this").
-   Approved Current cards move here. Once a version is sent to Apple its lines leave; its record is in
-   `Docs/ios-testing-and-release.md` section 6. Older text: `Docs/history/report_mvp_2026-12-25.html`.
+   Approved Current cards move here. **Sending a version to Apple and updating MVP are one step** (owner, 26 December
+   2026: "everytime we push a releae out, this section need to be updated ... i only want to see the new changes, that has
+   not been release yet"): the same turn, its lines go to the release record (`Docs/ios-testing-and-release.md` section 6)
+   and leave the page; do not wait until it is live. Older text: `Docs/history/report_mvp_2026-12-25.html`.
 4. **Backlog**: one check list; items leave only when the owner says so.
 5. **Analysis**: store and ads numbers only (App Store Connect, Unity Analytics/Ads), UTC; each refresh replaces the
    last. Exclude the owner's own phone from player counts (production USER_ID `ec14c6a5031c84057b578cfdccaa95c1`).

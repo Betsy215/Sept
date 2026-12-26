@@ -13,8 +13,10 @@ left over in the code and the store. Done items are removed (git history and `Do
 - The owner's twelve play-test notes of 25 December 2026 are done and seen (their ticks, 26 December, 9:02 am: clock, one bite, motor
   good). They are in 2026.12.25. The motor is a Mixkit sound and stays out of git (public repo); `UI/button_crunch_back.wav` (0.1 s, Mixkit
   too, since November 2026) is in it.
+- Idea, asked on the report 25 December 2026, Q&A cleared 26 December without a tick: a log line just before an ad opens, so an ad the player
+  closes the app on is in our own data (`InterstitialAdService`; today the line comes after the ad). Not built.
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
-  analysis-log section 2, the report (Next, MVP cleared). Refused: plain words in the report's Next, nothing sent again without the owner.
+  analysis-log section 2, the report's Next (its MVP already holds only what comes after it). Refused: plain words in the report's Next, nothing sent again without the owner.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening
   (`TutorialDirector.replay`), first in test build 2026.12.25 (1). And once, after the update, a player who has been in chapters 1 and 2 finds the
   table of the chapter not played last at the default places (the old save held one table only); from then on both are kept.

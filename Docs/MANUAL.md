@@ -27,8 +27,8 @@ submission, release or store-text change needs the owner's yes again.**
 **2026.12.25 with store build (0) is WITH APPLE since 25 December 2026 5:57 pm PST** (the owner in chat: "let's draft rlease and send it
 out, for what's new, keep the same as last time."), live by itself once approved: the owner's twelve play-test notes of 25 December
 (clock, sounds, plates, beach table and kitchen, welcome lines), the ad at a chapter switch, the small fixes of 24 December. Store build
-commit `08bdeef3`; record: `Docs/ios-testing-and-release.md` section 6. Once it is live: this section, the header check, the report's MVP
-cleared. Test builds are 2026.12.25 (n) until then, a later date after. The App Store event is with Apple too (`Docs/TODO.md`).
+commit `08bdeef3`; record: `Docs/ios-testing-and-release.md` section 6. Once it is live: this section and the header check
+(the report's MVP already holds only what comes after it). Test builds are 2026.12.25 (n) until then, a later date after. The App Store event is with Apple too (`Docs/TODO.md`).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
@@ -122,7 +122,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
    scrolling on their MacBook). Source, structure and update recipe: `Docs/tools/report_page/README.md`.
    The structure is fixed (owner, 9 November: "the report had fixed sections ... stop keep changing it"):
    **Next** (You / Me), **Q&A** (the owner's questions, newest first), **Current** (today's work, newest first),
-   **MVP** (only the changes for the next release, owner 25 December 2026), **Backlog**, **Analysis** (store and ads numbers only), **Marketing** (since 18 November 2026: the App
+   **MVP** (only changes not released yet; updated the same turn a release is sent to Apple, owner 26 December 2026), **Backlog**, **Analysis** (store and ads numbers only), **Marketing** (since 18 November 2026: the App
    Store page, ratings, keywords, events; always there), plus two pages that "clear the report" never touches:
    **Visuals** (real captures) and **Mechanisms** (game data in numbers: prices, kitchen times, days, customers per
    day, day lengths and money). The C chapter page existed 19 to 24 November 2026; the owner removed it ("this becomes
