@@ -192,7 +192,6 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
   - Store page in Indonesian, Vietnamese and Thai.
   - Short videos, a Reddit post and a press email at the winter launch.
 - **Owner's decisions, 8 December 2026 (report ticks):** balance of chapter 1 days 6-10 (B1 of Docs/history/review-2026-12-07-playtest.md): **keep as it is** (cur.bal1207.keep). Unity 6 + Xcode 27 TestFlight build 2026.12.07 (2): **looks good, use it from the next release** (cur.sdk1207.good): merge branch `sdk27-unity6` into main.
-- **Open, from the 8 December funnel analysis** (report Marketing card mkfunnel, numbers in Docs/history/report_analysis_marketing_2026-12-07.html): icon test old vs new with Apple's Product Page Optimization (both icons in one build; ticks mk.funnel1208.icontest / .oldicon, not answered yet); ideas for keeping players after day 1 (mk.funnel1208.day1).
 - **Parked 7 December 2026:** semi-realistic customer art (semi clay etc.); the owner said "never mind". Samples in ../Store/characters/style_2026-12-07.
 
 ## 23 December 2026 night (branch worktree-recipe-flow)
