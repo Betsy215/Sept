@@ -50,13 +50,9 @@ public partial class Chapter3Proto
 
     private IEnumerator Tutorial()
     {
-        // after the day's cards ("New cookie!", "We're open!")
+        // the first thing of the day: the "New cookie!" cards and their demo come after it (FreshDay, 26 December 2026)
         yield return null;
-        for (var pass = 0; pass < 2; pass++)   // twice: the "New cookie!" card hands over to the day board
-        {
-            while (RecipeCard.Running || DayBoard.Showing || DemoRunning) yield return null;   // and the new cookies' demo (24 December 2026)
-            yield return new WaitForSeconds(0.4f);
-        }
+        yield return new WaitForSeconds(0.8f);
         TutorialUi();
 
         // ---- the welcome: six stickers, one by one, a tap for the next (owner, 23 December 2026) ----
@@ -157,7 +153,7 @@ public partial class Chapter3Proto
                 if (phase == 1 && (onPlate == null || full)) phase = 2;                // it is back (or cannot come back)
                 if (phase == 0)
                 {
-                    var from = shapesOpen > 1 && tray[1] > 0 ? 1 : tray[0] > 0 ? 0 : -1;
+                    var from = tray[0] > 0 ? 0 : shapesOpen > 1 && tray[1] > 0 ? 1 : -1;   // a tree, the cookie the player knows: the other one has its card after the tutorial
                     var cream = onBoard != null && onBoard.steps.Length == 0 ? FirstCream(onBoard.shape) : -1;
                     if (cream >= 0) Guide("Tap the " + CreamName(cream) + " cream, then the cookie", tool == cream ? onBoard.view : toolRt[cream]);
                     else if (onBoard != null) Guide("Tap the holding plate: the cookie waits there", plateRt);
@@ -213,7 +209,8 @@ public partial class Chapter3Proto
         KitchenDay.End();
         liveStars = -1; trashed = 0;
         BeginDay(shapesOpen, creamsOpen);
-        DayBoard.Show(false);
+        var cards = cardsAfterTutorial; cardsAfterTutorial = null;   // the day's "New cookie!" cards and demo, then "We're open!"
+        if (cards != null && cards.Count > 0) StartCoroutine(ShapeCard(cards)); else DayBoard.Show(false);
     }
 
     // The welcome, word for word (owner, 23 December 2026)

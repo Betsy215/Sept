@@ -56,8 +56,8 @@ public class GamePhaseManager : MonoBehaviour
     /// day 2, on the table and in the kitchen, and on no later day (owner, 19 November 2026: "let's show drag to
     /// arrangement banner the first time player needs to do this, that is level 2. for the other levels we won't show").
     /// In the kitchen the card sits low, over the opening under the counter, clear of the coffee bags and the table.
-    /// It waits for the "New recipe!" card, which used to open over it (26 December 2026).
-    public bool HintDue => FirstArrangement && !RecipeCard.Due && !RecipeCard.Running;
+    /// The day's "New recipe!" card comes after it (26 December 2026, RecipeCard.WaitsForLessons).
+    public bool HintDue => FirstArrangement && !RecipeCard.Running;
     /// The first arrangement a player meets, whatever is on the screen now.
     public bool FirstArrangement => SessionManager.Instance != null && SessionManager.Instance.ArrangeTutorialDue && !SkipsArrangement
                            && currentPhase == GamePhase.ARRANGEMENT && FindObjectOfType<TutorialDirector>() == null
@@ -143,7 +143,7 @@ public class GamePhaseManager : MonoBehaviour
         EnableArrangementMode();
         DisableGameplaySystems();
         arrangmentUI.gameObject.SetActive(true);
-        ShowHint(true);   // after the things have their places: its lesson moves one of them (26 December 2026; it came first)
+        ShowHint(false); if (hintSoon != null) StopCoroutine(hintSoon); hintSoon = StartCoroutine(HintSoon());
 
         // Initial button state check
         StartCoroutine(DelayedButtonStateUpdate());
@@ -155,6 +155,11 @@ public class GamePhaseManager : MonoBehaviour
 
         if (SkipsArrangement) { firstDaySkipped = true; StartCoroutine(SkipArrangement()); }
     }
+
+    /// The first arrangement's hint comes a moment after the day is laid out: its lesson moves one of the things, and this
+    /// phase is started twice on a load (26 December 2026; until then the day's card stood over the table meanwhile).
+    private Coroutine hintSoon;
+    private IEnumerator HintSoon() { yield return new WaitForSecondsRealtime(0.6f); hintSoon = null; if (currentPhase == GamePhase.ARRANGEMENT) ShowHint(true); }
 
     /// Day 1: the table as laid out (saved positions or the scene's), then play, as if Ready were tapped.
     /// One frame later, so every Start of the load has run (LevelManager adds the menu book and the tint in its Start).
@@ -169,7 +174,7 @@ public class GamePhaseManager : MonoBehaviour
     public void SkipLessonsForTest()
     {
         if (SessionManager.Instance != null) SessionManager.Instance.MarkArrangeTutorialSeen();
-        tableDemoPlayed = kitchenDemoPlayed = true; RecipeDemo.Waiting = null;
+        tableDemoPlayed = kitchenDemoPlayed = true; RecipeCard.Pending.Clear();
         ShowHint(false);
     }
 
@@ -203,7 +208,7 @@ public class GamePhaseManager : MonoBehaviour
         // the taped note slides in when it newly shows (the menu book closing, the first arrangement); the kitchen's
         // words on a note already up just change
         if (!wasShown && note != null) note.Appear();
-        // The lesson on a real thing, once in each place: the day's new food on the table, the coffee bags in the kitchen
+        // The lesson on a real thing, once in each place: a food on the table, the coffee bags in the kitchen
         var demoCanvas = arrangmentUI != null ? arrangmentUI.transform as RectTransform : null;
         if (!inKitchen && !tableDemoPlayed)
         {
@@ -230,15 +235,15 @@ public class GamePhaseManager : MonoBehaviour
         }
     }
 
-    /// What the table's lesson moves and where to: the new food first, over free table to a free place, so nothing turns
-    /// red on the way (until 26 December 2026 the coffee station was carried over the juice and the apples). False when
-    /// the table is too full: then the words alone.
+    /// What the table's lesson moves and where to: a food the player knows first (the new one has its card after this
+    /// lesson), over free table to a free place, so nothing turns red on the way (until 26 December 2026 the coffee station
+    /// was carried over the juice and the apples). False when the table is too full: then the words alone.
     private bool LessonMove(out Transform thing, out Vector3 to)
     {
         thing = null; to = Vector3.zero;
         if (allFoodItems == null || tableLayer == null) return false;
         var sm = SessionManager.Instance; var tb = tableLayer.InteractiveBounds;
-        foreach (var fresh in new[] { true, false })
+        foreach (var fresh in new[] { false, true })
             foreach (var item in allFoodItems)
             {
                 if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
@@ -551,7 +556,7 @@ public class GamePhaseManager : MonoBehaviour
             {
                 if (KitchenArrange.AnyRed) return;
                 kitchenReady = true;
-                var stay = RecipeDemo.Waiting != null && tableReady && !AnyItemsOverlapping();   // the demo comes next, in this kitchen
+                var stay = RecipeCard.Due && tableReady && !AnyItemsOverlapping();   // the new recipe's card and demo come next, in this kitchen
                 if (!stay) kitchen.CloseKitchen();
                 if (!tableReady || AnyItemsOverlapping()) { tableReady = false; return; }
             }
@@ -568,19 +573,19 @@ public class GamePhaseManager : MonoBehaviour
         if (KitchenArrange.AnyRed && !SkipsArrangement) return;   // covers a tap that slipped through
         if (SessionManager.Instance != null) SessionManager.Instance.UpdateFoodPositions(allFoodItems);
         KitchenArrange.Commit();
-        if (RecipeDemo.Waiting != null && !direct) { StartCoroutine(DemoThenPlay()); return; }
+        if (RecipeCard.Due && !direct) { StartCoroutine(RecipeThenPlay()); return; }
         StartPlayPhase();
     }
 
-    /// Day 2 (owner, 26 December 2026: "the order of the juice and the arrangement, double check that"): the juice's demo,
-    /// how its bottle fills the jug, was shown before the first arrangement and cut that lesson in two. On that one day
-    /// it waits (RecipeCard.Run) and plays after both Readys, just before the customers who order the juice.
+    /// Day 2 (owner, 26 December 2026: "Let's do the recipe tutorial after the other tutorials"): the first arrangement is
+    /// taught first; the juice's card and its demo wait for both Readys and come together, just before the customers who
+    /// order it. (That morning only the demo waited; the card still opened the day.)
     private bool demoFirst;
-    private IEnumerator DemoThenPlay()
+    private IEnumerator RecipeThenPlay()
     {
         demoFirst = true; ShowHint(false);
-        var foods = RecipeDemo.Waiting; RecipeDemo.Waiting = null;
-        yield return RecipeDemo.Run(foods, true);
+        yield return RecipeCard.Run(true);
+        var kitchen = KitchenSceneManager.Instance; if (kitchen != null && kitchen.IsKitchenOpen) kitchen.CloseKitchen();   // a card without a demo
         demoFirst = false;
         if (currentPhase == GamePhase.ARRANGEMENT) StartPlayPhase();
     }

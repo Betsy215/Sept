@@ -144,7 +144,9 @@ Owner: "first time when a new recipe is unlocked, after we show the new recipe c
 animation of the entire flow ... use a hand to click on wherever the player needs to interact with ... there's not
 gonna be any hand during the animation because it's automatic".
 
-- On day 2 (the first arrangement) it waits until both Readys (`RecipeDemo.Waiting`, `systems/01`). Otherwise:
+- On a day with another lesson the card and its demo come after that lesson (26 December 2026, `systems/01`): on
+  chapter 1 day 2 after both Readys (`GamePhaseManager.RecipeThenPlay` → `RecipeCard.Run(true)`). Otherwise the card
+  opens the day.
 - Started by `RecipeCard.Run` after the last card (time running again, `RecipeCard.Running` still true), for Juice,
   Choux, Cake, Coconut, Cookies and `IceCreamUpgrade` (`RecipeDemo.Has`). Not in a guided tutorial, not on a chapter 3
   day (its cookies have their own demo on the counter, `Chapter3/Chapter3Demo.cs`). `RecipeDemo.On` switches it off.

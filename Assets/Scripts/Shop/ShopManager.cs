@@ -64,7 +64,7 @@ public class ShopManager : MonoBehaviour
         EnsureStarCard(SessionManager.StarChefName, SessionManager.StarChefPrice, "Coming soon", Resources.Load<Sprite>("Cookies/Chef"), "Chef");   // locked for now (owner, 20 November 2026)
         EnsureStarCard(SessionManager.StarTableName, SessionManager.StarTablePrice, "Add one more dining\nset in the cabin", Resources.Load<Sprite>("Cookies/StarTable"), "Dining table");   // the words since 23 December 2026 (owner: "add one more dining set in cabin"); locked until chapter 3 is open
         EnsureKitchenUpgradeCard();   // 15 stars: the kitchen cooks faster (owner, 19 November 2026)
-        EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy glow for\nyour table at night", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026)
+        EnsureStarCard(NightLight.ItemName, NightLight.StarPrice, "A cosy night glow.\nTap it on and off", Resources.Load<Sprite>("Cookies/" + NightLight.ItemName), "Night Light");   // 3 stars (owner, 27 November 2026); the tap since 26 December 2026
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EnsureCookieShopCards();     // chapter 3's three cookie upgrades (21 December 2026)

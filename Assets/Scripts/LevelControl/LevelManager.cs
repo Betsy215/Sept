@@ -152,7 +152,7 @@ public class LevelManager : MonoBehaviour
         else if (TutorialDirector.IsDue2(SessionManager.Instance))   // chapter 2, first day: the waffle machine, the blender, serving an ice cream (owner, 26 October 2026)
             gameObject.AddComponent<TutorialDirector>().Begin2(this, gamePhaseManager, orderSystem, customerManager);
 
-        if (RecipeCard.Due) StartCoroutine(RecipeCard.Run());   // "New recipe!": the day waits under the card (owner, 18 December 2026)
+        if (RecipeCard.Due && !RecipeCard.WaitsForLessons) StartCoroutine(RecipeCard.Run());   // "New recipe!": the day waits under the card (owner, 18 December 2026); after the day's other lessons where it has any (26 December 2026)
 
         // The menu book during the arrangement phase, on every normal day (owner, 14 October)
         if (!(currentLevelIndex == 0 && TutorialDirector.IsDue(SessionManager.Instance)) && !TutorialDirector.IsDue2(SessionManager.Instance) && gamePhaseManager != null)

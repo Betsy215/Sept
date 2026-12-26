@@ -30,7 +30,10 @@ prototype's notes of 18 to 21 December are at the end (History).
    `ClothFront` hidden, the hen moved onto the room's wall shelf (`ShelfX`, `ShelfTop`, `HenFoot`), creams that open
    today shine, then the cards of today's new designs ("NEW COOKIE!") and on day 4 hot cocoa ("NEW RECIPE!") through
    `RecipeCard` (keys `C3:<picture>`, `C3:cocoa`; shown while the day is not done yet), then "We're open!"
-   (`DayBoard`). The trays start with one batch.
+   (`DayBoard`). The trays start with one batch. **Day 1 since 26 December 2026** (owner: "Let's do the recipe tutorial
+   after the other tutorials"): the first-day tutorial opens the day and uses the tree, the cookie the player knows; when
+   it ends the day starts fresh (`FreshDay`) and only then come the "NEW COOKIE!" cards, the mitten's demo and "We're
+   open!" (`cardsAfterTutorial` → `ShapeCard`).
 4. The day lasts `DaySeconds` 150 s. A customer walks in `SpawnGap` 10 s after the last one whenever the counter is
    free. At 150 s the day ends at once (a customer still waiting is not counted).
 5. Stars: the day's tips against `DayMoney` (`StarRule.MoneyStars`: 3 at the line, 2 at 70 %, 1 at 55 %, else 0; until
@@ -61,6 +64,12 @@ prototype's notes of 18 to 21 December are at the end (History).
 - **Seats.** Served in full and a seat free: the customer walks to one of the two window-seat ends (small table in
   front, legs masked), sits in the seated picture (`Winter/Sit/<who>_rest`, scale 0.533), eats `EatSeconds` 10 s
   with the bite picture at each crunch, orders one drink, then leaves. No free seat: leaves after the counter.
+  **Happy jump** (owner, 26 December 2026: "after serve is an order is fully served, there should be an reaction ... we
+  can use the same the jump"): a counter order served in full shows the happy picture and two jumps (`HappyHop`,
+  `HopHeight` 80, `HopSeconds` 0.6: the size of chapters 1 and 2's `Perfect_Order_Toad` clip) before the walk to the
+  seat or out; the tip's receipt shows over the head, above the jump. The counter is free at once, as before, so the
+  next customer may step up during the jump. At the seat there is no happy seated picture: ideas wait on the report
+  (`cur.c3happy.*`: hearts over the head, a heart in the bubble, the drink sparkles, a small jump).
 - **Milk.** Glass bottle on the table, `CookieShop.Serves` (4, or 8 with the big cocoa jar); a tap serves the oldest
   milk order. The kitchen carton refills it. The paper carton behind the bottle is decoration.
 - **Hot cocoa** (from day 4, `CocoaDay`; before it the seat drink is always milk). Cocoa powder jar (4 or 8 serves)
@@ -70,7 +79,12 @@ prototype's notes of 18 to 21 December are at the end (History).
 - **Money.** Counter order: `Pay.Tip` by speed against `TipSeconds` 45 s + `TipSecondsPerExtra` 25 s per further
   cookie ($ 5 / 4 / 2 / 1: `PatienceMeter.Flowers` counts four from chapter 2 on). Seat drink: $ 2 within
   `SeatTipFast` 10 s, else $ 1. Through `ScoreManager.AwardOrderCompletionBonus` into the wallet as earned; the day's
-  pay at the end.
+  pay at the end. **The cashier** (owner, 26 December 2026: "whenever we make money in the game, it should use the
+  cashier sound that we already have"): `Chapter3Proto.Cashier` plays `AudioManager.defaultOrderDoneSound`
+  (`Audio/cash.mp3`, the sound chapters 1 and 2 play in `CustomerController.OnOrderServed`) when a counter order is paid
+  and when a cleaned table tips. Until then chapter 3 had only `ScoreManager`'s soft bonus sound (`chaching2` at 0.7,
+  about 8 dB under the cashier) below the cookie's bite. The cookie that completes an order plays no bite; earlier
+  cookies of the order keep it. The seat drink keeps its drink sound: it pays when the table is cleaned.
 - **Evening.** `Chapter3Night`: dusk at 65 % of `DaySeconds`, night at 85 %, 3 s fades; `proto/room_night` over the
   room (half at dusk), the kitchen window's snow night view by `Chapter3Night.Stage`.
 

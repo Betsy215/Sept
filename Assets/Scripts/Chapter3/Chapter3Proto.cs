@@ -345,12 +345,15 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     }
 
     /// "New cookie!" for the shape that opens today (the day waits under the card), then the day's board.
+    private System.Collections.Generic.List<string> cardsAfterTutorial;
     private IEnumerator ShapeCard(System.Collections.Generic.List<string> pictures)
     {
         RecipeCard.Pending.Clear(); foreach (var p in pictures) RecipeCard.Pending.Add("C3:" + p);
         yield return RecipeCard.Run();
-        yield return NewDemo(pictures);                          // each new cookie made once by a hand (Chapter3Demo.cs)
-        if (!TutorialDue(DayInChapter)) DayBoard.Show(false);    // with the first-day tutorial "We're open!" comes after it (FreshDay)
+        // each new cookie made once by a hand (Chapter3Demo.cs); not the tree the player has just made in the first-day tutorial
+        var made = StageName(Designs[TreeDesign()].shape, Designs[TreeDesign()].steps); var sm = SessionManager.Instance;
+        yield return NewDemo(sm != null && sm.LessonSeen(TutorialId) ? pictures.FindAll(p => p != made) : pictures);
+        DayBoard.Show(false);
     }
 
     private IEnumerator BeginInGame()
@@ -388,8 +391,11 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             openDay = day - 1; var before = new bool[Creams]; for (var b = 0; b < Creams; b++) before[b] = CreamOn(b); openDay = day;
             for (var b = 0; b < Creams; b++) if (CreamOn(b) && !before[b] && toolRt[b] != null) GlowFx.Shine(toolRt[b].GetComponent<Image>());
         }
-        if (arrangeNext) StartCoroutine(ArrangeFirst(newOnes)); else if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else if (!TutorialDue(day)) DayBoard.Show(false);   // "We're open!", as on every day
-        if (TutorialDue(day)) { tutHold = true; StartCoroutine(Tutorial()); }   // chapter 3 day 1, the first time (Chapter3Tutorial)
+        // chapter 3 day 1, the first time: the tutorial, then the new cookies' cards and demo (FreshDay; owner, 26 December 2026:
+        // "in chapter 3, we first finished all the other tutorial and then we show the new recipe cards")
+        cardsAfterTutorial = newOnes;
+        if (TutorialDue(day)) { tutHold = true; StartCoroutine(Tutorial()); }
+        else if (arrangeNext) StartCoroutine(ArrangeFirst(newOnes)); else if (newOnes.Count > 0) StartCoroutine(ShapeCard(newOnes)); else DayBoard.Show(false);   // "We're open!", as on every day
     }
     public static float HenFoot = 0.18f;   // the hen picture's soft shadow under her: this share of her height sinks into the shelf
 
@@ -1531,7 +1537,24 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, hadCocoa[s] && CookieShop.Owned(CookieShop.Mug) ? 1.2f : 1f);
         }
         else money += SeatTip;
-        Hud(); Sfx("Audio/Stars/chime_2");
+        Hud(); Cashier();   // the tip's receipt: the cashier (owner, 26 December 2026: "whenever we make money in the game, it should use the cashier sound"; it was a chime)
+    }
+    /// The game's cashier sound: what chapters 1 and 2 play for a served order (CustomerController.OnOrderServed).
+    private static void Cashier() { var a = AudioManager.Instance; if (a != null && a.defaultOrderDoneSound != null) a.PlaySFX(a.defaultOrderDoneSound); else Sfx("Audio/Stars/chime_2"); }
+    /// Served at the counter: the happy picture and two jumps, as the customers of chapters 1 and 2 (their clip
+    /// Perfect_Order_Toad: two jumps in 0.83 s), before the seat or the way out (owner, 26 December 2026: "after an order
+    /// is fully served, there should be a reaction ... we can use the same jump and then change the happy sprite").
+    public const float HopHeight = 80f, HopSeconds = 0.6f;
+    private static IEnumerator HappyHop(Guest g)
+    {
+        if (g.rt == null) yield break; var home = g.rt.anchoredPosition;
+        for (var t = 0f; t < HopSeconds; t += Time.deltaTime)
+        {
+            if (g.rt == null) yield break;
+            g.rt.anchoredPosition = home + new Vector2(0f, HopHeight * Mathf.Abs(Mathf.Sin(t / HopSeconds * Mathf.PI * 2f)));
+            yield return null;
+        }
+        if (g.rt != null) g.rt.anchoredPosition = home;
     }
     private static IEnumerator FadeAway(Image img, float seconds)
     {
@@ -1546,7 +1569,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         // a cookie served is a cookie bitten: the shop's first bite (owner, 25 December 2026: "change it to the cookie eaten
         // sound we already have, like in the shop", then of two bites: "just use one bite"); it was a glass clink
-        item.served = true; if (item.kind == 0) Sfx("UI/button_crunch_go"); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
+        // the cookie that completes a counter order has no bite: the cashier rings instead (owner, 26 December 2026: "for
+        // each cookie we still play the sound, but if order is completed, let's just play the order complete sound")
+        var paidNow = g.visit == 0 && !g.order.Exists(i => i != item && !i.served);
+        item.served = true; if (paidNow) { } else if (item.kind == 0) Sfx("UI/button_crunch_go"); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
         // a tick in its place (owner, 22 December 2026 evening: a faded picture in the bubble was confusing)
         if (item.view != null)
         {
@@ -1562,7 +1588,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var took = clock - g.since; var sc = level.scoreManager;
             // over the person: on the seat they go to now (they are there before the receipt shows), or over their head
             // at the counter when no seat is free and they leave (and in the first-day tutorial, whose note lies over the seats)
-            if (sc != null && g.visit == 0 && g.rt != null) { var to = tutHold ? -1 : FreeSeat(); ReceiptOver(to >= 0 ? SeatPos[to] + new Vector2(0f, SeatReceipt) : new Vector2(StandPos.x, StandPos.y + g.rt.sizeDelta.y * (0.5f - HeadTop(g.img.sprite)) + 45f)); }
+            // (26 December 2026: always over their head at the counter, where they now jump for joy before the seat)
+            if (sc != null && g.visit == 0 && g.rt != null) ReceiptOver(new Vector2(StandPos.x, StandPos.y + g.rt.sizeDelta.y * (0.5f - HeadTop(g.img.sprite)) + 45f + HopHeight));
             if (sc != null && g.visit == 0) { var full = TipSeconds + TipSecondsPerExtra * (g.order.Count - 1); sc.AwardOrderCompletionBonus(Mathf.Max(0f, full - took), full, 0f, 1f); }
             // a seated customer tips $ 5 when their table is cleaned (CleanTable), not for the seat order (22 December 2026)
         }
@@ -1571,6 +1598,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         g.waiting = false; if (g.bubble != null) Destroy(g.bubble.gameObject); g.img.sprite = g.sitting ? Sit(g.who, "rest") : Face(g.who, true);
         // the game's own "paid" sound; a counter order's tip bonus (ScoreManager) already plays it: once only (23 December 2026)
         if (AudioManager.Instance != null && !(Real && level.scoreManager != null && g.visit == 0)) AudioManager.Instance.PlayOrderComplete();
+        // and the cashier of chapters 1 and 2 when the order pays (owner, 26 December 2026: "in chapter 3, I don't hear any
+        // cashier sound"; the "paid" sound alone is 8 dB softer and was lost under the bite). A seat order pays when the
+        // table is cleaned (CleanTable): it keeps the soft sound alone.
+        if (g.visit == 0) Cashier();
         if (g.visit == 0) servedAtCounter++;
         var seat = g.visit == 0 ? FreeSeat() : -1;
         if (g.seat >= 0) { seatFood[g.seat].AddRange(g.order.FindAll(i => i.kind != 0)); ShowTable(g.seat, seatFood[g.seat], seatEaten[g.seat]); }   // the drink joins the plate on their table (23 December 2026)
@@ -1580,6 +1611,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private IEnumerator SitAndEat(Guest g, int seat)
     {
         seats[seat] = g; g.seat = seat; if (standing == g) standing = null;
+        yield return HappyHop(g);   // still at the counter, in front
         if (g.rt != null) g.rt.SetParent(seatLayer, true);   // behind the small tables from the first step (round 5: the table stands before the seat)
         // no walk to the seat (owner, 23 December 2026: "the animation looks weird. Just make them disappear and shows up on
         // that seat directly"): gone from the counter, then there on the seat
@@ -1625,7 +1657,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     {
         if (standing == g) standing = null;
         while (g.eating && g.rt != null) yield return null;   // a drink served before the cookie is eaten: they finish it first
-        yield return new WaitForSeconds(happy ? (g.seat >= 0 ? SeatStay : 0.5f) : 0.2f);   // a seated customer enjoys the seat order a moment
+        if (happy && g.seat < 0) yield return HappyHop(g);   // no seat free: the same jump, then off (it was a 0.5 s wait)
+        else yield return new WaitForSeconds(happy ? SeatStay : 0.2f);   // a seated customer enjoys the seat order a moment
         if (g.seat >= 0 && seats[g.seat] == g) { seats[g.seat] = null; MakeDirty(g.seat); }
         // up from the seat they walk off behind the tables (round 5: the tables stand before the seats), so they stay in seatLayer
         if (g.rt != null && g.sitting)   // standing up: the standing picture again, where it was before sitting down

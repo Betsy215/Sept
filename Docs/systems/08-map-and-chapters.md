@@ -140,8 +140,9 @@ Fifteen days of `DaySeconds` 150 s, no LevelData. One entry per day in `DayMoney
 `Designs` (shape, `steps`, `after`) with a "NEW COOKIE!" card; hot cocoa on `CocoaDay` 4 with a "NEW RECIPE!" card.
 After the cards each new cookie is made once on the board by a hand, and the cocoa once in its mug
 (`Chapter3Demo.cs`, `NewDemo`, 24 December 2026: the game's own `TapTray`, `TapTool`, `TapBoard`, `TapCocoa`, with
-the clock held; the demo's cookie and cup are taken away again). The first-day tutorial follows, as it was; when it ends the day starts from the beginning (`FreshDay`: trays, milk,
-board, tables, clock and the day's money as at a day's start, then "We're open!").
+the clock held; the demo's cookie and cup are taken away again). On day 1 the first-day tutorial comes first, with the tree (26 December 2026; the cards came first
+until then); when it ends the day starts from the beginning (`FreshDay`: trays, milk,
+board, tables, clock and the day's money as at a day's start), then the day's "NEW COOKIE!" cards, the mitten's demo and "We're open!".
 **Words during a demo** (owner, 24 December 2026: "just some short ones, for short animation, just one line is fine, for
 longer ones, you can do a few"): the tutorials' taped note, `RecipeDemo.Say`: on the kitchen's floor at the bottom, at
 chapter 3's counter over the room's floor. One line for juice, coconut, cookies and the blender (`Words`); choux and cake

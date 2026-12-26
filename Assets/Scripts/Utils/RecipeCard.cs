@@ -44,16 +44,26 @@ public static class RecipeCard
         Running = false;   // a card or a demo cut off by a scene change must not hold the next day
         RecipeDemo.Reset();
         var sm = SessionManager.Instance; if (sm == null || !sm.HasActiveSession()) return;
-        foreach (var food in sm.RecipesDueAt(dayIndex)) { sm.GrantRecipe(food); Pending.Add(food); }
-        foreach (var who in sm.CustomersDueAt(dayIndex)) { sm.PurchaseCharacter(who); Pending.Add(Customer + who); }   // free: they come with the day
+        foreach (var who in sm.CustomersDueAt(dayIndex)) { sm.PurchaseCharacter(who); Pending.Add(Customer + who); }   // free: they come with the day; before the recipes, so a recipe's card is followed by its demo (26 December 2026)
+        var recipes = sm.RecipesDueAt(dayIndex); foreach (var food in recipes) { sm.GrantRecipe(food); Pending.Add(food); }
+        // a card that waits for the day's other lessons (below) comes again with them when the day was left before it
+        if (recipes.Count == 0 && !sm.IsDayDone(dayIndex) && (dayIndex > 0 && sm.ArrangeTutorialDue || !TutorialDirector.ReplayRequested2 && TutorialDirector.IsDue2(sm)))
+            foreach (var r in SessionManager.RecipeDays) if (r.chapter == Chapter.Of(dayIndex) && r.day == Chapter.DayInChapter(dayIndex)) Pending.Add(r.food);
     }
+
+    /// The day's other lessons come first, then the new recipe's card and its lesson (owner, 26 December 2026: "Let's do the
+    /// recipe tutorial after the other tutorials"). Three days have both: chapter 1 day 2 (the first arrangement; the card
+    /// comes after both Readys, GamePhaseManager.RecipeThenPlay), chapter 2 day 1 (TutorialDirector.Run2, before its ice
+    /// cream steps) and chapter 3 day 1 (Chapter3Proto.FreshDay). On every other day the card opens the day.
+    public static bool WaitsForLessons => Object.FindObjectOfType<TutorialDirector>() != null || (Object.FindObjectOfType<GamePhaseManager>() is GamePhaseManager p && p.FirstArrangement);
 
     public static bool Due => Pending.Count > 0;
 
     private static float Dt => PreviewMode ? Time.deltaTime : Time.unscaledDeltaTime;
     private static float Back(float k) { const float c = 1.7f; k -= 1f; return 1f + (c + 1f) * k * k * k + c * k * k; }
 
-    public static IEnumerator Run()
+    /// `beforePlay`: after both Readys of the first arrangement; the day starts next, the arrangement's things do not come back.
+    public static IEnumerator Run(bool beforePlay = false)
     {
         if (Pending.Count == 0 || Running) yield break;
         Running = true;
@@ -65,11 +75,8 @@ public static class RecipeCard
         Object.Destroy(ui.gameObject);
         if (paused) { Time.timeScale = oldScale == 0f ? 1f : oldScale; KitchenClock.Resume(); }
         // the kitchen shows how each new recipe is made (owner, 24 December 2026); the day still waits (Running)
-        // on the first arrangement (day 2) it waits until the table and the kitchen are arranged (GamePhaseManager.DemoThenPlay)
-        var phases = Object.FindObjectOfType<GamePhaseManager>();
-        if (phases != null && phases.FirstArrangement) RecipeDemo.Waiting = foods; else yield return RecipeDemo.Run(foods);
+        yield return RecipeDemo.Run(foods, beforePlay);
         Running = false;
-        if (phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT) phases.ShowHint(true);   // it waited for the card
     }
 
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)

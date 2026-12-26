@@ -53,9 +53,12 @@ All loads go through `SceneTransition/SceneTransitionManager.cs` `TransitionToSc
   (session active, `tutorialSeen` false, no day finished), else `Begin2` when `IsDue2` (chapter 2, no chapter 2 day
   finished, `tutorial2Seen` false). On other days it adds `MenuBook` (look-only since 18 December 2026:
   `MenuBook.LookOnly`, no switching, no carousel, no auto-open). It always adds `DayNightTint`. When recipes were
-  granted, `RecipeCard.Run` shows one "NEW RECIPE!" card each with the game held (time scale 0); the menu book, day
-  lessons and chapter 2's demo wait for `RecipeCard.Running`. Since 24 December 2026 the card is followed, still under
-  `Running`, by the recipe's demo in the kitchen (`Utils/RecipeDemo.cs`, `systems/04`).
+  granted, `RecipeCard.Run` shows one "NEW RECIPE!" card each with the game held (time scale 0); the menu book and day
+  lessons wait for `RecipeCard.Running`. Since 24 December 2026 the card is followed, still under
+  `Running`, by the recipe's demo in the kitchen (`Utils/RecipeDemo.cs`, `systems/04`). A new customer's card comes
+  before a recipe's, so the recipe's card is followed by its demo. **Since 26 December 2026 the card does not open a day
+  that has another lesson** (`RecipeCard.WaitsForLessons`: a `TutorialDirector` in the scene, or the first arrangement):
+  there the other lesson comes first, see "The first arrangement" below.
 - `LoadLevel` → `ApplyLevelSettings` (order settings from `LevelData`, which foods are on the table, hen board,
   customers) → `StartLevel` (`SnapshotScoreBeforeLevel`, `GamePhaseManager.StartArrangementPhase`).
 
@@ -96,12 +99,18 @@ also sets the time scale to 1.
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
 - The first arrangement (day 2): the hint card and moving hand (`GamePhaseManager.HintDue`, `Utils/ArrangeLesson.cs`),
-  saved as `arrangeTutorialSeen`. Since 26 December 2026 (owner: "the day two tutorial is a little messy", "the order of
-  the juice and the arrangement, double check that") day 2 goes: the "New recipe!" card (the hint waits for it) → the
-  table (the hand carries the new juice over free table to a free place and back, `LessonMove`, `DraggableFood.PathFree`;
-  it was the coffee station, over the juice and the apples, all red) → the kitchen (the coffee bags) → after both Readys
-  the juice's demo (`RecipeDemo.Waiting`, `GamePhaseManager.DemoThenPlay`) → "We're open!". On every other recipe day
-  the demo still follows the card at once. The handle's lesson is day 3's alone (`Tutorial/HandleLesson.cs`; day 2 had
+  saved as `arrangeTutorialSeen`. Since 26 December 2026 (owner: "the day two tutorial is a little messy", then "Let's do
+  the recipe tutorial after the other tutorials") day 2 goes: the table (the hint comes 0.6 s of real time after the day
+  is laid out, `GamePhaseManager.HintSoon`: the load holds the time scale at 0; the hand carries a food the player knows
+  over free table to a free place and back, `LessonMove`, `DraggableFood.PathFree`; it was the coffee station, over the
+  juice and the apples, all red) → the kitchen (the coffee bags) → after both Readys the juice's "New recipe!" card and
+  its demo together (`GamePhaseManager.RecipeThenPlay`, `RecipeCard.Run(true)`) → "We're open!". **The rule for every
+  day: the recipe's card and demo come after the day's other lessons.** Three days have both: chapter 1 day 2 (above),
+  chapter 2 day 1 (`TutorialDirector.Run2`: welcome lines, the flower gift, then the ice cream's card, then its steps)
+  and chapter 3 day 1 (the whole tutorial with the tree cookie, then on the fresh day the "New cookie!" cards and the
+  mitten's demo, `Chapter3Proto.FreshDay` → `ShapeCard`; `Docs/chapter3-prototype.md`). A day left before its waiting
+  card gets the card again (`RecipeCard.Prepare`). On every other recipe day the card opens the day and its demo follows
+  at once, before arranging: the player sees the new food before placing it. The handle's lesson is day 3's alone (`Tutorial/HandleLesson.cs`; day 2 had
   it twice more, with words that mixed opening and moving): its note is one line in the sky, its drag has no stops.
   The hand is the tutorials' own cookie hand everywhere. In the kitchen every place a piece may stand is lit while the hint is up
   (`KitchenArrange.ShowPlaces`: the counter and the four cabinets). Every taped note plays `UI/page_flip`

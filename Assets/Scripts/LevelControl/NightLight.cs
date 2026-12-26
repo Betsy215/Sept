@@ -171,7 +171,8 @@ public class NightLight : MonoBehaviour
         halo.transform.localScale = fairy ? new Vector3(1.5f, 0.35f, 1f) : new Vector3(0.5f, 0.5f, 1f);
         halo.color = Clear(HaloColour);
         if (emitSprite != null) { emit = MakeSr("LightOn", fixture.transform, emitSprite, "FoodItems", 72); emit.enabled = false; }
-        if (addMaterial != null && !fairy) BuildBeam(pivot.position.y - rest - height + BeamFromBottom);
+        beamUp = height - painted * LightAt(art);
+        if (addMaterial != null && !fairy) BuildBeam(pivot.position.y - rest - height + beamUp);
         if (Owned && !tutorial)
         {
             tapBox = fixture.gameObject.AddComponent<BoxCollider>(); tapBox.size = new Vector3(off.bounds.size.x, off.bounds.size.y, 0.2f); tapBox.center = off.bounds.center; tapBox.enabled = false;
@@ -180,7 +181,10 @@ public class NightLight : MonoBehaviour
         Place(start, 0f);
     }
 
-    private const float BeamFromBottom = 0.12f;      // the beam starts this far above the pendant's lower edge
+    // The beam starts this far above the picture's lower edge: at the light itself, behind the shade, and comes out under
+    // it (26 December 2026; it was 0.12, which is under the bulb, since the picture has empty rows below the lamp).
+    private float beamUp;
+    private const float BeamTopFade = 0.22f;         // world units over which the beam grows from nothing at its top (no hard edge)
 
     /// The beam: a soft cone of added light from the pendant (lampY at rest) down to just under the pool's middle,
     /// narrow at the lamp, as wide as the pool below, fading out toward the table.
@@ -193,7 +197,7 @@ public class NightLight : MonoBehaviour
         for (var y = 0; y < bh; y++) for (var x = 0; x < bw; x++)
         {
             var v = (y + 0.5f) / bh; var half = Mathf.Lerp(bottomHalf, topHalf, v) / bottomHalf; var u = Mathf.Abs((x + 0.5f) / bw * 2f - 1f) / half;
-            var a = Mathf.Exp(-Mathf.Pow(u, edge) * 1.6f) * Mathf.Clamp01((1.3f - u) * 3f) * Mathf.SmoothStep(0f, 1f, v / 0.3f) * (0.45f + 0.55f * v);
+            var a = Mathf.Exp(-Mathf.Pow(u, edge) * 1.6f) * Mathf.Clamp01((1.3f - u) * 3f) * Mathf.SmoothStep(0f, 1f, v / 0.3f) * (0.45f + 0.55f * v) * Mathf.SmoothStep(0f, 1f, (1f - v) * length / BeamTopFade);
             px[y * bw + x] = new Color(1f, 1f, 1f, a);
         }
         tex.SetPixels(px); tex.Apply();
@@ -312,7 +316,7 @@ public class NightLight : MonoBehaviour
             if (customerGlow != null) customerGlow.color = new Color(CustomerGlowColour.r, CustomerGlowColour.g, CustomerGlowColour.b, CustomerGlow * lit * k);
             if (beam != null)
             {
-                var fb = fixture.bounds; beam.transform.position = new Vector3(fb.center.x, fb.min.y + BeamFromBottom, 0f);
+                var fb = fixture.bounds; beam.transform.position = new Vector3(fb.center.x, fb.min.y + beamUp, 0f);
                 beam.color = new Color(BeamColour.r, BeamColour.g, BeamColour.b, BeamPeak * lit * k);
             }
             air.color = new Color(WarmColour.r, WarmColour.g, WarmColour.b, AirPeak * lit * k);

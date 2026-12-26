@@ -82,7 +82,6 @@ public class TutorialDirector : MonoBehaviour
     private IEnumerator Run2()
     {
         yield return null;
-        while (RecipeCard.Running) yield return null;   // chapter 2's "New recipe!" card for the ice cream comes first (18 December 2026)
         if (phaseManager.GetCurrentPhase() == GamePhase.ARRANGEMENT) phaseManager.OnDoneButtonClicked();   // like chapter 1's demo: straight into play
         var station = FindObjectOfType<IceCreamStation>();
         if (station == null) { CustomerManager.HoldArrivals = false; Finish2(); yield break; }
@@ -98,6 +97,7 @@ public class TutorialDirector : MonoBehaviour
         yield return new WaitUntil(() => customerManager.HasCustomerAtService());
         yield return new WaitUntil(() => orderSystem.IsOrderActive());
         if (PatienceMeter.HoldFourth) yield return FlowerGift();   // chapter 2's gift, once: the customer stands there with three flowers and is handed the fourth
+        if (RecipeCard.Due) { yield return RecipeCard.Run(); yield return new WaitForSeconds(0.3f); }   // the welcome and the gift first, then the ice cream's card and right after it how it is made (owner, 26 December 2026)
         Say("An ice cream: a waffle bowl with two flavours");
         yield return new WaitForSeconds(2.5f);
 

@@ -38,9 +38,6 @@ public static class RecipeDemo
 
     public static bool Has(string food) => food == "Juice" || food == "Choux" || food == "Cake" || food == "Cookies" || food == "Coconut" || food == "IceCreamUpgrade";
 
-    /// Demos kept for after the first arrangement (day 2; GamePhaseManager.DemoThenPlay). Null: none.
-    public static List<string> Waiting;
-
     /// `beforePlay`: after both Readys, the arrangement is over: its things do not come back, the day starts next.
     public static IEnumerator Run(List<string> foods, bool beforePlay = false)
     {
@@ -74,7 +71,6 @@ public static class RecipeDemo
     /// called when a day's cards are prepared.
     public static void Reset()
     {
-        Waiting = null;
         if (!Running && !KitchenFlow.Demo) return;
         End(); Running = false; KitchenFlow.Demo = false; coconutsBefore = -1;
     }
