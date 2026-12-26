@@ -1293,7 +1293,7 @@ public class ShopManager : MonoBehaviour
         var card = go.GetComponent<ShopItemController>();
         card.itemName = CoinStarCardName; card.itemType = ItemType.Decor; card.price = CoinStarPrice; card.isPurchased = false;
         card.upgradeFoodType = ""; card.specialNote = "";
-        card.popupInfoText = Money.Format(CoinStarPrice) + "\n1 " + TextStars.Token + " for the star shop.";
+        card.popupInfoText = Money.Format(CoinStarPrice);   // its title says it: no line under it (owner, 26 December 2026: "The star does not need a description")
         card.purchaseButtonText = Money.Format(CoinStarPrice);
         var icon = Resources.Load<Sprite>("Cookies/" + CoinStarCardName);
         var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;

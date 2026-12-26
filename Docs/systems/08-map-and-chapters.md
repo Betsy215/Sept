@@ -189,8 +189,8 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 
 - **Stars** (`StarsNow`, `MoneyStars`, `EndDay`; since 23 December 2026 night, the owner: "use money to measure stars
   for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 70 % of it,
-  1 = 55 % (`StarRule.MoneyLine`, as in chapters 1 and 2; 80 % and more than half until 24 December 2026). A day under
-  three stars names the tips needed on its end card (`LevelManager.NoStarHint`). The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
+  1 = 55 % (`StarRule.MoneyLine`, as in chapters 1 and 2; 80 % and more than half until 24 December 2026). A day with
+  no star names the tips that open the next day on its end card (`LevelManager.NoStarHint`). The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
   $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The star count follows the money
   all day but the hen draws no stars (`MoneyFlipClock.ShowStars` false); they show on the day end card (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
   serve at the counter, now only sets the length of the line outside the window (`FillLine`).

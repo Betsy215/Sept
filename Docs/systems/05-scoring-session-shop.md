@@ -82,7 +82,8 @@ progress to happen, you know, occasionally"). `StarRule.ByMoney`; each day has a
 `MoneyTarget`): three stars at the line, two at `MoneyTwoStarPercent` 70 %, one at `MoneyOneStarPercent` 55 %
 (`MoneyLine`, `MoneyStars`), under that no star and the next day stays shut (`LevelManager.NoStar`). The bar
 (`StarProgressBar.UpdateStars`) reads `ScoreManager.PaidTipsToday`, so the hen's stars fill as the tips come in. The
-day-end card names the tips still needed (`LevelManager.NoStarHint`). How the lines were set and tested:
+day-end card names the tips that open the next day, only when a day brought no star (`LevelManager.NoStarHint`; the line
+"in tips for three stars" went on 26 December 2026). How the lines were set and tested:
 `Docs/economy-2026-12-23.md`, section 10. `ByMoney = false` brings the rule below back.
 
 **Before (live up to 2026.12.23):** stars come from customers, not money. A customer counts when the order closes:

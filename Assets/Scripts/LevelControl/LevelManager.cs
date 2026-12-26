@@ -937,14 +937,15 @@ public class LevelManager : MonoBehaviour
         }
         if (starsPop == null) starsPop = StartCoroutine(PopStars(row, stars));
         ShowServedCountForTesters(host);
-        if (noStarDay || (stars < 3 && (chapter3 || StarRule.MoneyDay(currentLevelIndex)))) NoStarHint(host, stars);
+        if (noStarDay) NoStarHint(host);
         Debug.Log($"Level Complete: {stars} stars shown on the card");
     }
 
     /// Under the three empty stars of a day that brought none: what opens the next day. Chapters 1 and 2 since
-    /// 24 December 2026 (stars by the day's tips, StarRule): the line names the tips that would have done it, and a day
-    /// of one or two stars names the tips for three, so the player knows what to play for. Chapter 3 too since that evening.
-    private void NoStarHint(RectTransform host, int stars)
+    /// 24 December 2026 (stars by the day's tips, StarRule): the line names the tips that would have done it. Chapter 3 too
+    /// since that evening. A day with a star says nothing more: "$ 120 in tips for three stars" went on 26 December 2026
+    /// (owner: "I don't think we need this anywhere. We can just remove that line").
+    private void NoStarHint(RectTransform host)
     {
         if (host.Find("NoStarHint") != null) return;
         var go = new GameObject("NoStarHint", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -958,10 +959,7 @@ public class LevelManager : MonoBehaviour
         label.text = "Earn a star to open the next day";
         if (chapter3 || StarRule.MoneyDay(currentLevelIndex))
         {
-            var target = StarRule.LineOf(currentLevelIndex);
-            label.text = noStarDay ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips opens the next day"
-                : stars <= 0 ? Money.Format(StarRule.MoneyLine(target, 1)) + " in tips for a star"
-                : Money.Format(target) + " in tips for three stars";
+            label.text = Money.Format(StarRule.MoneyLine(StarRule.LineOf(currentLevelIndex), 1)) + " in tips opens the next day";
         }
     }
 
