@@ -10,10 +10,10 @@ left over in the code and the store. Done items are removed (git history and `Do
   December 14:00 UTC to 27 January 2027. Look with `asc_event.py status`; if Apple refuses it, tell the owner on the report with a proposal and
   send nothing again without their word. The nomination's text is approved (24 December 2026) and waits for the theme and month of the next
   chapter (`Store/event_2026-12-24`).
-- [ ] **The owner's twelve play-test notes of 25 December 2026: all built and tested on the branch** (`005b37f3`, `e425e0ad`), shown on the
-  report's Current (`cur.pt25*`). Open: their pick of the cleaning sound (a to f; A is in the game) and the motor (1 to 6; 1 is in), "fresh
-  pastries" or "fresh bakeries". A pick replaces `Resources/Chapter3/sfx/clean.wav` or `Resources/Map/truck_drive.wav` by the wav in
-  `Store/audio/clean_drive_2026-12-25/cut`. The samples (mp3) stay out of git: Mixkit's licence forbids passing the raw file on.
+- [ ] **The owner's twelve play-test notes of 25 December 2026: built, and their second look of the same evening built too** (wooden clock,
+  one bite, motor 4 and quiet, "fresh pastries", cloth sound A stays, both ads at a replay after a switch). Shown again on the report's
+  Current: `cur.pt26clock`, `cur.pt26bite`, `cur.pt26truck`. The motor is a Mixkit sound and stays out of git (public repo);
+  `UI/button_crunch_back.wav` (0.1 s, Mixkit too, since November 2026) is in it.
 - [ ] **TestFlight build of all this**: when the owner types "test build" in chat.
 - [ ] **Store description of the version after 2026.12.24:** the owner ticked the two lines (recipes and customers come with the
   days), they are in `Docs/tools/store_texts/description_next.txt` (`asc_release.py` reads it); the text of 2026.12.24 is

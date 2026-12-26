@@ -3,7 +3,7 @@ using UnityEngine;
 /// The day clock on the table in chapters 1 and 2 (owner, 25 December 2026: "I wanna put this clock also in chapter one and
 /// two, it will be together with the fixed item on the table, so the style should be the same, the positioning, the bottom of
 /// it should line up with the other items"): chapter 3's house clock (Chapter3Proto.ShelfClock) without its snow, in the back
-/// row left of the hen. The hand goes round once a day, the part of the day that is gone is tinted. No taps.
+/// row left of the hen. A wooden cabin since the owner's second look ("i like the wooden cabin ... don't use white wall"). The hand goes round once a day, the part of the day that is gone is tinted. No taps.
 /// Built by Ensure() from LevelManager.Start; TableBackRowAlign puts its foot on the row's line. Pictures:
 /// Resources/Decor/table_clock and table_clock_hand, painted by Store/kitchen_redraw_2026-12-25/clock.py.
 public class TableClock : MonoBehaviour
@@ -11,7 +11,7 @@ public class TableClock : MonoBehaviour
     public const float LeftOfHen = 0.725f, X = -1.17f, Scale = 0.345f;                    // middle to middle, set by TableBackRowAlign (X until then); size of the 347 x 397 picture at 200 px a unit
     private static readonly Vector2 Dial = new Vector2(-0.5f, -38.5f) / 200f;            // the dial's middle from the picture's middle
     private const float FaceRadius = 79f / 200f; private const int Steps = 72;
-    private static readonly Color Gone = new Color(218f / 255f, 121f / 255f, 82f / 255f, 0.38f);
+    private static readonly Color Gone = new Color(72f / 255f, 86f / 255f, 140f / 255f, 0.42f);   // chapter 3's shelfclock_passed
 
     private LevelManager level; private Transform hand; private Mesh gone; private float shown = -1f;
     public SpriteRenderer Body { get; private set; }

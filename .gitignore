@@ -76,3 +76,5 @@ Docs/tools/.mcp_session
 
 # sound samples to pick from: some licences forbid passing the raw file on (Store/audio/clean_drive_2026-12-25/SOURCES.md)
 Docs/tools/report_page/pt25/*.mp3
+# the truck's motor (Mixkit, same licence, public repo): test_build_batch.sh puts it back from Store/audio when it is missing
+Assets/Resources/Map/truck_drive.wav

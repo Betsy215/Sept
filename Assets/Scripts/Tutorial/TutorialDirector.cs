@@ -1156,7 +1156,7 @@ public class TutorialDirector : MonoBehaviour
     {
         "What a quiet little apple farm!",
         "A perfect spot for a picnic!",
-        "I am craving a brunch with coffee and fresh bakeries…",
+        "I am craving a brunch with coffee and fresh pastries…",
         "Let's get ready to start our first food truck sale!",
     };
     private static readonly string[] Welcome2 =

@@ -1517,16 +1517,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (img != null) Destroy(img.gameObject);
     }
 
-    /// The shop's eaten cookie (ShopCookies.EatRoutine): its first two bites, at its own pace
-    private IEnumerator TwoBites() { Sfx("UI/button_crunch_go"); yield return new WaitForSeconds(0.34f); Sfx("UI/button_crunch_tap"); }
-
     private Guest GuestOf(Item item) { foreach (var g in new[] { standing, seats[0], seats[1] }) if (g != null && g.order.Contains(item)) return g; return null; }
 
     private void Serve(Guest g, Item item)
     {
-        // a cookie served is a cookie bitten: two of the shop's bites (owner, 25 December 2026: "change it to the cookie eaten
-        // sound we already have, like in the shop ... two bite is fine"); it was a glass clink
-        item.served = true; if (item.kind == 0) StartCoroutine(TwoBites()); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
+        // a cookie served is a cookie bitten: the shop's first bite (owner, 25 December 2026: "change it to the cookie eaten
+        // sound we already have, like in the shop", then of two bites: "just use one bite"); it was a glass clink
+        item.served = true; if (item.kind == 0) Sfx("UI/button_crunch_go"); else Sfx("Chapter3/sfx/drink", "IceCream/serve_clink");
         // a tick in its place (owner, 22 December 2026 evening: a faded picture in the bubble was confusing)
         if (item.view != null)
         {

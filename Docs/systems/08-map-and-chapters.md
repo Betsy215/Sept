@@ -81,7 +81,8 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   December 2026: "use one banner for each sentence instead of all at once"); then `MarkMapWelcomeSeen` and the map is
   the player's. No place opens while it shows.
 - **TapPlace:** open → the truck drives along the painted road (`WorldPath`, the view follows), then the chapter's page.
-  A motor (`Resources/Map/truck_drive`, 25 December 2026) runs while it moves; the unlock fanfare plays at 0.7 of its volume.
+  A motor (`Resources/Map/truck_drive`, the owner's pick 4, a tractor, "volume small": `EngineShare` 0.55 of the effects' volume; the wav is
+  not in git, `.gitignore`) runs while it moves; the unlock fanfare plays at 0.7 of its volume.
   A chapter opened for the first time has an ad before its page (24 December 2026), and since 25 December every switch to another chapter (`ChapterAd`, `IsSwitch`; `systems/09`).
   Locked → `OpenUnlockCard`: the price, "Unlock with 15 stars?" Yes / No, or "You have x of 15 stars" and "Earn stars
   by serving every customer". Yes → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
@@ -154,8 +155,11 @@ pictures under the same names and its `ClockPivot` / `ClockFoot`.
 **The same clock on the table of chapters 1 and 2** (owner, 25 December 2026: "together with the fixed item on the table ... the bottom
 of it should line up with the other items"): `Utils/TableClock.cs`, in the back row left of the hen (`TableBackRowAlign`), without the
 snow. All three redrawn that day with the thick rough outline of the hen and the pots (`Store/kitchen_redraw_2026-12-25/clock.py`).
+Wood, never a white wall (owner, the same evening: "i like the wooden cabin, it looks more like the cabin in chapter 3, don't use white
+wall ... the art of the new one you draw looks good, but recolor it"): `clock.py`'s 'cabin' colours are the first clock's own browns, green
+hand, blue for the part gone; the white one is kept as `old/v1_*`.
 
-**Chapter 3's sounds, 25 December 2026** (owner): a served cookie = two bites of the shop's crunch (`TwoBites`, `UI/button_crunch_go`); wiping
+**Chapter 3's sounds, 25 December 2026** (owner): a served cookie = one bite, the shop's crunch (`UI/button_crunch_go`; two at first, "just use one bite"); wiping
 a table = `Chapter3/sfx/clean` (candidates and licences: `Store/audio/clean_drive_2026-12-25/SOURCES.md`); refilling the cocoa bag in the
 kitchen = the coffee beans' sound (`BeansSound`). The lifted cocoa bag has a whole soft shadow under it (`CocoaAirShadow`).
 

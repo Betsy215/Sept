@@ -7,6 +7,8 @@
 V="$1"
 P="$(cd "$(dirname "$0")/../.." && pwd)"; BUILDS=/Users/betzthebest/Desktop/Sept/Builds; A=$BUILDS/archives/FoodTruckCafe-$V.xcarchive
 if [ "$2" != "upload" ]; then
+  # the truck's motor is not in git (.gitignore): without it the map's truck drives in silence
+  M=$P/Assets/Resources/Map/truck_drive.wav; [ -f "$M" ] || cp /Users/betzthebest/Desktop/Sept/Store/audio/clean_drive_2026-12-25/cut/drive_4.wav "$M" || { echo "no truck_drive.wav"; exit 1; }
   rm -f $P/Temp/UnityLockfile
   echo "export start $(date +%H:%M:%S)"
   /Applications/Unity/Hub/Editor/6000.3.30f1/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath $P -buildTarget iOS -executeMethod CommandLineBuild.iOS -exportPath $BUILDS/iOS-$V -logFile $BUILDS/export-$V.log

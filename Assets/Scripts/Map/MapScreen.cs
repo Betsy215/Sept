@@ -287,7 +287,9 @@ public class MapScreen : MonoBehaviour
     }
 
     /// The truck's motor while it drives, on both maps (owner, 25 December 2026: "when the truck is on the road driving, I
-    /// kind of want to add a driving sound effect"). The clip loops; Store/audio/clean_drive_2026-12-25 has the others.
+    /// kind of want to add a driving sound effect"). The clip loops: sample 4 of
+    /// Store/audio/clean_drive_2026-12-25, quiet (their pick: "use 4 but volume small").
+    private const float EngineShare = 0.55f;   // of the effects' own volume: about half as loud; at 0.35 it was lost next to the chimes
     private AudioSource engine; private float engineVolume;
     private void Engine(bool on)
     {
@@ -295,7 +297,7 @@ public class MapScreen : MonoBehaviour
         var am = AudioManager.Instance; var clip = Resources.Load<AudioClip>("Map/truck_drive");
         if (clip == null || am == null || !am.IsSFXEnabled()) return;
         if (engine == null) { engine = gameObject.AddComponent<AudioSource>(); engine.playOnAwake = false; engine.loop = true; }
-        engineVolume = am.sfxSource != null ? am.sfxSource.volume : am.sfxVolume;
+        engineVolume = EngineShare * (am.sfxSource != null ? am.sfxSource.volume : am.sfxVolume);
         engine.clip = clip; engine.volume = 0f; engine.Play();
         Debug.Log("AudioManager: Playing SFX: truck_drive");
     }
