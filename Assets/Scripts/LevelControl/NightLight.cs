@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// The night on the table and the hanging night light (owner, 27 November 2026).
@@ -19,8 +20,8 @@ using UnityEngine;
 /// air between the lamp and the pool; the customers stand in the night's shade with a little warm light on them. A night
 /// without the lamp is as before. Lab and previews: Docs/tools/recipes/light1209, Store/light_2026-12-09.
 /// Placement: the pendant's cord top sits just above the screen and the shade hangs 0.55 to 1.3 world units below the top
-/// edge, between the settings and pause buttons and above the order bubbles. Nothing here takes taps (sprites only, no
-/// colliders, no UI). The lamp and the night sheet use the default sprite shader; the pool, beam and customer glow use LightAdd
+/// edge, between the settings and pause buttons and above the order bubbles. The bought lamp itself takes taps since 26
+/// December 2026 (LampTap below), nothing else here does. The lamp and the night sheet use the default sprite shader; the pool, beam and customer glow use LightAdd
 /// (in Resources, so it is in every build; without it those three are simply left out).
 /// Night strength follows DayNightTint.CurrentStage (dusk 0.4, night 1); a day that starts already at night shows the light
 /// hanging and lit, without the drop. Built at runtime by LevelManager next to DayNightTint; the scene reload of a new
@@ -171,6 +172,11 @@ public class NightLight : MonoBehaviour
         halo.color = Clear(HaloColour);
         if (emitSprite != null) { emit = MakeSr("LightOn", fixture.transform, emitSprite, "FoodItems", 72); emit.enabled = false; }
         if (addMaterial != null && !fairy) BuildBeam(pivot.position.y - rest - height + BeamFromBottom);
+        if (Owned && !tutorial)
+        {
+            tapBox = fixture.gameObject.AddComponent<BoxCollider>(); tapBox.size = new Vector3(off.bounds.size.x, off.bounds.size.y, 0.2f); tapBox.center = off.bounds.center; tapBox.enabled = false;
+            fixture.gameObject.AddComponent<LampTap>().lamp = this;
+        }
         Place(start, 0f);
     }
 
@@ -196,6 +202,23 @@ public class NightLight : MonoBehaviour
         beam.sharedMaterial = addMaterial;
         beam.transform.localScale = new Vector3(2f * bottomHalf / (bw / ppu), 1f, 1f);
         beam.color = Clear(BeamColour);
+    }
+
+    // ---- a tap on the bought lamp turns it off and on again (owner, 26 December 2026: "after player purchase the lamp, I
+    // want the lamp to be interactable, so when it's clicked on, it can be turned on and turned off. Make sure this doesn't
+    // interfere with things around it"). Only a picture changes: off, the night is as it is without the lamp. Every night
+    // starts with the lamp on. Its box is the lamp itself (about 1.1 x 1 world units); the nearest things that take a tap,
+    // the settings and pause buttons, are 0.8 away or more on every screen, the bubbles take none.
+    private bool switchedOff; private float power = 1f, switchedAt = -10f; private BoxCollider tapBox;
+    private const float SwitchSeconds = 0.18f, SettledAfter = 1.7f;   // SettledAfter: dropped in, flicker done
+    public bool SwitchedOff => switchedOff;
+
+    public void Switch()
+    {
+        if (Time.timeScale == 0f || tapBox == null || !tapBox.enabled) return;   // paused, or not hanging yet
+        switchedOff = !switchedOff; switchedAt = Time.unscaledTime;
+        var click = Resources.Load<AudioClip>("Lights/lamp_click"); if (click != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(click);
+        Haptics.Tap();
     }
 
     private void OnDestroy() { if (addMaterial != null) Destroy(addMaterial); }
@@ -272,7 +295,13 @@ public class NightLight : MonoBehaviour
                 if (!fairy) swing = 7f * Mathf.Exp(-2.2f * t) * Mathf.Sin(6.5f * t);
                 lit = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((t - 1.0f) / 0.6f));
                 if (t > 1.0f && t < 1.3f && Mathf.Sin(t * 70f) <= -0.3f) lit *= 0.35f;            // a short flicker as it catches
+                var since = Time.unscaledTime - switchedAt;                                       // tapped: a small nudge on its cord
+                if (!fairy && since < 2f) swing += 3f * Mathf.Exp(-2.6f * since) * Mathf.Sin(7f * since);
             }
+            if (tapBox != null) tapBox.enabled = t >= SettledAfter;
+            if (t < 0f) switchedOff = false;                                                      // the next night starts with the lamp on
+            power = Mathf.MoveTowards(power, switchedOff ? 0f : 1f, Time.unscaledDeltaTime / SwitchSeconds);
+            lit *= power;
             Place(length, swing);
             fixture.sprite = lit > 0.5f ? on : off;
             if (emit != null) { emit.enabled = lit > 0.01f; emit.color = new Color(1f, 1f, 1f, lit); }
@@ -339,5 +368,17 @@ public class NightLight : MonoBehaviour
         pivot.localRotation = Quaternion.Euler(0f, 0f, swing);
         fixture.transform.localPosition = new Vector3(0f, -length, 0f);
         if (cord != null) { cord.enabled = length > 0f; cord.transform.localScale = new Vector3(0.022f, Mathf.Max(0f, length), 1f); }
+    }
+}
+
+/// The tap on the hanging lamp, through the EventSystem like the candy jar's. A swipe that starts and ends on the lamp (the
+/// kitchen's, KitchenSwipe) is no tap.
+public class LampTap : MonoBehaviour, IPointerClickHandler
+{
+    public NightLight lamp;
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (e.pointerCurrentRaycast.gameObject != gameObject || (e.position - e.pressPosition).magnitude > Screen.width * 0.06f) return;
+        if (lamp != null) lamp.Switch();
     }
 }

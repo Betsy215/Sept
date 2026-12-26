@@ -15,7 +15,8 @@ left over in the code and the store. Done items are removed (git history and `Do
   too, since November 2026) is in it.
 - Idea, asked on the report 25 December 2026, Q&A cleared 26 December without a tick: a log line just before an ad opens, so an ad the player
   closes the app on is in our own data (`InterstitialAdService`; today the line comes after the ad). Not built.
-- [ ] **For the release after 2026.12.25, built 26 December 2026, shown on the report (`cur.capri26.*`, `cur.plate26b.*`):** chapter 3 is
+- [ ] **For the release after 2026.12.25, built 26 December 2026, shown on the report (`cur.capri26.*`, `cur.plate26b.*`, `cur.lamp26.*`, `cur.truck26.*`):** the night light turns off and on with
+  a tap (choices open: its beam starts 0.2 units under the bulb with a hard edge, also in the live game; a word on its shop card); the map's truck jumps on "This little truck is yours."; chapter 3 is
   Capricorn (title, `StarsCh3`); the guest's plate shows the ordered cookies, is yellow and lies further back, a small candle (`table_candle`, from
   the drafts of 24 December) stands before it, the mug's handle is cut free (`Store/cchapter_2026-12-26_table`). In no test build yet. The store's preview video shows
   the old Big Dipper map for a moment.

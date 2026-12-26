@@ -240,13 +240,15 @@ public class IceCreamStation : MonoBehaviour
         }
     }
 
-    /// A tap anywhere but this station's dishes, wells and trash can puts the lifted dish down, with its contents
+    /// A tap anywhere but this station's dishes, wells and trash can puts the lifted dish down, with its contents; not a tap
+    /// on the night light (26 December 2026: it turns the lamp off and on and must change nothing else)
     private void Update()
     {
         if (selected < 0 || Time.timeScale == 0f || !Input.GetMouseButtonDown(0)) return;
         var cam = Camera.main; if (cam == null) return;
         if (Physics.Raycast(cam.ScreenPointToRay(Input.mousePosition), out var hit, 100f))
         {
+            if (hit.collider.GetComponent<LampTap>() != null) return;
             var tap = hit.collider.GetComponent<IceCreamTap>();
             if (tap != null && tap.station == this && (tap.kind == IceCreamTap.Kind.Dish || tap.kind == IceCreamTap.Kind.Trash || tap.kind == IceCreamTap.Kind.Section)) return;
         }

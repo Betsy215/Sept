@@ -51,7 +51,9 @@ and version sections are out of date.)
   (`DayEndPreview.PreviewStyle`, the owner's pick E of 27 November 2026; 0 would be the old count-down) and the Daily
   Treats card plays `DailyTreats/DailyTreatsPreview.cs` style 3 (`DailyTreats.PreviewStyle`, Spotlight and trail). Edit
   those files to change those cards. `TableLampPreview` and `HangingLightPreview` are editor-only drafts (whole file
-  `UNITY_EDITOR`); the night light in the game is `LevelControl/NightLight.cs`.
+  `UNITY_EDITOR`); the night light in the game is `LevelControl/NightLight.cs`. A tap on the bought lamp turns it off and on
+  (`LampTap`, `NightLight.Switch`, sound `Resources/Lights/lamp_click`, made here; owner, 26 December 2026): looks only, every night starts
+  lit, no tap by day, paused, in a swipe or with the kitchen open; `IceCreamStation.Update` lets a lifted dish be when the lamp is tapped.
 
 ## Scene fades (`SceneTransition/SceneTransitionManager.cs`)
 

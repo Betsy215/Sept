@@ -660,6 +660,7 @@ public class MapScreen : MonoBehaviour
         {
             if (note == null) yield break;
             words.text = line; if (taped != null) taped.Appear();
+            truckHops = line == WelcomeLines[1]; if (truckHops) StartCoroutine(HopTruck());
             var shown = 0f; tapped = false;
             while (note != null)
             {
@@ -668,9 +669,41 @@ public class MapScreen : MonoBehaviour
                 yield return null;
             }
         }
+        truckHops = false;
         if (SessionManager.Instance != null) SessionManager.Instance.MarkMapWelcomeSeen();
         if (note != null) Destroy(note);
         if (popup == note) popup = null;
+    }
+
+    /// The truck jumps up and down while the note says it is the player's, and only then (owner, 26 December 2026: "when we
+    /// first introduce our game and the truck, introducing this truck is yours, I want the truck to jump up and down ... just
+    /// during that tutorial lines"). It always finishes its jump and ends where it stood, in its own size.
+    private bool truckHops;
+    private const float HopHeight = 0.42f, HopSeconds = 0.46f, HopRest = 0.16f;   // the height as a share of the truck's own
+    private System.Collections.IEnumerator HopTruck()
+    {
+        var truck = truckRect; if (truck == null) yield break;
+        var stand = truck.anchoredPosition; var size = truck.localScale; var h = truck.sizeDelta.y;
+        yield return new WaitForSeconds(0.25f);   // the note lands first
+        while (truckHops && truck != null && !truckDriving)
+        {
+            for (var t = 0f; t < HopSeconds; t += Time.deltaTime)
+            {
+                if (truck == null) yield break;
+                var k = t / HopSeconds; var up = 4f * k * (1f - k);
+                truck.anchoredPosition = stand + new Vector2(0f, HopHeight * h * up); truck.localScale = new Vector3(size.x * (1f - 0.05f * up), size.y * (1f + 0.07f * up), size.z);
+                yield return null;
+            }
+            for (var t = 0f; t < HopRest; t += Time.deltaTime)   // it lands: a short squash on its wheels
+            {
+                if (truck == null) yield break;
+                var s = Mathf.Sin(t / HopRest * Mathf.PI);
+                truck.localScale = new Vector3(size.x * (1f + 0.08f * s), size.y * (1f - 0.12f * s), size.z); truck.anchoredPosition = stand - new Vector2(0f, 0.06f * h * s);
+                yield return null;
+            }
+            if (truck != null) { truck.anchoredPosition = stand; truck.localScale = size; }
+        }
+        if (truck != null && !truckDriving) { truck.anchoredPosition = stand; truck.localScale = size; }
     }
 
     /// The player's coins and stars, bottom left: one look on the game map and on every chapter's day map (owner,

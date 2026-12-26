@@ -78,7 +78,8 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   screen opens as before. Once the player pinches, the zoom is theirs (`worldPinched`).
 - **Welcome, once:** a new game's first look at the map (`SessionManager.MapWelcomeDue`: nothing played, not seen)
   shows `WelcomeLines` on the tutorial's taped note, one sentence at a time, a tap anywhere for the next (owner, 24
-  December 2026: "use one banner for each sentence instead of all at once"); then `MarkMapWelcomeSeen` and the map is
+  December 2026: "use one banner for each sentence instead of all at once"). The truck jumps while "This little truck is
+  yours." shows, and only then (`HopTruck`; owner, 26 December 2026); then `MarkMapWelcomeSeen` and the map is
   the player's. No place opens while it shows.
 - **TapPlace:** open → the truck drives along the painted road (`WorldPath`, the view follows), then the chapter's page.
   A motor (`Resources/Map/truck_drive`, the owner's pick 4, a tractor, "volume small": `EngineShare` 0.55 of the effects' volume; the wav is
