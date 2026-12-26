@@ -38,7 +38,11 @@ public static class RecipeDemo
 
     public static bool Has(string food) => food == "Juice" || food == "Choux" || food == "Cake" || food == "Cookies" || food == "Coconut" || food == "IceCreamUpgrade";
 
-    public static IEnumerator Run(List<string> foods)
+    /// Demos kept for after the first arrangement (day 2; GamePhaseManager.DemoThenPlay). Null: none.
+    public static List<string> Waiting;
+
+    /// `beforePlay`: after both Readys, the arrangement is over: its things do not come back, the day starts next.
+    public static IEnumerator Run(List<string> foods, bool beforePlay = false)
     {
         if (!On || Running || foods == null || Chapter3Proto.DayOn || KitchenSceneManager.Instance == null) yield break;
         if (Object.FindObjectOfType<TutorialDirector>() != null) yield break;   // a guided tutorial shows its kitchen itself
@@ -63,14 +67,14 @@ public static class RecipeDemo
         var ksm = KitchenSceneManager.Instance; if (ksm != null && ksm.IsKitchenOpen) ksm.CloseKitchen();
         if (coconutsBefore >= 0) { CoconutInKitchen.Count = coconutsBefore; coconutsBefore = -1; }
         KitchenFlow.Demo = false; Running = false; Played++;
-        if (ui != null && uiWasOn && phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT) ui.SetActive(true);
-        if (arranging && phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT) phases.ShowHint(true);
+        if (!beforePlay && ui != null && uiWasOn && phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT) ui.SetActive(true);
     }
 
     /// A demo cut off by a scene change (its coroutine dies with the day) must not hold the next day or the next demo:
     /// called when a day's cards are prepared.
     public static void Reset()
     {
+        Waiting = null;
         if (!Running && !KitchenFlow.Demo) return;
         End(); Running = false; KitchenFlow.Demo = false; coconutsBefore = -1;
     }
@@ -105,7 +109,7 @@ public static class RecipeDemo
     private static IEnumerator Steps(List<string> foods)
     {
         yield return new WaitForSeconds(0.25f);
-        yield return KitchenSwipe.SlideOpen();
+        if (KitchenSceneManager.Instance != null && !KitchenSceneManager.Instance.IsKitchenOpen) yield return KitchenSwipe.SlideOpen();   // day 2: already in it
         var waited = 0f;
         while (!SceneManager.GetSceneByName("KitchenScene").isLoaded && waited < 5f) { waited += Time.deltaTime; yield return null; }
         if (!SceneManager.GetSceneByName("KitchenScene").isLoaded) { Last += "noKitchen "; yield break; }

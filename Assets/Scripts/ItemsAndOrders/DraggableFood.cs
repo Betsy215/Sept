@@ -399,6 +399,23 @@ public class DraggableFood : MonoBehaviour, IBeginDragHandler, IDragHandler, IEn
         return false;
     }
 
+    /// True when this item can be carried straight from one place to the other without lying on anything, and the end
+    /// place is one a drag may leave it at (the day 2 lesson's hand, GamePhaseManager.LessonMove).
+    public bool PathFree(Vector3 from, Vector3 to)
+    {
+        CalculateItemRadius();
+        if ((ClampRectToTable(to) - to).sqrMagnitude > 0.0001f) return false;
+        var others = FindObjectsOfType<DraggableFood>();   // the coffee machine too, which is not in the food list
+        for (var k = 1; k <= 12; k++)
+        {
+            var at = Vector3.Lerp(from, to, k / 12f); if (CheckOverlapAtPosition(at)) return false;
+            foreach (var o in others)
+                if (o != null && o != this && Mathf.Abs(at.x + centreOffset.x - o.transform.position.x - o.centreOffset.x) < halfSize.x + o.halfSize.x + 0.05f
+                    && Mathf.Abs(at.y + centreOffset.y - o.transform.position.y - o.centreOffset.y) < halfSize.y + o.halfSize.y + 0.05f) return false;
+        }
+        return true;
+    }
+
     /// <summary>
     /// Public method to check if this item currently has overlap
     /// </summary>

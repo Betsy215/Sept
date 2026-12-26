@@ -65,8 +65,11 @@ public static class RecipeCard
         Object.Destroy(ui.gameObject);
         if (paused) { Time.timeScale = oldScale == 0f ? 1f : oldScale; KitchenClock.Resume(); }
         // the kitchen shows how each new recipe is made (owner, 24 December 2026); the day still waits (Running)
-        yield return RecipeDemo.Run(foods);
+        // on the first arrangement (day 2) it waits until the table and the kitchen are arranged (GamePhaseManager.DemoThenPlay)
+        var phases = Object.FindObjectOfType<GamePhaseManager>();
+        if (phases != null && phases.FirstArrangement) RecipeDemo.Waiting = foods; else yield return RecipeDemo.Run(foods);
         Running = false;
+        if (phases != null && phases.GetCurrentPhase() == GamePhase.ARRANGEMENT) phases.ShowHint(true);   // it waited for the card
     }
 
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)

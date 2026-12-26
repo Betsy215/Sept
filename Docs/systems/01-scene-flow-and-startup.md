@@ -96,11 +96,14 @@ also sets the time scale to 1.
 - Chapter 2's first day: `Begin2` (one customer at a time: `maxConcurrentOrders = 1`). At its end the coins of the demo
   are restored, `tutorial2Seen` is saved and the scene reloads into the real day.
 - The first arrangement (day 2): the hint card and moving hand (`GamePhaseManager.HintDue`, `Utils/ArrangeLesson.cs`),
-  saved as `arrangeTutorialSeen`. Since 29 November 2026 each place has two parts: the item (coffee machine on the
-  table, coffee bags in the kitchen), then, once the screen has been left alone for 1.4 s, the handle
-  (`GamePhaseManager.HandleLessonSoon`, `ArrangeLesson.PlayHandle`, `PullHandle.LessonBegin/LessonAt/LessonEnd`): the
-  note changes to "This handle opens the kitchen. / goes back to the table. Drag it up or down, any time" and the hand
-  slides the knob up and back. In the kitchen every place a piece may stand is lit while the hint is up
+  saved as `arrangeTutorialSeen`. Since 26 December 2026 (owner: "the day two tutorial is a little messy", "the order of
+  the juice and the arrangement, double check that") day 2 goes: the "New recipe!" card (the hint waits for it) → the
+  table (the hand carries the new juice over free table to a free place and back, `LessonMove`, `DraggableFood.PathFree`;
+  it was the coffee station, over the juice and the apples, all red) → the kitchen (the coffee bags) → after both Readys
+  the juice's demo (`RecipeDemo.Waiting`, `GamePhaseManager.DemoThenPlay`) → "We're open!". On every other recipe day
+  the demo still follows the card at once. The handle's lesson is day 3's alone (`Tutorial/HandleLesson.cs`; day 2 had
+  it twice more, with words that mixed opening and moving): its note is one line in the sky, its drag has no stops.
+  The hand is the tutorials' own cookie hand everywhere. In the kitchen every place a piece may stand is lit while the hint is up
   (`KitchenArrange.ShowPlaces`: the counter and the four cabinets). Every taped note plays `UI/page_flip`
   (`TapedNote.Flip`). A settled note sways about its tape and a warm glow breathes under it (`TapedNote.Sway`, effect E,
   owner 29 November 2026; the glow is a sibling picture `NoteGlow`, `Resources/Tutorial/note_glow`). A new game's

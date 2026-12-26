@@ -15,7 +15,8 @@ public class HandleLesson : DayLesson
 {
     public const string Id = "handle_anytime";
     private const string Words = "You can move the handle anytime";
-    private const float NoteY = -1110f, NoteWidth = 940f, NoteHeight = 210f;   // the tutorial's note place and size
+    // in the sky, where day 2's note was, on one line (26 December 2026: it lay over the juice and the clock, on two)
+    private const float NoteFromTop = 0.155f, NoteWidth = 940f, NoteHeight = 170f, NoteFont = 52f;
 
     private RectTransform canvasRect, hand; private TapedNote note; private GameObject canvasGo;
     private PullHandle moving; private Image glowing;
@@ -63,8 +64,7 @@ public class HandleLesson : DayLesson
             {
                 handle.LessonAt(Mathf.Lerp(leg[0], leg[1], Mathf.SmoothStep(0f, 1f, t))); Follow(handle); yield return null;
             }
-            handle.LessonAt(leg[1]); Follow(handle);
-            yield return new WaitForSecondsRealtime(0.15f);
+            handle.LessonAt(leg[1]); Follow(handle);   // no stop at the turns: it is one drag (26 December 2026)
         }
         hand.localScale = Vector3.one;                                   // let go
         yield return new WaitForSecondsRealtime(0.3f);
@@ -102,12 +102,12 @@ public class HandleLesson : DayLesson
         var brt = blocker.rectTransform; brt.anchorMin = Vector2.zero; brt.anchorMax = Vector2.one; brt.offsetMin = brt.offsetMax = Vector2.zero;
 
         var paper = NewImage("Note", canvasRect, Color.white); paper.raycastTarget = false;
-        var prt = paper.rectTransform; prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1f); prt.pivot = new Vector2(0.5f, 1f);
-        prt.anchoredPosition = new Vector2(0f, NoteY); prt.sizeDelta = new Vector2(NoteWidth, NoteHeight);
+        var prt = paper.rectTransform; prt.anchorMin = prt.anchorMax = new Vector2(0.5f, 1f - NoteFromTop); prt.pivot = new Vector2(0.5f, 1f);
+        prt.anchoredPosition = Vector2.zero; prt.sizeDelta = new Vector2(NoteWidth, NoteHeight);
         var wordsGo = new GameObject("Words", typeof(RectTransform), typeof(TextMeshProUGUI)); wordsGo.transform.SetParent(prt, false);
         var words = wordsGo.GetComponent<TextMeshProUGUI>(); words.text = Words; words.raycastTarget = false;
         var wrt = words.rectTransform; wrt.anchorMin = Vector2.zero; wrt.anchorMax = Vector2.one; wrt.offsetMin = wrt.offsetMax = Vector2.zero;
-        note = TapedNote.Dress(paper, words, 60f); TapedNote.FitWords(wrt);
+        note = TapedNote.Dress(paper, words, NoteFont); TapedNote.FitWords(wrt);
         paper.gameObject.SetActive(false);
 
         var handImage = NewImage("Hand", canvasRect, Color.white); handImage.raycastTarget = false;

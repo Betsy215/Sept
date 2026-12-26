@@ -159,7 +159,7 @@ public class PullHandle : MonoBehaviour, IPointerDownHandler, IBeginDragHandler,
 
     private void OnDestroy() { if (stick != null) Destroy(stick.gameObject); if (tableHandle == this) tableHandle = null; }
 
-    // ---- the day 2 lesson (ArrangeLesson.PlayHandle, 29 November 2026: "we need give tutorial about moving the handles
+    // ---- the day 3 lesson (HandleLesson; until 26 December 2026 also on day 2; 29 November 2026: "we need give tutorial about moving the handles
     // in kitchen and game scene"): a hand slides the knob along its edge and back. While it does, the knob's own height
     // keeping and its wiggle wait; the lesson's end (or the player's touch) puts it back where it was.
     private bool lesson, lessonOneSided; private float lessonFromY, lessonDir = 1f;

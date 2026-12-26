@@ -49,19 +49,17 @@ public class GamePhaseManager : MonoBehaviour
     private ArrangeHintAnim kitchenHint;
     private const string TableHint = "Drag to arrange your table", KitchenHint = "Drag to arrange your kitchen";   // the short, one-line words (owner, 19 November late: the two-line banner was too much)
     private bool tableDemoPlayed, kitchenDemoPlayed, lessonInKitchen;   // the lesson's moving hand plays once in each place
-    // The handle's lesson follows the item's in each place (owner, 29 November 2026: "we need give tutorial about moving
-    // the handles in kitchen and game scene ... mention about both you can move it anytime and what it does ... let's do
-    // both in day 2"): the note changes to these words and the hand slides the knob up and back, once in each place.
-    private const string TableHandleHint = "This handle opens the kitchen.\nDrag it up or down, any time",
-                         KitchenHandleHint = "This handle goes back to the table.\nDrag it up or down, any time";
-    private bool tableHandlePlayed, kitchenHandlePlayed, lessonIsHandle;
-    private Coroutine handleSoon;
+    // The handle's lesson is day 3's alone (HandleLesson) since 26 December 2026 (owner: "the day two tutorial is a little
+    // messy", "the handle tutorial is a little weird"): day 2 showed it twice more, on the table and in the kitchen.
 
     /// The arrangement's hint (the card and the hand moving an item): on the first arrangement a player meets, which is
     /// day 2, on the table and in the kitchen, and on no later day (owner, 19 November 2026: "let's show drag to
     /// arrangement banner the first time player needs to do this, that is level 2. for the other levels we won't show").
     /// In the kitchen the card sits low, over the opening under the counter, clear of the coffee bags and the table.
-    public bool HintDue => SessionManager.Instance != null && SessionManager.Instance.ArrangeTutorialDue && !SkipsArrangement
+    /// It waits for the "New recipe!" card, which used to open over it (26 December 2026).
+    public bool HintDue => FirstArrangement && !RecipeCard.Due && !RecipeCard.Running;
+    /// The first arrangement a player meets, whatever is on the screen now.
+    public bool FirstArrangement => SessionManager.Instance != null && SessionManager.Instance.ArrangeTutorialDue && !SkipsArrangement
                            && currentPhase == GamePhase.ARRANGEMENT && FindObjectOfType<TutorialDirector>() == null
                            // never in the chapter 2 tutorial: our Start can run before LevelManager adds the director
                            // (owner, 22 November 2026: "just don't show it in chapter2 tutorial")
@@ -133,8 +131,6 @@ public class GamePhaseManager : MonoBehaviour
         KitchenArrange.BeginDay();   // the kitchen is arranged in the same phase (16 November 2026)
         tableReady = false; kitchenReady = false;
 
-        ShowHint(true);
-
         LoadSavedFoodPositions();
         // every other food starts with its whole box inside the drag area, as a drag keeps it; saved and scene places
         // were checked by the centre only, so a box could start in the phone's home bar gap (owner, 23 November 2026).
@@ -147,6 +143,7 @@ public class GamePhaseManager : MonoBehaviour
         EnableArrangementMode();
         DisableGameplaySystems();
         arrangmentUI.gameObject.SetActive(true);
+        ShowHint(true);   // after the things have their places: its lesson moves one of them (26 December 2026; it came first)
 
         // Initial button state check
         StartCoroutine(DelayedButtonStateUpdate());
@@ -172,7 +169,7 @@ public class GamePhaseManager : MonoBehaviour
     public void SkipLessonsForTest()
     {
         if (SessionManager.Instance != null) SessionManager.Instance.MarkArrangeTutorialSeen();
-        tableDemoPlayed = kitchenDemoPlayed = tableHandlePlayed = kitchenHandlePlayed = true;
+        tableDemoPlayed = kitchenDemoPlayed = true; RecipeDemo.Waiting = null;
         ShowHint(false);
     }
 
@@ -185,10 +182,8 @@ public class GamePhaseManager : MonoBehaviour
         // opening (not by the player's own touch), it plays again when its place is shown again
         if (ArrangeLesson.Cancel())
         {
-            if (lessonIsHandle) { if (lessonInKitchen) kitchenHandlePlayed = false; else tableHandlePlayed = false; }
-            else if (lessonInKitchen) kitchenDemoPlayed = false; else tableDemoPlayed = false;
+            if (lessonInKitchen) kitchenDemoPlayed = false; else tableDemoPlayed = false;
         }
-        if (handleSoon != null) { StopCoroutine(handleSoon); handleSoon = null; }
         // every place a kitchen piece may stand is lit while the kitchen's lesson is up (owner, 29 November 2026)
         KitchenArrange.ShowPlaces(on && inKitchen);
         if (kitchenHint != null && !(on && inKitchen)) { Destroy(kitchenHint.gameObject); kitchenHint = null; }
@@ -208,19 +203,15 @@ public class GamePhaseManager : MonoBehaviour
         // the taped note slides in when it newly shows (the menu book closing, the first arrangement); the kitchen's
         // words on a note already up just change
         if (!wasShown && note != null) note.Appear();
-        // The lesson on a real thing, once in each place: the coffee machine on the table, the coffee bags in the kitchen
-        var handPic = tutorialPanel != null ? tutorialPanel.transform.Find("AnimationContainer/Hand") : null;
-        var handLook = handPic != null ? handPic.GetComponent<Image>() : null;
+        // The lesson on a real thing, once in each place: the day's new food on the table, the coffee bags in the kitchen
         var demoCanvas = arrangmentUI != null ? arrangmentUI.transform as RectTransform : null;
         if (!inKitchen && !tableDemoPlayed)
         {
-            var machine = FindObjectOfType<CoffeeMachine>(); var cam = Camera.main;
-            if (machine != null && cam != null)
+            var cam = Camera.main;
+            if (cam != null && LessonMove(out var thing, out var to))
             {
-                tableDemoPlayed = true; lessonInKitchen = false; lessonIsHandle = false;
-                var p = cam.WorldToScreenPoint(machine.transform.position);   // over to the open middle of the table and back
-                var to = cam.ScreenToWorldPoint(new Vector3(Mathf.Clamp(p.x + Screen.width * 0.25f, Screen.width * 0.2f, Screen.width * 0.75f), Mathf.Clamp(p.y + Screen.height * 0.14f, 0f, Screen.height * 0.45f), p.z));
-                ArrangeLesson.Play(machine.transform, to, cam, demoCanvas, handLook);
+                tableDemoPlayed = true; lessonInKitchen = false;
+                ArrangeLesson.Play(thing, to, cam, demoCanvas);
             }
         }
         else if (inKitchen && !kitchenDemoPlayed)
@@ -229,35 +220,42 @@ public class GamePhaseManager : MonoBehaviour
             if (scene.isLoaded) foreach (var rootGo in scene.GetRootGameObjects()) foreach (var t in rootGo.GetComponentsInChildren<Transform>(true)) { if (t.name == "coffee" && bags == null) bags = t; if (t.name == "bg" && bg == null) bg = t; }
             if (bags != null && bg != null && bags.gameObject.activeInHierarchy)
             {
-                kitchenDemoPlayed = true; lessonInKitchen = true; lessonIsHandle = false;
+                kitchenDemoPlayed = true; lessonInKitchen = true;
                 var brt = (RectTransform)bags; var bgrt = (RectTransform)bg; var c = new Vector3[4]; brt.GetWorldCorners(c);
                 var foot = (c[0] + c[3]) / 2f; var r = bgrt.rect;                // down onto the counter and back (the banner lies over the opening below)
                 var dest = bgrt.TransformPoint(new Vector3(r.xMin + 0.30f * r.width, r.yMin + 0.47f * r.height, 0f));
                 var kc = bags.GetComponentInParent<Canvas>(); var kcam = kc != null && kc.renderMode != RenderMode.ScreenSpaceOverlay ? kc.rootCanvas.worldCamera : null;
-                ArrangeLesson.Play(bags, bags.position + (dest - foot), kcam, demoCanvas, handLook);
+                ArrangeLesson.Play(bags, bags.position + (dest - foot), kcam, demoCanvas);
             }
         }
-        if (!(inKitchen ? kitchenHandlePlayed : tableHandlePlayed)) handleSoon = StartCoroutine(HandleLessonSoon(inKitchen, demoCanvas, handLook));
     }
 
-    /// The handle's turn: after the item's lesson (ended or cut short by the player's finger), once the screen has been
-    /// left alone for a moment. The note takes the handle's words (with the page sound), the hand slides the knob.
-    private IEnumerator HandleLessonSoon(bool kitchen, RectTransform demoCanvas, Image handLook)
+    /// What the table's lesson moves and where to: the new food first, over free table to a free place, so nothing turns
+    /// red on the way (until 26 December 2026 the coffee station was carried over the juice and the apples). False when
+    /// the table is too full: then the words alone.
+    private bool LessonMove(out Transform thing, out Vector3 to)
     {
-        yield return null;
-        var quiet = 0f;
-        while (ArrangeLesson.Running || quiet < 1.4f)
-        {
-            quiet = ArrangeLesson.Running || Input.GetMouseButton(0) || Input.touchCount > 0 ? 0f : quiet + Time.unscaledDeltaTime;
-            yield return null;
-        }
-        handleSoon = null;
-        if (!HintDue || inKitchen != kitchen) yield break;
-        var handle = PullHandle.For(kitchen); if (handle == null) yield break;
-        if (kitchen) kitchenHandlePlayed = true; else tableHandlePlayed = true;
-        lessonInKitchen = kitchen; lessonIsHandle = true;
-        if (tutorialText != null) tutorialText.text = kitchen ? KitchenHandleHint : TableHandleHint;
-        ArrangeLesson.PlayHandle(handle, demoCanvas, handLook);
+        thing = null; to = Vector3.zero;
+        if (allFoodItems == null || tableLayer == null) return false;
+        var sm = SessionManager.Instance; var tb = tableLayer.InteractiveBounds;
+        foreach (var fresh in new[] { true, false })
+            foreach (var item in allFoodItems)
+            {
+                if (item == null || !item.gameObject.activeInHierarchy || FixedStation.IsFixed(item)) continue;
+                if (sm.IsNewToArrange("Food:" + item.GetFoodType()) != fresh) continue;
+                var drag = item.GetComponent<DraggableFood>(); if (drag == null) continue;
+                var from = drag.RestPosition; var best = 0f;
+                for (var x = tb.min.x; x <= tb.max.x; x += 0.2f)
+                    for (var y = tb.min.y; y <= tb.max.y; y += 0.2f)
+                    {
+                        var p = new Vector3(x, y, from.z); var far = Vector2.Distance(p, from);
+                        if (far < 0.9f || far > 2.2f || far <= best || !drag.PathFree(from, p)) continue;
+                        best = far; to = p;
+                    }
+                if (best <= 0f) continue;
+                thing = item.transform; return true;
+            }
+        return false;
     }
 
     private TapedNote hintNote;
@@ -534,7 +532,7 @@ public class GamePhaseManager : MonoBehaviour
     public void OnDoneButtonClicked()
     {
         // A second tap in the same frame (or a double-wired button) must not start play twice
-        if (currentPhase == GamePhase.PLAYING) return;
+        if (currentPhase == GamePhase.PLAYING || demoFirst) return;
         ArrangeLesson.Cancel();   // the lesson's thing goes back to its place before anything is saved
         // Day 1 has no arranging: the default places go on here, when every food of the day is on the table (the phase's
         // first start runs before they are, and its second start is skipped on day 1), and before the places are kept.
@@ -553,7 +551,8 @@ public class GamePhaseManager : MonoBehaviour
             {
                 if (KitchenArrange.AnyRed) return;
                 kitchenReady = true;
-                kitchen.CloseKitchen();
+                var stay = RecipeDemo.Waiting != null && tableReady && !AnyItemsOverlapping();   // the demo comes next, in this kitchen
+                if (!stay) kitchen.CloseKitchen();
                 if (!tableReady || AnyItemsOverlapping()) { tableReady = false; return; }
             }
             else
@@ -569,7 +568,21 @@ public class GamePhaseManager : MonoBehaviour
         if (KitchenArrange.AnyRed && !SkipsArrangement) return;   // covers a tap that slipped through
         if (SessionManager.Instance != null) SessionManager.Instance.UpdateFoodPositions(allFoodItems);
         KitchenArrange.Commit();
+        if (RecipeDemo.Waiting != null && !direct) { StartCoroutine(DemoThenPlay()); return; }
         StartPlayPhase();
+    }
+
+    /// Day 2 (owner, 26 December 2026: "the order of the juice and the arrangement, double check that"): the juice's demo,
+    /// how its bottle fills the jug, was shown before the first arrangement and cut that lesson in two. On that one day
+    /// it waits (RecipeCard.Run) and plays after both Readys, just before the customers who order the juice.
+    private bool demoFirst;
+    private IEnumerator DemoThenPlay()
+    {
+        demoFirst = true; ShowHint(false);
+        var foods = RecipeDemo.Waiting; RecipeDemo.Waiting = null;
+        yield return RecipeDemo.Run(foods, true);
+        demoFirst = false;
+        if (currentPhase == GamePhase.ARRANGEMENT) StartPlayPhase();
     }
 
     public GamePhase GetCurrentPhase()
