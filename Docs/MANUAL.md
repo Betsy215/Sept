@@ -418,9 +418,9 @@ change without the owner's yes each time.
   What's New B (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
   `Store/screenshots/final_r37` (eight iPhone, eight iPad), preview `Store/video/FoodTruckCafe_preview_r37.mp4`,
   header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; checked on this version, 25 December 2026). Before it, until 24 December: 2026.12.17 (0) with `final_r35` and preview r36.
-  Apple's product page test (A as live, B sky icon, C red strip pictures and video)
-  runs since 22 December 2026 and keeps running through a release (its numbers may shift; B still shows the old
-  pictures). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).
+  Apple's first product page test (A as live, B sky icon, C red strip pictures and video) ran from 22 to 26 December 2026
+  and was stopped on the owner's word; an icon-only test (A red icon, B sky icon, both on the live pictures, half the
+  visitors each) is made and waits for Apple's review (`Docs/ios-testing-and-release.md` section 5). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).
   App Store page analysis and ideas: memory note `app-store-page-aso`.
 - Store rules learned: previews 15 to 30 s, 886 x 1920, in-game footage only; screenshots 1320 x 2868 (iPhone 6.9-inch)
   and 2064 x 2752 (iPad 13-inch); iPhone Duo screenshots required from April 2027; age rating Advertising = Yes.

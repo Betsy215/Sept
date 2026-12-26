@@ -210,6 +210,21 @@ What the API taught (none of it is in Apple's help):
 - **A new app version does not end the test.** It kept running when 2026.12.23 went live (24 December 2026 14:45 UTC); from then on A shows the new
   pictures and video while B (the sky icon) still shows the ones it copied on 21 December, so the comparison is less
   clean. Stopping, changing or restarting the test is a store change: the owner's yes.
+- **Stopped 26 December 2026, 1:32 pm Pacific** (`asc_ppo.py stop`; state `STOPPED`), on the owner's "yes icons" in chat: B and C still
+  showed pictures from before chapter 3, so the owner wanted a test of the icons alone. Its numbers to 25 December: A 48
+  saw it, 3.00 % downloaded; B 35, 5.17 %; C 30, 6.56 %; Apple's confidence 0 %.
+
+**The icon-only test** (`asc_ppo.py ... --icons`): experiment "Icon only, Dec 2026", id `d4ed33ee-dbbf-4d30-ab92-19b8a10645c6`,
+created 26 December 2026. A = the live page; B = treatment "B sky icon" (`AppIconSky`) with NO localization of its
+own, so it shows the live page's pictures and video; `trafficProportion` 50 (half the visitors each).
+- `reviewRequired` is true for it too, although it has no pictures of its own.
+- **Apple takes two review submissions of a platform at a time** (`MAX_IN_REVIEW_SUBMISSIONS_PER_PLATFORM_LIMIT_REACHED`,
+  "maximum limit of 2 in-flight"). On 26 December the release 2026.12.25 (in review) and the App Store event (waiting)
+  filled both, so the test's submission `bd16f3ef-2124-45bf-adf5-f65549f38353` stays open, `READY_FOR_REVIEW`, with the experiment in
+  it. `submit --icons` again once one of the two is through (an hourly job of the session tries; it reuses the open
+  submission). Until the test runs, every visitor sees A.
+- Not known yet: whether Apple accepts a treatment without a localization at review. If it is refused for that, add an
+  en-US localization (it copies the live pictures; they then stay as they were on that day, as B's did in the first test).
 
 ## 6. Release record (newest first)
 

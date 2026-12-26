@@ -96,6 +96,8 @@ The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) an
 
 **Since 21 December 2026: every day about noon, while the App Store product page test runs** (owner: "we are doing
 the AB test. I want to leave this test on for a while ... do analysis every day once a day"). Cron `7 12 * * *`.
+(That test, A / B sky icon / C red strip, was stopped on 26 December 2026; an icon-only test, A red icon and B sky icon on the same pictures,
+follows once Apple has reviewed it: `asc_ppo.py status` says which one runs, `Docs/ios-testing-and-release.md` section 5 has both. The daily rhythm stays.)
 Each daily analysis carries the test's numbers (`Docs/tools/asc_ppo.py status`, App Store Connect's test page), and
 the days that ended with no star (`dayFinished`, `stars` 0). The new version on the recipe-flow branch waited for the owner's word; it came on
 23 December 2026 night: version 2026.12.23 (11) was submitted (23:48 PST) and went live on 24 December 2026 at 06:45 PST

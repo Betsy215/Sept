@@ -10,7 +10,13 @@ python3 -I asc_ppo.py create      the experiment with treatments B and C (nothin
 python3 -I asc_ppo.py media       upload C's screenshots (iPhone, iPad) and preview
 python3 -I asc_ppo.py submit      send the experiment to App Review
 python3 -I asc_ppo.py start       start a reviewed experiment
-python3 -I asc_ppo.py stop        end the running experiment"""
+python3 -I asc_ppo.py stop        end the running experiment
+
+The icon-only test (owner's "yes icons", chat, 26 December 2026): the first test was stopped that day because A had got
+the cabin pictures on 24 December while B and C kept the pictures they started with. Add --icons to any command:
+  A = the page as it is, B = the sky icon; B has NO localization of its own, so it shows the live page's pictures and
+  video, whatever they are; half the visitors each (Apple's maximum with one treatment).
+python3 -I asc_ppo.py create --icons ; submit --icons (only if status shows reviewRequired true) ; start --icons"""
 import hashlib, json, os, subprocess, sys, urllib.error, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +26,8 @@ APP = "6755611355"
 NAME = "Icon and pictures, Dec 2026"
 TRAFFIC = 66                      # per cent of visitors who see B or C (split evenly); the rest see A. Apple refuses more than 66 with two treatments
 ICON = "AppIconSky"
+ICONS = "--icons" in sys.argv
+if ICONS: sys.argv.remove("--icons"); NAME = "Icon only, Dec 2026"; TRAFFIC = 50
 SHOTS = "/Users/betzthebest/Desktop/Sept/Store/screenshots/final_r33"
 VIDEO = "/Users/betzthebest/Desktop/Sept/Store/video/FoodTruckCafe_preview_r31.mp4"
 
@@ -112,7 +120,7 @@ elif what == "create":
             "attributes": {"name": NAME, "platform": "IOS", "trafficProportion": TRAFFIC},
             "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})["data"]
     print("experiment", e["id"], e["attributes"])
-    for name, icon in (("B sky icon", ICON), ("C red strip pictures", None)):
+    for name, icon in ((("B sky icon", ICON),) if ICONS else (("B sky icon", ICON), ("C red strip pictures", None))):
         attrs = {"name": name}
         if icon: attrs["appIconName"] = icon
         t = api("POST", "/v1/appStoreVersionExperimentTreatments", {"data": {"type": "appStoreVersionExperimentTreatments", "attributes": attrs,
@@ -139,7 +147,7 @@ elif what == "media":
     status()
 elif what == "submit":
     e = mine()
-    for t in treatments(e["id"]):          # every treatment needs the same locales ("Treatments have different locales!"); a new one copies the live pictures
+    for t in ([] if ICONS else treatments(e["id"])):          # every treatment needs the same locales ("Treatments have different locales!"); a new one copies the live pictures
         if not [l for l in locs(t["id"]) if l["attributes"]["locale"] == "en-US"]:
             api("POST", "/v1/appStoreVersionExperimentTreatmentLocalizations", {"data": {"type": "appStoreVersionExperimentTreatmentLocalizations",
                 "attributes": {"locale": "en-US"}, "relationships": {"appStoreVersionExperimentTreatment": {"data": {"type": "appStoreVersionExperimentTreatments", "id": t["id"]}}}}})
@@ -149,9 +157,13 @@ elif what == "submit":
     subs = [s for s in api("GET", f"/v1/reviewSubmissions?filter[app]={APP}&filter[state]=READY_FOR_REVIEW&filter[platform]=IOS")["data"]]
     sub = subs[0]["id"] if subs else api("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
             "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})["data"]["id"]
-    api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub}},
-        "appStoreVersionExperimentV2": {"data": {"type": "appStoreVersionExperiments", "id": e["id"]}}}}})
+    # soft: on a second try the experiment is in the open submission already (26 December 2026: Apple takes two
+    # submissions into review at a time, "MAX_IN_REVIEW_SUBMISSIONS_PER_PLATFORM_LIMIT_REACHED"; the release and the
+    # event filled both, so the test's submission stayed open, READY_FOR_REVIEW, until one was through)
+    if not api("GET", f"/v1/reviewSubmissions/{sub}/items?limit=10")["data"]:
+        api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub}},
+            "appStoreVersionExperimentV2": {"data": {"type": "appStoreVersionExperiments", "id": e["id"]}}}}})
     r = api("PATCH", f"/v1/reviewSubmissions/{sub}", {"data": {"type": "reviewSubmissions", "id": sub, "attributes": {"submitted": True}}})
     print("submitted", sub, r["data"]["attributes"]); status()
 elif what in ("start", "stop"):
