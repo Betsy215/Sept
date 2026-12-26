@@ -27,9 +27,15 @@ left over in the code and the store. Done items are removed (git history and `Do
   (`cur.style26.*`; painters and samples in `Store/style_unify_2026-12-26`: `wood.py`, `basket.py`, `china.py`, `lid.py`, `cocoa1.py`; the baskets have only their full frames).
 - [ ] **The owner's notes of 26 December 2026, noon.** Built for the release after 2026.12.25, in no test build yet, shown on the report: the recipe's card and demo come after a day's other
   lessons (`cur.recipe26.*`; chapter 1 day 2, chapter 2 day 1, chapter 3 day 1; `systems/01`); chapter 3's happy jump at the counter and the cashier at a paid counter order and a cleaned table's tip
-  (`cur.c3happy.*`; `Docs/chapter3-prototype.md`, Seats and Money). **Waiting for a pick:** the reaction at the seat (four ideas, mock `Docs/tools/report_page/r26dec/seat_ideas.jpg`; my pick hearts
-  over the head with a small jump), the cashier for the seat drink too (`cur.c3happy.seatcash`), eight more shop designs (`cur.shop26b.*`), and the style study element by element
+  (`cur.c3happy2.*`; `Docs/chapter3-prototype.md`, Seats and Money). The owner ticked the recipe order and the lamp as good, and picked hearts over the head for the seat: built the same
+  afternoon (`SeatHearts`). **Waiting for a pick:** the style study element by element
   (`cur.style26b.*`; the bread basket's frames 1 to 5 are not painted, the coconuts keep a trace of the old tray, `Images/b.png` is not covered).
+- [ ] **The owner's notes of 26 December 2026, afternoon.** Built for the release after 2026.12.25, in no test build yet: the guest's plate in chapter 3 is white again with a yellow band
+  (`cur.plate26w.*`; two more decorations drawn). **Waiting for a pick:** the shop is B2, the white case; four price tags for it and B3 without the gingham runner (`cur.shop26c.*`; painters in
+  `Store/ui/shop_window_2026-12-26/round3`: `tags.py` on `more.py` and `mock.py`). In those drawings a price the wallet can pay is dark and the others red, as `ShopItemController` does.
+  **Waiting for a yes in chat ("yes icons"):** stop the product page test and start one with two versions, A the red icon and B the sky icon, both with the live pictures (B and C of the running
+  test still show pictures from before chapter 3). **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
+  review and sending it again. The owner asked why the Extra mug adds $ 1 (answer on the report; `qa.mug26.out` would take it out in the next release).
 - [ ] **2026.12.25 (0) is in review.** Look with `asc_release.py 2026.12.25 status`. Live: header check, MANUAL section 1, the release record,
   analysis-log section 2, the report's Next (its MVP already holds only what comes after it). Refused: plain words in the report's Next, nothing sent again without the owner.
 - [ ] **In 2026.12.25 (0), small:** the welcome lines of chapters 1 and 2 show again after the tutorial's Replay; fixed on the branch the same evening

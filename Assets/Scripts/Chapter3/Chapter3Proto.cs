@@ -1471,8 +1471,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The cookies this guest ordered, on their own plate (owner, 26 December 2026: "show the cookies customer orders to be on
     /// the plate on table instead of a fixed sprite"; until then one painted picture of a tree, a man and a mitten): the
     /// order bubble's pictures, turned a little and then flattened to the plate's angle, each on a soft shadow. An order has
-    /// one or two cookies. Smaller on a yellow plate since the same day ("Make the cookies smaller in plate, change plate to
-    /// a yellow color"; 88 and 74 before).
+    /// one or two cookies. Smaller since the same day ("Make the cookies smaller in plate"; 88 and 74 before). The plate was
+    /// yellow for a few hours; it is white again with a yellow band on its rim, like the counter's holding plate ("the yellow
+    /// one looks weird, change it back to white, but add yellow decorations on plate"; Store/cchapter_2026-12-26_table/plate_white.py).
     private void OnGuestPlate(RectTransform plateRect, Item it, int k, int count)
     {
         var two = count > 1; var at = !two ? new Vector2(0f, 2f) : k == 0 ? new Vector2(-24f, 3f) : new Vector2(24f, 1f);
@@ -1556,6 +1557,36 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         }
         if (g.rt != null) g.rt.anchoredPosition = home;
     }
+    /// The seat has no happy picture of the customer: when the seat order is served, three hearts float up from their head
+    /// and fade (the owner's pick of four ideas on the report, 26 December 2026; Store/cchapter_2026-12-26_table/heart.py).
+    private IEnumerator SeatHearts(Guest g)
+    {
+        var heart = P("seat_heart"); if (heart == null || g.rt == null || bubbleLayer == null) yield break;
+        var head = g.rt.anchoredPosition + new Vector2(0f, g.rt.sizeDelta.y * g.rt.localScale.y * (0.5f - HeadTop(g.img.sprite)) - 10f);
+        var size = new[] { 70f, 54f, 44f }; var dx = new[] { -16f, 30f, 2f }; var tilt = new[] { -12f, 10f, -6f };
+        for (var k = 0; k < 3; k++)
+        {
+            var img = Img("Heart", bubbleLayer, heart, head + new Vector2(dx[k], 0f), new Vector2(size[k], size[k])); img.raycastTarget = false;
+            StartCoroutine(HeartUp(img, tilt[k], dx[k] >= 0f ? 1f : -1f));
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+    private static IEnumerator HeartUp(Image img, float tilt, float side)
+    {
+        const float seconds = 1.2f, rise = 170f;
+        var rt = img.rectTransform; var from = rt.anchoredPosition;
+        for (var t = 0f; t < seconds; t += Time.deltaTime)
+        {
+            if (img == null) yield break;
+            var u = t / seconds;
+            rt.anchoredPosition = from + new Vector2(side * 16f * Mathf.Sin(u * Mathf.PI * 1.5f), rise * (1f - (1f - u) * (1f - u)));
+            rt.localScale = Vector3.one * Mathf.Min(1f, 0.3f + u / 0.12f * 0.7f);
+            rt.localRotation = Quaternion.Euler(0f, 0f, tilt * (1f - u * 0.5f));
+            img.color = new Color(1f, 1f, 1f, u < 0.6f ? 1f : 1f - (u - 0.6f) / 0.4f);
+            yield return null;
+        }
+        if (img != null) Destroy(img.gameObject);
+    }
     private static IEnumerator FadeAway(Image img, float seconds)
     {
         var rt = img.rectTransform; var c = img.color;
@@ -1602,6 +1633,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // cashier sound"; the "paid" sound alone is 8 dB softer and was lost under the bite). A seat order pays when the
         // table is cleaned (CleanTable): it keeps the soft sound alone.
         if (g.visit == 0) Cashier();
+        if (g.visit == 1 && g.rt != null) StartCoroutine(SeatHearts(g));
         if (g.visit == 0) servedAtCounter++;
         var seat = g.visit == 0 ? FreeSeat() : -1;
         if (g.seat >= 0) { seatFood[g.seat].AddRange(g.order.FindAll(i => i.kind != 0)); ShowTable(g.seat, seatFood[g.seat], seatEaten[g.seat]); }   // the drink joins the plate on their table (23 December 2026)

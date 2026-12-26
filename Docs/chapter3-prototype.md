@@ -68,8 +68,16 @@ prototype's notes of 18 to 21 December are at the end (History).
   can use the same the jump"): a counter order served in full shows the happy picture and two jumps (`HappyHop`,
   `HopHeight` 80, `HopSeconds` 0.6: the size of chapters 1 and 2's `Perfect_Order_Toad` clip) before the walk to the
   seat or out; the tip's receipt shows over the head, above the jump. The counter is free at once, as before, so the
-  next customer may step up during the jump. At the seat there is no happy seated picture: ideas wait on the report
-  (`cur.c3happy.*`: hearts over the head, a heart in the bubble, the drink sparkles, a small jump).
+  next customer may step up during the jump. At the seat there is no happy seated picture: when the seat order is
+  served, three hearts float up from the head and fade (`SeatHearts`, `HeartUp`: 1.2 s each, 0.2 s apart, 170 up;
+  picture `proto/seat_heart`, painted by `Store/cchapter_2026-12-26_table/heart.py`; the owner's pick of four ideas,
+  26 December 2026). They are drawn in the bubble layer, so they lie over the hen and under the game's own canvas.
+  **The guest's plate** on the small table (`table_plate_clean` with the ordered cookies, `table_plate` with crumbs) is
+  white with a yellow band on its rim since 26 December 2026 (it was all yellow for a few hours: "the yellow one looks
+  weird, change it back to white, but add yellow decorations on plate ... make sure angel stays the same"). The band is
+  painted on the white plate of 23 December in its own perspective and multiplied in, so shape, angle and shading stay
+  (`Store/cchapter_2026-12-26_table/plate_white.py`; two more decorations, a line with hearts and two lines, lie in
+  `white/` beside it for the owner's pick).
 - **Milk.** Glass bottle on the table, `CookieShop.Serves` (4, or 8 with the big cocoa jar); a tap serves the oldest
   milk order. The kitchen carton refills it. The paper carton behind the bottle is decoration.
 - **Hot cocoa** (from day 4, `CocoaDay`; before it the seat drink is always milk). Cocoa powder jar (4 or 8 serves)

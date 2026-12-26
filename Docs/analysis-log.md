@@ -513,6 +513,8 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | 17 Dec | Ship 2026.12.16 ("Bug fixing."), which carries the ad reason logging and the second icon | Submitted 17 December 9:08 am Pacific; replaced the same day by 2026.12.17 (winter customers), submitted 4:22 pm, still waiting for review on 20 December |
 | 18 Dec | Between-days ad from day 2 again (no link found between the ad's first day and how far players go) | On main, in no build yet |
 | 24 Dec | New promotional line on the live page ("Now open: a warm cozy cabin! ..."), chat: "yes change it" | On the store since 24 December about 1 pm Pacific, on all three pages of the test alike; it leads the page, so read page-to-download before and after |
+| 26 Dec | Asked whether the product page test can test only the icons: B and C still show pictures from before chapter 3 (A got the cabin pictures on 24 December), so it no longer tests one thing. Proposed: stop it, start a new test with A the red icon and B the sky icon on the live pictures, half the visitors each, no C | Waiting for the owner's "yes icons" in chat; until then the old test runs (after four days: A 48 saw it, 3.00 %; B 35, 5.17 %; C 30, 6.56 %; confidence 0 %) |
+| 26 Dec | Found 2026.12.24's difficulty good and asked whether 2026.12.25 is harder | It is not: customers, patience, order sizes and star lines are the same in both builds (code compared, `d6455457` to `08bdeef3`); only chapter 3's Big baking sheet ($ 150, was $ 300) and the Extra mug's $ 1 tip are kinder |
 
 ## 7. Entries
 
