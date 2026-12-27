@@ -233,6 +233,9 @@ is not named there (customers, patience, the table, the kitchen pieces, ads, pur
 
 Numbers players feel (sale prices, kitchen times, customers per day, day lengths, money) are on the report's
 Mechanisms page, source `Docs/tools/report_page/mechanisms.html`; keep it current when they change.
+How real players get through the days is on the report's Player data page (`players.html`, written by
+`Docs/tools/analysis/players.py` from `Docs/player-data/players.json`; the owner gave this record to Claude to manage,
+26 December 2026; `Docs/analysis.md`, "The player record"): players with five or more days in full, one line for the rest.
 
 - **Flow:** MainMenu (scrolling iced-cookie background, `ScrollingBg`; cookie truck; Daily Treats) → Play/Continue →
   new game: the "Day 0" tutorial demo (`TutorialDirector.Run`; back since 29 November 2026 night, the soft opening

@@ -133,6 +133,8 @@ do it maybe every few days to see a more meaningful result ... do it automatical
 - **Queries:** `Docs/tools/analysis/period.sql` (P1 per day, P2 cohorts by first day, P3 by version, P4 players on
   day 4 or later, P5 every player of every day, P6 ad events one by one), built with
   `python3 Docs/tools/analysis/build_checks.py period.sql <first day> [P1 ...]`; the checks as before.
+- **The player record** is brought up to date with every report and every analysis the owner asks for ("The player
+  record" below): `players.sql` for the days since the last pull, then `players.py`.
 - **Between reports:** nothing, unless the owner asks. A release gets its before and after in the first report
   that has three full days of the new version.
 - The SQL Data Explorer's editor is empty on opening: type `select 1` and click Run once so the helper can copy the
@@ -143,6 +145,61 @@ do it maybe every few days to see a more meaningful result ... do it automatical
 After every analysis, in the same turn, add it to `Docs/analysis-log.md` (owner, 12 December 2026: "keep a well
 documented record about our analysis, so we can keep monitoring and improving the game"): a dated entry, the new
 rows in its tables, and findings and open questions added, updated or closed. The report shows the newest card only.
+
+## The player record
+
+Owner, 26 December 2026: "I want you to record the meaningful player data by meaningful I mean they actually played
+several days, I think at least five days ... so we can in the future, if we need to balance the mechanism, tune the
+money, the difficulty, we can use these as reference ... for some other players like who only played one day or just
+several days, we don't have to keep a record of their whole data, but keep some simple data ... You can record
+whatever you want, and you can keep modify the way you record ... I want you to have some more control over this
+player data recording thing". The aim, same note: "a good balance of difficulty, and we want player to have the motive
+to replay and 3 stars is good".
+
+- **Scope:** play on app versions 2026.12.23 and later (tips and a day's pay; live since 24 December 2026 14:45 UTC),
+  production, without the excluded devices above.
+- **Kept in detail:** every player who finished 5 or more different game days on these versions. Per try of a day:
+  UTC time, version, stars or how it ended (`left` with its reason, `none` = no end logged: the app was closed),
+  earnings, the day's pay in them, tips, the stars today's lines would give for those tips, seconds, foods on. Per
+  day: best stars, tries to pass, tries after passing (played again by choice). Per player: country, iPhone or iPad,
+  first seen, versions, play on older versions, launches, play days, purchases in order (coins or stars, after which
+  day), ads, where they stopped, totals, the state at each chapter's end, and their events (`log`).
+- **Kept for everyone else:** one line (first and last seen, versions, days finished with their stars, tries,
+  purchases). A player who reaches five days later moves up with the whole history, as long as the raw files are
+  there; without them only what came after, and the old line stays in `earlier`.
+- **Across the players in detail** (`days`): each game day as played: players, stars of the first try played to its
+  end, the same by today's lines, restarts before it, tries to pass, played again, median tips beside the day's
+  lines, median seconds. This is the tuning reference.
+- **Where:** the store `Docs/player-data/players.json` (in git); the page `Docs/tools/report_page/players.html`
+  ("Player data" in the report's navigation; written by the tool, never by hand, and without boxes: the owner's notes on it are `pd.note` in
+  `ticks/state`, a box on the report's own page); the raw query results in `Desktop/Sept/Store/analysis/player_data_raw/` (not in git).
+- **Privacy (the repository is public):** in git only the first six characters of a player id, the country code and
+  iPhone or iPad. No device model, OS version, IP or vendor id; the query itself turns the model into iPhone or iPad.
+  Whole ids stay in the raw folder.
+- **To update:** `python3 Docs/tools/analysis/build_checks.py players.sql <first UTC day> > run_players.js`, paste it
+  into the SQL Data Explorer (production, helper as in "Sources"), save `__f('X1')` and `__f('X2')` as they come as
+  `X1_<from>_<to>.tsv` and `X2_<from>_<to>.tsv` in the raw folder, then `python3 Docs/tools/analysis/players.py`.
+  Days that overlap an earlier pull do no harm (key: player + event time + event), and the store alone is enough to
+  build on (it holds the events of the players in detail). Start the pull a day before the last one's end.
+- **Getting a result out of the page:** put the text into a `<pre>` inside an `<article>` appended to the body;
+  `get_page_text` then returns that element alone. Compare `crypto.subtle` SHA-256 of the text plus a line break with
+  `shasum -a 256` of the saved file before using it (26 December 2026: 366 events, both files matched).
+- **Every analysis updates it and may change what is recorded** (the owner gave this to Claude to manage): add the
+  field in `players.py` (`build` for the players in detail, `short` for the others, `page` for the page) and the
+  column in `players.sql`; the store is written again from the events each time, so old players get the new field.
+  Say on the page's "What is kept" what changed.
+- **How to read it:** `dayEarnings` = tips + the day's pay paid now (100 / 150 / 200 for 1 / 2 / 3 stars, on a
+  better replay only the gain), so tips = earnings less that pay; the tool works it out from the day's earlier
+  tries (checked on 2026.12.24: every try's stars follow from its tips and `StarRule`'s lines). Version 2026.12.23
+  gave stars in chapters 1 and 2 by customers served and had lower lines in chapter 3: compare by tips and by "today's
+  lines", not by its stars. Items whose name starts with `Star` are paid in stars. A restart logs `dayLeft`;
+  closing the app logs nothing.
+- **Not in the data:** the wallet, daily treats (coins and the gift star), the gift stars of day 9 and chapter 2,
+  what a treat ad paid. `coins_left_estimate` = earned, less spent, plus 50 a coin video; for a player with play on
+  older versions it leaves out what they carried in. A chapter opened for 15 stars is not logged: the tool sees it
+  when the chapter's first day starts before the chapter before is done. To close the gap: `coins` and `stars` (what
+  the player holds) as two more parameters of `dayFinished`, defined in Unity's Event Manager in both environments
+  before the build ships (an event with an unknown parameter is dropped).
 
 ## The card
 

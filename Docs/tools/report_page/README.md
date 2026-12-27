@@ -33,12 +33,16 @@ the owner's question goes in Q&A):
    last. Exclude the owner's own phone from player counts (production USER_ID `ec14c6a5031c84057b578cfdccaa95c1`).
 6. **Marketing** (always present): the App Store page, ratings, keywords, screenshots, video, events, header.
 
-Two more pages that "clear/clean up the report" never touches:
+Three more pages that "clear/clean up the report" never touches:
 - `visuals.html` **Visuals**: real captures of the live build (store page, menu and maps, each chapter's day,
   tutorial, chapter change, screen sizes, shop, journal).
 - `mechanisms.html` **Mechanisms** (owner, 23 Nov 2026: "keep it forever ... game data and information"): the game in
   numbers (sale prices, kitchen times, days and chapters, customers per day, day lengths and money). Keep it current
   whenever a number changes. Section 8 (the plan for longer chapters) is written by `Docs/tools/chapters15/page15.py`: change it there.
+- `players.html` **Player data** (owner, 26 December 2026: "a separate page in the report called this player data ...
+  I want you to have some more control over this"): how real players get through the days, for tuning. Written whole
+  by `Docs/tools/analysis/players.py` from `Docs/player-data/players.json`; never edit it by hand
+  (`Docs/analysis.md`, "The player record"). It has no boxes (only `index.html` carries the script that saves them): the owner's note box for it, `pd.note`, is on a card of `index.html`. Publish it with the other pages.
 
 The **C chapter** page existed 19 to 24 November 2026 and was removed by the owner ("this becomes the main focus now,
 let's put updates on the report itself").
