@@ -62,7 +62,11 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
 - **The country:** ChatGPT's painting (`Resources/Map/world_map_a`, `_b`, 1500 x 3200, drawn 1.2 times; sized and traced
   by `Docs/tools/worldmap_ai.py`, which prints `WorldRoad`, `WorldStops`, `WorldAreas`) in a ScrollRect, inside a ring
   of far land (`world_far`, `world_edge`) under drifting clouds (`BuildClouds`, `cloud_1..4`, `MapCloudDrift`; painted
-  by `Docs/tools/worldmap_far.py`). Pinch zoom (`MapPinch`, up to 1.7; the mouse wheel in the editor), opening at 0.88
+  by `Docs/tools/worldmap_far.py`). Since 26 December 2026 two side roads leave the main road to the east and run under
+  the clouds (painted into the two tiles from the painting's own road; `Store/map_roads_2026-12-26`: `roadkit.py`,
+  `v1.py`, originals in `orig/`; `worldmap_far.py` was run again, so the far land carries them on), and a MORE SOON road
+  sign stands by the upper one (`Resources/Map/sign_more`, placed in `BuildWorld` under the clouds at painting point
+  1187.5, 1223; the owner's picks "roads 1" and "sign a"). Pinch zoom (`MapPinch`, up to 1.7; the mouse wheel in the editor), opening at 0.88
   on the middle of the three places (`WorldMiddle`). No title, no chapter names.
 - **Places:** one tap area per chapter (530 x 400 at `WorldAreas`). Each may carry a raised object
   `Map/place_ch1..3`. Open: a pill with the chapter's stars (x of three a day: / 36, chapter 3 / 45), NEW

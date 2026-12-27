@@ -532,6 +532,11 @@ public class MapScreen : MonoBehaviour
         }
         if (worldEdge == null) worldEdge = MapSprite("world_edge"); var edge = worldEdge;                                                        // the far land's haze carried over the country's own edge
         if (edge != null) { var e = NewImage("Edge", worldContent, edge); e.raycastTarget = false; e.preserveAspect = false; Place(e.rectTransform, Vector2.zero, WorldSize * WorldZoom); }
+        // a road sign where the upper side road leaves for the clouds: more places are coming (owner, 26 December 2026:
+        // "add roads towards clouds, so it looks like there is more, and show a road sign indicate more is coming"; the two
+        // side roads are in the painting, Store/map_roads_2026-12-26). The sign's picture is 220 x 230, drawn at 0.85.
+        var signPic = Load("sign_more");
+        if (signPic != null) { var sign = NewImage("RoadSign", worldContent, signPic); sign.raycastTarget = false; Place(sign.rectTransform, M(new Vector2(1187.5f, 1223f)), new Vector2(220f, 230f) * 0.85f * WorldZoom); }
         BuildClouds();
         var sm = SessionManager.Instance; var ink = new Color(0.36f, 0.20f, 0.09f);
         var places = Mathf.Min(WorldStops.Length, Mathf.Max(Chapter.Count, 2) + 1);   // every chapter that is on, and the one after it as "coming soon"
