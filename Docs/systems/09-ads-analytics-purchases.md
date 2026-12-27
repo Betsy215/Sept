@@ -134,7 +134,10 @@ and uploaded later, so an offline day shows as events that arrive hours late (`c
 
 **A new event or parameter:** create it in the Event Manager in BOTH environments before the build ships (Add New,
 Custom Parameter, then Custom Event with "Copy event to other environments" = development and "Enable event"
-ticked), then send one from the editor and look for it under Event Browser, Valid Events (development).
+ticked), then send one from the editor and look for it under Event Browser, Valid Events (development). The
+Event Browser's list runs about five minutes behind and fills in piece by piece (26 December 2026: `dayFinished`
+showed some minutes before the `dayPurse` of the same upload): wait, press Refresh, and open the row's `<>` to read
+the parameters. The Event Manager opens only from the sidebar, not by its address.
 
 `day` is the running day index + 1, not the per-chapter number the player sees. Live versions up to 2026.12.17:
 chapter 1 is 1-12, chapter 2 13-28. Branch `worktree-recipe-flow`: TestFlight builds 2026.12.20 (0) to 2026.12.21 (2)
