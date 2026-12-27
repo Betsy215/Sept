@@ -39,13 +39,14 @@ left over in the code and the store. Done items are removed (git history and `Do
   (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
   review and sending it again.
 - [ ] **The owner's asks of 26 December 2026, evening.** On the report, waiting for ticks:
-  **the wall** ("make the wall in chapter 2 slight more opaque and more blue , and slightly darker", "show me first"): chapter 2 has only the yellow kitchen wall, chapter 3's cafe wall is the blue one, so both are drafted in three strengths
-  (`cur.wall26.c1-3` cafe, `.k1-3` kitchen; `Store/wall_2026-12-26`: `wall.py`, `sheets.py`, `out/`). A cafe pick: `room.png`, `room_night.png` and both `window_frame` overlays are made again from the new wall
-  (`Store/cchapter_2026-12-26_window/build_game.py`). A kitchen pick needs a wall picture for chapter 2 alone: `Images/Kitchen/kitchen_bg_notree.png` is shared.
-  **The wood**, fourth sample with a new stroke (`cur.style26d.*`; `Store/style_unify_2026-12-26`: `wood4.py`, `board4.py`, `report4.py`, `out4/`): trays, guests' table, decorating boards, jar lid; the two house clocks' line and the pause card on paper are only proposed.
+  **the wall:** chapter 3's cafe only (the owner's note `cur.wall26.note`, 27 December: "change only chapter 3 cafe, show me the ful screenshot"); three strengths as full
+  screenshots by day and night (`cur.wall27.*`; `Store/wall_2026-12-26/wall.py c3`). After the pick: `room.png`, `room_night.png` and both `window_frame` overlays from the new wall
+  (`Store/cchapter_2026-12-26_window/build_game.py`).
+  **The wood**, fifth sample (`cur.style27.*`; `Store/style_unify_2026-12-26`: `wood5.py`, `report5.py`, `out5/`), a brush line after "the new strokes are too smooth, less handdrawn, redo it, the line is
+  too consistent right now": trays, guests' table, decorating boards, jar lid; the two house clocks' line and the pause card on paper are only proposed. The baskets' style is final ("remmebr this style").
   Line colour rule as before: the wood's colour, 7 degrees redder, brightness x 0.53 on light wood and x 0.29 on dark. At the build the cocoa trays' `_sh` shadows are redone.
-  **Fourteen cafe tracks** (`cur.music26.*`; the files are fetched only on "yes music" typed in chat). **The chapter price** is 500 and 1000 coins on the owner's word; open: after a finished chapter coins and no stars, or the free opening as today (`qa.coin26c.coins` / `.keep`; never stars there, `economy-2026-12-23.md` section 12).
-  BUILT the same evening on ticks, in no build yet (`cur.built26.*`): the apple and bread baskets (`basket3.py`, `basket3_bread.py`), chapter 3's window seat 1, table front 4 and the gingham basket as the trash can (`Store/cchapter_2026-12-26_window`, `..._bin/basketbin.py`; the pictures they replaced are in `window/game/orig` and `style_unify/orig`).
+  **Fourteen cafe tracks** (`cur.music26.*`; the files are fetched only on "yes music" typed in chat). **The chapter price** is 500 and 1000 coins and always paid (`qa.coin26c.note`, 27 December 2026: built and tested, `systems/08`; `qa.coin27.*`).
+  BUILT the same evening on ticks, in no build yet, ticked good on 27 December (the trash can an eighth larger since then, `binSize` 146 in `Chapter3Proto`; `cur.bin27.*`): the apple and bread baskets (`basket3.py`, `basket3_bread.py`), chapter 3's window seat 1, table front 4 and the gingham basket as the trash can (`Store/cchapter_2026-12-26_window`, `..._bin/basketbin.py`; the pictures they replaced are in `window/game/orig` and `style_unify/orig`).
   `Images/blackboard.png` is gone since 26 December 2026 (tick `cur.style26c.board`): `Canvas/Board` in `GameSceneOne` keeps its children and its `Image`, switched off and without a sprite; `LevelManager` hides the board at the start of a day as before.
   The player record is new (`Docs/player-data/`, the report's Player data page, `analysis.md` "The player record"); coins and stars held at each day's end come with the next build (event `dayPurse`, on Unity's dashboard in both environments; `systems/09`): once it is live, read it in `players.sql` / `players.py`. The same build sends the foods really in play (`foodsOn`, F37 of `analysis-log.md`; fixed 27 December 2026, compiled, not yet seen in a build).
   The game map's side roads and MORE SOON sign are BUILT (the owner's ticks roads 1, sign a; `systems/08`; the owner's look: `cur.map26b.*`). The shop case is ticked good. The apple basket's napkin and daisies are frame 0's in all eight frames. Cooking Fever study: `Docs/history/cooking-fever-2026-12-26.md` (`qa.cf26.*`).
@@ -185,8 +186,7 @@ Lines for the chapter 3 release (branch) first; the older lines below still hold
 - [ ] Zero stars: "NO STAR YET", the next day stays closed; one star opens it.
 - [ ] Chapter 1 day 10 star gift; bonus days 11-12 appear at day 10. Chapter 2 day 8 star; its bonus days at day 9.
   Chapter 3: fifteen places on its page, bonus days 13-15 appear at day 12.
-- [ ] Game map: chapters 2 and 3 locked at 15 stars each, either order (each free once the chapter before is
-  finished); unlock card, unlock show; TestFlight shows 100 extra stars.
+- [ ] Game map: chapters 2 and 3 locked at 15 stars and 500 / 1000 coins, either order, also after a finished chapter; unlock card, unlock show; TestFlight shows 100 extra stars.
 - [ ] Chapter 3: day 1 the tutorial (with the holding plate and trash can lesson), green tree and pink snowflake mitten (cards), milk only; from day 2 the kitchen arranged
   first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
   bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they

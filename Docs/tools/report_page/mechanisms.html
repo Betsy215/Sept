@@ -67,67 +67,66 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">Mechanisms: how the game works, in numbers. Kept for good (clearing the report leaves this page as it is).</p>
+<p class="sub">Mechanisms: how the game works, in numbers. As in 2026.12.25, checked against the code on 27 December 2026.</p>
 
-<nav class="toc" aria-label="Pages"><a href="index.html" class="page">Report</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><a href="players.html" class="page">Player data</a><a href="#prices"><b>1</b>Money</a><a href="#times"><b>2</b>Kitchen times</a><a href="#days"><b>3</b>Days and chapters</a><a href="#update"><b>4</b>Update card</a><a href="#customers"><b>5</b>Customers per day</a><a href="#economy"><b>6</b>Day lengths</a><a href="#treats"><b>7</b>Daily Treats</a><a href="#longer"><b>8</b>Longer chapters</a></nav>
+<nav class="toc" aria-label="Pages"><a href="index.html" class="page">Report</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><a href="players.html" class="page">Player data</a><a href="#prices"><b>1</b>Money</a><a href="#times"><b>2</b>Kitchen times</a><a href="#days"><b>3</b>Days and chapters</a><a href="#update"><b>4</b>Update card</a><a href="#customers"><b>5</b>Customers per day</a><a href="#treats"><b>6</b>Daily Treats</a><a href="#longer"><b>7</b>Longer chapters</a></nav>
 
 <h2 id="prices"><span class="n">1</span>Money</h2>
-<div class="card" id="next1224">
-<p style="margin-top:0"><b>Changed for the next release</b> <small>24 December 2026, built, not live yet.</small></p>
+<div class="card" id="nextrel">
+<p style="margin-top:0"><b>The next release changes these</b> <small>Built, not live. Everything else on this page is live (2026.12.25).</small></p>
 <ul>
-<li><b>Stars, whole game:</b> by the day&rsquo;s tips. 3 stars at the day&rsquo;s line, 2 at 70 %, 1 at 55 %; under that no star, and the next day stays shut until the day is done again.</li>
-<li><b>Customers:</b> nobody has a special feature. Girl, Boy and Kid from day 1; Grandma comes on chapter 1 day 4, the Businessman on day 7, each with a &ldquo;New customer!&rdquo; card (beach days 2 and 4 for a player who left chapter 1 early). The shop sells the Yoga coach ($ 130) and the Chef ($ 290).</li>
-<li><b>New recipes:</b> after the card the kitchen opens and a hand shows how it is made. In chapter 3 the counter shows each new cookie and the cocoa the same way; the demo uses up nothing. On a day with another lesson (chapter 1 day 2, chapter 2 day 1, chapter 3 day 1) that lesson comes first, then the card and the demo.</li>
-<li><b>Chapter 3 day 1:</b> when the tutorial ends the day starts from the beginning: full trays, full milk, clock and tips at zero.</li>
-<li><b>Chapter 3 asks more:</b> $ 50 to $ 80 a day for three stars (live: $ 30 to $ 55); the table is in section 3. The day-end card names the tips you need.</li>
-<li><b>Ads:</b> one between days, before days 4, 7 and 10 of a chapter (and day 13 in chapter 3). A day played again shows one every time, also after a day without a star. A new chapter shows one the first time it is opened, before its level map, and never again.</li>
-<li><b>Tip receipt:</b> a ticket; mint for a perfect tip, butter for a nice one, cream for an ok one.</li>
-<li><b>Level maps:</b> coins and stars at the bottom, as on the game map. A new game&rsquo;s first map shows four welcome notes.</li>
+<li><b>Opening a chapter:</b> chapter 2 costs 15 stars and 500 coins, chapter 3 costs 15 stars and 1,000 coins, always. Live: 15 stars, no coins, and free once the chapter before is finished. A chapter that is open in an older save stays open.</li>
+<li><b>Star shop:</b> it does not sell when the next chapter&rsquo;s 15 stars would be out of reach.</li>
+<li><b>Extra mug:</b> no extra $ 1 on a cocoa (live: $ 1).</li>
 </ul>
-<div style="overflow-x:auto"><table><thead><tr><th>Day</th><th>Ch 1: 3 stars</th><th>2</th><th>1</th><th>Ch 2: 3 stars</th><th>2</th><th>1</th></tr></thead><tbody><tr><td>1</td><td>$ 34</td><td>$ 24</td><td>$ 19</td><td>$ 36</td><td>$ 25</td><td>$ 20</td></tr><tr><td>2</td><td>$ 36</td><td>$ 25</td><td>$ 20</td><td>$ 45</td><td>$ 32</td><td>$ 25</td></tr><tr><td>3</td><td>$ 42</td><td>$ 29</td><td>$ 23</td><td>$ 46</td><td>$ 32</td><td>$ 25</td></tr><tr><td>4</td><td>$ 46</td><td>$ 32</td><td>$ 25</td><td>$ 46</td><td>$ 32</td><td>$ 25</td></tr><tr><td>5</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 47</td><td>$ 33</td><td>$ 26</td></tr><tr><td>6</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 50</td><td>$ 35</td><td>$ 28</td></tr><tr><td>7</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 52</td><td>$ 36</td><td>$ 29</td></tr><tr><td>8</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 54</td><td>$ 38</td><td>$ 30</td></tr><tr><td>9</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 54</td><td>$ 38</td><td>$ 30</td></tr><tr><td>10</td><td>$ 48</td><td>$ 34</td><td>$ 26</td><td>$ 54</td><td>$ 38</td><td>$ 30</td></tr><tr><td>11</td><td>$ 50</td><td>$ 35</td><td>$ 28</td><td>$ 56</td><td>$ 39</td><td>$ 31</td></tr><tr><td>12</td><td>$ 50</td><td>$ 35</td><td>$ 28</td><td>$ 56</td><td>$ 39</td><td>$ 31</td></tr></tbody></table></div>
-<p><small>The day&rsquo;s tips needed.</small></p>
 </div>
-<div class="card"><p style="margin-top:0"><b>Tips and a day&rsquo;s pay</b> <small>Live since 24 December 2026 (version 2026.12.23).</small></p>
+<div class="card"><p style="margin-top:0"><b>What a player earns</b></p>
 <ul>
-<li><b>Food pays nothing.</b> No price on menu stickers or receipts.</li>
-<li><b>Tip:</b> by the flowers left on the waiting bar when the order is finished. All flowers $ 5, one flower $ 1. Chapter 1 (three flowers): 5 / 3 / 1. Chapter 2 (four): 5 / 4 / 2 / 1. Every customer tips alike (next release; live until then: Grandma and the Chef double, the Businessman triple). A customer who leaves pays nothing.</li>
-<li><b>Tip, chapter 3</b> (no waiting bars): by how fast the counter order is served, counted from the moment the order shows. One cookie: $ 5 within 11 s, $ 4 within 22 s, $ 2 within 33 s, then $ 1. Two cookies: 17 s, 35 s, 52 s. Nobody tips double. A table&rsquo;s drink pays nothing by itself; wiping the table after the customer has left pays <b>$ 5</b>.</li>
-<li><b>Day&rsquo;s pay:</b> 1 star $ 100, 2 stars $ 150, 3 stars $ 200. A day pays up to its best: a better replay pays only the gain.</li>
-<li><b>Replay:</b> all tips; no chapter factor.</li>
-<li><b>Day-end card:</b> Day&rsquo;s pay, Tips, Today.</li>
-<li><b>Older saves:</b> coins stay; every finished day counts as paid for its stars.</li>
-</ul>
-<table><thead><tr><th>Shop, coins</th><th>Before</th><th>Now</th></tr></thead><tbody>
-<tr><td>Candies</td><td>100</td><td>90</td></tr>
-<tr><td>Yoga</td><td>320</td><td>130</td></tr>
-<tr><td>Coffee plates</td><td>380</td><td>160</td></tr>
-<tr><td>Green plant</td><td>450</td><td>180</td></tr>
-<tr><td>Grandma</td><td>580</td><td>240; next release not sold, comes on chapter 1 day 4</td></tr>
-<tr><td>Extra oven</td><td>600</td><td>240</td></tr>
-<tr><td>Coffee machine</td><td>650</td><td>260</td></tr>
-<tr><td>Chef</td><td>700</td><td>290</td></tr>
-<tr><td>Ice cream flavours</td><td>900</td><td>Not sold: the big station comes with chapter 2 day 8</td></tr>
-<tr><td>Flower plant</td><td>900</td><td>360</td></tr>
-<tr><td>Businessman</td><td>1400</td><td>540; next release not sold, comes on chapter 1 day 7</td></tr>
-<tr><td>Kitchen decorations (rug, top, rail, shelf)</td><td>350 / 550 / 650 / 750</td><td>140 / 230 / 260 / 300</td></tr>
-<tr><td>A star for coins</td><td>2000</td><td>700</td></tr>
-</tbody></table>
-<p><small>Ads keep their coins: 50 in the shop, 20 to 50 for one more treat.</small></p>
+<li><b>Food pays nothing.</b> Money is tips and the day&rsquo;s pay.</li>
+<li><b>Tip, chapters 1 and 2:</b> by the flowers left when the order is finished. Chapter 1 (three flowers): $ 5 / 3 / 1. Chapter 2 (four): $ 5 / 4 / 2 / 1. Every customer tips alike. A customer who leaves pays nothing.</li>
+<li><b>Tip, chapter 3:</b> by how fast the order is served at the counter. One cookie: $ 5 within 11 s, $ 4 within 22 s, $ 2 within 33 s, then $ 1. Two cookies: 17, 35 and 52 s. Wiping a table pays $ 5. A drink pays nothing by itself.</li>
+<li><b>Day&rsquo;s pay:</b> $ 100, 150 or 200 for 1, 2 or 3 stars. A better replay pays only the gain.</li>
+<li><b>Replay:</b> all its tips.</li>
+<li><b>Coin ads:</b> 50 in the shop, 20 to 50 for one more daily treat.</li>
+<li><b>Real players:</b> about $ 240 a day in chapter 1 and $ 270 in chapter 2 (<a href="players.html">Player data</a>).</li>
+</ul></div>
+<div class="card"><p style="margin-top:0"><b>Stars: the day&rsquo;s tips decide</b></p>
+<p>3 stars at the day&rsquo;s line, 2 at 70 % of it, 1 at 55 %. The day&rsquo;s pay does not count. Under one star the next day stays shut until the day is done again.</p>
+<div class="tw"><table class="mini"><tr><th>Day</th><th class="n">Ch 1: 3 stars</th><th class="n">2</th><th class="n">1</th><th class="n">Ch 2: 3 stars</th><th class="n">2</th><th class="n">1</th><th class="n">Ch 3: 3 stars</th><th class="n">2</th><th class="n">1</th></tr><tr><td>1</td><td class="n">$ 34</td><td class="n">$ 24</td><td class="n">$ 19</td><td class="n">$ 36</td><td class="n">$ 25</td><td class="n">$ 20</td><td class="n">$ 50</td><td class="n">$ 35</td><td class="n">$ 28</td></tr><tr><td>2</td><td class="n">$ 36</td><td class="n">$ 25</td><td class="n">$ 20</td><td class="n">$ 45</td><td class="n">$ 32</td><td class="n">$ 25</td><td class="n">$ 55</td><td class="n">$ 38</td><td class="n">$ 30</td></tr><tr><td>3</td><td class="n">$ 42</td><td class="n">$ 29</td><td class="n">$ 23</td><td class="n">$ 46</td><td class="n">$ 32</td><td class="n">$ 25</td><td class="n">$ 55</td><td class="n">$ 38</td><td class="n">$ 30</td></tr><tr><td>4</td><td class="n">$ 46</td><td class="n">$ 32</td><td class="n">$ 25</td><td class="n">$ 46</td><td class="n">$ 32</td><td class="n">$ 25</td><td class="n">$ 60</td><td class="n">$ 42</td><td class="n">$ 33</td></tr><tr><td>5</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 47</td><td class="n">$ 33</td><td class="n">$ 26</td><td class="n">$ 70</td><td class="n">$ 49</td><td class="n">$ 38</td></tr><tr><td>6</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 50</td><td class="n">$ 35</td><td class="n">$ 28</td><td class="n">$ 70</td><td class="n">$ 49</td><td class="n">$ 38</td></tr><tr><td>7</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 52</td><td class="n">$ 36</td><td class="n">$ 29</td><td class="n">$ 65</td><td class="n">$ 46</td><td class="n">$ 36</td></tr><tr><td>8</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 54</td><td class="n">$ 38</td><td class="n">$ 30</td><td class="n">$ 70</td><td class="n">$ 49</td><td class="n">$ 38</td></tr><tr><td>9</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 54</td><td class="n">$ 38</td><td class="n">$ 30</td><td class="n">$ 75</td><td class="n">$ 52</td><td class="n">$ 41</td></tr><tr><td>10</td><td class="n">$ 48</td><td class="n">$ 34</td><td class="n">$ 26</td><td class="n">$ 54</td><td class="n">$ 38</td><td class="n">$ 30</td><td class="n">$ 75</td><td class="n">$ 52</td><td class="n">$ 41</td></tr><tr><td>11</td><td class="n">$ 50</td><td class="n">$ 35</td><td class="n">$ 28</td><td class="n">$ 56</td><td class="n">$ 39</td><td class="n">$ 31</td><td class="n">$ 75</td><td class="n">$ 52</td><td class="n">$ 41</td></tr><tr><td>12</td><td class="n">$ 50</td><td class="n">$ 35</td><td class="n">$ 28</td><td class="n">$ 56</td><td class="n">$ 39</td><td class="n">$ 31</td><td class="n">$ 75</td><td class="n">$ 52</td><td class="n">$ 41</td></tr><tr class="bn"><td>13</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">$ 80</td><td class="n">$ 56</td><td class="n">$ 44</td></tr><tr class="bn"><td>14</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">$ 80</td><td class="n">$ 56</td><td class="n">$ 44</td></tr><tr class="bn"><td>15</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n">$ 80</td><td class="n">$ 56</td><td class="n">$ 44</td></tr></table></div>
 </div>
-<div class="card"><p style="margin-top:0"><b>Before (versions up to 2026.12.17): the sale price of each item</b></p>
+<div class="card"><p style="margin-top:0"><b>Between-day ads</b></p>
 <ul>
-<li><b>Chapter 1:</b> coffee $10, bread $15, apple $20, juice $20, cookies $30, strawberry cake $35 a slice, choux $35.</li>
-<li><b>Chapter 2:</b> coconut $30, ice cream $15 per scoop (a three-scoop glass is $45).</li>
-<li><b>Plus a tip:</b> price × seconds left on the order × 5 % (10 % until 3 December 2026; some customers tip more). A $30 order served with 6 seconds left pays $9 in tips. Tips are rounded to whole dollars.</li>
-<li>A replayed day pays only part of this (unchanged).</li>
-<li><b>Star bonus at the day&rsquo;s end:</b> 1 star $ 10, 2 stars $ 30, 3 stars $ 60.</li>
-</ul>
+<li><b>New days:</b> before days 4, 7 and 10 of a chapter, and day 13 in chapter 3.</li>
+<li><b>Playing a finished day again:</b> every time. A day that ended without a star is not finished: trying it again shows no ad.</li>
+<li><b>Restart</b> inside a day: every time.</li>
+<li><b>Chapters:</b> once before a new chapter&rsquo;s first map, and at every switch to another chapter (since 2026.12.25).</li>
+<li><b>Never:</b> on the first day after opening the app, less than 45 s after the last ad, or with Remove Ads ($ 1.99).</li>
+</ul></div>
+<div class="card"><p style="margin-top:0"><b>Shop prices</b></p>
+<div class="tw"><table class="mini"><tr><th>Coins</th><th class="n">Price</th><th>What it does</th></tr>
+<tr><td>Candies</td><td class="n">90</td><td>Fills a waiting customer&rsquo;s flowers; sold again and again</td></tr>
+<tr><td>Yoga coach</td><td class="n">130</td><td>A new customer</td></tr>
+<tr><td>Chef</td><td class="n">290</td><td>A new customer</td></tr>
+<tr><td>Coffee plates</td><td class="n">160</td><td>More coffees on the tray</td></tr>
+<tr><td>Coffee machine</td><td class="n">260</td><td>Two cups at once</td></tr>
+<tr><td>Second oven</td><td class="n">240</td><td>In every chapter&rsquo;s kitchen</td></tr>
+<tr><td>Third oven</td><td class="n">240</td><td>After the second oven, in every chapter&rsquo;s kitchen</td></tr>
+<tr><td>Small plant, flower pot</td><td class="n">180, 360</td><td>15 % more patience each</td></tr>
+<tr><td>Kitchen decorations: rug, top, rail, shelf</td><td class="n">140, 230, 260, 300</td><td>Looks only</td></tr>
+<tr><td>Chapter 3: big decorating tray</td><td class="n">150</td><td>Two cookies on the board at once</td></tr>
+<tr><td>Chapter 3: big baking sheet</td><td class="n">150</td><td>Six cookies a batch, not four</td></tr>
+<tr><td>Chapter 3: extra mug</td><td class="n">100</td><td>Two cocoas at once; after day 4</td></tr>
+<tr><td>A star for coins</td><td class="n">700</td><td>One star to spend</td></tr></table></div>
+<div class="tw"><table class="mini"><tr><th>Stars</th><th class="n">Price</th><th>What it does</th></tr>
+<tr><td>Night light</td><td class="n">3</td><td>A lamp on the table</td></tr>
+<tr><td>Dining table</td><td class="n">12</td><td>A second table in chapter 3</td></tr>
+<tr><td>Yoga lady</td><td class="n">15</td><td>Calms waiting customers</td></tr>
+<tr><td>Kitchen upgrade</td><td class="n">15</td><td>The kitchen cooks a quarter faster</td></tr></table></div>
+<p><small>Not sold: Grandma and the Businessman (they come by themselves), the big ice cream station (chapter 2, day 8).</small></p>
 </div>
 
 <h2 id="times"><span class="n">2</span>Kitchen times</h2>
-<p class="sub" style="margin:0 0 8px">As of test build 2026.11.23 (2).</p>
-<div class="card"><p style="margin-top:0"><b>The time for each item after the kitchen redesign</b></p>
-<ul>
+<div class="card"><ul>
 <li><b>Bread:</b> 5 s in the oven.</li>
 <li><b>Cookies:</b> 3 s in the oven.</li>
 <li><b>Choux:</b> about 9 s from the oven tap to the table: oven 3 s, mixer 2.5 s, fruit board 2 s, shown finished 0.9 s, sparkles 0.6 s. No taps after the oven.</li>
@@ -135,97 +134,53 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <li>Choux and cake share the mixer and the board: if both are cooking, the second waits its turn (up to 2.5 s more).</li>
 <li><b>Apples</b> and <b>coconuts:</b> back 8 s after the last one is picked.</li>
 <li><b>Ice cream blender:</b> 3 s with four flavours, 1.8 s with two.</li>
-<li><b>Waffle machine</b> (on the table): 6 s for two bowls (8 s until 25 November); the sizzle sound plays for the first 3 s, a ding when the lid opens. The Kitchen upgrade does not change it.</li>
-<li><b>Coffee machine</b> (on the table): 4 s for one cup, 5.9 s for two with the upgrade (1 s less since 29 November). The Kitchen upgrade does not change it.</li>
+<li><b>Waffle machine</b> (on the table): 6 s for two bowls; the sizzle sound plays for the first 3 s, a ding when the lid opens. The Kitchen upgrade does not change it.</li>
+<li><b>Coffee machine</b> (on the table): 4 s for one cup, 5.9 s for two with the upgrade. The Kitchen upgrade does not change it.</li>
 <li><b>Coffee bags, juice:</b> at once.</li>
-<li><b>Chapter 3 cookies</b> (23 December): 3 s in the oven for a batch of 4 (6 with the Big baking sheet), shared over the day&rsquo;s shapes. Decorating: 0.6 to 0.75 s a cream or the jar; the cream counts at the tap.</li>
-<li><b>Hot cocoa</b> (chapter 3, on the serve table; 23 December): about 3 s a mug. A tap on the cocoa bag or the empty mug: the bag pours its powder (1.1 s), the spoon stirs (1.9 s), the mug is full. A tap on the full mug serves it. The bag makes 4 mugs, then the big cocoa bag in the kitchen fills it at a tap. One mug at a time; two with the Extra mug. The Kitchen upgrade does not change it.</li>
+<li><b>Chapter 3 cookies</b>: 3 s in the oven for a batch of 4 (6 with the Big baking sheet), shared over the day&rsquo;s shapes. Decorating: 0.6 to 0.75 s a cream or the jar; the cream counts at the tap.</li>
+<li><b>Hot cocoa</b> (chapter 3): about 3 s a mug. A tap on the cocoa bag or the empty mug: the bag pours its powder (1.1 s), the spoon stirs (1.9 s), the mug is full. A tap on the full mug serves it. The bag makes 4 mugs, then the big cocoa bag in the kitchen fills it at a tap. One mug at a time; two with the Extra mug. The Kitchen upgrade does not change it.</li>
 <li><b>Milk</b> (chapter 3): at once. A tap picks the milk up, a tap on the seated customer pours. 4 glasses, then the kitchen&rsquo;s carton fills it at a tap.</li>
 <li><b>Wiping a table</b> (chapter 3): 1.6 s.</li>
-<li><b>With the Kitchen upgrade</b> (15 stars) everything above except the waffle machine is a quarter shorter: bread 3.8 s, cookies 2.3 s, choux and cake about 7 s.</li>
+<li><b>With the Kitchen upgrade</b> (15 stars) ovens, mixer, fruit board, blender, apples and coconuts are a quarter faster: bread 3.8 s, cookies 2.3 s, choux and cake about 7 s.</li>
 </ul>
 </div>
 
 <h2 id="days"><span class="n">3</span>Days and chapters</h2>
 <div class="card">
-<p style="margin-top:0"><b>What comes on which day, and the money.</b> <small>21 December, your notes; chapter 3 brought up to 23 December (fifteen days, new cookie days, shop). Kept here as the rule, updated with any balance change.</small></p>
-<figure class="big"><img src="days1221/screens.jpg" alt="Chapter 3 table with milk and cocoa on it; chapter 3 unlock card at 15 stars; chapter 3 shop with its three cards"><figcaption>1. Chapter 3&rsquo;s table: only creams and the bin below, milk and cocoa on top, bigger trays. 2. Chapter 3 opens for 15 stars with chapter 2 still shut. 3. Chapter 3&rsquo;s shop. Pictures of 21 December: the room, the drinks and the shop cards have changed since (the table and room now: Visuals page, section 10, O1 and B1).</figcaption></figure>
-<p><b>Chapters 1 and 2: 12 days</b>, 10 main days and 2 bonus days. <b>Chapter 3: 15 days</b>, 12 main days and 3 bonus days (23 December). Chapters 2 and 3 each cost <b>15 stars</b> and open in either order; each is free once the chapter before it is finished.</p>
-<table class="mini"><tr><th>Day</th><th>Chapter 1 (truck)</th><th>Chapter 2 (beach)</th><th>Chapter 3 (cabin): new cookie</th></tr>
-<tr><td>1</td><td>Apple, bread, coffee</td><td>Ice cream (2 flavours)</td><td>Green tree (green cream, yellow cream line, jar); pink snowflake mitten</td></tr>
+<p style="margin-top:0"><b>39 days:</b> chapter 1 the truck, 12 (10 main, 2 bonus); chapter 2 the beach, 12 (10 and 2); chapter 3 the cabin, 15 (12 and 3). Chapters 2 and 3 open in either order.</p>
+<div class="tw"><table class="mini"><tr><th>Day</th><th>Chapter 1</th><th>Chapter 2</th><th>Chapter 3: new cookie</th></tr>
+<tr><td>1</td><td>Apple, bread, coffee; Girl, Boy, Kid</td><td>Ice cream (2 flavours); a fourth patience flower</td><td>Green tree; pink snowflake mitten</td></tr>
 <tr><td>2</td><td>Juice</td><td></td><td>Gingerbread, red dress</td></tr>
 <tr><td>3</td><td>Candies (gift)</td><td>Coconut</td><td>White tree</td></tr>
-<tr><td>4</td><td></td><td></td><td>Gingerbread, green overalls; hot cocoa</td></tr>
+<tr><td>4</td><td>Grandma</td><td></td><td>Gingerbread, green overalls; hot cocoa</td></tr>
 <tr><td>5</td><td>Choux</td><td></td><td>Cabin with round windows</td></tr>
 <tr><td>6</td><td></td><td>Cookies</td><td></td></tr>
-<tr><td>7</td><td></td><td></td><td>Striped mitten (brings blue cream)</td></tr>
+<tr><td>7</td><td>Businessman</td><td></td><td>Striped mitten (blue cream)</td></tr>
 <tr><td>8</td><td>Cake</td><td>Big ice cream station (chocolate, mint); gift star</td><td></td></tr>
 <tr><td>9</td><td></td><td></td><td>Chocolate gingerbread</td></tr>
-<tr><td>10</td><td>Star day, gift star</td><td></td><td></td></tr>
+<tr><td>10</td><td>Gift star</td><td></td><td></td></tr>
 <tr><td>11</td><td>Bonus</td><td>Bonus</td><td>Snowy cabin</td></tr>
 <tr><td>12</td><td>Bonus</td><td>Bonus</td><td>Last main day: all nine cookies</td></tr>
-<tr><td>13&ndash;15</td><td></td><td></td><td>Bonus: all nine, the most customers</td></tr>
-</table>
-<p>Recipes moved a day or more to spread over ten main days: choux 4&rarr;5, cake 7&rarr;8, cookies 5&rarr;6, big ice cream station 7&rarr;8 (with the cake, as chapter 1 has it). Chapter 3 has no star day; its days 6, 8, 10 and 12 bring nothing new. Its customers and stars by day are in the next card.</p>
-<p><b>Money</b> (the rule from 20 December): a day pays $100 / 150 / 200 for 1 / 2 / 3 stars, plus tips. That is about $220 a day, $2,600 over a chapter of twelve days.</p>
-<ul>
-<li><b>Chapters 1 and 2 shop:</b> one-time cards up a fifth because a chapter pays a fifth more: Yoga 130, plates 160, flowers 180 / 360, Grandma 240, second oven 240, coffee machine 260, Chef 290, Businessman 540; kitchen decorations 140 / 230 / 260 / 300. All of it costs $3,330 ($3,570 with the third oven): a careful player has bought it by chapter 2&rsquo;s day 2, an average one by day 7. Candies 90. Coin star 700 and the coin ad stay as they were.</li>
-<li><b>Holding plate</b> (23 December; the serve plate before): two places. A cookie on the decorating tray rests there at any stage: tap it with nothing in hand, or tap the plate. A tap on a plate cookie serves it if it is finished and ordered; otherwise it comes back to the decorating tray. The trash can takes a cookie from either place.</li>
-<li><b>Chapter 3 tutorial</b> (23 December): after the tree and the milk, the player rests a cookie on the holding plate, brings it back, and throws it in the trash can.</li>
-<li><b>Ads in this release</b> (23 December): none between days. A finished day played again, and Restart inside a day, show an ad every time (45 s apart at least; none with Remove Ads).</li>
-<li><b>Locked shop cards</b> (23 December): the lock only, no words.</li>
-<li><b>Test builds only</b>: 100 stars, $ 1000, the map&rsquo;s SHOP button, COOKIES: ALL on chapter 3&rsquo;s map, the Skip tutorial button, the served count on the day-end card. Store players get none; the store build (2026.12.23 (11)) has them switched off in the code, so Apple&rsquo;s reviewer gets none either.</li>
-<li><b>Chapter 3 shop</b> (23 December): four coin cards, $790 in all (the Extra mug is $ 100 since 23 December night), about three days of chapter 3; the table is in the next card. No longer sold: the big cocoa jar and the second milk bottle (milk and cocoa serve 4 for everyone); the serving plate is on the table from the start. The warm oven card became the third oven.</li>
-<li><b>Stars:</b> up to 36 in chapters 1 and 2, 45 in chapter 3. At 2 to 3 stars a day, the first 15 come around chapter 1&rsquo;s day 6, the second chapter&rsquo;s by the end of chapter 1, if you spend none in the star shop.</li>
-</ul>
-<p><b>Saves:</b> a player&rsquo;s days stay where they are (day 6 stays day 6); a player who finished chapter 1 keeps chapter 2 open. Checked on your own save in the editor.</p>
-
+<tr><td style="white-space:nowrap">13&ndash;15</td><td></td><td></td><td>Bonus: all nine</td></tr></table></div>
+<p><small>A player who left chapter 1 early meets Grandma and the Businessman on beach days 2 and 4.</small></p>
 </div>
-<div class="card">
-<p style="margin-top:0"><b>Chapter 3, the cookie cafe: customers, stars and shop.</b> <small>23 December. Kept here; adjusted with any change to balance or economy.</small></p>
-<ul>
-<li><b>A day:</b> 150 s, every day. One customer at the counter at a time; the next walks in 10 s after the last one, once the counter is free. An order is one cookie (six orders in ten) or two different ones. No waiting bars: nobody leaves unserved.</li>
-<li><b>Tables:</b> a customer served at the counter sits down if a table is free and clean, asks for one drink 2.5 s later (milk; from day 4 milk or hot cocoa), eats for 10 s and leaves 3 s after both. Their glass or mug goes with them; the empty plate and crumbs stay until you wipe the table (1.6 s, a $ 5 tip). One table at first; the Dining table (12 stars) adds the second.</li>
-<li><b>Stars go by the day&rsquo;s money</b> (since 23 December night; before, by the customers served at the counter): the tips of the day, the counter&rsquo;s $ 1 to $ 5 by speed and the $ 5 of every table wiped, against the number below. 3 stars = that many dollars, 2 stars = 70 %, 1 star = 55 % (live: 80 % and more than half). The day&rsquo;s pay is not in it. The stars show on the day end card; the hen shows the money only.</li>
-</ul>
-<table><thead><tr><th>Day</th><th>New that day</th><th>Money for 3 stars</th><th>2 stars</th><th>1 star</th></tr></thead><tbody>
-<tr><td>1</td><td>Green tree; pink snowflake mitten</td><td>$ 50 (live: 30)</td><td>$ 35</td><td>$ 28</td></tr>
-<tr><td>2</td><td>Gingerbread, red dress</td><td>$ 55 (live: 35)</td><td>$ 38</td><td>$ 30</td></tr>
-<tr><td>3</td><td>White tree</td><td>$ 55 (live: 35)</td><td>$ 38</td><td>$ 30</td></tr>
-<tr><td>4</td><td>Gingerbread, overalls; hot cocoa</td><td>$ 60 (live: 40)</td><td>$ 42</td><td>$ 33</td></tr>
-<tr><td>5</td><td>Cabin with round windows</td><td>$ 70 (live: 40)</td><td>$ 49</td><td>$ 38</td></tr>
-<tr><td>6</td><td></td><td>$ 70 (live: 40)</td><td>$ 49</td><td>$ 38</td></tr>
-<tr><td>7</td><td>Striped mitten</td><td>$ 65 (live: 35)</td><td>$ 46</td><td>$ 36</td></tr>
-<tr><td>8</td><td></td><td>$ 70 (live: 40)</td><td>$ 49</td><td>$ 38</td></tr>
-<tr><td>9</td><td>Chocolate gingerbread</td><td>$ 75 (live: 40)</td><td>$ 52</td><td>$ 41</td></tr>
-<tr><td>10</td><td></td><td>$ 75 (live: 40)</td><td>$ 52</td><td>$ 41</td></tr>
-<tr><td>11</td><td>Snowy cabin</td><td>$ 75 (live: 40)</td><td>$ 52</td><td>$ 41</td></tr>
-<tr><td>12</td><td></td><td>$ 75 (live: 40)</td><td>$ 52</td><td>$ 41</td></tr>
-<tr><td>13&ndash;15 (bonus)</td><td></td><td>$ 80 (live: 55)</td><td>$ 56</td><td>$ 44</td></tr>
-</tbody></table>
-<p><b>Where the numbers come from:</b> a model of the 150 s day played 1,000 times for each kind of player, and a robot that played the chapter. An average player has about 30 of the 45 stars with one table and 41 with every card; a slow one is held up now and then on the later days until they buy some; a careful one has 43 to 45. Day 7 asks a little less (the striped mitten, the hardest cookie).</p>
-<p><b>The tables count now:</b> every table wiped pays $ 5 into the day&rsquo;s money. A second table adds about $ 10 a day in the model, so the Dining table helps the stars (under the old rule it cost about a third of a customer).</p>
-<table><thead><tr><th>Chapter 3 shop, coins</th><th>Price</th><th>What it does</th><th>Opens</th></tr></thead><tbody>
-<tr><td>Big decorating tray</td><td>$ 150</td><td>Two cookies on the board at once</td><td>From the start (live: after day 2)</td></tr>
-<tr><td>Extra mug</td><td>$ 100</td><td>Two hot cocoas at once</td><td>After day 4</td></tr>
-<tr><td>Third oven</td><td>$ 240</td><td>One more oven, in every chapter&rsquo;s kitchen</td><td>After the second oven</td></tr>
-<tr><td>Big baking sheet</td><td>$ 150 next version (live: 300)</td><td>Six cookies in every batch, not four</td><td>From the start</td></tr>
-</tbody></table>
-<p><small>Stars tab: Dining table, 12 stars (about five days of chapter 3), &ldquo;Add one more dining set in the cabin&rdquo; (opens with chapter 3). The second oven ($ 240), the Kitchen upgrade, the kitchen decorations and the coin star work in chapter 3 too.</small></p>
-</div>
-<div class="card"><ul>
-<li><b>Chapter 1:</b> 12 days. <b>Chapter 2:</b> 12 days. <b>Chapter 3:</b> 15 days. 39 in all.</li>
-<li><b>Day numbers</b> restart at 1 in every chapter for the player (map, day card, play, day-end card, journal stamps). The save keeps one running number: chapter 2's first day is the 13th. The analytics use the running number.</li>
-<li><b>Chapter 2 opens</b> for 15 stars on the map, or free once all 12 days of chapter 1 are finished.</li>
-<li><b>Chapter 2's first day:</b> a tutorial (waffle machine, blender, ice cream) with the gift of a fourth patience flower; every ice cream that day is a waffle bowl with one or two scoops.</li>
-<li><b>Patience:</b> three flowers in chapter 1, four in chapter 2, each lasting as long (a third more time in chapter 2).</li>
-<li><b>Thinking:</b> a customer thinks 2 s (three dots) before the order shows; nothing can be served meanwhile and patience starts after.</li>
-<li><b>Patience and serving:</b> every served item fills the customer's patience up to the next whole flower.</li>
-<li><b>Tip levels</b> (shown on the receipt; the money is not changed): by the flowers left when the order is finished. Perfect = all (chapter 2: three or four), green with a PERFECT! tag; Nice = two, yellow with a NICE! tag; Just OK = one, grey. The perfect sound goes with Perfect. In every chapter the receipt shows for a moment (0.35 s) and flies to the hen (chapter 3 since 23 December, chapters 1 and 2 since that night).</li>
-<li><b>Stars for a day</b> (chapters 1 and 2, live until the next release; then by tips, section 1): 3 = every customer served whole, 2 = 80 % (rounded; 90 % until 19 November), 1 = more than half. Chapter 3 goes by the day&rsquo;s money (section 3).</li>
-<li><b>Day's pay at the day's end:</b> 1 star $ 100, 2 stars $ 150, 3 stars $ 200 (since 20 December; before: $ 10, $ 30, $ 60). A day pays up to its best: a better result later pays only the difference.</li>
-<li><b>A day's end, restart or leaving</b> stops the whole kitchen: ovens, mixer and board are cleared, trees are full again.</li>
-<li><b>Map:</b> when a new day has been finished the truck drives along the line to the next day, then the day card opens.</li>
+<div class="card"><p style="margin-top:0"><b>Chapters 1 and 2: how a day runs</b></p><ul>
+<li><b>Order:</b> a customer thinks 2 s (three dots), then the order shows and the flowers start to fall.</li>
+<li><b>Every served item</b> fills the flowers up to the next whole one.</li>
+<li><b>Tip words:</b> Perfect = all flowers (chapter 2: three or four), Nice = two, Just OK = one.</li>
+<li><b>The end of a day, Restart or leaving</b> clears the kitchen; the trees are full again.</li>
+<li><b>A new recipe:</b> its card, then the kitchen opens and a hand shows how it is made. It uses up nothing.</li>
+</ul></div>
+<div class="card"><p style="margin-top:0"><b>Chapter 3: how a day runs</b></p><ul>
+<li><b>One customer at the counter.</b> The next comes 10 s after the last, once the counter is free. Nobody leaves unserved.</li>
+<li><b>An order:</b> one cookie (six in ten) or two different ones.</li>
+<li><b>Tables:</b> a served customer sits down at a free, clean table, asks for a drink 2.5 s later (milk; from day 4 also cocoa), eats 10 s and leaves 3 s after both. The plate and crumbs stay until you wipe them.</li>
+<li><b>Holding plate:</b> two places; a cookie rests there at any stage. The trash can takes a cookie from the board or the plate.</li>
+<li><b>Day 1</b> starts from the beginning when the tutorial ends.</li>
+</ul></div>
+<div class="card"><p style="margin-top:0"><b>Saves and test builds</b></p><ul>
+<li><b>Day numbers</b> restart at 1 in every chapter for the player. The save and the analytics count on: chapter 2 day 1 is the 13th day, chapter 3 day 1 the 25th.</li>
+<li><b>Test builds only:</b> 100 stars, $ 1,000, the map&rsquo;s SHOP and COOKIES buttons, the Skip tutorial button, the served count.</li>
 </ul></div>
 
 <h2 id="update"><span class="n">4</span>Update card</h2>
@@ -235,84 +190,25 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <li>No network or no clear answer: no card. Never over a running day (it waits for the start menu, map or shop).</li>
 <li>In every copy from release 2026.11.23 on; older copies have no check.</li>
 </ul></div>
-</main>
+
 <h2 id="customers"><span class="n">5</span>Customers per day</h2>
-<p class="sub" style="margin:0 0 8px">24 November. <b>A day ends on its clock, not on an order count.</b> (Lengths since 24 November: chapter 1 days 1 and 2 48 s, days 3 to 12 58 s; chapter 2 day 1 58 s, days 2-12 75 s (since 5 December; 95 s before).) A customer comes every few seconds while the clock runs, at most two waiting at once, and a new one only when a place is free; the day ends when the clock is out and the last customer has left. So a quick player meets more customers than a slow one. Each customer orders a few items.</p>
-<table style="font-size:14px;border-collapse:collapse;width:100%"><tr style="text-align:left"><th style="padding:3px 6px">Day</th><th>Day length</th><th>A customer every</th><th>Most customers (quick player)</th><th>Order count in the day's data</th><th>Items per order</th><th>Patience</th></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 1</td><td>48 s</td><td>4 s</td><td>13</td><td>9</td><td>1 to 3</td><td>7 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 2</td><td>48 s</td><td>4 s</td><td>13</td><td>9</td><td>2 to 3</td><td>7 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 3</td><td>58 s</td><td>4 s</td><td>15</td><td>10</td><td>2 to 3</td><td>7 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 4</td><td>58 s</td><td>4 s</td><td>15</td><td>10</td><td>2 to 4</td><td>7 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 5</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>7 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 6</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>6 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 7</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>6 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 8</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>6 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 9</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>6 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 10</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>6 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 11 (bonus)</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 12 (bonus)</td><td>58 s</td><td>4 s</td><td>15</td><td>11</td><td>2 to 4</td><td>5 s</td></tr>
-<tr><td colspan="7" style="padding:6px 6px 2px"><b>Chapter 2</b> (patience has a fourth flower: a third longer than shown)</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 1</td><td>58 s</td><td>6 s</td><td>10</td><td>14</td><td>1 to 2</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 2</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 3</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 4</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 5</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 6</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 7</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 8</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 9</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 10</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 11 (bonus)</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 12 (bonus)</td><td>75 s</td><td>5 s</td><td>16</td><td>14</td><td>2 to 4</td><td>5 s</td></tr>
-<tr><td colspan="7" style="padding:6px 6px 2px"><b>Chapter 3</b> (23 December; one customer at the counter, no patience; the money for each star by day in section 3)</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch3 days 1 to 15</td><td>150 s</td><td>10 s or more</td><td>11 to 14 (15 can walk in)</td><td>none</td><td>1 to 2 cookies</td><td>none</td></tr>
-</table>
-<p style="font-size:13px">The "order count in the day's data" (9 to 20) is left over from before 13 October: it no longer ends the day, limits customers or sets dusk. Dusk and night follow the clock (65 % and 85 % of the day). Switching days back to an order count is a small change if you want it. The real number of customers each day is not logged yet.</p>
+<div class="card"><p style="margin-top:0">A day ends on its clock, once the last customer has left. At most two wait at once, so a quick player meets more customers than a slow one.</p>
+<div class="tw"><table class="mini"><tr><th>Days</th><th>Length</th><th>A customer every</th><th>Customers, careful player</th><th>Items in an order</th><th>Patience</th></tr>
+<tr><td>Chapter 1, days 1 and 2</td><td>48 s</td><td>4 s</td><td>9</td><td>1 to 3 (day 2: 2 to 3)</td><td>7 s</td></tr>
+<tr><td>Chapter 1, day 3</td><td>58 s</td><td>4 s</td><td>10</td><td>2 to 3</td><td>7 s</td></tr>
+<tr><td>Chapter 1, days 4 and 5</td><td>58 s</td><td>4 s</td><td>10 to 12</td><td>2 to 4</td><td>7 s</td></tr>
+<tr><td>Chapter 1, days 6 to 10</td><td>58 s</td><td>4 s</td><td>10 to 12</td><td>2 to 4</td><td>6 s</td></tr>
+<tr><td>Chapter 1, days 11 and 12</td><td>58 s</td><td>4 s</td><td>10 to 12</td><td>2 to 4</td><td>5 s</td></tr>
+<tr><td>Chapter 2, day 1</td><td>58 s</td><td>6 s</td><td>about 9</td><td>1 to 2</td><td>6.7 s</td></tr>
+<tr><td>Chapter 2, days 2 to 12</td><td>75 s</td><td>5 s</td><td>11 to 14</td><td>2 to 4</td><td>6.7 s</td></tr>
+<tr><td>Chapter 3, every day</td><td>150 s</td><td>10 s or more</td><td>11 to 14</td><td>1 to 2 cookies</td><td>none</td></tr>
+</table></div>
+<p><small>Patience for the whole order, before plants. Dusk starts at 65 % of the day, night at 85 %.</small></p></div>
 
-<h2 id="economy"><span class="n">6</span>Day lengths and money, 24 November</h2>
-<p class="sub" style="margin:0 0 8px">Money comes per customer served, so a day's money follows its most customers. Your App Store session earned about $100 a customer by day 9 (day 9: $2,051 for 19 customers); the three test players earned $290 to $2,050 a day in chapter 1.</p>
-<ul>
-<li><b>To open chapter 2</b> (days 1 to 9): 136 → 131 customers, <b>4 % less</b>. Days 3 and 4 get longer, 6 to 9 shorter: it evens out.</li>
-<li><b>All of chapter 1:</b> 194 → 176 customers, 9 % less; the bonus days 10 to 12 pay about a quarter less each.</li>
-<li><b>Chapter 2:</b> 386 → 320 customers, <b>17 % less</b>; every day now pays like its day 1 (about $2,000 for a good player). Its shop (coconut 700, ice cream station 900, third oven 500, more) takes about one more day to buy out.</li>
-<li><b>Stars</b> come from the share of customers served, so they don't get harder or easier.</li>
-<li><b>Verdict:</b> a good balance. Days feel the same length all chapter, the way to chapter 2 is unchanged, and chapter 2's 16 days still leave plenty of time for its shop. If chapter 2 later feels slow on money, raise its prices' pay (food prices) rather than lengthen days.</li>
-</ul>
-<table style="font-size:14px;border-collapse:collapse;width:100%"><tr style="text-align:left"><th style="padding:3px 6px">Day</th><th>Length</th><th>Most customers</th></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 1</td><td>48 s → 48 s</td><td>13 → 13</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 2</td><td>48 s → 48 s</td><td>13 → 13</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 3</td><td>53 s → 58 s</td><td>14 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 4</td><td>53 s → 58 s</td><td>14 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 5</td><td>58 s → 58 s</td><td>15 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 6</td><td>63 s → 58 s</td><td>16 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 7</td><td>63 s → 58 s</td><td>16 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 8</td><td>63 s → 58 s</td><td>16 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 9</td><td>73 s → 58 s</td><td>19 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 10</td><td>73 s → 58 s</td><td>19 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 11</td><td>73 s → 58 s</td><td>19 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch1 day 12</td><td>78 s → 58 s</td><td>20 → 15</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 1</td><td>95 s → 95 s</td><td>20 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 2</td><td>98 s → 95 s</td><td>20 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 3</td><td>101 s → 95 s</td><td>21 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 4</td><td>104 s → 95 s</td><td>21 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 5</td><td>107 s → 95 s</td><td>22 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 6</td><td>110 s → 95 s</td><td>23 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 7</td><td>113 s → 95 s</td><td>23 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 8</td><td>116 s → 95 s</td><td>24 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 9</td><td>119 s → 95 s</td><td>24 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 10</td><td>122 s → 95 s</td><td>25 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 11</td><td>125 s → 95 s</td><td>26 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 12</td><td>128 s → 95 s</td><td>26 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 13</td><td>131 s → 95 s</td><td>27 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 14</td><td>134 s → 95 s</td><td>27 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 15</td><td>137 s → 95 s</td><td>28 → 20</td></tr>
-<tr style="border-top:1px solid #eadfcd"><td style="padding:3px 6px">Ch2 day 16</td><td>140 s → 95 s</td><td>29 → 20</td></tr>
-</table>
-
-<h2 id="treats"><span class="n">7</span>Daily Treats</h2>
+<h2 id="treats"><span class="n">6</span>Daily Treats</h2>
 <div class="card"><ul>
 <li>Once a day, on the start menu, after the tutorial. A row of four notes; every note stays face down (?) until its day is collected.</li>
-<li>Day 1: 10 coins. Day 2: 20. Day 3: 30. Day 4: the gift, 60 and 1 star. 120 for the row. (Up to 2026.12.17: 30, 50, 70, 150.)</li>
+<li>Day 1: 10 coins. Day 2: 20. Day 3: 30. Day 4: the gift, 60 and 1 star. 120 for the row.</li>
 <li>After the gift, or after a missed day, the row starts again at day 1.</li>
 <li>One more treat (a rewarded ad) after Collect: 20 to 50 coins each time.</li>
 </ul></div>
@@ -325,7 +221,7 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <style>.ch15row{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.ch15{--s1:#257de0;--s2:#f47230;--s3:#00b894}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ch15{--s1:#338ced;--s2:#e76624;--s3:#00a888}}:root[data-theme="dark"] .ch15{--s1:#338ced;--s2:#e76624;--s3:#00a888}
 .ch15 svg{width:100%;height:auto;display:block}.ch15 figcaption{color:var(--ink);margin:0 0 4px}.ch15 .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}.ch15 .s1.ln{stroke:var(--s1)}.ch15 .s2.ln{stroke:var(--s2)}.ch15 .s3.ln{stroke:var(--s3)}.ch15 .dt{stroke:var(--card);stroke-width:2}.ch15 .s1.dt{fill:var(--s1)}.ch15 .s2.dt{fill:var(--s2)}.ch15 .s3.dt{fill:var(--s3)}
 .ch15 .gr{stroke:var(--line);stroke-width:1}.ch15 .ax{font-size:11px;fill:var(--soft)}.ch15 .nm{font-size:12px;fill:var(--ink);font-weight:600}.ch15 .bon{fill:var(--line);opacity:.35}.key15{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0 0 8px}.key15 i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}tr.bn td{background:var(--sunbg)}</style>
-<h2 id="longer"><span class="n">8</span>Longer chapters: the plan</h2>
+<h2 id="longer"><span class="n">7</span>Longer chapters: the plan</h2>
 <div class="card"><p style="margin-top:0"><b>15 days in every chapter: 12 main, 3 bonus.</b> <small>24 December 2026. A plan. Nothing of it is in the game.</small></p><ul><li><b>Every chapter starts easy and ends hard.</b> Three stars: almost sure on day 1, about one try in four on the bonus days.</li><li><b>Orders do the work.</b> 1 to 3 things on day 1, 3 to 4 at the end, always 4 on one bonus day.</li><li><b>Rush days in between:</b> small orders, quick guests, more tips. A rest and a reward.</li><li><b>Prices up:</b> about a quarter in chapter 1, half or more later. A chapter costs 20 stars, not 15. Seven new upgrades, so there is something to save for until the end.</li></ul></div>
 <div class="card"><p style="margin-top:0"><b>How hard each day is.</b> <small>Chance of three stars on the first try. Calculated, 200 games each.</small></p><div class="key15"><span><i style="background:#257de0"></i>Quick</span><span><i style="background:#f47230"></i>Typical (your own days look like this one)</span><span><i style="background:#00b894"></i>Steady</span></div><div class="ch15row"><figure class="ch15"><figcaption><b>Chapter 1</b></figcaption><svg viewBox="0 0 420 230" role="img" aria-label="Chapter 1: chance of three stars by day for three kinds of player"><line x1="40" x2="358" y1="200.0" y2="200.0" class="gr"/><text x="34" y="204.0" class="ax" text-anchor="end">0 %</text><line x1="40" x2="358" y1="107.0" y2="107.0" class="gr"/><text x="34" y="111.0" class="ax" text-anchor="end">50 %</text><line x1="40" x2="358" y1="14.0" y2="14.0" class="gr"/><text x="34" y="18.0" class="ax" text-anchor="end">100 %</text><rect x="301.2" y="14" width="64.8" height="186" class="bon"/><text x="335.3" y="25" class="ax" text-anchor="middle">bonus</text><text x="40.0" y="220" class="ax" text-anchor="middle">1</text><text x="130.9" y="220" class="ax" text-anchor="middle">5</text><text x="244.4" y="220" class="ax" text-anchor="middle">10</text><text x="358.0" y="220" class="ax" text-anchor="middle">15</text><polyline class="s1 ln" points="40.0,15.9 62.7,21.4 85.4,21.4 108.1,40.0 130.9,36.3 153.6,28.9 176.3,58.6 199.0,47.5 221.7,40.0 244.4,32.6 267.1,19.6 289.9,27.0 312.6,129.3 335.3,43.8 358.0,19.6"/><circle class="s1 dt" cx="40.0" cy="15.9" r="4"><title>Quick player, day 1: 99 %</title></circle><circle class="s1 dt" cx="62.7" cy="21.4" r="4"><title>Quick player, day 2: 96 %</title></circle><circle class="s1 dt" cx="85.4" cy="21.4" r="4"><title>Quick player, day 3: 96 %</title></circle><circle class="s1 dt" cx="108.1" cy="40.0" r="4"><title>Quick player, day 4: 86 %</title></circle><circle class="s1 dt" cx="130.9" cy="36.3" r="4"><title>Quick player, day 5: 88 %</title></circle><circle class="s1 dt" cx="153.6" cy="28.9" r="4"><title>Quick player, day 6: 92 %</title></circle><circle class="s1 dt" cx="176.3" cy="58.6" r="4"><title>Quick player, day 7: 76 %</title></circle><circle class="s1 dt" cx="199.0" cy="47.5" r="4"><title>Quick player, day 8: 82 %</title></circle><circle class="s1 dt" cx="221.7" cy="40.0" r="4"><title>Quick player, day 9: 86 %</title></circle><circle class="s1 dt" cx="244.4" cy="32.6" r="4"><title>Quick player, day 10: 90 %</title></circle><circle class="s1 dt" cx="267.1" cy="19.6" r="4"><title>Quick player, day 11: 97 %</title></circle><circle class="s1 dt" cx="289.9" cy="27.0" r="4"><title>Quick player, day 12: 93 %</title></circle><circle class="s1 dt" cx="312.6" cy="129.3" r="4"><title>Quick player, day 13: 38 %</title></circle><circle class="s1 dt" cx="335.3" cy="43.8" r="4"><title>Quick player, day 14: 84 %</title></circle><circle class="s1 dt" cx="358.0" cy="19.6" r="4"><title>Quick player, day 15: 97 %</title></circle><polyline class="s2 ln" points="40.0,21.4 62.7,38.2 85.4,45.6 108.1,88.4 130.9,95.8 153.6,77.2 176.3,92.1 199.0,129.3 221.7,95.8 244.4,140.5 267.1,107.0 289.9,110.7 312.6,146.1 335.3,157.2 358.0,159.1"/><circle class="s2 dt" cx="40.0" cy="21.4" r="4"><title>Typical player, day 1: 96 %</title></circle><circle class="s2 dt" cx="62.7" cy="38.2" r="4"><title>Typical player, day 2: 87 %</title></circle><circle class="s2 dt" cx="85.4" cy="45.6" r="4"><title>Typical player, day 3: 83 %</title></circle><circle class="s2 dt" cx="108.1" cy="88.4" r="4"><title>Typical player, day 4: 60 %</title></circle><circle class="s2 dt" cx="130.9" cy="95.8" r="4"><title>Typical player, day 5: 56 %</title></circle><circle class="s2 dt" cx="153.6" cy="77.2" r="4"><title>Typical player, day 6: 66 %</title></circle><circle class="s2 dt" cx="176.3" cy="92.1" r="4"><title>Typical player, day 7: 58 %</title></circle><circle class="s2 dt" cx="199.0" cy="129.3" r="4"><title>Typical player, day 8: 38 %</title></circle><circle class="s2 dt" cx="221.7" cy="95.8" r="4"><title>Typical player, day 9: 56 %</title></circle><circle class="s2 dt" cx="244.4" cy="140.5" r="4"><title>Typical player, day 10: 32 %</title></circle><circle class="s2 dt" cx="267.1" cy="107.0" r="4"><title>Typical player, day 11: 50 %</title></circle><circle class="s2 dt" cx="289.9" cy="110.7" r="4"><title>Typical player, day 12: 48 %</title></circle><circle class="s2 dt" cx="312.6" cy="146.1" r="4"><title>Typical player, day 13: 29 %</title></circle><circle class="s2 dt" cx="335.3" cy="157.2" r="4"><title>Typical player, day 14: 23 %</title></circle><circle class="s2 dt" cx="358.0" cy="159.1" r="4"><title>Typical player, day 15: 22 %</title></circle><polyline class="s3 ln" points="40.0,21.4 62.7,94.0 85.4,127.5 108.1,125.6 130.9,129.3 153.6,112.6 176.3,90.3 199.0,188.8 221.7,95.8 244.4,190.7 267.1,174.0 289.9,162.8 312.6,174.0 335.3,188.8 358.0,188.8"/><circle class="s3 dt" cx="40.0" cy="21.4" r="4"><title>Steady player, day 1: 96 %</title></circle><circle class="s3 dt" cx="62.7" cy="94.0" r="4"><title>Steady player, day 2: 57 %</title></circle><circle class="s3 dt" cx="85.4" cy="127.5" r="4"><title>Steady player, day 3: 39 %</title></circle><circle class="s3 dt" cx="108.1" cy="125.6" r="4"><title>Steady player, day 4: 40 %</title></circle><circle class="s3 dt" cx="130.9" cy="129.3" r="4"><title>Steady player, day 5: 38 %</title></circle><circle class="s3 dt" cx="153.6" cy="112.6" r="4"><title>Steady player, day 6: 47 %</title></circle><circle class="s3 dt" cx="176.3" cy="90.3" r="4"><title>Steady player, day 7: 59 %</title></circle><circle class="s3 dt" cx="199.0" cy="188.8" r="4"><title>Steady player, day 8: 6 %</title></circle><circle class="s3 dt" cx="221.7" cy="95.8" r="4"><title>Steady player, day 9: 56 %</title></circle><circle class="s3 dt" cx="244.4" cy="190.7" r="4"><title>Steady player, day 10: 5 %</title></circle><circle class="s3 dt" cx="267.1" cy="174.0" r="4"><title>Steady player, day 11: 14 %</title></circle><circle class="s3 dt" cx="289.9" cy="162.8" r="4"><title>Steady player, day 12: 20 %</title></circle><circle class="s3 dt" cx="312.6" cy="174.0" r="4"><title>Steady player, day 13: 14 %</title></circle><circle class="s3 dt" cx="335.3" cy="188.8" r="4"><title>Steady player, day 14: 6 %</title></circle><circle class="s3 dt" cx="358.0" cy="188.8" r="4"><title>Steady player, day 15: 6 %</title></circle><text x="370.0" y="23.6" class="nm">Quick</text><text x="370.0" y="163.1" class="nm">Typical</text><text x="370.0" y="192.8" class="nm">Steady</text></svg></figure><figure class="ch15"><figcaption><b>Chapter 2</b></figcaption><svg viewBox="0 0 420 230" role="img" aria-label="Chapter 2: chance of three stars by day for three kinds of player"><line x1="40" x2="358" y1="200.0" y2="200.0" class="gr"/><text x="34" y="204.0" class="ax" text-anchor="end">0 %</text><line x1="40" x2="358" y1="107.0" y2="107.0" class="gr"/><text x="34" y="111.0" class="ax" text-anchor="end">50 %</text><line x1="40" x2="358" y1="14.0" y2="14.0" class="gr"/><text x="34" y="18.0" class="ax" text-anchor="end">100 %</text><rect x="301.2" y="14" width="64.8" height="186" class="bon"/><text x="335.3" y="25" class="ax" text-anchor="middle">bonus</text><text x="40.0" y="220" class="ax" text-anchor="middle">1</text><text x="130.9" y="220" class="ax" text-anchor="middle">5</text><text x="244.4" y="220" class="ax" text-anchor="middle">10</text><text x="358.0" y="220" class="ax" text-anchor="middle">15</text><polyline class="s1 ln" points="40.0,21.4 62.7,15.9 85.4,21.4 108.1,40.0 130.9,27.0 153.6,25.2 176.3,40.0 199.0,38.2 221.7,40.0 244.4,19.6 267.1,47.5 289.9,32.6 312.6,49.3 335.3,73.5 358.0,36.3"/><circle class="s1 dt" cx="40.0" cy="21.4" r="4"><title>Quick player, day 1: 96 %</title></circle><circle class="s1 dt" cx="62.7" cy="15.9" r="4"><title>Quick player, day 2: 99 %</title></circle><circle class="s1 dt" cx="85.4" cy="21.4" r="4"><title>Quick player, day 3: 96 %</title></circle><circle class="s1 dt" cx="108.1" cy="40.0" r="4"><title>Quick player, day 4: 86 %</title></circle><circle class="s1 dt" cx="130.9" cy="27.0" r="4"><title>Quick player, day 5: 93 %</title></circle><circle class="s1 dt" cx="153.6" cy="25.2" r="4"><title>Quick player, day 6: 94 %</title></circle><circle class="s1 dt" cx="176.3" cy="40.0" r="4"><title>Quick player, day 7: 86 %</title></circle><circle class="s1 dt" cx="199.0" cy="38.2" r="4"><title>Quick player, day 8: 87 %</title></circle><circle class="s1 dt" cx="221.7" cy="40.0" r="4"><title>Quick player, day 9: 86 %</title></circle><circle class="s1 dt" cx="244.4" cy="19.6" r="4"><title>Quick player, day 10: 97 %</title></circle><circle class="s1 dt" cx="267.1" cy="47.5" r="4"><title>Quick player, day 11: 82 %</title></circle><circle class="s1 dt" cx="289.9" cy="32.6" r="4"><title>Quick player, day 12: 90 %</title></circle><circle class="s1 dt" cx="312.6" cy="49.3" r="4"><title>Quick player, day 13: 81 %</title></circle><circle class="s1 dt" cx="335.3" cy="73.5" r="4"><title>Quick player, day 14: 68 %</title></circle><circle class="s1 dt" cx="358.0" cy="36.3" r="4"><title>Quick player, day 15: 88 %</title></circle><polyline class="s2 ln" points="40.0,19.6 62.7,28.9 85.4,36.3 108.1,69.8 130.9,51.2 153.6,66.1 176.3,79.1 199.0,75.4 221.7,112.6 244.4,129.3 267.1,133.0 289.9,159.1 312.6,116.3 335.3,188.8 358.0,177.7"/><circle class="s2 dt" cx="40.0" cy="19.6" r="4"><title>Typical player, day 1: 97 %</title></circle><circle class="s2 dt" cx="62.7" cy="28.9" r="4"><title>Typical player, day 2: 92 %</title></circle><circle class="s2 dt" cx="85.4" cy="36.3" r="4"><title>Typical player, day 3: 88 %</title></circle><circle class="s2 dt" cx="108.1" cy="69.8" r="4"><title>Typical player, day 4: 70 %</title></circle><circle class="s2 dt" cx="130.9" cy="51.2" r="4"><title>Typical player, day 5: 80 %</title></circle><circle class="s2 dt" cx="153.6" cy="66.1" r="4"><title>Typical player, day 6: 72 %</title></circle><circle class="s2 dt" cx="176.3" cy="79.1" r="4"><title>Typical player, day 7: 65 %</title></circle><circle class="s2 dt" cx="199.0" cy="75.4" r="4"><title>Typical player, day 8: 67 %</title></circle><circle class="s2 dt" cx="221.7" cy="112.6" r="4"><title>Typical player, day 9: 47 %</title></circle><circle class="s2 dt" cx="244.4" cy="129.3" r="4"><title>Typical player, day 10: 38 %</title></circle><circle class="s2 dt" cx="267.1" cy="133.0" r="4"><title>Typical player, day 11: 36 %</title></circle><circle class="s2 dt" cx="289.9" cy="159.1" r="4"><title>Typical player, day 12: 22 %</title></circle><circle class="s2 dt" cx="312.6" cy="116.3" r="4"><title>Typical player, day 13: 45 %</title></circle><circle class="s2 dt" cx="335.3" cy="188.8" r="4"><title>Typical player, day 14: 6 %</title></circle><circle class="s2 dt" cx="358.0" cy="177.7" r="4"><title>Typical player, day 15: 12 %</title></circle><polyline class="s3 ln" points="40.0,25.2 62.7,28.9 85.4,64.2 108.1,95.8 130.9,88.4 153.6,77.2 176.3,90.3 199.0,66.1 221.7,108.9 244.4,82.8 267.1,162.8 289.9,136.8 312.6,142.3 335.3,200.0 358.0,192.6"/><circle class="s3 dt" cx="40.0" cy="25.2" r="4"><title>Steady player, day 1: 94 %</title></circle><circle class="s3 dt" cx="62.7" cy="28.9" r="4"><title>Steady player, day 2: 92 %</title></circle><circle class="s3 dt" cx="85.4" cy="64.2" r="4"><title>Steady player, day 3: 73 %</title></circle><circle class="s3 dt" cx="108.1" cy="95.8" r="4"><title>Steady player, day 4: 56 %</title></circle><circle class="s3 dt" cx="130.9" cy="88.4" r="4"><title>Steady player, day 5: 60 %</title></circle><circle class="s3 dt" cx="153.6" cy="77.2" r="4"><title>Steady player, day 6: 66 %</title></circle><circle class="s3 dt" cx="176.3" cy="90.3" r="4"><title>Steady player, day 7: 59 %</title></circle><circle class="s3 dt" cx="199.0" cy="66.1" r="4"><title>Steady player, day 8: 72 %</title></circle><circle class="s3 dt" cx="221.7" cy="108.9" r="4"><title>Steady player, day 9: 49 %</title></circle><circle class="s3 dt" cx="244.4" cy="82.8" r="4"><title>Steady player, day 10: 63 %</title></circle><circle class="s3 dt" cx="267.1" cy="162.8" r="4"><title>Steady player, day 11: 20 %</title></circle><circle class="s3 dt" cx="289.9" cy="136.8" r="4"><title>Steady player, day 12: 34 %</title></circle><circle class="s3 dt" cx="312.6" cy="142.3" r="4"><title>Steady player, day 13: 31 %</title></circle><circle class="s3 dt" cx="335.3" cy="200.0" r="4"><title>Steady player, day 14: 0 %</title></circle><circle class="s3 dt" cx="358.0" cy="192.6" r="4"><title>Steady player, day 15: 4 %</title></circle><text x="370.0" y="40.3" class="nm">Quick</text><text x="370.0" y="181.7" class="nm">Typical</text><text x="370.0" y="196.6" class="nm">Steady</text></svg></figure><figure class="ch15"><figcaption><b>Chapter 3</b></figcaption><svg viewBox="0 0 420 230" role="img" aria-label="Chapter 3: chance of three stars by day for three kinds of player"><line x1="40" x2="358" y1="200.0" y2="200.0" class="gr"/><text x="34" y="204.0" class="ax" text-anchor="end">0 %</text><line x1="40" x2="358" y1="107.0" y2="107.0" class="gr"/><text x="34" y="111.0" class="ax" text-anchor="end">50 %</text><line x1="40" x2="358" y1="14.0" y2="14.0" class="gr"/><text x="34" y="18.0" class="ax" text-anchor="end">100 %</text><rect x="301.2" y="14" width="64.8" height="186" class="bon"/><text x="335.3" y="25" class="ax" text-anchor="middle">bonus</text><text x="40.0" y="220" class="ax" text-anchor="middle">1</text><text x="130.9" y="220" class="ax" text-anchor="middle">5</text><text x="244.4" y="220" class="ax" text-anchor="middle">10</text><text x="358.0" y="220" class="ax" text-anchor="middle">15</text><polyline class="s1 ln" points="40.0,14.0 62.7,14.0 85.4,14.0 108.1,14.0 130.9,14.0 153.6,14.0 176.3,14.0 199.0,14.0 221.7,14.0 244.4,14.0 267.1,14.0 289.9,14.0 312.6,14.0 335.3,14.0 358.0,14.0"/><circle class="s1 dt" cx="40.0" cy="14.0" r="4"><title>Quick player, day 1: 100 %</title></circle><circle class="s1 dt" cx="62.7" cy="14.0" r="4"><title>Quick player, day 2: 100 %</title></circle><circle class="s1 dt" cx="85.4" cy="14.0" r="4"><title>Quick player, day 3: 100 %</title></circle><circle class="s1 dt" cx="108.1" cy="14.0" r="4"><title>Quick player, day 4: 100 %</title></circle><circle class="s1 dt" cx="130.9" cy="14.0" r="4"><title>Quick player, day 5: 100 %</title></circle><circle class="s1 dt" cx="153.6" cy="14.0" r="4"><title>Quick player, day 6: 100 %</title></circle><circle class="s1 dt" cx="176.3" cy="14.0" r="4"><title>Quick player, day 7: 100 %</title></circle><circle class="s1 dt" cx="199.0" cy="14.0" r="4"><title>Quick player, day 8: 100 %</title></circle><circle class="s1 dt" cx="221.7" cy="14.0" r="4"><title>Quick player, day 9: 100 %</title></circle><circle class="s1 dt" cx="244.4" cy="14.0" r="4"><title>Quick player, day 10: 100 %</title></circle><circle class="s1 dt" cx="267.1" cy="14.0" r="4"><title>Quick player, day 11: 100 %</title></circle><circle class="s1 dt" cx="289.9" cy="14.0" r="4"><title>Quick player, day 12: 100 %</title></circle><circle class="s1 dt" cx="312.6" cy="14.0" r="4"><title>Quick player, day 13: 100 %</title></circle><circle class="s1 dt" cx="335.3" cy="14.0" r="4"><title>Quick player, day 14: 100 %</title></circle><circle class="s1 dt" cx="358.0" cy="14.0" r="4"><title>Quick player, day 15: 100 %</title></circle><polyline class="s2 ln" points="40.0,14.0 62.7,14.0 85.4,14.0 108.1,17.7 130.9,25.2 153.6,36.3 176.3,54.9 199.0,64.2 221.7,67.9 244.4,103.3 267.1,97.7 289.9,151.6 312.6,116.3 335.3,160.9 358.0,179.5"/><circle class="s2 dt" cx="40.0" cy="14.0" r="4"><title>Typical player, day 1: 100 %</title></circle><circle class="s2 dt" cx="62.7" cy="14.0" r="4"><title>Typical player, day 2: 100 %</title></circle><circle class="s2 dt" cx="85.4" cy="14.0" r="4"><title>Typical player, day 3: 100 %</title></circle><circle class="s2 dt" cx="108.1" cy="17.7" r="4"><title>Typical player, day 4: 98 %</title></circle><circle class="s2 dt" cx="130.9" cy="25.2" r="4"><title>Typical player, day 5: 94 %</title></circle><circle class="s2 dt" cx="153.6" cy="36.3" r="4"><title>Typical player, day 6: 88 %</title></circle><circle class="s2 dt" cx="176.3" cy="54.9" r="4"><title>Typical player, day 7: 78 %</title></circle><circle class="s2 dt" cx="199.0" cy="64.2" r="4"><title>Typical player, day 8: 73 %</title></circle><circle class="s2 dt" cx="221.7" cy="67.9" r="4"><title>Typical player, day 9: 71 %</title></circle><circle class="s2 dt" cx="244.4" cy="103.3" r="4"><title>Typical player, day 10: 52 %</title></circle><circle class="s2 dt" cx="267.1" cy="97.7" r="4"><title>Typical player, day 11: 55 %</title></circle><circle class="s2 dt" cx="289.9" cy="151.6" r="4"><title>Typical player, day 12: 26 %</title></circle><circle class="s2 dt" cx="312.6" cy="116.3" r="4"><title>Typical player, day 13: 45 %</title></circle><circle class="s2 dt" cx="335.3" cy="160.9" r="4"><title>Typical player, day 14: 21 %</title></circle><circle class="s2 dt" cx="358.0" cy="179.5" r="4"><title>Typical player, day 15: 11 %</title></circle><polyline class="s3 ln" points="40.0,23.3 62.7,84.7 85.4,151.6 108.1,192.6 130.9,162.8 153.6,200.0 176.3,200.0 199.0,200.0 221.7,200.0 244.4,200.0 267.1,200.0 289.9,200.0 312.6,200.0 335.3,200.0 358.0,200.0"/><circle class="s3 dt" cx="40.0" cy="23.3" r="4"><title>Steady player, day 1: 95 %</title></circle><circle class="s3 dt" cx="62.7" cy="84.7" r="4"><title>Steady player, day 2: 62 %</title></circle><circle class="s3 dt" cx="85.4" cy="151.6" r="4"><title>Steady player, day 3: 26 %</title></circle><circle class="s3 dt" cx="108.1" cy="192.6" r="4"><title>Steady player, day 4: 4 %</title></circle><circle class="s3 dt" cx="130.9" cy="162.8" r="4"><title>Steady player, day 5: 20 %</title></circle><circle class="s3 dt" cx="153.6" cy="200.0" r="4"><title>Steady player, day 6: 0 %</title></circle><circle class="s3 dt" cx="176.3" cy="200.0" r="4"><title>Steady player, day 7: 0 %</title></circle><circle class="s3 dt" cx="199.0" cy="200.0" r="4"><title>Steady player, day 8: 0 %</title></circle><circle class="s3 dt" cx="221.7" cy="200.0" r="4"><title>Steady player, day 9: 0 %</title></circle><circle class="s3 dt" cx="244.4" cy="200.0" r="4"><title>Steady player, day 10: 0 %</title></circle><circle class="s3 dt" cx="267.1" cy="200.0" r="4"><title>Steady player, day 11: 0 %</title></circle><circle class="s3 dt" cx="289.9" cy="200.0" r="4"><title>Steady player, day 12: 0 %</title></circle><circle class="s3 dt" cx="312.6" cy="200.0" r="4"><title>Steady player, day 13: 0 %</title></circle><circle class="s3 dt" cx="335.3" cy="200.0" r="4"><title>Steady player, day 14: 0 %</title></circle><circle class="s3 dt" cx="358.0" cy="200.0" r="4"><title>Steady player, day 15: 0 %</title></circle><text x="370.0" y="18.0" class="nm">Quick</text><text x="370.0" y="183.5" class="nm">Typical</text><text x="370.0" y="204.0" class="nm">Steady</text></svg></figure></div><p>A steady player still gets two stars on a normal day.</p></div>
 <div class="card"><p style="margin-top:0"><b>What makes a day harder.</b> <small>Tips a day, a normal day of chapter 1.</small></p><div class="tw"><table class="mini"><tr><th>Change</th><th>What it does</th></tr>
@@ -341,4 +237,5 @@ h3 small{font-weight:600;color:var(--soft);font-size:13px;margin-left:6px}
 <div class="card"><p style="margin-top:0"><b>When you want it built.</b></p><ul><li><b>Old saves:</b> chapters 2 and 3 move by three and six days, so every save must be moved once. The riskiest part; it needs its own test.</li><li><b>Maps:</b> three more places on the maps of chapters 1 and 2.</li><li><b>One table</b> with a row for each day (length, orders, guests, stars, special), so a day can be changed alone.</li><li><b>Art:</b> seven upgrades (card and bigger dish), a small sign for the special days.</li><li><b>Who has finished a chapter</b> gets its three new days as bonus days; coins, stars and cards stay.</li><li><b>Ads:</b> one more between days in chapters 1 and 2, before day 13.</li></ul></div>
 <!--/CH15-->
 
+</main>
 </body></html>

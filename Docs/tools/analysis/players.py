@@ -4,7 +4,8 @@
 Reads the raw query results of players.sql (X1_*.tsv = one row a player, X2_*.tsv = one row an event) from
 Desktop/Sept/Store/analysis/player_data_raw (never in git: whole player ids), merges them into the store
 Docs/player-data/players.json without counting anything twice (key: player + event time + event), and writes the
-report page Docs/tools/report_page/players.html from the store.
+report page Docs/tools/report_page/players.html from the store. The important notes of every analysis stand at the top of
+that page; write them in Docs/player-data/notes.json (owner, 27 December 2026).
 
 Usage: python3 players.py [raw folder]
 To update: build_checks.py players.sql <first day>, run both queries in the SQL Data Explorer, save each result as it
@@ -18,6 +19,7 @@ from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..', '..'))
 STORE = os.path.join(REPO, 'Docs', 'player-data', 'players.json')
+NOTES = os.path.join(os.path.dirname(STORE), 'notes.json')
 PAGES = os.path.join(REPO, 'Docs', 'tools', 'report_page')
 RAW = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser('~/Desktop/Sept/Store/analysis/player_data_raw')
 
@@ -395,13 +397,17 @@ def page(store):
          '<h1>Food Truck Cafe</h1>\n<p class="sub">Player data: how real players get through the days. Kept for good, and added to at every analysis.</p>\n',
          '<nav class="toc" aria-label="Pages"><a href="index.html" class="page">Report</a><a href="visuals.html" class="page">Visuals</a>'
          '<a href="mechanisms.html" class="page">Mechanisms</a><a href="players.html" class="page" aria-current="page">Player data</a>'
-         '<a href="#days"><b>1</b>Days as played</a><a href="#players"><b>2</b>Players</a><a href="#others"><b>3</b>Everyone else</a><a href="#kept"><b>4</b>What is kept</a></nav>\n']
+         '<a href="#notes"><b>1</b>Notes</a><a href="#days"><b>2</b>Days as played</a><a href="#players"><b>3</b>Players</a><a href="#others"><b>4</b>Everyone else</a><a href="#kept"><b>5</b>What is kept</a></nav>\n']
     if m['from'] < '9':
         covered = 'Play from %s to %s (Pacific), on %s.' % (pacific(m['from']), pacific(m['to']), ' and '.join(m['versions']))
     else: covered = 'No play recorded yet.'
     o.append('<div class="card sum3"><p><strong>%d players in detail</strong> (5 or more days finished), %d others in one line each.</p><p>%s</p><p>Updated %s (Pacific).</p></div>\n'
              % (len(ps), len(os_), covered, pacific(m['updated'])))
-    o.append('<h2 id="days"><span class="n">1</span>Days as played</h2>\n')
+    o.append('<h2 id="notes"><span class="n">1</span>Notes</h2>\n')
+    for n in json.load(open(NOTES))['entries']:
+        o.append('<div class="card"><p style="margin-top:0"><strong>%s</strong> <small>%s</small></p><ul class="kept">%s</ul></div>\n'
+                 % (E(n['date']), E(n['covers']), ''.join('<li><strong>%s</strong> %s</li>' % (E(a), E(b)) for a, b in n['notes'])))
+    o.append('<h2 id="days"><span class="n">2</span>Days as played</h2>\n')
     if store['days']:
         o.append('<p class="sub" style="margin:0 0 8px">The players in detail, day by day. First finish: the first try played to its end. Tips: the earnings without the day\'s pay. Lines are today\'s; version 2026.12.23 still gave stars in chapters 1 and 2 by customers served.</p>\n')
     else: o.append('<div class="card">Nobody has finished five days yet.</div>\n')
@@ -414,13 +420,13 @@ def page(store):
         if rows:
             o.append('<div class="card"><p style="margin-top:0"><strong>Chapter %d</strong></p>' % c + table(
                 ['Day', '>Players', '>First finish: 0 / 1 / 2 / 3 ★', '>By today\'s lines, where other', '>Restarts before it', '>Tries to pass', '>Played it again', '>Median tips', '>Lines in $: 1 / 2 / 3 ★', '>Median seconds'], rows, 'days') + '</div>\n')
-    o.append('<h2 id="players"><span class="n">2</span>Players</h2>\n' + ('\n'.join(card(p) for p in ps) or '<div class="card">Nobody yet.</div>') + '\n')
-    o.append('<h2 id="others"><span class="n">3</span>Everyone else</h2>\n<p class="sub" style="margin:0 0 8px">Fewer than five days finished. 1.4 = chapter 1, day 4.</p>\n<div class="card">' + (table(
+    o.append('<h2 id="players"><span class="n">3</span>Players</h2>\n' + ('\n'.join(card(p) for p in ps) or '<div class="card">Nobody yet.</div>') + '\n')
+    o.append('<h2 id="others"><span class="n">4</span>Everyone else</h2>\n<p class="sub" style="margin:0 0 8px">Fewer than five days finished. 1.4 = chapter 1, day 4.</p>\n<div class="card">' + (table(
         ['Player', 'From', '=First seen (UTC day)', '=Last seen (UTC day)', 'Version', '>Days finished', '>Furthest', '>Stars', '>Tries', '>Bought', '=Older versions'],
         [[E(x['id']), E(x['country']), utc_day(x['first_seen']), utc_day(x['last']), E(', '.join(x['versions'])), x['days_finished'],
           '%d.%d' % chapter(x['furthest']) if x['furthest'] else '', x['stars'], x['tries'], '%d, %s' % (x['bought'], money(x['spent'])) if x['bought'] else '',
           'to %d.%d' % chapter(x['before']['furthest']) if x['before']['days'] else ''] for x in os_], 'days') if os_ else 'Nobody yet.') + '</div>\n')
-    o.append('<h2 id="kept"><span class="n">4</span>What is kept</h2>\n<div class="card"><ul class="kept">'
+    o.append('<h2 id="kept"><span class="n">5</span>What is kept</h2>\n<div class="card"><ul class="kept">'
              '<li><strong>In detail:</strong> who finished 5 or more different days on versions 2026.12.23 and later (your rule, 26 December 2026). Everyone else: one line.</li>'
              '<li><strong>Each try:</strong> time, version, stars or how it ended, earnings, tips, seconds, foods on. <strong>Each player:</strong> purchases, ads, where they stopped.</li>'
              '<li><strong>Not in the data:</strong> the wallet, daily treats, gift stars. Coins left = earned, less spent, plus 50 a coin video: an estimate. From the next build the game records coins and stars held at each day\'s end.</li>'

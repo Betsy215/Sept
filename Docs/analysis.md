@@ -91,6 +91,8 @@ Open `.../projects/568be95c-.../monetization/reporting`, hook XHR for `stats/v1`
 (the one whose body has `metrics`, never the `report-configs` one, which saves the owner's report settings) with
 `{metrics:['requests/network','impressions/network','revenue/network'], groupBy:['day','country'], start, end, strictTimeRange:true}`.
 The answer's `stats` rows carry `timestamp` (UTC day), `country` (lower case) and the three metrics.
+Unity counts an ad at its start, the game logs it at its end, and an ad closed with the app never: compare hours with that in mind
+(27 December 2026: an ad begun 21:59:55 and logged 22:00:48 had looked like one too many).
 
 ## The schedule
 
@@ -134,7 +136,7 @@ do it maybe every few days to see a more meaningful result ... do it automatical
   day 4 or later, P5 every player of every day, P6 ad events one by one), built with
   `python3 Docs/tools/analysis/build_checks.py period.sql <first day> [P1 ...]`; the checks as before.
 - **The player record** is brought up to date with every report and every analysis the owner asks for ("The player
-  record" below): `players.sql` for the days since the last pull, then `players.py`.
+  record" below): the important notes into `notes.json`, `players.sql` for the days since the last pull, then `players.py`.
 - **Between reports:** nothing, unless the owner asks. A release gets its before and after in the first report
   that has three full days of the new version.
 - The SQL Data Explorer's editor is empty on opening: type `select 1` and click Run once so the helper can copy the
@@ -145,6 +147,12 @@ do it maybe every few days to see a more meaningful result ... do it automatical
 After every analysis, in the same turn, add it to `Docs/analysis-log.md` (owner, 12 December 2026: "keep a well
 documented record about our analysis, so we can keep monitoring and improving the game"): a dated entry, the new
 rows in its tables, and findings and open questions added, updated or closed. The report shows the newest card only.
+
+**The important notes go on the Player data page, with every analysis** (owner, 27 December 2026: "for today's analysis, i want
+you to keep the important notes to player data tab, do this everytime you do analysis, document this"): add a dated entry on
+top of `Docs/player-data/notes.json` (date, what it covers, then five to nine notes: a short bold claim and its numbers), run
+`players.py`, update the page. Only what helps to tune the game later: stars, hard days, where players stop, replays, ads,
+money and stars held, the week's funnel. Plain words, Pacific times. Correct an older note that new data overturns and say when.
 
 ## The player record
 

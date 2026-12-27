@@ -1,0 +1,47 @@
+{
+ "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
+ "entries": [
+  {
+   "date": "27 December 2026",
+   "covers": "play up to 27 December, 2 pm (Pacific)",
+   "notes": [
+    [
+     "The star lines do what you asked.",
+     "On 2026.12.24, 44 days of 3 players: three stars 8 (18 %), two 23 (52 %), one 9 (20 %), none 4 (9 %). On 2026.12.23 it was three stars on 54 of 60 days."
+    ],
+    [
+     "A day without a star keeps players going.",
+     "Four such days; three were tried again at once and passed. One player left on it (c174aa)."
+    ],
+    [
+     "Chapter 2's days 2 and 3 are the hardest so far.",
+     "First tries without a star: 2 of 3 players on day 2, 1 of 2 on day 3. From day 4 on nobody failed."
+    ],
+    [
+     "The door to chapter 2 is open again.",
+     "516e10 came back after 7 hours and played its days 1 to 9 in 25 minutes. Of the four who finished chapter 1, two played on, two stopped at day 1 or 2."
+    ],
+    [
+     "Few play a day again.",
+     "c174aa five times, 89e5b1 twice, 516e10 never by choice in 21 days."
+    ],
+    [
+     "Closing the app on an ad is not goodbye.",
+     "516e10 did it four times, c174aa once. They came back each time but the latest (27 December, 12:09 pm), twice within seconds. It skips the ad. Nobody closed the app on the ad of a day played again."
+    ],
+    [
+     "Money at the end of chapter 1:",
+     "earned $ 2,085 to $ 3,152, left $ 412 to $ 2,117. This is what the price of 500 for chapter 2 was checked against."
+    ],
+    [
+     "Stars get spent.",
+     "d3b223 had spent 33 of 36 before chapter 2, 89e5b1 18. So the next release's star shop keeps 15 back for the next chapter."
+    ],
+    [
+     "The week 20 to 26 December:",
+     "2,116 saw the game, 153 opened its page (72 per 1,000), 15 downloaded (7.1 per 1,000). 17 new players: 12 finished day 1, 7 reached day 4. The week before: 1,064, 216 (203), 23 (21.6); 19 new, 13 and 4."
+    ]
+   ]
+  }
+ ]
+}

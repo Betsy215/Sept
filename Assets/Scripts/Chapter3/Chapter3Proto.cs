@@ -524,7 +524,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         // them and to the screen's edges are equal, worked out from the pieces' own widths (what shows of each picture),
         // the cocoa's place kept free before its day. The shop's bigger board and second mug take their room from the gaps.
         var twoMugs = Mugs > 1;
-        var bin = P("trashbin"); var binSize = bin != null ? new Vector2(127f * bin.rect.width / bin.rect.height, 127f) : new Vector2(100f, 126f);   // 127 since 23 December 2026 night: pot 3's body as wide as pot 2's was at 118
+        var bin = P("trashbin"); var binSize = bin != null ? new Vector2(146f * bin.rect.width / bin.rect.height, 146f) : new Vector2(100f, 126f);   // 146 since 27 December 2026 (owner: "make trashcan slightly larger"; 127 before): about an eighth larger once it is fitted in below
         var bigBoard = CookieShop.BoardSlots > 1; var boardPic = (bigBoard ? P("board_big") : null) ?? P("board");
         // the default board a little bigger since 23 December 2026 night (290 x 182 before; owner: "make the default one
         // slightly larger, right now the cookie does fit in it, the top of cookie sticks out"); the shop's big one is the
@@ -540,7 +540,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var boardX = 0f; var room = 540f - boardW / 2f;
         var gapL = Mathf.Max(2f, (room - milkW - jarW) / 3f);
         var milkX = -540f + gapL + milkW / 2f; var jarX = milkX + milkW / 2f + gapL + jarW / 2f + 2f;
-        cocoaScale = Mathf.Clamp((room - 30f) / (cocoaW + binW), 0.8f, 1f); cocoaW *= cocoaScale; binW *= cocoaScale; binSize *= cocoaScale;
+        cocoaScale = Mathf.Clamp((room - 24f) / (cocoaW + binW), 0.75f, 1f); cocoaW *= cocoaScale; binW *= cocoaScale; binSize *= cocoaScale;
         var gap = Mathf.Max(2f, (room - cocoaW - binW) / 3f); var rowX = boardW / 2f + gap;
         var bagX = rowX + (twoMugs ? 73f : 83.5f) * cocoaScale; rowX += cocoaW + gap;
         var binX = Mathf.Min(rowX + binW / 2f, 538f - binW / 2f);

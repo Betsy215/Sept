@@ -62,8 +62,10 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   day 10, chapter 2 day 8. `systems/08`.
 - **The game map**: the menu and the tutorial open a country painting with one place per chapter; chapters 2 and 3
   open for 15 stars each plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
-  2026, a number to test), in either order (`SessionManager.StarPrice`; each is free once the chapter before it is
-  finished, `IsChapterOpen`); a chapter's own page holds its days. A day with
+  2026, a number to test), in either order (`SessionManager.StarPrice`), **always paid** since 27 December 2026 (owner:
+  "chapters always needs to be unlocked with star and coins, besides chapter 1"; up to 2026.12.25 finishing a chapter opened
+  the next for nothing; older saves keep what was open, `KeepOpenChapters`), and the star shop does not sell what would put
+  the next chapter's stars out of reach (`LeavesNextChapter`); a chapter's own page holds its days. A day with
   no star does not open the next one (zero-star rule). `systems/08`.
 - **Money: tips and a day's pay** (20 December 2026; `Pay` in `Utils/Money.cs`): food pays nothing, a tip of $ 1-5 by
   speed, the day's pay 100 / 150 / 200 by stars; shop prices at about a third, then up a fifth on 21 December. The
@@ -442,7 +444,7 @@ card in Next and the cards beside it): the star numbers (`DayMoney`), four balan
 do little in chapter 3, money and stars pile up; nothing changed), two missing sounds, the tutorial's words.
 
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
-GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and 1000 coins (free once chapter 2 is finished).
+GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and 1000 coins (always, since 27 December 2026).
 
 - **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one

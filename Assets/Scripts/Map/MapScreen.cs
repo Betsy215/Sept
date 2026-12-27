@@ -608,10 +608,15 @@ public class MapScreen : MonoBehaviour
         // 21 December 2026: "don't make the hand on the truck but put the hand icon on that thing, means we're there, and the
         // first time we show the map, like in chapter one, we point the hand in chapter one")
         var handSprite = Resources.Load<Sprite>("Tutorial/pointer_hand");
-        var handPlace = worldContent.Find("Place" + nowChapter) as RectTransform;
+        // a finished chapter: the hand goes to the next one once its stars and coins are there (it opens only when paid for
+        // since 27 December 2026); until then it stays, the finished days are there to play again
+        var handAt = nowChapter;
+        if (sm != null && sm.DaysDoneIn(nowChapter) >= Chapter.DaysIn(nowChapter))
+            for (var c = 2; c <= Chapter.Count; c++) if (sm.CanUnlockChapter(c)) { handAt = c; break; }
+        var handPlace = worldContent.Find("Place" + handAt) as RectTransform;
         if (handSprite != null && handPlace != null)
         {
-            var obj = placeObj[nowChapter - 1]; var top = obj != null ? obj.anchoredPosition.y + obj.sizeDelta.y * 0.5f : 60f;
+            var obj = placeObj[handAt - 1]; var top = obj != null ? obj.anchoredPosition.y + obj.sizeDelta.y * 0.5f : 60f;
             worldHand = NewImage("Hand", worldContent, handSprite); worldHand.raycastTarget = false; worldHand.preserveAspect = true;
             var hh = 130f; Place(worldHand.rectTransform, handPlace.anchoredPosition + new Vector2(0f, top + hh * 0.5f + 6f), new Vector2(hh * handSprite.rect.width / handSprite.rect.height, hh));
             worldHand.gameObject.AddComponent<MapTodayBounce>();
@@ -841,7 +846,7 @@ public class MapScreen : MonoBehaviour
         ceremonyRunning = false;
     }
 
-    /// A chapter that opened by itself (the one before it finished, or a gift) celebrates the first time the map shows it
+    /// A chapter that is open without its unlock scene (an older save, a test build) celebrates the first time the map shows it
     /// open, with the unlock's own fanfare and fireworks (owner, 23 December 2026: "I asked for sound effect when a new
     /// chapter is unlocked": only the star unlock had one). The first map after this update counts the chapters already
     /// open as celebrated.

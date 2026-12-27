@@ -28,6 +28,9 @@ public class SessionData
     public int payVersion;
     // 0 = chapters of 10 days (7 + 3); 1 = chapters of 12 days (10 + 2), 21 December 2026 (SessionManager.MigrateToTwelveDays)
     public int daysVersion;
+    // 0 = a save from before 27 December 2026, when finishing a chapter opened the next one for nothing; 1 = a chapter
+    // opens only when it is paid for (SessionManager.KeepOpenChapters runs once on an older save)
+    public int openVersion;
     public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
@@ -303,23 +306,26 @@ public class SessionManager : MonoBehaviour
     /// Foods that appear in the shop with a lock until the player has started their chapter (owner, 16 October):
     /// Cookies and Coconut open with chapter 2, and once bought they play in any chapter.
     public static readonly Dictionary<string, int> UnlockChapter = new Dictionary<string, int> { { "Cookies", 2 }, { "Coconut", 2 } };
-    /// Chapters the player has reached: the chapter of the next day to play (12 days in chapter 1, 16 in chapter 2), never past Chapter.Count
-    public static int ChaptersStarted => Mathf.Clamp(Instance != null && Chapter.Count >= 3 && Instance.DaysDoneIn(3) > 0 ? 3 : Instance != null && (Instance.DaysDoneIn(2) > 0 || Instance.DaysDoneIn(1) >= Chapter.DaysIn(1)) ? 2 : 1, 1, Mathf.Max(1, Chapter.Count));
+    /// The highest chapter with a day played, never past Chapter.Count
+    public static int ChaptersStarted => Mathf.Clamp(Instance != null && Chapter.Count >= 3 && Instance.DaysDoneIn(3) > 0 ? 3 : Instance != null && Instance.DaysDoneIn(2) > 0 ? 2 : 1, 1, Mathf.Max(1, Chapter.Count));
     /// Chapter 2 opens once day 9 is finished (owner, 20 November 2026: "I want chapter to be unlocked when day 9 is
     /// finished in chapter 1"); it opens on the map, when day 9's star is taken (ClaimChapter2); the shop's chapter locks follow. Days 10 to 12 stay playable.
     /// After day 7 since 18 December 2026 (chapters of 7 + 3 days): the last main day. The names below still say "day 9".
     public const int Chapter2OpensAfterDays = 10;   // the last main day: 10 since 21 December 2026 (chapters of 10 + 2 days)
     /// Whether a chapter is open (21 December 2026: chapters 2 and 3 cost the same stars and open in either order,
     /// owner: "chapter 2 and chapter 3 uses the same star amount to unlock so player can choose which chapter to
-    /// unlock"). Chapter 1 always; another once its stars were paid (or a test build opened it), once one of its days
-    /// was played, or, for chapter 2, once every day of chapter 1 is done (nobody is ever stuck).
+    /// unlock"). Chapter 1 always; another once its stars and coins were paid (or a test build opened it), or once one of its
+    /// days was played. Finishing the chapter before no longer opens it for nothing (owner, 27 December 2026: "chapters
+    /// always needs to be unlocked with star and coins, besides chapter 1"). Nobody is stuck: a finished day can be played
+    /// again for its better stars and all its tips, and the star shop leaves the next chapter's stars within reach
+    /// (LeavesNextChapter). What was open in an older save stays open (KeepOpenChapters).
     public static bool IsChapterOpen(int chapter)
     {
         if (chapter <= 1) return true;
         if (chapter > Chapter.Count) return false;
         var sm = Instance; var s = sm != null ? sm.currentSession : null; if (s == null) return false;
-        if (chapter == 2) return s.chapter2Claimed || sm.DaysDoneIn(2) > 0 || sm.DaysDoneIn(1) >= Chapter.DaysIn(1);
-        if (chapter == 3) return s.chapter3Claimed || sm.DaysDoneIn(3) > 0 || sm.DaysDoneIn(2) >= Chapter.DaysIn(2);   // owner 22 Dec 2026 (qa.bal1221 B): free once chapter 2 is finished, like chapter 2 after chapter 1
+        if (chapter == 2) return s.chapter2Claimed || sm.DaysDoneIn(2) > 0;
+        if (chapter == 3) return s.chapter3Claimed || sm.DaysDoneIn(3) > 0;
         return false;
     }
     /// The highest open chapter (older callers; IsChapterOpen asks about one chapter).
@@ -347,8 +353,7 @@ public class SessionManager : MonoBehaviour
 
     /// Chapter 2 opens on the game map, with stars (owner, 18 December 2026: "we can add the unlock button on the map
     /// and use stars to unlock chapter instead of waiting for a certain day to be reached in the previous chapter").
-    /// The stars are spent like the star shop's. A chapter whose every day is done still opens the next by itself
-    /// (ChaptersStarted), so nobody is ever stuck.
+    /// The stars are spent like the star shop's.
     /// 15 stars since 21 December 2026, chapter 2 and chapter 3 alike (owner: "the same star amount ... we increased the
     /// days so adjust the prices if you need"; it was 10 and 20). Ten main days bring about 20 to 25 stars with the
     /// day-10 gift star, so one chapter opens near the end of chapter 1 and the other a few days later.
@@ -366,7 +371,7 @@ public class SessionManager : MonoBehaviour
     /// both chapter 2 and three, and for three, ask for more coins ... not too difficult, but also will help promotes
     /// replay ... Let's just put a number there and put it on the UI"). The owner's numbers of the same evening ("let's do
     /// 500 for unlocking chapter 2 and 1000 for chapter 3"; 300 and 600 before): about two and a half days of chapter 1's
-    /// income and five of chapter 2's (Docs/economy-2026-12-23.md, section 12). A chapter whose every day is done still opens the next for nothing (IsChapterOpen).
+    /// income and five of chapter 2's (Docs/economy-2026-12-23.md, section 12). Always paid since 27 December 2026 (IsChapterOpen).
     public const int Chapter2CoinPrice = 500;
     public const int Chapter3CoinPrice = 1000;
     public static int CoinPrice(int chapter) => chapter >= 3 ? Chapter3CoinPrice : Chapter2CoinPrice;
@@ -406,7 +411,7 @@ public class SessionManager : MonoBehaviour
     /// A new game's first look at the game map: the welcome note (owner, 24 December 2026). Not for a game that has
     /// already played a day.
     public bool MapWelcomeDue => currentSession != null && !currentSession.mapWelcomeSeen && GetCurrentLevelIndex() <= 0 && DaysDoneIn(1) == 0;
-    /// A chapter opened with stars (or by finishing the one before) whose day map has not been looked at yet: the one time
+    /// A chapter opened with stars and coins (or open in an older save) whose day map has not been looked at yet: the one time
     /// an ad comes before it (owner, 24 December 2026: "add an ad when a new chapter is unlocked, and opened up for the
     /// first time ... but just for the first time always"). Never chapter 1, and never a chapter an older save has been in.
     public bool FirstVisitDue(int chapter) => currentSession != null && chapter >= 2 && IsChapterOpen(chapter) && DaysDoneIn(chapter) == 0
@@ -613,6 +618,17 @@ public class SessionManager : MonoBehaviour
         if (s.starBonusPaid == null) s.starBonusPaid = new List<int>();
         while (s.starBonusPaid.Count < s.levelStars.Count) s.starBonusPaid.Add(0);
         for (var i = 0; i < s.levelStars.Count; i++) s.starBonusPaid[i] = Mathf.Max(s.starBonusPaid[i], LevelManager.StarBonus(s.levelStars[i]));
+    }
+    /// Once, for a save from before a chapter always had to be paid for (27 December 2026): a chapter that was open because
+    /// the one before it is finished stays open; so does the next one for a save that has already spent, under the old
+    /// rule, the stars it would now need.
+    private void KeepOpenChapters()
+    {
+        var s = currentSession; if (s == null || s.openVersion >= 1) return;
+        s.openVersion = 1;
+        if (DaysDoneIn(1) >= Chapter.DaysIn(1)) s.chapter2Claimed = true;
+        if (DaysDoneIn(2) >= Chapter.DaysIn(2)) s.chapter3Claimed = true;
+        if (!LeavesNextChapter(0)) { if (NextShutChapter == 2) s.chapter2Claimed = true; else s.chapter3Claimed = true; }
     }
     /// Once, for a save of the ten-day chapters (18 to 21 December 2026): each chapter becomes twelve days (10 main + 2
     /// bonus). A chapter's days keep their places (day 8 stays day 8), so the days done, their stars and their paid
@@ -942,7 +958,7 @@ public class SessionManager : MonoBehaviour
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
         currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
-        currentSession.flowVersion = 1; currentSession.payVersion = 1; currentSession.daysVersion = 1;
+        currentSession.flowVersion = 1; currentSession.payVersion = 1; currentSession.daysVersion = 1; currentSession.openVersion = 1;
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -1168,12 +1184,31 @@ public class SessionManager : MonoBehaviour
         SaveSession();
     }
 
+    /// The first chapter still shut, 0 when every chapter is open.
+    public static int NextShutChapter { get { for (var c = 2; c <= Chapter.Count; c++) if (!IsChapterOpen(c)) return c; return 0; } }
+    /// Stars the days of the open chapters can still give: what each lacks to three.
+    public int StarsStillToEarn
+    {
+        get
+        {
+            var n = 0;
+            for (var c = 1; c <= Chapter.Count; c++)
+                if (IsChapterOpen(c)) for (var d = 0; d < Chapter.DaysIn(c); d++) n += Mathf.Max(0, 3 - GetLevelStars(Chapter.FirstDay(c) + d));
+            return n;
+        }
+    }
+    /// Whether the next shut chapter can still be opened after spending that many stars. A real player had spent 33 of
+    /// chapter 1's 36 stars in the star shop (d3b223, 24 December 2026): since a chapter is always paid for (27 December
+    /// 2026) that would shut chapter 2 for good, so the star shop does not sell below this line.
+    public bool LeavesNextChapter(int stars) { var c = NextShutChapter; return c == 0 || StarsAvailable - stars + StarsStillToEarn >= StarPrice(c); }
+
     public bool OwnsStarItem(string itemName) => currentSession != null && currentSession.starItems != null && currentSession.starItems.Contains(itemName);
 
-    /// Buys a star shop item: takes the stars and records the item in one save. False when owned already or too few stars.
+    /// Buys a star shop item: takes the stars and records the item in one save. False when owned already, with too few
+    /// stars, or when the next chapter's stars would be out of reach.
     public bool BuyWithStars(string itemName, int stars)
     {
-        if (currentSession == null || string.IsNullOrEmpty(itemName) || stars < 0 || OwnsStarItem(itemName) || StarsAvailable < stars) return false;
+        if (currentSession == null || string.IsNullOrEmpty(itemName) || stars < 0 || OwnsStarItem(itemName) || StarsAvailable < stars || !LeavesNextChapter(stars)) return false;
         if (currentSession.starItems == null) currentSession.starItems = new List<string>();
         currentSession.starsSpent += stars;
         currentSession.starItems.Add(itemName);
@@ -1366,11 +1401,12 @@ public class SessionManager : MonoBehaviour
                 }
                 // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
                 // every recipe whose day is already finished is the player's
-                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1;
+                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1 || currentSession.openVersion < 1;
                 MigrateLiveToTwelveDays();
                 MigrateToRecipeFlow();
                 MigrateToTwelveDays();
                 MigrateToDayPay();
+                KeepOpenChapters();
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
                 var gift = GiveTestMoney();

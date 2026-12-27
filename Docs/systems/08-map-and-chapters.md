@@ -34,9 +34,10 @@ game's rules (up to 2026.12.17) are in the last section.
 
 | Member | Meaning |
 | --- | --- |
-| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed`, a chapter 2 day done, or all 12 chapter 1 days done. 3: `chapter3Claimed`, a chapter 3 day done, or all 12 chapter 2 days done (owner, 22 December 2026: free once chapter 2 is finished). False past `Chapter.Count` |
+| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed` or a chapter 2 day done. 3: `chapter3Claimed` or a chapter 3 day done. False past `Chapter.Count`. Finishing the chapter before no longer opens it (owner, 27 December 2026: "chapters always needs to be unlocked with star and coins, besides chapter 1"; it did up to 2026.12.25). `KeepOpenChapters` (once on load, `SessionData.openVersion`) keeps open what an older save had open that way, and opens the next chapter for an older save that has already spent the stars it would need |
+| `LeavesNextChapter(stars)` | Whether the first shut chapter (`NextShutChapter`) can still be opened after spending that many stars: stars in hand less these, plus what the open chapters' days lack to three (`StarsStillToEarn`), against `StarPrice`. `BuyWithStars` refuses below it and the shop's card says "Keep 15 [star] to open chapter 2" (`ShopManager`). Without it a player with three stars everywhere who spends them in the star shop could never open the next chapter (d3b223 had spent 33 of 36) |
 | `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
-| `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 300 for chapter 2 (`Chapter2CoinPrice`), $ 600 for chapter 3 (`Chapter3CoinPrice`). A number to test; how it was set: `economy-2026-12-23.md` section 12 |
+| `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 500 for chapter 2 (`Chapter2CoinPrice`), $ 1000 for chapter 3 (`Chapter3CoinPrice`). A number to test; how it was set: `economy-2026-12-23.md` section 12 |
 | `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable` and `CanAfford(CoinPrice)`: the coins go first (`DeductScore`), then `starsSpent` += price, the claimed flag saved |
 | `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor, never with `Chapter.StoreBuild` true), added to `StarsAvailable`. A game that spent test stars and is opened by a store build gets the missing stars added to `starsGranted` once on load (`SessionManager`, after `GiveTestMoney`), so its count is never below zero |
 | `OpenChapter2ForTest`, `OpenChapter3ForTest` | Free open, only from the map's `TestOpen` (the editor flag `MapScreen.OpenAllInEditor`) |
@@ -48,8 +49,8 @@ game's rules (up to 2026.12.17) are in the last section.
 
 `OnLevelCompleted` moves `currentLevel` to the next day, or at a chapter's last day to the next chapter's first
 unfinished day when that chapter is open; a locked next chapter leaves it on this chapter's last day (so the shop after
-it still reads this chapter). Chapters 2 and 3 are open by then anyway once the chapter before them is complete
-(`IsChapterOpen`).
+it still reads this chapter), and the game map opens next; its hand points at the next chapter's lock once the player
+can pay (`MapScreen`, `handAt`), at the finished chapter before that.
 
 **Zero-star rule** (21 December 2026): a day that ends with no star and was not done before is not saved as done
 (`LevelManager.NoStar`), so the map offers it again; the day-end card says "NO STAR YET" and "Earn a star to open the
