@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-27 00:39:29",
+  "updated": "2026-12-27 00:53:08",
   "from": "2026-12-24 17:22:46.675",
   "to": "2026-12-26 22:04:58.333",
   "times": "UTC",
@@ -12,7 +12,7 @@
   "in_detail": 4,
   "others": 6,
   "source": "Unity Analytics, production; without the owner's, the editor's and Apple's devices",
-  "not_in_the_data": "the wallet, daily treats, gift stars, stars bought with money unless Unity logged the purchase; coins_left_estimate = earned - spent + 50 a coin video",
+  "not_in_the_data": "the wallet, daily treats, gift stars, stars bought with money unless Unity logged the purchase; coins_left_estimate = earned - spent + 50 a coin video; builds after 2026.12.25 send dayPurse (day, coins, starsHeld) at each day's end",
   "log": "time, version, event, day, a, b as in players.sql [X2]",
   "star_rules": [
    {"versions": "2026.12.23", "chapters 1 and 2": "stars by customers served, not by money", "chapter 3": {"three": [30, 35, 35, 40, 40, 40, 35, 40, 40, 40, 40, 40, 55, 55, 55], "two": "80 %", "one": "more than half"}},

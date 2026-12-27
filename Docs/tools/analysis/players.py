@@ -284,7 +284,7 @@ def merge():
             'times': 'UTC', 'versions': sorted({r[1] for r in every} | set(was.get('versions', []))), 'rule': RULE,
             'in_detail': len(players), 'others': len(others), 'source': 'Unity Analytics, production; without the owner\'s, the editor\'s and Apple\'s devices',
             'not_in_the_data': 'the wallet, daily treats, gift stars, stars bought with money unless Unity logged the purchase; '
-                               'coins_left_estimate = earned - spent + 50 a coin video',
+                               'coins_left_estimate = earned - spent + 50 a coin video; builds after 2026.12.25 send dayPurse (day, coins, starsHeld) at each day\'s end',
             'log': 'time, version, event, day, a, b as in players.sql [X2]', 'star_rules': STAR_RULES}
     return {'meta': meta, 'days': by_day(players), 'players': players, 'others': others}
 
@@ -423,7 +423,7 @@ def page(store):
     o.append('<h2 id="kept"><span class="n">4</span>What is kept</h2>\n<div class="card"><ul class="kept">'
              '<li><strong>In detail:</strong> who finished 5 or more different days on versions 2026.12.23 and later (your rule, 26 December 2026). Everyone else: one line.</li>'
              '<li><strong>Each try:</strong> time, version, stars or how it ended, earnings, tips, seconds, foods on. <strong>Each player:</strong> purchases, ads, where they stopped.</li>'
-             '<li><strong>Not in the data:</strong> the wallet, daily treats, gift stars. Coins left = earned, less spent, plus 50 a coin video: an estimate.</li>'
+             '<li><strong>Not in the data:</strong> the wallet, daily treats, gift stars. Coins left = earned, less spent, plus 50 a coin video: an estimate. From the next build the game records coins and stars held at each day\'s end.</li>'
              '<li><strong>Privacy:</strong> six characters of a player id, country, iPhone or iPad. Your devices, the editor\'s and Apple\'s are left out.</li>'
              '<li><strong>Source:</strong> Unity Analytics. The file is <code>Docs/player-data/players.json</code>; every analysis adds to it and may record more.</li>'
              '</ul></div>\n')

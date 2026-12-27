@@ -197,9 +197,11 @@ to replay and 3 stars is good".
 - **Not in the data:** the wallet, daily treats (coins and the gift star), the gift stars of day 9 and chapter 2,
   what a treat ad paid. `coins_left_estimate` = earned, less spent, plus 50 a coin video; for a player with play on
   older versions it leaves out what they carried in. A chapter opened for 15 stars is not logged: the tool sees it
-  when the chapter's first day starts before the chapter before is done. To close the gap: `coins` and `stars` (what
-  the player holds) as two more parameters of `dayFinished`, defined in Unity's Event Manager in both environments
-  before the build ships (an event with an unknown parameter is dropped).
+  when the chapter's first day starts before the chapter before is done. The gap closes with the event `dayPurse`
+  (`day`, `coins`, `starsHeld`: what the player holds as a day ends), in builds after 2026.12.25 (26 December 2026;
+  defined in Unity's Event Manager in both environments the same day). Once a build with it is live: add it to
+  `players.sql` and let `players.py` show the real wallet and stars in hand beside the estimate (two days' coins
+  apart, less what was earned and spent between, is what treats, gifts and a chapter's price moved).
 
 ## The card
 

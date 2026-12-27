@@ -92,6 +92,12 @@ public static class AnalyticsLog
     public static void DayFinished(int levelIndex, int stars, float earnings)
     {
         Record("dayFinished", ("day", Day(levelIndex)), ("stars", stars), ("dayEarnings", earnings));
+        // What the player holds as the day ends: coins and stars (26 December 2026, for the player record,
+        // Docs/analysis.md: the wallet was not in the data, so "coins left" was worked out and missed the daily treats,
+        // the gift stars and a chapter paid for). An event of its own: a slip in its schema on Unity's dashboard can
+        // then never cost a dayFinished. `starsHeld` is the stars in hand (`stars` stays the day's own, 0 to 3).
+        var sm = SessionManager.Instance;
+        if (sm != null) Record("dayPurse", ("day", Day(levelIndex)), ("coins", Mathf.RoundToInt(sm.GetTotalScore())), ("starsHeld", sm.StarsAvailable));
         Send();
     }
     public static void DayLeft(int levelIndex, string reason) { Record("dayLeft", ("day", Day(levelIndex)), ("reason", reason)); Send(); }

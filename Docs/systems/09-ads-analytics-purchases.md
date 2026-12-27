@@ -101,6 +101,7 @@ From the build after 2026.11.24 the tutorials open without the "A customer walks
 | `tutorialFinished` | `stepNumber` (captions shown) | `TutorialDirector`, chapter 1 tutorial's end | yes |
 | `dayStarted` | `day`, `foodsOn` (enabled foods, comma-separated) | `GamePhaseManager.StartPlayPhase`, not in a tutorial | yes |
 | `dayFinished` | `day`, `stars`, `dayEarnings` | `LevelManager.OnLevelComplete` | yes |
+| `dayPurse` | `day`, `coins` (int, the wallet), `starsHeld` (int, stars in hand) | `AnalyticsLog.DayFinished`, right after `dayFinished` (26 December 2026, in builds after 2026.12.25; for the player record, `Docs/analysis.md`). An event of its own, so a slip in its schema can never cost a `dayFinished` | yes |
 | `dayLeft` | `day`, `reason` (`restart` or `menu`) | `LevelManager.RestartLevel`, `GoToMainMenu`, only before the day has ended | yes |
 | `shopPurchase` | `itemName`, `price` | `ShopManager.ConfirmPurchase` on success | yes |
 | `adWatched` | `adType` (`interstitial`, `rewarded`, `dailyTreat`), `completed` (bool) | the three ad scripts' show-complete callbacks | no |
