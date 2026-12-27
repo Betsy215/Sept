@@ -234,7 +234,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     // the line outside the window (owner, 23 December 2026: "show the line of customer ... the real line ... give them
     // some space between each customer. We don't have to show all of them ... but the line keeps moving forward")
     private RectTransform lineMask; private readonly List<string> lineWho = new List<string>(); private readonly List<Image> lineImg = new List<Image>();
-    private Image roomNightImg, barsNight; private float lineW; private bool lineGone;
+    private Image roomNightImg, barsNight, barsDay; private float lineW; private bool lineGone;
     private bool milkHeld; private Image milkImg, milk2Img, cocoaImg; private readonly Image[] mugImg = new Image[2]; private readonly bool[] mugFull = new bool[2], mugStir = new bool[2]; private TextMeshProUGUI milkTxt, cocoaTxt; private readonly float[] oven = new float[2]; private readonly Image[] ovenImg = new Image[2]; private readonly TextMeshProUGUI[] ovenTxt = new TextMeshProUGUI[2];
     private Guest standing; private readonly Guest[] seats = new Guest[2];
     private float spawnTimer, money, clock; private bool running; private TextMeshProUGUI moneyTxt, guestsTxt, kitchenNote;
@@ -1039,7 +1039,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var frameDay = P("window_frame"); var frameNight = P("window_frame_night");
         if (frameDay != null)
         {
-            Full("Frame", cafe, frameDay);
+            barsDay = Full("Frame", cafe, frameDay);
             if (frameNight != null) { barsNight = Full("BarNight", cafe, frameNight); barsNight.color = new Color(1f, 1f, 1f, 0f); }
             return;
         }
@@ -1135,6 +1135,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             }
         }
         if (barsNight != null) foreach (Transform c in cafe) if (c.name == "BarNight") c.GetComponent<Image>().color = new Color(1f, 1f, 1f, na);
+        if (barsDay != null && barsNight != null) barsDay.enabled = na < 0.995f;   // in the full night the night's frame alone: the day's soft edge under it showed as a light line (26 December 2026)
         var tint = Color.Lerp(Color.white, new Color(0.55f, 0.6f, 0.8f), na);
         var over = !lineGone && NoPatience && clock >= DaySeconds - 1f;
         foreach (var i in lineImg) if (i != null) i.color = new Color(tint.r, tint.g, tint.b, over ? 0f : i.color.a);

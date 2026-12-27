@@ -364,11 +364,11 @@ public class SessionManager : MonoBehaviour
     public static int StarPrice(int chapter) => chapter >= 3 ? Chapter3StarPrice : Chapter2StarPrice;
     /// Coins as well as stars since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for
     /// both chapter 2 and three, and for three, ask for more coins ... not too difficult, but also will help promotes
-    /// replay ... Let's just put a number there and put it on the UI"). A number to test: about a day and a half of
-    /// chapter 1's income for chapter 2 and about three days of chapter 2's for chapter 3 (Docs/economy-2026-12-23.md,
-    /// section 12). A chapter whose every day is done still opens the next for nothing (IsChapterOpen).
-    public const int Chapter2CoinPrice = 300;
-    public const int Chapter3CoinPrice = 600;
+    /// replay ... Let's just put a number there and put it on the UI"). The owner's numbers of the same evening ("let's do
+    /// 500 for unlocking chapter 2 and 1000 for chapter 3"; 300 and 600 before): about two and a half days of chapter 1's
+    /// income and five of chapter 2's (Docs/economy-2026-12-23.md, section 12). A chapter whose every day is done still opens the next for nothing (IsChapterOpen).
+    public const int Chapter2CoinPrice = 500;
+    public const int Chapter3CoinPrice = 1000;
     public static int CoinPrice(int chapter) => chapter >= 3 ? Chapter3CoinPrice : Chapter2CoinPrice;
     /// Whether the chapter is still shut and the player has its stars and its coins.
     public bool CanUnlockChapter(int chapter) => chapter >= 2 && currentSession != null && Chapter.Count >= chapter && !IsChapterOpen(chapter) && StarsAvailable >= StarPrice(chapter) && CanAfford(CoinPrice(chapter));

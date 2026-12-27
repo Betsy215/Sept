@@ -61,7 +61,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   dropped, their stars kept), test-build saves by `MigrateToRecipeFlow` + `MigrateToTwelveDays`. Star days: chapter 1
   day 10, chapter 2 day 8. `systems/08`.
 - **The game map**: the menu and the tutorial open a country painting with one place per chapter; chapters 2 and 3
-  open for 15 stars each plus coins ($ 300 chapter 2, $ 600 chapter 3, `SessionManager.CoinPrice`, since 26 December
+  open for 15 stars each plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
   2026, a number to test), in either order (`SessionManager.StarPrice`; each is free once the chapter before it is
   finished, `IsChapterOpen`); a chapter's own page holds its days. A day with
   no star does not open the next one (zero-star rule). `systems/08`.
@@ -442,7 +442,7 @@ card in Next and the cards beside it): the star numbers (`DayMoney`), four balan
 do little in chapter 3, money and stars pile up; nothing changed), two missing sounds, the tutorial's words.
 
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
-GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and $ 600 (free once chapter 2 is finished).
+GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and 1000 coins (free once chapter 2 is finished).
 
 - **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
@@ -548,6 +548,12 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and $ 600 (
   (snowflakes) and the window seat run into the arch frame (`round11/wall/wall2.py`, `round11/seat`). The
   milk bottle's five levels carry the surface line at the milk's top (`milk`). The standing customer's bubble stands
   on their own head (`HeadTop`, from the sprite's outline). The wiping cloth stays.
+- **Art of 26 December 2026 (the owner's picks, for the release after 2026.12.25):** the window has an inner cream wall and base blocks and a
+  rounded cushion, the table's front has hearts, pink corner brackets and a pink-striped rail (`table.png`), the trash can is a woven basket with a red
+  gingham liner. The four room pictures come from one script, `Store/cchapter_2026-12-26_window/build_game.py`: `room`, `room_night` and the two
+  `window_frame` overlays (the bars over the line of customers outside) must always be made together. In full night the day's bars are
+  switched off (`barsDay` in `Chapter3Proto.LineTick`): two soft-edged overlays on top of each other show as a light line. Chapter 1's apple
+  and bread baskets are in the kitchen basket's style (`Store/style_unify_2026-12-26/out3`).
 
 Still open: `Docs/TODO.md`. Decisions that still hold (owner): one customer at a time in the middle of the serve table;
 a fixed menu of milk and cookies (hot cocoa added as a recipe on day 4); winter outfits for chapter 3 only (process and

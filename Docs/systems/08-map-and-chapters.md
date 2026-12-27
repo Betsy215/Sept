@@ -90,8 +90,8 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   A motor (`Resources/Map/truck_drive`, the owner's pick 4, a tractor, "volume small": `EngineShare` 0.55 of the effects' volume; the wav is
   not in git, `.gitignore`) runs while it moves; the unlock fanfare plays at 0.7 of its volume.
   A chapter opened for the first time has an ad before its page (24 December 2026), and since 25 December every switch to another chapter (`ChapterAd`, `IsSwitch`; `systems/09`).
-  Locked → `OpenUnlockCard`: the star and its number, the coins under it (each red while the player is short of
-  it, as a price in the shop), "Unlock with 15 stars and $ 300" and one UNLOCK cookie, greyed while either is
+  Locked → `OpenUnlockCard`: the star and its number, the coin cookie (`UI/tab_coin`) and its number under it,
+  pictures in one column, numbers starting on one line, no dollar sign (each red while the player is short of it, as a price in the shop), "Unlock with 15 stars and 500 coins" and one UNLOCK cookie, greyed while either is
   missing; a tap beside the card closes it. UNLOCK → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
   redrawn with NEW). Refused while a card, a drive, a pinch or a ceremony is running.
 
