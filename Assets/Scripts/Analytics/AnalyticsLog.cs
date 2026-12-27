@@ -79,16 +79,22 @@ public static class AnalyticsLog
     /// Day numbers as the player sees them: day 1 is level index 0.
     private static int Day(int levelIndex) => levelIndex + 1;
 
-    private static string EnabledFoods()
+    /// The foods in play that day. Until 27 December 2026 this sent the save's old menu book list, which nothing keeps up
+    /// since 18 December (the menu is not chosen any more): every day of every new player read "Bread,Coffee,Apple",
+    /// without the recipes that come by day.
+    private static string FoodsInPlay(int levelIndex)
     {
         var sm = SessionManager.Instance;
-        if (sm == null || sm.GetCurrentSession() == null || sm.GetCurrentSession().enabledFoodItems == null) return "";
-        return string.Join(",", sm.GetCurrentSession().enabledFoodItems);
+        if (sm == null || sm.GetCurrentSession() == null) return "";
+        if (Chapter.Of(levelIndex) == 3) return "Cookies";   // the cabin serves cookies only
+        var on = new List<string>();
+        foreach (var food in SessionManager.FoodStation.Keys) if (sm.IsFoodItemActive(food)) on.Add(food);
+        return string.Join(",", on);
     }
 
     public static void TutorialStep(int step, string text) => Record("tutorialStep", ("stepNumber", step), ("stepText", text));
     public static void TutorialFinished(int captionsShown) { Record("tutorialFinished", ("stepNumber", captionsShown)); Send(); }
-    public static void DayStarted(int levelIndex) { Record("dayStarted", ("day", Day(levelIndex)), ("foodsOn", EnabledFoods())); Send(); }
+    public static void DayStarted(int levelIndex) { Record("dayStarted", ("day", Day(levelIndex)), ("foodsOn", FoodsInPlay(levelIndex))); Send(); }
     public static void DayFinished(int levelIndex, int stars, float earnings)
     {
         Record("dayFinished", ("day", Day(levelIndex)), ("stars", stars), ("dayEarnings", earnings));

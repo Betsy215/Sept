@@ -194,6 +194,8 @@ to replay and 3 stars is good".
   gave stars in chapters 1 and 2 by customers served and had lower lines in chapter 3: compare by tips and by "today's
   lines", not by its stars. Items whose name starts with `Star` are paid in stars. A restart logs `dayLeft`;
   closing the app logs nothing.
+- **Foods on** (`foodsOn`) is dead data in builds from 18 December 2026 up to 2026.12.25: "Bread,Coffee,Apple" for every new
+  player on every day (finding F37). Right from the first build after 27 December 2026.
 - **Not in the data:** the wallet, daily treats (coins and the gift star), the gift stars of day 9 and chapter 2,
   what a treat ad paid. `coins_left_estimate` = earned, less spent, plus 50 a coin video; for a player with play on
   older versions it leaves out what they carried in. A chapter opened for 15 stars is not logged: the tool sees it
