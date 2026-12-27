@@ -40,7 +40,7 @@ left over in the code and the store. Done items are removed (git history and `Do
   review and sending it again.
 - [ ] **The owner's asks of 26 December 2026, evening. Drafts on the report, nothing built:** wood round three, the line's colour from the wood
   (`cur.style26c.*`; `Store/style_unify_2026-12-26`: `wood3.py`, `table3.py`, `report3.py`, `out3/`; rule: the wood's colour, 7 degrees redder, brightness x 0.53 on light wood and x 0.29 on dark;
-  at the build the cocoa trays' `_sh` shadows are redone; `Images/blackboard.png` is on `Canvas/Board` in `GameSceneOne`, hidden by `LevelManager`, only the sprite can go);
+  at the build the cocoa trays' `_sh` shadows are redone; `Images/blackboard.png` is gone since 26 December 2026 on the owner's tick `cur.style26c.board`: `Canvas/Board` in `GameSceneOne` keeps its children and its `Image` component, switched off and without a sprite; `LevelManager` hides the board at the start of a day as before);
   baskets come after, in the kitchen basket's style, the apple basket's handle joints as wrapped lines. Thirteen trash cans for chapter 3 (`cur.bin26.*`; `Store/cchapter_2026-12-26_bin`).
   The chapter 3 window seat, three redraws (`cur.win26.*`) and the serving table's pink woodwork, five designs (`cur.skirt26.*`; both in `Store/cchapter_2026-12-26_window`; a window pick also needs
   `room_night.png` and both `window_frame` overlays redrawn; the AI pictures are screen captures, full size is fetched at the build). Fourteen cafe tracks (`cur.music26.*`; the files are fetched only on
