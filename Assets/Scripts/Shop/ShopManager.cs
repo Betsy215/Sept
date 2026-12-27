@@ -240,9 +240,7 @@ public class ShopManager : MonoBehaviour
             // the star shop: the price is in stars, taken and recorded in one save
             if (!session.BuyWithStars(item.itemName, item.price))
             {
-                ShowPurchaseFailedFeedback(session.StarsAvailable >= item.price && !session.LeavesNextChapter(item.price)
-                    ? $"Keep {SessionManager.StarPrice(SessionManager.NextShutChapter)} {TextStars.Token} to open\nchapter {SessionManager.NextShutChapter}"   // (27 December 2026)
-                    : $"Not enough stars!\nNeed: {item.price} | Have: {session.StarsAvailable}");
+                ShowPurchaseFailedFeedback($"Not enough stars!\nNeed: {item.price} | Have: {session.StarsAvailable}");
                 return false;
             }
             UpdateScoreDisplay();

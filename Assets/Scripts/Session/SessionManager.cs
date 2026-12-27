@@ -317,8 +317,8 @@ public class SessionManager : MonoBehaviour
     /// unlock"). Chapter 1 always; another once its stars and coins were paid (or a test build opened it), or once one of its
     /// days was played. Finishing the chapter before no longer opens it for nothing (owner, 27 December 2026: "chapters
     /// always needs to be unlocked with star and coins, besides chapter 1"). Nobody is stuck: a finished day can be played
-    /// again for its better stars and all its tips, and the star shop leaves the next chapter's stars within reach
-    /// (LeavesNextChapter). What was open in an older save stays open (KeepOpenChapters).
+    /// again for its better stars and all its tips, a star can be bought for coins and the daily treats give one. The star
+    /// shop sells whatever the player can pay (owner, the same day: "don't make the star shop change"). What was open in an older save stays open (KeepOpenChapters).
     public static bool IsChapterOpen(int chapter)
     {
         if (chapter <= 1) return true;
@@ -620,15 +620,13 @@ public class SessionManager : MonoBehaviour
         for (var i = 0; i < s.levelStars.Count; i++) s.starBonusPaid[i] = Mathf.Max(s.starBonusPaid[i], LevelManager.StarBonus(s.levelStars[i]));
     }
     /// Once, for a save from before a chapter always had to be paid for (27 December 2026): a chapter that was open because
-    /// the one before it is finished stays open; so does the next one for a save that has already spent, under the old
-    /// rule, the stars it would now need.
+    /// the one before it is finished stays open.
     private void KeepOpenChapters()
     {
         var s = currentSession; if (s == null || s.openVersion >= 1) return;
         s.openVersion = 1;
         if (DaysDoneIn(1) >= Chapter.DaysIn(1)) s.chapter2Claimed = true;
         if (DaysDoneIn(2) >= Chapter.DaysIn(2)) s.chapter3Claimed = true;
-        if (!LeavesNextChapter(0)) { if (NextShutChapter == 2) s.chapter2Claimed = true; else s.chapter3Claimed = true; }
     }
     /// Once, for a save of the ten-day chapters (18 to 21 December 2026): each chapter becomes twelve days (10 main + 2
     /// bonus). A chapter's days keep their places (day 8 stays day 8), so the days done, their stars and their paid
@@ -1184,31 +1182,13 @@ public class SessionManager : MonoBehaviour
         SaveSession();
     }
 
-    /// The first chapter still shut, 0 when every chapter is open.
-    public static int NextShutChapter { get { for (var c = 2; c <= Chapter.Count; c++) if (!IsChapterOpen(c)) return c; return 0; } }
-    /// Stars the days of the open chapters can still give: what each lacks to three.
-    public int StarsStillToEarn
-    {
-        get
-        {
-            var n = 0;
-            for (var c = 1; c <= Chapter.Count; c++)
-                if (IsChapterOpen(c)) for (var d = 0; d < Chapter.DaysIn(c); d++) n += Mathf.Max(0, 3 - GetLevelStars(Chapter.FirstDay(c) + d));
-            return n;
-        }
-    }
-    /// Whether the next shut chapter can still be opened after spending that many stars. A real player had spent 33 of
-    /// chapter 1's 36 stars in the star shop (d3b223, 24 December 2026): since a chapter is always paid for (27 December
-    /// 2026) that would shut chapter 2 for good, so the star shop does not sell below this line.
-    public bool LeavesNextChapter(int stars) { var c = NextShutChapter; return c == 0 || StarsAvailable - stars + StarsStillToEarn >= StarPrice(c); }
-
     public bool OwnsStarItem(string itemName) => currentSession != null && currentSession.starItems != null && currentSession.starItems.Contains(itemName);
 
-    /// Buys a star shop item: takes the stars and records the item in one save. False when owned already, with too few
-    /// stars, or when the next chapter's stars would be out of reach.
+    /// Buys a star shop item: takes the stars and records the item in one save. False when owned already or with too few
+    /// stars.
     public bool BuyWithStars(string itemName, int stars)
     {
-        if (currentSession == null || string.IsNullOrEmpty(itemName) || stars < 0 || OwnsStarItem(itemName) || StarsAvailable < stars || !LeavesNextChapter(stars)) return false;
+        if (currentSession == null || string.IsNullOrEmpty(itemName) || stars < 0 || OwnsStarItem(itemName) || StarsAvailable < stars) return false;
         if (currentSession.starItems == null) currentSession.starItems = new List<string>();
         currentSession.starsSpent += stars;
         currentSession.starItems.Add(itemName);

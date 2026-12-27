@@ -64,8 +64,8 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   open for 15 stars each plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
   2026, a number to test), in either order (`SessionManager.StarPrice`), **always paid** since 27 December 2026 (owner:
   "chapters always needs to be unlocked with star and coins, besides chapter 1"; up to 2026.12.25 finishing a chapter opened
-  the next for nothing; older saves keep what was open, `KeepOpenChapters`), and the star shop does not sell what would put
-  the next chapter's stars out of reach (`LeavesNextChapter`); a chapter's own page holds its days. A day with
+  the next for nothing; older saves keep what was open, `KeepOpenChapters`); the unlock card shows the two prices and the
+  button, no words, and the star shop sells whatever the player can pay (owner, the same day); a chapter's own page holds its days. A day with
   no star does not open the next one (zero-star rule). `systems/08`.
 - **Money: tips and a day's pay** (20 December 2026; `Pay` in `Utils/Money.cs`): food pays nothing, a tip of $ 1-5 by
   speed, the day's pay 100 / 150 / 200 by stars; shop prices at about a third, then up a fifth on 21 December. The

@@ -546,8 +546,8 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   its end, 22:00:48. Unity counts an ad at its start, the game at its end: compare hours with that in mind.
 - **C9 clear:** 26 December 3 downloads, 3 new players. The owner's phone: no production events today.
 - **F32, F35, F36** updated. The important notes stand on the Player data page from now on (`Docs/player-data/notes.json`, owner's ask).
-- **For the game:** real players spend their stars before a chapter ends (33 of 36, 18 of 35), so the always-paid chapter price
-  (owner, 27 December) got a guard in the star shop (`SessionManager.LeavesNextChapter`).
+- **For the game:** real players spend their stars before a chapter ends (33 of 36, 18 of 35), so at the always-paid chapter price
+  (owner, 27 December) some will stand at the lock short of stars; the owner wants no limit in the star shop. Watch it.
 
 ### 27 December 2026, asked by the owner ("do a new analysis session"): 26 December (whole day) and 27 December so far
 

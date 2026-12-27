@@ -770,8 +770,8 @@ public class MapScreen : MonoBehaviour
         if (todayDay >= 0 && !skipAutoCard) StartCoroutine(OpenTodaySoon(todayDay));
     }
 
-    /// The unlock card of a locked chapter: the star price, "Unlock with N stars" and one unlock button (greyed when the
-    /// stars are not there yet); a tap outside closes it.
+    /// The unlock card of a locked chapter: the star price, the coin price and one unlock button (greyed when
+    /// either is not there yet); a tap outside closes it.
     private void OpenUnlockCard(int chapter)
     {
         if (popup != null || leaving) return;
@@ -783,8 +783,8 @@ public class MapScreen : MonoBehaviour
         // crossed it). day_paper.png is 866 px with the line's inside at 77-789, so on this 780 x 820 card the inside is
         // x -320..320, y -337..337; the cookie's visible part (530 x 260 of its 701 x 354 picture) ends at y -294.
         var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
-        // owner, 22 December 2026 (qa.price3): no chapter name or other words on the card, only "Unlock with N stars"
-        // and one unlock button at the bottom, enabled or disabled; a tap outside the card closes it
+        // No words on the card at all (owner, 27 December 2026: "no need to show the unlock requirement texts, the icons are
+        // clear enough"; no chapter name since 22 December): the two prices and one unlock button at the bottom, enabled or disabled; a tap outside the card closes it
         // Coins too since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... Let's just put a
         // number there and put it on the UI"). Two rows, each a picture and its number: the pictures in one column, the
         // numbers starting on one line, the coin cookie in place of a dollar sign (owner, the same evening: "use the coin
@@ -798,10 +798,8 @@ public class MapScreen : MonoBehaviour
             var icon = NewImage(name, panel.rectTransform, pic); icon.raycastTarget = false; Place(icon.rectTransform, new Vector2(left + 65f, y), new Vector2(size, size));
             var number = NewText(name + "Price", panel.rectTransform, n.ToString(), 124f, enough ? ink : shortInk); number.alignment = TextAlignmentOptions.MidlineLeft; Place(number.rectTransform, new Vector2(left + 307f, y), new Vector2(300f, 150f));
         }
-        Row("Star", starSprite, 150f, 238f, price, have >= price);
-        Row("Coin", Resources.Load<Sprite>("UI/tab_coin"), 158f, 92f, coins, sm.CanAfford(coins));   // its picture has more empty edge than the star's: both show about 130 wide
-        var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars\nand " + coins + " coins", 50f, new Color(0.47f, 0.31f, 0.20f));
-        line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -46f), new Vector2(600f, 130f));
+        Row("Star", starSprite, 150f, 196f, price, have >= price);
+        Row("Coin", Resources.Load<Sprite>("UI/tab_coin"), 158f, 36f, coins, sm.CanAfford(coins));   // its picture has more empty edge than the star's: both show about 130 wide
         var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -200f), new Vector2(470f, 237f));   // NEW GAME's cookie and lettering since 22 December 2026 evening (owner: "the text style still doesn't look exactly the same as the existing buttons"); was 481 x 299, 1.3 times the first one
         var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
         if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });

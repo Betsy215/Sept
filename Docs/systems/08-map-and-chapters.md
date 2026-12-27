@@ -34,8 +34,7 @@ game's rules (up to 2026.12.17) are in the last section.
 
 | Member | Meaning |
 | --- | --- |
-| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed` or a chapter 2 day done. 3: `chapter3Claimed` or a chapter 3 day done. False past `Chapter.Count`. Finishing the chapter before no longer opens it (owner, 27 December 2026: "chapters always needs to be unlocked with star and coins, besides chapter 1"; it did up to 2026.12.25). `KeepOpenChapters` (once on load, `SessionData.openVersion`) keeps open what an older save had open that way, and opens the next chapter for an older save that has already spent the stars it would need |
-| `LeavesNextChapter(stars)` | Whether the first shut chapter (`NextShutChapter`) can still be opened after spending that many stars: stars in hand less these, plus what the open chapters' days lack to three (`StarsStillToEarn`), against `StarPrice`. `BuyWithStars` refuses below it and the shop's card says "Keep 15 [star] to open chapter 2" (`ShopManager`). Without it a player with three stars everywhere who spends them in the star shop could never open the next chapter (d3b223 had spent 33 of 36) |
+| `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed` or a chapter 2 day done. 3: `chapter3Claimed` or a chapter 3 day done. False past `Chapter.Count`. Finishing the chapter before no longer opens it (owner, 27 December 2026: "chapters always needs to be unlocked with star and coins, besides chapter 1"; it did up to 2026.12.25). `KeepOpenChapters` (once on load, `SessionData.openVersion`) keeps open what an older save had open that way. The star shop has no limit for it (owner, the same day: "don't make the star shop change") |
 | `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
 | `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 500 for chapter 2 (`Chapter2CoinPrice`), $ 1000 for chapter 3 (`Chapter3CoinPrice`). A number to test; how it was set: `economy-2026-12-23.md` section 12 |
 | `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable` and `CanAfford(CoinPrice)`: the coins go first (`DeductScore`), then `starsSpent` += price, the claimed flag saved |
@@ -92,7 +91,7 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   not in git, `.gitignore`) runs while it moves; the unlock fanfare plays at 0.7 of its volume.
   A chapter opened for the first time has an ad before its page (24 December 2026), and since 25 December every switch to another chapter (`ChapterAd`, `IsSwitch`; `systems/09`).
   Locked → `OpenUnlockCard`: the star and its number, the coin cookie (`UI/tab_coin`) and its number under it,
-  pictures in one column, numbers starting on one line, no dollar sign (each red while the player is short of it, as a price in the shop), "Unlock with 15 stars and 500 coins" and one UNLOCK cookie, greyed while either is
+  pictures in one column, numbers starting on one line, no dollar sign (each red while the player is short of it, as a price in the shop), no words (owner, 27 December 2026: "the icons are clear enough") and one UNLOCK cookie, greyed while either is
   missing; a tap beside the card closes it. UNLOCK → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
   redrawn with NEW). Refused while a card, a drive, a pinch or a ceremony is running.
 
