@@ -356,19 +356,26 @@ public class SessionManager : MonoBehaviour
     public bool CanUnlockChapter2 => CanUnlockChapter(2);
     public bool UnlockChapter2WithStars()
     {
-        if (!CanUnlockChapter2) return false;
-        currentSession.starsSpent += Chapter2StarPrice; currentSession.chapter2Claimed = true; SaveSession();
-        return true;
+        return UnlockChapterWithStars(2);   // stars and coins, one rule (26 December 2026)
     }
     /// Chapter 3 costs 15 stars on the game map, as chapter 2 does, in either order (21 December 2026 night; it was 20
     /// that afternoon, owner's tick qa.star.a: with a star a day needed to go on, a chapter brings 7 to 10 stars).
     public const int Chapter3StarPrice = 15;
     public static int StarPrice(int chapter) => chapter >= 3 ? Chapter3StarPrice : Chapter2StarPrice;
-    /// Whether the chapter is the next one to open and the player has its stars.
-    public bool CanUnlockChapter(int chapter) => chapter >= 2 && currentSession != null && Chapter.Count >= chapter && !IsChapterOpen(chapter) && StarsAvailable >= StarPrice(chapter);
+    /// Coins as well as stars since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for
+    /// both chapter 2 and three, and for three, ask for more coins ... not too difficult, but also will help promotes
+    /// replay ... Let's just put a number there and put it on the UI"). A number to test: about a day and a half of
+    /// chapter 1's income for chapter 2 and about three days of chapter 2's for chapter 3 (Docs/economy-2026-12-23.md,
+    /// section 12). A chapter whose every day is done still opens the next for nothing (IsChapterOpen).
+    public const int Chapter2CoinPrice = 300;
+    public const int Chapter3CoinPrice = 600;
+    public static int CoinPrice(int chapter) => chapter >= 3 ? Chapter3CoinPrice : Chapter2CoinPrice;
+    /// Whether the chapter is still shut and the player has its stars and its coins.
+    public bool CanUnlockChapter(int chapter) => chapter >= 2 && currentSession != null && Chapter.Count >= chapter && !IsChapterOpen(chapter) && StarsAvailable >= StarPrice(chapter) && CanAfford(CoinPrice(chapter));
     public bool UnlockChapterWithStars(int chapter)
     {
         if (!CanUnlockChapter(chapter)) return false;
+        if (!DeductScore(CoinPrice(chapter))) return false;   // the coins first: nothing is taken when they do not go
         currentSession.starsSpent += StarPrice(chapter);
         if (chapter == 2) currentSession.chapter2Claimed = true; else currentSession.chapter3Claimed = true;
         SaveSession();

@@ -36,7 +36,8 @@ game's rules (up to 2026.12.17) are in the last section.
 | --- | --- |
 | `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed`, a chapter 2 day done, or all 12 chapter 1 days done. 3: `chapter3Claimed`, a chapter 3 day done, or all 12 chapter 2 days done (owner, 22 December 2026: free once chapter 2 is finished). False past `Chapter.Count` |
 | `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
-| `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable`: `starsSpent` += price, the claimed flag saved |
+| `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 300 for chapter 2 (`Chapter2CoinPrice`), $ 600 for chapter 3 (`Chapter3CoinPrice`). A number to test; how it was set: `economy-2026-12-23.md` section 12 |
+| `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable` and `CanAfford(CoinPrice)`: the coins go first (`DeductScore`), then `starsSpent` += price, the claimed flag saved |
 | `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor, never with `Chapter.StoreBuild` true), added to `StarsAvailable`. A game that spent test stars and is opened by a store build gets the missing stars added to `starsGranted` once on load (`SessionManager`, after `GiveTestMoney`), so its count is never below zero |
 | `OpenChapter2ForTest`, `OpenChapter3ForTest` | Free open, only from the map's `TestOpen` (the editor flag `MapScreen.OpenAllInEditor`) |
 | `ChaptersOpen`, `ChaptersStarted`, `ChaptersOpenMax` | Older helpers, still read in a few places |
@@ -89,8 +90,9 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   A motor (`Resources/Map/truck_drive`, the owner's pick 4, a tractor, "volume small": `EngineShare` 0.55 of the effects' volume; the wav is
   not in git, `.gitignore`) runs while it moves; the unlock fanfare plays at 0.7 of its volume.
   A chapter opened for the first time has an ad before its page (24 December 2026), and since 25 December every switch to another chapter (`ChapterAd`, `IsSwitch`; `systems/09`).
-  Locked → `OpenUnlockCard`: the price, "Unlock with 15 stars?" Yes / No, or "You have x of 15 stars" and "Earn stars
-  by serving every customer". Yes → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
+  Locked → `OpenUnlockCard`: the star and its number, the coins under it (each red while the player is short of
+  it, as a price in the shop), "Unlock with 15 stars and $ 300" and one UNLOCK cookie, greyed while either is
+  missing; a tap beside the card closes it. UNLOCK → `UnlockChapterWithStars` → `UnlockShow` (padlock pops, chime, sparkles, map
   redrawn with NEW). Refused while a card, a drive, a pinch or a ceremony is running.
 
 ## A chapter's page (`Build`)

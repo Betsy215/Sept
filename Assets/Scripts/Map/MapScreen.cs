@@ -780,11 +780,16 @@ public class MapScreen : MonoBehaviour
         var ink = new Color(0.36f, 0.20f, 0.09f); var can = sm.CanUnlockChapter(chapter); var have = sm.StarsAvailable; var price = SessionManager.StarPrice(chapter);
         // owner, 22 December 2026 (qa.price3): no chapter name or other words on the card, only "Unlock with N stars"
         // and one unlock button at the bottom, enabled or disabled; a tap outside the card closes it
+        // Coins too since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... Let's just put a
+        // number there and put it on the UI"): the stars' row, the coins' row under it, each red while the player is
+        // short of it, as a price in the shop.
+        var coins = SessionManager.CoinPrice(chapter); var shortInk = new Color(0.86f, 0.14f, 0.12f);
         dim.gameObject.AddComponent<Button>().onClick.AddListener(CloseDay);
-        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-125f, 165f), new Vector2(190f, 190f));   // a gap before the number (owner, 22 December 2026)
-        var amount = NewText("Price", panel.rectTransform, price.ToString(), 160f, ink); amount.alignment = TextAlignmentOptions.MidlineLeft; Place(amount.rectTransform, new Vector2(160f, 165f), new Vector2(260f, 190f));
-        var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars", 56f, new Color(0.47f, 0.31f, 0.20f));
-        line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -10f), new Vector2(600f, 90f));
+        var star = NewImage("Star", panel.rectTransform, starSprite); star.raycastTarget = false; Place(star.rectTransform, new Vector2(-110f, 232f), new Vector2(150f, 150f));   // a gap before the number (owner, 22 December 2026)
+        var amount = NewText("Price", panel.rectTransform, price.ToString(), 130f, have >= price ? ink : shortInk); amount.alignment = TextAlignmentOptions.MidlineLeft; Place(amount.rectTransform, new Vector2(140f, 232f), new Vector2(260f, 160f));
+        var money = NewText("Coins", panel.rectTransform, Money.Format(coins), 118f, sm.CanAfford(coins) ? ink : shortInk); money.alignment = TextAlignmentOptions.Midline; Place(money.rectTransform, new Vector2(0f, 92f), new Vector2(600f, 150f));
+        var line = NewText("Line", panel.rectTransform, "Unlock with " + price + " stars\nand " + Money.Format(coins), 50f, new Color(0.47f, 0.31f, 0.20f));
+        line.alignment = TextAlignmentOptions.Midline; Place(line.rectTransform, new Vector2(0f, -42f), new Vector2(600f, 130f));
         var b = NewImage("cookie_unlock", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_unlock")); Place(b.rectTransform, new Vector2(0f, -200f), new Vector2(470f, 237f));   // NEW GAME's cookie and lettering since 22 December 2026 evening (owner: "the text style still doesn't look exactly the same as the existing buttons"); was 481 x 299, 1.3 times the first one
         var btn = b.gameObject.AddComponent<Button>(); btn.interactable = can;
         if (can) btn.onClick.AddListener(() => { CloseDay(); StartCoroutine(UnlockShow(chapter)); });

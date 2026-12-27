@@ -99,7 +99,7 @@ served whole (`CustomersServed`) or lost (`CustomersLost`, including those serve
 - Stars are also a currency: `SessionManager.StarsAvailable` = sum of `levelStars` + `starsBought` (the 15 Stars
   purchase) + `starsGranted` (the day 9 gift, the test button) + `starsFromCoins` (the `CoinStar` card) − `starsSpent`.
   A new game keeps only `starsBought` (`StartNewSession`). Test builds add `TestStars` (100) on top; opening chapter 2
-  or 3 on the game map spends 15 (`StarPrice`, `systems/08`).
+  or 3 on the game map spends 15 (`StarPrice`) and coins (`CoinPrice`, $ 300 and $ 600; `systems/08`).
 - A chapter 3 day counts its own stars (`Chapter3Proto.StarsNow`, `EndDay`) and puts them on the bar (`StarProgressBar.Live`
   while the day runs, `Force` at its end): since 23 December 2026 night by the day's money, `ScoreManager.PaidTipsToday`
   (counter tips and the $ 5 of each table cleaned; not the day's pay), against `DayMoney` ($ 50 to 80 by day since 24 December 2026,

@@ -15,7 +15,7 @@ Five scenes in the build (`ProjectSettings/EditorBuildSettings.asset`): MainMenu
 ```
 MainMenu ──New game (asks first if a save exists)──▶ GameSceneOne as the tutorial ──Let's go──▶ Map (game map)
 MainMenu ──Continue──▶ Map (game map)
-Map: game map ──tap an open chapter──▶ that chapter's page (a locked one: unlock card, 15 stars)
+Map: game map ──tap an open chapter──▶ that chapter's page (a locked one: unlock card, 15 stars and coins)
 Map: chapter page ──tap a day, Play on its card──▶ (between-days ad: from day 2, any replay; never the first day after the app opens; on the branch since 23 December 2026 replays only, every time) ──▶ GameSceneOne
 GameSceneOne ──day-end card, Next──▶ Shop ──Next──▶ Map (the chapter's page)
 GameSceneOne ──pause, Home──▶ Map (the chapter's page)            Map ──Home──▶ MainMenu
@@ -96,6 +96,7 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
 | Change days per chapter or add a chapter | `Map/Chapter.cs` (`DaysPerChapter`, `BonusDaysIn`, `Count`, `LevelSlot`), the assets in `allLevels`, `Resources/Chapter<n>`, a star list (one place per day) and place in `MapScreen`; chapter 3 also `DayGuests`, `DayShapes`, `DayCreams` in `Chapter3Proto` (one entry per day). A changed length needs a save move like `SessionManager.MigrateToTwelveDays`, except in the last chapter (chapter 3 went from 12 to 15 days on 23 December 2026 with none) |
 | Change which day brings a recipe | `SessionManager.RecipeDays` / `UpgradeDays` |
 | Change a chapter's star price | `SessionManager.Chapter2StarPrice` / `Chapter3StarPrice` |
+| Change a chapter's coin price | `SessionManager.Chapter2CoinPrice` / `Chapter3CoinPrice` |
 | Change the tips or the day's pay | `Pay.Tip`, `Pay.DayPay` (`Utils/Money.cs`); the `ScoreManager` points table pays only if `Pay.TipsOnly` is false |
 | Lock a shop card to chapters | `ShopManager.UsableChapters` |
 | Change the star rule | `Scoring/StarRule.cs` |
