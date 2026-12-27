@@ -38,10 +38,17 @@ left over in the code and the store. Done items are removed (git history and `Do
   (it had to wait until 2026.12.25 was live: Apple reviews two submissions at a time). `python3 -I Docs/tools/asc_ppo.py status` until it runs, `start --icons` if it is approved without a start
   (`Docs/ios-testing-and-release.md` section 5); tell the owner on the report when it runs. **Waiting for words and a yes ("yes event"):** new text for the App Store event (`qa.event26.note`); it means taking the event back from
   review and sending it again.
+- [ ] **The owner's asks of 27 December 2026, afternoon.** On the report, waiting for ticks; nothing below is built unless it says so.
+  **Chapter 4** (report section 8, ticks `c4.*`): the owner's idea: "we will serve in a city area, serve from our truck, meaning the kitchen, the window will have customer coming, they are mainly students, workers, office people rush to work or school, so we mainly sell coffees, milks, simple breakfast or snacks but i mainly want to see all kinds of coffees".
+  Claude's plan on the report: the screen is the inside of the truck with the serving window, dawn to nine o'clock, the seven customers in commute clothes, a rush feel, 15 days, Gemini or Virgo; a first sheet of twelve coffees built from eight parts (`Store/chapter4_2026-12-27/coffees.py`). After the ticks: the street and window in three drafts (ChatGPT, Gemini, Claude).
+  **One last release, then a long rest** (`cur.tune27.*`; the owner: "i also want to push out one final release and leave it out there for a while ... a tune for mechasim again, adjust the day length to be similar, increase days in chapters, but not sure yet", "the day lengh vary too much betwee nchapters", "we probably need to adjust the daily reward and coin reward amount since we changed the game economy").
+  Claude's picks: day clocks 70 / 80 / 110 s (chapter 1's days 1 and 2 stay 48 s, chapter 2's day 1 70 s), star lines recalculated, a robot run of every day; 15 days in chapters 1 and 2 without the plan's price rise and new upgrades (the save move needs its own test); coin video 50 to 30, treat video 20 to 40, daily treats 20 / 40 / 60 / 100 and the star. The owner is still thinking.
+  **Snow globe and winter dolls** BUILT as shop cards and shelf pieces (`cur.deco27b.*`; `systems/05`), in no build. The other seven drawings left the report ("remove these").
+  **The wood in the line of 25 December**, every changed sprite (`cur.line27.*`; `Store/style_unify_2026-12-26/report7.py`, `out6/`), beside the fifth sample (`cur.style27.*`).
+  **Music:** the game's own six tracks stand on the Backlog card with players (`report_page/music/`, small copies); the nomination card left the report ("remove this section").
+  Cooking Fever's level clock: `Docs/history/cooking-fever-2026-12-26.md` section 8.
 - [ ] **The owner's asks of 26 December 2026, evening.** On the report, waiting for ticks:
-  **the wall:** chapter 3's cafe only (the owner's note `cur.wall26.note`, 27 December: "change only chapter 3 cafe, show me the ful screenshot"); three strengths as full
-  screenshots by day and night (`cur.wall27.*`; `Store/wall_2026-12-26/wall.py c3`). After the pick: `room.png`, `room_night.png` and both `window_frame` overlays from the new wall
-  (`Store/cchapter_2026-12-26_window/build_game.py`).
+  **the wall:** stays as it is (tick `cur.wall27.keep`, 27 December 2026); the three bluer drafts are in `Store/wall_2026-12-26`.
   **The wood**, fifth sample (`cur.style27.*`; `Store/style_unify_2026-12-26`: `wood5.py`, `report5.py`, `out5/`), a brush line after "the new strokes are too smooth, less handdrawn, redo it, the line is
   too consistent right now": trays, guests' table, decorating boards, jar lid; the two house clocks' line and the pause card on paper are only proposed. The baskets' style is final ("remmebr this style").
   **Or the line of 25 December** (`qa.line27.*`; the owner asked where the decorating plate's and the house clock's stroke comes from): kit.py's rough round brush, the first sample's; `wood6.py`, `report6.py`, `out6/`. Claude's pick.

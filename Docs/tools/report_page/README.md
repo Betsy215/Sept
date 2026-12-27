@@ -14,7 +14,7 @@ bar). Chat replies are one line with the link; every answer goes in the page (ow
 
 ## Pages and sections (fixed; never add, rename, remove or reorder unless the owner asks)
 
-`index.html`, the report, seven sections since 24 December 2026: the six below plus **Q&A** between Next and Current (an answer to
+`index.html`, the report; since 27 December 2026 an eighth section, **Chapter 4** (the owner: "create a section for chapter 4"; ticks `c4.*`), after Marketing; seven sections since 24 December 2026: the six below plus **Q&A** between Next and Current (an answer to
 the owner's question goes in Q&A):
 
 1. **Next**: two cards, **You** (what the owner should look at or decide, my questions with tick boxes) and **Me** (what

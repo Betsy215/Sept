@@ -188,8 +188,12 @@ change. Fields, by group:
   | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
   | Big baking sheet (`C3ShopSheet`) | $ 150 ($ 300 until 24 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
 
-  **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026): **NOT in the game**: the owner decides later ("don't ship in game
-  yet"), so their art is out of `Assets/Resources` and no card and no piece is made. Built and tested before that: eight coin cards, looks only, each with its
+  **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026): **two are in the game since 27 December 2026** (owner: "build shop item for these two
+  and show me"; in no build yet): the Snow globe (`C3DecoGlobe`, $ 160) and the Winter dolls (`C3DecoDolls`, $ 140), redrawn in the kitchen's hand
+  (`Store/cchapter_2026-12-27_shelf/game_art27.py` makes `Resources/Chapter3/deco/globe.png`, `dolls.png` and the two biscuit cards in `Resources/Cookies`).
+  They stand on the cafe shelf: globe, hen, clock, dolls from the left, the four centred (`Chapter3Proto.ShelfX` 0.407, `ClockX` 0.575; the hen and the
+  clock keep these places when nothing is bought). The other six are **NOT in the game** ("don't ship in game yet"): their art is out of
+  `Assets/Resources`, and a card and a piece are made only where the art exists. Built and tested before that: eight coin cards, looks only, each with its
   own place in the cafe, usable in chapter 3 only: Orange wreath $ 120 (`C3DecoWreath`), Stockings $ 120 (`C3DecoStockings`), Winter dolls $ 140 (`C3DecoDolls`), Snow globe $ 160 (`C3DecoGlobe`), Snowy village $ 180 (`C3DecoVillage`), Sleepy cat $ 240 (`C3DecoCat`), Christmas tree $ 260 (`C3DecoTree`), Cabin stove $ 300 (`C3DecoStove`).
   Kept in `kitchenDecor` like the cards above; `ShopManager.EnsureCabinDecorCards` makes the cards, `CabinDecor.Build` draws
   the bought ones (the cat in a second call, before the tables' feet), `CabinDecorNight` dims them at night except the village

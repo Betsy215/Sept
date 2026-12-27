@@ -88,3 +88,17 @@ https://play.google.com/store/apps/details?id=com.nordcurrent.canteenhd
 4. A second step on a card. 5. A one-time offer before a hard day. 6. A small gift each day the game is opened.
 Already ours: stars by the day's money with a pass line, new foods by day, tips by speed, replays (half pay), the candy, one place per
 chapter on the map opened for stars, special days in the 15-day plan. Not to take: gems that gate chapters, an ad after every round, the casino.
+
+## 8. Level length, measured (27 December 2026; the owner: "does it use same lenght for all days or different per chapter")
+The maker publishes no number. Its help page: each level has a Level Timer, a ring by the customer count; the level ends when the ring
+runs out or when the last customer is served. Measured by timing the ring's sweep in three play videos (the ring spans about 250 to 262
+degrees; give or take 10 s):
+| Level | Clock | Played | Customers |
+|---|---|---|---|
+| Fast Food Court, levels 2 to 5 | about 2:20 (135 to 143 s; 1.85 degrees a second) | 95 to 105 s | 10 to 12 |
+| Fast Food Court, level 40 | about 2:50 (163 to 175 s; 1.53 degrees a second) | about 155 s | 21 to 25 |
+| Bakery, level 40 | about 2:50 (1.5 degrees a second) | about 100 s | 21 to 25 |
+So: not one length for all levels and not one per restaurant. Each level has its own clock; it grows slowly with the level as the
+customers grow, and level 40 is the same in both restaurants. Longest against shortest about 1.2. Other sources agree with the band
+(a wiki footnote: 2.5 min at level 38, 3.5 min at level 40; a review: "a level takes around 3 minutes").
+Ours on the same day: 48 s to 150 s, three times. Report cards `qacf27` and `tune27`.

@@ -327,7 +327,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private int DayInChapter => level != null ? Mathf.Clamp(Chapter.DayInChapter(level.CurrentDayIndex), 1, DayShapes.Length) : 1;
     private const float ShelfUnder = 232f / 1564f;   // the wall shelf's underside in the room picture (its board: rows 183 to 230 of 1564)
     private float bubbleCeiling = 9999f;             // the counter bubble's top stays under it (set with the day's layout)
-    private const float ShelfX = 0.37f, ShelfTop = 194f / 1564f;   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
+    private const float ShelfX = 0.407f, ShelfTop = 194f / 1564f;   // 27 Dec 2026: globe, hen, clock, dolls, the four centred on the shelf (owner: "keep the chicken in the middle and the all the four together be center of shelf"); before: 0.37   // 22 Dec 2026 room: the shelf at 12.4 % (as high as the hen can stand clear of the notch: the island band ends at 7.1 % of an iPhone 16 Pro, the hen stands about 4.4 %)
     // the wall shelf in the room picture: where the hen stands, shares from the left and the top
 
     public static void OpenInGame(LevelManager lm)
@@ -692,7 +692,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// the progress of how much time is left"): the hand goes round once a day, the part of the day that is gone is
     /// tinted. Design E, the snowy cabin (owner, the same day: "for clock, use the house shape one"). No taps. The pictures are drawn at twice their size on a 1320 wide phone; their numbers and the five
     /// other designs are in Store/clock_ch3_2026-12-24 (specs.txt). Over the night picture, as the string lights.
-    private const float ClockX = 0.630f, ClockY = 0.1248f, ClockPx = 0.409f;   // its foot on the shelf; canvas units per picture px
+    private const float ClockX = 0.575f, ClockY = 0.1248f, ClockPx = 0.409f;   // its foot on the shelf; canvas units per picture px
     private static readonly Vector2 ClockPivot = new Vector2(173f, 237f), ClockFoot = new Vector2(173f, 367f);   // in the body picture, px from the top left
     private RectTransform clockHand; private Image clockGone;
 
