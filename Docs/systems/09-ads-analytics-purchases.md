@@ -79,11 +79,12 @@ says day 3 or day 6 elsewhere, read day 4.
 
 | Where | Script | Pays |
 | --- | --- | --- |
-| Shop coin button | `Ads/RewardedAdButton.cs` | `_coinsPerAd` (50) through `AddScoreImmediately`, only on `COMPLETED` and with an active session |
-| Daily Treats "One more treat" (MainMenu) | `DailyTreats/DailyTreatsAd.cs` | 20 to 50 coins at random on `COMPLETED`, into the Daily Treats pending coins |
+| Shop coin button | `Ads/RewardedAdButton.cs` | `_coinsPerAd` (20 from the release after 2026.12.25, the owner on 27 December 2026: "let's do 20 for coin video"; 50 live; the number is the Shop scene's, and the button's words are baked into `Assets/Images/coinsbutton.png`, repainted by `Store/ui/btn_coins20.py`) through `AddScoreImmediately`, only on `COMPLETED` and with an active session |
+| Daily Treats "One more treat" (MainMenu) | `DailyTreats/DailyTreatsAd.cs` | 10 to 30 coins at random on `COMPLETED` (20 to 50 live; lowered with the coin video on 27 December 2026, Claude's choice, on the report for the owner), into the Daily Treats pending coins |
 
-Remove Ads does not affect these. Daily Treats coins (`DailyTreats.CoinsFor(day)`: 30, 50, 70, then the gift 150 on the
-fourth day of a row; since 26 Nov 2026) wait in PlayerPrefs `ftc.daily.pending` and are added to the wallet by `ContinueSession` or
+Remove Ads does not affect these. Daily Treats coins (`DailyTreats.CoinsFor(day)`: 10, 20, 30, then on the fourth day a star alone, no coins, and the row
+starts again: the owner, 27 December 2026, "daily reward do 10-30, from day 1 to day 3, day 4 is a star , then reset and
+start over"; live in 2026.12.25: 10, 20, 30, then 60 and the star; 30, 50, 70, 150 before 20 December 2026) wait in PlayerPrefs `ftc.daily.pending` and are added to the wallet by `ContinueSession` or
 `StartNewSession` (`DailyTreats.TakePending`).
 
 ## Analytics (`Analytics/AnalyticsLog.cs`, Unity Analytics)

@@ -205,7 +205,7 @@ to replay and 3 stars is good".
 - **Foods on** (`foodsOn`) is dead data in builds from 18 December 2026 up to 2026.12.25: "Bread,Coffee,Apple" for every new
   player on every day (finding F37). Right from the first build after 27 December 2026.
 - **Not in the data:** the wallet, daily treats (coins and the gift star), the gift stars of day 9 and chapter 2,
-  what a treat ad paid. `coins_left_estimate` = earned, less spent, plus 50 a coin video; for a player with play on
+  what a treat ad paid. `coins_left_estimate` = earned, less spent, plus 50 a coin video (a coin video pays 20 from the release after 2026.12.25: `players.py` must then count by version); for a player with play on
   older versions it leaves out what they carried in. A chapter opened for 15 stars is not logged: the tool sees it
   when the chapter's first day starts before the chapter before is done. The gap closes with the event `dayPurse`
   (`day`, `coins`, `starsHeld`: what the player holds as a day ends), in builds after 2026.12.25 (26 December 2026;

@@ -32,7 +32,7 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
 - Prices went to about a third (a day pays about 150 to 280): the scene's cards by `Docs/tools/shop_prices.py`
   (Candies 35, Yoga 110, Coffee plates 130, PotGreen 150, Grandma 200, Oven 200, Coffee machine 220, Chef 240,
   Ice cream 300, PotFlowers 300, Businessman 450), kitchen decorations 120 / 190 / 220 / 250, the coin-to-star card 700,
-  Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
+  Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. (27 December 2026, the owner, not released: the coin ad 20; Daily Treats 10 / 20 / 30 and on day 4 a star alone; the treat ad 10 to 30.) Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
   On 21 December 2026 the coin cards went up a fifth (`Docs/tools/shop_prices_12days.py`, kitchen decorations in
   `KitchenDecor.Defs` 140 / 230 / 260 / 300; Candies 35 and the coin star 700 unchanged): every card's price today is in
   `Docs/shop-chapters-2026-12-21.md`.
@@ -192,7 +192,8 @@ change. Fields, by group:
   and show me"; in no build yet): the Snow globe (`C3DecoGlobe`, $ 160) and the Winter dolls (`C3DecoDolls`, $ 140), redrawn in the kitchen's hand
   (`Store/cchapter_2026-12-27_shelf/game_art27.py` makes `Resources/Chapter3/deco/globe.png`, `dolls.png` and the two biscuit cards in `Resources/Cookies`).
   They stand on the cafe shelf: globe, hen, clock, dolls from the left, the four centred (`Chapter3Proto.ShelfX` 0.407, `ClockX` 0.575; the hen and the
-  clock keep these places when nothing is bought). The other six are **NOT in the game** ("don't ship in game yet"): their art is out of
+  clock keep these places when nothing is bought). Their buy cards read like the kitchen's: "Decoration" and "For cabin" (`CabinDecor.ShopName`, `ShopWords`;
+  the kitchen's: "Decoration", "For kitchen"; the owner, 27 December 2026: "for descriptoin use same line as the kitchen deo"). The other six are **NOT in the game** ("don't ship in game yet"): their art is out of
   `Assets/Resources`, and a card and a piece are made only where the art exists. Built and tested before that: eight coin cards, looks only, each with its
   own place in the cafe, usable in chapter 3 only: Orange wreath $ 120 (`C3DecoWreath`), Stockings $ 120 (`C3DecoStockings`), Winter dolls $ 140 (`C3DecoDolls`), Snow globe $ 160 (`C3DecoGlobe`), Snowy village $ 180 (`C3DecoVillage`), Sleepy cat $ 240 (`C3DecoCat`), Christmas tree $ 260 (`C3DecoTree`), Cabin stove $ 300 (`C3DecoStove`).
   Kept in `kitchenDecor` like the cards above; `ShopManager.EnsureCabinDecorCards` makes the cards, `CabinDecor.Build` draws

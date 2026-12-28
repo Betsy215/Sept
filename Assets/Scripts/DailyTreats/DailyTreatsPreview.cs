@@ -44,6 +44,15 @@ public class DailyTreatsPreview : MonoBehaviour
     }
 
     private RectTransform Find(string name) => canvas.Find(name) as RectTransform;
+    /// What a collected note shows: the coin and its amount, the gift with its coins, or, on a gift day without coins
+    /// (27 December 2026: "day 4 is a star"), the star and "+1".
+    private static bool StarOnly(int d) => d == DailyTreats.RowDays && DailyTreats.CoinsFor(d) <= 0 && DailyTreats.GiftStars > 0;
+    private Sprite TreatIcon(int d)
+    {
+        if (StarOnly(d)) { var st = Find("Star"); var im = st != null ? st.GetComponent<Image>() : null; if (im != null && im.sprite != null) return im.sprite; }
+        return Load(d == DailyTreats.RowDays ? "gift_big" : "glyph_coin");
+    }
+    private static string TreatWords(int d) => StarOnly(d) ? "+" + DailyTreats.GiftStars : "+" + DailyTreats.CoinsFor(d);
 
     /// The trail's fill as far as the dot under note d (the trail runs from x -330 to 270)
     private static float FillAt(float x) => Mathf.Clamp01((x + 330f) / 600f);
@@ -108,8 +117,8 @@ public class DailyTreatsPreview : MonoBehaviour
                         {
                             // collected: the treat it gave, its amount, and the tick
                             Child(note, "Cover", RoundRect, paper, 0f, cy, 108f, ch);
-                            Child(note, "Coin", Load(d == DailyTreats.RowDays ? "gift_big" : "glyph_coin"), Color.white, 0f, -6f, 70f, 70f);
-                            Amount(note, "+" + DailyTreats.CoinsFor(d), -60f, 27f);
+                            Child(note, "Coin", TreatIcon(d), Color.white, 0f, -6f, 70f, 70f);
+                            Amount(note, TreatWords(d), -60f, 27f);
                             if (tick != null) Place(tick, note.anchoredPosition.x + 50f, note.anchoredPosition.y - 66f, 42f, 42f);
                         }
                         else
@@ -125,8 +134,8 @@ public class DailyTreatsPreview : MonoBehaviour
                             todayBack = new GameObject("Back", typeof(RectTransform)); todayBack.transform.SetParent(note, false);
                             var back = (RectTransform)todayBack.transform; Place(back, 0f, 0f, 10f, 10f);
                             Child(back, "Cover", RoundRect, paper, 0f, cy, 116f, ch);
-                            Child(back, "Coin", Load(d == DailyTreats.RowDays ? "gift_big" : "glyph_coin"), Color.white, 0f, -6f, 84f, 84f);
-                            Amount(back, "+" + DailyTreats.CoinsFor(d), -70f, 31f);
+                            Child(back, "Coin", TreatIcon(d), Color.white, 0f, -6f, 84f, 84f);
+                            Amount(back, TreatWords(d), -70f, 31f);
                             Child(back, "Tick", Load("tick"), Color.white, 58f, -78f, 48f, 48f);
                             todayBack.SetActive(false);
                         }

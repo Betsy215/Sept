@@ -29,7 +29,9 @@ public class DailyTreats : MonoBehaviour
     public const int Day5Bonus = 40;   // the last day's surprise (the name is from the five-day row)
     /// Each day of the row gives a different amount (owner, 26 November 2026: "make them different numbers of coins"):
     /// 30, 50, 70, then the gift's 150: the same 300 over the row as the old 50, 50, 50, 150.
-    public static readonly int[] DayCoins = { 10, 20, 30, DailyCoins + Day5Bonus };   // 30, 50, 70, 150 until 20 December 2026
+    /// 27 December 2026 (owner: "daily reward do 10-30, from day 1 to day 3, day 4 is a star , then reset and start over"):
+    /// 10, 20, 30, then the star alone. Until then the fourth day also gave 60 coins.
+    public static readonly int[] DayCoins = { 10, 20, 30, 0 };   // 10, 20, 30, 60 from 20 December 2026; 30, 50, 70, 150 before
     public static int CoinsFor(int day) => DayCoins[Mathf.Clamp(day, 1, DayCoins.Length) - 1];
 
     /// The card's look (26 November 2026, DailyTreatsPreview): the owner picked 3, Spotlight and trail, with every treat
@@ -207,9 +209,13 @@ public class DailyTreats : MonoBehaviour
         rewardImage = NewImage("Reward", canvasRect, null, new Color(1f, 1f, 1f, 0f));
         Place(rewardImage.rectTransform, 0f, RewardY, 416f, 144f);
         rewardImage.rectTransform.localScale = Vector3.one * (RewardScale / 0.8f);
-        var rc = NewImage("Coin", rewardImage.rectTransform, Load("glyph_coin"), Color.white);
-        Place(rc.rectTransform, -160f, 0f, 120f, 120f);
-        var amountText = "+" + CoinsFor(day); var gx = -70f;
+        var coins = CoinsFor(day);   // none on the gift day since 27 December 2026: the star stands alone
+        if (coins > 0)
+        {
+            var rc = NewImage("Coin", rewardImage.rectTransform, Load("glyph_coin"), Color.white);
+            Place(rc.rectTransform, -160f, 0f, 120f, 120f);
+        }
+        var amountText = coins > 0 ? "+" + coins : ""; var gx = coins > 0 ? -70f : -266f;   // without coins the star starts where the coin did
         foreach (var ch in amountText)
         {
             var gs = Load(ch == '+' ? "glyph_plus" : "glyph_" + ch); if (gs == null) continue;
@@ -232,7 +238,7 @@ public class DailyTreats : MonoBehaviour
             }
             var shift = -(-220f + gx) / 2f;
             foreach (RectTransform c in rewardImage.rectTransform) c.anchoredPosition += new Vector2(shift, 0f);
-            rewardImage.rectTransform.localScale = Vector3.one * (RewardScale / 0.8f) * 0.82f;
+            rewardImage.rectTransform.localScale = Vector3.one * (RewardScale / 0.8f) * (coins > 0 ? 0.82f : 1f);
         }
         rewardImage.gameObject.SetActive(false);
 

@@ -5754,7 +5754,7 @@ MonoBehaviour:
   _rewardSFX: {fileID: 8300000, guid: b69079fb1909948c688fc9740c9b15a9, type: 3}
   _retryDelaySeconds: 3
   _maxRetryDelaySeconds: 30
-  _coinsPerAd: 50
+  _coinsPerAd: 20
   _button: {fileID: 0}
   _buttonLabel: {fileID: 0}
   _infoLabel: {fileID: 0}

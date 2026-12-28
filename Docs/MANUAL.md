@@ -328,7 +328,7 @@ How real players get through the days is on the report's Player data page (`play
   someone is hired), My cookies (owned things). A new page shows itself in the shop and flies into the book.
 - **Customers:** Girl, Boy, Kid, Grandma, Businessman, Chef, Yoga (`Assets/Scripts/Customer`; next release: nobody has a trait, Grandma and the Businessman come by day, `Docs/systems/02`); the repainted set of
   13 November 2026 (faces kept). The Girl is forced only while a tutorial runs.
-- **Daily Treats** (`DailyTreats.cs`, MainMenu): a four-day row on a mint card, 30, 50 and 70 coins, then the 150 gift on day 4,
+- **Daily Treats** (`DailyTreats.cs`, MainMenu): a four-day row on a mint card, 10, 20 and 30 coins, then a star alone on day 4 (from the release after 2026.12.25; live: 60 coins and the star),
   paid into the next Continue or new game (`ftc.daily.*` PlayerPrefs), waits until the first tutorial is done; "One more
   treat" rewarded ad after collecting (`DailyTreatsAd`).
 - **UI look:** buttons are cookies that press down with a crunch (`CookiePress`), panels are paper (doily day card,

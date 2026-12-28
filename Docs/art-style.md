@@ -81,7 +81,7 @@ art batch; never delete owner folders). Bug screenshots arrive in `FoodTruckCafe
 
 ## 7. Glass: the chalk-glass style
 
-Studied 24 December 2026. The restyled jars are drafts in `Store/glass_style_2026-12-24/` until the owner says yes; nothing of it is in the game yet.
+Studied 24 December 2026. **In the game since 24 December 2026** (commit `8cfcb82d`, live in 2026.12.24): the candy jar, chapter 3's decorating jar and the cocoa jar carry it (checked again on 27 December 2026 with `Docs/tools/glass/measure2.py`: the decorating jar's white line 4.6 % left, 7.1 % right; the candy jar 5.0 % and 6.5 %; no glass in play is outside the style). The painters and the pictures before are in `Store/glass_style_2026-12-24/`.
 
 The owner, 24 December 2026: "I like the style of the two juice bottles and the milk glass bottles. It has a chalk
 outline, a little bit hand-drawn, and the bottle itself has some transparent color on it ... change all the other

@@ -24,7 +24,9 @@ public static class CabinDecor
         public bool front;       // stands before the dining tables' feet (the cat; the window seat's middle is behind the guest at the counter)
     }
 
-    public const string ShopWords = "For the cabin";
+    /// The card's words follow the kitchen decorations' ("Decoration", "For kitchen"; owner, 27 December 2026: "for descriptoin use same
+    /// line as the kitchen deo ... then decoration for cabin"); a piece's own shownName stays for the docs and the data.
+    public const string ShopName = "Decoration", ShopWords = "For cabin";
 
     public static readonly Def[] Defs =
     {

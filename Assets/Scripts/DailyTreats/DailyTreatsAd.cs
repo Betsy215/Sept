@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// "One more treat" (owner, 16 October 2026): after the daily coins are collected the board stays, and the Collect
-/// button comes back as an ad button. Each watched ad pays a random 20 to 50 coins, shown with the coin and the
+/// button comes back as an ad button. Each watched ad pays a random 10 to 30 coins (20 to 50 until 27 December 2026), shown with the coin and the
 /// amount popping up with sparkles, and the button returns, so it repeats. A small cross closes the board.
 /// Uses the Shop's rewarded ad unit; the coins take the same "held until Continue or New" path as the daily coins.
 /// Motion: the button sinks on the tap and comes back as the ad button, then breathes; after a reward it hops once.
@@ -15,7 +15,7 @@ using UnityEngine.UI;
 public class DailyTreatsAd : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsShowListener
 {
     public const string AdUnitId = "Rewarded_iOS";
-    public const int MinCoins = 20, MaxCoins = 50;
+    public const int MinCoins = 10, MaxCoins = 30;   // 20 to 50 until 27 December 2026: in step with the shop's coin video (20) and the daily treats (10 to 30)
 
     private RectTransform canvasRect;
     private Image button, coin, sparkles;

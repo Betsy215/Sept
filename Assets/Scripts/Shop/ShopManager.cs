@@ -1418,7 +1418,7 @@ public class ShopManager : MonoBehaviour
             if (img != null) { img.sprite = icon; img.preserveAspect = true; }
             var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
             if (price != null) price.text = Money.Format(d.price);
-            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = d.shownName;
+            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = CabinDecor.ShopName;
         }
     }
 

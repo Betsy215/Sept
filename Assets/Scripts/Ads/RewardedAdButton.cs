@@ -21,7 +21,7 @@ public class RewardedAdButton : MonoBehaviour, IUnityAdsLoadListener, IUnityAdsS
     [SerializeField] private float _maxRetryDelaySeconds = 30f;
 
     [Header("Reward Settings")] [SerializeField]
-    private float _coinsPerAd = 50f;   // owner, 25 October 2026: 50 per ad (was 5)
+    private float _coinsPerAd = 20f;   // owner, 27 December 2026: "let's do 20 for coin video" (prices fell to a third on 20 December); 50 from 25 October 2026, 5 before. The Shop scene holds the value; the button's words are in its picture (Images/coinsbutton.png)
 
     [Header("UI References (auto-found if empty)")] [SerializeField]
     private Button _button;
