@@ -174,7 +174,11 @@ public class IceCreamStation : MonoBehaviour
             {
                 var d = new Dish(); d.scale = ks; d.order = order + 3; d.index = i;
                 var go = new GameObject("Dish" + i, typeof(SpriteRenderer), typeof(BoxCollider), typeof(IceCreamTap)); go.transform.SetParent(transform, false);
-                var fx = spanL + dishWidth * 0.5f + (n > 1 ? i * (spanR - spanL - dishWidth) / (n - 1) : (spanR - spanL - dishWidth) * 0.5f);
+                // each glass stands on its place of the full row, from the left: three glasses stay together under the box and
+                // the next one bought joins at their right (owner, 27 December 2026: "just keep the three cups together
+                // instead of spacing them out"; before, the glasses owned were spread over the whole width)
+                var places = Mathf.Max(n, DishPlaces);
+                var fx = spanL + dishWidth * 0.5f + (places > 1 ? i * (spanR - spanL - dishWidth) / (places - 1) : (spanR - spanL - dishWidth) * 0.5f);
                 d.rest = new Vector3(b.min.x + fx * b.size.x, cy, -0.03f - 0.001f * i);
                 go.transform.localPosition = d.rest; go.transform.localScale = new Vector3(ks, ks, 1f); d.root = go.transform;
                 d.back = go.GetComponent<SpriteRenderer>(); d.back.sortingLayerName = layer; d.back.sortingOrder = d.order; d.back.sprite = dishBack;
