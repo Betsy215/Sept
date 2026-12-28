@@ -217,3 +217,37 @@ their gift.
   good". The player data after the release decides; the owner can ask for it sooner (report card `tune35`).
 - Checked at iPad size: the three maps with 20 places; nothing covered (chapter 2's truck at day 13 touches the title bar's edge).
 - Not checked: the star day's ad on a device.
+
+### Round 4, 28 December 2026: chapter 3 harder, the snowflakes, the model checked against the store's players
+
+The owner: tick "Make chapter 3 harder before the release"; "the balance tune is a big change i want you to test it thoroughly and adjust
+it if needed"; "utilize new player data we collected as well"; "i wonder if we want to add patience flower back in chapter 3 , we can give
+it a certain speed, slower decrease", "we can use snow flake as the flower".
+
+**The model against real players** (first tries, tips a day, live layout; players named by the first six characters of their id):
+
+| | 516e10 | c174aa | 89e5b1 | d3b223 | model quick / steady / real / slow |
+|---|---|---|---|---|---|
+| Chapter 1 | 33.2 | 41.4 | 46.2 | 62.7 | 48.8 / 42.9 / 36.4 / 26.5 |
+| Chapter 2 | 36.1 | 31.5 (2 days) | | 89.4 | 47.6 / 37.6 / 33.1 / 24.9 |
+| Chapter 3, days 2 to 4 (150 s) | 77 | | | 125 | 107 / / 79 / |
+
+So the pace called "real" is 516e10 in all three chapters, the other players who stayed are faster, and the best one is faster than "quick".
+
+**What changed**
+- Lines: 35, 40, 40, 42, 50, 50, 45, 50, 52 x 4, 55 x 3, 58, 58, 60, 60, 62 -> **45, 50, 55, 60, 66, 68, 66, 72, 74, 74, 76, 76, 78, 78, 80 x 6**
+  (`Chapter3Proto.DayMoney`).
+- One star at **40 %** of the line in chapter 3 (`StarRule.CabinOneStarPercent`; 55 % in chapters 1 and 2). The cabin serves one customer at
+  a time, so a slow player makes half of an average one's tips there; at 55 % they had no star on 87 to 95 % of the late days, at 40 % on
+  2 / 8 / 13 / 26 % of days 1-4 / 5-10 / 11-15 / 16-20, the same mean as before the change.
+- Snowflakes: 45 s for one cookie, 70 s for two (the time after which the tip is at its lowest anyway), a quarter of it per flake; a
+  customer whose flakes are gone leaves unpaid. In the model tips hardly change and no pace loses a customer.
+
+**The model with all of it** (`Docs/tools/balance20/cabin_flakes.py`; stars a day in chapter 3): quick 3.00, steady 2.75, real 2.10 (three
+stars on 62 % of days 1-4, 16 % of 5-10, none later), slow 0.90. Whole game (`econ20.py prices_3.json -p`): the doors open on the same days
+as in round 3.
+
+**Seen in the running game** (editor, 1320 x 2868 and 2064 x 2752): the tutorial with its two new lines; one and two cookies in the bubble; the
+flakes melting right to left, each in 11.25 s; the walk-off after the fourth, and the next customer coming in.
+
+**Two robots through all 60 days on the final numbers:** started 28 December, 1:42 pm; result below when they are done.

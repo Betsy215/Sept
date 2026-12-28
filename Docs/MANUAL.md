@@ -77,7 +77,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 - **Chapter 3, the cookie cafe** (winter cabin): twenty days of 110 s (branch, since 27 December 2026, the owner: "ok let's do 110 seconds for chapter 3"; 150 s in the live game up to 2026.12.25); nine cookie designs that come on days 1 to 11
   (`Chapter3Proto.Designs`), cream rack, decorating board and jar, ovens of the game's kitchen, customers who sit down
   at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars go by the day's money (its tips,
-  the tables' $ 5 included) against `DayMoney` ($ 30 to 55 by day; since 23 December 2026 night, before that by the
+  the tables' $ 5 included) against `DayMoney` ($ 45 to 80 by day on the branch, one star at 40 % of it, since 28 December 2026; since 23 December 2026 night, before that by the
   customers served at the counter). Four coin cards (`CookieShop`) and the star shop's second table. Section 10 has the state; the day
   table is in `systems/08`, shop and money in `systems/05`. `Docs/chapter3-prototype.md` (the flow of a day, art, code
   map) was last verified on 21 December 2026: where it differs, these are newer.
@@ -453,7 +453,7 @@ do little in chapter 3, money and stars pile up; nothing changed), two missing s
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
 GameSceneOne by `Chapter3Proto`; opened on the game map for 25 stars and 1000 coins (always, since 27 December 2026).
 
-- **Days:** twenty on the branch, 18 + 2 star days (live: fifteen, 12 main + 3 bonus; `Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney` shrank with it: $ 35 to $ 62, `Docs/tools/c3_110s.py`), no waiting bars. One
+- **Days:** twenty on the branch, 18 + 2 star days (live: fifteen, 12 main + 3 bonus; `Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney`: $ 45 to $ 80 since 28 December 2026, `Docs/balance-20-days.md` round 4), four snowflakes as patience (`Chapter3Flakes.cs`, same day). One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
   table; the star shop's Dining table, 12 stars, "Add one more dining set in the cabin", adds the second), order a drink and leave an empty plate to wipe.
 - **Stars:** by the day's money since 23 December 2026 night (owner: "use money to measure stars for chapter 3 so we

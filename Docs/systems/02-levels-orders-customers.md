@@ -54,7 +54,10 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   `systems/04`).
 - **Counter:** one customer at a time, the next one `SpawnGap` 10 s after the last walked in, once the counter is
   free. The order is 1 cookie (60 %) or 2 different ones, drawn from the open designs (today's new ones
-  `NewDesignShare` 40 % of the time). No waiting bar, nobody leaves unserved (`NoPatience`).
+  `NewDesignShare` 40 % of the time). Four snowflakes over the order show the patience
+  (`Chapter3Flakes.cs`, since 28 December 2026, after 2026.12.25; before that no waiting bar and nobody left): `WaitTime` 45 s, 25 s more for
+  a second cookie, a quarter of it per flake; the first of two cookies served fills the melting flake; all four gone and the customer
+  leaves unpaid. Held whole for the tutorial's guest; none for guests at the tables.
 - **Cookies:** the kitchen's ovens bake a batch onto the trays (`OvenBatch`, `Deliver`); a tap on a tray puts a cookie
   on the decorating board (one place, two with the Big decorating tray); creams and the jar in any order, a wrong
   cookie goes in the trash can. A tap on a finished design sends it to the customer who ordered it; one nobody
@@ -79,7 +82,7 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   that out again on 26 December 2026, for the release after 2026.12.25).
 - **Stars and the end:** at `DaySeconds` (110 s; 150 s up to 2026.12.25) the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
   today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 70 %,
-  1 = 55 %; `StarRule.MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
+  1 = 40 % since 28 December 2026, `StarRule.CabinOneStarPercent`, 55 % in chapters 1 and 2 and in 2026.12.25; `StarRule.MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
   against `DayGuests`). The star count follows the money during the day; the hen draws no stars, they show on the day end card (`StarProgressBar.Live`).
   Evening and night by `Chapter3Night` (65 % and 85 % of the day).
 

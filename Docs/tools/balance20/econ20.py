@@ -8,11 +8,11 @@ door='first': from 25 stars on, the coins are kept for the door; door='last': th
 import sys, os, json, random, statistics as st
 from concurrent.futures import ProcessPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..')); sys.path.insert(0, os.path.join(H, '..', 'chapters15'))
-import table20 as T, days20 as D, c3sim, c3x
+import table20 as T, days20 as D, c3sim, c3x, cabin_flakes as F
 c3sim.DAY = c3x.DAY = 110.0
 c3sim.DAY_GUESTS = [6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8] + [9] * 8; c3sim.DAY_SHAPES = [2, 3, 3, 3] + [4] * 16
 PACE = dict(quick=('careful', 'c3careful', 6), steady=('typical', 'c3typical', 12), real=('good', 'c3good', 16), slow=('average', 'c3average', 6))   # table pace, cabin pace, the robots' cabin offset at 150 s
-LINE3 = [35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55, 58, 58, 60, 60, 62]
+LINE3, ONE3 = F.LINE3, F.ONE3           # raised on 28 December 2026, one star at 40 % in the cabin (55 % in chapters 1 and 2)
 TWO3 = [.4] * 15 + [.5] * 3 + [.55] * 2
 PAY = [0, 100, 150, 200]
 # The shelves as the shop sells them (ShopManager.UsableChapters): a card is listed under the chapter that must be open to buy it.
@@ -27,7 +27,7 @@ def tips(pace, ch, d, own, rnd, lines):
     tp, cp, off = PACE[pace]
     if ch == 3:
         k = dict(ovens=1 + ('Second oven' in own) + ('Third oven' in own), sheet='Baking sheet' in own, board='Big tray' in own, mug='Extra mug' in own and d > 4, tables=2 if 'Dining table' in own else 1)
-        r = c3x.Plan(d, cp, two=TWO3[d - 1], rnd=rnd, **k).run(); return r['tips'] + r['table'] + off * 0.73
+        r = F.Flake(d, cp, two=TWO3[d - 1], rnd=rnd, **k).run(); return r['tips'] + r['table'] + off * 0.73
     Dn, g, pa, lo, hi, sz = (D.L1 if ch == 1 else D.L2)[d]
     pots = ('Green plant' in own) + ('Flower pot' in own)
     x = T.run_day(tp, ch, Dn, g, pa, lo, hi, T.foods_of(ch, d, D.P1 if ch == 1 else D.P2), pots=pots, cups=2 if 'Coffee machine' in own else 1, yoga='Yoga lady' in own,
@@ -49,7 +49,7 @@ def game(a):
             tries = 0; first = None
             while True:
                 x = tips(pace, ch, d, own, rnd, line); L = line[d - 1]
-                s = 3 if x >= L else 2 if x >= round(L * .7) else 1 if x >= round(L * .55) else 0; tries += 1
+                s = 3 if x >= L else 2 if x >= round(L * .7) else 1 if x >= round(L * (ONE3 if ch == 3 else .55)) else 0; tries += 1
                 if first is None: first = (x, s)
                 wallet += x
                 if s > 0 or tries >= 8: break

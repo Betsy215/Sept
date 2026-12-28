@@ -232,6 +232,11 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
+**2026.12.28, the 20-day chapters: in test, not submitted.**
+
+- Test build 2026.12.28 (0), commit `adba9273`: `test_build_batch.sh 2026.12.28-0`, uploaded 28 December 13:53 PST, VALID 13:54. Testers' extras on
+  (`StoreBuild` false).
+
 **2026.12.25 (build 0): the owner's play-test notes of 25 December. LIVE since 26 December 2026, 1:46 pm PST (21:46 UTC). Submitted
 25 December 2026, 5:57 pm PST (26 December 01:57 UTC); review and release took 19.8 hours (in review from about 1:30 pm).**
 
