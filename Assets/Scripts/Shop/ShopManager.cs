@@ -68,6 +68,7 @@ public class ShopManager : MonoBehaviour
         EnsureCoinStarCard();    // one star for 2000 coins (owner, 4 December 2026; was 999)
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EnsureCookieShopCards();     // chapter 3's three cookie upgrades (21 December 2026)
+        EnsureIceCupCard();          // chapter 2's ice cream glasses, one card bought up to three times (27 December 2026)
         EnsureCabinDecorCards();     // the cabin's decorations, eight coin cards (24 December 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
@@ -302,7 +303,9 @@ public class ShopManager : MonoBehaviour
         // Mark as purchased in UI; the candies stay on sale (owner, 26 October 2026)
         // (the oven card sells twice: after the second oven it stays on sale for the third; it used to be marked owned
         // at once, so the third oven could never be bought)
-        if (!(item.itemType == ItemType.Decor && item.itemName == "Candies") && item.itemName != CoinStarCardName && !OvenStillSells(item)) item.MarkAsPurchased();
+        // (the ice cream cup card sells one glass at a time: it stays, with the next glass's price, until all six are owned)
+        if (!(item.itemType == ItemType.Decor && item.itemName == "Candies") && item.itemName != CoinStarCardName && !OvenStillSells(item) && !CupStillSells(item)) item.MarkAsPurchased();
+        SyncIceCupCard(item);
         if (AudioManager.Instance != null)
             AudioManager.Instance.PlayPurchaseSound();
         EatBought(item);   // eaten as a cookie (owner, 17 November 2026); before, the picture flew to the way to the table
@@ -405,8 +408,9 @@ public class ShopManager : MonoBehaviour
             {
                 var currentLevel = SessionManager.Instance.GetFoodUpgradeLevel(shopItem.upgradeFoodType);
                 var maxed = !SessionManager.Instance.CanUpgradeFood(shopItem.upgradeFoodType);
-                if (shopItem.upgradeFoodType == "Oven" ? maxed : (currentLevel > 1 || maxed)) // upgraded once, or at max level; the oven card sells twice
+                if (shopItem.upgradeFoodType == "Oven" || IsCupCard(shopItem) ? maxed : (currentLevel > 1 || maxed)) // upgraded once, or at max level; the oven card sells twice, the cup card three times
                     shopItem.MarkAsPurchased();
+                SyncIceCupCard(shopItem);
             }
     }
 
@@ -684,6 +688,7 @@ public class ShopManager : MonoBehaviour
         if (CookieShop.Is(name) || CabinDecor.Is(name)) return Ch3Only;                // the cookie cafe's own upgrades and its cabin's decorations
         var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
         if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
+        if (c.itemType == ItemType.Upgrade && upgrade == IceCreamStation.CupUpgrade) return Ch2Only;   // the ice cream station's glasses
         if (c.itemType == ItemType.Upgrade && upgrade == "CoffeeMachine") return Ch1Only;   // the coffee machine stands with the coffee (LevelManager)
         if (c.itemType == ItemType.Character) return Ch1And2;                           // who comes to the truck (CustomerManager)
         if (name == "Candies" || name == "PotFlowers" || name == "PotGreen" || name == YogaHire.ItemName || name == NightLight.ItemName) return Ch1And2;
@@ -698,6 +703,12 @@ public class ShopManager : MonoBehaviour
     public static string DayLockReason(ShopItemController c)
     {
         var name = c != null ? c.itemName?.Trim() : null; if (name == null) return null;
+        // the next glass has no place yet: the small station holds four, the wide one of day 8 six (27 December 2026)
+        if (CupStillSells(c) && IceCreamStation.CupsOwned >= IceCreamStation.DishPlaces)
+        {
+            foreach (var u in SessionManager.UpgradeDays) if (u.card == "IceCreamUpgrade") return "After day " + (u.day - 1);
+            return "Not yet";
+        }
         if (name == "Candies" && !CandyGift.ShopOpen) return "After day " + (CandyGift.Day + 1);
         if (name == CookieShop.Board && !CookieShop.BoardOpen) return "After day 2";
         if (name == CookieShop.Oven && SessionManager.Instance != null && SessionManager.Instance.OvensOwned < 2) return "After 2nd oven";   // the third oven after the second (23 December 2026 evening)
@@ -884,7 +895,7 @@ public class ShopManager : MonoBehaviour
             case ItemType.Food: return data.purchasedFoodItems.Contains(c.itemName);
             case ItemType.Character: return data.purchasedCharacters.Contains(c.itemName);
             case ItemType.Decor: return c.itemName != "Candies" && s.IsDecorPurchased(c.itemName);   // the candies stay on sale
-            case ItemType.Upgrade: return s.GetFoodUpgradeLevel(c.upgradeFoodType) > 1 || !s.CanUpgradeFood(c.upgradeFoodType);
+            case ItemType.Upgrade: return IsCupCard(c) ? !s.CanUpgradeFood(c.upgradeFoodType) : s.GetFoodUpgradeLevel(c.upgradeFoodType) > 1 || !s.CanUpgradeFood(c.upgradeFoodType);   // the cup card: owned with the sixth glass
         }
         return false;
     }
@@ -894,6 +905,51 @@ public class ShopManager : MonoBehaviour
         c != null && c.itemType == ItemType.Upgrade && c.upgradeFoodType == "Oven" && SessionManager.Instance != null && SessionManager.Instance.CanUpgradeFood("Oven");
 
     private static bool LeavesShop(ShopItemController c) => IsOwned(c) && !OvenStillSells(c);
+
+    // --- The ice cream cup card (owner, 27 December 2026: "let's start with 3 cups then ... its one item and has different
+    // versions right? not sepreate items", "just show a single cup, same spriets for all is fine", "for desicton just use
+    // extra cup for ice cream, similar to coffee plate, and afte rpurchase, the price changes", "when maxed out, not
+    // purchasable anymore"). One coin card, chapter 2's: each buy adds a glass to the ice cream station
+    // (IceCreamStation.CupsOwned) and the card stays with the next glass's price; with the sixth glass it leaves for the
+    // book like every owned thing. While the next glass has no place (the small station holds four) it wears the lock.
+    public const string IceCupCardName = "IceCup";
+    public static readonly int[] IceCupPrices = { 100, 160, 220 };   // the fourth, the fifth and the sixth glass
+    private static bool IsCupCard(ShopItemController c) => c != null && c.itemType == ItemType.Upgrade && c.upgradeFoodType == IceCreamStation.CupUpgrade;
+    private static bool CupStillSells(ShopItemController c) =>
+        IsCupCard(c) && SessionManager.Instance != null && SessionManager.Instance.CanUpgradeFood(IceCreamStation.CupUpgrade);
+    private static int IceCupPrice =>
+        IceCupPrices[Mathf.Clamp((SessionManager.Instance != null ? SessionManager.Instance.GetFoodUpgradeLevel(IceCreamStation.CupUpgrade) : 1) - 1, 0, IceCupPrices.Length - 1)];
+
+    private void EnsureIceCupCard()
+    {
+        if (itemContainer == null || Chapter.Count < 2) return;
+        ShopItemController card = null, template = null;
+        foreach (var c in GetAllShopItems()) { if (c == null) continue; if (IsCupCard(c)) card = c; else if (c.itemName == "Candies") template = c; }
+        if (card == null)
+        {
+            if (template == null) return;
+            var go = Instantiate(template.gameObject, template.transform.parent);
+            go.name = IceCupCardName; go.SetActive(true);
+            card = go.GetComponent<ShopItemController>();
+            card.itemName = IceCupCardName; card.itemType = ItemType.Upgrade; card.upgradeFoodType = IceCreamStation.CupUpgrade;
+            card.isPurchased = false; card.specialNote = "";
+            var icon = Resources.Load<Sprite>("Cookies/" + IceCupCardName);
+            var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
+            if (img != null && icon != null) { img.sprite = icon; img.preserveAspect = true; }
+            if (!popupNames.ContainsKey(IceCupCardName)) popupNames[IceCupCardName] = "Extra cup";
+        }
+        SyncIceCupCard(card);
+    }
+
+    /// The cup card's price and words for the glass it sells next
+    private static void SyncIceCupCard(ShopItemController card)
+    {
+        if (!IsCupCard(card)) return;
+        var p = IceCupPrice;
+        card.price = p; card.popupInfoText = Money.Format(p) + "\nOne more cup\nfor ice cream."; card.purchaseButtonText = Money.Format(p);
+        var priceT = card.transform.Find("PriceText"); var label = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+        if (label != null) label.text = Money.Format(p);
+    }
 
     private void EnsureCookieBook()
     {
@@ -1236,9 +1292,10 @@ public class ShopManager : MonoBehaviour
         if (currentPurchaseItem == null) return;
 
         // On failure the popup stays open with the reason; the player cancels it
+        var paid = currentPurchaseItem.price;   // the cup card's price moves on to the next glass with the buy
         if (TryPurchaseItem(currentPurchaseItem))
         {
-            AnalyticsLog.ShopPurchase(currentPurchaseItem.itemName, currentPurchaseItem.price);
+            AnalyticsLog.ShopPurchase(currentPurchaseItem.itemName, paid);
             if (purchaseConfirmationPopup != null)
                 purchaseConfirmationPopup.SetActive(false);
             currentPurchaseItem = null;

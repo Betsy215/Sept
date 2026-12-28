@@ -162,6 +162,17 @@ change. Fields, by group:
   upgrade) and the coin-to-star card (`CoinStar`, `CoinStarPrice` 700 since 20 December 2026; 2000 from 4 December,
   999 before), the kitchen decorations (`EnsureKitchenDecorCards`) and chapter 3's cards
   (`EnsureCookieShopCards`, `CookieShop`, only where `Chapter.Count` >= 3; below).
+- The ice cream cup card (`EnsureIceCupCard`, `IceCupCardName` "IceCup", 27 December 2026; the owner: "let's start with
+  3 cups then ... its one item and has different versions right? not sepreate items", "after purchase, the price
+  changes", "when maxed out, not purchasable anymore"): an Upgrade card (`upgradeFoodType` = `IceCreamStation.CupUpgrade`)
+  that sells one glass at a time. The save's level 1 to 4 is 3 to 6 glasses (`IceCreamStation.CupsOwned`;
+  `MaxUpgradeLevel` 4); the station shows `Dishes` = the smaller of its places (`DishPlaces`, 4 or 6) and the glasses
+  owned. The price is the next glass's (`IceCupPrices` 100 / 160 / 220, `SyncIceCupCard` after each buy and each
+  refresh); the card is owned, and leaves for the book, only with the sixth glass (`IsOwned`, `CupStillSells`).
+  `DayLockReason` locks it while the next glass has no place. Chapter 2 only (`UsableChapters`). An older save that has
+  chapter 2 open keeps all six (`SessionManager.KeepIceCreamCups`, `cupsVersion`). The cookie is ChatGPT's
+  (`Resources/Cookies/IceCup.png`, `Store/shop_cup_card_2026-12-27/single.py`). `ConfirmPurchase` logs the price paid,
+  read before the buy.
 - Recipe cards are gone from the shop (`RemovedCards`: Apple, Juice, Choux, Cake, Cookies, Coconut, IceCreamUpgrade; since
   24 December 2026 also Grandma and Businessman, who come with the days):
   they come with their day. Their cookies stay in the book once owned.

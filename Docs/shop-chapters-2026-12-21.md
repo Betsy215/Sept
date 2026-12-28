@@ -33,6 +33,7 @@ waiting bars, no candy jar, no night light (`NightLight` is not added), no hired
 | Yoga (customer) | $ 130 | 1, 2 | Adds her to the truck's customers (`CustomerManager`); chapter 3 has everyone anyway |
 | Kitchen decoration, rug (KDecorRug) | $ 140 | 1, 2, 3 | Shown in the game's kitchen, which chapter 3 uses |
 | Extra cup (Upgrade, Coffee) | $ 160 | 1 | Coffee is a chapter 1 food (`FoodChapter`); was hidden outside chapter 1 |
+| Extra cup for ice cream (IceCup; Upgrade, IceCup), since 27 December 2026 | $ 100, then 160, then 220 | 2 | One more glass at the ice cream station with each buy: 3 at the start, 6 at most, then the card is owned. Locked while the next glass has no place (the small station holds four; the wide one comes with day 8) |
 | Small plant (PotGreen) | $ 180 | 1, 2 | Customer patience +15 % and a pot on the table; neither in chapter 3 |
 | Extra mug (C3ShopMug) | $ 100 | 3 | A second red mug, and $ 1 more tip from a guest who had a cocoa |
 | Big decorating tray (C3ShopBoard) | $ 150 | 3 | Two cookies on the board at once |

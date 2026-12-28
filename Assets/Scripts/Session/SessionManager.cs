@@ -31,6 +31,9 @@ public class SessionData
     // 0 = a save from before 27 December 2026, when finishing a chapter opened the next one for nothing; 1 = a chapter
     // opens only when it is paid for (SessionManager.KeepOpenChapters runs once on an older save)
     public int openVersion;
+    // 0 = a save from before the ice cream glasses were sold (27 December 2026: three at the start, the rest in the shop);
+    // 1 = glasses are bought (SessionManager.KeepIceCreamCups runs once on an older save)
+    public int cupsVersion;
     public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
@@ -628,6 +631,16 @@ public class SessionManager : MonoBehaviour
         if (DaysDoneIn(1) >= Chapter.DaysIn(1)) s.chapter2Claimed = true;
         if (DaysDoneIn(2) >= Chapter.DaysIn(2)) s.chapter3Claimed = true;
     }
+    /// Once, for a save from before the ice cream glasses were sold (27 December 2026): a game that has chapter 2 open
+    /// keeps every glass it had, all six. A game that has not seen the station yet starts with three like a new one.
+    private void KeepIceCreamCups()
+    {
+        var s = currentSession; if (s == null || s.cupsVersion >= 1) return;
+        s.cupsVersion = 1;
+        if (!(s.chapter2Claimed || DaysDoneIn(2) > 0)) return;
+        if (s.foodUpgradeLevels == null) s.foodUpgradeLevels = new Dictionary<string, int>();
+        s.foodUpgradeLevels[IceCreamStation.CupUpgrade] = MaxUpgradeLevel(IceCreamStation.CupUpgrade);
+    }
     /// Once, for a save of the ten-day chapters (18 to 21 December 2026): each chapter becomes twelve days (10 main + 2
     /// bonus). A chapter's days keep their places (day 8 stays day 8), so the days done, their stars and their paid
     /// bonus move with their index from 10 a chapter to 12 a chapter; the two new days of each chapter come after.
@@ -956,7 +969,7 @@ public class SessionManager : MonoBehaviour
         currentSession = new SessionData();
         currentSession.starsBought = paidStars;   // stars paid for with money stay through a new game: all of them can be spent again
         currentSession.kitchenDecor = new List<string>(); currentSession.kitchenDecorVersion = 1;   // a new game's kitchen is bare: its decorations are in the shop
-        currentSession.flowVersion = 1; currentSession.payVersion = 1; currentSession.daysVersion = 1; currentSession.openVersion = 1;
+        currentSession.flowVersion = 1; currentSession.payVersion = 1; currentSession.daysVersion = 1; currentSession.openVersion = 1; currentSession.cupsVersion = 1;
         // Daily Treats collected on the menu start the new game off
         var pending = DailyTreats.TakePending();
         if (pending > 0) currentSession.totalScore = RoundToCents(currentSession.totalScore + pending);
@@ -1381,12 +1394,13 @@ public class SessionManager : MonoBehaviour
                 }
                 // chapters of 10 days and recipes by day (18 December 2026): an older save is moved over once, and
                 // every recipe whose day is already finished is the player's
-                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1 || currentSession.openVersion < 1;
+                var moved = currentSession.flowVersion < 1 || currentSession.payVersion < 1 || currentSession.daysVersion < 1 || currentSession.openVersion < 1 || currentSession.cupsVersion < 1;
                 MigrateLiveToTwelveDays();
                 MigrateToRecipeFlow();
                 MigrateToTwelveDays();
                 MigrateToDayPay();
                 KeepOpenChapters();
+                KeepIceCreamCups();
                 var before = currentSession.purchasedFoodItems != null ? currentSession.purchasedFoodItems.Count : 0;
                 GrantPassedRecipes();
                 var gift = GiveTestMoney();
@@ -1675,7 +1689,7 @@ public class SessionManager : MonoBehaviour
     }
 
     /// The top level of an upgrade: the coffee pair go to 3; the ice cream station has one step, two more flavours (22 October)
-    public static int MaxUpgradeLevel(string foodType) => foodType == "IceCream" || foodType == "Oven" ? 2 : 3;   // the oven card sells the second oven; the third is chapter 3's "Third oven" card since 23 December 2026 evening (PurchaseDecor)
+    public static int MaxUpgradeLevel(string foodType) => foodType == IceCreamStation.CupUpgrade ? 1 + IceCreamStation.DishesFull - IceCreamStation.DishesStart : foodType == "IceCream" || foodType == "Oven" ? 2 : 3;   // the oven card sells the second oven; the third is chapter 3's "Third oven" card since 23 December 2026 evening (PurchaseDecor)
 
     /// How many ovens the player owns, 1 to 3 (owner, 25 October 2026): the "Oven" upgrade level. One at the start; the
     /// shop's OvenUpgrade card adds the second and the third. A save from before (no "Oven" level) keeps as many ovens as

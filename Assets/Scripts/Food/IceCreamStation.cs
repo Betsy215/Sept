@@ -28,7 +28,15 @@ public class IceCreamStation : MonoBehaviour
     public static int ActiveFlavours =>
         SessionManager.Instance != null && (SessionManager.Instance.GetFoodUpgradeLevel("IceCream") >= 2 || SessionManager.Instance.UpgradeComesToday("IceCreamUpgrade")) ? Flavours : BaseFlavours;
     public static bool IsOpen(int flavour) => flavour >= 0 && flavour < ActiveFlavours;
-    public static int Dishes => ActiveFlavours >= Flavours ? DishesFull : DishesBase;
+    /// Glasses the player has (owner, 27 December 2026: "let's start with 3 cups then"; before, every place had its glass):
+    /// three in a new game, one more with each buy of the shop's "Extra cup" card (ShopManager.IceCupCardName), six at
+    /// most. The save keeps it as the upgrade level CupUpgrade: 1 = three glasses ... 4 = all six.
+    public const int DishesStart = 3;
+    public const string CupUpgrade = "IceCup";
+    public static int CupsOwned => Mathf.Clamp(DishesStart + (SessionManager.Instance != null ? SessionManager.Instance.GetFoodUpgradeLevel(CupUpgrade) - 1 : 0), DishesStart, DishesFull);
+    /// Places for a glass under the box: four with two flavours, six with four
+    public static int DishPlaces => ActiveFlavours >= Flavours ? DishesFull : DishesBase;
+    public static int Dishes => Mathf.Min(DishPlaces, CupsOwned);
     /// The scoops in a variant (the waffle letter is not a scoop)
     public static int ScoopCount(string variant) { if (variant == null) return 0; var n = 0; foreach (var ch in variant) if (ch != WaffleLetter) n++; return n; }
 
