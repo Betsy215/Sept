@@ -34,7 +34,7 @@ test build takes its build day as the version (2026.12.26 (0) on 26 December) an
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
    `worktree-recipe-flow`), NOT in `FoodTruckCafe/`, whose files are the old game (2026.12.17) until it is pulled.
-2. **Daily analysis.** The noon schedule (`7 12 * * *`) lives only inside a session: run `CronList` and create it again
+2. **Daily analysis.** The 10 am schedule (`31 9 * * *`, the last whole UTC day; owner, 28 December 2026) lives only inside a session: run `CronList` and create it again
    (`Docs/analysis.md`).
 3. **Report.** Edit `Docs/tools/report_page/index.html` by hand and update the artifact with only the changed files.
    The helper that wrote the 23-24 December regions (`report_night.py`) was a scratch script and is gone.
@@ -194,7 +194,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | `CLAUDE.md` | Always loaded. Coding rules and the offline compile command |
 | `Docs/ios-testing-and-release.md` | **The release guide**: test builds, TestFlight, store releases, store assets, upload errors |
 | `Docs/tools/report_page/README.md` | **The report guide**: the page's source, sections, ticks and the update recipe |
-| `Docs/analysis.md` | **The analysis routine**: sources, the ten checks that run with every analysis (plays without ads, ads without income, old versions, dropped events), the Unity Ads recipe; **the schedule** (owner, 21 December 2026: every day about noon while the product page test runs, cron `7 12 * * *`; Monday and Thursday again when the test ends; run by a recurring job in the Claude session; a new session re-creates the job if `CronList` does not show it); queries in `Docs/tools/analysis/` (`checks.sql`, `period.sql`) |
+| `Docs/analysis.md` | **The analysis routine**: sources, the ten checks that run with every analysis (plays without ads, ads without income, old versions, dropped events), the Unity Ads recipe; **the schedule** (owner, 28 December 2026: every day about 10 am Pacific, cron `31 9 * * *`, for the last whole UTC day; Monday and Thursday again when the store test ends; run by a recurring job in the Claude session; a new session re-creates the job if `CronList` does not show it); queries in `Docs/tools/analysis/` (`checks.sql`, `period.sql`) |
 | `Docs/analysis-log.md` | **The analysis record** (owner, 12 December 2026): definitions, what changed when, the tables kept up after every analysis (store funnel, day by day, drop-off by version, ads), numbered findings with status, open questions, decisions. Add to it after every analysis; cleared report cards go to `Docs/history/` |
 | `Docs/art-style.md` | **The art style guide**: the game's looks and how new art is made and briefed |
 | `Docs/architecture.md` | Before touching gameplay code: scenes and flow, objects that outlive a scene, which script does what, where to change things (verified 26 November 2026) |

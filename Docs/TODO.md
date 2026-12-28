@@ -103,7 +103,7 @@ left over in the code and the store. Done items are removed (git history and `Do
   `FoodTruckCafe/` itself is open in the owner's Unity editor and still at `e8568af8`: `git pull --ff-only` there when the
   editor is closed.
 - [ ] **Store test (product page, A / B / C)**: running since 22 December 2026 10:43 am Pacific; its numbers come with the
-  daily analysis (about noon, cron `7 12 * * *`, re-created each session). A shows the new pictures and video since 24
+  daily analysis (about 10 am Pacific, cron `31 9 * * *`, re-created each session). A shows the new pictures and video since 24
   December, B (sky icon) still the old ones, so its numbers mix two pages. Ending or changing it: the owner's yes.
 - [ ] **Players stuck on a day without a star:** watch it in the daily analysis now that the star lines are higher
   (`Docs/economy-2026-12-23.md` section 10).

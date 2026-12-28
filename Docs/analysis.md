@@ -96,8 +96,21 @@ Unity counts an ad at its start, the game logs it at its end, and an ad closed w
 
 ## The schedule
 
-**Since 21 December 2026: every day about noon, while the App Store product page test runs** (owner: "we are doing
-the AB test. I want to leave this test on for a while ... do analysis every day once a day"). Cron `7 12 * * *`.
+**Since 29 December 2026: every day about 10 am Pacific, for the last whole UTC day** (owner, 28 December 2026: "what is the best
+time to do analysis based on the timezones unity/app connect use, let's pick a time and use that time to do analysis"). Cron
+`31 9 * * *` (it fires up to 30 minutes late; the job of 28 December fires at 10:01).
+
+- App Store Connect, Unity Analytics and Unity Ads all count UTC days: a day ends at 4 pm Pacific (5 pm in summer time).
+- Unity Ads runs up to five hours behind (23 December, 20:45 UTC: data to 16:00), the game's events up to about 70 minutes, more after
+  offline play. Apple's finished day was there at every morning read, the earliest 17:00-17:06 UTC (9 am Pacific in winter); before that
+  nobody has looked, and Apple's help names no hour. Read then, a day changed later by one or two people at most (363 to 365, 567 to 568).
+- 10 am Pacific is 18:00 UTC in winter and 17:00 UTC in summer time: inside what was seen, both halves of the year.
+- **Only the whole day** goes into the card and the tables; the day still running only when the owner asks for today.
+- The same job looks once at Apple's open reviews (`asc_ppo.py status`, `asc_event.py status`); the hourly watch was stopped on the
+  owner's word on 28 December 2026 ("we don't need to do hourly watch for the review").
+
+**From 21 to 28 December 2026: every day about noon, while the App Store product page test runs** (owner: "we are doing
+the AB test. I want to leave this test on for a while ... do analysis every day once a day"). Cron then `7 12 * * *`.
 (That test, A / B sky icon / C red strip, was stopped on 26 December 2026; an icon-only test, A red icon and B sky icon on the same pictures,
 follows once Apple has reviewed it: `asc_ppo.py status` says which one runs, `Docs/ios-testing-and-release.md` section 5 has both. The daily rhythm stays.)
 Each daily analysis carries the test's numbers (`Docs/tools/asc_ppo.py status`, App Store Connect's test page), and
