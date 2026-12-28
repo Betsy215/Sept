@@ -8,10 +8,11 @@
 
 -- [X1] Every player of the period, one row: who they are and what they did before these versions.
 --      DEV is worked out here so that the device model never leaves Unity. BEFORE_* = play on older versions.
+--      The model stands in the event `newPlayer`, not in `clientDevice` (until 28 December 2026 this query looked there and called every iPad an iPhone).
 with s as (select distinct USER_ID u from EVENTS
            where EVENT_DATE >= ':FROM' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED)
 select e.USER_ID id, coalesce(max(e.USER_COUNTRY),'') c,
-       coalesce(max(iff(e.EVENT_NAME='clientDevice', iff(e.EVENT_JSON:deviceModel::string ilike 'iPad%','iPad','iPhone'), null)),'') dev,
+       coalesce(max(case when e.EVENT_JSON:deviceModel::string ilike 'iPad%' then 'iPad' when e.EVENT_JSON:deviceModel::string is not null then 'iPhone' end),'') dev,
        to_char(min(e.EVENT_TIMESTAMP),'YYYY-MM-DD HH24:MI:SS') first_ever,
        min_by(e.CLIENT_VERSION, e.EVENT_TIMESTAMP) first_version,
        count_if(e.CLIENT_VERSION < '2026.12.23' and e.EVENT_NAME='dayFinished') before_days,

@@ -38,7 +38,7 @@ shows at Apple as a US redownload.
 "new" players were not):
 1. Apple's redownloads of that day by country (`storefront`) and by iOS version (`platformVersion`; with a
    `dimensionFilters` of `{dimensionKey:'storefront', optionKeys:['143441']}` both at once for the US).
-2. The phone in `clientDevice`: `EVENT_JSON:deviceModel`, `osVersion`, `timezoneOffset`, and earlier players with the
+2. The phone: `EVENT_JSON:deviceModel` in `newPlayer` (not in `clientDevice`, which has the screen, the chip and no model), `osVersion`, `timezoneOffset`, and earlier players with the
    same model and iOS in that country. `idfv` changes when the game is deleted, so it cannot link them.
 3. `timezoneOffset` is an hour off at times (the same phone reports -0700 and -0800): use it as a hint only.
 
@@ -101,7 +101,7 @@ time to do analysis based on the timezones unity/app connect use, let's pick a t
 `31 9 * * *` (it fires up to 30 minutes late; the job of 28 December fires at 10:01).
 
 - App Store Connect, Unity Analytics and Unity Ads all count UTC days: a day ends at 4 pm Pacific (5 pm in summer time).
-- Unity Ads runs up to five hours behind (23 December, 20:45 UTC: data to 16:00), the game's events up to about 70 minutes, more after
+- Unity Ads runs up to ten hours behind (23 December, 20:45 UTC: data to 16:00; 28 December, 20:45 UTC: data to 11:00), the game's events up to about 70 minutes, more after
   offline play. Apple's finished day was there at every morning read, the earliest 17:00-17:06 UTC (9 am Pacific in winter); before that
   nobody has looked, and Apple's help names no hour. Read then, a day changed later by one or two people at most (363 to 365, 567 to 568).
 - 10 am Pacific is 18:00 UTC in winter and 17:00 UTC in summer time: inside what was seen, both halves of the year.

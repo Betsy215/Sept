@@ -1,12 +1,13 @@
 {
  "meta": {
-  "updated": "2026-12-27 22:22:06",
+  "updated": "2026-12-28 20:49:44",
   "from": "2026-12-24 17:22:46.675",
-  "to": "2026-12-27 20:09:18.908",
+  "to": "2026-12-28 10:12:59.123",
   "times": "UTC",
   "versions": [
    "2026.12.23",
-   "2026.12.24"
+   "2026.12.24",
+   "2026.12.25"
   ],
   "rule": "In detail: players who finished 5 or more different game days on app versions 2026.12.23 and later (tips and a day's pay). Everyone else: one short line. Owner, 26 December 2026.",
   "in_detail": 4,
@@ -41,14 +42,14 @@
   {"day": 19, "chapter": 2, "day_in_chapter": 7, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 78.0, "earnings_median": 253.0, "seconds_median": 87.5, "lines": [29, 36, 52]},
   {"day": 20, "chapter": 2, "day_in_chapter": 8, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 65.5, "earnings_median": 240.5, "seconds_median": 80.0, "lines": [30, 38, 54]},
   {"day": 21, "chapter": 2, "day_in_chapter": 9, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 66.0, "earnings_median": 241.0, "seconds_median": 87.0, "lines": [30, 38, 54]},
-  {"day": 22, "chapter": 2, "day_in_chapter": 10, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 95, "earnings_median": 295, "seconds_median": 83, "lines": [30, 38, 54]},
-  {"day": 23, "chapter": 2, "day_in_chapter": 11, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 1, "never_finished": 0, "tries_to_pass": 2.0, "played_again_by": 0, "played_again": 0, "tips_median": 100, "earnings_median": 300, "seconds_median": 85, "lines": [31, 39, 56]},
-  {"day": 24, "chapter": 2, "day_in_chapter": 12, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 74, "earnings_median": 274, "seconds_median": 85, "lines": [31, 39, 56]},
-  {"day": 25, "chapter": 3, "day_in_chapter": 1, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 1, "never_finished": 0, "tries_to_pass": 2.0, "played_again_by": 0, "played_again": 0, "tips_median": 100, "earnings_median": 300, "seconds_median": 153, "lines": [28, 35, 50]},
-  {"day": 26, "chapter": 3, "day_in_chapter": 2, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 2, "never_finished": 0, "tries_to_pass": 3.0, "played_again_by": 0, "played_again": 0, "tips_median": 130, "earnings_median": 330, "seconds_median": 152, "lines": [30, 38, 55]},
-  {"day": 27, "chapter": 3, "day_in_chapter": 3, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 4, "never_finished": 0, "tries_to_pass": 5.0, "played_again_by": 0, "played_again": 0, "tips_median": 125, "earnings_median": 325, "seconds_median": 153, "lines": [30, 38, 55]},
-  {"day": 28, "chapter": 3, "day_in_chapter": 4, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 129, "earnings_median": 329, "seconds_median": 154, "lines": [33, 42, 60]},
-  {"day": 29, "chapter": 3, "day_in_chapter": 5, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 4, "never_finished": 0, "tries_to_pass": 5.0, "played_again_by": 0, "played_again": 0, "tips_median": 119, "earnings_median": 319, "seconds_median": 153, "lines": [38, 49, 70]},
+  {"day": 22, "chapter": 2, "day_in_chapter": 10, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 73.5, "earnings_median": 248.5, "seconds_median": 91.5, "lines": [30, 38, 54]},
+  {"day": 23, "chapter": 2, "day_in_chapter": 11, "players": 2, "first_finish": [0, 1, 0, 1], "first_finish_by_todays_lines": [0, 1, 0, 1], "given_up_before": 1, "never_finished": 0, "tries_to_pass": 1.5, "played_again_by": 0, "played_again": 0, "tips_median": 68.5, "earnings_median": 218.5, "seconds_median": 83.5, "lines": [31, 39, 56]},
+  {"day": 24, "chapter": 2, "day_in_chapter": 12, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 64.0, "earnings_median": 239.0, "seconds_median": 86.5, "lines": [31, 39, 56]},
+  {"day": 25, "chapter": 3, "day_in_chapter": 1, "players": 2, "first_finish": [0, 0, 1, 1], "first_finish_by_todays_lines": [0, 0, 1, 1], "given_up_before": 1, "never_finished": 0, "tries_to_pass": 1.5, "played_again_by": 0, "played_again": 0, "tips_median": 71.0, "earnings_median": 246.0, "seconds_median": 187.5, "lines": [28, 35, 50]},
+  {"day": 26, "chapter": 3, "day_in_chapter": 2, "players": 2, "first_finish": [0, 0, 0, 2], "first_finish_by_todays_lines": [0, 0, 0, 2], "given_up_before": 2, "never_finished": 0, "tries_to_pass": 2.0, "played_again_by": 0, "played_again": 0, "tips_median": 93.0, "earnings_median": 293.0, "seconds_median": 3582.0, "lines": [30, 38, 55]},
+  {"day": 27, "chapter": 3, "day_in_chapter": 3, "players": 2, "first_finish": [0, 0, 0, 2], "first_finish_by_todays_lines": [0, 0, 0, 2], "given_up_before": 4, "never_finished": 0, "tries_to_pass": 3.0, "played_again_by": 0, "played_again": 0, "tips_median": 107.5, "earnings_median": 307.5, "seconds_median": 159.0, "lines": [30, 38, 55]},
+  {"day": 28, "chapter": 3, "day_in_chapter": 4, "players": 2, "first_finish": [0, 0, 0, 2], "first_finish_by_todays_lines": [0, 0, 0, 2], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 106.5, "earnings_median": 306.5, "seconds_median": 164.0, "lines": [33, 42, 60]},
+  {"day": 29, "chapter": 3, "day_in_chapter": 5, "players": 2, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 5, "never_finished": 1, "tries_to_pass": 5.0, "played_again_by": 0, "played_again": 0, "tips_median": 119, "earnings_median": 319, "seconds_median": 153, "lines": [38, 49, 70]},
   {"day": 30, "chapter": 3, "day_in_chapter": 6, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 125, "earnings_median": 325, "seconds_median": 169, "lines": [38, 49, 70]},
   {"day": 31, "chapter": 3, "day_in_chapter": 7, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 1, "never_finished": 0, "tries_to_pass": 2.0, "played_again_by": 0, "played_again": 0, "tips_median": 120, "earnings_median": 320, "seconds_median": 152, "lines": [36, 46, 65]},
   {"day": 32, "chapter": 3, "day_in_chapter": 8, "players": 1, "first_finish": [0, 0, 0, 1], "first_finish_by_todays_lines": [0, 0, 0, 1], "given_up_before": 0, "never_finished": 0, "tries_to_pass": 1.0, "played_again_by": 0, "played_again": 0, "tips_median": 125, "earnings_median": 325, "seconds_median": 151, "lines": [38, 49, 70]},
@@ -361,7 +362,7 @@
     "2026.12.24"
    ],
    "new_here": true,
-   "launches": 6,
+   "launches": 9,
    "play_days": [
     "2026-12-25",
     "2026-12-26",
@@ -369,38 +370,39 @@
    ],
    "tutorial_finished": "2026-12-25 21:52:20.979",
    "first": "2026-12-25 21:50:55.510",
-   "last": "2026-12-27 20:09:18.908",
+   "last": "2026-12-27 23:26:01.077",
    "stopped": {
-    "day": 21,
-    "r": 2,
+    "day": 29,
+    "r": "none",
     "why": null,
-    "t": "2026-12-27 20:08:58.457"
+    "t": "2026-12-27 23:26:01.077"
    },
    "totals": {
-    "earned": 3645,
-    "spent": 3420,
+    "earned": 5210,
+    "spent": 4850,
     "coin_videos": 0,
-    "coins_left_estimate": 225,
-    "stars_from_days": 36,
+    "coins_left_estimate": 360,
+    "stars_from_days": 52,
     "stars_spent": 0,
-    "stars_owned_estimate": 36,
-    "days_finished": 21,
-    "days_passed": 21,
-    "furthest": 21,
-    "tries": 24,
-    "finished": 24,
+    "stars_owned_estimate": 52,
+    "days_finished": 28,
+    "days_passed": 28,
+    "furthest": 28,
+    "tries": 32,
+    "finished": 31,
     "no_star": 3,
     "left": 0,
-    "no_end": 0,
-    "no_star_share": 0.125,
-    "three_at_first_pass": 0,
-    "three_at_first_pass_share": 0.0,
+    "no_end": 1,
+    "no_star_share": 0.097,
+    "three_at_first_pass": 3,
+    "three_at_first_pass_share": 0.107,
     "again": 0,
-    "minutes": 40,
+    "minutes": 64,
     "carried_in": false
    },
    "chapter_ends": [
-    {"earned": 2085, "spent": 1650, "coin_videos": 0, "coins_left_estimate": 435, "stars_from_days": 21, "stars_spent": 0, "stars_owned_estimate": 21, "chapter": 1, "t": "2026-12-27 12:26:49.482", "earned_in_chapter": 2085, "tries_in_chapter": 13, "again_in_chapter": 0, "spent_in_chapter": 1650}
+    {"earned": 2085, "spent": 1650, "coin_videos": 0, "coins_left_estimate": 435, "stars_from_days": 21, "stars_spent": 0, "stars_owned_estimate": 21, "chapter": 1, "t": "2026-12-27 12:26:49.482", "earned_in_chapter": 2085, "tries_in_chapter": 13, "again_in_chapter": 0, "spent_in_chapter": 1650},
+    {"earned": 4188, "spent": 3600, "coin_videos": 0, "coins_left_estimate": 588, "stars_from_days": 41, "stars_spent": 0, "stars_owned_estimate": 41, "chapter": 2, "t": "2026-12-27 21:02:11.745", "earned_in_chapter": 2103, "tries_in_chapter": 14, "again_in_chapter": 0, "spent_in_chapter": 1950}
    ],
    "ads": {
     "between_shown": 3,
@@ -429,7 +431,13 @@
     {"t": "2026-12-27 20:03:01.226", "item": "Candies", "price": 90, "in": "coins", "after": 18},
     {"t": "2026-12-27 20:07:10.833", "item": "KDecorTop", "price": 230, "in": "coins", "after": 20},
     {"t": "2026-12-27 20:07:14.515", "item": "Candies", "price": 90, "in": "coins", "after": 20},
-    {"t": "2026-12-27 20:09:08.167", "item": "Candies", "price": 90, "in": "coins", "after": 21}
+    {"t": "2026-12-27 20:09:08.167", "item": "Candies", "price": 90, "in": "coins", "after": 21},
+    {"t": "2026-12-27 20:58:47.561", "item": "Candies", "price": 90, "in": "coins", "after": 22},
+    {"t": "2026-12-27 21:00:30.339", "item": "Candies", "price": 90, "in": "coins", "after": 23},
+    {"t": "2026-12-27 21:02:24.971", "item": "C3ShopSheet", "price": 300, "in": "coins", "after": 24},
+    {"t": "2026-12-27 21:02:29.956", "item": "C3ShopBoard", "price": 150, "in": "coins", "after": 24},
+    {"t": "2026-12-27 23:25:49.794", "item": "CoinStar", "price": 700, "in": "coins", "after": 28},
+    {"t": "2026-12-27 23:25:54.391", "item": "C3ShopMug", "price": 100, "in": "coins", "after": 28}
    ],
    "days": [
     {"day": 1, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-25 21:52:24.541", "v": "2026.12.24", "r": 2, "earn": 176, "pay": 150, "tips": 26, "now": 2, "secs": 69, "foods": "Bread,Coffee,Apple", "again": false}]},
@@ -452,7 +460,15 @@
     {"day": 18, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 19:57:48.978", "v": "2026.12.24", "r": 2, "earn": 193, "pay": 150, "tips": 43, "now": 2, "secs": 81, "foods": "Bread,Coffee,Apple", "again": false}]},
     {"day": 19, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:03:43.472", "v": "2026.12.24", "r": 2, "earn": 194, "pay": 150, "tips": 44, "now": 2, "secs": 93, "foods": "Bread,Coffee,Apple", "again": false}]},
     {"day": 20, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:05:39.474", "v": "2026.12.24", "r": 2, "earn": 191, "pay": 150, "tips": 41, "now": 2, "secs": 80, "foods": "Bread,Coffee,Apple", "again": false}]},
-    {"day": 21, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:07:33.660", "v": "2026.12.24", "r": 2, "earn": 197, "pay": 150, "tips": 47, "now": 2, "secs": 85, "foods": "Bread,Coffee,Apple", "again": false}]}
+    {"day": 21, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:07:33.660", "v": "2026.12.24", "r": 2, "earn": 197, "pay": 150, "tips": 47, "now": 2, "secs": 85, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 22, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:51:37.051", "v": "2026.12.24", "r": 2, "earn": 202, "pay": 150, "tips": 52, "now": 2, "secs": 100, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 23, "best": 1, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 20:58:58.414", "v": "2026.12.24", "r": 1, "earn": 137, "pay": 100, "tips": 37, "now": 1, "secs": 82, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 24, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 21:00:43.714", "v": "2026.12.24", "r": 2, "earn": 204, "pay": 150, "tips": 54, "now": 2, "secs": 88, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 25, "best": 2, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 21:02:56.554", "v": "2026.12.24", "r": 2, "earn": 192, "pay": 150, "tips": 42, "now": 2, "secs": 222, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 26, "best": 3, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 21:08:08.513", "v": "2026.12.24", "r": 3, "earn": 256, "pay": 200, "tips": 56, "now": 3, "secs": 7012, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 27, "best": 3, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 23:05:17.873", "v": "2026.12.24", "r": 3, "earn": 290, "pay": 200, "tips": 90, "now": 3, "secs": 165, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 28, "best": 3, "to_pass": 1, "again": 0, "tries": [{"t": "2026-12-27 23:22:39.117", "v": "2026.12.24", "r": 3, "earn": 284, "pay": 200, "tips": 84, "now": 3, "secs": 174, "foods": "Bread,Coffee,Apple", "again": false}]},
+    {"day": 29, "best": null, "to_pass": null, "again": 0, "tries": [{"t": "2026-12-27 23:26:01.077", "v": "2026.12.24", "r": "none", "foods": "Bread,Coffee,Apple", "again": false}]}
    ],
    "log": [
     ["2026-12-25 21:50:55.510", "2026.12.24", "gameStarted", "", "", ""],
@@ -540,7 +556,33 @@
     ["2026-12-27 20:07:33.660", "2026.12.24", "dayStarted", "21", "Bread,Coffee,Apple", ""],
     ["2026-12-27 20:08:58.457", "2026.12.24", "dayFinished", "21", "2", "197"],
     ["2026-12-27 20:09:08.167", "2026.12.24", "shopPurchase", "", "Candies", "90"],
-    ["2026-12-27 20:09:18.908", "2026.12.24", "gameEnded", "", "", ""]
+    ["2026-12-27 20:09:18.908", "2026.12.24", "gameEnded", "", "", ""],
+    ["2026-12-27 20:51:19.781", "2026.12.24", "gameStarted", "", "", ""],
+    ["2026-12-27 20:51:37.051", "2026.12.24", "dayStarted", "22", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 20:53:16.785", "2026.12.24", "dayFinished", "22", "2", "202"],
+    ["2026-12-27 20:58:47.561", "2026.12.24", "shopPurchase", "", "Candies", "90"],
+    ["2026-12-27 20:58:58.414", "2026.12.24", "dayStarted", "23", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 21:00:20.328", "2026.12.24", "dayFinished", "23", "1", "137"],
+    ["2026-12-27 21:00:30.339", "2026.12.24", "shopPurchase", "", "Candies", "90"],
+    ["2026-12-27 21:00:43.714", "2026.12.24", "dayStarted", "24", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 21:02:11.745", "2026.12.24", "dayFinished", "24", "2", "204"],
+    ["2026-12-27 21:02:24.971", "2026.12.24", "shopPurchase", "", "C3ShopSheet", "300"],
+    ["2026-12-27 21:02:29.956", "2026.12.24", "shopPurchase", "", "C3ShopBoard", "150"],
+    ["2026-12-27 21:02:36.379", "2026.12.24", "gameEnded", "", "", ""],
+    ["2026-12-27 21:02:40.283", "2026.12.24", "gameStarted", "", "", ""],
+    ["2026-12-27 21:02:56.554", "2026.12.24", "dayStarted", "25", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 21:06:38.262", "2026.12.24", "dayFinished", "25", "2", "192"],
+    ["2026-12-27 21:08:08.513", "2026.12.24", "dayStarted", "26", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 23:05:00.919", "2026.12.24", "dayFinished", "26", "3", "256"],
+    ["2026-12-27 23:05:17.873", "2026.12.24", "dayStarted", "27", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 23:08:02.992", "2026.12.24", "dayFinished", "27", "3", "290"],
+    ["2026-12-27 23:22:22.715", "2026.12.24", "gameEnded", "", "", ""],
+    ["2026-12-27 23:22:28.526", "2026.12.24", "gameStarted", "", "", ""],
+    ["2026-12-27 23:22:39.117", "2026.12.24", "dayStarted", "28", "Bread,Coffee,Apple", ""],
+    ["2026-12-27 23:25:32.977", "2026.12.24", "dayFinished", "28", "3", "284"],
+    ["2026-12-27 23:25:49.794", "2026.12.24", "shopPurchase", "", "CoinStar", "700"],
+    ["2026-12-27 23:25:54.391", "2026.12.24", "shopPurchase", "", "C3ShopMug", "100"],
+    ["2026-12-27 23:26:01.077", "2026.12.24", "dayStarted", "29", "Bread,Coffee,Apple", ""]
    ]
   },
   {
@@ -832,12 +874,12 @@
   }
  ],
  "others": [
+  {"id": "394876", "country": "SA", "device": "iPad", "first_seen": "2026-12-24 20:58:29", "first": "2026-12-24 20:58:30.003", "last": "2026-12-28 10:12:59.123", "versions": ["2026.12.23", "2026.12.25"], "days": {"1": 3}, "tries": 2, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 3},
   {"id": "969729", "country": "SA", "device": "iPhone", "first_seen": "2026-11-03 19:51:04", "first": "2026-12-27 17:22:18.877", "last": "2026-12-27 17:24:40.667", "versions": ["2026.12.23"], "days": {"1": 2}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 2},
-  {"id": "32078a", "country": "MY", "device": "iPhone", "first_seen": "2026-11-19 18:03:28", "first": "2026-12-26 15:40:59.184", "last": "2026-12-26 15:47:01.175", "versions": ["2026.12.23"], "days": {"3": 2, "4": 2}, "tries": 2, "bought": 6, "spent": 1430, "before": {"days": 3, "furthest": 2}, "days_finished": 2, "furthest": 4, "stars": 4},
+  {"id": "32078a", "country": "MY", "device": "iPad", "first_seen": "2026-11-19 18:03:28", "first": "2026-12-26 15:40:59.184", "last": "2026-12-26 15:47:01.175", "versions": ["2026.12.23"], "days": {"3": 2, "4": 2}, "tries": 2, "bought": 6, "spent": 1430, "before": {"days": 3, "furthest": 2}, "days_finished": 2, "furthest": 4, "stars": 4},
   {"id": "694588", "country": "VN", "device": "iPhone", "first_seen": "2026-12-26 05:10:02", "first": "2026-12-26 05:10:03.073", "last": "2026-12-26 05:13:27.101", "versions": ["2026.12.24"], "days": {"1": 3}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 3},
   {"id": "3ccc94", "country": "US", "device": "iPhone", "first_seen": "2026-12-24 21:56:06", "first": "2026-12-24 21:56:06.313", "last": "2026-12-25 13:20:10.046", "versions": ["2026.12.23"], "days": {"1": 3, "2": 3, "3": 3}, "tries": 4, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 3, "furthest": 3, "stars": 9},
   {"id": "e98f7c", "country": "FR", "device": "iPhone", "first_seen": "2026-12-21 16:33:44", "first": "2026-12-25 12:56:58.468", "last": "2026-12-25 13:19:58.031", "versions": ["2026.12.23"], "days": {"6": 3}, "tries": 2, "bought": 2, "spent": 490, "before": {"days": 6, "furthest": 5}, "days_finished": 1, "furthest": 6, "stars": 3},
-  {"id": "394876", "country": "SA", "device": "iPhone", "first_seen": "2026-12-24 20:58:29", "first": "2026-12-24 20:58:30.003", "last": "2026-12-24 21:00:36.923", "versions": ["2026.12.23"], "days": {"1": 3}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 3},
   {"id": "eac379", "country": "VN", "device": "iPhone", "first_seen": "2026-12-24 18:14:49", "first": "2026-12-24 18:14:50.019", "last": "2026-12-24 18:18:38.170", "versions": ["2026.12.23"], "days": {"1": 3}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 3}
  ]
 }
