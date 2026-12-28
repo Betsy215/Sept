@@ -376,6 +376,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var newOnes = new System.Collections.Generic.List<string>();
         var showNew = sm != null && !sm.IsDayDone(level.CurrentDayIndex) && (!sm.LessonSeen(NewSeenId(day)) || TutorialDue(day));   // once (day 1: until its tutorial is done)
         if (showNew) foreach (var d in Designs) if (d.day == day) newOnes.Add(StageName(d.shape, d.steps));
+        if (showNew && day == 11 && !sm.LessonSeen(NewSeenId(10))) foreach (var d in Designs) if (d.day == 10) newOnes.Add(StageName(d.shape, d.steps));   // the Snowy cabin came on day 11 up to 2026.12.25: whoever had finished day 10 there meets it now
         if (showNew && day == CocoaDay) newOnes.Add(CocoaCard);   // hot cocoa: a new recipe
         // the truck table's last pieces, made by the table's own code before the day starts: the coffee station's board, the cloth's front edge
         foreach (var n in new[] { "FixedStation", "ClothFront" }) { var o = GameObject.Find(n); if (o != null) o.SetActive(false); }

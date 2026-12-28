@@ -68,7 +68,7 @@ public partial class Chapter3Proto
         }
         if (left > 0f || (tutHold && g == tutGuest)) return;
         // the last flake is gone: they walk off, nothing paid (the next one comes in)
-        g.waiting = false; g.whole = false; customersGone++;
+        g.waiting = false; g.whole = false; customersGone++; spawnTimer = Mathf.Min(spawnTimer, SpawnGap - 1.2f);   // the next one waits until they are off the screen
         if (g.bubble != null) Destroy(g.bubble.gameObject);
         StartCoroutine(Leave(g, false));
     }

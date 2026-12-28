@@ -35,7 +35,7 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
    `-exportArchive`. Incremental export under a minute, archive about 3 minutes. `... <ver>-<n> upload` repeats only
    the upload for an archive that exists.
    **If the editor does not answer** (a dialog is up: every bridge call returns `success:false` with nulls), or for a
-   worktree: close that checkout's editor and run `bash Docs/tools/test_build_batch.sh <ver>-<n>` instead. It exports
+   worktree: close that checkout's editor and run `bash Docs/tools/test_build_batch.sh <ver>-<n>` instead. Five of the seven day tracks and the truck's motor are not in git: that script puts them back first (`Docs/tools/music_check.sh`); a build made any other way needs it run by hand, or the game skips those tracks without an error. It exports
    in batch mode (`CommandLineBuild.iOS`) from the checkout the script is in, with the version COMMITTED in
    ProjectSettings, then archives and uploads the same way (build 2026.12.20 (1) was made so).
 4. **Reset the export's change to ProjectSettings**: the export writes an entry into `preloadedAssets:` in

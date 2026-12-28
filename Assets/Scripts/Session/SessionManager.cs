@@ -671,6 +671,9 @@ public class SessionManager : MonoBehaviour
         int Own(int i) => s.chapterDone != null && i < s.chapterDone.Count ? s.chapterDone[i] : 0;
         var done = new List<int>();
         for (var c = 1; c <= old.Length; c++) done.Add(Mathf.Clamp(Mathf.Max(Own(c - 1), s.levelsCompleted - OldFirst(c)), 0, old[c - 1]));
+        // a gift star of the old chapters (chapter 1's day 10, chapter 2's day 8) that was reached but not picked up on the map yet: those days give none now
+        if (done[0] >= Chapter2OpensAfterDays - 1 && !s.day9StarGiven) { s.day9StarGiven = true; s.starsGranted += 1; }
+        if (done[1] >= Chapter2StarDay - 1 && !s.chapter2StarGiven) { s.chapter2StarGiven = true; s.starsGranted += 1; }
         List<int> MoveList(List<int> from) { if (from == null) return null; var n = new List<int>(); for (var i = 0; i < from.Count; i++) { var j = Moved(i); while (n.Count <= j) n.Add(0); n[j] = Mathf.Max(n[j], from[i]); } return n; }
         s.levelStars = MoveList(s.levelStars); s.starBonusPaid = MoveList(s.starBonusPaid);
         if (s.starBonusPaidDays != null) for (var i = 0; i < s.starBonusPaidDays.Count; i++) s.starBonusPaidDays[i] = Moved(s.starBonusPaidDays[i]);
