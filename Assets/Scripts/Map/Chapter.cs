@@ -19,23 +19,46 @@ public static class Chapter
     /// Chapter 3 has fifteen days since 23 December 2026, 12 main days and 3 bonus days (owner: "i want to make chapter 3
     /// longer than previous ones, maybe around 15 days total, 3 of them are bonus days"). It is the last chapter, so no
     /// day index of a save moves.
-    public static readonly int[] DaysPerChapter = { 12, 12, 15 };
+    /// Twenty days each since 27 December 2026: 18 days and 2 star days, days 19 and 20 (owner: "i kind of want to make
+    /// each chapter 20 days. day 19 and day 20 is bonus day, for bonus day we alwyas show ads before these two days and we
+    /// give one star on each of these two days when these days are clicked on for the first time, so we would draw the
+    /// map with these two days showing as star instead of red dots"). A day keeps its place in its chapter, so a save of
+    /// the chapters of 12, 12 and 15 days keeps its days, stars and pay (SessionManager.MigrateToTwentyDays). How the days
+    /// were set and every round of the balance: Docs/balance-20-days.md.
+    public static readonly int[] DaysPerChapter = { 20, 20, 20 };
+    /// The chapters of 21 to 27 December 2026 (the store game 2026.12.23 to 2026.12.25): what such a save counts in.
+    public static readonly int[] TwelveDays = { 12, 12, 15 };
+    /// The lengths the sums below count in: the chapters above, or (only while SessionManager moves an older save, whose
+    /// older migrations were written for them) the chapters of 12, 12 and 15 days.
+    private static int[] lengths = DaysPerChapter;
+    public static void CountInTwelveDays(bool on) { lengths = on ? TwelveDays : DaysPerChapter; }
     /// The chapters of 18 to 21 December 2026: 7 main days and 3 bonus days, 10 each (the migrations count in them).
     public const int MidDays = 10, MidBonus = 3, MidMain = MidDays - MidBonus;
     /// The chapters' lengths before 18 December 2026: what an older save's day indexes count in (SessionManager's migration).
     public static readonly int[] OldDaysPerChapter = { 12, 16, 10 };   // chapter 3 never had other days
     /// Bonus days at a chapter's end (the map hides them until the last main day is reached).
     public const int BonusDays = 2;
-    /// A chapter's bonus days: two, chapter 3 three (23 December 2026).
-    public static int BonusDaysIn(int chapter) => chapter == 3 ? 3 : BonusDays;
+    /// A chapter's bonus days: its two star days, in every chapter since 27 December 2026 (chapter 3 had three bonus
+    /// days of its fifteen); in the older chapters of 12, 12 and 15 days as they were.
+    public static int BonusDaysIn(int chapter) => lengths == TwelveDays && chapter == 3 ? 3 : BonusDays;
+    /// A star day: one of the chapter's last two days (19 and 20). An ad always plays before it, its first opening on
+    /// the map gives one star, and the map draws it as a star.
+    public static bool IsStarDay(int dayIndex) { var c = Of(dayIndex); return DayInChapter(dayIndex) > DaysIn(c) - BonusDaysIn(c); }
     public static int MainDaysIn(int chapter) => DaysIn(chapter) - BonusDaysIn(chapter);
     /// The scene's LevelManager.allLevels still holds the 28 old days (Level1-12, then Level17-32). A day plays the old
     /// day at this place in that list: chapter 1 keeps days 1-7 and takes the three hardest (old 10-12) as its bonus
     /// days; chapter 2 keeps its first ten (they differ only on day 1).
     /// Since 21 December 2026 (twelve days a chapter) chapter 1 plays the old Level1-12 in order and chapter 2 the first
     /// twelve of its sixteen (Level17-28): a day is its own place in the list.
-    private static readonly int[] LevelSlot = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 };
-    public static int LevelSlotOf(int dayIndex) => LevelSlot[Mathf.Clamp(dayIndex, 0, LevelSlot.Length - 1)];
+    /// Since 27 December 2026 (twenty days a chapter): chapter 1's days 13 to 20 play the old Level12 and chapter 2's days
+    /// 17 to 20 its sixteenth (Level32); days 12 to 20 of a chapter have the same clock, pace and patience, and what makes
+    /// a later day harder is in DayPlan (the sizes of the orders) and StarRule.DayMoney (the tips asked).
+    private const int Slots1 = 12, Slots2 = 16;
+    public static int LevelSlotOf(int dayIndex)
+    {
+        var c = Of(dayIndex); var d = DayInChapter(dayIndex) - 1;
+        return c <= 1 ? Mathf.Min(d, Slots1 - 1) : c == 2 ? Slots1 + Mathf.Min(d, Slots2 - 1) : Slots1 + 11;   // chapter 3 has no table day: its days read chapter 2's twelfth, as before
+    }
     /// The share of an order's money a chapter pays (owner, 18 December 2026: "let's make chapter 2 earns less then":
     /// its days are longer and busier, and paid about twice what is left to buy). Set from the robot play test of
     /// 18 December (slower player): at 0.55 a chapter 2 day still paid more than a chapter 1 day ($ 691 against $ 575)
@@ -57,13 +80,13 @@ public static class Chapter
     private static void TestChapters() { if (TestBuild) Count = Mathf.Max(Count, 3); }
 
     /// Days in a chapter (1-based).
-    public static int DaysIn(int chapter) => DaysPerChapter[Mathf.Clamp(chapter - 1, 0, DaysPerChapter.Length - 1)];
+    public static int DaysIn(int chapter) => lengths[Mathf.Clamp(chapter - 1, 0, lengths.Length - 1)];
 
     /// The day index (0-based) of a chapter's first day.
     public static int FirstDay(int chapter)
     {
         var first = 0;
-        for (var c = 1; c < chapter && c - 1 < DaysPerChapter.Length; c++) first += DaysPerChapter[c - 1];
+        for (var c = 1; c < chapter && c - 1 < lengths.Length; c++) first += lengths[c - 1];
         return first;
     }
 

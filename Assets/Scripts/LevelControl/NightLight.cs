@@ -30,7 +30,7 @@ using UnityEngine.EventSystems;
 public class NightLight : MonoBehaviour
 {
     public const string ItemName = "StarLight";   // starts with "Star": the shop files it under the star tab
-    public const int StarPrice = 3;
+    public const int StarPrice = 5;   // 5 since 27 December 2026 (chapters of 20 days hold 62 stars; it was 3)
     public static bool Owned => SessionManager.Instance != null && SessionManager.Instance.OwnsStarItem(ItemName);
 
     /// The light's pictures per chapter (Resources/Lights/<name>_off, _on, _emit); null = no light in that chapter.

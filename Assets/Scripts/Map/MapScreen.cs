@@ -28,11 +28,14 @@ public class MapScreen : MonoBehaviour
     // (Twelve days from 25 October 2026 until then: 640,730 760,570 880,435 965,530 800,710 700,830 615,950 535,1120 480,1330 + the same three.)
     private static readonly Vector2[] Stars =
     {
-        // twelve days since 21 December 2026 (10 main + 2 bonus): the nine main places of the old twelve-day curve, the
-        // old first bonus place as day 10 (the star day), the last two as the bonus days
-        new Vector2(640, 730), new Vector2(760, 570), new Vector2(880, 435), new Vector2(965, 530), new Vector2(800, 710),
-        new Vector2(700, 830), new Vector2(615, 950), new Vector2(535, 1120), new Vector2(480, 1330), new Vector2(380, 1510),
-        new Vector2(230, 1520), new Vector2(165, 1400)
+        // twenty days since 27 December 2026 (18 + the two star days): the same Scorpio, its claws top right, the body down the
+        // page and the tail curling up at the bottom left to the sting, days 19 and 20 (Docs/tools/balance20/map20.py lays
+        // the places out and checks that no day sits on another day's stars). Twelve days before: 640,730 760,570 880,435
+        // 965,530 800,710 700,830 615,950 535,1120 480,1330 380,1510 230,1520 165,1400.
+        new Vector2(640, 730), new Vector2(736, 617), new Vector2(815, 512), new Vector2(895, 432), new Vector2(959, 544),
+        new Vector2(887, 639), new Vector2(802, 726), new Vector2(724, 820), new Vector2(649, 915), new Vector2(578, 1019),
+        new Vector2(535, 1130), new Vector2(502, 1243), new Vector2(474, 1356), new Vector2(397, 1441), new Vector2(317, 1502),
+        new Vector2(230, 1525), new Vector2(154, 1427), new Vector2(168, 1307), new Vector2(252, 1222), new Vector2(361, 1180)
     };
 
     // Chapter 2's constellation (16 October: Cancer, the crab, until the owner picks; Store/chapter2/map/map_ideas.py),
@@ -40,10 +43,13 @@ public class MapScreen : MonoBehaviour
     // every second one of the old thirteen main days (the corners stay), then the first three old bonus places.
     private static readonly Vector2[] StarsCh2 =
     {
-        // twelve days since 21 December 2026: ten of the old thirteen main places (the corners kept), then two bonus places
-        new Vector2(300, 1480), new Vector2(470, 1260), new Vector2(520, 1130), new Vector2(560, 1000), new Vector2(660, 770),
-        new Vector2(760, 700), new Vector2(860, 650), new Vector2(650, 520), new Vector2(560, 450), new Vector2(480, 560),
-        new Vector2(420, 680), new Vector2(360, 800)
+        // twenty days since 27 December 2026: the crab's arch, up the beach to the right, over the top and down the left side
+        // to the two star days (map20.py). Twelve before: 300,1480 470,1260 520,1130 560,1000 660,770 760,700 860,650 650,520
+        // 560,450 480,560 420,680 360,800.
+        new Vector2(240, 1560), new Vector2(335, 1465), new Vector2(430, 1370), new Vector2(505, 1250), new Vector2(545, 1120),
+        new Vector2(585, 990), new Vector2(645, 862), new Vector2(735, 760), new Vector2(835, 685), new Vector2(945, 620),
+        new Vector2(850, 520), new Vector2(735, 455), new Vector2(615, 415), new Vector2(505, 480), new Vector2(415, 575),
+        new Vector2(330, 680), new Vector2(245, 790), new Vector2(160, 895), new Vector2(125, 1045), new Vector2(250, 1150)
     };
     // Chapter 3's constellation: Capricorn, the winter sign, a mountain goat (owner, 26 December 2026: "give chapter 3 a zodiac
     // name as well same as other chapter and make the shape of level map to match that zodiac"); it was the Big Dipper, no
@@ -53,9 +59,13 @@ public class MapScreen : MonoBehaviour
     // to day 2 (Build). Twelve main days, three bonus days. 1080x1920 design space.
     private static readonly Vector2[] StarsCh3 =
     {
-        new Vector2(955, 470), new Vector2(925, 625), new Vector2(850, 835), new Vector2(775, 1045), new Vector2(700, 1255),
-        new Vector2(630, 1420), new Vector2(480, 1290), new Vector2(320, 1130), new Vector2(220, 960), new Vector2(120, 765),
-        new Vector2(255, 800), new Vector2(400, 815), new Vector2(535, 840), new Vector2(665, 775), new Vector2(795, 700)
+        // twenty days since 27 December 2026: 1 the horn, 8 the foot, 14 the tail, 19 and 20 the star days; the line from
+        // day 20 closes the goat back to day 2 (map20.py). Fifteen before: 955,470 925,625 850,835 775,1045 700,1255 630,1420
+        // 480,1290 320,1130 220,960 120,765 255,800 400,815 535,840 665,775 795,700.
+        new Vector2(955, 470), new Vector2(925, 606), new Vector2(885, 741), new Vector2(830, 877), new Vector2(775, 1013),
+        new Vector2(725, 1149), new Vector2(676, 1284), new Vector2(630, 1420), new Vector2(545, 1311), new Vector2(460, 1202),
+        new Vector2(375, 1093), new Vector2(290, 984), new Vector2(205, 875), new Vector2(120, 765), new Vector2(238, 740),
+        new Vector2(340, 770), new Vector2(440, 790), new Vector2(545, 795), new Vector2(655, 765), new Vector2(775, 700)
     };
     private static Vector2[] StarsOf(int page) => page == 0 ? Stars : page == 1 ? StarsCh2 : StarsCh3;
 
@@ -233,9 +243,12 @@ public class MapScreen : MonoBehaviour
     /// The truck parks on top of the day's circle, its wheels just overlapping the circle's top (owner, 24 November
     /// 2026: "Make the truck icon on level map smaller, always park the truck on top of the day icon, slightly overlap is
     /// fine"); `days` = the last day once the chapter is done.
+    /// A star day's size on the map, and whether a place on this page is one (the chapter's days 19 and 20; 27 December 2026).
+    private const float StarDaySize = 124f;
+    private bool IsStarPlace(int spot) => spot >= Mathf.Min(Chapter.DaysIn(page + 1), StarsOf(page).Length) - Chapter.BonusDaysIn(page + 1);
     private Vector2 Rest(int spot)
     {
-        var size = page == 0 && Chapter.Count >= 2 && spot == SpecialDay ? 190f : page == 1 && spot == SessionManager.Chapter2StarDay - 1 ? 150f : spot == truckToday ? 104f : 84f;   // the circle's (or star's) size, as in Build
+        var size = IsStarPlace(spot) ? StarDaySize : spot == truckToday ? 104f : 84f;   // the circle's (or star's) size, as in Build
         return new Vector2(0f, size / 2f + TruckH * 0.34f);
     }
     private const float TruckH = 84f;   // was 120
@@ -730,7 +743,7 @@ public class MapScreen : MonoBehaviour
         pillS.rectTransform.anchorMin = pillS.rectTransform.anchorMax = new Vector2(0f, 0f); pillS.rectTransform.pivot = new Vector2(0f, 0.5f);
         pillS.rectTransform.anchoredPosition = new Vector2(352f, 185f); pillS.rectTransform.sizeDelta = new Vector2(240f, 108f); Iced(pillS);
         var sIcon = NewImage("Star", pillS.rectTransform, starSprite); sIcon.raycastTarget = false; Place(sIcon.rectTransform, new Vector2(-56f, 2f), new Vector2(60f, 60f));
-        var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f)); OnIcing(pillS);
+        var sText = NewText("Amount", pillS.rectTransform, (sm != null ? sm.StarsAvailable : 0).ToString(), 52f, new Color(0.43f, 0.24f, 0.08f)); sText.alignment = TextAlignmentOptions.Center; starsAmount = sText; Place(sText.rectTransform, new Vector2(30f, 0f), new Vector2(120f, 70f)); OnIcing(pillS);
     }
 
     /// A tap on a place: an open chapter is driven to and entered; a locked one shows its unlock card; the one that is
@@ -939,7 +952,9 @@ public class MapScreen : MonoBehaviour
         var today = Mathf.Min(completed, days - 1);              // the next day to play
         var allDone = completed >= days;
         // day 9 of chapter 1 is the day that opens chapter 2: bigger, a glowing star, a dotted line to the arrow
-        var hasSpecial = page == 0 && Chapter.Count >= 2 && Stars.Length > SpecialDay;
+        // Not since 27 December 2026 (chapters of 20 days: the stars on the map are a chapter's two star days, 19 and 20;
+        // the gift stars of chapter 1's day 10 and chapter 2's day 8 are gone with their big stars)
+        var hasSpecial = false;
         var ceremonyDue = hasSpecial && sm != null && sm.Chapter2CeremonyDue;
         // No card by itself at day 9 (the player taps the big star day), nor right after day 9 is finished, when its star
         // waits. Later the card comes as on any day, star taken or not (23 November 2026).
@@ -949,16 +964,17 @@ public class MapScreen : MonoBehaviour
         pendingDay9Gift = hasSpecial && todayHere && sm != null && sm.Day9StarDue;
         pendingChapter2 = ceremonyDue && todayHere;
         pendingStar2 = page == 1 && todayHere && sm != null && sm.Chapter2StarDue;
-        var starDay2 = page == 1 ? SessionManager.Chapter2StarDay - 1 : -1;   // chapter 2's star day's place on this page
         day9Rect = null; truckRect = null; arrowImage = null; curveDots.Clear();
         // the chapter's last three days are bonus days: hidden until the day before them is reached, then they appear
         // once with their animation (owner, 24 November 2026)
         var bonusFrom = Mathf.Max(0, Mathf.Min(days, Stars.Length) - Chapter.BonusDaysIn(page + 1));
         // chapter 1: they appear when the day before them (day 9, the star day) is reached. Chapter 2 (owner, 29 November
         // 2026: "hide them in map but only show when player finishes day 6"): when its star day, day 6, is finished.
-        var revealAt = page == 1 ? SessionManager.Chapter2StarDay : bonusFrom - 1;
-        var bonusOpen = sm == null || completed >= revealAt;
-        var revealNow = bonusOpen && sm != null && !sm.BonusShown(page + 1) && todayHere && !allDone && today == revealAt;
+        // Since 27 December 2026 the last two days are the star days and are on the map from the start, drawn as stars
+        // (owner: "we would draw the map with these two days showing as star instead of red dots"): nothing is hidden
+        // and nothing appears in a show (RevealBonus is left for an older design)
+        var bonusOpen = true;
+        var revealNow = false;
         if (bonusOpen && sm != null && !revealNow && !sm.BonusShown(page + 1)) sm.MarkBonusShown(page + 1);   // past it already: no show
         bonusLines.Clear(); bonusDots.Clear(); bonusDay = null;
 
@@ -997,8 +1013,8 @@ public class MapScreen : MonoBehaviour
             var isToday = todayHere && !allDone && i == today;   // a page ahead of today has no today (21 October)
             var pos = P(Stars[i]);
             var special = hasSpecial && i == SpecialDay;
-            var star2 = i == starDay2;                              // chapter 2's star day: a star like day 9, a little smaller (its neighbours stand closer)
-            var size = special ? 190f : star2 ? 150f : isToday ? 104f : 84f;
+            var star2 = i >= bonusFrom;                             // a star day (19 and 20): a star, not a circle
+            var size = special ? 190f : star2 ? StarDaySize : isToday ? 104f : 84f;
             var dayStars = played && sm != null ? sm.GetLevelStars(first + i) : 0;
             if (special || star2)
             {
@@ -1021,7 +1037,7 @@ public class MapScreen : MonoBehaviour
             else if (played && dayStars >= 3) dot.color = new Color(1f, 0.98f, 0.9f);
             Place(dot.rectTransform, pos, new Vector2(size, size));
             if (isToday) { dot.gameObject.AddComponent<MapTodayBounce>(); GlowFx.Shine(dot); }   // today's circle bounces (owner, 13 October) and shines (C, 18 November 2026)
-            var label = NewText("Number", dot.rectTransform, (i + 1).ToString(),   /* the day inside this chapter: every chapter starts at 1 (23 November 2026) */ special ? 62f : star2 ? 50f : isToday ? 38f : 30f,
+            var label = NewText("Number", dot.rectTransform, (i + 1).ToString(),   /* the day inside this chapter: every chapter starts at 1 (23 November 2026) */ special ? 62f : star2 ? 40f : isToday ? 38f : 30f,
                 special || star2 ? new Color(0.43f, 0.24f, 0.08f) : isToday ? new Color(1f, 0.98f, 0.92f) : played ? new Color(0.43f, 0.24f, 0.08f) : new Color(0.47f, 0.43f, 0.39f));
             Stretch(label.rectTransform);
             label.rectTransform.offsetMax = new Vector2(0, 4f);
@@ -1039,13 +1055,10 @@ public class MapScreen : MonoBehaviour
             }
             if (i >= bonusFrom)
             {
-                // a bonus day wears a small gold star on its top, always
-                var badge = NewImage("BonusBadge", dot.rectTransform, starSprite); badge.raycastTarget = false;
-                Place(badge.rectTransform, new Vector2(size * 0.36f, size * 0.36f), new Vector2(40f, 40f));
-                if (!played && !isToday) dot.color = new Color(1f, 0.9f, 0.62f);
+                // a star day is a star itself (27 December 2026; a bonus day wore a small gold star on its circle before)
                 if (revealNow) { bonusDots.Add(dot.rectTransform); dot.rectTransform.localScale = Vector3.zero; }
             }
-            if (revealNow && i == (page == 1 ? starDay2 : bonusFrom - 1)) bonusDay = dot.rectTransform;   // the star day announces them
+            if (revealNow && i == bonusFrom - 1) bonusDay = dot.rectTransform;   // the star day announces them
             if (isToday) todayDay = first + i;
             if (played || isToday)
             {
@@ -1255,7 +1268,16 @@ public class MapScreen : MonoBehaviour
         pendingChapter2 = false;
     }
 
-    private System.Collections.IEnumerator StarGiftCard(bool chapter2 = false)
+    private System.Collections.IEnumerator StarDayGift(int day)
+    {
+        yield return StarGiftCard(false, day);
+        ShowStarCount();
+        if (popup == null && !leaving) OpenDay(day);
+    }
+    /// The stars pill shows the count again (after a gift star).
+    private void ShowStarCount() { if (starsAmount != null && SessionManager.Instance != null) starsAmount.text = SessionManager.Instance.StarsAvailable.ToString(); }
+    private TMPro.TextMeshProUGUI starsAmount;
+    private System.Collections.IEnumerator StarGiftCard(bool chapter2 = false, int starDay = -1)
     {
         ceremonyRunning = true;
         var card = new GameObject("StarGift", typeof(RectTransform)); card.transform.SetParent(canvasRect, false);
@@ -1282,7 +1304,7 @@ public class MapScreen : MonoBehaviour
         for (var t = 0f; t < 1f; t += Time.deltaTime / 0.25f) { go.transform.localScale = Vector3.one * BackOut(Mathf.Clamp01(t)); yield return null; }
         var w = 0f; var auto = GiftAutoSeconds > 0f ? GiftAutoSeconds : float.MaxValue;
         while (!pressed && w < auto) { w += Time.deltaTime; star.transform.localScale = Vector3.one * (1f + 0.06f * Mathf.Sin(w * 4f)); yield return null; }
-        if (SessionManager.Instance != null) { if (chapter2) SessionManager.Instance.GiveChapter2Star(); else SessionManager.Instance.GiveDay9Star(); }
+        if (SessionManager.Instance != null) { if (starDay >= 0) SessionManager.Instance.GiveStarDayStar(starDay); else if (chapter2) SessionManager.Instance.GiveChapter2Star(); else SessionManager.Instance.GiveDay9Star(); }
         // the paper goes; the star flies up and away (into the player's stars)
         var group = panel.gameObject.AddComponent<CanvasGroup>();
         star.transform.SetParent(cr, true); var from = star.rectTransform.anchoredPosition; var to = new Vector2(0f, canvasRect.rect.height * 0.5f - 200f);
@@ -1397,6 +1419,9 @@ public class MapScreen : MonoBehaviour
     private void OpenDay(int day)
     {
         if (popup != null || leaving) return;
+        // a star day gives one star the first time it is opened (owner, 27 December 2026: "we give one star on each of
+        // these two days when these days are clicked on for the first time"), on the gift card; then its card as on any day
+        if (SessionManager.Instance != null && SessionManager.Instance.StarDayGiftDue(day)) { if (!ceremonyRunning) StartCoroutine(StarDayGift(day)); return; }
         popup = new GameObject("DayPopup", typeof(RectTransform));
         var root = popup.GetComponent<RectTransform>();
         root.SetParent(canvasRect, false);
@@ -1506,7 +1531,7 @@ public class MapScreen : MonoBehaviour
             // After a finished day: the ad, then the Shop; the Shop's Next starts the chosen day
             CameFromDay = false;
             var ch = Chapter.Of(day); var again = sm != null && day - Chapter.FirstDay(ch) < sm.DaysDoneIn(ch);   // a day already done, picked right after a day: no ad here, as since 23 December 2026
-            if (InterstitialAdService.NewDayAdsOn && !again && AdDueBefore(day) && InterstitialAdService.Instance != null) InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
+            if (((InterstitialAdService.NewDayAdsOn && !again && AdDueBefore(day)) || Chapter.IsStarDay(day)) && InterstitialAdService.Instance != null)   /* a star day always has its ad (27 December 2026) */ InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
             else { InterstitialAdService.LogSkipped("afterDay", day, !InterstitialAdService.NewDayAdsOn ? "betweenOff" : "notDue"); SceneTransitionManager.Instance.TransitionToScene("Shop"); }   // not every day: every third (24 December 2026)
         }
         else
@@ -1521,6 +1546,8 @@ public class MapScreen : MonoBehaviour
             // 23 December 2026 (owner: "no between level ads but we will have ads on replay everytime"): a new day starts
             // with no ad (InterstitialAdService.NewDayAdsOn); a replay has one every time
             var newDayAd = InterstitialAdService.NewDayAdsOn && !replay && AdDueBefore(day);   // every third day (24 December 2026; every day from FirstAdDay before 23 December)
+            // a star day always has its ad (owner, 27 December 2026: "for bonus day we alwyas show ads before these two days")
+            if (Chapter.IsStarDay(day)) newDayAd = true;
             if (InterstitialAdService.Instance != null && (newDayAd || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day, replay);
             else { InterstitialAdService.LogSkipped("dayStart", day, InterstitialAdService.NewDayAdsOn ? "notDue" : "betweenOff"); toDay(); }   // logged too, so every day start has its ad chance in the data
         }

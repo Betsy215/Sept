@@ -75,7 +75,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         new Design { shape = 3, steps = "16",   day = 5, name = "Cabin with round windows", after = "61" },   // the owner's two cookie-style cabins since 23 December 2026 evening ("we had two cabin cookies with cookie style, not draft, use those two ... the ones without decos"; Store/cchapter_2026-12-23_cabins); the pink-hearts and heart-windows cabins went
         new Design { shape = 1, steps = "6450", day = 7, name = "Striped mitten", tag = "s" },   // yellow, blue and pink in any order, each as stripes (owner, 23 December 2026 afternoon: "the yellow, pink and blue colors can be put on in any order. Right now there is a rule of which one first, these colors should be all stripes"; pink went on only after blue before, as pink alone was the pink mitten's whole coat). From the pink mitten's day on, pink alone on a mitten is that coat again, and turns to stripes when yellow or blue joins it (Canon).   // the white cuff like the pink mitten's since 23 December 2026 (owner: "the mitten with multi color should also have a white section on the bottom same as the other one")
         new Design { shape = 2, steps = "102",  day = 9, name = "Chocolate gingerbread", after = "01 21" },   // no jar since 23 December 2026 (owner: "for chcolate gingerman, no blush, so we dont need deco, scarf is from red cream")
-        new Design { shape = 3, steps = "106",  day = 11, name = "Snowy cabin", after = "01 61" },   // days 7, 9 and 11 since the chapter has fifteen days (23 December 2026; they were days 6, 7 and 8)
+        new Design { shape = 3, steps = "106",  day = 10, name = "Snowy cabin", after = "01 61" },   // days 7, 9 and 10: day 10 since 27 December 2026 (twenty days; owner: new recipes "around half of the chapter"); day 11 of fifteen before
     };
     private static int openDay = 1;   // the chapter day whose designs are open (all from day 9 on); static since 23 December 2026: the pictures of part-made cookies follow it (Canon)
     /// Milk is the only drink at first; hot cocoa comes on its day as a new recipe (owner, 21 December 2026: "for chapter
@@ -205,7 +205,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private const int Creams = 7;
     /// Creams open along the days, like the shapes (owner: "in the initial game we would not have all of this"); the rack
     /// shows every slot, the ones not open yet as empty stands, "to show potentials". Provisional numbers.
-    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7 };
+    public static readonly int[] DayCreams = { 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7 };
     private const float BigBoardW = 365f, BinShows = 0.78f;   // (350 and the paper tray until 23 December 2026 night; bin 3 fills 0.78 of its picture)
     private float cocoaScale = 1f; private SpriteRenderer henBody;
     // was:   // the big board's width on the table; the part of the bin picture's width its bin fills
@@ -298,7 +298,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The chapter's ten days (owner, 18 December 2026: "we unlock shapes along the days"): the cookie shapes open
     /// (the first DayShapes of Shapes: day 3 brings the star, day 5 the round one, each with a "New cookie!" card the
     /// first time) and the customers to serve for three stars. Provisional numbers.
-    public static readonly int[] DayShapes = { 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 };   // the shapes of the designs open that day (Designs)
+    public static readonly int[] DayShapes = { 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4 };   // the shapes of the designs open that day (Designs)
     /// The customers to serve at the counter for three stars, by the chapter's day: fifteen days since 23 December 2026
     /// (12 main, 3 bonus; owner: "try to calculate how many cusotmer we need for each day"). From a model of the 150 s day
     /// (Docs/tools/c3_day_model.py: a walk-in every 10 s at most, 1.4 cookies an order, baking, a drink and a wipe for
@@ -306,7 +306,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// than half a customer, so the stars count the counter only. 6 on the first days (the average player gets three
     /// stars), 7 in the middle, 8 on the last main days, 9 on the bonus days. Two stars at 80 %, one at more than half
     /// (EndDay). Was 6,6,7,7,7,7,8,8,8,8,9,9 over twelve days (timing test of 21 December 2026).
-    public static readonly int[] DayGuests = { 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9 };
+    public static readonly int[] DayGuests = { 6, 6, 6, 7, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 9, 9, 9 };   // twenty days since 27 December 2026
     /// The stars go by the day's money, not by counted customers (owner, 23 December 2026 night: "use money to measure
     /// stars for chapter 3 so we don't have to count customers, for money, choose balance ... consider that most of
     /// customers sit on the table in a level"). The money = the day's tips: the counter's by speed ($ 1 to 5) and $ 5
@@ -319,7 +319,9 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// Day 7 asks less (a new recipe). Docs/economy-2026-12-23.md section 10.
     /// The day of 110 s (27 December 2026): every line about 0.7 of the 150 s day's (50, 55, 55, 60, 70, 70, 65, 70, 75 x 4,
     /// 80 x 3), so that the model's average and slow players keep the stars they had (Docs/tools/c3_110s.py).
-    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55 };
+    /// Twenty days since 27 December 2026: days 16 to 20 have more orders of two cookies (DayPlan.TwoCookies); their lines
+    /// and every round of them are in Docs/balance-20-days.md.
+    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55, 55, 55, 55, 55, 55 };
     public static int MoneyForStars = 35;
     public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target);
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
@@ -1362,7 +1364,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (first && tutDesign >= 0) { g.order.Add(new Item { kind = 0, design = tutDesign, shape = Designs[tutDesign].shape }); tutDesign = -1; tutGuest = g; }   // the tutorial's cookie
         else if (first)
         {
-            var cookies = Random.value < 0.6f ? 1 : 2;
+            var cookies = Random.value < DayPlan.TwoCookieShare(DayInChapter) ? 2 : 1;   // two cookies in four orders of ten; more on the chapter's last days (27 December 2026)
             for (var k = 0; k < cookies; k++)
             {
                 var it = RandomCookie();   // two cookies of one order are never the same

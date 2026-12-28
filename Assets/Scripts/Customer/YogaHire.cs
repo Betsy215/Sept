@@ -14,7 +14,7 @@ using UnityEngine;
 public class YogaHire : MonoBehaviour
 {
     public const string ItemName = "StarYoga";   // starts with "Star": the shop files it under the star tab
-    public const int StarPrice = 15;
+    public const int StarPrice = 25;   // 25 since 27 December 2026 (chapters of 20 days hold 62 stars; it was 15)
     public const float PoseSeconds = 4f;         // the tuning knob: how long she holds each pose
     public const float DayShare = 0.5f;          // she is there for at least this share of the day
     private const int Poses = 5;

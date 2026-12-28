@@ -52,8 +52,9 @@ public static class StarRule
     public const int MoneyTwoStarPercent = 70, MoneyOneStarPercent = 55;
     public static readonly int[][] DayMoney =
     {
-        new[] { 34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12; the last two are the bonus days)
-        new[] { 36, 45, 46, 46, 47, 50, 52, 54, 54, 54, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
+        // twenty days since 27 December 2026: days 13 to 20 have bigger orders more often (DayPlan); every round of these lines: Docs/balance-20-days.md
+        new[] { 34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12)
+        new[] { 36, 45, 46, 46, 47, 50, 52, 54, 54, 54, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
     };
 
     /// True on the days whose stars go by money here (chapter 3 has its own line, Chapter3Proto.DayMoney)

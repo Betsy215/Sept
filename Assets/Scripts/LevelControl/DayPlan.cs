@@ -1,0 +1,47 @@
+using UnityEngine;
+
+/// What makes a later day of a chapter harder (27 December 2026, chapters of 20 days). Owner: "the difficulty grows up
+/// gradually. It's fine, it stays the same for several days and goes up"; "The items in order is supposed to be random.
+/// We're not supposed to fix it to a certain amount in certain days"; never a day of only four-item orders; and "don't
+/// increase level time later in chapter, this does not count as difficulty increase". So a day's clock, pace and patience
+/// stay the level's own (Chapter.LevelSlotOf), and the plan only says how often an order of each size comes: an order's
+/// size is still drawn at random, bigger ones more often on later days. The tips a day asks for its stars are in
+/// StarRule.DayMoney (chapters 1 and 2) and Chapter3Proto.DayMoney. Every round of the numbers: Docs/balance-20-days.md.
+public static class DayPlan
+{
+    /// The chances of an order of 1, 2, 3 and 4 things, by the day in its chapter (from 1). Null: the level's own range,
+    /// every size alike (the days as they were before 27 December 2026).
+    private static readonly float[] Even234 = null;
+    private static readonly float[] More3 = { 0f, 3f, 4f, 3f };    // 3.0 things an order as before, fewer twos and fours apart
+    private static readonly float[] Bigger = { 0f, 2f, 4f, 4f };   // 3.2 things an order
+    private static readonly float[] Big = { 0f, 1f, 4f, 4f };      // 3.3 things an order
+    private static readonly float[][] Chapter1 =
+    {
+        Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234,   // days 1 to 10: the levels' own
+        Even234, Even234, Bigger, Bigger, Bigger, Big, Big, Big, Big, Big
+    };
+    private static readonly float[][] Chapter2 =
+    {
+        Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234,
+        Even234, Even234, Even234, Even234, Bigger, Bigger, Bigger, Bigger, Big, Big
+    };
+    public static float[] SizesOf(int dayIndex)
+    {
+        var c = Chapter.Of(dayIndex); var rows = c == 1 ? Chapter1 : c == 2 ? Chapter2 : null; if (rows == null) return null;
+        return rows[Mathf.Clamp(Chapter.DayInChapter(dayIndex) - 1, 0, rows.Length - 1)];
+    }
+    /// An order's size between the two (both included), by the day's chances; every size alike on a day without them.
+    public static int OrderSize(int min, int max, int dayIndex)
+    {
+        var w = SizesOf(dayIndex); var sum = 0f;
+        if (w != null) for (var n = min; n <= max; n++) sum += n >= 1 && n <= w.Length ? w[n - 1] : 0f;
+        if (w == null || sum <= 0f) return Random.Range(min, max + 1);
+        var r = Random.value * sum;
+        for (var n = min; n <= max; n++) { r -= n >= 1 && n <= w.Length ? w[n - 1] : 0f; if (r <= 0f) return n; }
+        return max;
+    }
+
+    /// Chapter 3: the share of counter orders with two cookies, by the day (0.4 on every day before 27 December 2026).
+    public static readonly float[] TwoCookies = { 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.4f, 0.5f, 0.5f, 0.5f, 0.55f, 0.55f };
+    public static float TwoCookieShare(int dayInChapter) => TwoCookies[Mathf.Clamp(dayInChapter - 1, 0, TwoCookies.Length - 1)];
+}

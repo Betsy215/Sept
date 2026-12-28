@@ -571,7 +571,7 @@ public class OrderSystem : MonoBehaviour
             // Random order items (clamp so min can never exceed max, e.g. a customer-specific minimum on a small level)
             var safeMax = Mathf.Max(1, maxItems > 0 ? Mathf.Min(maxItems, maxOrderItems) : maxOrderItems);
             var safeMin = Mathf.Clamp(minItems, 1, safeMax);
-            var orderSize = Random.Range(safeMin, safeMax + 1);
+            var orderSize = DayPlan.OrderSize(safeMin, safeMax, levelManager != null ? levelManager.CurrentDayIndex : SessionManager.Instance != null ? SessionManager.Instance.GetCurrentLevelIndex() : 0);   // at random; bigger ones more often on a chapter's later days (27 December 2026)
             for (var i = 0; i < orderSize; i++)
             {
                 var randomFood = activeFoodTypes[Random.Range(0, activeFoodTypes.Count)];   // duplicates allowed

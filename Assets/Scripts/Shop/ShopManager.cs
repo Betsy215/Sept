@@ -69,6 +69,7 @@ public class ShopManager : MonoBehaviour
         EnsureKitchenDecorCards();   // the kitchen's decorations, four coin cards (owner, 29 November 2026)
         EnsureCookieShopCards();     // chapter 3's three cookie upgrades (21 December 2026)
         EnsureIceCupCard();          // chapter 2's ice cream glasses, one card bought up to three times (27 December 2026)
+        EnsureChapter2Cards();       // chapter 2's faster waffle machine and bigger cookie batch (27 December 2026)
         EnsureCabinDecorCards();     // the cabin's decorations, eight coin cards (24 December 2026)
         EvenOutCharacterIcons();
         foreach (var card in GetAllShopItems()) ShopCookies.Dress(card);   // the cards' pictures as iced cookies (owner, 17 November 2026)
@@ -671,6 +672,7 @@ public class ShopManager : MonoBehaviour
         card != null && ((card.itemName == StarPackCardName && !StarPack.Available)   // only while the App Store offers it
                          || (card.itemName == RemoveAdsCardName && !RemoveAds.Available)   // same; and not while the between-days ad is off (29 November 2026)
                          || ((CookieShop.Is(card.itemName) || CabinDecor.Is(card.itemName)) && Chapter.Count < 3)        // chapter 3's cards only in a game that has chapter 3
+                         || (Chapter2Shop.Is(card.itemName) && Chapter.Count < 2)
                          || System.Array.IndexOf(RemovedCards, card.itemName?.Trim()) >= 0);
 
     /// The chapters a card's item works in (owner, 21 December 2026: "double check the shop items before we release. Make
@@ -686,6 +688,7 @@ public class ShopManager : MonoBehaviour
         var name = c.itemName?.Trim(); var upgrade = c.upgradeFoodType?.Trim();
         if (name == CookieShop.Oven) return null;                                      // the third oven: every chapter's kitchen (owner, 23 December 2026)
         if (CookieShop.Is(name) || CabinDecor.Is(name)) return Ch3Only;                // the cookie cafe's own upgrades and its cabin's decorations
+        if (Chapter2Shop.Is(name)) return Ch2Only;                                     // the beach's waffle machine and cookies
         var food = SessionManager.ChapterOfFood(c.itemType == ItemType.Upgrade ? upgrade : name);
         if (food > 0) return food == 1 ? Ch1Only : food == 2 ? Ch2Only : Ch3Only;       // a chapter-only food (SessionManager.FoodChapter): the extra coffee cup
         if (c.itemType == ItemType.Upgrade && upgrade == IceCreamStation.CupUpgrade) return Ch2Only;   // the ice cream station's glasses
@@ -709,6 +712,7 @@ public class ShopManager : MonoBehaviour
             foreach (var u in SessionManager.UpgradeDays) if (u.card == "IceCreamUpgrade") return "After day " + (u.day - 1);
             return "Not yet";
         }
+        if (name == Chapter2Shop.Batch && SessionManager.Instance != null && !SessionManager.Instance.IsFoodItemPurchased("Cookies")) return "After day " + (Chapter2Shop.CookiesDay - 1);   // the cookies come on chapter 2's day 6
         if (name == "Candies" && !CandyGift.ShopOpen) return "After day " + (CandyGift.Day + 1);
         if (name == CookieShop.Board && !CookieShop.BoardOpen) return "After day 2";
         if (name == CookieShop.Oven && SessionManager.Instance != null && SessionManager.Instance.OvensOwned < 2) return "After 2nd oven";   // the third oven after the second (23 December 2026 evening)
@@ -1430,6 +1434,34 @@ public class ShopManager : MonoBehaviour
     }
 
     /// Chapter 3's cookie upgrades (CookieShop), coin cards cloned from the Candies card like the kitchen decorations.
+    /// Chapter 2's faster waffle machine and bigger cookie batch (Chapter2Shop), coin cards cloned from the Candies card
+    /// like chapter 3's.
+    private void EnsureChapter2Cards()
+    {
+        if (itemContainer == null || Chapter.Count < 2) return;
+        ShopItemController template = null;
+        foreach (var c in GetAllShopItems()) if (c != null && c.itemName == "Candies") { template = c; break; }
+        if (template == null) return;
+        foreach (var d in Chapter2Shop.Defs)
+        {
+            var have = false; foreach (var c in GetAllShopItems()) if (c != null && c.itemName == d.name) { have = true; break; }
+            if (have) continue;
+            var go = Instantiate(template.gameObject, template.transform.parent);
+            go.name = d.name; go.SetActive(true);
+            var card = go.GetComponent<ShopItemController>();
+            card.itemName = d.name; card.itemType = ItemType.Decor; card.price = d.price; card.isPurchased = false;
+            card.upgradeFoodType = ""; card.specialNote = "";
+            card.popupInfoText = Money.Format(d.price) + "\n" + d.words;
+            card.purchaseButtonText = Money.Format(d.price);
+            var icon = Resources.Load<Sprite>(d.icon);
+            var iconT = go.transform.Find("ItemIcon"); var img = iconT != null ? iconT.GetComponent<Image>() : null;
+            if (img != null && icon != null) { img.sprite = icon; img.preserveAspect = true; }
+            var priceT = go.transform.Find("PriceText"); var price = priceT != null ? priceT.GetComponent<TextMeshProUGUI>() : null;
+            if (price != null) price.text = Money.Format(d.price);
+            if (!popupNames.ContainsKey(d.name)) popupNames[d.name] = d.shownName;
+        }
+    }
+
     private void EnsureCookieShopCards()
     {
         if (itemContainer == null) return;

@@ -9,7 +9,7 @@ using UnityEngine;
 public static class KitchenSpeed
 {
     public const string ItemName = "StarKitchen";   // starts with "Star": the shop files it under the star tab
-    public const int StarPrice = 15;
+    public const int StarPrice = 25;   // 25 since 27 December 2026 (chapters of 20 days hold 62 stars; it was 15)
     public const float Faster = 0.75f;              // a wait takes three quarters of its time
 
     public static bool Owned => SessionManager.Instance != null && SessionManager.Instance.OwnsStarItem(ItemName);
