@@ -321,7 +321,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// 80 x 3), so that the model's average and slow players keep the stars they had (Docs/tools/c3_110s.py).
     /// Twenty days since 27 December 2026: days 16 to 20 have more orders of two cookies (DayPlan.TwoCookies); their lines
     /// and every round of them are in Docs/balance-20-days.md.
-    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55, 55, 55, 55, 55, 55 };
+    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55, 58, 58, 60, 60, 62 };   // days 16 to 20 raised from 55 on the robots' days (27 December 2026, Docs/balance-20-days.md)
     public static int MoneyForStars = 35;
     public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target);
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).

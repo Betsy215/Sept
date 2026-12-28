@@ -1,5 +1,14 @@
 # 08 Map and chapters
 
+> **On the branch since 27 December 2026 (not live): 20 days a chapter.** `Chapter.DaysPerChapter = {20, 20, 20}`, day indexes
+> 0-19, 20-39, 40-59; days 19 and 20 of every chapter are star days (`Chapter.IsStarDay`): a star on the level map
+> (`MapScreen.IsStarPlace`, always shown, `Stars` / `StarsCh2` / `StarsCh3` hold 20 places each), an ad before them always
+> (`MapScreen.PlayDay`), one star at the first opening (`StarDayGiftDue`, `GiveStarDayStar`, `starDayGifts`, the gift card).
+> The gift stars of chapter 1's day 10 and chapter 2's day 8 are gone (`Day9StarDue`, `Chapter2StarDue` answer false), and no
+> bonus days are revealed any more. A door costs 25 stars (`Chapter2StarPrice`, `Chapter3StarPrice`) and 500 / 1,000 coins.
+> Saves: `SessionManager.MigrateToTwentyDays`. Where the text below says 12 or 15 days, day 10 or day 8 star days, bonus days
+> or 15 stars, it describes the live game (2026.12.25). The balance: `Docs/balance-20-days.md`.
+
 Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (the chapter 3 release); chapter
 lengths, which chapter is open and chapter 3's days on 23 December 2026. Paths are under `Assets/Scripts`. The live
 game's rules (up to 2026.12.17) are in the last section.

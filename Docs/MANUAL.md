@@ -54,14 +54,18 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   chapter 2 day 1 Ice cream, 3 Coconut, 6 Cookies; `UpgradeDays`: chapter 2 day 8 the big ice cream station, four wells
   from that morning, `UpgradeComesToday`). Bread, Coffee, Apple chapter 1 only; the menu book is look-only.
   `systems/03`, `systems/05`, `Docs/recipe-flow-plan.md` (plan and log).
-- **Chapter lengths**: chapters 1 and 2 have 12 days (10 main + 2 bonus, 21 December 2026), chapter 3 has 15 (12 main
-  + 3 bonus, 23 December 2026): `Chapter.DaysPerChapter = {12, 12, 15}`, `BonusDaysIn`, `MainDaysIn`; `Count` = 3 in
-  every build. Running day indexes: chapter 1 0-11, chapter 2 12-23, chapter 3 24-38 (the last chapter, so its longer
-  run moved no save index); a store save is moved once by `MigrateLiveToTwelveDays` (chapter 2's old days 13-16
-  dropped, their stars kept), test-build saves by `MigrateToRecipeFlow` + `MigrateToTwelveDays`. Star days: chapter 1
-  day 10, chapter 2 day 8. `systems/08`.
+- **Chapter lengths (on the branch since 27 December 2026, not live; the live game has 12, 12 and 15 days)**: every chapter
+  has 20 days, 18 and two star days (19 and 20): `Chapter.DaysPerChapter = {20, 20, 20}`, `BonusDaysIn` = 2, `IsStarDay`.
+  Running day indexes: chapter 1 0-19, chapter 2 20-39, chapter 3 40-59. A star day is a star on the level map, always has an
+  ad before it, and gives one star the first time it is opened (`SessionManager.StarDayGiftDue` / `GiveStarDayStar`, the map's
+  gift card); the gift stars of chapter 1's day 10 and chapter 2's day 8 are gone. A save of the 12/12/15 layout is moved once
+  by `MigrateToTwentyDays` (`daysVersion` 2; the older migrations run first and count in the old layout through
+  `Chapter.CountInTwelveDays`). Days 13 to 20 play the level of the chapter's last older day (`Chapter.LevelSlotOf`) with
+  bigger orders more often (`DayPlan`); a day's clock does not grow (owner). **Balance, prices, every test round:
+  `Docs/balance-20-days.md`** (tools `Docs/tools/balance20`, robots `Docs/tools/autoplay/driver_20.py`, `driver_20c3.py`).
+  `systems/08`.
 - **The game map**: the menu and the tutorial open a country painting with one place per chapter; chapters 2 and 3
-  open for 15 stars each plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
+  open for 25 stars each (15 in the live game) plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
   2026, a number to test), in either order (`SessionManager.StarPrice`), **always paid** since 27 December 2026 (owner:
   "chapters always needs to be unlocked with star and coins, besides chapter 1"; up to 2026.12.25 finishing a chapter opened
   the next for nothing; older saves keep what was open, `KeepOpenChapters`); the unlock card shows the two prices and the
@@ -305,7 +309,7 @@ How real players get through the days is on the report's Player data page (`play
   grow back; the blender refills the ice cream wells (`KitchenBlender`). **Kitchen arrangement** (`KitchenArrange`):
   blender, board, whisk, basket, cake, coffee bags, baking tray, mixer and juice can be moved on the counter top
   (cabinet openings snap); a red piece keeps Ready off. Tap-me glows on usable things (`KitchenGlow`, `GlowFx`).
-  The **Kitchen upgrade** (15 stars, `KitchenSpeed.Factor` 0.75) makes every kitchen wait a quarter shorter.
+  The **Kitchen upgrade** (25 stars, `KitchenSpeed.Factor` 0.75) makes every kitchen wait a quarter shorter.
 - **Chapter 2 foods:** **Ice cream** (`IceCreamStation` on the table, no purchase): wells of four scoops per flavour,
   two flavours until the "Two more flavours" card (900, `IceCreamUpgrade`); cones from a row of six refilled by the
   waffle machine behind the station (tap: a session bakes two); build a cone by tapping wells (up to three scoops), a
@@ -316,11 +320,14 @@ How real players get through the days is on the report's Player data page (`play
   (Coins first). Every card is an iced cookie; a bought cookie is eaten in bites with a crunch and the item leaves the
   shop for the book (`ShopManager.IsOwned`; candies, the star pack and the oven card until three ovens stay). NEW tags
   on unseen cards and tabs (`NewTag`); cards the player cannot afford show a red price and do not open. Locked cards
-  show a padlock: Chef (20 stars) "Coming soon" and Dining table (12 stars, "Opens with chapter 3"). Coin prices (chapter 1): Juice 110,
-  Candies 100, Apple 300, Grandma 380, Extra cup 380, PotGreen 450, Cookies 600, Coffee machine 650, Chef customer 700,
-  Choux 800, PotFlowers 900, Cake 1000, Businessman 1400 (the yoga customer card 220); chapter 2 adds Coconut 700,
-  Oven 500 (x2), Two more flavours 900. Stars tab: the **yoga lady** (staff, 15 stars, `YogaHire`: poses in the
-  background, each finished pose fills every waiting customer to full), Kitchen upgrade 15. $ tab: Remove Ads US$1.99
+  show a padlock: Chef (20 stars) "Coming soon" and Dining table (20 stars, "Opens with chapter 3"). Coin prices on the branch (set by the balance of the 20-day chapters,
+  `Docs/balance-20-days.md`): sold from chapter 1 on Yoga coach 130, Rug 140, Coffee plates 160, Green plant 180, Counter top
+  230, Second oven 240, Third oven 240 (after the second), Coffee machine 260, Rail 260, Chef 290, Shelf 300, Flower pot 360
+  (all as live); chapter 2 Ice cream cups 100 / 160 / 220 (one card, `ShopManager.IceCupPrices`), Faster waffles 240 and
+  Bigger batch 280 (`Chapter2Shop`); chapter 3 Extra mug 100, Winter dolls 140, Big tray 150, Baking sheet 150, Snow globe 160; a star
+  for 700 coins. Foods and the other customers come by day, not from the shop. Stars tab: the **yoga lady** (staff, 25 stars,
+  `YogaHire`: poses in the background, each finished pose fills every waiting customer to full), Kitchen upgrade 25, Dining
+  table 20, Night light 5 (live: 15, 15, 12, 3). $ tab: Remove Ads US$1.99
   (`RemoveAds`, stops the between-days ad only) and 15 Stars US$0.99 (`StarPack`, consumable), shown only while the
   App Store offers them; Restore purchases.
 - **The book** (button above the shop's up arrow): a red book with three tabs: Journal (milestone pages, earned by
@@ -444,7 +451,7 @@ card in Next and the cards beside it): the star numbers (`DayMoney`), four balan
 do little in chapter 3, money and stars pile up; nothing changed), two missing sounds, the tutorial's words.
 
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
-GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and 1000 coins (always, since 27 December 2026).
+GameSceneOne by `Chapter3Proto`; opened on the game map for 25 stars and 1000 coins (always, since 27 December 2026).
 
 - **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney` shrank with it: $ 35 to $ 55, `Docs/tools/c3_110s.py`), no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one

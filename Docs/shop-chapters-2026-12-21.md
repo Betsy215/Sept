@@ -1,5 +1,10 @@
 # Shop cards by chapter (table brought up to date 24 December 2026)
 
+> **Prices on the branch since 27 December 2026 (not live), from the balance of the 20-day chapters
+> (`Docs/balance-20-days.md`):** the old cards keep their prices (a raise of a third was tried and dropped); new in chapter 2: Faster waffles 240, Bigger batch 280 (`Chapter2Shop`; locked with
+> chapter 2, the batch until the cookies come after day 5; kept in `kitchenDecor`, so they add no patience). Stars: yoga lady
+> 25, kitchen upgrade 25, dining table 20, night light 5, a door 25. The tables below hold the live prices where they differ.
+
 Owner, 21 December 2026: "double check the shop items before we release. Make sure the items that are not usable in a
 chapter getting locked, but I want to list all of them ... you need to decide for me."
 

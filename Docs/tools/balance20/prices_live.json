@@ -1,0 +1,112 @@
+{
+ "cards": {
+  "1": [
+   [
+    "Yoga coach",
+    130
+   ],
+   [
+    "Rug",
+    140
+   ],
+   [
+    "Coffee plates",
+    160
+   ],
+   [
+    "Green plant",
+    180
+   ],
+   [
+    "Third oven",
+    240
+   ],
+   [
+    "Counter top",
+    230
+   ],
+   [
+    "Rail",
+    260
+   ],
+   [
+    "Second oven",
+    240
+   ],
+   [
+    "Flower pot",
+    360
+   ],
+   [
+    "Coffee machine",
+    260
+   ],
+   [
+    "Shelf",
+    300
+   ],
+   [
+    "Chef",
+    290
+   ]
+  ],
+  "2": [],
+  "3": [
+   [
+    "Extra mug",
+    100
+   ],
+   [
+    "Big tray",
+    150
+   ],
+   [
+    "Baking sheet",
+    150
+   ]
+  ]
+ },
+ "door": {
+  "2": [
+   15,
+   0
+  ],
+  "3": [
+   15,
+   0
+  ]
+ },
+ "days": {
+  "1": 12,
+  "2": 12,
+  "3": 15
+ },
+ "gifts": [
+  [
+   10,
+   1
+  ],
+  [
+   8,
+   2
+  ]
+ ],
+ "stars": [
+  [
+   "Night light",
+   3
+  ],
+  [
+   "Dining table",
+   12
+  ],
+  [
+   "Yoga lady",
+   15
+  ],
+  [
+   "Kitchen upgrade",
+   15
+  ]
+ ]
+}

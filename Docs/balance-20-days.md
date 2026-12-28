@@ -114,3 +114,78 @@ Starting numbers, not tested yet:
   2:4:4, days 19 and 20 1:4:4; chapter 3 two-cookie orders 0.4 -> 0.5 on days 16 to 18, 0.55 on 19 and 20.
 - Star lines of the new days: the twelfth day's ($ 50, $ 56, chapter 3 $ 55).
 - Cards: waffle $ 180, batch $ 200, cups $ 100 / 160 / 220. Doors: 25 stars + $ 500 / $ 1,000.
+
+### Round 2, 27 December 2026 (night): the model of all 60 days; the old card prices stay
+
+Tools: `Docs/tools/balance20/table20.py` (a table day), `days20.py` (the 40 table days as the game has them), `econ20.py` (a whole
+game: tips, stars, pay, the cheapest card first, the doors), `prices_*.json` (a price set each), `robots20.py` (the robots' days
+beside the model's). Four paces, seconds between taps and seconds lost on a kitchen trip: quick 0.45 / 2.0, steady 0.60 / 2.8,
+real 0.80 / 3.5, slow 1.30 / 5.0.
+
+**The "real" pace is the store's players.** The model on the live game (12, 12 and 15 days, `prices_live.json`): chapter 1 1.8
+stars and $ 178 a day, chapter 2 1.3 stars and $ 142. The store's players at their first tries: 1.9 and $ 179, 1.4 and $ 140
+(Player data, 4 and 3 players: thin, but it fits).
+
+**What the shop sells where** (`ShopManager.UsableChapters`; a first run of this round had it wrong and raised prices for
+nothing): from chapter 1 on, twelve cards: Yoga coach 130, Rug 140, Coffee plates 160, Green plant 180, Counter top 230, Second
+oven 240, Third oven 240 (after the second), Coffee machine 260, Rail 260, Chef 290, Shelf 300, Flower pot 360: $ 2,790. Chapter 2
+adds its five (three cups, the waffle machine, the batch), chapter 3 its five (mug, dolls, tray, sheet, globe).
+
+| Real pace | Live game (12, 12, 15 days) | 20 days, old prices, new cards 240 and 280 | 20 days, a raise of a third (tried, dropped) |
+|---|---|---|---|
+| The stars for chapter 2 are there | day 8 of 12 | day 14 of 20 | day 14 |
+| Chapter 2 opened (stars and coins) | day 8 | day 15 | day 16 |
+| The last of the twelve cards bought | chapter 2, day 4 (41 % of the game) | chapter 1, day 19; chapter 2's own by its day 5 (42 %) | chapter 2, day 16 (60 %) |
+| Chapter 3 opened | chapter 2, day 5 | chapter 2, day 10 (held by stars) | day 13 (three days of saving) |
+| Coins left after chapters 1, 2, 3 | $ 170, 1,390, 4,900 | $ 300, 1,700, 6,200 | $ 340, 680, 5,200 |
+| Stars a day, days 1 to 12 / 13 to 20 | 1.8 and 1.3 | chapter 1 1.8 / 1.6, chapter 2 1.7 / 1.3 | 1.8 / 1.5, 1.5 / 1.3 |
+
+**Decision: the old card prices stay.** The longer chapter pays more, but the shelf was never bought out inside chapter 1: with 20
+days it is, about where the game is 41 % played today. A raise of a third (Green plant 200, Counter top 280, Second oven 360,
+Coffee machine 450, Chef 600, Rail 340, Flower pot 420, Shelf 460) made the door wait for coins (two to three days) and the helpers
+come later; the owner wants the door held by stars and today's feel kept. New cards: Faster waffles $ 240, Bigger batch $ 280
+(started at 180 and 200; they are the only things chapter 2 adds beside the cups). Doors: 25 stars + $ 500, 25 stars + $ 1,000.
+Coins pile up from chapter 2 on, as they do today (the one good store player had $ 6,203 left after 37 days); the owner sees them
+going to later chapters' doors ("much more expensive to unlock chapters later in game. but that;s for later").
+
+**The other paces** (model, final prices): quick opens chapter 2 on day 11 and chapter 3 on its day 8, three stars on 66 % of
+chapter 1's days (live 71 %) and 82 % of chapter 2's (live 60 %: the waffle machine and the batch are worth most to a fast
+player); steady day 12 and day 5, three stars on 24 % and 35 % (live 36 % and 28 %); slow has no star on about half of chapter 1's
+days and 58 % of chapter 2's (live 50 % and 64 %) and needs replays for the door, as today.
+
+**Days 13 to 20** (model, per day): chapter 1 quick 55 to 68 % three-star days (days 8 to 12: 68 to 85 %), real 1.4 to 1.8 stars
+(1.7 to 1.9); chapter 2 quick 57 to 80 % (80 to 90 %), real 1.1 to 1.4 with no star on 10 to 18 % of the last four days
+(1.5 to 1.6, 2 to 10 %). A gentle rise, steepest on chapter 2's last days. The lines of days 13 to 20 stay at day 12's in chapters 1 and 2
+(50, 56); chapter 3's last five days: round 3.
+
+### Round 3, 27 December 2026 (night): two robots through all 60 days, first run
+
+`Docs/tools/autoplay/driver_20.py` and `driver_20c3.py` (made by `Docs/tools/balance20/mkrobots.py`), real pace and quick pace, one
+window-less editor each. Logs: `Captures/b20/run1/`. **Played with the raise of a third that round 2 dropped**, so nothing here
+tests the final prices.
+
+**A fault in the test, found at its end:** both editors kept one saved game (the same product name on one Mac), so after each restart
+one robot went on with the other's game: the real pace took the quick one's on chapter 1's day 3 (one star and one card apart) and
+at chapter 3's start (82 stars and $ 983 instead of 64 and $ 451); the quick pace took the real one's at chapter 2's start (32 stars
+instead of 48, no yoga lady). Tips a day by pace still stand; wallets, stars, door days and the shelf after such a restart do not, and
+the quick pace's chapter 2 was played without what it had bought. The second editor has its own product name since (`FTC20B`, in the
+scratch copy only).
+
+| Tips a day | Robot | Model |
+|---|---|---|
+| Real pace, chapter 1, days 1 to 12 / 13 to 20 | 36.2 / 35.1 | 36.4 / 35.0 |
+| Real pace, chapter 2, days 1 to 12 / 13 to 20 | 37.2 / 36.4 | 35.3 / 37.6 |
+| Quick pace, chapter 1, days 1 to 12 / 13 to 20 | 46.8 / 47.1 | 47.5 / 48.7 |
+| Quick pace, chapter 2 (the wrong game, see above) | 47.6 / 54.0 | 54.4 / 58.6 |
+
+- The model holds for the real pace within about $ 2 a day. (Each chapter 2 mean of the first 12 days counts one broken try of day 1, $ 5.)
+- Played for the first time: days 13 to 20 of every chapter, the star days (gift star by the map's own card, four of four in each
+  game), the bigger orders, the new cards, chapter 3's days 16 to 20. No error in the console.
+- The two days that never started (day 2, chapter 2's day 1) were the robot's: it did not close the new recipe's card, which comes
+  after Ready since 26 December.
+- **Chapter 3's days 16 to 20 were no harder than day 5**: the real pace made $ 58 to 74 there against a line of 55 and had three stars
+  on 19 of 20 days. The lines of days 16 to 20 are now **58, 58, 60, 60, 62** (were 55). Model, real pace: three stars on 88 % of
+  day 15, 68 to 75 % of days 16 to 18, 42 % and 28 % of 19 and 20; the slow pace's last days stay about as hard as its day 15.
+  60, 60, 62, 65, 65 was tried and dropped: the slow pace had no star on 75 to 85 % of those days.
+
+**Run 2** (final prices, own saved games, the raised lines) follows below.

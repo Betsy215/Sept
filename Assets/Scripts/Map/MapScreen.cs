@@ -32,7 +32,7 @@ public class MapScreen : MonoBehaviour
         // page and the tail curling up at the bottom left to the sting, days 19 and 20 (Docs/tools/balance20/map20.py lays
         // the places out and checks that no day sits on another day's stars). Twelve days before: 640,730 760,570 880,435
         // 965,530 800,710 700,830 615,950 535,1120 480,1330 380,1510 230,1520 165,1400.
-        new Vector2(640, 730), new Vector2(736, 617), new Vector2(815, 512), new Vector2(895, 432), new Vector2(959, 544),
+        new Vector2(620, 725), new Vector2(736, 617), new Vector2(815, 512), new Vector2(895, 432), new Vector2(959, 544),
         new Vector2(887, 639), new Vector2(802, 726), new Vector2(724, 820), new Vector2(649, 915), new Vector2(578, 1019),
         new Vector2(535, 1130), new Vector2(502, 1243), new Vector2(474, 1356), new Vector2(397, 1441), new Vector2(317, 1502),
         new Vector2(230, 1525), new Vector2(154, 1427), new Vector2(168, 1307), new Vector2(252, 1222), new Vector2(361, 1180)

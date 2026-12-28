@@ -1,5 +1,10 @@
 # 05 Money, stars, the save and the shop
 
+> **On the branch since 27 December 2026 (not live):** chapters of 20 days (`systems/08`), `StarRule.DayMoney` holds 20 lines a
+> chapter, `DayPlan` sets the chances of an order's size on days 13 to 20 and chapter 3's share of two-cookie orders, the save
+> has `daysVersion` (2) and `starDayGifts`, and chapter 2 has two new coin cards (`Chapter2Shop.Defs`;
+> prices in `Docs/shop-chapters-2026-12-21.md`). Every test round: `Docs/balance-20-days.md`.
+
 Last verified against the code: 26 November 2026; money, save, stars and shop sections updated to branch
 `worktree-recipe-flow` (the chapter 3 release) on 21 December 2026; chapter 3's money, stars and shop cards on 23 December 2026. Paths are under `Assets/Scripts`. Prices and sale values are on
 the report's Mechanisms page; the cards' prices live in `Assets/Scenes/Shop.unity`.
