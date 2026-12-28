@@ -65,6 +65,15 @@ public partial class Chapter3Proto
         while (tutGuest != null && !tutGuest.waiting && running) yield return null;   // walked up, the bubble shows
         yield return new WaitForSeconds(0.8f);
 
+        // ---- their snowflakes, as chapter 1 explains the flowers (28 December 2026; owner: "we will need to adjust the tutorial text") ----
+        if (tutGuest != null && tutGuest.flakes != null)
+        {
+            var flakes = tutGuest.flakes; flakes.flaunt = true;
+            yield return Sticker("These snowflakes show\ncustomer's patience level", () => flakes.root);
+            yield return Sticker("They melt slowly.\nServe before they are gone!", () => flakes.root);
+            flakes.flaunt = false;
+        }
+
         // ---- the kitchen, shown by itself: the ovens and the big milk; then back to the counter ----
         var ksm = KitchenSceneManager.Instance;
         if (ksm != null && !ksm.IsKitchenOpen) ksm.OpenKitchen();
@@ -218,7 +227,7 @@ public partial class Chapter3Proto
     {
         "We arrived in our cabin in the woods!",
         "Here things are little different.",
-        "Customers have patience forever in the warm and cozy cabin",
+        "Customers are more patient in the warm and cozy cabin",   // "have patience forever" until the snowflakes of 28 December 2026
         "However, people wait outside to get in,",
         "Serve fast so we serve more customers!",
         "Are you ready to make crispy cookies?",

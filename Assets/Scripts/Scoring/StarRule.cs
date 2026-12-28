@@ -71,10 +71,15 @@ public static class StarRule
     public static int LineOf(int dayIndex) => Chapter.Of(dayIndex) <= DayMoney.Length ? MoneyTarget(dayIndex)
         : Chapter3Proto.DayMoney[Mathf.Clamp(Chapter.DayInChapter(dayIndex) - 1, 0, Chapter3Proto.DayMoney.Length - 1)];
 
-    /// The tips needed for that many stars (1 to 3) against a three-star line
-    public static int MoneyLine(int target, int stars) =>
-        stars >= 3 ? target : Mathf.RoundToInt(target * (stars == 2 ? MoneyTwoStarPercent : MoneyOneStarPercent) / 100f);
+    /// Chapter 3's one star asks less of its line (28 December 2026): the cabin serves one customer at a time, so a slow player
+    /// makes half of an average one's tips there (three quarters at the truck and the beach); at 55 % of the raised lines they
+    /// would stand still on nearly every late day (Docs/balance-20-days.md, round 4).
+    public const int CabinOneStarPercent = 40;
 
-    public static int MoneyStars(float tips, int target) =>
-        tips >= MoneyLine(target, 3) ? 3 : tips >= MoneyLine(target, 2) ? 2 : tips >= MoneyLine(target, 1) ? 1 : 0;
+    /// The tips needed for that many stars (1 to 3) against a three-star line
+    public static int MoneyLine(int target, int stars, bool cabin = false) =>
+        stars >= 3 ? target : Mathf.RoundToInt(target * (stars == 2 ? MoneyTwoStarPercent : cabin ? CabinOneStarPercent : MoneyOneStarPercent) / 100f);
+
+    public static int MoneyStars(float tips, int target, bool cabin = false) =>
+        tips >= MoneyLine(target, 3) ? 3 : tips >= MoneyLine(target, 2) ? 2 : tips >= MoneyLine(target, 1, cabin) ? 1 : 0;
 }

@@ -959,7 +959,7 @@ public class LevelManager : MonoBehaviour
         label.text = "Earn a star to open the next day";
         if (chapter3 || StarRule.MoneyDay(currentLevelIndex))
         {
-            label.text = Money.Format(StarRule.MoneyLine(StarRule.LineOf(currentLevelIndex), 1)) + " in tips opens the next day";
+            label.text = Money.Format(StarRule.MoneyLine(StarRule.LineOf(currentLevelIndex), 1, chapter3)) + " in tips opens the next day";
         }
     }
 

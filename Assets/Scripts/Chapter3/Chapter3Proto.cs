@@ -31,7 +31,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     public static int GuestsPerDay = 8;
     public static float SpawnGap = 10f;               // seconds between customers walking in (when the spot is free)
     /// A second way to play, switched on the start card (owner, 20 December 2026: "I am thinking we would remove the
-    /// patient system for this chapter, and since we have a fixed amount of time per day ..."): nobody has a waiting
+    /// patient system for this chapter, and since we have a fixed amount of time per day ..."; since 28 December 2026 the
+    /// counter customer has four snowflakes and walks off without them, Chapter3Flakes): nobody has a waiting
     /// bar and nobody leaves unserved; the day lasts DaySeconds; customers keep walking in SpawnGap after the last
     /// one, whenever the counter is free; the stars go by the day's money (DayMoney, 23 December 2026; they counted
     /// the customers served at the counter against GuestsPerDay before).
@@ -219,7 +220,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     private class Guest
     {
         public string who; public RectTransform rt; public Image img; public List<Item> order = new List<Item>();
-        public float patience, patienceMax, since; public int seat = -1, visit; public RectTransform bubble, bar; public bool waiting, whole = true;
+        public float patience, patienceMax, since, back; public FlakeRow flakes; public int seat = -1, visit; public RectTransform bubble, bar; public bool waiting, whole = true;
         public bool sitting, eating; public Vector2 sitAt;   // sitting: shown in its seated picture (Customers/Winter/Sit), sitAt its place
     }
 
@@ -292,7 +293,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     public static bool DayOn;
     private static LevelManager openFor; private LevelManager level;
     private bool Real => level != null;
-    /// Tips (no waiting bars in this chapter): $ 1 to $ 5 by how fast the counter order was served, against this many
+    /// Tips (the snowflakes show this time, Chapter3Flakes): $ 1 to $ 5 by how fast the counter order was served, against this many
     /// seconds (and more per further cookie); the drink at the seat: $ 2 within SeatTipFast seconds, else $ 1.
     public static float TipSeconds = 45f, TipSecondsPerExtra = 25f, SeatTipFast = 10f;
     /// The chapter's ten days (owner, 18 December 2026: "we unlock shapes along the days"): the cookie shapes open
@@ -310,8 +311,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// The stars go by the day's money, not by counted customers (owner, 23 December 2026 night: "use money to measure
     /// stars for chapter 3 so we don't have to count customers, for money, choose balance ... consider that most of
     /// customers sit on the table in a level"). The money = the day's tips: the counter's by speed ($ 1 to 5) and $ 5
-    /// for each table cleaned. Three stars at this many dollars, two at 70 %, one at 55 % (StarRule.MoneyLine, the same
-    /// shares as chapters 1 and 2 since 24 December 2026; it was 80 % and more than half).
+    /// for each table cleaned. Three stars at this many dollars, two at 70 %, one at 40 % (StarRule.MoneyLine;
+    /// one star asked 55 %, as in chapters 1 and 2, from 24 to 28 December 2026).
     /// Raised on 24 December 2026 (owner: "we need the game to be moderate challenging ... to upgrade, to replay, to get
     /// stuck occasionally"; it was 30 to 40, bonus days 50, and an average player had three stars every day). From the day
     /// model (Docs/tools/c3_star_lines.py) and a robot's days: an average player has 30 of the 45 stars with one table and
@@ -319,11 +320,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// Day 7 asks less (a new recipe). Docs/economy-2026-12-23.md section 10.
     /// The day of 110 s (27 December 2026): every line about 0.7 of the 150 s day's (50, 55, 55, 60, 70, 70, 65, 70, 75 x 4,
     /// 80 x 3), so that the model's average and slow players keep the stars they had (Docs/tools/c3_110s.py).
-    /// Twenty days since 27 December 2026: days 16 to 20 have more orders of two cookies (DayPlan.TwoCookies); their lines
-    /// and every round of them are in Docs/balance-20-days.md.
-    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55, 58, 58, 60, 60, 62 };   // days 16 to 20 raised from 55 on the robots' days (27 December 2026, Docs/balance-20-days.md)
+    /// Twenty days since 27 December 2026: days 16 to 20 have more orders of two cookies (DayPlan.TwoCookies).
+    /// Raised on 28 December 2026 (owner's tick "Make chapter 3 harder before the release"; it was 35, 40, 40, 42, 50, 50, 45,
+    /// 50, 52 x 4, 55 x 3, 58, 58, 60, 60, 62): the store's average player had never three stars in chapters 1 and 2 and had them
+    /// here on days 2, 3 and 4 at once. Every round: Docs/balance-20-days.md.
+    public static readonly int[] DayMoney = { 45, 50, 55, 60, 66, 68, 66, 72, 74, 74, 76, 76, 78, 78, 80, 80, 80, 80, 80, 80 };
     public static int MoneyForStars = 35;
-    public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target);
+    public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target, true);
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
     private int StarsNow() => MoneyStars(Real ? (level.scoreManager != null ? level.scoreManager.PaidTipsToday : 0f) : money, MoneyForStars);
     private int liveStars = -1;
@@ -441,6 +444,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     public void BeginDay(int shapes) => BeginDay(shapes, creamsOpen);
     public void BeginDay(int shapes, int creams)
     {
+        customersGone = 0;
         Clear();
         shapesOpen = Mathf.Clamp(shapes, 2, 4); creamsOpen = Mathf.Clamp(creams, 2, Creams); tool = -1; milk = CookieShop.MilkServes; cocoa = CookieShop.Serves; mugFull[0] = mugFull[1] = mugStir[0] = mugStir[1] = false; mugImg[0] = mugImg[1] = null; bakes = 0; spawned = gone = wholeServed = servedAtCounter = 0; money = 0f; clock = 0f; spawnTimer = SpawnGap - 2f;
         for (var i = 0; i < 4; i++) tray[i] = 0; board[0] = board[1] = null; plate[0] = plate[1] = null; oven[0] = oven[1] = 0f;
@@ -683,7 +687,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             else ovenTxt[o].text = Mathf.CeilToInt(oven[o]) + " s";
         }
         if (standing == null && (NoPatience ? clock < DaySeconds : spawned < GuestsPerDay) && spawnTimer >= SpawnGap) Spawn();
-        Tick(standing); Tick(seats[0]); Tick(seats[1]);
+        Tick(standing); Tick(seats[0]); Tick(seats[1]); FlakeTick(standing);
         if (kitchenNote != null) kitchenNote.text = standing != null && standing.waiting ? (NoPatience ? "A customer is waiting" : "Customer waiting: " + Mathf.CeilToInt(standing.patience) + " s") : "";
         ClockTurn();
         if (NoPatience) { Hud(); if (clock >= DaySeconds) EndDay(); }
@@ -1388,7 +1392,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var bw = box[0] * size; var bh = box[1] * size;
         // the counter bubble stays under the wall shelf: an iPad's room is shorter (1920 against an iPhone's 2346) and a
         // two-thing bubble reached over the shelf to the hen (the iPad check of 24 December 2026)
-        if (first && bubbleCeiling > bubbleFoot.y + 100f && bubbleFoot.y + bh > bubbleCeiling) { var fit = Mathf.Max(0.68f, (bubbleCeiling - bubbleFoot.y) / bh); size *= fit; bw *= fit; bh *= fit; }
+        var ceiling = bubbleCeiling - (first && NoPatience && Snowflakes ? FlakeRoom : 0f);   // room for the snowflakes over it
+        if (first && ceiling > bubbleFoot.y + 100f && bubbleFoot.y + bh > ceiling) { var fit = Mathf.Max(0.68f, (ceiling - bubbleFoot.y) / bh); size *= fit; bw *= fit; bh *= fit; }
         var b = Img("Bubble", bubbleLayer, P("bubble" + n), bubbleFoot + new Vector2(0f, bh * 0.5f), new Vector2(bw, bh)); b.preserveAspect = false; b.raycastTarget = false; g.bubble = b.rectTransform;
         if (g.order.Exists(i => i.kind != 0)) Tap(b, () => TapBubble(g));   // drinks are served on the bubble (TapBubble)
         var side = newSide * size;
@@ -1402,6 +1407,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var bar = Img("Bar", back.rectTransform, null, Vector2.zero, Vector2.zero); bar.raycastTarget = false; g.bar = bar.rectTransform;
         g.bar.anchorMin = Vector2.zero; g.bar.anchorMax = Vector2.one; g.bar.offsetMin = g.bar.offsetMax = Vector2.zero; g.bar.pivot = new Vector2(0f, 0.5f);
         if (NoPatience) back.gameObject.SetActive(false);   // no waiting bar
+        g.back = 0f; g.flakes = null; if (first && NoPatience && Snowflakes) MakeFlakes(g, bh);
         StartCoroutine(first ? Pop(g.bubble) : Beat(g.bubble)); g.waiting = true; Sfx("Audio/pop");
     }
     /// Every cookie has two creams; the sprinkles are optional (owner, 20 December 2026: "Every cookie has two steps ...
@@ -1614,18 +1620,18 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
             var tick = Resources.Load<Sprite>("DailyTreats/tick"); var cg = item.view.gameObject.AddComponent<CanvasGroup>(); cg.alpha = tick != null ? 0f : 0.28f;
             if (tick != null && item.view.parent is RectTransform par) { var tk = Img("Done", par, tick, item.view.anchoredPosition, item.view.sizeDelta * 0.8f); tk.raycastTarget = false; StartCoroutine(Pop(tk.rectTransform)); }
         }
-        if (g.order.Exists(i => !i.served)) return;
+        if (g.order.Exists(i => !i.served)) { RefillFlake(g); return; }
         // the whole order: paid, with a tip for the patience left
         var bill = 0f; foreach (var i in g.order) bill += i.kind == 0 ? CookiePrice : DrinkPrice;
         if (Real)
         {
             // the game's money rule (20 December 2026): the food pays nothing, the customer leaves a tip; here by speed
-            var took = clock - g.since; var sc = level.scoreManager;
+            var took = clock - g.since - g.back; var sc = level.scoreManager;
             // over the person: on the seat they go to now (they are there before the receipt shows), or over their head
             // at the counter when no seat is free and they leave (and in the first-day tutorial, whose note lies over the seats)
             // (26 December 2026: always over their head at the counter, where they now jump for joy before the seat)
             if (sc != null && g.visit == 0 && g.rt != null) ReceiptOver(new Vector2(StandPos.x, StandPos.y + g.rt.sizeDelta.y * (0.5f - HeadTop(g.img.sprite)) + 45f + HopHeight));
-            if (sc != null && g.visit == 0) { var full = TipSeconds + TipSecondsPerExtra * (g.order.Count - 1); sc.AwardOrderCompletionBonus(Mathf.Max(0f, full - took), full, 0f, 1f); }
+            if (sc != null && g.visit == 0) { var full = WaitTime(g); sc.AwardOrderCompletionBonus(Mathf.Max(0f, full - took), full, 0f, 1f); }
             // a seated customer tips $ 5 when their table is cleaned (CleanTable), not for the seat order (22 December 2026)
         }
         else money += Money.Whole(bill * (1f + TipShare * Mathf.Clamp01(g.patience / g.patienceMax)));
