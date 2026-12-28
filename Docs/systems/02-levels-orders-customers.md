@@ -45,7 +45,7 @@ end on an order count and 14 level assets.)
 already finished paid `ReplayPayFactor` 0.5 of its order money.
 
 **A chapter 3 day** skips all of the above: `LevelManager.Start` → `Chapter3Start` (no table arrangement:
-`GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own 150 s clock, customers and
+`GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own clock (`DaySeconds` 110 s since 27 December 2026 on the branch; 150 s in the live game up to 2026.12.25), customers and
 orders, then calls `LevelManager.Chapter3DayDone(stars)`, which saves the day like `OnLevelComplete` and shows the same
 card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; the day table is in `systems/08`):
 
@@ -77,7 +77,7 @@ card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; t
   mug stands there again. The bag holds 4 serves and is refilled by the kitchen's cocoa bag (`TapBig`). The shop's
   Extra mug adds a second mug (in 2026.12.24 and 2026.12.25 it also added $ 1 to the table tip of a guest who had a cocoa; the owner took
   that out again on 26 December 2026, for the release after 2026.12.25).
-- **Stars and the end:** at 150 s the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
+- **Stars and the end:** at `DaySeconds` (110 s; 150 s up to 2026.12.25) the day ends at once (`Update` → `EndDay`); stars by the day's money (the tips paid
   today: counter tips and the $ 5 of each table cleaned) against `DayMoney` (3 = that many dollars, 2 = 70 %,
   1 = 55 %; `StarRule.MoneyStars`; since 23 December 2026 night, before that by the customers served at the counter
   against `DayGuests`). The star count follows the money during the day; the hen draws no stars, they show on the day end card (`StarProgressBar.Live`).

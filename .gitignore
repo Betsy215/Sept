@@ -78,3 +78,10 @@ Docs/tools/.mcp_session
 Docs/tools/report_page/pt25/*.mp3
 # the truck's motor (Mixkit, same licence, public repo): test_build_batch.sh puts it back from Store/audio when it is missing
 Assets/Resources/Map/truck_drive.wav
+
+# The owner's five music picks of 27 December 2026 (OpenTracks, Pixabay): on the private report only, their licences do not allow passing the files on
+Docs/tools/report_page/music/pick_*.mp4
+# The same five in the game (Resources/Music, with their .meta files): on this Mac only. Masters and the .meta files:
+# Desktop/Sept/Store/music_2026-12-27/game. Before a build: bash Docs/tools/music_check.sh (it puts back what is missing).
+Assets/Resources/Music/
+Assets/Resources/Music.meta

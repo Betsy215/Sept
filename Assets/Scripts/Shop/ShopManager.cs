@@ -230,8 +230,8 @@ public class ShopManager : MonoBehaviour
             ShowPurchaseFailedFeedback(SessionManager.LockReason(SessionManager.IsLockedInShop(item.itemName) ? item.itemName : item.gameObject.name));   // the card's lock stops taps; this stops every other path (16 October)
             return false;
         }
-        var chapterLock = ChapterLockReason(item);   // for another chapter (21 December 2026)
-        if (chapterLock != null) { ShowPurchaseFailedFeedback("Only in " + chapterLock); return false; }
+        var chapterLock = ChapterLockReason(item);   // for a chapter that is not open yet (27 December 2026; from 21 December: for another chapter than the one played)
+        if (chapterLock != null) { ShowPurchaseFailedFeedback("Open " + chapterLock + " first"); return false; }
         var dayLock = DayLockReason(item);   // not brought by the days yet (23 December 2026)
         if (dayLock != null) { ShowPurchaseFailedFeedback(dayLock); return false; }
 
@@ -607,7 +607,7 @@ public class ShopManager : MonoBehaviour
     }
 
     /// A chapter 2 unlock (Cookies, Coconut) shown with a lock until that chapter is started (owner, 16 October); and since
-    /// 21 December 2026 a card whose item does not work in the chapter being played (ChapterLockReason)
+    /// 21 December 2026 a card whose item does not work in the chapter being played; since 27 December only while its chapter is not open (ChapterLockReason)
     public static bool IsLockedCard(ShopItemController card) =>
         card != null && (SessionManager.IsLockedInShop(card.itemName?.Trim()) || SessionManager.IsLockedInShop(card.gameObject.name) || ChapterLockReason(card) != null || DayLockReason(card) != null);
 
@@ -705,11 +705,15 @@ public class ShopManager : MonoBehaviour
         return null;
     }
 
-    /// "Chapter 3", "Chapter 1 & 2": the chapters a card is for when the chapter being played is not one of them; null
-    /// when the card's item works here.
+    /// "Chapter 3", "Chapter 1 & 2": the chapters a card is for while none of them is open; null when one is. Since
+    /// 27 December 2026 (owner: "don;t forget to lock shop item if that chapter is not unlocked yet, if unlcoked, let's
+    /// allow purchase, even if player is not at that chapter right now", "because they can buy and use when they go
+    /// back") the chapter being played does not count; from 21 December a card was locked whenever its item did not
+    /// work in the chapter being played. Chapter 1 is always open, so only chapter 2's and chapter 3's own cards lock.
     public static string ChapterLockReason(ShopItemController c)
     {
-        var list = UsableChapters(c); if (list == null || System.Array.IndexOf(list, SessionManager.CurrentChapter) >= 0) return null;
+        var list = UsableChapters(c); if (list == null) return null;
+        foreach (var ch in list) if (ch <= Chapter.Count && SessionManager.IsChapterOpen(ch)) return null;
         var shown = new List<string>();
         foreach (var ch in list) if (ch <= Chapter.Count) shown.Add(ch.ToString());
         return shown.Count > 0 ? "Chapter " + string.Join(" & ", shown) : null;

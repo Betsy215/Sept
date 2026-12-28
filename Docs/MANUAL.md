@@ -70,7 +70,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 - **Money: tips and a day's pay** (20 December 2026; `Pay` in `Utils/Money.cs`): food pays nothing, a tip of $ 1-5 by
   speed, the day's pay 100 / 150 / 200 by stars; shop prices at about a third, then up a fifth on 21 December. The
   CLAUDE.md money rule (whole dollars, `Money.Whole`, `Money.Format`, `CanAfford`) is unchanged. `systems/05`.
-- **Chapter 3, the cookie cafe** (winter cabin): fifteen days of 150 s; nine cookie designs that come on days 1 to 11
+- **Chapter 3, the cookie cafe** (winter cabin): fifteen days of 110 s (branch, since 27 December 2026, the owner: "ok let's do 110 seconds for chapter 3"; 150 s in the live game up to 2026.12.25); nine cookie designs that come on days 1 to 11
   (`Chapter3Proto.Designs`), cream rack, decorating board and jar, ovens of the game's kitchen, customers who sit down
   at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars go by the day's money (its tips,
   the tables' $ 5 included) against `DayMoney` ($ 30 to 55 by day; since 23 December 2026 night, before that by the
@@ -446,7 +446,7 @@ do little in chapter 3, money and stars pile up; nothing changed), two missing s
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
 GameSceneOne by `Chapter3Proto`; opened on the game map for 15 stars and 1000 coins (always, since 27 December 2026).
 
-- **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 150 s, no waiting bars. One
+- **Days:** fifteen, 12 main + 3 bonus (`Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney` shrank with it: $ 35 to $ 55, `Docs/tools/c3_110s.py`), no waiting bars. One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
   table; the star shop's Dining table, 12 stars, "Add one more dining set in the cabin", adds the second), order a drink and leave an empty plate to wipe.
 - **Stars:** by the day's money since 23 December 2026 night (owner: "use money to measure stars for chapter 3 so we

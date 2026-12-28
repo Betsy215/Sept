@@ -34,8 +34,8 @@ prototype's notes of 18 to 21 December are at the end (History).
    after the other tutorials"): the first-day tutorial opens the day and uses the tree, the cookie the player knows; when
    it ends the day starts fresh (`FreshDay`) and only then come the "NEW COOKIE!" cards, the mitten's demo and "We're
    open!" (`cardsAfterTutorial` → `ShapeCard`).
-4. The day lasts `DaySeconds` 150 s. A customer walks in `SpawnGap` 10 s after the last one whenever the counter is
-   free. At 150 s the day ends at once (a customer still waiting is not counted).
+4. The day lasts `DaySeconds` 110 s (27 December 2026, the owner: "ok let's do 110 seconds for chapter 3"; 150 s in the live game up to 2026.12.25; the lines of this file that say 150 describe that version). A customer walks in `SpawnGap` 10 s after the last one whenever the counter is
+   free. At `DaySeconds` the day ends at once (a customer still waiting is not counted).
 5. Stars: the day's tips against `DayMoney` (`StarRule.MoneyStars`: 3 at the line, 2 at 70 %, 1 at 55 %, else 0; until
    23 December 2026 the customers served against `DayGuests`).
    `LevelManager.Chapter3DayDone(stars)`: `StarProgressBar.Force`, `OnLevelCompleted` (only with a star: the
@@ -115,7 +115,7 @@ jar. `Designs`, `DayShapes`, `DayGuests` in `Chapter3Proto`.
 | 10 | none (all ten open) | | 4 | 7 | 8 | milk or cocoa |
 | 11, 12 (bonus) | none | | 4 | 7 | 9 | milk or cocoa |
 
-Every day is 150 s. The bonus days show on the map once day 10 is reached. No star day in chapter 3.
+Every day is 110 s (150 s up to 2026.12.25); three stars at `DayMoney` $ 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55 (live: $ 50, 55, 55, 60, 70, 70, 65, 70, 75, 75, 75, 75, 80, 80, 80), fitted by `Docs/tools/c3_110s.py` so that each day keeps its share of three-star plays; `MoneyForStars` 35. The bonus days show on the map once day 10 is reached. No star day in chapter 3.
 `DayCreams` is not read: the rack fills by the open designs.
 
 ## Shop (`CookieShop`, in `Chapter3Proto.cs`)
@@ -197,7 +197,7 @@ the public taps, and `TapOven(i)`, which in the game scene bakes a batch 3 s lat
 
 ## Known gaps (see `Docs/TODO.md`)
 
-- The day ends at 150 s even with a customer at the counter or a seat.
+- The day ends at `DaySeconds` (110 s) even with a customer at the counter or a seat.
 - The "NEW COOKIE!" cards come again on every play of a day that is not done yet (no seen flag), e.g. after a
   zero-star day.
 - The old test screen (`Open`, `StartCard`, its own kitchen panel on `proto/kitchen.png`) is unreachable and still in

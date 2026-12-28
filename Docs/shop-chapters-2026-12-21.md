@@ -3,6 +3,14 @@
 Owner, 21 December 2026: "double check the shop items before we release. Make sure the items that are not usable in a
 chapter getting locked, but I want to list all of them ... you need to decide for me."
 
+**Changed 27 December 2026** (owner: "don;t forget to lock shop item if that chapter is not unlocked yet, if unlcoked, let's allow
+purchase, even if player is not at that chapter right now", "because they can buy and use when they go back"): a card
+is locked only while NONE of the chapters it works in is open (`SessionManager.IsChapterOpen`); the chapter being
+played no longer counts. Chapter 1 is always open, so only chapter 2's and chapter 3's own cards can be locked (today:
+the cookie cafe's cards and the cabin's decorations until chapter 3 is open). A tap on a locked card that reaches the
+buy path says "Open Chapter 3 first". The "Works in" column below still says where an item does something. The rule
+of 21 December, as it was until then:
+
 Rule (branch `worktree-recipe-flow`, `ShopManager.UsableChapters` / `ChapterLockReason`): every card is listed in
 every chapter. A card whose item does nothing in the chapter being played (`SessionManager.CurrentChapter`) wears the
 shop's lock and grey picture. It cannot be

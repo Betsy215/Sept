@@ -11,7 +11,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Background Music")] public AudioClip mainMenuMusic;
     public AudioClip arrangementPhaseMusic; // NEW: Music for arrangement phase
-    public AudioClip[] gameplayPlaylist = new AudioClip[2]; // NEW: 2 tracks to play back-to-back
+    public AudioClip[] gameplayPlaylist = new AudioClip[2]; // the two day tracks of the scene; the whole day list is DayTracks
     public AudioClip levelCompleteMusic;
     public AudioClip shopMusic;
 
@@ -44,7 +44,6 @@ public class AudioManager : MonoBehaviour
     private bool sfxEnabled = true;
 
     // NEW: Playlist variables
-    private int currentPlaylistIndex = 0;
     private bool isPlaylistActive = false;
     private Coroutine playlistCoroutine;
     private string currentMusicType = "";
@@ -190,59 +189,50 @@ public class AudioManager : MonoBehaviour
         PlaySFX(customerWalkInSFX);
     }
 
-    // NEW: Gameplay playlist functionality
+    // The day's music since 27 December 2026 (owner: "during a gameplay we would keep two of the exisitng ones and inlcude
+    // all the new ones, i want them to be a list, we play one each day then again, loop the entire playlist so each day has
+    // different musich"; the bird cut left the list, the birds of the table-setting stay). One track a day, looping; the
+    // next day takes the next one, round and round, kept between launches. "#n" = gameplayPlaylist[n] (the scene's two:
+    // Cute music, Piano country music); a name = Resources/Music/<name> (the owner's five picks: on this Mac only, not in
+    // the public repository, Docs/tools/music_check.sh). A track that is missing is skipped. Before: the scene's three
+    // back to back from a random one, inside each day.
+    public static readonly string[] DayTracks = { "#0", "happy_go_whistle", "ukulele_of_siesta", "#1", "whistle_ukulele", "tropical_marimba", "sundays_great_adventure" };
+    public const string DayTrackKey = "ftc.music.daytrack";   // PlayerPrefs: the place in DayTracks of the next day's track
+    private AudioClip dayTrack; private int dayTrackOwner;     // the running day's track, and the day (its LevelManager) it was picked for
+    private AudioClip DayTrackAt(int i)
+    {
+        var t = DayTracks[i];
+        if (t[0] != '#') return Resources.Load<AudioClip>("Music/" + t);
+        var n = t[1] - '0'; return gameplayPlaylist != null && n < gameplayPlaylist.Length ? gameplayPlaylist[n] : null;
+    }
+    /// Picked once a day: a pause, the music switch and the kitchen keep the day's track; a day started again takes the next.
+    private AudioClip DayTrack()
+    {
+        var level = FindObjectOfType<LevelManager>(); var owner = level != null ? level.GetInstanceID() : 0;
+        if (dayTrack != null && owner == dayTrackOwner) return dayTrack;
+        var n = DayTracks.Length; var at = Mathf.Abs(PlayerPrefs.GetInt(DayTrackKey, 0)) % n;
+        for (var k = 0; k < n; k++)
+        {
+            var i = (at + k) % n; var clip = DayTrackAt(i);
+            if (clip == null) continue;
+            PlayerPrefs.SetInt(DayTrackKey, (i + 1) % n); dayTrack = clip; dayTrackOwner = owner; return clip;
+        }
+        return null;
+    }
+
     public void PlayGameplayPlaylist()
     {
-        if (gameplayPlaylist == null || gameplayPlaylist.Length < 2 ||
-            gameplayPlaylist[0] == null || gameplayPlaylist[1] == null)
+        var clip = DayTrack();
+        if (clip == null)
         {
-            Debug.LogWarning("AudioManager: Gameplay playlist needs 2 valid tracks assigned! Using fallback music.");
-            // Fallback to first available track
-            if (gameplayPlaylist != null && gameplayPlaylist.Length > 0 && gameplayPlaylist[0] != null)
-            {
-                StopPlaylist();
-                currentMusicType = "gameplay";
-                PlayMusic(gameplayPlaylist[0], true);
-            }
-            else if (mainMenuMusic != null)
-            {
-                PlayMainMenuMusic();
-            }
-
+            Debug.LogWarning("AudioManager: no day track found! Using fallback music.");
+            if (mainMenuMusic != null) PlayMainMenuMusic();
             return;
         }
 
         StopPlaylist();
         currentMusicType = "gameplay";
-        isPlaylistActive = true;
-        currentPlaylistIndex = Random.Range(0, gameplayPlaylist.Length);
-        playlistCoroutine = StartCoroutine(PlaylistCoroutine());
-        Debug.Log("AudioManager: Starting gameplay playlist");
-    }
-
-    private IEnumerator PlaylistCoroutine()
-    {
-        while (isPlaylistActive && musicEnabled)
-        {
-            var currentTrack = gameplayPlaylist[currentPlaylistIndex];
-
-            if (currentTrack != null)
-            {
-                Debug.Log($"AudioManager: Playing playlist track {currentPlaylistIndex + 1}: {currentTrack.name}");
-                PlayMusic(currentTrack, false); // Don't loop individual tracks
-
-                // Wait for track to finish
-                yield return new WaitForSeconds(currentTrack.length);
-            }
-            else
-            {
-                Debug.LogWarning($"AudioManager: Playlist track {currentPlaylistIndex + 1} is null!");
-                yield return new WaitForSeconds(1f);
-            }
-
-            // Move to next track (cycles between 0 and 1)
-            currentPlaylistIndex = (currentPlaylistIndex + 1) % gameplayPlaylist.Length;
-        }
+        PlayMusic(clip, true);
     }
 
     public void StopPlaylist()

@@ -11,6 +11,7 @@ V="$1"; [ -n "$V" ] || { echo "usage: test_build.sh <version>-<build> [upload]";
 P=/Users/betzthebest/Desktop/Sept/FoodTruckCafe; BUILDS=/Users/betzthebest/Desktop/Sept/Builds; A=$BUILDS/archives/FoodTruckCafe-$V.xcarchive
 cd $P || exit 1
 if [ "$2" != "upload" ]; then
+  bash $P/Docs/tools/music_check.sh || exit 1   # the five day tracks are not in git: put back from Store/music_2026-12-27/game
   T=$(mktemp -d); sed "s#/Users/betzthebest/Desktop/Sept/Builds/iOS-26.10.18-1#$BUILDS/iOS-$V#; s#export-26.10.18-1.result#export-$V.result#" Docs/tools/build_in_editor.cs > $T/build.cs
   rm -f Docs/tools/.mcp_session $BUILDS/export-$V.result
   python3 Docs/tools/unity_mcp.py exec Docs/tools/recipes/ap/stop.cs >/dev/null 2>&1; sleep 4

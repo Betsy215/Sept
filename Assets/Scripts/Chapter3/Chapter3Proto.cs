@@ -35,7 +35,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// bar and nobody leaves unserved; the day lasts DaySeconds; customers keep walking in SpawnGap after the last
     /// one, whenever the counter is free; the stars go by the day's money (DayMoney, 23 December 2026; they counted
     /// the customers served at the counter against GuestsPerDay before).
-    public static bool NoPatience = true; public static float DaySeconds = 150f;
+    public static bool NoPatience = true; public static float DaySeconds = 110f;   // 110 s since 27 December 2026 (owner: "let's do 110 seconds for chapter 3"); 150 before
     private int servedAtCounter;
     /// The simpler flow (owner, 20 December 2026: "The place the cookies goes on serve plate and then go to serve. It's a
     /// little bit confusing ... people will only order drinks when they sit down, when they stand in front of their serve
@@ -317,8 +317,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     /// model (Docs/tools/c3_star_lines.py) and a robot's days: an average player has 30 of the 45 stars with one table and
     /// 41 with every card; a slow one is held up on the later days until they buy some; a careful one has 43 to 45.
     /// Day 7 asks less (a new recipe). Docs/economy-2026-12-23.md section 10.
-    public static readonly int[] DayMoney = { 50, 55, 55, 60, 70, 70, 65, 70, 75, 75, 75, 75, 80, 80, 80 };
-    public static int MoneyForStars = 50;
+    /// The day of 110 s (27 December 2026): every line about 0.7 of the 150 s day's (50, 55, 55, 60, 70, 70, 65, 70, 75 x 4,
+    /// 80 x 3), so that the model's average and slow players keep the stars they had (Docs/tools/c3_110s.py).
+    public static readonly int[] DayMoney = { 35, 40, 40, 42, 50, 50, 45, 50, 52, 52, 52, 52, 55, 55, 55 };
+    public static int MoneyForStars = 35;
     public static int MoneyStars(float earned, int target) => StarRule.MoneyStars(earned, target);
     /// The stars the day's money stands for now (the real game: the tips the score manager paid today).
     private int StarsNow() => MoneyStars(Real ? (level.scoreManager != null ? level.scoreManager.PaidTipsToday : 0f) : money, MoneyForStars);

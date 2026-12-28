@@ -175,7 +175,7 @@ Words that hurt (section 4, plus what glass adds): "watercolour" alone, "realist
 | Milk bottle | `Resources/Chapter3/proto/milk_0..4.png` (+ `milk_sh.png`) | chapter 3 table | reference |
 | Juice pitcher and its fill frames | `Images/Juice/Untitled_Artwork 15..19.png` | table | owner's own, matches, left |
 | Juice glass | `Images/Juice/Untitled_Artwork 20.png` | table | owner's own, matches, left |
-| Ice cream glass dish | `Resources/IceCream/dish_back.png`, `dish_front.png` | chapter 2 table | owner's own drawing, white hand line but thin (3 px = 1.3 %), grey strokes; left for the owner |
+| Ice cream glass dish | `Resources/IceCream/dish_back.png`, `dish_front.png` | chapter 2 table | **repainted 27 December 2026** in the chalk-glass style (owner: "work on the ice cream up using glass style, the outlines on it is a little too light"): same canvas (237 x 245) and the same front/back split; wall tone (116,146,172), deeper than the style's because the glass stands on cream stripes; painter `Store/glass_style_2026-12-24/dish_2026-12-27/dish.py` (three depths in `out/a|b|c`, c is in the game; the owner's drawing in `orig/`); report `cur.glass30.*` |
 | Milk glass, cup of milk | `Resources/Chapter3/proto/table_milk.png`, `cup_milk.png` | chapter 3 | white, full of milk, no dark line; left |
 | Blender jug | `Resources/Kitchen/blender.png` (+ fill, churn frames) | kitchen | artist's own, matches, left |
 | Shelf jar and pump bottle | `Resources/Kitchen/decor/set_shelf.png` | kitchen | artist's own; pale line 7 % wide but cream-grey (206,203,196) with a thin dark sketch line; left (a script whitening left a speckled edge) |

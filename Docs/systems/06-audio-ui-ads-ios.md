@@ -10,13 +10,26 @@ and version sections are out of date.)
 ## Audio (`Utils/AudioManager.cs`)
 
 - A persistent singleton with a music source and an SFX source (created in `InitializeAudioManager` when not
-  assigned). Clip fields: `mainMenuMusic`, `arrangementPhaseMusic`, `gameplayPlaylist`, `levelCompleteMusic`,
+  assigned). Clip fields: `mainMenuMusic`, `arrangementPhaseMusic`, `gameplayPlaylist` (two day tracks; the whole day list is `DayTracks`, below), `levelCompleteMusic`,
   `shopMusic`, and the SFX clips (`buttonClickSFX`, `orderCompleteSFX`, `itemPickupSFX`, `levelWinSFX`, `wrongItemSFX`,
   `customerWalkInSFX`, the order and money sounds).
 - Who starts music: `AudioManager.OnSceneLoaded` (menu music on a single-mode load of `mainMenuSceneName` when
   `autoStartMainMenuMusic`), `LevelManager` (`PlayArrangementMusic`, `PlayGameplayMusic`, `PlayLevelCompleteMusic`;
   pause stops the music and resume restarts the phase's music), `ShopManager.Start` (`PlayShopMusic`). Scene exits
   call `StopMusic()`.
+- **The day's music** (branch, 27 December 2026, the owner: "i want them to be a list, we play one each day then again,
+  loop the entire playlist so each day has different musich"): `AudioManager.DayTracks`, seven tracks in a fixed order
+  (`#0` Cute music, happy_go_whistle, ukulele_of_siesta, `#1` Piano country music, whistle_ukulele, tropical_marimba,
+  sundays_great_adventure; `#n` = the scene's `gameplayPlaylist[n]`, a name = `Resources/Music/<name>`). One track a
+  day, looping; `DayTrack()` picks once per `LevelManager` (a pause, the music switch and the kitchen keep it; a replay
+  or restart is a new scene and takes the next), the place is kept in PlayerPrefs `ftc.music.daytrack`; a missing track
+  is skipped. The same list in all three chapters. The scene's third track (the bird cut, `Assets/Sounds/edited-bird-music.wav`)
+  left the list; the file stays in the project, unused. In the live game up to 2026.12.25 a day started at one of the
+  scene's three tracks by chance and played them back to back. **The five new tracks are NOT in git** (OpenTracks and
+  Pixabay licences forbid passing the files on alone; the repository is public): `Assets/Resources/Music/` is
+  gitignored, the masters (WAV at -16 LUFS, made by `make_game.py`, with their `.meta` files: Vorbis quality 0.3,
+  streaming, 7.4 MB together) are in `Desktop/Sept/Store/music_2026-12-27/game`, and `Docs/tools/music_check.sh` puts
+  back what a checkout lacks; both build scripts run it first. Sources and licences: that folder's README.
 - The tutorial days (Day 0 and chapter 2's first-day demo) play no background music (`LevelManager`, `if (TutorialDay)
   return;`, owner 9 December 2026).
 - The whole game's loudness: `AudioManager.MasterVolume` = 0.6, set on `AudioListener.volume` at start (owner 9 December
