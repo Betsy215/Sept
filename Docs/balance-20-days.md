@@ -69,7 +69,7 @@ The first aims (report card `tune33`) were corrected by the owner's note; these 
    painters' in `Store/shop_ch2_upgrades_2026-12-27/`).
 7. [ ] If ticked: a replayed day keeps its own menu.
 8. [ ] Lessons, recipe days, customer days, candy day, analytics day numbers checked against the new counts.
-9. [ ] Docs (`MANUAL`, `systems/`, Mechanisms page), store pictures of what changed (not the game map).
+9. [x] Docs (`MANUAL`, `systems/`, Mechanisms page). [ ] Store pictures of what changed (not the game map).
 
 ## 4. The balance loop
 
@@ -155,8 +155,8 @@ days and 58 % of chapter 2's (live 50 % and 64 %) and needs replays for the door
 
 **Days 13 to 20** (model, per day): chapter 1 quick 55 to 68 % three-star days (days 8 to 12: 68 to 85 %), real 1.4 to 1.8 stars
 (1.7 to 1.9); chapter 2 quick 57 to 80 % (80 to 90 %), real 1.1 to 1.4 with no star on 10 to 18 % of the last four days
-(1.5 to 1.6, 2 to 10 %). A gentle rise, steepest on chapter 2's last days. The lines of days 13 to 20 stay at day 12's in chapters 1 and 2
-(50, 56); chapter 3's last five days: round 3.
+(1.5 to 1.6, 2 to 10 %). A gentle rise, steepest on chapter 2's last days. The lines of days 13 to 20 were day 12's in this round
+(50, 56); chapter 1's went to 48 and chapter 3's last five days up in round 3.
 
 ### Round 3, 27 December 2026 (night): two robots through all 60 days, first run
 
@@ -188,4 +188,32 @@ scratch copy only).
   day 15, 68 to 75 % of days 16 to 18, 42 % and 28 % of 19 and 20; the slow pace's last days stay about as hard as its day 15.
   60, 60, 62, 65, 65 was tried and dropped: the slow pace had no star on 75 to 85 % of those days.
 
-**Run 2** (final prices, own saved games, the raised lines) follows below.
+### Round 3, second run, 27 to 28 December 2026 (10:55 pm to 12:47 am): the final prices
+
+Same robots, one saved game each (stars never jump in either log), final prices, chapter 3's raised lines. Logs:
+`Captures/b20/run2/`. 60 days each, no day stuck, no day without a star, no error in the console, twelve star-day openings with
+their gift.
+
+| | Real pace | Quick pace |
+|---|---|---|
+| Chapter 2 opened (25 stars, $ 500) | chapter 1, day 14 | chapter 1, day 11 |
+| Chapter 3 opened (25 stars, $ 1,000) | chapter 2, day 5 | chapter 2, day 2 |
+| The twelve chapter-1 cards all bought | chapter 1, day 19 | chapter 1, day 17 |
+| Stars a day, chapters 1 / 2 / 3 | 2.1 / 1.9 / 2.9 | 2.4 / 2.7 / 3.0 |
+| Three-star days of 20, chapters 1 / 2 / 3 | 2 / 0 / 18 | 7 / 14 / 20 |
+| Tips a day, chapters 1 / 2, robot (model) | 39.0 (36.6) / 42.6 (37.6) | 47.0 (49.2) / 54.4 (56.8) |
+| Coins after chapters 1 / 2 / 3 | $ 249 / 1,742 / 6,769 | $ 660 / 3,188 / 8,748 |
+
+- One playthrough a pace: a run differs from another by a day or two at the doors. The real-pace robot did better than the model in
+  chapter 2 ($ 5 a day) and better than the store's players there (1.9 stars, theirs 1.4), so the model's day 10 for chapter 3's
+  door is as likely as the robot's day 5.
+- **Changed after the run: chapter 1's days 13 to 20 ask $ 48 for three stars, not 50.** The quick robot made $ 47.0 there in both
+  runs and had three stars on 2 of those 16 days (54 % of days 1 to 12): a good player was shut out by $ 1 to 5. On the same played
+  days 48 gives 6 of 16, 47 gives 10 of 16. The real pace stays at two stars or one (none of 16 at three). Chapter 2 stays at 56:
+  quick 7 of 16, real none. **Worked out from the days already played; not played again.**
+- The model gives a quick player $ 3 to 4 a day too much on chapter 1's late days; trust the robots there.
+- **Open: chapter 3 is easy.** Three stars on 18 of 20 days at the real pace, 3.0 in the model of the live game too. Left alone:
+  the cabin robot's pace was never checked against players (one store player has played it), and "the current game balance is
+  good". The player data after the release decides; the owner can ask for it sooner (report card `tune35`).
+- Checked at iPad size: the three maps with 20 places; nothing covered (chapter 2's truck at day 13 touches the title bar's edge).
+- Not checked: the star day's ad on a device.
