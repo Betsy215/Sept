@@ -49,7 +49,11 @@ public static class RecipeCard
         // a card that waits for the day's other lessons (below) comes again with them when the day was left before it
         if (recipes.Count == 0 && !sm.IsDayDone(dayIndex) && (dayIndex > 0 && sm.ArrangeTutorialDue || !TutorialDirector.ReplayRequested2 && TutorialDirector.IsDue2(sm)))
             foreach (var r in SessionManager.RecipeDays) if (r.chapter == Chapter.Of(dayIndex) && r.day == Chapter.DayInChapter(dayIndex)) Pending.Add(r.food);
+        // the app was closed under a card or its demo: they come again until they have run to the end, or the day is done (29 December 2026)
+        if (!sm.IsDayDone(dayIndex)) foreach (var c in sm.CardsWaitingAt(dayIndex)) if (!Pending.Contains(c)) Pending.Add(c);
+        dayOfCards = dayIndex; sm.SetCardsWaiting(dayIndex, Pending);
     }
+    private static int dayOfCards = -1;
 
     /// The day's other lessons come first, then the new recipe's card and its lesson (owner, 26 December 2026: "Let's do the
     /// recipe tutorial after the other tutorials"). Three days have both: chapter 1 day 2 (the first arrangement; the card
@@ -77,6 +81,7 @@ public static class RecipeCard
         // the kitchen shows how each new recipe is made (owner, 24 December 2026); the day still waits (Running)
         yield return RecipeDemo.Run(foods, beforePlay);
         Running = false;
+        if (SessionManager.Instance != null && dayOfCards >= 0) SessionManager.Instance.SetCardsWaiting(dayOfCards, null);   // shown to the end
     }
 
     private static IEnumerator Card(RectTransform ui, Image dim, string food, bool first, bool paused)

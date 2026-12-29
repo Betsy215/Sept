@@ -48,8 +48,9 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   - Test-only `Chapter3/proto/kitchen.png` (the old test screen's kitchen) shows grass. The screen is unreachable now
     (`Chapter3TestButton.Allowed` false), so players never see it.
 - [ ] **Code scans** (`Docs/history/review-2026-12-07-code.md`, `Docs/history/review-2026-12-10-code.md`): C3-C6 and R15 still open
-  (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (an ad that never reports its end
-  froze the day or Restart: now the game goes on after 90 s). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
+  (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (a between-days ad that never reports its end
+  froze the day or Restart: now the game goes on after 90 s; a Daily Treats or coin video has no such way out yet). 29 December: eight fixes, in no build yet
+  (`Docs/history/review-2026-12-29-code.md`). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
 - [ ] **Unity IAP 4 is unsupported since 8 June 2026** (Package Manager log, 4.15.1). It works today; a later Unity or
   Xcode step may force IAP 5 (a different API: `RemoveAds`, `RemoveAdsStore`). Plan the move before it is forced.
 - [ ] **Hot phones:** Unity 6's `adjustIOSFPSUsingThermalState` (on) drops to 30 / 15 fps when the phone is hot.
@@ -131,7 +132,7 @@ For the game since 2026.12.28 (rewritten 29 December 2026; the older list is in 
 - [ ] Fresh install: tracking prompt once; welcome notes on the game map, the hand over chapter 1, its page, day 1 with the tutorial; no arrangement on day 1, the arranging
   lesson on day 2.
 - [ ] Recipe cards and demos: chapter 1 days 2 (Juice), 5 (Choux), 8 (Cake); chapter 2 days 1 (Ice cream), 3 (Coconut), 6 (Cookies), 8 (big ice cream station);
-  chapter 3 days 1 to 5, 7, 9, 11. None of them in the shop.
+  chapter 3 days 1 to 5, 7, 9, 10. None of them in the shop.
 - [ ] Zero stars: "NO STAR YET", the next day stays closed, one star opens it. Stars by the day's tips in every chapter.
 - [ ] Star days 19 and 20 of each chapter: drawn as stars from the start, one star at the first opening only, an ad before each.
 - [ ] Game map: chapters 2 and 3 locked at 25 stars and $ 500 / 1,000, either order; unlock card, unlock show, one ad at a new or switched chapter; TestFlight shows 100 extra

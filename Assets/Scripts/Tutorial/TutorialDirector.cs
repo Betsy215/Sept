@@ -817,7 +817,7 @@ public class TutorialDirector : MonoBehaviour
     {
         hand.localRotation = Quaternion.Euler(0f, 0f, direction > 0 ? 90f : -90f);   // the arrow points down as drawn
         hand.localScale = Vector3.one * SwipeHintScale;
-        float y = -canvasRect.rect.height * SwipeHintDown, reach = canvasRect.rect.width * SwipeHintReach;
+        var reach = canvasRect.rect.width * SwipeHintReach;
         var img = hand.GetComponent<Image>();
         var t = 0f;
         while (true)
@@ -825,11 +825,21 @@ public class TutorialDirector : MonoBehaviour
             t += Time.unscaledDeltaTime / 1.1f;
             var u = t % 1f;
             var x = Mathf.Lerp(-reach, reach, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(u / 0.75f))) * direction;
-            hand.anchoredPosition = new Vector2(x, y);
+            hand.anchoredPosition = new Vector2(x, SwipeHandY());
             var fade = u < 0.1f ? u / 0.1f : u > 0.75f ? Mathf.Clamp01(1f - (u - 0.75f) / 0.2f) : 1f;
             if (handGroup != null) handGroup.alpha = fade; else if (img != null) { var c = img.color; c.a = fade; img.color = c; }
             yield return null;
         }
+    }
+
+    /// The swipe hand's height: its place below the middle, lower when the note reaches down there (a short screen: on an
+    /// iPad the hand lay on the note's words; 29 December 2026), over the note where there is no room under it.
+    private float SwipeHandY()
+    {
+        var y = -canvasRect.rect.height * SwipeHintDown; if (captionBox == null || !captionBox.gameObject.activeSelf) return y;
+        var half = hand.sizeDelta.x * SwipeHintScale * 0.5f; var top = canvasRect.rect.yMax + captionBox.anchoredPosition.y;
+        var under = top - captionBox.sizeDelta.y - 16f - half; if (y <= under) return y;
+        return under - half >= canvasRect.rect.yMin ? under : top + 16f + half;
     }
 
     private IEnumerator WaitForTapOnWorld(Transform target)
@@ -1263,6 +1273,12 @@ public class TutorialDirector : MonoBehaviour
             var arrow = NewArrow("SectionArrow", 110f);
             extraArrows.Add(arrow);
             extraArrowBases.Add(local + new Vector2(0f, 40f));
+        }
+        // the note goes down to the floor when a hand would lie on it (a short screen; 29 December 2026)
+        if (captionBox != null && canvasRect != null)
+        {
+            var top = canvasRect.rect.yMax + captionBox.anchoredPosition.y; var bottom = top - captionBox.sizeDelta.y;
+            foreach (var b in extraArrowBases) if (b.y < top && b.y + 134f > bottom && Mathf.Abs(b.x) < NoteWidth * 0.5f + 40f) { captionBox.anchoredPosition = new Vector2(0f, captionBox.sizeDelta.y + 30f - canvasRect.rect.height); break; }
         }
         if (extraArrows.Count > 0) extraBob = StartCoroutine(BobExtraArrows());
     }

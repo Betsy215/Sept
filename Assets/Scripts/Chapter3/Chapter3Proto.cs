@@ -112,6 +112,8 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (!tutHold) return true;
         var next = c.steps + step; for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Designs[d].steps.StartsWith(next)) return true; return false;
     }
+    /// With this step the cookie is still on its way to an open design.
+    private bool Leads(Cookie c, int t) { for (var d = 0; d < Designs.Length; d++) if (DesignOpen(d) && Designs[d].shape == c.shape && Fits(Designs[d], c.steps + StepOf(t))) return true; return false; }
     /// These steps, in this order, are (part of) the design: each is one of its steps, no step lies under one put on
     /// before it (after), and the sprinkles come last.
     private static bool Fits(Design d, string steps)
@@ -418,7 +420,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (Real) { DayOn = true; StartCoroutine(BeginInGame()); } else StartCard();
     }
 
-    private void Clear() { StopAllCoroutines(); TutorialEnd(); kitchen = null; kitchenNote = null; moneyTxt = guestsTxt = null; for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
+    private void Clear() { StopAllCoroutines(); shaking.Clear(); TutorialEnd(); kitchen = null; kitchenNote = null; moneyTxt = guestsTxt = null; for (var i = root.childCount - 1; i >= 0; i--) Destroy(root.GetChild(i).gameObject); running = false; standing = null; seats[0] = seats[1] = null; }
 
     private void StartCard()
     {
@@ -850,7 +852,10 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (!running) return; var c = board[s]; if (c == null) return;
         if (tool == ToolTrash) { FinishAnim(c); board[s] = null; Destroy(c.view.gameObject); tool = -1; trashed++; ShowTool(); Sfx("Chapter3/sfx/trash", "Audio/paper_flip"); return; }
         var done = Finished(c);
-        if (tool < 0 || !CanAdd(c, tool))
+        // a finished cookie somebody waits for is served, also with a cream still in hand (it stays in hand after its last cookie,
+        // and went onto the finished one, which then fitted no order); unless that cream leads to another open cookie (29 December 2026)
+        var serve = done >= 0 && !tutHold && !UsePlate && tool >= 0 && !Leads(c, tool) && Wanted(i => i.kind == 0 && i.design == done, out _) != null;
+        if (tool < 0 || serve || !CanAdd(c, tool))
         {
             // nothing in hand that this cookie can take
             if (done >= 0 && !UsePlate)
@@ -1541,12 +1546,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         if (cloth != null) Destroy(cloth.gameObject);
         ShowTable(s, null, false); seatFood[s].Clear(); dirty[s] = false; cleaning[s] = false;
         // the seated customer's tip: $ 5 each (owner, 22 December 2026), with the game's receipt and sound
-        if (Real && running)
+        if (Real && !running) yield break;   // the day ended during the wipe: EndDay has paid it
+        if (Real)
         {
             // the receipt shows over the place of the person who sat here, then flies to the hen (ReceiptOver)
             ReceiptOver(SeatPos[s] + new Vector2(0f, SeatReceipt));
             // $ 5 from every guest: the Extra mug's $ 1 for a cocoa (2026.12.24 and 2026.12.25) is out again (owner, 26 December 2026)
-            var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f);
+            SeatPay();
         }
         else money += SeatTip;
         Hud(); Cashier();   // the tip's receipt: the cashier (owner, 26 December 2026: "whenever we make money in the game, it should use the cashier sound"; it was a chime)
@@ -1715,8 +1721,13 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         gone++; if (g.whole) wholeServed++;
     }
 
+    /// $ 5 of a guest at the table, into the day's money.
+    private void SeatPay() { if (level.Restarting) return; var sc = level.scoreManager; if (sc != null) sc.AwardOrderCompletionBonus(10f, 10f, 0f, 1f); }
+
     private void EndDay()
     {
+        // a table being wiped as the time runs out is paid before the stars are counted (its $ 5 was lost; 29 December 2026)
+        if (Real) for (var s = 0; s < cleaning.Length; s++) if (cleaning[s]) SeatPay();
         running = false;
         if (NoPatience) wholeServed = servedAtCounter;
         var stars = StarsNow();   // by the day's money (it counted wholeServed against GuestsPerDay until 23 December 2026)
@@ -1863,10 +1874,12 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
     }
     private static IEnumerator Shake(RectTransform rt)
     {
-        if (rt == null) yield break; var home = rt.anchoredPosition;
-        for (var t = 0f; t < 0.25f; t += Time.deltaTime) { if (rt == null) yield break; rt.anchoredPosition = home + new Vector2(10f * Mathf.Sin(t * 60f), 0f); yield return null; }
-        if (rt != null) rt.anchoredPosition = home;
+        if (rt == null || !shaking.Add(rt)) yield break;   // already shaking: a second one would take the shifted place for the thing's own (29 December 2026)
+        var home = rt.anchoredPosition;
+        for (var t = 0f; t < 0.25f; t += Time.deltaTime) { if (rt == null) { shaking.Remove(rt); yield break; } rt.anchoredPosition = home + new Vector2(10f * Mathf.Sin(t * 60f), 0f); yield return null; }
+        if (rt != null) rt.anchoredPosition = home; shaking.Remove(rt);
     }
+    private static readonly HashSet<RectTransform> shaking = new HashSet<RectTransform>();
     /// A served cookie flies from the plate up to its customer and is gone.
     private IEnumerator FlyAway(RectTransform view, Guest g)
     {

@@ -194,9 +194,8 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 | 7 | Striped mitten | mitten `6450` | 4 | 66 / 46 / 26 |
 | 8 | nothing | | 4 | 72 / 50 / 29 |
 | 9 | Chocolate gingerbread | man `102` | 4 | 74 / 52 / 30 |
-| 10 | nothing | | 4 | 74 / 52 / 30 |
-| 11 | Snowy cabin | cabin `106` | 4 | 76 / 53 / 30 |
-| 12 | nothing | | 4 | 76 / 53 / 30 |
+| 10 | Snowy cabin (day 11 up to 2026.12.25) | cabin `106` | 4 | 74 / 52 / 30 |
+| 11, 12 | nothing | | 4 | 76 / 53 / 30 |
 | 13, 14 | nothing | | 4 | 78 / 55 / 31 |
 | 15-20 (19 and 20 star days) | nothing | | 4 | 80 / 56 / 32 |
 

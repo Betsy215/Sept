@@ -79,7 +79,7 @@ img.zoomable{cursor:zoom-in}
 <body><main>
 
 <h1>Food Truck Cafe</h1>
-<p class="sub">28 December. <b>Live: 2026.12.25 (0)</b>, since 26 December, 1:46 pm. <b>With Apple: 2026.12.28 (3)</b>, sent 28 December, 10:06 pm.</p>
+<p class="sub">29 December. <b>Live: 2026.12.25 (0)</b>, since 26 December, 1:46 pm. <b>With Apple: 2026.12.28 (3)</b>, sent 28 December, 10:06 pm.</p>
 
 <nav class="toc" aria-label="Sections"><a href="#next"><b>1</b>Next</a><a href="#qa"><b>2</b>Q&amp;A</a><a href="#current"><b>3</b>Current</a><a href="#mvp"><b>4</b>MVP</a><a href="#backlog"><b>5</b>Backlog</a><a href="#analysis"><b>6</b>Analysis</a><a href="#marketing"><b>7</b>Marketing</a><a href="#ch4"><b>8</b>Chapter 4</a><a href="visuals.html" class="page">Visuals</a><a href="mechanisms.html" class="page">Mechanisms</a><a href="players.html" class="page">Player data</a><span id="saved"></span></nav>
 
@@ -87,11 +87,12 @@ img.zoomable{cursor:zoom-in}
 <div class="grid">
 <div class="who p1"><h3>You</h3>
 <p><b>Nothing needed for the release.</b></p>
-<p><b>To look at:</b> <a href="#replay38">a replayed day</a>, <a href="#snow37">the snowflakes</a>, <a href="#map37">the game map</a>, <a href="#flake37">the patience</a>.</p>
+<p><b>One question:</b> <a href="#disk39">may I delete old files?</a></p>
+<p><b>To look at:</b> <a href="#scan39">the bug hunt</a>, <a href="#replay38">a replayed day</a>, <a href="#snow37">the snowflakes</a>, <a href="#map37">the game map</a>, <a href="#flake37">the patience</a>.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
 <p><b>2026.12.28 is with Apple</b> since 28 December, 10:06 pm. It goes live by itself after approval; the last two took about 20 hours.</p>
-<p><b>Checked on 28 December:</b> the code of all changes, replayed days, 39 old saved games, and all 60 days played by robots. What came out is fixed. The last full run, on the sent build&rsquo;s code, ended at 11:22 pm: all 60 days finished, no error, no day without a star. The release stays with Apple.</p>
+<p><b>Today:</b> housekeeping, bug hunt, look of every screen, balance check. The bug hunt is <a href="#scan39">done</a>; the pictures at iPhone SE size and the balance check are running, results come here.</p>
 <ol style="margin:4px 0 6px 20px;padding:0"><li><b>On its page:</b> your What&rsquo;s New, the pictures and the video you ticked, the header picture</li><li><b>The icon test</b> is taken back, as you said. I send it again when Apple has a place free</li><li><b>The App Store event</b> is still waiting for review</li><li><b>Next analysis:</b> 29 December, about 10 am</li><li><b>After your tick:</b> chapter 4&rsquo;s place goes on the map, locked</li></ol>
 </div>
 </div>
@@ -126,6 +127,38 @@ img.zoomable{cursor:zoom-in}
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <!--INPROGRESS-->
+<div class="card" id="scan39">
+<p style="margin-top:0"><b>Bug hunt: eight bugs fixed.</b> <small>29 December. For the next release; 2026.12.28 stays with Apple. None of them stops the game.</small></p>
+<figure class="big"><img src="r29dec/hand_note.jpg" alt="Three steps of the first tutorial on an iPad, before and now. Before, the pointing hands lie on the words of the note; now the words are free"></figure>
+<ul>
+<li><b>iPad, first tutorial:</b> the hands lay on the words &rarr; the words are free.</li>
+<li><b>Restart in a day&rsquo;s last moment:</b> the next day opened &rarr; the same day starts again.</li>
+<li><b>App closed during a NEW RECIPE card:</b> the card and its kitchen lesson never came back &rarr; they come again until seen.</li>
+<li><b>Chapter 3, a finished cookie tapped with a cream in hand:</b> the cream went on it and ruined it &rarr; it is served.</li>
+<li><b>Chapter 3, a table wiped in the last second:</b> no $ 5 &rarr; the $ 5 counts.</li>
+<li><b>Chapter 3, first day:</b> a swipe on a note opened the kitchen behind it &rarr; the note stays, nothing opens.</li>
+<li><b>Fast taps:</b> the ice cream station slid sideways, the candy jar and the ice cream tubs stayed too big, two scoops lay on each other &rarr; all stay in place.</li>
+<li><b>Two fingers while arranging the kitchen:</b> the first thing stayed in the air &rarr; it is put down.</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.scan39.ok"> <span><strong>Good</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="cur.scan39.note" rows="2" placeholder="Your note"></textarea><button type="button" data-fbsend="cur.scan39.note">Submit</button></div><span class="fbsaved" data-fbsaved="cur.scan39.note"></span></li>
+</ul>
+</div>
+<div class="card" id="disk39">
+<p style="margin-top:0"><b>May I delete old files on your Mac?</b> <small>29 December. About 49 GB; 92 GB are free now. Deleting cannot be undone.</small></p>
+<ul>
+<li><b>Old test builds,</b> 13 GB. I keep the live one and the one with Apple.</li>
+<li><b>Pictures from test runs,</b> 12 GB, about 9,000.</li>
+<li><b>Old screen recordings,</b> 14 GB. The finished videos stay, and so does everything for 2026.12.28.</li>
+<li><b>Xcode&rsquo;s leftovers,</b> 9 GB. It makes them again when needed.</li>
+</ul>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.disk39.all"> <span><strong>Yes, delete all four</strong></span></label></li>
+<li><label><input type="checkbox" data-id="cur.disk39.keep"> <span><strong>No, keep everything</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="cur.disk39.note" rows="2" placeholder="Or only some of them"></textarea><button type="button" data-fbsend="cur.disk39.note">Submit</button></div><span class="fbsaved" data-fbsaved="cur.disk39.note"></span></li>
+</ul>
+</div>
 <div class="card" id="replay38">
 <p style="margin-top:0"><b>A replayed day keeps its own menu.</b> <small>28 December, your yes. Built and tested, in this release.</small></p>
 <figure class="big"><img src="r26dec/replay_day.jpg" alt="Three tables of chapter 1: day 3 played again without choux and cake, day 5 played again with choux, and the new day 11 with everything in its place"></figure>
@@ -190,7 +223,10 @@ img.zoomable{cursor:zoom-in}
 </div>
 
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
-<!--NEXTRELEASE--><p>Nothing new since 2026.12.28, which is with Apple.</p><!--/NEXTRELEASE-->
+<!--NEXTRELEASE--><p>New since 2026.12.28, which is with Apple:</p>
+<ul>
+<li><b>Eight bug fixes</b> of 29 December: <a href="#scan39">the list</a></li>
+</ul><!--/NEXTRELEASE-->
 
 <h2 id="backlog"><span class="n">5</span>Backlog</h2>
 <p>Nothing open.</p>

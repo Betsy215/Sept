@@ -507,6 +507,7 @@ public static class KitchenArrange
     public static void BeginDrag(string name, PointerEventData e)
     {
         var p = Find(name); if (p == null || !PointerShare(e, out var at)) return;
+        if (dragging != null && dragging != p) EndDrag(dragging.def.name);   // a second finger on another piece: the first is put down properly, not left in the air (29 December 2026)
         dragging = p; pickedFrom = working[name]; grabOffset = pickedFrom - at;
         p.rt.localEulerAngles = Vector3.zero; p.rt.localScale = Vector3.one * 1.05f; p.rt.SetAsLastSibling();
     }

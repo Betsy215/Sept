@@ -112,10 +112,16 @@ public class CandyJar : MonoBehaviour, IPointerClickHandler
 
     private IEnumerator Pop(Transform t)
     {
-        var s0 = t.localScale; var e = 0f;
-        while (e < 0.18f) { e += Time.deltaTime; var k = Mathf.Sin(Mathf.Clamp01(e / 0.18f) * Mathf.PI); t.localScale = s0 * (1f + 0.22f * k); yield return null; }
-        t.localScale = s0;
+        if (popRun == 0) popRest = t.localScale;   // a tap in the middle of a pop: the jar's real size, not the bigger one of that moment (29 December 2026)
+        var run = ++popRun; var s0 = popRest; var e = 0f;
+        while (e < 0.18f)
+        {
+            e += Time.deltaTime; var k = Mathf.Sin(Mathf.Clamp01(e / 0.18f) * Mathf.PI); t.localScale = s0 * (1f + 0.22f * k); yield return null;
+            if (popRun != run) yield break;
+        }
+        t.localScale = s0; popRun = 0;
     }
+    private Vector3 popRest; private int popRun;
 
     private IEnumerator Shake()
     {

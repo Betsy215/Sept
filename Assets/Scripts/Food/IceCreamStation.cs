@@ -97,6 +97,7 @@ public class IceCreamStation : MonoBehaviour
     private SpriteRenderer[] sections = new SpriteRenderer[Flavours];
     private OrderSystem orderSystem; private ServeableItem item; private SpriteRenderer box;
     private Coroutine shake;
+    private Vector3 shakeRest;   // where the station stands while it shakes: a second wrong tap in the middle must not take the shifted place for it (29 December 2026)
     private Sprite[] activeLevels;                                  // the section pictures of the box in use (small or long)
     private SpriteRenderer waffleRenderer; private Sprite waffleClosed, waffleOpen; private Coroutine waffleBake;
     private float wellsBottom = float.MaxValue;                     // the wells' tap areas' lowest edge, station units: a lifted glass's tap area stops under it
@@ -406,7 +407,7 @@ public class IceCreamStation : MonoBehaviour
         if (sec != null) { StartCoroutine(Pop(sec.transform)); StartCoroutine(Flash(sec)); }
         RefreshDish(d);
         var r = d.scoops[d.flavours.Count - 1];
-        if (r != null) { if (sec != null) StartCoroutine(Fly(r.transform, sec.transform.position)); else StartCoroutine(Pop(r.transform)); }
+        if (r != null) { if (sec != null) StartCoroutine(Fly(r.transform, sec.transform.position, d)); else StartCoroutine(Pop(r.transform)); }
         if (scoopSound != null && AudioManager.Instance != null) AudioManager.Instance.PlaySFX(scoopSound);
         RefreshSections();
     }
@@ -466,8 +467,9 @@ public class IceCreamStation : MonoBehaviour
     {
         if (AudioManager.Instance != null) AudioManager.Instance.PlayWrongItemSFX();
         if (selected >= 0) { var d = dishes[selected]; StopAnim(d); d.anim = StartCoroutine(ShakeDish(d)); return; }
-        if (shake != null) StopCoroutine(shake);
-        shake = StartCoroutine(Shake(transform, transform.localPosition));
+        if (shake != null) { StopCoroutine(shake); transform.localPosition = shakeRest; }
+        shakeRest = transform.localPosition;
+        shake = StartCoroutine(Shake(transform, shakeRest));
     }
 
     /// Every section back to three scoops: the kitchen blender's job
@@ -508,11 +510,20 @@ public class IceCreamStation : MonoBehaviour
         d.root.localPosition = DishPos(d); d.anim = null;
     }
 
+    // A part tapped again in the middle of its pop: the new pop takes over from the part's real size (it took the bigger one of
+    // that moment, and a well tapped fast stayed bigger; 29 December 2026).
+    private readonly Dictionary<Transform, Vector3> popRest = new Dictionary<Transform, Vector3>();
+    private readonly Dictionary<Transform, int> popRun = new Dictionary<Transform, int>();
     private IEnumerator Pop(Transform t)
     {
-        var s = t.localScale; var e = 0f;
-        while (e < 0.16f) { e += Time.deltaTime; var k = Mathf.Sin(Mathf.Clamp01(e / 0.16f) * Mathf.PI); t.localScale = s * (1f + 0.25f * k); yield return null; }
-        t.localScale = s;
+        if (!popRest.TryGetValue(t, out var s)) popRest[t] = s = t.localScale;
+        popRun.TryGetValue(t, out var run); popRun[t] = ++run; var e = 0f;
+        while (e < 0.16f)
+        {
+            e += Time.deltaTime; var k = Mathf.Sin(Mathf.Clamp01(e / 0.16f) * Mathf.PI); t.localScale = s * (1f + 0.25f * k); yield return null;
+            if (popRun[t] != run) yield break;
+        }
+        t.localScale = s; popRest.Remove(t);
     }
 
     /// A short white flash over a well: a copy of its picture, white, fading out in 0.2 s (owner, 25 October 2026)
@@ -528,13 +539,15 @@ public class IceCreamStation : MonoBehaviour
     }
 
     /// A part flies from a world point to its own place, in a small arc, 0.22 s (a scoop from its well, a bowl from the machine)
-    private IEnumerator Fly(Transform t, Vector3 fromWorld)
+    /// scoopOf: the glass a scoop lands in; its scoops then take their places for the number there is now (a second scoop
+    /// tapped during the flight moves the first one's place; 29 December 2026).
+    private IEnumerator Fly(Transform t, Vector3 fromWorld, Dish scoopOf = null)
     {
         var to = t.localPosition; var parent = t.parent;
         var from = parent != null ? parent.InverseTransformPoint(fromWorld) : fromWorld; from.z = to.z;
         var e = 0f; const float dur = 0.22f;
         while (e < dur) { e += Time.deltaTime; var k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(e / dur)); t.localPosition = Vector3.Lerp(from, to, k) + Vector3.up * (0.35f * Mathf.Sin(k * Mathf.PI)); yield return null; }
-        t.localPosition = to;
+        t.localPosition = to; if (scoopOf != null) RefreshDish(scoopOf);
         StartCoroutine(Pop(t));
     }
 

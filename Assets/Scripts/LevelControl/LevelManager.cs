@@ -206,7 +206,7 @@ public class LevelManager : MonoBehaviour
     /// day, a better result later pays the difference: RecordLevelStars), then the day-end card. As OnLevelComplete.
     public void Chapter3DayDone(int stars)
     {
-        if (isLevelEnding) return;
+        if (isLevelEnding || restarting) return;   // as TryEndDay
         if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelWin();
         InterstitialAdService.DayPlayedThisLaunch = true;   // a chapter 3 day has no table Ready (GamePhaseManager), where the other days set it
         if (scoreManager != null) scoreManager.OnLevelEnd();
@@ -428,6 +428,7 @@ public class LevelManager : MonoBehaviour
     // A Restart is on its way (waiting for the between-days ad): the day stays frozen and Pause/Restart are ignored until
     // the scene reloads (review, 5 December 2026: a pause tapped behind a slow ad left the reloaded day at timeScale 0).
     private bool restarting;
+    public bool Restarting => restarting;
 
     public void RestartLevel()
     {
@@ -685,7 +686,7 @@ public class LevelManager : MonoBehaviour
 
     private void TryEndDay()
     {
-        if (!DayOver || isLevelEnding) return;
+        if (!DayOver || isLevelEnding || restarting) return;   // Restart tapped: the day still runs through the fade, and must not finish there (it was saved as done and the next day opened; 29 December 2026)
         if (orderSystem != null && orderSystem.OpenOrders > 0) return;
         if (customerManager != null && customerManager.ActiveCustomers > 0) return;
         OnLevelComplete();

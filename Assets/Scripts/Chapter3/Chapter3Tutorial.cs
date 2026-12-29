@@ -233,6 +233,9 @@ public partial class Chapter3Proto
         "Are you ready to make crispy cookies?",
     };
     private bool tutTapped;
+    /// A tutorial note is up: a swipe must not open or close the kitchen under it (KitchenSwipe reads the finger itself).
+    public static bool NoteUp => Instance != null && Instance.noteUp;
+    private bool noteUp;
 
     /// One sticker: the note with its words (and the hand over a thing, when given) until a tap anywhere. A see-through
     /// sheet under the note takes that tap, so nothing behind it is tapped by mistake; a tap in the first half second
@@ -245,7 +248,7 @@ public partial class Chapter3Proto
         img.rectTransform.anchorMin = Vector2.zero; img.rectTransform.anchorMax = Vector2.one; img.rectTransform.offsetMin = img.rectTransform.offsetMax = Vector2.zero;
         img.color = new Color(0f, 0f, 0f, 0f);
         Tap(img, () => tutTapped = true, true);
-        var shown = 0f; tutTapped = false;
+        var shown = 0f; tutTapped = false; noteUp = true;
         while (running)
         {
             Guide(words, target != null ? target() : null);
@@ -254,6 +257,7 @@ public partial class Chapter3Proto
             if (tutTapped) { if (up && shown > 0.5f) break; tutTapped = false; }
             yield return null;
         }
+        noteUp = false;
         Destroy(sheet);
         Guide(null, null);
         yield return new WaitForSeconds(0.15f);
@@ -363,6 +367,6 @@ public partial class Chapter3Proto
     {
         if (tutCanvas != null) Destroy(tutCanvas);
         tutCanvas = null; tutRect = tutHand = tutNoteRt = null; tutWords = null; tutNote = null; tutSaid = null; tutTarget = null;
-        tutHold = false; tutGuest = null; tutDesign = -1; tutNoteY = NoteTop;
+        tutHold = false; tutGuest = null; tutDesign = -1; tutNoteY = NoteTop; noteUp = false;
     }
 }

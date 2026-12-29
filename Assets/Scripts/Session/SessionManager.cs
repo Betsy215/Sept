@@ -36,6 +36,7 @@ public class SessionData
     // 1 = glasses are bought (SessionManager.KeepIceCreamCups runs once on an older save)
     public int cupsVersion;
     public List<string> recipeCardsSeen;       // recipes whose "New recipe!" card was shown (RecipeCard)
+    public List<string> cardsWaiting;          // "day index|card": lined up for that day and not shown to the end yet (29 December 2026); null in older saves
     public int candies;                        // candies in the table's jar (owner, 26 October 2026; old saves start at 0)
     public bool candyGiftSeen;                 // day 3's two candies and the jar's arrival were shown (24 November 2026)
     // Menu book (owner, 14 October 2026): bought foods the player has switched on. A food is in play only when it is
@@ -570,6 +571,23 @@ public class SessionManager : MonoBehaviour
         foreach (var r in RecipeDays) if (r.chapter == ch && r.day <= day && !RecipeHeld(r.food)) due.Add(r.food);
         foreach (var u in UpgradeDays) if (u.chapter == ch && u.day <= day && !UpgradeHeld(u.card)) due.Add(u.card);
         return due;
+    }
+
+    /// The cards a day still owes: lined up when the day was opened, taken off once the card and the kitchen's demo have run
+    /// (RecipeCard). The recipe itself is given before its card, so closing the app under the card lost both for good.
+    public List<string> CardsWaitingAt(int dayIndex)
+    {
+        var list = new List<string>(); if (currentSession == null || currentSession.cardsWaiting == null) return list;
+        var key = dayIndex + "|"; foreach (var c in currentSession.cardsWaiting) if (c.StartsWith(key)) list.Add(c.Substring(key.Length));
+        return list;
+    }
+    public void SetCardsWaiting(int dayIndex, List<string> cards)
+    {
+        if (currentSession == null) return;
+        if (currentSession.cardsWaiting == null) currentSession.cardsWaiting = new List<string>();
+        var key = dayIndex + "|"; var had = currentSession.cardsWaiting.RemoveAll(c => c.StartsWith(key));
+        if (cards != null) foreach (var c in cards) currentSession.cardsWaiting.Add(key + c);
+        if (had > 0 || (cards != null && cards.Count > 0)) SaveSession();
     }
 
     /// Gives a recipe: bought (unless it is a chapter's fixed food), marked as carded, new in the next arrangement.
