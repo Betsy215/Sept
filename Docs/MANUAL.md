@@ -364,22 +364,18 @@ How real players get through the days is on the report's Player data page (`play
   `kitchen.cs`, `bake.cs`, `closekitchen.cs`, `tomap.cs`, `toshop.cs`, `tomenu.cs`, `ff_dusk.cs` / `ff_night.cs`,
   `ap/stop.cs`; Game view size `gv_<Store1320|iPad|iPhoneSE|Preview886|iPhone16ProMax>.cs` (set it **before** Play:
   `TableLayer` sizes the cloth once); version `setver.cs` / `getver.cs`. The newest round's recipes are in `r33/`, `r34/`.
-- **Captures:** `recipes/capture_r33.sh` (the store set, iPhone 6.9-inch and iPad 13-inch; the newest of the
-  `capture_rNN.sh` series, each a copy of the last with new names); `recipes/r34/*_capture.py` record frame-by-frame
-  videos with the editor paused and stepped (star celebrations, candy gift, bonus days, map). The report's Visuals page:
-  run a capture, then `Store/report/visuals_r33.py` (art venv) writes `Docs/tools/report_page/visuals/`.
-  Real captures only in the report.
-- **Autoplay:** `mkdir -p /tmp/ap && cp Docs/tools/recipes/gv_Store1320.cs /tmp/`, then
-  `python3 Docs/tools/autoplay/driver_now.py 1.5 1.0` (time scale, seconds per action: fresh session, tutorial,
-  chapter 1's 12 days with the shop between) or `driver_ch2_now.py` (chapter 2's 16 days from a full session); logs in
-  `/tmp/ap/run.log` and `/tmp/ap/days.tsv` (`run_ch2.log`, `days_ch2.tsv`). Kill stray drivers first
-  (`pgrep -f driver`). The older `driver.py` / `driver_ch2.py` predate the 12-day chapter.
+- **Captures:** `recipes/r39_store` (the store set, the video and the Visuals sheets of 2026.12.28), `recipes/r37/README.md` (stills, film recorder, iPad takes). Real captures only in the report.
+- **Play tests:** `python3 -u Docs/tools/autoplay/driver_20.py TAG SPEED STEP KTRIP 20 -1 0 1` plays chapters 1 and 2 from a new game, then
+  `driver_20c3.py TAG SPEED STEP KTRIP THINK SPOIL BAKEMODE 1 20` chapter 3 from there (average player: `1.5 0.43 3.5`; logs `Captures/b20/`; about two hours, a quick check at speed 3
+  one). `replay_menu_test.py`, `save_moves_test.py play` (needs `UNITY_INSTANCE`; logs and pictures `Captures/replay/`).
 - **The window-less editor** (the route used for all branch work since 20 December 2026; the owner's own window
   editor on main stays untouched): `bash Docs/tools/editor_nowindow.sh <log file>` in the background starts the
   checkout's editor without a window, joined to the bridge; no dialogs can block it. It opens an empty scene (open
   `Assets/Scenes/MainMenu.unity` before Play) and its screen is 640 x 480: set the play size first
   (`recipes/r37/setres.cs` 1320 x 2868, `setres_ipad.cs` 2064 x 2752, `PlayModeWindow.SetCustomRenderingResolution`).
-  A Game view capture, `ScreenCapture` and `WaitForEndOfFrame` do not work there. Stills: `recipes/r37/rtshot2.cs`
+  With the owner's editor open too, `export UNITY_INSTANCE=recipe-flow@<id>` (`mcpforunity://instances`); both share one saved game (PlayerPrefs): copy it first and put it
+  back at the end (`recipes/r38/savebk.cs`); close this editor before a batch build. A Game view capture and `WaitForEndOfFrame` do not work there
+  (`ScreenCapture.CaptureScreenshot` in Play does, 28 December 2026). Stills: `recipes/r37/rtshot2.cs`
   (cameras and canvases rendered into a RenderTexture). Film: `recipes/r37/rec37c.cs` (hooks
   `EditorApplication.update`, `Time.captureFramerate = 30`, one picture per game frame; `recwait.py PART FRAME` times a
   tap by the film's clock). Its `execute_code` compiler has no local functions and rejects a lambda parameter named
