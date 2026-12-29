@@ -27,9 +27,10 @@ which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**The next release is 2026.12.28 (3), the 20-day chapters (as of 28 December 2026, night):** built on this branch (store build commit `c5615af8`), reviewed and tested
-(`Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`), its store page ready, release by itself on approval. The owner's yes for it is given (28 December). It is sent when Apple has one of
-its two review places free: the App Store event (since 25 December) and the icon-only product page test (since 26 December) hold both (section 5 there; report card `slot28`).
+**The next release, 2026.12.28 (3), the 20-day chapters, is WITH APPLE since 28 December 2026, 10:06 pm PST** (`WAITING_FOR_REVIEW`): built on this branch (store build commit `c5615af8`), reviewed and tested
+(`Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`), release by itself on approval. The owner's yes was for this submission only.
+To make room for it (Apple takes two reviews at a time) the icon-only product page test was taken back on the owner's "yes" in chat; it is sent again when a place is free
+(`asc_ppo.py submit --icons`; section 5 there). The App Store event has waited since 25 December.
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch

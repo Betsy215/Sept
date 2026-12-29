@@ -1,15 +1,16 @@
 # TODO
 
-Open items as of 28 December 2026, night. Version 2026.12.28 (3) is the next release, not sent to Apple yet; the live game is 2026.12.25 (0), both from branch
+Open items as of 28 December 2026, night. Version 2026.12.28 (3) is with Apple since 10:06 pm PST that day; the live game is 2026.12.25 (0), both from branch
 `worktree-recipe-flow`. The report's Next and Current hold the owner's asks; this file holds what is left over in the code and the store. Done items are
 removed (git history and `Docs/history/` keep the record; the list before this release: `Docs/history/TODO_now_2026-12-28_before_release.md`).
 
 ## Now
 
-- [ ] **2026.12.28 (3)** (`Docs/ios-testing-and-release.md` section 6): Apple's two review places are taken (the App Store event, the icon test), so it is sent when one is free, or when the
-  owner lets the icon test wait (report card `slot28`); it releases by itself on approval. On the day it goes live: Apple's lookup and
+- [ ] **2026.12.28 (3)** (`Docs/ios-testing-and-release.md` section 6): waits for Apple's review and releases by itself on approval. On the day it goes live: Apple's lookup and
   `asc_release.py 2026.12.28 status`; header E3 on the live version's page ("1 of 1 Header Asset", else pick it again and Publish: the owner's standing yes); the report's
   first line, `Docs/MANUAL.md` section 1; the next test build takes its build day as the version.
+- [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,
+  then `status --icons`; a row in `Docs/analysis-log.md` section 2.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
   `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), and do the snowflakes ever cost a guest?

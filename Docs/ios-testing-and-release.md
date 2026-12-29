@@ -223,7 +223,7 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
   filled both, so the test's submission `bd16f3ef-2124-45bf-adf5-f65549f38353` stayed open, `READY_FOR_REVIEW`, with the experiment in
   it (the experiment's own state read `READY_FOR_REVIEW` too). `submit --icons` again reuses the open submission.
 - **Sent 26 December 2026, 1:48 pm Pacific** (21:48:38 UTC), two minutes after 2026.12.25 went live and freed a place: submission and
-  experiment `WAITING_FOR_REVIEW`. The first test started by itself on approval; if this one reads `APPROVED` without a `startDate`,
+  experiment `WAITING_FOR_REVIEW`. **Taken back 28 December 2026, 10:05 pm Pacific,** still unreviewed, to let 2026.12.28 in; to be sent again when a place is free. The first test started by itself on approval; if this one reads `APPROVED` without a `startDate`,
   `start --icons`. Until the test runs, every visitor sees A.
 - Not known yet: whether Apple accepts a treatment without a localization at review. If it is refused for that, add an
   en-US localization (it copies the live pictures; they then stay as they were on that day, as B's did in the first test).
@@ -232,14 +232,15 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.28 (build 3): the 20-day chapters. NOT SUBMITTED YET: Apple's two review places are taken.**
+**2026.12.28 (build 3): the 20-day chapters. SUBMITTED 28 December 2026, 10:06 pm PST (29 December 06:06 UTC), release AFTER_APPROVAL.** Review submission `f4bfd106-c1da-4276-83c0-8548d515d855`.
 
 - Owner's yes, in chat, 28 December 2026: "i am not going to test play the test build, we will release whe nyou are ready", "submit and set it to auto complete", and
   "do thorough code reivewi and testing before you submitt this replease". What's New in the owner's words: `store_texts/whatsnew_2026-12-28.txt`. Nothing else of the store's texts changed.
 - On the version page (id `341bff41-6e88-403a-9b76-083f5dce1ad2`): What's New, the r38 pictures and preview (the owner's ticks), reviewer notes, header E3 ("1 of 1 Header
   Asset"), release after approval.
-- The App Store event (`77f2ea6d-6ee0-41af-bdcc-141a5e12561a`, since 25 December) and the icon test (`bd16f3ef-2124-45bf-adf5-f65549f38353`, since 26 December) wait for review and hold the
-  two places. The owner is asked whether the icon test may be taken back for the release (report card `slot28`). Never `asc_release.py cancel` for that: it cancels every waiting submission.
+- The App Store event (`77f2ea6d-6ee0-41af-bdcc-141a5e12561a`, since 25 December) and the icon test (`bd16f3ef-2124-45bf-adf5-f65549f38353`, since 26 December) held Apple's two review
+  places. The icon test's submission alone was canceled at 10:05 pm on the owner's "yes" in chat (a `PATCH` with `canceled` on that one id; never `asc_release.py cancel` for that: it cancels every
+  waiting submission), about ten seconds later the place was free. The test is sent again when there is room.
 - Builds, all 28 December: test (0) `adba9273`, 13:53; test (1) `0d68dd1a`, 20:05 (the upload failed while the Mac was locked: `ioreg -n Root -d1 -a`, `IOConsoleLocked`); store (2)
   `0c02b863`, 20:40, not used; store **(3)** `c5615af8`: against (2) a replayed day's own menu, foods that stay by the coffee machine, a star day's ad also right after opening the app.
 - Checked: a code review of 45 files since the live version (four findings, all fixed) and a second one of (3)'s changes (one finding, fixed); the replayed days, 361 checks
