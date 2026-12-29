@@ -2,7 +2,7 @@
 
 Last verified against the code: 26 November 2026; flow and menu lines corrected 10 December 2026; updated to branch
 `worktree-recipe-flow` (the chapter 3 release: recipes by day, twelve-day chapters, the game map, tips and a day's pay,
-chapter 3) on 21 December 2026; chapter 3's fifteen days, star counts, shop and cocoa station on 23 December 2026.
+chapter 3) on 21 December 2026; chapter 3's shop and cocoa station on 23 December 2026; chapters of 20 days, doors and ads on 28 December 2026.
 
 How the game is put together. The state, the owner's rules and the features in plain words are in `MANUAL.md`
 (section 6); numbers players feel are on the report's Mechanisms page. This file and `systems/*.md` say where the
@@ -15,8 +15,8 @@ Five scenes in the build (`ProjectSettings/EditorBuildSettings.asset`): MainMenu
 ```
 MainMenu ──New game (asks first if a save exists)──▶ GameSceneOne as the tutorial ──Let's go──▶ Map (game map)
 MainMenu ──Continue──▶ Map (game map)
-Map: game map ──tap an open chapter──▶ that chapter's page (a locked one: unlock card, 15 stars and coins)
-Map: chapter page ──tap a day, Play on its card──▶ (between-days ad: from day 2, any replay; never the first day after the app opens; on the branch since 23 December 2026 replays only, every time) ──▶ GameSceneOne
+Map: game map ──tap an open chapter──▶ that chapter's page (a locked one: unlock card, 25 stars and 500 or 1,000 coins)
+Map: chapter page ──tap a day, Play on its card──▶ (an ad: every third new day, every star day, every replay; not before the first new day after the app opens, star days excepted) ──▶ GameSceneOne
 GameSceneOne ──day-end card, Next──▶ Shop ──Next──▶ Map (the chapter's page)
 GameSceneOne ──pause, Home──▶ Map (the chapter's page)            Map ──Home──▶ MainMenu
 GameSceneOne ⇄ KitchenScene (loaded additively over the table, unloaded on close)
@@ -102,7 +102,7 @@ high score) are listed in `systems/07`. Add fields to `SessionData`; never renam
 | Change the star rule | `Scoring/StarRule.cs` |
 | Change bake or kitchen times | `OvenKitchenBase.BakeTimes`, `KitchenFlow.MixSeconds/CutSeconds`, `KitchenBlender.StepSeconds`, `IceCreamStation.WaffleSeconds`, `KitchenSpeed.Faster` |
 | Add a shop card | Shop.unity (a `ShopItemPrefab` instance), or a runtime card in `ShopManager.Start` (`Ensure...Card`) |
-| Change when the first ad shows | `MapScreen.FirstAdDay` (private const, 1); pacing in `InterstitialAdService`; `NewDayAdsOn` (false on the branch: replays only) |
+| Change when the first ad shows | `MapScreen.AdEveryDays` (3) and `AdDueBefore`; pacing in `InterstitialAdService`; `NewDayAdsOn` (false: replays and star days only) |
 | Change the rewarded coin amount | `RewardedAdButton` in Shop.unity (`_coinsPerAd`, 50 in the scene and in code) |
 | Add an analytics event | `AnalyticsLog` and the Unity dashboard's Event Manager (undefined events are dropped) |
 | Version and build number | `Docs/ios-testing-and-release.md` |

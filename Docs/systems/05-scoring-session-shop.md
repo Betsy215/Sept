@@ -1,6 +1,6 @@
 # 05 Money, stars, the save and the shop
 
-> **On the branch since 27 December 2026 (not live):** chapters of 20 days (`systems/08`), `StarRule.DayMoney` holds 20 lines a
+> **Since 2026.12.28:** chapters of 20 days (`systems/08`), `StarRule.DayMoney` holds 20 lines a
 > chapter, `DayPlan` sets the chances of an order's size on days 13 to 20 and chapter 3's share of two-cookie orders, the save
 > has `daysVersion` (2) and `starDayGifts`, and chapter 2 has two new coin cards (`Chapter2Shop.Defs`;
 > prices in `Docs/shop-chapters-2026-12-21.md`). Every test round: `Docs/balance-20-days.md`.
@@ -37,7 +37,7 @@ items and in the store shop description shop panel ... balance ... tutorial ... 
 - Prices went to about a third (a day pays about 150 to 280): the scene's cards by `Docs/tools/shop_prices.py`
   (Candies 35, Yoga 110, Coffee plates 130, PotGreen 150, Grandma 200, Oven 200, Coffee machine 220, Chef 240,
   Ice cream 300, PotFlowers 300, Businessman 450), kitchen decorations 120 / 190 / 220 / 250, the coin-to-star card 700,
-  Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. (27 December 2026, the owner, not released: the coin ad 20; Daily Treats 10 / 20 / 30 and on day 4 a star alone; the treat ad 10 to 30.) Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
+  Daily Treats 10 / 20 / 30 / 60. The coin ad stays 50. (Since 2026.12.28, the owner: the coin ad 20; Daily Treats 10 / 20 / 30 and on day 4 a star alone; the treat ad 10 to 30.) Menu stickers carry no price (`Docs/tools/sticker_noprice.py`).
   On 21 December 2026 the coin cards went up a fifth (`Docs/tools/shop_prices_12days.py`, kitchen decorations in
   `KitchenDecor.Defs` 140 / 230 / 260 / 300; Candies 35 and the coin star 700 unchanged): every card's price today is in
   `Docs/shop-chapters-2026-12-21.md`.

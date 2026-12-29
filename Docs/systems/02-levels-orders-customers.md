@@ -45,7 +45,7 @@ end on an order count and 14 level assets.)
 already finished paid `ReplayPayFactor` 0.5 of its order money.
 
 **A chapter 3 day** skips all of the above: `LevelManager.Start` → `Chapter3Start` (no table arrangement:
-`GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own clock (`DaySeconds` 110 s since 27 December 2026 on the branch; 150 s in the live game up to 2026.12.25), customers and
+`GamePhaseManager.PlayWithoutTable`; `dayClockDisabled`), `Chapter3Proto` runs its own clock (`DaySeconds` 110 s since 2026.12.28; 150 s in the live game up to 2026.12.25), customers and
 orders, then calls `LevelManager.Chapter3DayDone(stars)`, which saves the day like `OnLevelComplete` and shows the same
 card. In short (numbers are statics at the top of `Chapter3/Chapter3Proto.cs`; the day table is in `systems/08`):
 

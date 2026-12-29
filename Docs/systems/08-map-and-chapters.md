@@ -1,6 +1,6 @@
 # 08 Map and chapters
 
-> **On the branch since 27 December 2026 (not live): 20 days a chapter.** `Chapter.DaysPerChapter = {20, 20, 20}`, day indexes
+> **Since 2026.12.28: 20 days a chapter.** `Chapter.DaysPerChapter = {20, 20, 20}`, day indexes
 > 0-19, 20-39, 40-59; days 19 and 20 of every chapter are star days (`Chapter.IsStarDay`): a star on the level map
 > (`MapScreen.IsStarPlace`, always shown, `Stars` / `StarsCh2` / `StarsCh3` hold 20 places each), an ad before them always
 > (`MapScreen.PlayDay`), one star at the first opening (`StarDayGiftDue`, `GiveStarDayStar`, `starDayGifts`, the gift card).
@@ -117,9 +117,8 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
 - **Days:** a played day or today can be tapped (`TapDay`): the truck drives there, then `OpenDay` shows the day card
   (day in its chapter, stars, Play, Cancel; "Bonus day!" on a bonus day, `IsBonusDay`). Today's card opens by itself
   (`OpenTodaySoon`).
-- **Play** (`PlayDay`): `SetCurrentLevel(day)`, music stops, the between-days ad from day index 1 on or on any replay
-  (`FirstAdDay` = 1, pacing in `InterstitialAdService`), then GameSceneOne. On the branch since 23 December 2026 only a
-  replay has the ad (`InterstitialAdService.NewDayAdsOn` false; 09-ads-analytics-purchases.md).
+- **Play** (`PlayDay`): `SetCurrentLevel(day)`, music stops, the ad when one is due (every third new day,
+  `AdDueBefore`; every star day; every replay; pacing in `InterstitialAdService`, 09-ads-analytics-purchases.md), then GameSceneOne.
 - **Test buttons** (`Chapter.TestBuild` or the editor; none in a store build, `Chapter.StoreBuild`): SHOP under the chapter title; on chapter 3's page also
   COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, kept in PlayerPrefs, read when a day starts: every design,
   all four trays and all seven creams on any day).
