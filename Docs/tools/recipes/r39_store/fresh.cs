@@ -1,0 +1,3 @@
+var p = Chapter3Proto.Instance; var F = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static; var T = typeof(Chapter3Proto);
+var g = T.GetField("standing", F).GetValue(p); if (g == null) return "nobody"; g.GetType().GetField("since").SetValue(g, (float)T.GetField("clock", F).GetValue(p) - WAITf); g.GetType().GetField("back").SetValue(g, 0f);
+var row = g.GetType().GetField("flakes").GetValue(g); if (row != null) { var a = (float[])row.GetType().GetField("shown").GetValue(row); for (var i = 0; i < a.Length; i++) a[i] = 1f; } return "waited WAIT";

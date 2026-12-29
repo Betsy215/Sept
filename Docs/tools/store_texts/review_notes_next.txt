@@ -1,11 +1,12 @@
 No sign-in. The tutorial runs on first launch; tap Play to start a day.
 
 New in this version:
-1. Chapters 1 and 2 open with a few welcome lines before their first tutorial. Tap to go to the next line.
-2. A small clock on the table (on the wall shelf in chapter 3) shows how much of the day has passed.
-3. Each chapter keeps its own table and kitchen arrangement.
-4. The map has sound: the truck's motor, and a fanfare when a chapter opens.
+1. Every chapter has 20 days, 60 in all. Days 19 and 20 of a chapter are star days: the first time each is opened it gives one star.
+2. Chapters 2 and 3 open with stars and coins earned in the game: 25 stars and 500 coins, 25 stars and 1,000 coins.
+3. Chapter 3: four snowflakes over an order show how long the customer waits. When all have melted the customer leaves.
+4. New in the shop, for coins earned in the game: three more ice cream cups, a faster waffle machine and a bigger cookie batch (chapter 2), a snow globe and winter dolls (chapter 3).
+5. The music during the day changes from day to day. The night light over the table can be tapped off and on.
 
-As in the version before: new recipes show once how they are made; stars are earned by the day's tips; chapters 2 and 3 open with 15 stars each, or for free when the chapter before is finished.
+As in the version before: new recipes show once how they are made; stars are earned by the day's tips.
 
-Ads are Unity Ads. Full screen ads show before days 4, 7 and 10 of a chapter (and day 13 of chapter 3), when a finished day is played again or a day is restarted, and when the player switches to another chapter on the map. Never closer together than 45 seconds. The one-time purchase "Remove Ads" in the shop removes them. Rewarded ads are optional.
+Ads are Unity Ads. Full screen ads show before days 4, 7, 10, 13, 16, 19 and 20 of a chapter, when a finished day is played again or a day is restarted, once before a newly opened chapter's first map, and when the player switches to another chapter on the map. Never closer together than 45 seconds. The one-time purchase "Remove Ads" in the shop removes them. Rewarded ads are optional.
