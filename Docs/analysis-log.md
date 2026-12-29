@@ -549,6 +549,18 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
 
+### 29 December 2026, afternoon, asked by the owner ("is it normal that both 27th and 28th has no downloads at all?")
+
+- **One line:** unusual, no sign of a fault: the first days without a download since 4 November (52 days), because few people open the page now, plus some bad luck.
+- **Read:** 29 December 22:12 UTC, Apple's timeseries, 1 October to 28 December by day, December by source.
+- **How likely:** 31 page views on the two days; 14-26 December 32 downloads from 324 page views (1 in 10.1), so three expected; none at all about 4 % (7 % with December's
+  own rate, 86 of 1,025). At 15 page views a day one empty day in four or five is normal from here on.
+- **Browse (F22):** saw 114 a day on 1-7 December, 41 on 22-28 December, 32 on 25-28 December; page views 53 and 16 a day. Search has 71 on 28 December, a little under its usual 90.
+- **Changed just before:** the page test ended on 26 December 21:32 UTC (two of three visitors had seen B or C with the older pictures); too few visitors to say if it matters.
+- **Checked:** Apple's lookup shows the game, free, in the US, UK, Canada, Australia, the Philippines and Vietnam; the first new players of 29 December came the same day.
+- **What I said:** look at it daily; if downloads stay this low for a week (to about 4 January), a proposal for the page on the report.
+- Card: `dl39` in the report's Q&A.
+
 ### 29 December 2026: daily analysis, 28 December (whole day)
 
 - **One line:** the quietest day in a week: nobody new, two old players for about a minute each, no ads, no income. 103 saw the game, the fewest in

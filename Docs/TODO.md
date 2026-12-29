@@ -13,6 +13,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
   `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), do the snowflakes ever cost a guest, and does anybody miss a star in chapter 3 (no robot and no real player has so far; if so there too, its lines go up: `Docs/balance-20-days.md`, round 5)?
+- [ ] **Downloads** (owner's question, 29 December: none on 27 and 28 December): look at them in every daily analysis; still this low about 4 January: a proposal for the store page on the report (`Docs/analysis-log.md`, 29 December, F22).
 - [ ] **Chapter 4** (report section 8, ticks `c4.*`): a city street, coffees from the truck's window; `Store/chapter4_2026-12-27`. Its place on the map, locked, waits for a pick of painter
   and place (`Store/map_ch4_2026-12-27/place.py`); then built grey under a padlock, a tap says "Coming soon", the MORE SOON sign moves to the lower branch, `Chapter.Count` stays 3.
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): with Apple's review since 25 December 2026; shows 27 December 14:00 UTC to 27 January 2027. `asc_event.py status`, once a
