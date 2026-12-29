@@ -921,7 +921,24 @@ public class MapScreen : MonoBehaviour
     private Vector2 P(Vector2 design)
     {
         var d = page == 0 ? MapCentre + (design - MapCentre) * MapScale : design;
+        if (ShortScreen) d.y = Mathf.Lerp(shortTo.x, shortTo.y, Mathf.InverseLerp(shortFrom.x, shortFrom.y, d.y));
         return new Vector2(d.x - 540f, 960f - d.y);
+    }
+
+    /// A short screen (an iPad, a 16:9 phone) holds the 1080 x 1920 page with nothing to spare: the truck parked on chapter
+    /// 1's day 4 stood under the chapter's title, and day 16's stars on the coins (iPad check of 28 December 2026). There the
+    /// title goes up (no Dynamic Island on such a screen) and the days lie between it and the coins; a tall phone's page is as drawn.
+    private float canvasHigh = 2347f; private Vector2 shortFrom, shortTo;
+    private bool ShortScreen => canvasHigh < 2040f;
+    private float TitleTop => ShortScreen ? -90f : -170f;     // -170: under the Dynamic Island (owner, 13 October: the banner was covered)
+    private void FitDays()
+    {
+        Canvas.ForceUpdateCanvases(); var cv = canvasRect.GetComponent<Canvas>(); var px = canvasRect.rect.size * (cv != null ? cv.scaleFactor : 1f);
+        if (px.x < 10f || px.y < 10f) px = new Vector2(Screen.width, Screen.height);
+        canvasHigh = px.y / Mathf.Min(px.x / 1080f, px.y / 1920f);
+        float a = float.MaxValue, b = float.MinValue;
+        foreach (var star in StarsOf(page)) { var y = page == 0 ? MapCentre.y + (star.y - MapCentre.y) * MapScale : star.y; a = Mathf.Min(a, y); b = Mathf.Max(b, y); }
+        shortFrom = new Vector2(a, b); shortTo = new Vector2(Mathf.Max(a, 356f), Mathf.Min(b, 1592f));   // 356: the parked truck clear of the title; 1592: the day's stars clear of the coins
     }
 
     private void Build()
@@ -934,7 +951,7 @@ public class MapScreen : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1080, 1920);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand; // never smaller than 1080 x 1920 in either axis: on an iPad the title and the coins pill stayed clear of the days (review, 12 October)
-        canvasRect = go.GetComponent<RectTransform>();
+        canvasRect = go.GetComponent<RectTransform>(); FitDays();
 
         // Background: the night shop (chapter 1) or the night beach (chapter 2), covering the screen
         var bg = NewImage("Background", canvasRect, Load("bg_ch" + (page + 1)) ?? Load("bg_ch1"));
@@ -1100,7 +1117,7 @@ public class MapScreen : MonoBehaviour
         var title = NewImage("Title", canvasRect, Load("title_ch" + (page + 1)) ?? Load("title_ch1"));
         title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 1f);
         title.rectTransform.pivot = new Vector2(0.5f, 1f);
-        title.rectTransform.anchoredPosition = new Vector2(0f, -170f);   // under the Dynamic Island (owner, 13 October: the banner was covered)
+        title.rectTransform.anchoredPosition = new Vector2(0f, TitleTop);
         title.rectTransform.sizeDelta = new Vector2(980f, 140f);
         title.raycastTarget = false;
 
