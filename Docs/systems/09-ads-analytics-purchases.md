@@ -143,7 +143,7 @@ the parameters. The Event Manager opens only from the sidebar, not by its addres
 `day` is the running day index + 1, not the per-chapter number the player sees. Live versions up to 2026.12.17:
 chapter 1 is 1-12, chapter 2 13-28. Branch `worktree-recipe-flow`: TestFlight builds 2026.12.20 (0) to 2026.12.21 (2)
 had ten-day chapters (chapter 2 from 11); from 2026.12.21 (3) chapters of twelve: chapter 1 1-12, chapter 2 13-24,
-chapter 3 25-36, and 25-39 since chapter 3 has fifteen days (23 December 2026, after test build 2026.12.23 (5)). So `day` 25-28 means chapter 2 in 2026.12.17 and older and chapter 3 from the chapter 3 release (2026.12.23, live 24 December 2026 14:45 UTC): split by
+chapter 3 25-36, and 25-39 since chapter 3 has fifteen days (23 December 2026, after test build 2026.12.23 (5)). **Since 2026.12.28 every chapter has twenty days: chapter 1 is 1-20, chapter 2 21-40, chapter 3 41-60.** So `day` 25-28 means chapter 2 in 2026.12.17 and older and chapter 3 from the chapter 3 release (2026.12.23, live 24 December 2026 14:45 UTC): split by
 app version. A store save moved by `MigrateLiveToTwelveDays` keeps its day numbers 1-24. Chapter 3 days send `dayStarted` from `LevelManager.Chapter3Start` (`foodsOn` lists the truck's foods,
 not the cookies) and `dayFinished` from `Chapter3DayDone`. A zero-star day still sends `dayFinished` (with `stars` 0)
 though it is not saved as done.

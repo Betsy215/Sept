@@ -123,13 +123,11 @@ its list has places, so a longer chapter needs a longer list. No page arrows (`C
 - **Test buttons** (`Chapter.TestBuild` or the editor; none in a store build, `Chapter.StoreBuild`): SHOP under the chapter title; on chapter 3's page also
   COOKIES: ALL / BY DAY (`Chapter3Proto.TestAllCookies`, kept in PlayerPrefs, read when a day starts: every design,
   all four trays and all seven creams on any day).
-- **Star days:** chapter 1's day 10 (`SpecialDay` = `Chapter2OpensAfterDays` - 1) is drawn as the big star; when it
-  is reached the gift card gives one star (`StarGiftCard`, `GiveDay9Star`, `day9StarGiven`). Chapter 2's day 8 is a
-  smaller star with its own gift star (`Chapter2StarDue`, `GiveChapter2Star`). Chapter 3 has none.
-  While a gift is pending, taps are refused (`Day9Moments`).
-- **Bonus days:** the chapter's last `Chapter.BonusDaysIn` days (two; chapter 3 three: days 13-15), hidden until
-  revealed once (`RevealBonus`, `MarkBonusShown`, `SessionData.bonusShown`): chapter 1 when day 10 is reached, chapter
-  2 when day 9 is reached (its star day done), chapter 3 when day 12 is reached.
+- **Star days** (since 2026.12.28): days 19 and 20 of every chapter (`Chapter.IsStarDay`), on the map from the start and
+  drawn as stars. The first opening gives one star on the gift card, then the day's card opens (`StarDayGift`,
+  `SessionManager.StarDayGiftDue` / `GiveStarDayStar`, `starDayGifts`). An ad plays before each, also as the first day after opening the app
+  (`ShowAfterLevelThen(... always: true)`). Up to 2026.12.25 the gift stars were chapter 1's day 10 and chapter 2's day 8
+  (`Day9StarDue`, `Chapter2StarDue`: now always false) and the bonus days were hidden until revealed (`RevealBonus`, unused).
 - **Chapter 2's first visit:** `Chapter2Welcome` when `Chapter2WelcomeDue` (→ `chapter2MapSeen`).
 - **Home:** `GoHome` → MainMenu. The truck's last spot per page is static (`truckStoodAt`).
 

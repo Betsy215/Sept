@@ -1548,7 +1548,7 @@ public class MapScreen : MonoBehaviour
             // After a finished day: the ad, then the Shop; the Shop's Next starts the chosen day
             CameFromDay = false;
             var ch = Chapter.Of(day); var again = sm != null && day - Chapter.FirstDay(ch) < sm.DaysDoneIn(ch);   // a day already done, picked right after a day: no ad here, as since 23 December 2026
-            if (((InterstitialAdService.NewDayAdsOn && !again && AdDueBefore(day)) || Chapter.IsStarDay(day)) && InterstitialAdService.Instance != null)   /* a star day always has its ad (27 December 2026) */ InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day);
+            if (((InterstitialAdService.NewDayAdsOn && !again && AdDueBefore(day)) || Chapter.IsStarDay(day)) && InterstitialAdService.Instance != null)   /* a star day always has its ad (27 December 2026) */ InterstitialAdService.Instance.ShowAfterLevelThen(() => SceneTransitionManager.Instance.TransitionToScene("Shop"), "afterDay", day, always: Chapter.IsStarDay(day));
             else { InterstitialAdService.LogSkipped("afterDay", day, !InterstitialAdService.NewDayAdsOn ? "betweenOff" : "notDue"); SceneTransitionManager.Instance.TransitionToScene("Shop"); }   // not every day: every third (24 December 2026)
         }
         else
@@ -1565,7 +1565,7 @@ public class MapScreen : MonoBehaviour
             var newDayAd = InterstitialAdService.NewDayAdsOn && !replay && AdDueBefore(day);   // every third day (24 December 2026; every day from FirstAdDay before 23 December)
             // a star day always has its ad (owner, 27 December 2026: "for bonus day we alwyas show ads before these two days")
             if (Chapter.IsStarDay(day)) newDayAd = true;
-            if (InterstitialAdService.Instance != null && (newDayAd || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day, replay);
+            if (InterstitialAdService.Instance != null && (newDayAd || replay)) InterstitialAdService.Instance.ShowAfterLevelThen(toDay, "dayStart", day, replay, Chapter.IsStarDay(day));   // always: also as the first day after opening the app (review, 28 December 2026)
             else { InterstitialAdService.LogSkipped("dayStart", day, InterstitialAdService.NewDayAdsOn ? "notDue" : "betweenOff"); toDay(); }   // logged too, so every day start has its ad chance in the data
         }
     }

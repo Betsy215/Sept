@@ -160,7 +160,10 @@ elif what == "submit":
     # soft: on a second try the experiment is in the open submission already (26 December 2026: Apple takes two
     # submissions into review at a time, "MAX_IN_REVIEW_SUBMISSIONS_PER_PLATFORM_LIMIT_REACHED"; the release and the
     # event filled both, so the test's submission stayed open, READY_FOR_REVIEW, until one was through)
-    if not api("GET", f"/v1/reviewSubmissions/{sub}/items?limit=10")["data"]:
+    items = api("GET", f"/v1/reviewSubmissions/{sub}/items?limit=10&include=appStoreVersionExperimentV2")["data"]
+    ours = [i for i in items if (((i.get("relationships") or {}).get("appStoreVersionExperimentV2") or {}).get("data") or {}).get("id") == e["id"]]
+    if len(items) > len(ours): raise SystemExit(f"the open review submission {sub} holds something else too: look at it first")   # 28 December 2026
+    if not ours:
         api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
             "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sub}},
             "appStoreVersionExperimentV2": {"data": {"type": "appStoreVersionExperiments", "id": e["id"]}}}}})

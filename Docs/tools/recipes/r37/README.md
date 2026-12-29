@@ -24,4 +24,4 @@ that folder; read them as the order of steps, not as ready-to-run scripts.
 
 Outside git: raw takes `Store/screenshots/raw_r37/iphone|ipad`, composed set `Store/screenshots/final_r37`
 (`final_r37.py`), footage `FoodTruckCafe/Captures/rec37`, cut `Store/video/cut_r37.py` ->
-`FoodTruckCafe_preview_r37.mp4`. Upload: `Docs/tools/asc_media_r37.py`.
+`FoodTruckCafe_preview_r37.mp4`. Upload: `Docs/tools/asc_media_r38.py` (r37's own script is in git history).

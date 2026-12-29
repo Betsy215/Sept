@@ -23,17 +23,19 @@ from EVENTS e join s on s.u = e.USER_ID group by 1 order by 1;
 -- [X2] Their events on these versions, one by one. A, B depend on the event:
 --      dayStarted: day, foods on | dayFinished: day, stars, earnings | dayLeft: day, reason | shopPurchase: item, price
 --      adWatched: kind (interstitial = between days, rewarded = coin video, dailyTreat), 1 = watched to the end
+--      dayPurse (since 2026.12.28): day, coins and stars in hand as the day ends. `day` is the number that version sent: 12, 12 and 15 days
+--      before 2026.12.28, 20 each since (players.py turns the old ones into the new ones).
 --      adSlot (only those shown): day, kind, place | transaction: product | the others carry nothing.
 select to_char(EVENT_TIMESTAMP,'YYYY-MM-DD HH24:MI:SS.FF3') t, left(USER_ID,8) id, CLIENT_VERSION v, EVENT_NAME n,
        coalesce(EVENT_JSON:day::string,'') day,
        coalesce(case EVENT_NAME when 'dayStarted' then EVENT_JSON:foodsOn::string when 'dayFinished' then EVENT_JSON:stars::string
                 when 'dayLeft' then EVENT_JSON:reason::string when 'shopPurchase' then EVENT_JSON:itemName::string
                 when 'adWatched' then EVENT_JSON:adType::string when 'adSlot' then EVENT_JSON:adType::string
-                when 'transaction' then EVENT_JSON:productID::string end,'') a,
+                when 'transaction' then EVENT_JSON:productID::string when 'dayPurse' then EVENT_JSON:coins::string end,'') a,
        coalesce(case EVENT_NAME when 'dayFinished' then EVENT_JSON:dayEarnings::string when 'shopPurchase' then EVENT_JSON:price::string
-                when 'adWatched' then EVENT_JSON:completed::string when 'adSlot' then EVENT_JSON:place::string end,'') b
+                when 'adWatched' then EVENT_JSON:completed::string when 'adSlot' then EVENT_JSON:place::string when 'dayPurse' then EVENT_JSON:starsHeld::string end,'') b
 from EVENTS
 where EVENT_DATE >= ':FROM' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED
-  and (EVENT_NAME in ('gameStarted','newPlayer','tutorialFinished','dayStarted','dayFinished','dayLeft','shopPurchase','adWatched','transaction','gameEnded')
+  and (EVENT_NAME in ('gameStarted','newPlayer','tutorialFinished','dayStarted','dayFinished','dayPurse','dayLeft','shopPurchase','adWatched','transaction','gameEnded')
        or (EVENT_NAME = 'adSlot' and EVENT_JSON:result::string = 'shown'))
 order by USER_ID, EVENT_TIMESTAMP, EVENT_JSON:eventID::int;

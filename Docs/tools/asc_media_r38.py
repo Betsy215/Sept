@@ -1,5 +1,5 @@
-"""Store pictures and preview video for release 2026.12.28 (20 days a chapter), from asc_media_r37.py. NOT USED YET: the owner has to
-say yes to the pictures and to the release in chat first.
+"""Store pictures and preview video for release 2026.12.28 (20 days a chapter), the newest of the asc_media_rNN.py series
+(the older ones are in git history, last in commit a1928640). Sent 28 December 2026.
 
 DRY RUN by default: prints what it would delete and upload and checks every file. It only acts with --go.
 Never submits.

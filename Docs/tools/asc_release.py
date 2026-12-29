@@ -23,7 +23,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "Come in from the snow! The cabin cafe is open: decorate Christmas cookies and pour hot cocoa. New recipes now show you how they are made, new customers join as the days go by, and quick service earns your stars."   # 2026.12.24 and 2026.12.25 (owner, 25 December: "for what's new, keep the same as last time"): the owner's ticks of 24 December 2026 (What's New B; "The new texts are good" on the old-and-new picture)
+WHATS_NEW = "The cafe has grown: more game days to play, more shop items, snowflakes mechanism in chapter 3. Styles updates."   # 2026.12.28: the owner's words of 28 December 2026 (chat); only the space before the colon taken out
+WHATS_NEW_2026_12_25 = "Come in from the snow! The cabin cafe is open: decorate Christmas cookies and pour hot cocoa. New recipes now show you how they are made, new customers join as the days go by, and quick service earns your stars."   # 2026.12.24 and 2026.12.25 (owner, 25 December: "for what's new, keep the same as last time"): the owner's ticks of 24 December 2026 (What's New B; "The new texts are good" on the old-and-new picture)
 WHATS_NEW_2026_12_23 = "Chapter 3 is here: a cozy winter cafe! Decorate Christmas cookies in nine new designs, serve milk and hot cocoa, and watch the snow fall from the window seat. Open new chapters with stars, follow the truck on the new game map, and learn a new recipe as the days go by."   # 2026.12.23: the text the owner ticked "Text is good" on the report (23 December 2026; chat that night: "don't change other texts, just change what's new"); "nine" was "ten" in the ticked text, my miscount (Chapter3Proto.Designs has nine), corrected and told on the report
 WHATS_NEW_2026_12_17 = "Winter outfits for customers.\nBug fixing."   # 2026.12.17: built from the owner's own words (30 Nov "New outfits for customers.", 17 Dec "bug fixing"; chat 17 Dec: "wrap up the winter customer sprites, apply ... ship it")
 WHATS_NEW_2026_12_16 = "Bug fixing."   # 2026.12.16: the owner's words of 17 December 2026 (chat: what's new "bug fixing"; capital and full stop mine)
@@ -193,8 +194,11 @@ if __name__ == "__main__":
             res = api("POST", "/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
                      "relationships": {"app": {"data": {"type": "apps", "id": APP}}}}})
             sid = res["data"]["id"]; print("review submission", sid)
-        items = api("GET", f"/reviewSubmissions/{sid}/items")["data"]
-        if not items: api("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+        # an open submission may hold something else (the icon test waited in one on 26 December 2026): only this version goes
+        items = api("GET", f"/reviewSubmissions/{sid}/items?include=appStoreVersion")["data"]
+        ours = [i for i in items if ((i.get("relationships") or {}).get("appStoreVersion") or {}).get("data", None) and i["relationships"]["appStoreVersion"]["data"]["id"] == ver["id"]]
+        if len(items) > len(ours): raise SystemExit(f"the open review submission {sid} holds something else too: look at it first")
+        if not ours: api("POST", "/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
             "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
                               "appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})
         api("PATCH", f"/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid, "attributes": {"submitted": True}}})

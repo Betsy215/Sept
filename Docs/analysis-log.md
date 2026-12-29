@@ -497,6 +497,7 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | F36 | **Chapter 2's door: three of the four players who finished chapter 1 since 24 December stopped there** | Georgia 89e5b1 (35 stars): Play on chapter 2's day 1, gone before it began. US c174aa (29 stars): the ad watched, day 1 three stars, day 2 no star ($22 tips, one star asks $25), last seen 26 December 22:04 UTC. US 516e10 (21 stars): closed the app on the ad as chapter 2 opens, 27 December 12:27 UTC. US d3b223 (36 stars, an old hand) went on to day 37, but restarted day 2 twice first. Chapter 2's day 2 is the first of 75 s and 11 customers (day 1: 58 s) | watching: three players, each at another step, and both US players have come back after closing the app before. If two more stop there, propose something (day 2's lines, or no ad at the first opening). No change now **27 December, 19:43 UTC: 516e10 came back after 7 hours and played chapter 2 days 1-9 in 25 minutes** (stars 1; none, 2; none, 2; 1; 1; 2; 2; 2; 2; tips 21; 22, 32; 19, 38; 27; 26; 43; 44; 41; 47), so two of four played on. First tries without a star: day 2, 2 of 3 players; day 3, 1 of 2; none from day 4 on. The open point is days 2 and 3, not the door **28 December: 516e10 finished chapter 2** (20 of 36 stars, 14 tries, $2,103 earned) and opened chapter 3 at 21:02 UTC on 27 December. Days 2 and 3 stay the only days there without a star |
 | F37 | **`foodsOn` in `dayStarted` was dead data since 18 December: "Bread,Coffee,Apple" for every new player on every day** | 86 of the 87 different player-days from 24 to 27 December; the other is France, an older save with Juice in the list; recipes by day (juice day 2, choux 5, cake 8, chapter 2's three) never showed. The event sent the save's old menu book list, which nothing keeps up since the menu is no longer chosen | **fixed 27 December in code** (`AnalyticsLog.FoodsInPlay`: the foods `IsFoodItemActive` says are in play; chapter 3 "Cookies"), compiled; in the next build. Until then do not read foods from the player record |
 | F38 | **Chapter 3 is too easy: an average player gets three stars there at once** | US 516e10, 2026.12.24, 27 December: never three stars in the 24 days of chapters 1 and 2 (first tries about 74 % and 71 % of the three-star line), then in chapter 3 day 1 $42 of 50 (two stars, the tutorial day), day 2 $56 of 55, day 3 $90 of 55, day 4 $84 of 60. They earn at the same pace as before (chapter 2 days 4-12 $41 in 75 s, chapter 3 days 3-4 $87 in 150 s: $33 and $35 a minute); the line asks about half as much a minute ($42 against $22 to 24). The second player ever in chapter 3; the first, d3b223, had three stars on all 13 days (F31) | **proposed on the report (28 December):** the next release keeps the same ease (110 s, lines 35 to 62; at this pace about $64 a day, three stars on every day; the average robot had 18 of 20). Raise the lines to about 45 to 80, then let the robots play it. **Done 28 December, the owner's tick `cur.tune35.c3hard`:** lines 45 to 80, one star at 40 % of the line, snowflakes as patience (`Docs/balance-20-days.md` round 4); in the release after 2026.12.25 |
+| F39 | **The conversion rate falls when an update goes live, because Search shows the game to many who do not download; the page itself has not got worse** | 21-27 December against 14-20: Search 2,053 against 654 saw it (0.4 % downloaded, 0.5 % before), Browse 290 against 421; of those who opened the page 8.8 % against 9.2 % downloaded. The same on 2, 8 and 21 December | known effect: compare downloads and the rate by source, never the whole rate over a release. Browse (F22) is the real loss |
 
 ## 5. Open questions, and what would answer them
 
@@ -540,6 +541,33 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 ## 7. Entries
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 28 December 2026, evening, asked by the owner ("there seem to be a drop in convertion rate in last few days, why", "did anything changed?")
+
+- **One line:** the page converts as before; the mix changed. Four updates in six days (21, 24, 25, 26 December) brought many people from Search, who download at
+  0.4 %, while Browse, at about 3.5 %, went on fading (F39).
+- **Read:** 29 December 04:50 UTC (8:50 pm Pacific), Apple's timeseries, 1 October to 27 December by source, 14-27 December by storefront, platform, page type.
+- **Apple's Conversion Rate** = (first-time downloads + redownloads) / Impressions (Unique Devices), checked on 20, 24 and 26 December. By day, 14-27 December:
+  2.76, 1.32, 1.23, 2.68, 2.0, 1.48, 0.69, 0.53, 2.36, 1.36, 1.25, 0.39, 1.02, 0 %.
+
+| | 28 Nov-4 Dec | 7-13 Dec | 14-20 Dec | 21-27 Dec | 25-27 Dec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Search: saw | 1,182 | 1,480 | 654 | 2,053 | 905 |
+| Search: downloads | 6 (0.5 %) | 3 (0.2 %) | 3 (0.5 %) | 8 (0.4 %) | 3 (0.3 %) |
+| Browse: saw | 852 | 730 | 421 | 290 | 92 |
+| Browse: downloads | 29 (3.4 %) | 31 (4.2 %) | 15 (3.6 %) | 5 (1.7 %) | 1 (1.1 %) |
+| Share of Search | 58 % | 67 % | 61 % | 88 % | 91 % |
+| Page views to downloads | 8.0 % | 9.4 % | 9.2 % | 8.8 % | 7.3 % |
+
+  Browse's own rate, 15 of 421 against 5 of 290, can be chance (Fisher p 0.17). One download of 22 December has no source.
+- **Search by storefront, 14-20 against 21-27 December:** US 131 / 625, India 13 / 178, Thailand 15 / 112, Malaysia 50 / 148, Philippines 121 / 213.
+- **Browse since October, a day:** 4 (early October), 28 (7-13 November), 238 (14-20 November, 583 on the 15th), 163 (21-27 November), 122, 104 (7-13 December), 60, 41, 31
+  (25-27 December). It came with the releases of mid November and has faded since; the releases of December did not lift it.
+- **What changed on the store in the days asked about:** the updates; new pictures and video on 24 December; description lines on 24, 25 and 26 December; the page
+  test's other icons, 22 to 26 December. Name, subtitle, keywords and the live icon did not.
+- **What I said:** leave the page as it is, judge downloads and not the rate; 2026.12.28 will probably push the rate down again; the App Store event (still
+  waiting at Apple) is the thing that may help Browse.
+- Card: `conv38` in the report's Q&A.
 
 ### 28 December 2026, asked by the owner ("do one right now"): 27 December (whole day)
 

@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 24 December 2026, evening. What happened when is in git and in `Docs/history/`; the releases are in section 1 and in
+Last updated 28 December 2026, night. What happened when is in git and in `Docs/history/`; the releases are in section 1 and in
 `Docs/ios-testing-and-release.md` section 6.
 
 **Known bugs and ideas** are in `Docs/TODO.md`, nowhere else. The dated reviews, economy notes and play tests of November and
@@ -54,8 +54,9 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   start of its day (`Utils/RecipeCard.cs`, `SessionManager.RecipeDays`: chapter 1 day 2 Juice, 5 Choux, 8 Cake;
   chapter 2 day 1 Ice cream, 3 Coconut, 6 Cookies; `UpgradeDays`: chapter 2 day 8 the big ice cream station, four wells
   from that morning, `UpgradeComesToday`). Bread, Coffee, Apple chapter 1 only; the menu book is look-only.
+  A day played again keeps its own menu (28 December 2026, `SessionManager.ComesLater`, `MenuIsShorter`): `systems/03`.
   `systems/03`, `systems/05`, `Docs/recipe-flow-plan.md` (plan and log).
-- **Chapter lengths (on the branch since 27 December 2026, not live; the live game has 12, 12 and 15 days)**: every chapter
+- **Chapter lengths (since 2026.12.28; 12, 12 and 15 days in 2026.12.23 to 2026.12.25)**: every chapter
   has 20 days, 18 and two star days (19 and 20): `Chapter.DaysPerChapter = {20, 20, 20}`, `BonusDaysIn` = 2, `IsStarDay`.
   Running day indexes: chapter 1 0-19, chapter 2 20-39, chapter 3 40-59. A star day is a star on the level map, always has an
   ad before it, and gives one star the first time it is opened (`SessionManager.StarDayGiftDue` / `GiveStarDayStar`, the map's
@@ -66,7 +67,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   `Docs/balance-20-days.md`** (tools `Docs/tools/balance20`, robots `Docs/tools/autoplay/driver_20.py`, `driver_20c3.py`).
   `systems/08`.
 - **The game map**: the menu and the tutorial open a country painting with one place per chapter; chapters 2 and 3
-  open for 25 stars each (15 in the live game) plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
+  open for 25 stars each (15 up to 2026.12.25) plus coins (500 chapter 2, 1000 chapter 3, `SessionManager.CoinPrice`, since 26 December
   2026, a number to test), in either order (`SessionManager.StarPrice`), **always paid** since 27 December 2026 (owner:
   "chapters always needs to be unlocked with star and coins, besides chapter 1"; up to 2026.12.25 finishing a chapter opened
   the next for nothing; older saves keep what was open, `KeepOpenChapters`); the unlock card shows the two prices and the
@@ -75,10 +76,10 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 - **Money: tips and a day's pay** (20 December 2026; `Pay` in `Utils/Money.cs`): food pays nothing, a tip of $ 1-5 by
   speed, the day's pay 100 / 150 / 200 by stars; shop prices at about a third, then up a fifth on 21 December. The
   CLAUDE.md money rule (whole dollars, `Money.Whole`, `Money.Format`, `CanAfford`) is unchanged. `systems/05`.
-- **Chapter 3, the cookie cafe** (winter cabin): twenty days of 110 s (branch, since 27 December 2026, the owner: "ok let's do 110 seconds for chapter 3"; 150 s in the live game up to 2026.12.25); nine cookie designs that come on days 1 to 11
+- **Chapter 3, the cookie cafe** (winter cabin): twenty days of 110 s (since 27 December 2026, the owner: "ok let's do 110 seconds for chapter 3"; 150 s up to 2026.12.25); nine cookie designs that come on days 1 to 11
   (`Chapter3Proto.Designs`), cream rack, decorating board and jar, ovens of the game's kitchen, customers who sit down
   at a small table, milk, hot cocoa from day 4, night room, snowy kitchen window. Stars go by the day's money (its tips,
-  the tables' $ 5 included) against `DayMoney` ($ 45 to 80 by day on the branch, one star at 40 % of it, since 28 December 2026; since 23 December 2026 night, before that by the
+  the tables' $ 5 included) against `DayMoney` ($ 45 to 80 by day, one star at 40 % of it, since 28 December 2026; since 23 December 2026 night, before that by the
   customers served at the counter). Four coin cards (`CookieShop`) and the star shop's second table. Section 10 has the state; the day
   table is in `systems/08`, shop and money in `systems/05`. `Docs/chapter3-prototype.md` (the flow of a day, art, code
   map) was last verified on 21 December 2026: where it differs, these are newer.
@@ -108,7 +109,7 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | Build route | **Unity 6.3 LTS + Xcode 27 (iOS 27 SDK) is the build route** since 9 December 2026 (branch `sdk27-unity6` merged into main, 410c37b1; 2026.12.09 is the first store build from it). Open main only with 6000.3.30f1; opening it with 2022.3.50f1 would be a downgrade. After each export reset `preloadedAssets: []` and `enableFrameTimingStats: 0` in ProjectSettings.asset and `git checkout ProjectSettings/VersionControlSettings.asset` |
 | Main | On GitHub main is the live game (`c522f7c8`, moved forward 24 December 2026 on the owner's yes). New work and store builds are on `worktree-recipe-flow`, which is ahead of it. The owner's local checkout is older until its editor is closed and it is pulled |
 | Version rule | Since 18 November 2026: version = YYYY.MM.DD of the build day, builds 0, 1, 2 that day; a version that went live closes its train (next test builds take the next day's date). Set with the setver recipe, check with getver; `Docs/tools/test_build.sh <ver>-<n>` exports, archives and uploads to TestFlight; afterwards only reset `preloadedAssets:` to `[]` in ProjectSettings.asset (a `git checkout` of ProjectSettings reverts the version) |
-| Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it; pictures and video `Docs/tools/asc_media_r37.py` (dry run unless `--go`). No submission, release or store-text change without the owner's yes each time |
+| Release tool | `Docs/tools/asc_release.py` (status, create, build, whatsnew, auto, submit, release); store texts as constants in it; pictures and video `Docs/tools/asc_media_r38.py` (dry run unless `--go`). No submission, release or store-text change without the owner's yes each time |
 | Next | The report's MVP and `Docs/TODO.md`, "Now". The owner plays the next test build when they ask for it; the nine cabin decorations wait in the report's Backlog, not in the game |
 | Unity Ads | Dashboard project 568be95c, game id 6074412, placements `Interstitial_iOS` and `Rewarded_iOS`; TestFlight builds show test ads (sandbox receipt check) |
 
@@ -224,9 +225,9 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
   Edit scenes through `execute_code` (open, change, save, reopen MainMenu) or with the editor closed.
 - A new food needs its sale price in the ScoreManager points table, a `SessionManager.FoodStation` entry, a menu sticker
   and a shop card with a cookie picture (`Resources/Cookies/<card name>.png`).
-- Days are counted with one running index in the save and analytics (chapter 2's first day is index 12; on the branch
-  chapter 3's is 24); the player sees days per chapter (`Chapter.DayInChapter`). Go through
-  `Chapter.FirstDay / DaysIn / Of / TotalDays`, never 16, 12 or 24.
+- Days are counted with one running index in the save and analytics (20 a chapter since 2026.12.28: chapter 2's first day is index 20,
+  chapter 3's is 40; 12 and 24 in the versions before); the player sees days per chapter (`Chapter.DayInChapter`). Go through
+  `Chapter.FirstDay / DaysIn / Of / TotalDays`, never a number.
 - Hidden work stays out of releases behind `Chapter.Count` (3 on the branch, so chapter 3 ships with it) and
   test-build checks (`AdsInitializer.IsTestFlightBuild`, `Chapter.TestBuild`); the main-menu test buttons are off on
   the branch. See `Docs/chapter3-and-secret-plan.md`.
@@ -278,8 +279,8 @@ How real players get through the days is on the report's Player data page (`play
 - **Money:** sale price per item (ScoreManager points table; Mechanisms has the list) plus a tip of price x seconds
   left x 5 % (was 10 % until 3 December 2026: "too much coin") x the customer's tip multiplier; a replayed day pays half (`LevelManager.ReplayPayFactor`); a star bonus
   of 10 / 30 / 60 for 1 / 2 / 3 stars, paid up to the day's best (a better replay pays the difference; `LevelManager.StarBonus`). `SessionManager` holds the wallet; the hen board (`MoneyFlipClock`) counts it.
-- **Stars, next release (built 24 December 2026, not live):** chapters 1 and 2 by the day's tips against a line per
-  day (`StarRule.DayMoney`; three stars at the line, two at 80 %, one at 60 %, else none and the next day stays shut);
+- **Stars (since 2026.12.24):** chapters 1 and 2 by the day's tips against a line per
+  day (`StarRule.DayMoney`; three stars at the line, two at 70 %, one at 55 %, in chapter 3 40 %, else none and the next day stays shut);
   no customer has a trait (no double tips, no hurry, no longer wait, no big order). Grandma and the Businessman are
   not sold any more: they come by day with a "NEW CUSTOMER!" card (chapter 1 days 4 and 7); the shop keeps the Yoga
   coach and the Chef. The tip receipt is a ticket (`Resources/UI/tip_ticket_0..2`). `Docs/economy-2026-12-23.md` section 10.
@@ -422,7 +423,7 @@ The steps are in `Docs/ios-testing-and-release.md` (test build: setver/getver, `
 <ver>-<n>`, or for the branch `bash Docs/tools/test_build_batch.sh <ver>-<n>` with the version committed in
 ProjectSettings and the editor closed; reset `preloadedAssets:` to `[]` and `enableFrameTimingStats` to 0, commit,
 push; release: `asc_release.py <ver> create`, `build <n>`, `whatsnew <file>`, `auto`, `submit`, `release`, `status`;
-pictures and video: `asc_media_r37.py <ver> screenshots|ipad|preview --go`). No submission, release or store-text
+pictures and video: `asc_media_r38.py <ver> screenshots|ipad|preview --go`). No submission, release or store-text
 change without the owner's yes each time.
 
 - **A store build is not a test build with another number** (since 2026.12.23 (11)): Apple's reviewer has a sandbox
@@ -454,7 +455,7 @@ do little in chapter 3, money and stars pile up; nothing changed), two missing s
 **Chapter 3 (winter cabin cafe), state on 23 December 2026.** Built on branch `worktree-recipe-flow`, played in
 GameSceneOne by `Chapter3Proto`; opened on the game map for 25 stars and 1000 coins (always, since 27 December 2026).
 
-- **Days:** twenty on the branch, 18 + 2 star days (live: fifteen, 12 main + 3 bonus; `Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney`: $ 45 to $ 80 since 28 December 2026, `Docs/balance-20-days.md` round 4), four snowflakes as patience (`Chapter3Flakes.cs`, same day). One
+- **Days:** twenty, 18 + 2 star days (up to 2026.12.25 fifteen, 12 main + 3 bonus; `Chapter.DaysPerChapter`, `BonusDaysIn`), each 110 s (`Chapter3Proto.DaySeconds`; 150 s up to 2026.12.25, the star lines `DayMoney`: $ 45 to $ 80 since 28 December 2026, `Docs/balance-20-days.md` round 4), four snowflakes as patience (`Chapter3Flakes.cs`, same day). One
   customer at the counter orders one or two decorated cookies; served, they sit at a small table if one is free (one
   table; the star shop's Dining table, 12 stars, "Add one more dining set in the cabin", adds the second), order a drink and leave an empty plate to wipe.
 - **Stars:** by the day's money since 23 December 2026 night (owner: "use money to measure stars for chapter 3 so we

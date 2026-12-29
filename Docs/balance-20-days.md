@@ -269,3 +269,21 @@ error in the console, no day stuck, no day without a star, nobody lost to the sn
   steady one 8 % (not 39) and put the real one at one star on 35 % of them (not 19).
 - Coins pile up after chapter 3's shop is bought out (from about chapter 3's day 5); what is left to buy then are candies and the $ 700 star.
 - Not robot-tested: the three fixes of commit 962c7fd0 and the chef's price tag (each checked on its own in the editor, same day).
+
+**The snowflakes' speed** (28 December 2026, evening; owner: "it depends on your test play to figure out the balance"). Tools
+`Docs/tools/balance20/flake_time.py` (how long an order takes: average player 11 s for one cookie and 15 s for two, slow player 17 and 24 s) and
+`flake_speed.py` (chapter 3 at five speeds, stars a day; "lost" = customers a slow player loses in 20 days):
+
+| One / two cookies | Average player | Slow player | Slow: days without a star | Slow: lost |
+|---|---|---|---|---|
+| 24 / 36 s | 1.63 | 0.26 | 74 % | 12.2 |
+| 30 / 45 s | 1.80 | 0.57 | 43 % | 1.4 |
+| 36 / 55 s | 1.90 | 0.84 | 17 % | 0 |
+| **45 / 70 s (kept)** | **2.10** | **0.91** | **12 %** | **0** |
+| 70 / 105 s | 2.21 | 1.05 | 5 % | 0 |
+
+At 45 / 70 the average player serves with 2.9 of 4 flakes left on one cookie and 2.3 on two. In chapters 1 and 2 all flowers together last 5 to
+9 s, and every dish served fills one again.
+
+**The slow robot in the game itself**, all 20 cabin days at 45 / 70 (28 December, 20:30 to 21:09; `driver_20c3.py slow`): nobody lost, tips $ 28 to
+49 a day, one star on 18 days, two stars on days 2 and 5, no day without a star.

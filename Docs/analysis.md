@@ -239,7 +239,8 @@ to replay and 3 stars is good".
 Branch `worktree-recipe-flow` changes what three numbers mean. They change with the first RELEASE made from it (the
 store version of that day; TestFlight builds 2026.12.20 (0) and later already have them, on the owner's device only):
 
-- **Day indexes:** both chapters have 10 days; chapter 2 starts at index 10 (was 12). Query by app version.
+- **Day indexes** (`day` in the events, from 1): 2026.12.17 and older chapter 1 1-12, chapter 2 13-28; 2026.12.23 to 2026.12.25 chapters at 1, 13 and 25; **since 2026.12.28
+  at 1, 21 and 41** (twenty days each). `players.py` (`norm`) and check C1 turn the older numbers into the new ones; `period.sql` does not: query by app version.
 - **`dayFinished.dayEarnings`:** tips + the day's pay paid for that day (about 120 to 280). Before: the level score
   (sale + tips at full rate, 300 to 900).
 - **`shopPurchase.price`:** coin prices are about a third of the old ones (Yoga 110, was 320).

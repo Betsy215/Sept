@@ -28,6 +28,12 @@ Which foods are on the table: `LevelManager.ApplyServeableItemSettings` shows an
 `SessionManager.IsFoodItemActive(food)`: owned (from the start or granted on its recipe day, `RecipeDays`) and in
 season for the chapter (`FoodChapter`: Bread, Coffee, Apple chapter 1; IceCream, Coconut chapter 2). Every owned food
 is on: the menu book is look-only since 18 December 2026 (`MenuBook.LookOnly`, `IsFoodItemEnabled` always true).
+**A day played again keeps its own menu** (owner, 28 December 2026): on a day already done, a recipe of that chapter that comes
+on a later day is away (`SessionManager.ComesLater`, part of `IsFoodItemActive`, so the table, the kitchen, the ovens' picker, the
+menu paper, the orders and the analytics `foodsOn` agree). Upgrades, customers and decorations stay; a new day has every recipe
+the player holds, also in a save that bought them early. While a held recipe is away (`MenuIsShorter`) the kept table and kitchen are
+not written over: what is moved that day is for that day only, and everything stands at its place on the next full day.
+Test: `Docs/tools/autoplay/replay_menu_test.py`.
 A chapter 3 day has no truck table: its trays, board, milk and cocoa station are `Chapter3Proto`'s (`systems/02`,
 "A chapter 3 day").
 
@@ -58,7 +64,9 @@ or the ice cream station) is dragged and `StationGroup` moves the others with it
 `PushOthersOff` moves any food that touches the station to the nearest free place (fresh boxes first, the same
 rectangle test as a drag). When a food has no free place (a full table after "Two more flavours" makes the ice cream
 station as wide as the table), `Repack` places every movable food again, the biggest first, each at the free place
-nearest its own, or leaves them all as they were if that fails too (10 December 2026). Every food's box is kept
+nearest its own, or leaves them all as they were if that fails too (10 December 2026). A food at the player's own kept place
+stays when its rectangle is on no other food and at most 0.2 inside the frame of the machine or the tray (`StandsWell`, 28 December
+2026): until then the wider circle test moved an apple basket set down under the coffee station every morning. Every food's box is kept
 inside the drag area before the push-off and again after it (`GamePhaseManager.KeepBoxesOnTable`), so the push-off
 clears an overlap the nudge makes (a new Cake nudged onto the Bread, 10 December 2026).
 

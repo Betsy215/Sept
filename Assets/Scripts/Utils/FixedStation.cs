@@ -202,10 +202,15 @@ public static class FixedStation
         if (machine != null) fixedParts.Add(machine);
         var tray = GameObject.Find("FixedStation"); if (tray != null && tray.activeInHierarchy) fixedParts.Add(tray.transform);
         if (fixedParts.Count == 0) return;
-        var stuck = false;
+        var stuck = false; var kept = SessionManager.Instance != null && SessionManager.Instance.HasSavedPositions() ? SessionManager.Instance.GetCurrentSession().savedFoodPositions : null;
         foreach (var it in live)
         {
             if (it.GetFoodType() == fixedFood) continue;
+            // A food standing where the player put it, off the other foods and off the station, stays: the circle below is
+            // wider than the drag's rule, so an apple basket set down under the coffee station (not red, Ready on) stood
+            // somewhere else the next morning, and the bread and the cake with it (play test, 28 December 2026; live too)
+            var own = it.GetComponent<DraggableFood>();
+            if (own != null && kept != null && kept.Exists(p => p.foodType == it.GetFoodType()) && StandsWell(it, own, fixedParts, live)) continue;
             if (!Touches(it.transform, Radius(it), fixedParts, live, it)) continue;
             var start = it.transform.position; Vector3? best = null; var bestD = float.MaxValue;
             // A place where the food's rectangle hangs over the table's edge is no place: the clamp that follows
@@ -333,6 +338,29 @@ public static class FixedStation
             var sr = p.GetComponent<SpriteRenderer>(); if (sr == null || sr.sprite == null) continue;
             var b = sr.bounds;
             if (Mathf.Abs(c.x - b.center.x) < h.x + b.extents.x && Mathf.Abs(c.y - b.center.y) < h.y + b.extents.y) return false;
+        }
+        return !PullHandle.TableOverlaps(c, h);
+    }
+
+    /// The player's own place is good: no other food's rectangle on it (the drag's own test, without the extra room), and
+    /// not on the machine or its tray. Those two are pictures with an empty edge and the drag does not count them, so a
+    /// food may come up to 0.2 into their frames; deeper it stands on the station and is moved off.
+    static bool StandsWell(ServeableItem self, DraggableFood drag, System.Collections.Generic.List<Component> fixedParts, System.Collections.Generic.List<ServeableItem> live)
+    {
+        var h = drag.HalfSize; var c = (Vector2)self.transform.position + drag.CentreOffset;
+        foreach (var o in live)
+        {
+            if (o == self) continue; var d = o.GetComponent<DraggableFood>(); if (d == null) continue;
+            var at = (Vector2)o.transform.position + d.CentreOffset;
+            if (Mathf.Abs(c.x - at.x) < h.x + d.HalfSize.x && Mathf.Abs(c.y - at.y) < h.y + d.HalfSize.y) return false;
+        }
+        const float edge = 0.2f;
+        foreach (var p in fixedParts)
+        {
+            if (p is ServeableItem) continue;
+            var sr = p.GetComponent<SpriteRenderer>(); if (sr == null || sr.sprite == null) continue;
+            var b = sr.bounds;
+            if (Mathf.Abs(c.x - b.center.x) < h.x + b.extents.x - edge && Mathf.Abs(c.y - b.center.y) < h.y + b.extents.y - edge) return false;
         }
         return !PullHandle.TableOverlaps(c, h);
     }

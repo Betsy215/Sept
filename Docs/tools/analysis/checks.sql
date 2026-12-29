@@ -6,10 +6,12 @@
 --      fewer than half the ads. `why` gives the reason the data can prove.
 --      Builds with adSlot (after 2026.12.09): the game says the reason itself, see [C2]; this query stays for old builds.
 --      Rules per version: 2026.11.24 ad from day 3; 2026.11.30 from day 6; 2026.12.07 and later from day 4 or any
---      replay, never on the first day after opening the app.
+--      replay, never on the first day after opening the app. Days: 20 a chapter since 2026.12.28 (1-20, 21-40, 41-60); the
+--      numbers of 2026.12.23 to 2026.12.25 (12, 12 and 15 days) are turned into these.
 with e as (
   select USER_ID u, left(USER_ID,6) id, USER_COUNTRY c, CLIENT_VERSION v, EVENT_NAME n, EVENT_TIMESTAMP t,
-         EVENT_JSON:sessionID::string s, EVENT_JSON:day::int d, EVENT_JSON:adType::string a,
+         EVENT_JSON:sessionID::string s, EVENT_JSON:adType::string a,
+         EVENT_JSON:day::int + iff(CLIENT_VERSION >= '2026.12.23' and CLIENT_VERSION < '2026.12.28', iff(EVENT_JSON:day::int <= 12, 0, iff(EVENT_JSON:day::int <= 24, 8, 16)), 0) d,
          datediff('minute', EVENT_TIMESTAMP, try_to_timestamp(EVENT_JSON:collectInsertedTimestamp::string)) lag
   from EVENTS
   where EVENT_DATE >= ':FROM' and EVENT_NAME in ('dayStarted','dayFinished','adWatched','adsStarted')
@@ -20,11 +22,12 @@ x as (
   from e where n in ('dayStarted','dayFinished')
 ),
 st as (select *, row_number() over (partition by u, s order by t) k, row_number() over (partition by u, d order by t) nth,
-              iff(d <= 24, mod(d - 1, 12) + 1, d - 24) dc   -- the day in its chapter (12, 12 and 15 days since 2026.12.23)
+              mod(d - 1, 20) + 1 dc   -- the day in its chapter (right from 2026.12.23 on, the only versions that use it)
        from x where n = 'dayStarted'),
 slot as (
   select *, iff(lag > 120, 1, 0) off,
-    case when v >= '2026.12.24' then iff(nth > 1 or d <= donemax or (k > 1 and dc in (4,7,10,13)), 1, 0)   -- replays and Restart, and before days 4, 7, 10, 13 of a chapter
+    case when v >= '2026.12.28' then iff(nth > 1 or d <= donemax or (k > 1 and dc in (4,7,10,13,16,19,20)), 1, 0)   -- replays and Restart, before days 4 to 16, and before both star days
+         when v >= '2026.12.24' then iff(nth > 1 or d <= donemax or (k > 1 and dc in (4,7,10,13)), 1, 0)   -- replays and Restart, and before days 4, 7, 10, 13 of a chapter
          when v >= '2026.12.23' then iff(nth > 1 or d <= donemax, 1, 0)                                     -- replays and Restart only
          when v > '2026.12.17' then iff(k > 1 and (d >= 2 or d <= donemax), 1, 0)
          when v >= '2026.12.07' then iff(k > 1 and (d >= 4 or d <= donemax), 1, 0)

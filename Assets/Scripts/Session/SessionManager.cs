@@ -836,7 +836,27 @@ public class SessionManager : MonoBehaviour
 
     /// The one rule: a food is in play (table, kitchen, orders) when it is bought and switched on.
     public bool IsFoodItemActive(string foodType) => Chapter3Proto.DayOn && !string.IsNullOrEmpty(foodType) ? foodType == "Cookies"   // a chapter 3 day: the cookies are the menu (the kitchen shows nothing of the truck's foods, the ovens bake cookies)
-        : IsFoodItemPurchased(foodType) && IsFoodItemEnabled(foodType) && IsFoodInSeason(foodType);
+        : IsFoodItemPurchased(foodType) && IsFoodItemEnabled(foodType) && IsFoodInSeason(foodType) && !ComesLater(foodType);
+
+    /// A day played again keeps its own menu: only the recipes that had come by that day (owner, 28 December 2026, "a
+    /// replayed day: with the newer recipes or not?", ticked "Yes, build it"), so chapter 1 has no chapter 2 cookies either.
+    /// Its star line was set for that menu. Upgrades, customers and decorations stay. Only on a day already done: a new day has every recipe the player
+    /// holds, so a save that bought its recipes early (before 18 December 2026) loses nothing on the way.
+    public bool ComesLater(string foodType)
+    {
+        if (currentSession == null || string.IsNullOrEmpty(foodType)) return false;
+        var at = GetCurrentLevelIndex(); if (!IsDayDone(at)) return false;
+        var chapter = Chapter.Of(at);
+        foreach (var r in RecipeDays) if (r.food == foodType) return r.chapter > chapter || (r.chapter == chapter && r.day > Chapter.DayInChapter(at));
+        return false;
+    }
+    /// Today leaves out a recipe of its own chapter that the player holds. The kept table and kitchen are then not written over (UpdateFoodPositions,
+    /// KitchenArrange.Commit): they hold the places of the foods that are away, and what is moved into their gaps today
+    /// would stand on them tomorrow. (A later chapter's recipe is away on every done day here: it needs no place kept.)
+    public bool MenuIsShorter
+    {
+        get { foreach (var r in RecipeDays) if (r.chapter == CurrentChapter && ComesLater(r.food) && RecipeHeld(r.food)) return true; return false; }
+    }
 
     /// Foods switched on at this station now (bought ones only).
     public int EnabledCountAtStation(string station)
@@ -944,6 +964,7 @@ public class SessionManager : MonoBehaviour
     public void UpdateFoodPositions(ServeableItem[] foodItems)
     {
         if (currentSession == null) return;
+        if (MenuIsShorter) return;   // an early day played again: the kept table waits for the foods that are away today
         TakeTableOf(CurrentChapter);
 
         currentSession.savedFoodPositions.Clear();
@@ -1618,7 +1639,8 @@ public class SessionManager : MonoBehaviour
     }
 
     public bool IsNewToArrange(string key) => currentSession != null && currentSession.newThings != null && currentSession.newThings.Contains(key);
-    public void ClearNewToArrange() { if (currentSession == null || currentSession.newThings == null || currentSession.newThings.Count == 0) return; currentSession.newThings.Clear(); SaveSession(); }
+    /// The day has started: what was new has its place. A food that is away today (an early day played again) stays new.
+    public void ClearNewToArrange() { if (currentSession == null || currentSession.newThings == null || currentSession.newThings.Count == 0) return; currentSession.newThings.RemoveAll(k => k == null || !ComesLater(k.Substring(k.IndexOf(':') + 1))); SaveSession(); }
     public bool IsNewInBook(string key) => currentSession != null && currentSession.newInBook != null && currentSession.newInBook.Contains(key);
     public bool AnyNewInBook => currentSession != null && currentSession.newInBook != null && currentSession.newInBook.Count > 0;
     public void ClearNewInBook() { if (currentSession == null || currentSession.newInBook == null || currentSession.newInBook.Count == 0) return; currentSession.newInBook.Clear(); SaveSession(); }

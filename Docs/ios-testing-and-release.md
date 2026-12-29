@@ -10,7 +10,7 @@ editor through the bridge; the owner only signs in, tests and says yes. Refreshe
 | Bundle id / app id / team | `com.BetzzzGame.FoodTruckCafe` / 6755611355 / XY39924J9T |
 | Exports, archives, logs | `Desktop/Sept/Builds/iOS-<ver>-<n>`, `Builds/archives/` (`FoodTruckCafe-<ver>-<n>.xcarchive`, `archive-*.log`, `upload-*.log`, `exportOptions-upload.plist`) |
 | API key | `~/.private_keys/AuthKey_<id>.p8` and `asc.json` (key id, issuer). **Never** copy them or their values into the repo (it is public) |
-| Tools | `Docs/tools/test_build.sh` (through the open editor), `Docs/tools/test_build_batch.sh` (editor closed; the route for branch `worktree-recipe-flow`), `Docs/tools/asc_release.py`, `Docs/tools/asc_token.py`, `Docs/tools/asc_media_r37.py` (newest media script), `Docs/tools/asc_ppo.py` (product page test), recipes `Docs/tools/recipes/setver.cs`, `getver.cs` |
+| Tools | `Docs/tools/test_build.sh` (through the open editor), `Docs/tools/test_build_batch.sh` (editor closed; the route for branch `worktree-recipe-flow`), `Docs/tools/asc_release.py`, `Docs/tools/asc_token.py`, `Docs/tools/asc_media_r38.py` (newest media script), `Docs/tools/asc_ppo.py` (product page test), recipes `Docs/tools/recipes/setver.cs`, `getver.cs` |
 
 ## The rules
 
@@ -98,9 +98,9 @@ the archives of store-released builds only.
 8. Update MANUAL section 1 (Live / In review) and the report.
 
 New screenshots or preview (owner's yes, after they approved the pictures on the report's Release section): take the
-raw pictures in the editor (MANUAL section 7; the 2026.12.23 set was shot in the window-less editor with
-`Docs/tools/recipes/r37`, phone 1320 x 2868 and iPad 2064 x 2752), compose into `Store/screenshots/final_<rNN>`
-(`final_r37.py`: `iphone/N_key.png`, `ipad/N_key.png`), cut the video (`Store/video/cut_r37.py`), then copy the newest
+raw pictures in the editor (MANUAL section 7; the 2026.12.28 set was shot in the window-less editor with
+`Docs/tools/recipes/r39_store`, phone 1320 x 2868 and iPad 2064 x 2752), compose into `Store/screenshots/final_<rNN>`
+(`final_r38.py`: `iphone/N_key.png`, `ipad/N_key.png`), cut the video (`Store/video/cut_r38.py`), then copy the newest
 `Docs/tools/asc_media_rNN.py`, set `SHOTS` and `VIDEO`, and run `<ver> status`, then `screenshots`, `ipad`, `preview`:
 each prints a dry run; add `--go` to act. The preview goes into both iPhone slots (IPHONE_67, IPHONE_DUO). Up to ten
 pictures per device size (eight were sent on 23 December 2026). Sizes: iPhone 6.9-inch `APP_IPHONE_67` 1320 x 2868, iPad

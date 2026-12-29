@@ -121,6 +121,7 @@ public static class KitchenArrange
     public static void Commit()
     {
         if (working == null || AnyRed || SessionManager.Instance == null) return;
+        if (SessionManager.Instance.MenuIsShorter) return;   // an early day played again: the kept kitchen stays as it is
         SessionManager.Instance.SetKitchenPlaces(working);
     }
 

@@ -731,6 +731,7 @@ public class MenuBook : MonoBehaviour
                 st.localRotation = Quaternion.Euler(0, 0, (StableHash(food) % 9 - 4) * 1.5f);
                 continue;
             }
+            if (LookOnly && sm.ComesLater(food)) continue;   // an early day played again: the paper shows that day's menu (28 December 2026)
             if (sm.IsFoodItemEnabled(food))
             {
                 // Its own spot on the paper (three across), nudged and tilted the same way every time
