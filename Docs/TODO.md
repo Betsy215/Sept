@@ -6,6 +6,9 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 
 ## Now
 
+**Development pauses** (owner, 29 December 2026: "pretty much everything I wanted to change I have done"; new chapters "not anytime soon"). Until 5 January 2027 three rounds a day by myself: `Docs/watch-week.md`.
+
+- [ ] **Old files, 48 GB:** the owner ticked "Yes, delete all four" on 29 December; moved to `Desktop/Sept/To delete 2026-12-29` (its READ ME says what). Deleted for good on a yes typed in chat; then report the free space.
 - [ ] **2026.12.29 (0), the fix release, is with Apple** since 29 December, 2:10 pm PST; live by itself once approved. `asc_release.py 2026.12.29 status`. When it is live: header E3 on its page ("1 of 1 Header
   Asset", else pick it again and Publish: the owner's standing yes), MANUAL section 1, the release record, `Docs/analysis-log.md` section 2, the report's first line and Next.
 - [ ] **Then the icon-only test goes back to Apple** (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`, then `status --icons`; a row in

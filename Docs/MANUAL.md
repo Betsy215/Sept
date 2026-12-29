@@ -33,8 +33,8 @@ The App Store event has waited at Apple since 25 December.
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
    `worktree-recipe-flow`), NOT in `FoodTruckCafe/`, whose files are the old game (2026.12.17) until it is pulled.
-2. **Daily analysis.** The 10 am schedule (`31 9 * * *`, the last whole UTC day; owner, 28 December 2026) lives only inside a session: run `CronList` and create it again
-   (`Docs/analysis.md`).
+2. **The rounds.** The 10 am numbers (`31 9 * * *`, the last whole UTC day; owner, 28 December 2026; `Docs/analysis.md`) and, from 29 December 2026 to 5 January 2027, a balance round
+   (`33 14 * * *`) and a marketing round (`33 19 * * *`) live only inside a session: run `CronList` and create them again. Plan, rules and log: **`Docs/watch-week.md`** (owner: development pauses, "I'm gonna leave this project to you").
 3. **Report.** Edit `Docs/tools/report_page/index.html` by hand and update the artifact with only the changed files.
    The helper that wrote the 23-24 December regions (`report_night.py`) was a scratch script and is gone.
 4. **Answers.** The owner reads the report, not the chat (rule 3).
