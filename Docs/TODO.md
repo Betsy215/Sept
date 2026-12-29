@@ -1,16 +1,15 @@
 # TODO
 
-Open items as of 29 December 2026. The live game is 2026.12.28 (3) since about 10 am PST that day, from branch
+Open items as of 29 December 2026, afternoon. The live game is 2026.12.28 (3) since about 10 am PST that day, from branch
 `worktree-recipe-flow`. The report's Next and Current hold the owner's asks; this file holds what is left over in the code and the store. Done items are
 removed (git history and `Docs/history/` keep the record; the list before this release: `Docs/history/TODO_now_2026-12-28_before_release.md`).
 
 ## Now
 
-- [ ] **2026.12.28 is live since 29 December, about 10 am PST.** Still to do: header E3 on the live version's page ("1 of 1 Header Asset", else pick it again
-  and Publish: the owner's standing yes; needs App Store Connect signed in).
-- [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat. Tested on 29 December: a robot through all 60 days, no error (`Docs/balance-20-days.md`, round 5); the main screens at iPhone SE and iPad size.
-- [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,
-  then `status --icons`; a row in `Docs/analysis-log.md` section 2. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date. After the fix release is answered.
+- [ ] **2026.12.29 (0), the fix release, is with Apple** since 29 December, 2:10 pm PST; live by itself once approved. `asc_release.py 2026.12.29 status`. When it is live: header E3 on its page ("1 of 1 Header
+  Asset", else pick it again and Publish: the owner's standing yes), MANUAL section 1, the release record, `Docs/analysis-log.md` section 2, the report's first line and Next.
+- [ ] **Then the icon-only test goes back to Apple** (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`, then `status --icons`; a row in
+  `Docs/analysis-log.md` section 2. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
   `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), do the snowflakes ever cost a guest, and does anybody miss a star in chapter 3 (no robot and no real player has so far; if so there too, its lines go up: `Docs/balance-20-days.md`, round 5)?

@@ -67,6 +67,7 @@ Needed to read every table: a jump or a drop is usually one of these.
 | 28 Dec, 10:05 pm | The icon-only test taken back from Apple's review, unreviewed, to make room for the release (the owner's yes); sent again when a place is free. Nothing changes on the store: every visitor sees A |
 | 28 Dec, 10:06 pm | **2026.12.28 (3)** submitted (29 December 06:06 UTC): 20 days a chapter with star days, doors at 25 stars and 500 / 1,000 coins, snowflakes in chapter 3, new shop case, new star lines, replayed days with their own menu; new pictures and preview (r38), What's New in the owner's words. Live by itself once approved; from then on day numbers count 20 a chapter |
 | 29 Dec, about 10 am | **2026.12.28 live** (`READY_FOR_DISTRIBUTION` read at 10:03 am; in review at 9:54; about 12 hours after the submission; Apple's public lookup still showed 2026.12.25 then). 29 December UTC is a mixed day |
+| 29 Dec, 2:10 pm | **2026.12.29 (0)** submitted (22:10 UTC): nine bug fixes, the shop's star prices first; nothing in the balance, the ads or the store page changed but "Bug fixes." at the end of What's New. Live by itself once approved: numbers of 2026.12.28 and 2026.12.29 can be read together |
 
 The rating question is asked once, in the first shop after day 3 (`RatingPrompt`).
 
@@ -109,6 +110,8 @@ Real numbers; in brackets per 1,000 who saw the game.
 | 26 Dec: release day of 2026.12.25 (live 21:46 UTC) | 392 | 21 (54) | 3 (7.7) | 3 (7.7) | 2 (5.1) |
 | 20-26 Dec: seven days (release days 21, 24, 26 Dec; 2026.12.24 live 25 Dec) | 2,116 | 153 (72) | 15 (7.1) | 12 (5.7) | 7 (3.3) |
 | 21-27 Dec: seven days (the same three release days) | 2,307 | 147 (64) | 14 (6.1) | 12 (5.2) | 7 (3.0) |
+| 28 Dec: one day (read 29 Dec 22:03 UTC) | 103 | 14 (136) | 0 | 0 | 0 |
+| 22-28 Dec: seven days (release days 24 and 26 Dec; 2026.12.24 live 25 Dec) | 1,842 | 142 (77) | 12 (6.5) | 11 (6.0) | 6 (3.3) |
 | 14-20 Dec: the seven days before, no release day | 1,037 | 194 (187) | 18 (17) | 9 (8.7) | 5 (4.8) |
 | **8 Nov-7 Dec: 30 days** | 13,032 | 2,332 (179) | 173 (13) | 76 (5.8) | 40 (3.1) |
 
@@ -149,7 +152,7 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 25 Dec | 257 | 16 | 1 | 2 | 2 | 1 | 5 | $0.08 | **2026.12.24 live at 20:16 UTC.** Apple read 26 December 20:33 UTC: Search 232 saw, Browse 32; page views Browse 12, Search 4; the download US, Search, iOS 27.2 (US 516e10); 0 redownloads, 26 updates, crashes 0; saw by country US 108, Indonesia 23, Malaysia 17, Philippines 15, Vietnam 11. Game and Unity Ads final: 4 players, 7 day ends. France e98f7c, the first save moved from 2026.12.17 to 2026.12.23: day 6. US 3ccc94 back: day 4, left on the Restart ad (F32). Taiwan c64086, new, on 2026.12.09: day 1. US 516e10, new, the first player of 2026.12.24 (21:50 UTC): days 1-5, two stars on each (F35) |
 | 26 Dec | 392 | 21 | 3 | 3 | 3 | 2 | 17 | $0.27 | **2026.12.25 live at 21:46 UTC.** Game and Unity Ads final (read 27 December 18:52-19:02 UTC). Apple read 27 December about 22:00 UTC: Search 367 saw, Browse 29; page views Browse 13, Search 9; downloads US 2, Vietnam 1 (Search 2, Browse 1), 1 redownload (US), 38 updates, crashes 0; saw by country US 162, Philippines 43, Vietnam 32, Indonesia 25, Malaysia 16. New: Georgia 89e5b1 (2026.12.23, all 12 days of chapter 1 in 37 minutes), Vietnam 694588 (2026.12.24, day 1), US c174aa (2026.12.24, days 1-9 in the morning, back at 21:54 UTC for days 10-14, 9 ads). Back: US 516e10 (days 6-11), Malaysia 32078a (2026.12.23, days 3-4). 43 day starts, 43 day ends. Stars on 2026.12.24: F35; chapter 2's door: F36 |
 | 27 Dec | 335 | 17 | **0** | 0 | 0 | 0 | 7 | $0.13 | **No download, the first such day in this table.** Final, read 28 December 20:40-20:55 UTC: Search 306 saw, Browse 31, App Referrer 1; page views Browse 12, Search 5; saw by country US 135, Philippines 33, Vietnam 32, Indonesia 28; 37 updates, 0 redownloads, crashes 0. 40 ad requests. 2 players, 20 day ends: US 516e10 (2026.12.24) chapter 1 day 12, all of chapter 2 and chapter 3 days 1-4 (F38); Saudi Arabia 969729 (first played 3 November on 26.10.26, now 2026.12.23) day 1. Nobody on 2026.12.25 |
-| 28 Dec | ? | ? | ? | 0 | 0 | 0 | 0 | $0 | Game and Unity Ads final (read 29 December 18:05-18:15 UTC). **Apple not read: App Store Connect signed out.** 4 ad requests. 2 players: Saudi Arabia 394876 (iPad, 2026.12.25) 10:12 UTC, day 2 started, nothing after; Malaysia 22087f 20:25-20:27, 2026.12.09, 14 s later 2026.12.25, day 3 with tips $20, no star |
+| 28 Dec | 103 | 14 | **0** | 0 | 0 | 0 | 0 | $0 | **Fewest who saw the game in this table, and the second day in a row without a download.** Game and Unity Ads final (read 29 December 18:05-18:15 UTC); Apple read 29 December 22:03 UTC, after the owner had signed in: Search 71 saw (306 the day before: the Search spike of the release of 26 December is over, F39), Browse 35, App Referrer 1; page views Browse 10, Search 3; saw by country Philippines 27, US 24, Japan 8, UK 8; 13 updates, 0 redownloads, crashes 0. 4 ad requests. 2 players: Saudi Arabia 394876 (iPad, 2026.12.25) 10:12 UTC, day 2 started, nothing after; Malaysia 22087f 20:25-20:27, 2026.12.09, 14 s later 2026.12.25, day 3 with tips $20, no star |
 
 Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC); 17-19 December read 20 December (17:30 UTC; Apple now gives 303 for 11 December, the row keeps the 301 read then). Cohort columns for the last three days can still grow.
 20 December read 21 December (17:06-17:12 UTC); 7-19 December read again then: Apple, the game and Unity Ads give the same numbers as in the rows above.
@@ -546,17 +549,17 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
 
-### 29 December 2026: daily analysis, 28 December (whole day); Apple's numbers missing
+### 29 December 2026: daily analysis, 28 December (whole day)
 
-- **One line:** the quietest day in a week: nobody new, two old players for about a minute each, no ads, no income. Apple's side is missing: App
-  Store Connect has signed out (asked on the report's Next).
+- **One line:** the quietest day in a week: nobody new, two old players for about a minute each, no ads, no income. 103 saw the game, the fewest in
+  table 3.2; 14 opened the page, nobody downloaded (Apple read at 22:03 UTC the same day, once the owner had signed in).
 - **Read:** 29 December, 18:05-18:15 UTC (10:05 am Pacific). Unity Analytics production (P1, P2 from 15 December, P5, C2, C4, C7, C10, every event since 28 December, X1,
   X2) and development (only the Mac's editors since 27 December), Unity Ads (22-28 December, Daily; updated to 18:00 UTC), Event Manager.
 - **22-28 December against 15-21 December:** new players 13 against 13, finished day 1 11 against 8, reached day 4 6 against 5, ads 53 against 30, $0.99 against $0.13.
 - **Malaysia 22087f** (first seen 6 December, days 1 and 2 then, an 8 second look on 19 December): day 3, tips $20 of 42 (one star asks 23), closed.
 - **Checks:** C1 clear (no chance: both on their first day after opening). C2 clear (`notDue` 2). C3 clear on 28 December. C4 clear (0 and 0). C5 clear (1 minute).
-  C6 clear: the one launch on 2026.12.09 was followed 14 seconds later by 2026.12.25. C7 clear (2 starts, 1 end). C8 clear (0 invalid, no banner). C9 waits for
-  Apple. C10 clear.
+  C6 clear: the one launch on 2026.12.09 was followed 14 seconds later by 2026.12.25. C7 clear (2 starts, 1 end). C8 clear (0 invalid, no banner). C9 clear (0 new
+  players, 0 downloads). C10 clear.
 - **29 December so far (partial, to 18:10 UTC), for tomorrow:** new: Australia 25c81d and Philippines 039af8 (both stopped at tutorial step 4), China f13eac (days 1-4, three
   tries at day 4 for the third star, 4 buys; Unity Ads `notStarted` as always in China). US c174aa finished chapter 3 (F36, F38). Vietnam 83dcf0 on 26.11.22, older than the update card.
   US fa1887 (2026.12.28, 06:11 UTC, five minutes after the submission, no tutorial step) is Apple's check and joins the devices left out.

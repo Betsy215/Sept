@@ -232,11 +232,29 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
+**2026.12.29 (build 0): the fix release. SUBMITTED 29 December 2026, 2:10 pm PST (22:10 UTC), release AFTER_APPROVAL.** Review submission `e9d5d958-6d8b-4cbb-aa49-95ebe2a2954d`.
+
+- Owner's yes, in chat, 29 December 2026: "ok send it"; then on the text: "can we keep the same waht's new text", "just add - bug fixes". It covered this submission only.
+- On the version page (id `cdc07e6a-ed39-4e7b-9757-0f01205619ce`): What's New `store_texts/whatsnew_2026-12-29.txt` (the text of 2026.12.28 with "Bug fixes." added). Description, keywords, promotional text, pictures, preview and reviewer
+  notes as in 2026.12.28. Header E3 carried over by itself ("1 of 1 Header Asset", read before the submission).
+- Build (0) `3bdb2a53-1ea2-42a7-96ac-30f1dd60f83b`, store build commit `ff70b510`; `StoreBuild` read as true in the exported code, `AppIconSky` in the archive, five day tracks and the truck's motor in it.
+- Checked before: each fix by its own behaviour test; a robot through all 60 days, no error (`Docs/balance-20-days.md`, round 5); the main screens at iPhone SE and iPad size.
+- In it, nine fixes (`Docs/history/review-2026-12-29-code.md`):
+  1. Shop, stars tab: the star no longer lies on the first digit of each price.
+  2. iPad, first tutorial: the hands no longer lie on the words.
+  3. Restart in a day's last moment starts the same day again, not the next.
+  4. The app closed during a NEW RECIPE card: the card and its kitchen lesson come again until seen.
+  5. Chapter 3: a finished cookie tapped with a cream in hand is served, not ruined.
+  6. Chapter 3: a table wiped in the last second still pays its $ 5.
+  7. Chapter 3, first day: a swipe on a note no longer opens the kitchen behind it.
+  8. Fast taps: the ice cream station, its tubs, the candy jar and the scoops stay in place and size.
+  9. Two fingers while arranging the kitchen: the first thing is put down.
+
 **2026.12.28 (build 3): the 20-day chapters. LIVE since 29 December 2026, about 10 am PST. Submitted 28 December, 10:06 pm PST (29 December 06:06 UTC), release
 AFTER_APPROVAL; review and release took about 12 hours (in review from about 9:50 am).** Review submission `f4bfd106-c1da-4276-83c0-8548d515d855`.
 
-- Live: Apple's lookup shows 2026.12.28, `currentVersionReleaseDate` 2026-12-29T18:01:46Z (10:01 am PST; seen at 10:28 am, about 12 hours after the submission); `asc_release.py 2026.12.28 status` reads READY_FOR_DISTRIBUTION. Not checked yet: header E3 on the
-  live version's page (App Store Connect signed out).
+- Live: Apple's lookup shows 2026.12.28, `currentVersionReleaseDate` 2026-12-29T18:01:46Z (10:01 am PST; seen at 10:28 am, about 12 hours after the submission); `asc_release.py 2026.12.28 status` reads READY_FOR_DISTRIBUTION. Header E3 on the
+  live version's page: "1 of 1 Header Asset", checked 29 December, 2:02 pm; it carried over by itself.
 - **Flaw found after the release:** the shop's stars tab, every device: the star lies on the first digit of each price. Cause: `950bc2fd` (28 December) set every
   card's text margin alike and wiped the room for the star; the store check of that evening looked at the coins tab only. Fixed in `fc1df39d`. Lesson: after a shop change look
   at all three tabs.

@@ -5,7 +5,7 @@ where things live, how the game works now, and how each recurring job is done. D
 `Docs/history/` (the 12 to 13 October log, the pre-rewrite manual and TODO, the October system notes and the
 finished plans are there).
 
-Last updated 28 December 2026, night. What happened when is in git and in `Docs/history/`; the releases are in section 1 and in
+Last updated 29 December 2026, afternoon. What happened when is in git and in `Docs/history/`; the releases are in section 1 and in
 `Docs/ios-testing-and-release.md` section 6.
 
 **Known bugs and ideas** are in `Docs/TODO.md`, nowhere else. The dated reviews, economy notes and play tests of November and
@@ -25,9 +25,9 @@ which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**Known flaw in the live version:** in the shop's stars tab the star lies on the first digit of every price (since `950bc2fd`; fixed on this branch in `fc1df39d`,
-29 December, with eight smaller bugs, `7bf6f288`). A small fix release is asked on the report (card `fix39`); nothing is sent without the owner's yes in chat.
-The icon-only product page test was taken back on 28 December to make room for the release and waits for that answer (`asc_ppo.py submit --icons`; section 5 there).
+**With Apple: 2026.12.29 (0), the fix release**, submitted 29 December 2026, 2:10 pm PST, live by itself once approved (the owner in chat: "ok send it"; store build commit `ff70b510`; nine fixes,
+`Docs/ios-testing-and-release.md` section 6). Until then the live version has a visible flaw: in the shop's stars tab the star lies on the first digit of every price. **When it is live:** the header check, this
+section, the report's first line, and the icon-only product page test back to Apple (`asc_ppo.py submit --icons`, the owner's yes of 28 December; it was taken back to make room, Apple reviews two things at a time).
 The App Store event has waited at Apple since 25 December.
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
