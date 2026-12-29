@@ -287,3 +287,16 @@ At 45 / 70 the average player serves with 2.9 of 4 flakes left on one cookie and
 
 **The slow robot in the game itself**, all 20 cabin days at 45 / 70 (28 December, 20:30 to 21:09; `driver_20c3.py slow`): nobody lost, tips $ 28 to
 49 a day, one star on 18 days, two stars on days 2 and 5, no day without a star.
+
+**One more robot through all 60 days, on the code of store build 2026.12.28 (3)** (28 December, 22:00 to 23:22; `driver_20.py reg 3 0.2 2.5 20 -1 0 1`,
+then `driver_20c3.py`; logs `Captures/b20/pt_reg_*`). No exception, no day stuck, no day without a star. A pace between the two above.
+
+| | Chapter 1 | Chapter 2 | Chapter 3 |
+|---|---|---|---|
+| Days with 1 / 2 / 3 stars | 1 / 15 / 4 | 0 / 15 / 5 | 1 / 13 / 6 |
+| Stars a day | 2.15 | 2.25 | 2.25 |
+| Customers lost in 20 days | 5 | 2 | 0 |
+| Coins at the end | $ 341 | $ 2,299 | $ 6,728 |
+
+Chapter 2 opened after chapter 1's day 12, chapter 3 after chapter 2's day 3. This run is the first with the replay rule and the fixes of the
+evening in the code; it plays new days only (replays: `Docs/tools/autoplay/replay_menu_test.py`).

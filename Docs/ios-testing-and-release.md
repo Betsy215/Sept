@@ -245,7 +245,8 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
   `0c02b863`, 20:40, not used; store **(3)** `c5615af8`: against (2) a replayed day's own menu, foods that stay by the coffee machine, a star day's ad also right after opening the app.
 - Checked: a code review of 45 files since the live version (four findings, all fixed) and a second one of (3)'s changes (one finding, fixed); the replayed days, 361 checks
   (`autoplay/replay_menu_test.py`); 39 old saved games of every layout, 428 checks (`autoplay/save_moves_test.py play`; its 11 "wrong" are the test's own: a next day behind a door that is still closed, a finished
-  game, a guided first beach day); 60 days with an average and a fast robot, 20 cabin days with a slow one (`Docs/balance-20-days.md`).
+  game, a guided first beach day); 60 days with an average and a fast robot, 20 cabin days with a slow one (`Docs/balance-20-days.md`). After it was
+  sent, one more robot played all 60 days on the build's code (ended 11:22 pm Pacific): no error, no day stuck.
 - In it, as it stood in the report's MVP:
   1. Tutorial Replay, chapters 1 and 2: no welcome lines the second time.
   2. Chapter 3 is Capricorn: new name, and the days stand in its shape.
