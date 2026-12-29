@@ -374,7 +374,7 @@ How real players get through the days is on the report's Player data page (`play
   `Assets/Scenes/MainMenu.unity` before Play) and its screen is 640 x 480: set the play size first
   (`recipes/r37/setres.cs` 1320 x 2868, `setres_ipad.cs` 2064 x 2752, `PlayModeWindow.SetCustomRenderingResolution`).
   With the owner's editor open too, `export UNITY_INSTANCE=recipe-flow@<id>` (`mcpforunity://instances`); both share one saved game (PlayerPrefs): copy it first and put it
-  back at the end (`recipes/r38/savebk.cs`); close this editor before a batch build. A Game view capture and `WaitForEndOfFrame` do not work there
+  back at the end (`recipes/r39_store/savebk.cs`); close this editor before a batch build. A Game view capture and `WaitForEndOfFrame` do not work there
   (`ScreenCapture.CaptureScreenshot` in Play does, 28 December 2026). Stills: `recipes/r37/rtshot2.cs`
   (cameras and canvases rendered into a RenderTexture). Film: `recipes/r37/rec37c.cs` (hooks
   `EditorApplication.update`, `Time.captureFramerate = 30`, one picture per game frame; `recwait.py PART FRAME` times a

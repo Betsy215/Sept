@@ -3,7 +3,7 @@
 Copies of the scratch scripts, run against the WINDOW-LESS editor of the worktree (MANUAL section 7). **Paths inside name that session's
 scratch folder**: change `N=` in `lib.sh`, `root37` in `rec38.cs`, `R` in `recwait.py`. The other small recipes they call (`wt.py`, `gp.cs`,
 `gp2.cs`, `c3go.cs`, `st_c1.cs`, `letsgo.cs`, ...) are in `r38`, `r37`, `r26`, `r31`, `ap` or were copied from the older sessions' scratch folders.
-**Back up the owner's saved game first** (`savebk.cs` in the scratch folder: PlayerPrefs `FoodTruckSession`) and restore it at the end: the
+**Back up the owner's saved game first** (`savebk.cs` here: PlayerPrefs `FoodTruckSession`) and restore it at the end: the
 test editor shares it with the owner's editor.
 
 | File | What |

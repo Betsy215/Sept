@@ -7,7 +7,7 @@ kept table and kitchen are not written over; and that the next new day has every
     label     a food's NEW label stays when an early day is played before its first own day
     old       a save that bought its recipes early: nothing is lost on a new day
     full      one replayed day played to its end: stars, days done and the next day stay right
-Logs and pictures: Captures/replay/. The saved game is overwritten: keep a copy first (recipes/r38/savebk.cs)."""
+Logs and pictures: Captures/replay/. The saved game is overwritten: keep a copy first (recipes/r39_store/savebk.cs)."""
 import sys, os, re, time, json, threading
 BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 sys.path.insert(0, BASE + "/Docs/tools"); import unity_mcp as U
