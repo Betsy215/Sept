@@ -27,9 +27,10 @@ which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**After 2026.12.25:** the report's MVP holds what is built and not released. The 2026.12.25 train is closed for uploads: the next
-test build takes its build day as the version (2026.12.26 (0) on 26 December) and needs the owner's "test build". With Apple on
-26 December: the App Store event and the icon-only product page test (`Docs/TODO.md`, `Docs/ios-testing-and-release.md` section 5).
+**The next release is 2026.12.28, the 20-day chapters (as of 28 December 2026, evening):** built on this branch, tested with two robots over all
+60 days (`Docs/balance-20-days.md`), in test builds 2026.12.28 (0) and (1); store pictures, video and texts are ready and NOT sent. It waits for
+the owner's "yes, release" in chat: `Docs/TODO.md`, first entry. The report's MVP lists what is built and not released. With Apple since 25 and 26 December:
+the App Store event and the icon-only product page test (`Docs/ios-testing-and-release.md` section 5).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch

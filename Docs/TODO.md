@@ -1,11 +1,18 @@
 # TODO
 
-Open items as of 26 December 2026, afternoon. The live game is 2026.12.25 (0), since 26 December 1:46 pm PST, from branch
+Open items as of 28 December 2026, evening. The live game is 2026.12.25 (0), since 26 December 1:46 pm PST, from branch
 `worktree-recipe-flow`; the branch is ahead of it (the report's MVP lists by what). The report's Next and Current hold the owner's asks; this file holds what is
 left over in the code and the store. Done items are removed (git history and `Docs/history/` keep the record).
 
 ## Now
 
+- [ ] **Release 2026.12.28, the 20-day chapters: prepared, NOT submitted** (28 December 2026; record in `Docs/ios-testing-and-release.md` section 6).
+  Everything the entries of 26, 27 and 28 December below call "built, in no build" is in test build 2026.12.28 (0) or (1). Still needed: the owner's look at the
+  pictures, video and What's New (report card `rel28`, `cur.rel28.*`) and their "yes, release" typed in chat. Then: `Chapter.StoreBuild` true in the store build's
+  commit, `asc_release.py 2026.12.28 create`, `whatsnew`, `reviewnotes store_texts/review_notes_next.txt`, `asc_media_r38.py ... --go`, header E3 on the version page, submit.
+- [ ] **After 2026.12.28 is live:** `players.py` / `players.sql` learn the 20-day layout before the first analysis of the new version (days were 12/12/15; a coin video pays 20);
+  the new store set replaces the old one on the Visuals page; films there are taken again where the look changed; this section is cleaned of what went out.
+- [ ] **Open to the owner, ships as it is without an answer:** `qa33`, a replayed early day keeps only the recipes that had come by that day (today it has them all).
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): sent to Apple 25 December 2026, WAITING_FOR_REVIEW then; shows 27
   December 14:00 UTC to 27 January 2027. Look with `asc_event.py status`; if Apple refuses it, tell the owner on the report with a proposal and
   send nothing again without their word. The nomination's text is approved (24 December 2026) and waits for the theme and month of the next
