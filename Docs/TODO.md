@@ -75,8 +75,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   does not check the store version's minimum iOS (fixed from 2026.11.24): if a later release needs a newer iOS than a
   player's phone has, a 2026.11.23 copy would show the blocking card with an update the phone cannot install. Same if the
   game leaves a country's store (the lookup asks the US store).
-- `Level13Data..Level16Data.asset` are unused (chapter 1 shrank to 12 days), on the branch also `Level29..32`
-  (chapter 2 has twelve days); `LevelData.starThreshold1..3` and `ordersPerLevel` are no longer read for stars or the
+- `Level13Data..Level16Data.asset` are unused; `LevelData.starThreshold1..3` and `ordersPerLevel` are no longer read for stars or the
   day's end. Harmless. The branch keeps unused prototype pictures in `Resources/Chapter3/proto` (heart, star, round and
   man layer sets, tableset, bigcocoa, cocoa_0-4, cocoajar_0-4 (the cocoa jar, replaced by the station's bag on
   23 December 2026), cup_cocoa, oven_done), the unreachable test screen code, and the shop pictures and `CookieShop.Defs`
@@ -126,36 +125,27 @@ The game is live and working. These were reviewed and the owner chose not to cha
 
 ## Test checklist for a release build
 
-Lines for the chapter 3 release (branch) first; the older lines below still hold where they do not clash.
+For the game since 2026.12.28 (rewritten 29 December 2026; the older list is in git). Tools: `Docs/tools/recipes/r38` (tutorials, cards, demos), `r39_store`
+(pictures), `Docs/tools/autoplay/driver_20.py` and `driver_20c3.py` (a robot through all 60 days), `replay_menu_test.py`, `save_moves_test.py`.
 
-- [ ] Fresh install: the tutorial, then the game map with the hand over chapter 1; chapter 1's page; day 1.
-- [ ] Recipe cards: chapter 1 days 2 (Juice), 5 (Choux), 8 (Cake); chapter 2 days 1 (Ice cream), 3 (Coconut),
-  6 (Cookies), 8 (the big ice cream station, four wells from the morning). None of them in the shop.
-- [ ] Zero stars: "NO STAR YET", the next day stays closed; one star opens it.
-- [ ] Chapter 1 day 10 star gift; bonus days 11-12 appear at day 10. Chapter 2 day 8 star; its bonus days at day 9.
-  Chapter 3: fifteen places on its page, bonus days 13-15 appear at day 12.
-- [ ] Game map: chapters 2 and 3 locked at 15 stars and 500 / 1000 coins, either order, also after a finished chapter; unlock card, unlock show; TestFlight shows 100 extra stars.
-- [ ] Chapter 3: day 1 the tutorial (with the holding plate and trash can lesson), green tree and pink snowflake mitten (cards), milk only; from day 2 the kitchen arranged
-  first; day 4 hot cocoa card, the cocoa station (bag pours, spoon stirs, about 3 s, full mug serves), kitchen cocoa
-  bag refills it; one table (two with the Dining table), seated pictures, the bite, the glass or mug gone when they
-  leave, wipe and its tip; stars by the day's money (day 1: $ 30 / 24 / 16; shown on the day end card, the hen draws no stars); the kitchen bakes onto the trays; evening and
-  night, snowy kitchen window; day-end card, shop with chapter 3 background and its cards (Big decorating tray after day
-  2, Extra mug after day 4, Third oven after the second, Big baking sheet); Restart, Home.
-- [ ] Shop in each chapter: every card listed, the others locked with their chapter.
-- [ ] Old save (a 2026.12.17 player in chapter 2): days, stars, coins and purchases kept after the update.
-
-- [ ] Fresh install: tracking prompt once; the tutorial plays (apple tree tap, kitchen swipe); Let's go opens the map.
-- [ ] Day 1 has no arrangement; day 2 shows the arranging lesson; no ad before day 3, one after Play from day 3.
-- [ ] Two customers, thinking dots, flowers wilt and refill on each serve; receipt tip levels right; the receipt flies
-      to the hen (chapters 1 and 2 since 23 December 2026 night; on Day 0 it waits for the tip note first).
-- [ ] Day ends after the clock and the last customer; dusk and night on the way; stars by customers served.
-- [ ] Kitchen: ovens and the picker, choux and cake flow (mixer, board), arranging (red blocks Ready); stops at day end.
-- [ ] Day 3 candy gift once; candies in the shop after day 3.
-- [ ] Day 9: the star card, chapter 2 opens on finishing it; bonus days revealed once.
-- [ ] Chapter 2: gift flower, ice cream wells, cones and waffle machine, blender refill, coconuts.
-- [ ] Shop: tabs, NEW tags, eaten cookie, book (journal, staff, cookies); $ tab and Restore on device.
-- [ ] iPad and iPhone SE: hen, handle, pots and jar in line, nothing off screen.
-- [ ] Daily Treats pays on the next Continue; kill the app mid-chapter, reopen, Continue: map and stars right.
+- [ ] Fresh install: tracking prompt once; welcome notes on the game map, the hand over chapter 1, its page, day 1 with the tutorial; no arrangement on day 1, the arranging
+  lesson on day 2.
+- [ ] Recipe cards and demos: chapter 1 days 2 (Juice), 5 (Choux), 8 (Cake); chapter 2 days 1 (Ice cream), 3 (Coconut), 6 (Cookies), 8 (big ice cream station);
+  chapter 3 days 1 to 5, 7, 9, 11. None of them in the shop.
+- [ ] Zero stars: "NO STAR YET", the next day stays closed, one star opens it. Stars by the day's tips in every chapter.
+- [ ] Star days 19 and 20 of each chapter: drawn as stars from the start, one star at the first opening only, an ad before each.
+- [ ] Game map: chapters 2 and 3 locked at 25 stars and $ 500 / 1,000, either order; unlock card, unlock show, one ad at a new or switched chapter; TestFlight shows 100 extra
+  stars, a store build none.
+- [ ] Ads: every third new day, every star day, every replay and restart; none before the first new day after opening the app (star days excepted), none within 45 s.
+- [ ] A replayed day: that day's menu and kitchen, today's arrangement untouched afterwards.
+- [ ] Chapter 2: ice cream cups 3 at the start, more in the shop one by one until sold out; bigger cookie batch, faster waffle machine; blender, coconuts.
+- [ ] Chapter 3: the tutorial on day 1; four snowflakes over the counter's order (45 s, 70 s for two cookies), the guest leaves after the last; milk, from day 4 cocoa; one
+  table, two with the Dining table; wipe and tip; the day ends at 110 s; evening and night.
+- [ ] Shop in each chapter: tabs, NEW tags, cards of a locked chapter locked, those of an open one for sale; eaten cookie; journal; $ tab and Restore on a device.
+- [ ] Old saves (2026.12.17 and 2026.12.25): days, stars, coins and purchases kept after the update.
+- [ ] Kitchen: ovens and the picker, choux and cake (mixer, board), arranging (red blocks Ready); stops at the day's end.
+- [ ] iPad and a 16:9 phone (iPhone SE): notes clear of the hand, hen, handle, pots and jar in line, nothing off screen.
+- [ ] Daily Treats pays on the next Continue; kill the app in the middle of a day, reopen, Continue: map, stars and coins right.
 
 - Ideas kept from the report's Backlog (moved here 1 December 2026, when the owner asked for a report with only chapter 3 and the release):
   - Sky cookie truck picture (icon 6): kept for another use

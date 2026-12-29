@@ -15,7 +15,7 @@ Build order (`ProjectSettings/EditorBuildSettings.asset`): MainMenu, GameSceneOn
 | MainMenu | Continue | `Buttons/ClickContinue.cs`: `ContinueSession()`, `_sceneName` (Map in the scene) | Map (the game map) |
 | GameSceneOne | Tutorial's Let's go | `TutorialDirector` (chapter 1): coins restored, `MarkTutorialSeen`, `KitchenDay.End()`, `MapScreen.EnterChapter = false` | Map (the game map) |
 | Map, game map | Tap an open chapter's place | `MapScreen.TapPlace` → `DriveToPlace` → `Build` | that chapter's page |
-| Map, game map | Tap a locked place | `MapScreen.OpenUnlockCard` (15 stars, `systems/08`) | stays |
+| Map, game map | Tap a locked place | `MapScreen.OpenUnlockCard` (25 stars and coins, `systems/08`) | stays |
 | Map, chapter page | Left-edge button | `MapScreen.ShowWorld` | the game map |
 | Map | Play on a day card | `MapScreen.PlayDay`: `SetCurrentLevel(day)`, the between-days ad from day index 1 on (day 2, `FirstAdDay` = 1 since 18 December 2026; was 3 from 7 December) | GameSceneOne (a chapter 3 day: `Chapter3Proto` inside it) |
 | Map | Home | `MapScreen.GoHome` | MainMenu |

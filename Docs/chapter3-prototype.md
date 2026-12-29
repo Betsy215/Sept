@@ -1,7 +1,7 @@
 # Chapter 3: the cookie cafe (winter cabin)
 
 Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (test build 2026.12.21 (4), the
-Christmas release). **Changed since then, and kept up to date only in `systems/08`:** fifteen days (12 + 3), stars by the
+Christmas release). **Changed since then, and kept up to date only in `systems/08`:** twenty days (18 + 2 star days, 2026.12.28), stars by the
 day's money (`DayMoney`, 24 December 2026), the demos of new cookies, the fresh day after the tutorial, the shelf clock,
 two places on the holding plate. The file keeps its prototype name so links stay good; chapter 3 is a real chapter now. The
 prototype's notes of 18 to 21 December are at the end (History).

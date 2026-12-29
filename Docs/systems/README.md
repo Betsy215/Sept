@@ -21,8 +21,8 @@ the kitchen in 04 (state of 23 December 2026); `../chapter3-prototype.md` has th
 verified 21 December 2026). Shop cards by chapter: `../shop-chapters-2026-12-21.md` (chapter 3's cards are newer in 05).
 
 On branch `worktree-recipe-flow` (the chapter 3 release) the notes carry the branch's changes of 18 to 23 December
-2026 (recipes by day, twelve-day chapters and chapter 3's fifteen, the game map, tips and a day's pay, chapter 3);
-each says which parts.
+2026 (recipes by day, the game map, tips and a day's pay, chapter 3); each says which parts. Chapters of twenty days since
+2026.12.28: 08 and 02.
 
 Overview: `../architecture.md`. Open problems: `../review-2026-11-25.md` and `../TODO.md`.
 

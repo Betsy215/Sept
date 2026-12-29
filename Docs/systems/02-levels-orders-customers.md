@@ -10,8 +10,8 @@ end on an order count and 14 level assets.)
 
 `LevelControl/LevelData.cs` (assets `Assets/Entity/Level<N>Data.asset`). `LevelManager.allLevels` in GameSceneOne holds
 28 assets: Level1..12, then Level17..32. A day plays the asset at `Chapter.LevelSlotOf(dayIndex)`: chapter 1 (indexes
-0-11) Level1..12, chapter 2 (12-23) Level17..28; Level29..32 and Level13..16 are not played. `LastDayIndex` is
-`Chapter.TotalDays - 1`. Chapter 3 (24-38, fifteen days) uses no LevelData: its day is `Chapter3Proto`'s (below).
+0-19) Level1..12, days 13 to 20 Level12 again; chapter 2 (20-39) Level17..32, days 17 to 20 Level32 again; Level13..16 are not played. `LastDayIndex` is
+`Chapter.TotalDays - 1`. Chapter 3 (40-59) uses no LevelData: its day is `Chapter3Proto`'s (below).
 
 | Field | Read by |
 | --- | --- |

@@ -54,7 +54,7 @@ On this branch
   chapter 2 day 1 Ice cream, 3 Coconut, 6 Cookies; `UpgradeDays`: chapter 2 day 8 the big ice cream station, four wells
   from that morning, `UpgradeComesToday`). Bread, Coffee, Apple chapter 1 only; the menu book is look-only.
   A day played again keeps its own menu (28 December 2026, `SessionManager.ComesLater`, `MenuIsShorter`): `systems/03`.
-  `systems/03`, `systems/05`, `Docs/recipe-flow-plan.md` (plan and log).
+  `systems/03`, `systems/05`, `Docs/history/recipe-flow-plan_2026-12.md` (plan and log).
 - **Chapter lengths (since 2026.12.28; 12, 12 and 15 days in 2026.12.23 to 2026.12.25)**: every chapter
   has 20 days, 18 and two star days (19 and 20): `Chapter.DaysPerChapter = {20, 20, 20}`, `BonusDaysIn` = 2, `IsStarDay`.
   Running day indexes: chapter 1 0-19, chapter 2 20-39, chapter 3 40-59. A star day is a star on the level map, always has an
@@ -203,7 +203,7 @@ On this branch
 | `Docs/chapter3-and-secret-plan.md` | Before any chapter 3 (winter) or secret chapter work: the owner's plan of 15 November 2026 |
 | `Docs/chapter3-prototype.md` | Chapter 3 as built on the branch: the flow of a day, art, the code map (the prototype's notes at the end). Last verified 21 December 2026: its day table, shop and cocoa parts are older than section 10, `systems/05` and `systems/08` |
 | `Docs/shop-chapters-2026-12-21.md` | Which shop card works in which chapter, with prices (branch) |
-| `Docs/recipe-flow-plan.md`, `Docs/history/progression-study-2026-12-21.md` | The branch's plan and dated log (recipes by day, game map, money); the owner's harder-days idea, studied, not built |
+| `Docs/history/recipe-flow-plan_2026-12.md`, `Docs/history/progression-study-2026-12-21.md` | The branch's plan and dated log (recipes by day, game map, money); the owner's harder-days idea, studied, not built |
 | `Docs/TODO.md` | Open items, Leave alone, known issues |
 | `Docs/history/` | History only, never the current state: dated logs, the old manual and TODO, the October 2026 system notes (`systems_2026-10/`, `maintenance_2026-10-07.md`), the finished plans for chapter 2 and the menu book (`chapter2-plan_2026-10-14.md`, `menu-book-plan_2026-10-14.md`) and the October economy model (`economy_sim_2026-10-12.py`) |
 | Memory notes (`~/.claude/projects/-Users-betzthebest-Desktop-Sept/memory/`) | The owner's picks and the detail behind each feature, by topic; code wins where they disagree |

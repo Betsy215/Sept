@@ -6,8 +6,8 @@
 > (`MapScreen.PlayDay`), one star at the first opening (`StarDayGiftDue`, `GiveStarDayStar`, `starDayGifts`, the gift card).
 > The gift stars of chapter 1's day 10 and chapter 2's day 8 are gone (`Day9StarDue`, `Chapter2StarDue` answer false), and no
 > bonus days are revealed any more. A door costs 25 stars (`Chapter2StarPrice`, `Chapter3StarPrice`) and 500 / 1,000 coins.
-> Saves: `SessionManager.MigrateToTwentyDays`. Where the text below says 12 or 15 days, day 10 or day 8 star days, bonus days
-> or 15 stars, it describes the live game (2026.12.25). The balance: `Docs/balance-20-days.md`.
+> Saves: `SessionManager.MigrateToTwentyDays`. The balance: `Docs/balance-20-days.md`. The chapters of 12, 12 and 15 days (up to
+> 2026.12.25): this file before 29 December 2026 in git, and the last section.
 
 Last verified against the code: 21 December 2026, branch `worktree-recipe-flow` (the chapter 3 release); chapter
 lengths, which chapter is open and chapter 3's days on 23 December 2026. Paths are under `Assets/Scripts`. The live
@@ -15,17 +15,16 @@ game's rules (up to 2026.12.17) are in the last section.
 
 ## Chapters (`Map/Chapter.cs`)
 
-- `DaysPerChapter = { 12, 12, 15 }`. Chapters 1 and 2: 10 main days and `BonusDays` 2 (owner, 21 December 2026).
-  Chapter 3: 12 main days and 3 bonus days (owner, 23 December 2026: "longer than previous ones, maybe around 15 days
-  total, 3 of them are bonus days"). `BonusDaysIn(chapter)` = 3 for chapter 3, else 2; `MainDaysIn(chapter)`. Chapter
-  3 is the last chapter, so its longer run moved no day index of a save (no migration). `Count = 3` in every build (a
-  field, so a recipe can still flip it); `TestChapters` keeps it at least 3 in test builds.
-- No chapter field in the save. Everything derives from the **running day index** (0-based): chapter 1 is 0-11,
-  chapter 2 12-23, chapter 3 24-38. `Of(dayIndex)` never names a chapter past `Count`; `FirstDay`, `DaysIn`,
+- `DaysPerChapter = { 20, 20, 20 }`: 18 days and 2 star days each (`BonusDays` 2, `BonusDaysIn`, `MainDaysIn`, `IsStarDay`; owner,
+  27 December 2026). `TwelveDays` {12, 12, 15} is what a save of 2026.12.23 to 2026.12.25 counts in. `Count = 3` in every build
+  (a field, so a recipe can still flip it); `TestChapters` keeps it at least 3 in test builds.
+- No chapter field in the save. Everything derives from the **running day index** (0-based): chapter 1 is 0-19,
+  chapter 2 20-39, chapter 3 40-59. `Of(dayIndex)` never names a chapter past `Count`; `FirstDay`, `DaysIn`,
   `MainDaysIn`, `TotalDays`, `IsLastDay`. The save, `levelStars` and analytics use the running index; the player sees
   `DayInChapter`.
-- `LevelSlotOf(dayIndex)`: which of the scene's `LevelManager.allLevels` a day plays. Chapter 1 plays Level1-12,
-  chapter 2 Level17-28 (Level29-32 and Level13-16 unused). Chapter 3 plays no LevelData (its numbers are in
+- `LevelSlotOf(dayIndex)`: which of the scene's `LevelManager.allLevels` a day plays. Chapter 1 plays Level1-12
+  and then Level12 on days 13 to 20, chapter 2 Level17-32 and then Level32 on days 17 to 20 (Level13-16 unused); what makes a later day
+  harder is in `DayPlan` (order sizes) and `StarRule.DayMoney` (the tips asked). Chapter 3 plays no LevelData (its numbers are in
   `Chapter3Proto`; the clamp hands it the last slot, read only by the star bar's setup).
 - `Art<T>(chapter, name)` loads `Resources/Chapter<n>/<name>`, null in chapter 1.
 - Winter outfits: `IsWinter(chapter)` = chapter 3 only (`WinterChapters`) or `PreviewWinter`. Since 21 December 2026
@@ -36,7 +35,7 @@ game's rules (up to 2026.12.17) are in the last section.
   (`SessionManager.MigrateLiveToTwelveDays`: chapter 1's days and chapter 2's first twelve keep their indexes, chapter
   2's old days 13-16 are dropped and their stars stay spendable as granted stars). A save of the test builds of 18 to
   21 December goes through `MigrateToRecipeFlow` (`flowVersion`) and `MigrateToTwelveDays` (`daysVersion`). Coins and
-  purchases are kept; bonus days are shown again.
+  purchases are kept. Then `MigrateToTwentyDays` for every save made before 2026.12.28 (a day keeps its place in its chapter).
 - Never write 10, 12, 15 or 24 in code; go through `Chapter`.
 
 ## Which chapter is open (`Session/SessionManager.cs`)
@@ -44,14 +43,14 @@ game's rules (up to 2026.12.17) are in the last section.
 | Member | Meaning |
 | --- | --- |
 | `IsChapterOpen(c)` | 1 always. 2: `chapter2Claimed` or a chapter 2 day done. 3: `chapter3Claimed` or a chapter 3 day done. False past `Chapter.Count`. Finishing the chapter before no longer opens it (owner, 27 December 2026: "chapters always needs to be unlocked with star and coins, besides chapter 1"; it did up to 2026.12.25). `KeepOpenChapters` (once on load, `SessionData.openVersion`) keeps open what an older save had open that way. The star shop has no limit for it (owner, the same day: "don't make the star shop change") |
-| `StarPrice(c)` | 15 stars for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
-| `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 500 for chapter 2 (`Chapter2CoinPrice`), $ 1000 for chapter 3 (`Chapter3CoinPrice`). A number to test; how it was set: `economy-2026-12-23.md` section 12 |
+| `StarPrice(c)` | 25 stars (15 up to 2026.12.25) for chapter 2 (`Chapter2StarPrice`) and chapter 3 (`Chapter3StarPrice`), in either order |
+| `CoinPrice(c)` | Coins as well, since 26 December 2026 (owner: "use both coin and stars to unlock a new chapter ... for three, ask for more coins ... Let's just put a number there and put it on the UI"): $ 500 for chapter 2 (`Chapter2CoinPrice`), $ 1000 for chapter 3 (`Chapter3CoinPrice`). How it was set: `economy-2026-12-23.md` section 12, kept by the tests of `balance-20-days.md` |
 | `CanUnlockChapter(c)`, `UnlockChapterWithStars(c)` | Enough `StarsAvailable` and `CanAfford(CoinPrice)`: the coins go first (`DeductScore`), then `starsSpent` += price, the claimed flag saved |
 | `TestStars` | 100 in test builds (`Chapter.TestBuild`: TestFlight or development build, never the editor, never with `Chapter.StoreBuild` true), added to `StarsAvailable`. A game that spent test stars and is opened by a store build gets the missing stars added to `starsGranted` once on load (`SessionManager`, after `GiveTestMoney`), so its count is never below zero |
 | `OpenChapter2ForTest`, `OpenChapter3ForTest` | Free open, only from the map's `TestOpen` (the editor flag `MapScreen.OpenAllInEditor`) |
 | `ChaptersOpen`, `ChaptersStarted`, `ChaptersOpenMax` | Older helpers, still read in a few places |
-| `Chapter2OpensAfterDays` = 10 | Kept name: chapter 1's last main day, its star day (`Day9StarDue`: 9 days done, the gift star not given) |
-| `Chapter2StarDay` = 8 | Chapter 2's star day (`Chapter2StarDue`, `chapter2StarGiven`) |
+| `StarDayGiftDue(day)`, `GiveStarDayStar(day)` | Days 19 and 20 of each chapter: one star at the first opening (`starDayGifts`) |
+| `Day9StarDue`, `Chapter2StarDue` | Always false (the old gift stars of chapter 1's day 10 and chapter 2's day 8) |
 | `Chapter2CeremonyDue` | Always false (the ceremony that opened chapter 2 is gone) |
 | `CurrentChapter` | Chapter of the save's current day (`Chapter.Of(GetCurrentLevelIndex())`) |
 
@@ -79,7 +78,7 @@ tutorial's Let's go clears it) and that chapter still has a day to play: then on
   1187.5, 1223; the owner's picks "roads 1" and "sign a"). Pinch zoom (`MapPinch`, up to 1.7; the mouse wheel in the editor), opening at 0.88
   on the middle of the three places (`WorldMiddle`). No title, no chapter names.
 - **Places:** one tap area per chapter (530 x 400 at `WorldAreas`). Each may carry a raised object
-  `Map/place_ch1..3`. Open: a pill with the chapter's stars (x of three a day: / 36, chapter 3 / 45), NEW
+  `Map/place_ch1..3`. Open: a pill with the chapter's stars (x of three a day: / 60), NEW
   while no day of it is done (chapters 2 and 3), a slow pulse on today's chapter. Locked: a padlock and a price pill
   that shines and pulses once the player can pay.
 - **Truck and hand:** the truck stands at the chapter played last (`worldTruckAt`, reset by `ForgetTruck`) with a cream
@@ -186,31 +185,30 @@ Steps: digits are creams (0 white, 1 chocolate, 2 red, 3 green, 4 blue, 5 pink, 
 
 | Day | New that day | Steps | Trays | Stars 3 / 2 / 1 at (the day's money, $) |
 | --- | --- | --- | --- | --- |
-| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 50 / 35 / 28 |
-| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 55 / 38 / 30 |
-| 3 | White Christmas tree | tree `03j` | 3 | 55 / 38 / 30 |
-| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 60 / 42 / 33 |
-| 5 | Cabin with round windows | cabin `16` | + cabin | 70 / 49 / 38 |
-| 6 | nothing | | 4 | 70 / 49 / 38 |
-| 7 | Striped mitten | mitten `6450` | 4 | 65 / 46 / 36 |
-| 8 | nothing | | 4 | 70 / 49 / 38 |
-| 9 | Chocolate gingerbread | man `102` | 4 | 75 / 52 / 41 |
-| 10 | nothing | | 4 | 75 / 52 / 41 |
-| 11 | Snowy cabin | cabin `106` | 4 | 75 / 52 / 41 |
-| 12 | nothing | | 4 | 75 / 52 / 41 |
-| 13-15 (bonus) | nothing | | 4 | 80 / 56 / 44 |
+| 1 | Green tree with ornaments; Pink snowflake mitten | tree `36j`; mitten `50j` | tree, mitten | 45 / 32 / 18 |
+| 2 | Gingerbread in a red dress | man `02j` | + gingerbread | 50 / 35 / 20 |
+| 3 | White Christmas tree | tree `03j` | 3 | 55 / 38 / 22 |
+| 4 | Gingerbread in overalls; hot cocoa | man `03j` | 3 | 60 / 42 / 24 |
+| 5 | Cabin with round windows | cabin `16` | + cabin | 66 / 46 / 26 |
+| 6 | nothing | | 4 | 68 / 48 / 27 |
+| 7 | Striped mitten | mitten `6450` | 4 | 66 / 46 / 26 |
+| 8 | nothing | | 4 | 72 / 50 / 29 |
+| 9 | Chocolate gingerbread | man `102` | 4 | 74 / 52 / 30 |
+| 10 | nothing | | 4 | 74 / 52 / 30 |
+| 11 | Snowy cabin | cabin `106` | 4 | 76 / 53 / 30 |
+| 12 | nothing | | 4 | 76 / 53 / 30 |
+| 13, 14 | nothing | | 4 | 78 / 55 / 31 |
+| 15-20 (19 and 20 star days) | nothing | | 4 | 80 / 56 / 32 |
 
 - **Stars** (`StarsNow`, `MoneyStars`, `EndDay`; since 23 December 2026 night, the owner: "use money to measure stars
   for chapter 3 so we don't have to count customers"): 3 = the day's money reaches `DayMoney`, 2 = 70 % of it,
-  1 = 55 % (`StarRule.MoneyLine`, as in chapters 1 and 2; 80 % and more than half until 24 December 2026). A day with
+  1 = 40 % (`StarRule.CabinOneStarPercent`; 55 % in chapters 1 and 2). A day with
   no star names the tips that open the next day on its end card (`LevelManager.NoStarHint`). The day's money = the tips paid today (`ScoreManager.PaidTipsToday`): the counter's
   $ 1 to 5 by speed and $ 5 for each table cleaned; the day's pay is not in it. The star count follows the money
-  all day but the hen draws no stars (`MoneyFlipClock.ShowStars` false); they show on the day end card (`Hud` → `StarProgressBar.Live`). `DayGuests` (6,6,6,7,7,7,7,7,8,8,8,8,9,9,9), the old rule's customers to
+  all day but the hen draws no stars (`MoneyFlipClock.ShowStars` false); they show on the day end card (`Hud` → `StarProgressBar.Live`). `DayGuests`, the old rule's customers to
   serve at the counter, now only sets the length of the line outside the window (`FillLine`).
 - **Where the numbers come from:** the day model (`Docs/tools/c3_star_lines.py` with `c3sim.py`) and a robot's days
-  (`Docs/economy-2026-12-23.md`, section 10). Raised on 24 December 2026: with the old lines ($ 30 to 50) an average
-  player had three stars every day. Now they have about 30 of 45 stars with one table and 41 with every card; a slow
-  player is held up on the later days until they buy some; a careful one has 43 to 45. Day 7 asks less (the striped
+  (`Docs/balance-20-days.md`; before that `Docs/economy-2026-12-23.md`, section 10). Day 7 asks less (the striped
   mitten, the hardest cookie). Change a rule: run the model, then `DayMoney` and the Mechanisms page.
 - **Cards and demos once:** a day's "New cookie!" cards and their demos are shown the first time only, also when the day
   is tried again (`NewSeenId`, a lesson mark in the save; 24 December 2026). Day 1 keeps them until its tutorial is done.

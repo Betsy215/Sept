@@ -32,7 +32,7 @@ Because the scene is unloaded on every close, **anything that must survive a clo
   `TutorialDirector` at Let's go and Replay. `KitchenArrange.BeginDay()` also calls `KitchenFlow.Reset()`.
   **New kitchen state must be cleared in `KitchenDay.End()`.**
 - `SessionManager.StartNewSession` separately cancels timers, clears cooldowns and refills the coconuts.
-- `Kitchen/KitchenSpeed.cs`: the star-shop item `StarKitchen` (15 stars). `Factor` is 0.75 once owned, else 1, times
+- `Kitchen/KitchenSpeed.cs`: the star-shop item `StarKitchen` (25 stars since 2026.12.28). `Factor` is 0.75 once owned, else 1, times
   `CookieShop.OvenFactor` (1 since 23 December 2026: the warm oven card became the Third oven); ovens,
   fruit regrowth, `KitchenItemWithTimer` waits, the flow's mix and cut steps and the blender multiply by it.
   The table's waffle machine (`IceCreamStation.WaffleSeconds`) does not.

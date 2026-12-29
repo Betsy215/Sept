@@ -1,4 +1,4 @@
-"""Docs/chapters-15-days-2026-12-24.md from the same numbers as the page"""
+"""Docs/history/chapters-15-days-2026-12-24.md from the same numbers as the page"""
 import json, os, sys
 from plan15 import *; from page15 import NEW, WHAT, items, OLD, SAY, day
 F = json.load(open('final.json')); L = F['lines']; P = F['players']; RB = json.load(open('robot.json')) if os.path.exists('robot.json') else None; T = json.load(open('today.json'))
