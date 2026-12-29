@@ -6,7 +6,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 
 ## Now
 
-- [ ] **2026.12.28 is live since 29 December, about 10 am PST.** Still to do: Apple's lookup; header E3 on the live version's page ("1 of 1 Header Asset", else pick it again
+- [ ] **2026.12.28 is live since 29 December, about 10 am PST.** Still to do: header E3 on the live version's page ("1 of 1 Header Asset", else pick it again
   and Publish: the owner's standing yes; needs App Store Connect signed in).
 - [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat.
 - [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,

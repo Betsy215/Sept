@@ -235,7 +235,7 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 **2026.12.28 (build 3): the 20-day chapters. LIVE since 29 December 2026, about 10 am PST. Submitted 28 December, 10:06 pm PST (29 December 06:06 UTC), release
 AFTER_APPROVAL; review and release took about 12 hours (in review from about 9:50 am).** Review submission `f4bfd106-c1da-4276-83c0-8548d515d855`.
 
-- Live: `asc_release.py 2026.12.28 status` reads READY_FOR_DISTRIBUTION at 10:03 am. Not checked yet: Apple's lookup (still 2026.12.25 at 10:11 am) and header E3 on the
+- Live: Apple's lookup shows 2026.12.28, `currentVersionReleaseDate` 2026-12-29T18:01:46Z (10:01 am PST; seen at 10:28 am, about 12 hours after the submission); `asc_release.py 2026.12.28 status` reads READY_FOR_DISTRIBUTION. Not checked yet: header E3 on the
   live version's page (App Store Connect signed out).
 - **Flaw found after the release:** the shop's stars tab, every device: the star lies on the first digit of each price. Cause: `950bc2fd` (28 December) set every
   card's text margin alike and wiped the room for the star; the store check of that evening looked at the coins tab only. Fixed in `fc1df39d`. Lesson: after a shop change look
