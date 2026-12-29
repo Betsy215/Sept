@@ -1,14 +1,14 @@
 # TODO
 
-Open items as of 28 December 2026, night. Version 2026.12.28 (3) is with Apple since 10:06 pm PST that day; the live game is 2026.12.25 (0), both from branch
+Open items as of 29 December 2026. The live game is 2026.12.28 (3) since about 10 am PST that day, from branch
 `worktree-recipe-flow`. The report's Next and Current hold the owner's asks; this file holds what is left over in the code and the store. Done items are
 removed (git history and `Docs/history/` keep the record; the list before this release: `Docs/history/TODO_now_2026-12-28_before_release.md`).
 
 ## Now
 
-- [ ] **2026.12.28 (3)** (`Docs/ios-testing-and-release.md` section 6): waits for Apple's review and releases by itself on approval. On the day it goes live: Apple's lookup and
-  `asc_release.py 2026.12.28 status`; header E3 on the live version's page ("1 of 1 Header Asset", else pick it again and Publish: the owner's standing yes); the report's
-  first line, `Docs/MANUAL.md` section 1; the next test build takes its build day as the version.
+- [ ] **2026.12.28 is live since 29 December, about 10 am PST.** Still to do: Apple's lookup; header E3 on the live version's page ("1 of 1 Header Asset", else pick it again
+  and Publish: the owner's standing yes; needs App Store Connect signed in).
+- [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat.
 - [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,
   then `status --icons`; a row in `Docs/analysis-log.md` section 2.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
@@ -19,8 +19,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): with Apple's review since 25 December 2026; shows 27 December 14:00 UTC to 27 January 2027. `asc_event.py status`, once a
   day with the analysis. If Apple refuses it: a proposal on the report, nothing sent again without the owner's word. The nomination's text is approved (24 December) and waits for the
   next chapter's theme and month (`Store/event_2026-12-24`).
-- [ ] **Icon-only store test** (A red icon, B sky icon, half each): with Apple's review since 26 December 2026. `asc_ppo.py status`; `start --icons` if it is approved without a start
-  (`Docs/ios-testing-and-release.md` section 5). Ending or changing it: the owner's yes.
+- [ ] **Icon-only store test** (A red icon, B sky icon, half each): taken back on 28 December, unreviewed, for the release; `asc_ppo.py submit --icons` once the fix release is answered (the owner's yes of 26 and 28 December); then a row in `Docs/analysis-log.md` section 2. `start --icons` if it is approved without a start date.
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later"). In the shop since 2026.12.28: the snow globe and the winter dolls.
   Kept on the report's list then: S1 `c13_village`, S17 `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
   `Store/cchapter_2026-12-24_deco/items` ("remove these", 27 December: off the report). The code (`CabinDecor`) stays; the eight as built: commit `37dc0eb9`.

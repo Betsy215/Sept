@@ -17,20 +17,18 @@ the code (each says when it was last checked).
 
 ## 1. State of the project
 
-**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.25 with store build (0) is LIVE on the
-App Store since 26 December 2026 1:46 pm PST** (21:46 UTC; store build commit `08bdeef3`; submitted 25 December 5:57 pm PST on the
-owner's word: "let's draft rlease and send it out, for what's new, keep the same as last time."). In it: the owner's twelve
-play-test notes of 25 December (clock, sounds, plates, beach table and kitchen, welcome lines), the ad at a chapter switch, the
-small fixes of 24 December. Record: `Docs/ios-testing-and-release.md` section 6. Before it: 2026.12.24 (2), live 25 to 26 December.
+**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.28 with store build (3), the 20-day chapters, is LIVE on the
+App Store since 29 December 2026, about 10 am PST** (store build commit `c5615af8`; submitted 28 December 10:06 pm PST on the owner's "submit and set it to auto
+complete"; read `READY_FOR_DISTRIBUTION` at 10:03 am). Record: `Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`. Before it: 2026.12.25 (0), live 26 to 29 December.
 Main on GitHub stands at the store build of 2026.12.23 (`c522f7c8`, 24 December, the owner's yes); new work stays on this branch,
 which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at an older commit, because the owner's Unity editor
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**The next release, 2026.12.28 (3), the 20-day chapters, is WITH APPLE since 28 December 2026, 10:06 pm PST** (`WAITING_FOR_REVIEW`): built on this branch (store build commit `c5615af8`), reviewed and tested
-(`Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`), release by itself on approval. The owner's yes was for this submission only.
-To make room for it (Apple takes two reviews at a time) the icon-only product page test was taken back on the owner's "yes" in chat; it is sent again when a place is free
-(`asc_ppo.py submit --icons`; section 5 there). The App Store event has waited since 25 December.
+**Known flaw in the live version:** in the shop's stars tab the star lies on the first digit of every price (since `950bc2fd`; fixed on this branch in `fc1df39d`,
+29 December, with eight smaller bugs, `7bf6f288`). A small fix release is asked on the report (card `fix39`); nothing is sent without the owner's yes in chat.
+The icon-only product page test was taken back on 28 December to make room for the release and waits for that answer (`asc_ppo.py submit --icons`; section 5 there).
+The App Store event has waited at Apple since 25 December.
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
@@ -179,8 +177,8 @@ On this branch
 | `FoodTruckCafe/Art/kitchen_layers` | The owner's kitchen painting as 21 layer PNGs | yes |
 | `FoodTruckCafe/Captures`, `Assets/Screenshots` | Capture logs; where the bridge's `shot` writes | no (gitignored) |
 | `Desktop/Sept/Builds` | Xcode exports `iOS-<ver>-<n>`, `archives/` (archives, logs, `exportOptions-upload.plist`) | no |
-| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r38` (+ `raw_r38`): the set of 2026.12.28 (the owner's ticks, 28 December), live once that version is; upload `Docs/tools/asc_media_r38.py`, recipes `Docs/tools/recipes/r39_store`. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
-| `Desktop/Sept/Store/video` | Preview cuts: `FoodTruckCafe_preview_r38.mp4`, the preview of 2026.12.28 (live once that version is). `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test. The raw takes of r29, r31 and r35 were deleted on 24 December 2026 (the owner's yes); the finished cuts and pictures are kept | no |
+| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r38` (+ `raw_r38`): the set of 2026.12.28 (the owner's ticks, 28 December), live; upload `Docs/tools/asc_media_r38.py`, recipes `Docs/tools/recipes/r39_store`. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
+| `Desktop/Sept/Store/video` | Preview cuts: `FoodTruckCafe_preview_r38.mp4`, the preview of 2026.12.28, **live**. `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; the live preview from 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test. The raw takes of r29, r31 and r35 were deleted on 24 December 2026 (the owner's yes); the finished cuts and pictures are kept | no |
 | `Desktop/Sept/Store/report` | Visuals page builders (`visuals_r33.py` newest) and old report pictures | no |
 | `Desktop/Sept/Store/<topic>_<date>` | Art work per topic and day (e.g. `cookies_2026-11-17`, `cchapter_2026-11-24c`); each has its scripts and `prompts.md` for ChatGPT/Gemini briefs | no |
 | `Desktop/Sept/Store/redesign`, `Store/ui`, `Store/characters`, `Store/chapter2`, `Store/artkit` | Older art work: table items and kitchen flow (`redesign/ai`, `redesign/kitchen_flow_2026-11-20`), UI papers and glass, customer sprites (the 13 November 2026 repaints cut by `characters/cut_pil2.py`, the Boy's own head by `boy_headswap.py`), chapter 2 art, the art scripts and brush engine (`artkit/brush`) | no |
@@ -338,7 +336,7 @@ change without the owner's yes each time.
   receipt like TestFlight, so the testers' extras would show. Set `Chapter.StoreBuild = true`
   (`Assets/Scripts/Map/Chapter.cs`) in its own commit, compile, build from that commit, then set it back to false in
   the next commit. `Docs/ios-testing-and-release.md` section 2, "The store build".
-- **Store page of 2026.12.28** (on its version page, not live yet): What's New in the owner's words (`store_texts/whatsnew_2026-12-28.txt`), `final_r38`, preview r38, header E3; everything else as below.
+- **Store page of 2026.12.28** (live since 29 December 2026): What's New in the owner's words (`store_texts/whatsnew_2026-12-28.txt`), `final_r38`, preview r38, header E3; everything else as below.
 - **Store page now:** live **2026.12.25 (0)** since 26 December 2026, with the subtitle "Cozy Cooking & Bakery Tycoon",
   description `Docs/tools/store_texts/description_2026-12-25.txt`, promotional text "Now open: a warm cozy cabin!" (since 24 December),
   What's New B (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
@@ -346,7 +344,7 @@ change without the owner's yes each time.
   header E3 (`Store/store_header_2026-11-24/tray/header_E3_upload.png`; checked on this version, 26 December 2026). Before it, until 24 December: 2026.12.17 (0) with `final_r35` and preview r36.
   Apple's first product page test (A as live, B sky icon, C red strip pictures and video) ran from 22 to 26 December 2026
   and was stopped on the owner's word; an icon-only test (A red icon, B sky icon, both on the live pictures, half the
-  visitors each) is with Apple's review since 26 December 2026, 1:48 pm PST (`Docs/ios-testing-and-release.md` section 5). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).
+  visitors each) was sent to Apple on 26 December 2026 and taken back on 28 December for the release; it waits to be sent again (`Docs/ios-testing-and-release.md` section 5). Purchases: Remove Ads US$1.99, 15 Stars US$0.99. Not on sale in China mainland (since 18 November 2026).
   App Store page analysis and ideas: memory note `app-store-page-aso`.
 - Store rules learned: previews 15 to 30 s, 886 x 1920, in-game footage only; screenshots 1320 x 2868 (iPhone 6.9-inch)
   and 2064 x 2752 (iPad 13-inch); iPhone Duo screenshots required from April 2027; age rating Advertising = Yes.

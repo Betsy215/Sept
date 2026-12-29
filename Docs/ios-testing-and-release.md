@@ -232,7 +232,14 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.28 (build 3): the 20-day chapters. SUBMITTED 28 December 2026, 10:06 pm PST (29 December 06:06 UTC), release AFTER_APPROVAL.** Review submission `f4bfd106-c1da-4276-83c0-8548d515d855`.
+**2026.12.28 (build 3): the 20-day chapters. LIVE since 29 December 2026, about 10 am PST. Submitted 28 December, 10:06 pm PST (29 December 06:06 UTC), release
+AFTER_APPROVAL; review and release took about 12 hours (in review from about 9:50 am).** Review submission `f4bfd106-c1da-4276-83c0-8548d515d855`.
+
+- Live: `asc_release.py 2026.12.28 status` reads READY_FOR_DISTRIBUTION at 10:03 am. Not checked yet: Apple's lookup (still 2026.12.25 at 10:11 am) and header E3 on the
+  live version's page (App Store Connect signed out).
+- **Flaw found after the release:** the shop's stars tab, every device: the star lies on the first digit of each price. Cause: `950bc2fd` (28 December) set every
+  card's text margin alike and wiped the room for the star; the store check of that evening looked at the coins tab only. Fixed in `fc1df39d`. Lesson: after a shop change look
+  at all three tabs.
 
 - Owner's yes, in chat, 28 December 2026: "i am not going to test play the test build, we will release whe nyou are ready", "submit and set it to auto complete", and
   "do thorough code reivewi and testing before you submitt this replease". What's New in the owner's words: `store_texts/whatsnew_2026-12-28.txt`. Nothing else of the store's texts changed.
