@@ -17,9 +17,12 @@ tried in the editor before and after its fix. The fixes are on the branch and in
 | Quick wrong taps pushed the ice cream station sideways; quick taps left a well, the candy jar or a chapter 3 tray bigger or off its place; two quick scoops lay on each other | `IceCreamStation` (`shakeRest`, `Pop`, `Fly`), `CandyJar.Pop`, `Chapter3Proto.Shake` | 20 taps 0.05 s apart: place and size unchanged to three digits; three quick scoops lie where three belong |
 | Arranging the kitchen with two fingers: the first piece stayed in the air | `KitchenArrange.BeginDrag` | second finger: the first piece is put down |
 | Short screens (iPad): the swipe hand and the upgrade hands lay on the tutorial note's words | `TutorialDirector.SwipeHandY`, `ShowArrowsAt` | pictures at iPad, iPhone SE and tall phone size |
+| **In the live version, on every device:** the shop's stars tab, the star on each price card covered the first digit (from the price-tag change of 28 December, `950bc2fd`; found in the pictures, not in the code) | `ShopCase.DressCard`: a star price keeps the room on its left | the tab opened twice at phone, iPhone SE and iPad size: every price clear |
 
 ## Read as a bug, and not one
 
+- An iPad picture with the shop's title over the journal and the lower buttons half under the case: the shop had been laid out at iPhone SE size and was
+  then photographed at iPad size. Opened at iPad size it is right, and the app is full screen only, so a player never sees it.
 - "A bake finishes twice when the kitchen is reopened", because the oven's timer has a `/` in its name and `GameObject.Find` would
   read it as a path. In the editor `Find` does find it: one timer per oven, one batch per bake. Nothing changed.
 

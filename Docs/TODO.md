@@ -10,7 +10,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   and Publish: the owner's standing yes; needs App Store Connect signed in).
 - [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat.
 - [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,
-  then `status --icons`; a row in `Docs/analysis-log.md` section 2.
+  then `status --icons`; a row in `Docs/analysis-log.md` section 2. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date. After the fix release is answered.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
   `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), and do the snowflakes ever cost a guest?
@@ -19,7 +19,6 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): with Apple's review since 25 December 2026; shows 27 December 14:00 UTC to 27 January 2027. `asc_event.py status`, once a
   day with the analysis. If Apple refuses it: a proposal on the report, nothing sent again without the owner's word. The nomination's text is approved (24 December) and waits for the
   next chapter's theme and month (`Store/event_2026-12-24`).
-- [ ] **Icon-only store test** (A red icon, B sky icon, half each): taken back on 28 December, unreviewed, for the release; `asc_ppo.py submit --icons` once the fix release is answered (the owner's yes of 26 and 28 December); then a row in `Docs/analysis-log.md` section 2. `start --icons` if it is approved without a start date.
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later"). In the shop since 2026.12.28: the snow globe and the winter dolls.
   Kept on the report's list then: S1 `c13_village`, S17 `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
   `Store/cchapter_2026-12-24_deco/items` ("remove these", 27 December: off the report). The code (`CabinDecor`) stays; the eight as built: commit `37dc0eb9`.
@@ -33,7 +32,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   game is the branch. `git pull --ff-only` there when the editor is closed; whether main is brought up to the branch is the owner's word.
 - [ ] **Recipe demos on the Visuals page** are the films of 24 December (older room, glasses and plates). Film them again when the owner asks.
 - [ ] Idea (report, 25 December 2026, cleared without a tick): a log line just before an ad opens, so an ad the player closes the app on is in our own data (`InterstitialAdService`). Not built.
-- [ ] **iPad, not looked at:** the recipe cards, the stars tab, the unlock card, pause, settings, the tutorials of chapters 1 and 2.
+- [ ] **Screens still to look at** (29 December 2026: chapter 1's tutorial, the cards of chapters 1 and 2, map, unlock cards, shop, pause, day end and star day were looked at on iPad and iPhone SE): settings, chapter 2's tutorial, chapter 3's recipe cards at iPhone SE size.
 - [ ] Pink first on a mitten when both mittens are open (from day 7): stripes when the customer at the counter wants a
   striped mitten, the pink coat when they want the pink one; with neither or both ordered, the coat, which turns to
   stripes when yellow or blue is added (told on the report, `qa.start1223.words`).
@@ -60,14 +59,12 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 ## Ideas, not started (owner's backlog)
 
 - **Update card, two ideas** (11 December 2026, shown on the report, not picked): ask Apple again when the phone comes back online (today `UpdateGate` asks once per launch, so a player who starts offline is never asked); wait 12 hours after a release instead of 36 (`HoursOnStore`; with a release every two days the card is rarely due).
-- [ ] Shop item: a clock on the table's back band that shows the day's time left (owner, 17 October 2026).
 - [ ] Roll cake (owner's spec of 15 November 2026: the oven bakes a roll, a tap cuts a slice, serve cut slices; memory
   note `roll-cake-feature`); art waits on the owner.
 - [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 20
   stars, is the cabin's second table since 23 December 2026.)
 - [ ] Marketing: keywords, an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
   iPhone Duo screenshots before April 2027 (memory note `app-store-page-aso`).
-- [ ] Merge Unity's SKAdNetwork id list into `Assets/Editor/IOSPostBuild.cs` (not done; Unity Ads may already add its own).
 
 ## Known issues, not fixed (owner's call)
 
