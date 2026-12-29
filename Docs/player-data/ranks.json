@@ -1,0 +1,177 @@
+[
+{
+"read": "2026-12-29 22:39 UTC",
+"ranks": {
+"food truck cafe": {
+"us": 1,
+"gb": 1,
+"ph": 1
+},
+"food truck": {
+"us": 108,
+"gb": null,
+"ph": 83
+},
+"food truck game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"food truck chef": {
+"us": 58,
+"gb": 152,
+"ph": 41
+},
+"cooking game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cooking games": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cozy cooking": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cooking tycoon": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cooking simulator": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"bakery": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"bakery game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"bakery tycoon": {
+"us": 166,
+"gb": null,
+"ph": null
+},
+"cozy bakery": {
+"us": null,
+"gb": null,
+"ph": 64
+},
+"cafe game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cafe tycoon": {
+"us": 166,
+"gb": null,
+"ph": null
+},
+"cozy cafe": {
+"us": 173,
+"gb": null,
+"ph": 86
+},
+"coffee shop game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"coffee game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"restaurant game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"restaurant tycoon": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cozy game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cozy games": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cute game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"time management": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"time management games": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"kitchen game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"chef game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"cake game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"dessert game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"pastry": {
+"us": null,
+"gb": null,
+"ph": 99
+},
+"diner game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"ice cream game": {
+"us": null,
+"gb": null,
+"ph": null
+},
+"waffle": {
+"us": null,
+"gb": null,
+"ph": 63
+},
+"baking game": {
+"us": null,
+"gb": null,
+"ph": null
+}
+}
+}
+]

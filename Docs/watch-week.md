@@ -24,7 +24,7 @@ on the report for me to review. We can do this ... a few times a day and for sev
 
 | Day | Balance, 3 pm | Marketing, 8 pm |
 | --- | --- | --- |
-| Tue 29 Dec | | Search words: where are we found? (`Docs/tools/analysis/ranks.py`) |
+| Tue 29 Dec | none (the plan was made) | Search words: where are we found? Done in the afternoon (`Docs/tools/analysis/ranks.py`); the 8 pm round begins the next topic |
 | Wed 30 Dec | The first players on the 20-day chapters: every day of theirs against today's star lines and the robots | Better search words: what a small game can win; a proposal for subtitle and keywords |
 | Thu 31 Dec | The first ten minutes: where do new players leave, from the tutorial to day 4? | First sight: our icon, header and first three pictures beside the games shown for our words |
 | Fri 1 Jan | The hard days: days without a star, second tries, who comes back after one | Countries: who sees us, who downloads, which languages would be worth a page |
@@ -56,3 +56,4 @@ prove percentages. Say so with every number.
 
 | When (Pacific) | Round | Found | Changed |
 | --- | --- | --- | --- |
+| 29 Dec, 2:40 pm | Marketing | First reading of `ranks.py`, 34 words in US, UK, Philippines (`Docs/player-data/ranks.json`): first for "food truck cafe" everywhere; 25 words not found anywhere (all of cooking, bakery, cafe, restaurant, cozy, cake "game"); the rest far down (food truck 108 / - / 83, food truck chef 58 / 152 / 41, cozy bakery - / - / 64, waffle - / - / 63, cozy cafe 173 / - / 86) | Card `mk40` |
