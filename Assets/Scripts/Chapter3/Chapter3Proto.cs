@@ -1408,7 +1408,7 @@ public partial class Chapter3Proto : MonoBehaviour   // the first-day tutorial: 
         var bar = Img("Bar", back.rectTransform, null, Vector2.zero, Vector2.zero); bar.raycastTarget = false; g.bar = bar.rectTransform;
         g.bar.anchorMin = Vector2.zero; g.bar.anchorMax = Vector2.one; g.bar.offsetMin = g.bar.offsetMax = Vector2.zero; g.bar.pivot = new Vector2(0f, 0.5f);
         if (NoPatience) back.gameObject.SetActive(false);   // no waiting bar
-        g.back = 0f; g.flakes = null; if (first && NoPatience && Snowflakes) MakeFlakes(g, bh);
+        g.back = 0f; g.flakes = null; if (first && NoPatience && Snowflakes) MakeFlakes(g, bh, size);
         StartCoroutine(first ? Pop(g.bubble) : Beat(g.bubble)); g.waiting = true; Sfx("Audio/pop");
     }
     /// Every cookie has two creams; the sprinkles are optional (owner, 20 December 2026: "Every cookie has two steps ...
