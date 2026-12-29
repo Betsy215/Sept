@@ -23,6 +23,9 @@ tried in the editor before and after its fix. The fixes are on the branch and in
 
 - An iPad picture with the shop's title over the journal and the lower buttons half under the case: the shop had been laid out at iPhone SE size and was
   then photographed at iPad size. Opened at iPad size it is right, and the app is full screen only, so a player never sees it.
+- Chapter 3 days 7, 9 and 10 without their "New cookie!" card in the pictures: the test script had left day 4 while a card was up, and `RecipeCard.Running`
+  stayed true (chapter 3 days do not pass `RecipeCard.Prepare`, which clears it). A player cannot leave there: the card covers the pause button, the
+  kitchen lesson has none, and closing the app clears it. The robot, which plays like a player, got every card. Nothing changed.
 - "A bake finishes twice when the kitchen is reopened", because the oven's timer has a `/` in its name and `GameObject.Find` would
   read it as a path. In the editor `Find` does find it: one timer per oven, one batch per bake. Nothing changed.
 

@@ -8,12 +8,12 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 
 - [ ] **2026.12.28 is live since 29 December, about 10 am PST.** Still to do: header E3 on the live version's page ("1 of 1 Header Asset", else pick it again
   and Publish: the owner's standing yes; needs App Store Connect signed in).
-- [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat.
+- [ ] **Fix release** (report card `fix39`, asked 29 December): the stars tab's covered prices (in the live version) and the eight bugs of the code scan. Sent only on the owner's yes in chat. Tested on 29 December: a robot through all 60 days, no error (`Docs/balance-20-days.md`, round 5); the main screens at iPhone SE and iPad size.
 - [ ] **The icon-only test goes back to Apple** when one of the two review places is free (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`,
   then `status --icons`; a row in `Docs/analysis-log.md` section 2. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date. After the fix release is answered.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
-  `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), and do the snowflakes ever cost a guest?
+  `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), do the snowflakes ever cost a guest, and does anybody miss a star in chapter 3 (no robot and no real player has so far; if so there too, its lines go up: `Docs/balance-20-days.md`, round 5)?
 - [ ] **Chapter 4** (report section 8, ticks `c4.*`): a city street, coffees from the truck's window; `Store/chapter4_2026-12-27`. Its place on the map, locked, waits for a pick of painter
   and place (`Store/map_ch4_2026-12-27/place.py`); then built grey under a padlock, a tap says "Coming soon", the MORE SOON sign moves to the lower branch, `Chapter.Count` stays 3.
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): with Apple's review since 25 December 2026; shows 27 December 14:00 UTC to 27 January 2027. `asc_event.py status`, once a
@@ -32,7 +32,6 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   game is the branch. `git pull --ff-only` there when the editor is closed; whether main is brought up to the branch is the owner's word.
 - [ ] **Recipe demos on the Visuals page** are the films of 24 December (older room, glasses and plates). Film them again when the owner asks.
 - [ ] Idea (report, 25 December 2026, cleared without a tick): a log line just before an ad opens, so an ad the player closes the app on is in our own data (`InterstitialAdService`). Not built.
-- [ ] **Screens still to look at** (29 December 2026: chapter 1's tutorial, the cards of chapters 1 and 2, map, unlock cards, shop, pause, day end and star day were looked at on iPad and iPhone SE): settings, chapter 2's tutorial, chapter 3's recipe cards at iPhone SE size.
 - [ ] Pink first on a mitten when both mittens are open (from day 7): stripes when the customer at the counter wants a
   striped mitten, the pink coat when they want the pink one; with neither or both ordered, the coat, which turns to
   stripes when yellow or blue is added (told on the report, `qa.start1223.words`).

@@ -300,3 +300,26 @@ then `driver_20c3.py`; logs `Captures/b20/pt_reg_*`). No exception, no day stuck
 
 Chapter 2 opened after chapter 1's day 12, chapter 3 after chapter 2's day 3. This run is the first with the replay rule and the fixes of the
 evening in the code; it plays new days only (replays: `Docs/tools/autoplay/replay_menu_test.py`).
+
+### Round 5, 29 December 2026: the slow robot in chapters 1 and 2, and real players by today's lines
+
+Owner: "balance check". `driver_20.py slow12 2 0.6 5.0 20 -1 0 1`, then `driver_20c3.py slow12 1.5 0.43 3.5 1.5 0.05 1 1 20` (chapter 3 at the
+average pace), 10:26 am to 12:30 pm, on the branch with the nine fixes of the day (`fc1df39d`); logs `Captures/b20/pt_slow12_*`. No exception,
+no day stuck. **Nothing tuned.**
+
+| Slow pace, first try | Chapter 1 | Chapter 2 | Chapter 3 (28 December) |
+|---|---|---|---|
+| Days with 0 / 1 / 2 / 3 stars | 5 / 4 / 10 / 1 | 9 / 7 / 4 / 0 | 0 / 18 / 2 / 0 |
+| Stars a day | 1.35 | 0.75 | 1.1 |
+| Tries for 20 days | 25 | 30 | 20 |
+| Customers lost, all tries | 48 | 47 | 0 |
+
+- A day without a star passed at the second try, one (chapter 2, day 7) at the third. 25 stars from days after chapter 1's day 15; the robot had spent
+  its coins on cards, so chapter 2 opened after day 18; chapter 3 after chapter 2's day 11. Coins after chapters 1 / 2 / 3: $ 409 / 738 / 5,103.
+- Chapter 3 at the average pace: three stars on 6 days (all in the first seven), two on 12, one on 2: 2.2 a day (2.1 on 28 December). Nobody lost.
+- **The four real players of the record** (`Docs/player-data/players.json`, `first_finish_by_todays_lines`; older versions, chapters of 12 / 12 / 15 days,
+  chapter 3's tips taken at 110 of 150 s): stars a day 2.33 / 1.89 / 2.38; first tries without a star 1 of 48, 5 of 36, 0 of 32; three stars 23, 14, 15.
+  They are the keen ones: they sit between the average and the quick robot.
+- Against the aims in section 2: typical about two stars, three not usual: yes. Good: three on most days: yes. Slow: one, sometimes none, a replay gets
+  them on: yes. Chapter 2 is the hardest for everybody.
+- **Watch:** nobody, robot or person, misses a star in chapter 3. Its first real days on 2026.12.28 decide whether its lines (or the 40 % for one star) go up.
