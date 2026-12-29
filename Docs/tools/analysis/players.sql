@@ -10,13 +10,13 @@
 --      DEV is worked out here so that the device model never leaves Unity. BEFORE_* = play on older versions.
 --      The model stands in the event `newPlayer`, not in `clientDevice` (until 28 December 2026 this query looked there and called every iPad an iPhone).
 with s as (select distinct USER_ID u from EVENTS
-           where EVENT_DATE >= ':FROM' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED)
+           where EVENT_DATE >= ':FROM' and CLIENT_VERSION like '2026.%' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED)
 select e.USER_ID id, coalesce(max(e.USER_COUNTRY),'') c,
        coalesce(max(case when e.EVENT_JSON:deviceModel::string ilike 'iPad%' then 'iPad' when e.EVENT_JSON:deviceModel::string is not null then 'iPhone' end),'') dev,
        to_char(min(e.EVENT_TIMESTAMP),'YYYY-MM-DD HH24:MI:SS') first_ever,
        min_by(e.CLIENT_VERSION, e.EVENT_TIMESTAMP) first_version,
-       count_if(e.CLIENT_VERSION < '2026.12.23' and e.EVENT_NAME='dayFinished') before_days,
-       coalesce(max(iff(e.CLIENT_VERSION < '2026.12.23' and e.EVENT_NAME='dayFinished', e.EVENT_JSON:day::int, null))::string,'') before_furthest,
+       count_if((e.CLIENT_VERSION < '2026.12.23' or e.CLIENT_VERSION like '26.%') and e.EVENT_NAME='dayFinished') before_days,
+       coalesce(max(iff((e.CLIENT_VERSION < '2026.12.23' or e.CLIENT_VERSION like '26.%') and e.EVENT_NAME='dayFinished', e.EVENT_JSON:day::int, null))::string,'') before_furthest,
        count_if(e.EVENT_NAME='transaction') bought
 from EVENTS e join s on s.u = e.USER_ID group by 1 order by 1;
 
@@ -35,7 +35,7 @@ select to_char(EVENT_TIMESTAMP,'YYYY-MM-DD HH24:MI:SS.FF3') t, left(USER_ID,8) i
        coalesce(case EVENT_NAME when 'dayFinished' then EVENT_JSON:dayEarnings::string when 'shopPurchase' then EVENT_JSON:price::string
                 when 'adWatched' then EVENT_JSON:completed::string when 'adSlot' then EVENT_JSON:place::string when 'dayPurse' then EVENT_JSON:starsHeld::string end,'') b
 from EVENTS
-where EVENT_DATE >= ':FROM' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED
+where EVENT_DATE >= ':FROM' and CLIENT_VERSION like '2026.%' and CLIENT_VERSION >= '2026.12.23' and left(USER_ID,6) not in EXCLUDED
   and (EVENT_NAME in ('gameStarted','newPlayer','tutorialFinished','dayStarted','dayFinished','dayPurse','dayLeft','shopPurchase','adWatched','transaction','gameEnded')
        or (EVENT_NAME = 'adSlot' and EVENT_JSON:result::string = 'shown'))
 order by USER_ID, EVENT_TIMESTAMP, EVENT_JSON:eventID::int;
