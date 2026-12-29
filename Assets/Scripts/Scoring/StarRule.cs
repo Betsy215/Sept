@@ -53,7 +53,7 @@ public static class StarRule
     public static readonly int[][] DayMoney =
     {
         // twenty days since 27 December 2026: days 13 to 20 have bigger orders more often (DayPlan); every round of these lines: Docs/balance-20-days.md
-        new[] { 34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50, 48, 48, 48, 48, 48, 48, 48, 48 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12); days 13 to 20 48, not 50: their bigger orders cost a fast player $ 3 (28 December 2026, Docs/balance-20-days.md)
+        new[] { 34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50, 47, 47, 47, 47, 47, 47, 47, 47 },   // chapter 1 (days of 48 s and 9 customers, then 58 s and 10 to 12); days 13 to 20 47, not 50: their bigger orders cost a fast player $ 3, and that player's day comes in steps of $ 2: 47 or 49 (28 December 2026, Docs/balance-20-days.md)
         new[] { 36, 45, 46, 46, 47, 50, 52, 54, 54, 54, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56 },   // chapter 2 (its first day 58 s, then 75 s and 11 to 14 customers; mid tip $4)
     };
 

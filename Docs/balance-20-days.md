@@ -250,4 +250,22 @@ as in round 3.
 **Seen in the running game** (editor, 1320 x 2868 and 2064 x 2752): the tutorial with its two new lines; one and two cookies in the bubble; the
 flakes melting right to left, each in 11.25 s; the walk-off after the fourth, and the next customer coming in.
 
-**Two robots through all 60 days on the final numbers:** started 28 December, 1:42 pm; result below when they are done.
+**Two robots through all 60 days on the final numbers** (28 December, 1:42 to 3:34 pm; the game at commit 70ce13de; logs `Captures/b20/run3/`). No
+error in the console, no day stuck, no day without a star, nobody lost to the snowflakes.
+
+| | Real pace | Quick pace |
+|---|---|---|
+| Chapter 2 opened (25 stars, $ 500) | after chapter 1's day 15 | after day 11 |
+| Chapter 3 opened (25 stars, $ 1,000) | after chapter 2's day 6 | after chapter 2's day 9 (the yoga lady, 25 stars, bought on chapter 1's day 20) |
+| Stars a day, chapters 1 / 2 / 3 (model) | 1.85 / 1.85 / 2.10 (1.8 / 1.5 / 2.1) | 2.45 / 2.75 / 3.00 (2.6 / 2.8 / 3.0) |
+| Three-star days of 20, chapters 1 / 2 / 3 | 1 / 1 / 4 | 9 / 15 / 20 (chapter 1 with the $ 47 line below: 15) |
+| Coins after chapters 1 / 2 / 3 | $ 335 / 1,373 / 5,625 | $ 766 / 3,361 / 8,936 |
+
+- **Changed after the run: chapter 1's days 13 to 20 ask $ 47 for three stars, not 48.** With 11 customers the quick player's tips come in steps
+  of $ 2 (43, 45, 47, 49), so 48 asks for 49. Over the three rounds of robot days (24 days each): quick 8 of 24 at 48, 18 of 24 at 47, 2 of 24
+  at 50; real 0 of 24 at all three. Worked out from the days already played: the robots do not look at the line.
+- **Chapter 3 left as it is.** The quick robot has three stars every day, but the pace between the two ("steady") has them on 71 % of days 11-15
+  and 39 % of days 16-20 in the model, and the real pace on none of them. $ 85 on days 16 to 20 would leave the
+  steady one 8 % (not 39) and put the real one at one star on 35 % of them (not 19).
+- Coins pile up after chapter 3's shop is bought out (from about chapter 3's day 5); what is left to buy then are candies and the $ 700 star.
+- Not robot-tested: the three fixes of commit 962c7fd0 and the chef's price tag (each checked on its own in the editor, same day).

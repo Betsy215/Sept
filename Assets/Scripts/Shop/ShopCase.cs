@@ -155,6 +155,7 @@ public static class ShopCase
         var img = icon.GetComponent<Image>(); var tm = price.GetComponent<TMP_Text>();
         if (img == null || img.sprite == null || tm == null) return;
         price.localScale = Vector3.one * PriceScale;
+        tm.margin = new Vector4(0f, 0f, 0f, -4.94f);   // every card's the same: the chef's text carries 100 at its top from the old card and hung off the label
         var need = tm.GetPreferredValues(tm.text).x * PriceScale * CardScale / U + 64f;   // in the drawing's pixels: the words and 32 a side
         var pick = LabelWidths[LabelWidths.Length - 1];
         foreach (var lw in LabelWidths) if (lw >= need) { pick = lw; break; }
