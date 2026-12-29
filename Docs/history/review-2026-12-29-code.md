@@ -28,4 +28,4 @@ tried in the editor before and after its fix. The fixes are on the branch and in
 - A Daily Treats ad (and the shop's coin video) that never reports its end keeps its card waiting; only the between-days ad has the
   90 s way out of 10 December 2026.
 - Pause, then Home in a day's last half second: the day counts as done without its end card; nothing is lost.
-- Not read: `YogaGlow`, `KitchenWindow`, `StationGroup`.
+- `YogaGlow`, `KitchenWindow` and `StationGroup`, which the reviewers left out, were read afterwards: nothing found.
