@@ -232,18 +232,51 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.28, the 20-day chapters: in test, not submitted.**
+**2026.12.28 (build 3): the 20-day chapters. NOT SUBMITTED YET: Apple's two review places are taken.**
 
-- Test build 2026.12.28 (0), commit `adba9273`: `test_build_batch.sh 2026.12.28-0`, uploaded 28 December 13:53 PST, VALID 13:54. Testers' extras on
-  (`StoreBuild` false).
-- Test build 2026.12.28 (1), commit `0d68dd1a` (made a second time 28 December 17:12 PST; the first, `47c9d4d4`, never left the Mac). Against (0): the day maps on
-  short screens (iPad: title higher, the truck and the stars clear of title and coins; `MapScreen.FitDays`), the three fixes of
-  `962c7fd0`, all price tags alike, chapter 1's days 13 to 20 at $ 47. The upload failed four times with "Failed to Use Accounts": the Mac was
-  locked (`ioreg -n Root -d1 -a`, `IOConsoleLocked` true). It waits for the unlocked Mac; `test_build_batch.sh 2026.12.28-1 upload` sends the archive.
-- Store pictures and video for it are made and shown on the report (`cur.rel28.*`), not sent: `Store/screenshots/final_r38`,
-  `Store/video/FoodTruckCafe_preview_r38.mp4`, upload `Docs/tools/asc_media_r38.py` (dry run without `--go`), recipes `Docs/tools/recipes/r39_store`.
-  What's New draft: `store_texts/whatsnew_2026-12-28_draft.txt`; notes for Apple's reviewer: `store_texts/review_notes_next.txt` (rewritten for this version).
-- **Before the store build:** the owner's yes in chat; `Chapter.StoreBuild` true in that commit only, a new build number; header E3 on the version page.
+- Owner's yes, in chat, 28 December 2026: "i am not going to test play the test build, we will release whe nyou are ready", "submit and set it to auto complete", and
+  "do thorough code reivewi and testing before you submitt this replease". What's New in the owner's words: `store_texts/whatsnew_2026-12-28.txt`. Nothing else of the store's texts changed.
+- On the version page (id `341bff41-6e88-403a-9b76-083f5dce1ad2`): What's New, the r38 pictures and preview (the owner's ticks), reviewer notes, header E3 ("1 of 1 Header
+  Asset"), release after approval.
+- The App Store event (`77f2ea6d-6ee0-41af-bdcc-141a5e12561a`, since 25 December) and the icon test (`bd16f3ef-2124-45bf-adf5-f65549f38353`, since 26 December) wait for review and hold the
+  two places. The owner is asked whether the icon test may be taken back for the release (report card `slot28`). Never `asc_release.py cancel` for that: it cancels every waiting submission.
+- Builds, all 28 December: test (0) `adba9273`, 13:53; test (1) `0d68dd1a`, 20:05 (the upload failed while the Mac was locked: `ioreg -n Root -d1 -a`, `IOConsoleLocked`); store (2)
+  `0c02b863`, 20:40, not used; store **(3)** `c5615af8`: against (2) a replayed day's own menu, foods that stay by the coffee machine, a star day's ad also right after opening the app.
+- Checked: a code review of 45 files since the live version (four findings, all fixed) and a second one of (3)'s changes (one finding, fixed); the replayed days, 361 checks
+  (`autoplay/replay_menu_test.py`); 39 old saved games of every layout, 428 checks (`autoplay/save_moves_test.py play`; its 11 "wrong" are the test's own: a next day behind a door that is still closed, a finished
+  game, a guided first beach day); 60 days with an average and a fast robot, 20 cabin days with a slow one (`Docs/balance-20-days.md`).
+- In it, as it stood in the report's MVP:
+  1. Tutorial Replay, chapters 1 and 2: no welcome lines the second time.
+  2. Chapter 3 is Capricorn: new name, and the days stand in its shape.
+  3. Chapter 3 tables: a white plate with two yellow lines and the cookies the guest ordered, a small candle, a clean mug.
+  4. The lamp turns off and on with a tap; its beam starts at the bulb; its shop card says “Tap it on and off”.
+  5. The truck jumps when a new game introduces it.
+  6. Recipe lessons come after the day’s other lessons: chapter 1 day 2, chapter 2 day 1, chapter 3 day 1. The handle lesson only on day 3.
+  7. Chapter 3: served customers jump for joy at the counter; hearts float up from a seated guest when the drink comes; the cashier rings for a paid order and a cleaned table’s tip.
+  8. The choux plate has a side you can see.
+  9. The Extra mug no longer adds $ 1 for a cocoa: every guest leaves $ 5 at the cleaned table.
+  10. Opening a chapter always costs stars and coins: chapter 2 25 stars and 500 coins, chapter 3 25 stars and 1,000. No free opening any more; what is open in an older save stays open. The card shows only the two prices.
+  11. Game map: two side roads run east into the clouds; a MORE SOON road sign stands by the upper one.
+  12. The shop is a white glass case: three cookies a row on mint shelves, prices on paper labels (dark when you can pay, red when not), no arrows (drag), the journal on top.
+  13. Day-end card: no tips line on a day with a star. The $ 700 star: no text under its price.
+  14. New apple and bread baskets, chapter 1, in the kitchen basket’s style.
+  15. Chapter 3 room: a deeper window seat, hearts, pink corner pieces and a striped rail on the table front, a woven basket as the trash can, larger since 27 December.
+  16. Chapter 3 shop: a snow globe ($ 160) and winter dolls ($ 140) for the shelf, cards “Decoration”, “For cabin”; hen and clock stand in the shelf’s middle.
+  17. Rewards: the shop’s coin video pays 20 (was 50); daily treats 10, 20, 30, then a star alone on day 4 (was 60 and a star); one more treat by video 10 to 30 (was 20 to 50).
+  18. Wood in one line: the coffee tray, the coconut tray, the cocoa trays, the candy jar’s lid, chapter 3’s guests’ table.
+  19. Player data: the game records coins and stars held at each day’s end, and the foods really in play.
+  20. Chapter 3 is shorter and harder: a day is 110 s (was 150 s); three stars at $ 45 on day 1 to $ 80 on day 20; one star at 40 % of that (was 55 %).
+  21. Day music: seven tracks, one a day in turn (two old, five new); the bird cut no longer plays in days.
+  22. The ice cream cup is painted in the glass style, with a darker outline.
+  23. Shop locks: a chapter’s cards are locked until that chapter is open, then they can be bought from any chapter (was: locked whenever another chapter is played).
+  24. Ice cream cups: 3 at the start; one shop card sells cups 4, 5 and 6 ($ 100, 160, 220).
+  25. 20 days a chapter: 18 and 2 star days (an ad before, one gift star each); the day-10 and day-8 gift stars are gone. Stars: a door 25, night light 5, dining table 20, yoga lady 25, kitchen upgrade 25. Doors also cost $ 500 and $ 1,000. The later days have bigger orders more often; three stars there at $ 47 in chapter 1, $ 56 in chapter 2.
+  26. Chapter 2’s shop: a faster waffle machine ($ 240, 4 s a bake) and a bigger cookie batch ($ 280, 6 a bake).
+  27. Snowflakes show the customer’s patience in chapter 3; when all four have melted, the customer leaves. Three tutorial lines go with it.
+  28. Updating: a gift star not picked up yet is kept; the Snowy cabin’s card also comes on day 11 for those who were past day 10.
+  29. Shop: the chef’s price sits on its tag like every other.
+  30. A replayed day keeps its own menu. Foods set down by the coffee machine stay where you put them.
+  31. iPad: on the day maps the truck no longer parks under the chapter’s title, and the days’ stars stay clear of the coins.
 
 **2026.12.25 (build 0): the owner's play-test notes of 25 December. LIVE since 26 December 2026, 1:46 pm PST (21:46 UTC). Submitted
 25 December 2026, 5:57 pm PST (26 December 01:57 UTC); review and release took 19.8 hours (in review from about 1:30 pm).**

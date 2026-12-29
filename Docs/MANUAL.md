@@ -27,10 +27,9 @@ which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**The next release is 2026.12.28, the 20-day chapters (as of 28 December 2026, evening):** built on this branch, tested with two robots over all
-60 days (`Docs/balance-20-days.md`), in test builds 2026.12.28 (0) and (1); store pictures, video and texts are ready and NOT sent. It waits for
-the owner's "yes, release" in chat: `Docs/TODO.md`, first entry. The report's MVP lists what is built and not released. With Apple since 25 and 26 December:
-the App Store event and the icon-only product page test (`Docs/ios-testing-and-release.md` section 5).
+**The next release is 2026.12.28 (3), the 20-day chapters (as of 28 December 2026, night):** built on this branch (store build commit `c5615af8`), reviewed and tested
+(`Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`), its store page ready, release by itself on approval. The owner's yes for it is given (28 December). It is sent when Apple has one of
+its two review places free: the App Store event (since 25 December) and the icon-only product page test (since 26 December) hold both (section 5 there; report card `slot28`).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
@@ -175,13 +174,13 @@ below still describes the game of main (2026.12.17, live until 24 December 2026)
 | `FoodTruckCafe/Assets/Entity/Level*Data.asset` | Day data. The scene's `LevelManager.allLevels` holds Level1..12 and Level17..32; live: chapter 1 plays Level1..12, chapter 2 Level17..32; branch: chapter 2 Level17..28 (`Chapter.LevelSlotOf`), chapter 3 none. Level13..16 are unused leftovers of the 16-day chapter 1 | yes |
 | `FoodTruckCafe/Assets/Resources` | Pictures and sounds loaded by name (`Chapter2/`, `Chapter3/` (branch), `Kitchen/`, `IceCream/`, `Cookies/`, `Customers/` (`Beach`, `Winter`, `Winter/Sit`), `Journal/`, `Map/`, `UI/` (`icons/` recipe card pictures), `Decor/`, `Yoga/`, `Audio/`, ...) | yes |
 | `FoodTruckCafe/Docs/tools` | Release tools (`test_build.sh`, `asc_*.py`), the bridge client (`unity_mcp.py`, `unity_mcp_long.py`), art helpers (`glow_brush.py`, `cloth_front.py`, `icecream_row_cut.py`, ...), `c3_day_model.py` (the model behind chapter 3's customers per day), `report_page/` (the report's source) | yes |
-| `FoodTruckCafe/Docs/tools/recipes` | Editor recipes (`*.cs` method bodies for `execute_code`), capture scripts `capture_*.sh`, per-round folders `r26`..`r37` (newest last; `r37/README.md`: stills, film recorder and iPad takes in the window-less editor), `ap/` session and play recipes | yes |
-| `FoodTruckCafe/Docs/tools/autoplay` | Autoplay drivers (`driver_now.py` chapter 1, `driver_ch2_now.py` chapter 2) and their recipes | yes |
+| `FoodTruckCafe/Docs/tools/recipes` | Editor recipes (`*.cs` method bodies for `execute_code`), capture scripts `capture_*.sh`, per-round folders `r37`, `r38`, `r39_store` and older ones (newest last; `r37/README.md`: stills, film recorder and iPad takes in the window-less editor), `ap/` session and play recipes | yes |
+| `FoodTruckCafe/Docs/tools/autoplay` | Play tests in the editor: `driver_20.py` (chapters 1 and 2, 40 days) and `driver_20c3.py` (chapter 3, 20 days), both with an average, a fast or a slow player; `replay_menu_test.py` (a replayed day's own menu), `save_moves_test.py` (old saved games opened by today's code); older drivers and their recipes | yes |
 | `FoodTruckCafe/Art/kitchen_layers` | The owner's kitchen painting as 21 layer PNGs | yes |
 | `FoodTruckCafe/Captures`, `Assets/Screenshots` | Capture logs; where the bridge's `shot` writes | no (gitignored) |
 | `Desktop/Sept/Builds` | Xcode exports `iOS-<ver>-<n>`, `archives/` (archives, logs, `exportOptions-upload.plist`) | no |
-| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
-| `Desktop/Sept/Store/video` | Preview cuts: `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test. The raw takes of r29, r31 and r35 were deleted on 24 December 2026 (the owner's yes); the finished cuts and pictures are kept | no |
+| `Desktop/Sept/Store/screenshots` | Store picture sets. `final_r38` (+ `raw_r38`): the set of 2026.12.28 (the owner's ticks, 28 December), live once that version is; upload `Docs/tools/asc_media_r38.py`, recipes `Docs/tools/recipes/r39_store`. `final_r37` (+ `final_r37.py`, raw takes `raw_r37/iphone` and `raw_r37/ipad`): eight iPhone 6.9-inch and eight iPad 13-inch pictures of 2026.12.23, **the live set** since 24 December 2026. `final_r35`: the set before it (2026.11.30 to 2026.12.17; product page test arm B still shows it). `final_r33`: the red strip set, treatment C of the product page test | no |
+| `Desktop/Sept/Store/video` | Preview cuts: `FoodTruckCafe_preview_r38.mp4`, the preview of 2026.12.28 (live once that version is). `cut_r37.py` makes `FoodTruckCafe_preview_r37.mp4` (29.5 s, 886 x 1920, 30 fps; **the live preview** since 2026.12.23; footage and filming scripts in `FoodTruckCafe/Captures/rec37`, copies of the scripts in `Docs/tools/recipes/r37`); `FoodTruckCafe_preview_r36.mp4` was the preview before it (arm B of the product page test still shows it); `_r31` is treatment C of the product page test. The raw takes of r29, r31 and r35 were deleted on 24 December 2026 (the owner's yes); the finished cuts and pictures are kept | no |
 | `Desktop/Sept/Store/report` | Visuals page builders (`visuals_r33.py` newest) and old report pictures | no |
 | `Desktop/Sept/Store/<topic>_<date>` | Art work per topic and day (e.g. `cookies_2026-11-17`, `cchapter_2026-11-24c`); each has its scripts and `prompts.md` for ChatGPT/Gemini briefs | no |
 | `Desktop/Sept/Store/redesign`, `Store/ui`, `Store/characters`, `Store/chapter2`, `Store/artkit` | Older art work: table items and kitchen flow (`redesign/ai`, `redesign/kitchen_flow_2026-11-20`), UI papers and glass, customer sprites (the 13 November 2026 repaints cut by `characters/cut_pil2.py`, the Boy's own head by `boy_headswap.py`), chapter 2 art, the art scripts and brush engine (`artkit/brush`) | no |
@@ -430,6 +429,7 @@ change without the owner's yes each time.
   receipt like TestFlight, so the testers' extras would show. Set `Chapter.StoreBuild = true`
   (`Assets/Scripts/Map/Chapter.cs`) in its own commit, compile, build from that commit, then set it back to false in
   the next commit. `Docs/ios-testing-and-release.md` section 2, "The store build".
+- **Store page of 2026.12.28** (on its version page, not live yet): What's New in the owner's words (`store_texts/whatsnew_2026-12-28.txt`), `final_r38`, preview r38, header E3; everything else as below.
 - **Store page now:** live **2026.12.25 (0)** since 26 December 2026, with the subtitle "Cozy Cooking & Bakery Tycoon",
   description `Docs/tools/store_texts/description_2026-12-25.txt`, promotional text "Now open: a warm cozy cabin!" (since 24 December),
   What's New B (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots
