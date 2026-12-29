@@ -236,7 +236,8 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
 - Test build 2026.12.28 (0), commit `adba9273`: `test_build_batch.sh 2026.12.28-0`, uploaded 28 December 13:53 PST, VALID 13:54. Testers' extras on
   (`StoreBuild` false).
-- Test build 2026.12.28 (1), commit `47c9d4d4`: `test_build_batch.sh 2026.12.28-1`, archived 28 December 16:56 PST. Against (0): the three fixes of
+- Test build 2026.12.28 (1), commit `0d68dd1a` (made a second time 28 December 17:12 PST; the first, `47c9d4d4`, never left the Mac). Against (0): the day maps on
+  short screens (iPad: title higher, the truck and the stars clear of title and coins; `MapScreen.FitDays`), the three fixes of
   `962c7fd0`, all price tags alike, chapter 1's days 13 to 20 at $ 47. The upload failed four times with "Failed to Use Accounts": the Mac was
   locked (`ioreg -n Root -d1 -a`, `IOConsoleLocked` true). It waits for the unlocked Mac; `test_build_batch.sh 2026.12.28-1 upload` sends the archive.
 - Store pictures and video for it are made and shown on the report (`cur.rel28.*`), not sent: `Store/screenshots/final_r38`,
