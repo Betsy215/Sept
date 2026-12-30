@@ -236,6 +236,25 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
+**2026.12.30 (build 1): the shop prices, and the first release with two store names. SUBMITTED 30 December 2026, 11:48 am PST (19:48:22 UTC), release AFTER_APPROVAL.** Review submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`; version id `ffe2e8b9-ae4d-4b22-92e7-36f8bb688adb`.
+
+- Owner's yes, in chat, 30 December 2026: "send it" (asked in chat with what goes: the US name, the new page for all other countries, the ticked What's New, release after approval). Before it, their note on report card `mk44`: "for item 1, go with your pick in this release ... for 2, yes build it ... 3 no change. after day 3 is fine. for item 4 : i ticked. after all of these, when you are ready, submit this release". It covered this submission only.
+- **US page (English US):** name "Cozy Cooking: Food Truck Cafe" (was "Food Truck Cafe"), line "Cute Relaxing Bakery Simulator" (was "Cozy Cooking & Bakery Tycoon"), keywords `coffee,shop,kitchen,chef,tycoon,barista,waffle,ice,cream,cookie,maker,baking,dessert,sweet,bread`.
+- **New page English (UK)**, what every country but the US sees first: name "Food Truck Cafe Simulator", line "Cute Bakery & Cookie Maker", keywords `cozy,cosy,cooking,relaxing,waffle,barista,coffee,shop,dessert,cake,picnic,offline,ice,cream,baking` ("cosy" added by me and shown on the release card before the yes). Description, promotional text, What's New, links as the US page. No pictures or header of its own: the version page says "Using English (U.S.) header asset" and "Using Existing Assets" for screenshots and previews.
+- What's New, both pages: `store_texts/whatsnew_2026-12-30.txt` (the owner's tick `mk.mk45.newshort`). Reviewer notes: `store_texts/review_notes_next.txt` (the name change and the new page are named in them).
+- Header E3 on the version page before the submission: "1 of 1 Header Asset" on the US page; it carried over by itself.
+- Build (1) `047cdffb-9db1-42b2-9d9f-12003eae4431`, store build commit `7915c722`; `AppIconSky` in the archive's Info.plist; five day tracks in it. Test build (0) `55f0d799`, commit `3d0bb4a2`.
+- Checked before: a robot of average pace through chapters 1 and 2 at the new prices (40 days: 37 and 38 stars, no day without a star, 8 cards still to buy; `Docs/balance-20-days.md` Round 6); the shop's 31 coin cards against their prices; the rating question's trigger; compile.
+- Apple held two review places after it: this release and the icon-only test (`eb546df4`, since 8:32 am).
+- **When live:** header on the live page ("1 of 1 Header Asset"); the name Apple shows by country (`itunes.apple.com/lookup?id=6755611355&country=us|gb|ph|ca|au`); the live day into `Docs/plan.md` section 7 (the read is 28 days later); `ranks.py` daily for a week.
+- In it, as it stood in the report's MVP:
+  1. Every shop price is up, about double; candies $ 100; a star $ 1,000 (was 700).
+  2. Chapter 2's customers wait a little longer (`orderDisplayTime` 5 -> 5.5 s on its sixteen levels).
+  3. Fast or double taps on READY, on the game map's button and in the kitchen no longer upset the screen.
+  4. Game map: the hand points to a chapter that still has days to play.
+  5. Shop: NEW shows again after New Game; a slow "Restore purchases" gets its answer.
+  6. Looks: the oven cookie, the LET'S GO button and the journal's arrow stand clear of the lines beside them.
+
 **2026.12.29 (build 0): the fix release. LIVE since 29 December 2026, 10:27 pm PST. Submitted the same day, 2:10 pm PST (22:10 UTC), release AFTER_APPROVAL.** Review submission `e9d5d958-6d8b-4cbb-aa49-95ebe2a2954d`.
 
 - Live: Apple's lookup shows 2026.12.29, `currentVersionReleaseDate` 2026-12-30T06:27:25Z (about 8 hours after the submission). Header E3 on the live version's page: "1 of 1 Header Asset", checked 30 December, 8:34 am; it carried over by itself.
