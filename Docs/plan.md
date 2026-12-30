@@ -169,6 +169,11 @@ the counts below, or when a robot shows the same. Every change: robot before and
 | 2026.12.30, submitted 30 December 11:48 am PST; live day to be filled in | US (English US) | Name Food Truck Cafe -> Cozy Cooking: Food Truck Cafe; line Cozy Cooking & Bakery Tycoon -> Cute Relaxing Bakery Simulator; hidden words: out restaurant, cake, pastry, diner, time, management (cute moved to the line); in shop, tycoon, barista, cookie, maker, baking, bread | cozy cooking, cozy cooking games, cozy bakery, cute cooking, relaxing cooking, bakery simulator, cooking simulator, cozy sim | `Docs/player-data/ranks.json`, reading of 30 December; Search and Browse by week in `Docs/analysis-log.md` | live day + 28 | |
 | the same | All other countries (English UK, new) | A page of its own: Food Truck Cafe Simulator / Cute Bakery & Cookie Maker; hidden words of its own (4.5) | food truck simulator, cafe simulator, bakery simulator, cookie maker, cute bakery, waffle maker; Browse in Asia | the same; Browse by country and week, F43 | live day + 28 | |
 
+**The places before** (`ranks.json`, reading of 30 December 2026, 19:59 UTC, the old name still live; us / gb / ph / id / vn, "-" = not in the first 200):
+food truck cafe 1 / 1 / 1 / 1 / 1; cozy food truck 4 / 13 / 2 / 3 / 2; cozy cooking games 93 / - / 13 / 84 / 50; cozy cooking - / - / - / - / 172; cozy bakery - / - / 64 / 68 / 46;
+cute bakery - / - / 40 / 40 / 37; food truck simulator - / - / 52 / 47 / 45; bakery simulator - / - / 122 / - / 87; cozy cafe 173 / - / 86 / 188 / 72; food truck chef 58 / 152 / 41 / 63 / 35;
+food truck - / - / 83 / 165 / 4 (the US had 108 the day before). Nowhere: cooking simulator, cafe simulator, cookie maker, waffle maker, cozy sim, relaxing cooking, relaxing bakery. 65 places of 280 in all.
+
 Not store changes, but live at the same time (they can move the numbers): shop prices about double, chapter 2 a little more patient, ten small fixes.
 Also running: the icon-only test (with Apple since 30 December), the App Store event to 27 January.
 

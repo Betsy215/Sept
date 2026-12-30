@@ -173,5 +173,402 @@
 "ph": null
 }
 }
+},
+{
+"read": "2026-12-30 19:59 UTC",
+"ranks": {
+"food truck cafe": {
+"us": 1,
+"gb": 1,
+"ph": 1,
+"id": 1,
+"vn": 1
+},
+"food truck": {
+"us": null,
+"gb": null,
+"ph": 83,
+"id": 165,
+"vn": 4
+},
+"food truck game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"food truck chef": {
+"us": 58,
+"gb": 152,
+"ph": 41,
+"id": 63,
+"vn": 35
+},
+"cooking game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cooking games": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy cooking": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": 172
+},
+"cooking tycoon": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cooking simulator": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"bakery": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"bakery game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"bakery tycoon": {
+"us": 166,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy bakery": {
+"us": null,
+"gb": null,
+"ph": 64,
+"id": 68,
+"vn": 46
+},
+"cafe game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cafe tycoon": {
+"us": 166,
+"gb": null,
+"ph": null,
+"id": 141,
+"vn": 110
+},
+"cozy cafe": {
+"us": 173,
+"gb": null,
+"ph": 86,
+"id": 188,
+"vn": 72
+},
+"coffee shop game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"coffee game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"restaurant game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"restaurant tycoon": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy games": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cute game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"time management": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"time management games": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"kitchen game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"chef game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cake game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"dessert game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"pastry": {
+"us": null,
+"gb": null,
+"ph": 99,
+"id": 110,
+"vn": 100
+},
+"diner game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"ice cream game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"waffle": {
+"us": null,
+"gb": null,
+"ph": 63,
+"id": 102,
+"vn": 54
+},
+"baking game": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy cooking games": {
+"us": 93,
+"gb": null,
+"ph": 13,
+"id": 84,
+"vn": 50
+},
+"cozy kitchen": {
+"us": 117,
+"gb": null,
+"ph": 105,
+"id": 147,
+"vn": 89
+},
+"cozy coffee shop": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy food truck": {
+"us": 4,
+"gb": 13,
+"ph": 2,
+"id": 3,
+"vn": 2
+},
+"food truck tycoon": {
+"us": 27,
+"gb": null,
+"ph": null,
+"id": 64,
+"vn": null
+},
+"barista game": {
+"us": 107,
+"gb": null,
+"ph": 22,
+"id": null,
+"vn": null
+},
+"waffle game": {
+"us": 149,
+"gb": null,
+"ph": 53,
+"id": 48,
+"vn": 29
+},
+"cookie maker": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"food truck simulator": {
+"us": null,
+"gb": null,
+"ph": 52,
+"id": 47,
+"vn": 45
+},
+"cafe simulator": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"bakery simulator": {
+"us": null,
+"gb": null,
+"ph": 122,
+"id": null,
+"vn": 87
+},
+"coffee shop simulator": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"barista simulator": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cozy sim": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cute bakery": {
+"us": null,
+"gb": null,
+"ph": 40,
+"id": 40,
+"vn": 37
+},
+"cute cooking": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": 122,
+"vn": 119
+},
+"cute cafe": {
+"us": null,
+"gb": null,
+"ph": 161,
+"id": 50,
+"vn": 68
+},
+"relaxing cooking": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"relaxing bakery": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"waffle maker": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"ice cream maker": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+},
+"cake maker": {
+"us": null,
+"gb": null,
+"ph": null,
+"id": null,
+"vn": null
+}
+}
 }
 ]
