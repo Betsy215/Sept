@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where Food Truck Cafe stands in Apple's search, word by word and country by country (29 December 2026).
 
-  python3 -I Docs/tools/analysis/ranks.py                 one reading (about 6 minutes), added to Docs/player-data/ranks.json
+  python3 -I Docs/tools/analysis/ranks.py                 one reading (about 6 to 10 minutes), added to Docs/player-data/ranks.json
   python3 -I Docs/tools/analysis/ranks.py show            the newest reading against the first and the one before
   python3 -I Docs/tools/analysis/ranks.py top <word> [us] the first ten games for a word: name, ratings, id
 
@@ -16,7 +16,8 @@ COUNTRIES = ["us", "gb", "ph"]
 WORDS = ["food truck cafe", "food truck", "food truck game", "food truck chef", "cooking game", "cooking games", "cozy cooking", "cooking tycoon", "cooking simulator",
          "bakery", "bakery game", "bakery tycoon", "cozy bakery", "cafe game", "cafe tycoon", "cozy cafe", "coffee shop game", "coffee game", "restaurant game", "restaurant tycoon",
          "cozy game", "cozy games", "cute game", "time management", "time management games", "kitchen game", "chef game", "cake game", "dessert game", "pastry",
-         "diner game", "ice cream game", "waffle", "baking game"]
+         "diner game", "ice cream game", "waffle", "baking game",
+         "cozy cooking games", "cozy kitchen", "cozy coffee shop", "cozy food truck", "food truck tycoon", "barista game", "waffle game", "cookie maker"]   # the last eight since 30 December 2026: words a small game can win (words.py)
 
 
 def search(word, country):

@@ -1,0 +1,528 @@
+{
+ "read": "2026-12-30 04:07-04:34 UTC (29 December, evening, Pacific)",
+ "note": "ours = our place among at most 200, null = not among them; small = games with fewer than 100 ratings in the first ten; half = middle number of ratings of the first ten; games = games among the first ten. Made by Docs/tools/analysis/words.py. popularity_us = 5 to 100, from the free checker at appalize.com: Apple Ads scores where it holds one, else its own estimate with a wide range.",
+ "words": {
+  "food truck games": {
+   "us": {"ours": 136, "small": 0, "half": 4058.5, "games": 9},
+   "ph": {"ours": null, "small": 1, "half": 1028.0, "games": 9}
+  },
+  "food truck simulator": {
+   "us": {"ours": null, "small": 3, "half": 696.5, "games": 10},
+   "ph": {"ours": 52, "small": 7, "half": 6.0, "games": 10}
+  },
+  "food truck tycoon": {
+   "us": {"ours": 27, "small": 3, "half": 590.5, "games": 9},
+   "ph": {"ours": null, "small": 3, "half": 651.0, "games": 10}
+  },
+  "food truck cooking game": {
+   "us": {"ours": null, "small": 3, "half": 536.5, "games": 10},
+   "ph": {"ours": 106, "small": 4, "half": 1328.0, "games": 10}
+  },
+  "food truck": {
+   "us": {"ours": 108, "small": 1, "half": 3170.5, "games": 8},
+   "ph": {"ours": 83, "small": 4, "half": 615.5, "games": 10}
+  },
+  "truck games": {
+   "us": {"ours": null, "small": 0, "half": 17203.0, "games": 10},
+   "ph": {"ours": null, "small": 7, "half": 25.5, "games": 10}
+  },
+  "cute cooking games": {
+   "us": {"ours": null, "small": 0, "half": 14632.5, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 967.5, "games": 9}
+  },
+  "cute food games": {
+   "us": {"ours": null, "small": 0, "half": 72270.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 4193.5, "games": 9}
+  },
+  "cute cafe": {
+   "us": {"ours": null, "small": 2, "half": 3334.5, "games": 10},
+   "ph": {"ours": 161, "small": 2, "half": 498.0, "games": 10}
+  },
+  "cozy cooking games": {
+   "us": {"ours": 93, "small": 2, "half": 36698.5, "games": 10},
+   "ph": {"ours": 13, "small": 6, "half": 52.5, "games": 10}
+  },
+  "cozy cooking": {
+   "us": {"ours": null, "small": 6, "half": 26.0, "games": 10},
+   "ph": {"ours": null, "small": 6, "half": 14.5, "games": 10}
+  },
+  "cozy food games": {
+   "us": {"ours": null, "small": 1, "half": 13125.0, "games": 10},
+   "ph": {"ours": 93, "small": 2, "half": 5576.5, "games": 10}
+  },
+  "cozy kitchen": {
+   "us": {"ours": 117, "small": 3, "half": 512.0, "games": 10},
+   "ph": {"ours": 105, "small": 4, "half": 251.5, "games": 10}
+  },
+  "cozy cafe": {
+   "us": {"ours": 173, "small": 5, "half": 102.5, "games": 10},
+   "ph": {"ours": 86, "small": 6, "half": 42.5, "games": 10}
+  },
+  "cozy coffee": {
+   "us": {"ours": null, "small": 2, "half": 922.0, "games": 5},
+   "ph": {"ours": 82, "small": 3, "half": 246.0, "games": 8}
+  },
+  "cozy bakery": {
+   "us": {"ours": null, "small": 8, "half": 1.0, "games": 10},
+   "ph": {"ours": 64, "small": 5, "half": 3.0, "games": 9}
+  },
+  "cozy games": {
+   "us": {"ours": null, "small": 0, "half": 25298.5, "games": 9},
+   "ph": {"ours": null, "small": 6, "half": 42.5, "games": 10}
+  },
+  "cozy games no ads": {
+   "us": {"ours": null, "small": 3, "half": 18370.0, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 2266.5, "games": 9}
+  },
+  "relaxing cozy games": {
+   "us": {"ours": null, "small": 1, "half": 44583.5, "games": 10},
+   "ph": {"ours": null, "small": 6, "half": 87.0, "games": 10}
+  },
+  "cozy offline games": {
+   "us": {"ours": null, "small": 0, "half": 12403.5, "games": 10},
+   "ph": {"ours": null, "small": 6, "half": 64.5, "games": 10}
+  },
+  "cozy simulation games": {
+   "us": {"ours": null, "small": 3, "half": 1364.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 481.5, "games": 10}
+  },
+  "cozy sim": {
+   "us": {"ours": null, "small": 6, "half": 17.5, "games": 10},
+   "ph": {"ours": null, "small": 4, "half": 158.0, "games": 10}
+  },
+  "cozy tycoon": {
+   "us": {"ours": null, "small": 2, "half": 1868.0, "games": 10},
+   "ph": {"ours": null, "small": 6, "half": 54.0, "games": 10}
+  },
+  "cozy shop": {
+   "us": {"ours": null, "small": 6, "half": 24.0, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 270.0, "games": 10}
+  },
+  "cooking games": {
+   "us": {"ours": null, "small": 0, "half": 130702.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 5906.5, "games": 10}
+  },
+  "cooking offline": {
+   "us": {"ours": null, "small": 1, "half": 43313.5, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 2176.0, "games": 10}
+  },
+  "offline cooking games": {
+   "us": {"ours": null, "small": 0, "half": 159325.0, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 6273.0, "games": 10}
+  },
+  "no wifi games cooking": {
+   "us": {"ours": null, "small": 0, "half": 43895.5, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 4282.5, "games": 10}
+  },
+  "cooking cafe": {
+   "us": {"ours": null, "small": 2, "half": 22769.0, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 13534.5, "games": 10}
+  },
+  "cooking restaurant": {
+   "us": {"ours": null, "small": 0, "half": 31952.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 15560.5, "games": 10}
+  },
+  "cooking tycoon": {
+   "us": {"ours": null, "small": 2, "half": 11105.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 10748.0, "games": 10}
+  },
+  "cooking simulator": {
+   "us": {"ours": null, "small": 2, "half": 16192.5, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 159.5, "games": 10}
+  },
+  "cooking time management": {
+   "us": {"ours": null, "small": 0, "half": 17304.5, "games": 9},
+   "ph": {"ours": null, "small": 1, "half": 318.5, "games": 10}
+  },
+  "time management cooking games": {
+   "us": {"ours": null, "small": 0, "half": 72966.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 2736.5, "games": 10}
+  },
+  "time management games": {
+   "us": {"ours": null, "small": 0, "half": 17017.0, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 1810.5, "games": 10}
+  },
+  "serving games": {
+   "us": {"ours": null, "small": 0, "half": 30306.5, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 1981.0, "games": 9}
+  },
+  "food serving games": {
+   "us": {"ours": null, "small": 1, "half": 50452.5, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 4738.5, "games": 10}
+  },
+  "diner games": {
+   "us": {"ours": null, "small": 0, "half": 38198.0, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 1917.0, "games": 10}
+  },
+  "restaurant games offline": {
+   "us": {"ours": null, "small": 0, "half": 88245.0, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 3282.0, "games": 10}
+  },
+  "restaurant games": {
+   "us": {"ours": null, "small": 0, "half": 140973.0, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 8567.0, "games": 10}
+  },
+  "bakery games": {
+   "us": {"ours": null, "small": 1, "half": 22853.0, "games": 9},
+   "ph": {"ours": null, "small": 3, "half": 510.0, "games": 10}
+  },
+  "bakery shop": {
+   "us": {"ours": null, "small": 1, "half": 2881.0, "games": 7},
+   "ph": {"ours": null, "small": 2, "half": 764.5, "games": 9}
+  },
+  "bakery simulator": {
+   "us": {"ours": null, "small": 4, "half": 1857.0, "games": 10},
+   "ph": {"ours": 122, "small": 6, "half": 7.0, "games": 10}
+  },
+  "bake shop": {
+   "us": {"ours": null, "small": 1, "half": 203.5, "games": 3},
+   "ph": {"ours": null, "small": 3, "half": 142.0, "games": 7}
+  },
+  "my bakery": {
+   "us": {"ours": null, "small": 3, "half": 2143.0, "games": 9},
+   "ph": {"ours": null, "small": 0, "half": 616.0, "games": 9}
+  },
+  "bakery tycoon": {
+   "us": {"ours": 166, "small": 4, "half": 2143.0, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 258.0, "games": 10}
+  },
+  "baking games": {
+   "us": {"ours": null, "small": 0, "half": 99039.5, "games": 8},
+   "ph": {"ours": null, "small": 1, "half": 1868.5, "games": 9}
+  },
+  "cake baking games": {
+   "us": {"ours": null, "small": 1, "half": 32878.5, "games": 7},
+   "ph": {"ours": null, "small": 4, "half": 248.5, "games": 8}
+  },
+  "cake shop": {
+   "us": {"ours": null, "small": 4, "half": 2279.0, "games": 7},
+   "ph": {"ours": null, "small": 3, "half": 325.0, "games": 8}
+  },
+  "cake decorating": {
+   "us": {"ours": null, "small": 0, "half": 3011.5, "games": 7},
+   "ph": {"ours": null, "small": 3, "half": 466.5, "games": 7}
+  },
+  "cookie decorating": {
+   "us": {"ours": null, "small": 3, "half": 69.5, "games": 8},
+   "ph": {"ours": null, "small": 4, "half": 54.5, "games": 8}
+  },
+  "cookie maker": {
+   "us": {"ours": null, "small": 3, "half": 244.5, "games": 10},
+   "ph": {"ours": null, "small": 10, "half": 2.0, "games": 10}
+  },
+  "cookie shop": {
+   "us": {"ours": null, "small": 1, "half": 3480.5, "games": 5},
+   "ph": {"ours": null, "small": 5, "half": 15.5, "games": 8}
+  },
+  "cookie game": {
+   "us": {"ours": null, "small": 0, "half": 52395.5, "games": 10},
+   "ph": {"ours": null, "small": 4, "half": 2341.0, "games": 10}
+  },
+  "cookie baking game": {
+   "us": {"ours": null, "small": 1, "half": 8215.0, "games": 9},
+   "ph": {"ours": null, "small": 4, "half": 332.5, "games": 9}
+  },
+  "christmas cookie game": {
+   "us": {"ours": null, "small": 5, "half": 508.0, "games": 10},
+   "ph": {"ours": null, "small": 8, "half": 2.0, "games": 10}
+  },
+  "christmas baking": {
+   "us": {"ours": null, "small": 4, "half": 53.5, "games": 9},
+   "ph": {"ours": null, "small": 7, "half": 1.5, "games": 9}
+  },
+  "gingerbread game": {
+   "us": {"ours": null, "small": 6, "half": 49.5, "games": 10},
+   "ph": {"ours": null, "small": 8, "half": 0.0, "games": 10}
+  },
+  "gingerbread house": {
+   "us": {"ours": null, "small": 8, "half": 10.5, "games": 9},
+   "ph": {"ours": null, "small": 6, "half": 1.0, "games": 7}
+  },
+  "cupcake game": {
+   "us": {"ours": null, "small": 0, "half": 3990.0, "games": 8},
+   "ph": {"ours": null, "small": 6, "half": 18.5, "games": 9}
+  },
+  "dessert games": {
+   "us": {"ours": null, "small": 0, "half": 32878.5, "games": 7},
+   "ph": {"ours": null, "small": 2, "half": 360.5, "games": 7}
+  },
+  "dessert shop": {
+   "us": {"ours": null, "small": 0, "half": 6.5, "games": 3},
+   "ph": {"ours": null, "small": 6, "half": 0.5, "games": 7}
+  },
+  "dessert maker": {
+   "us": {"ours": null, "small": 1, "half": 662.0, "games": 8},
+   "ph": {"ours": null, "small": 7, "half": 3.0, "games": 9}
+  },
+  "pastry chef": {
+   "us": {"ours": null, "small": 1, "half": 121.5, "games": 4},
+   "ph": {"ours": 48, "small": 4, "half": 0.0, "games": 5}
+  },
+  "waffle game": {
+   "us": {"ours": 149, "small": 8, "half": 17.5, "games": 10},
+   "ph": {"ours": 53, "small": 9, "half": 1.0, "games": 10}
+  },
+  "waffle": {
+   "us": {"ours": null, "small": 5, "half": 55.0, "games": 5},
+   "ph": {"ours": 63, "small": 3, "half": 2.5, "games": 3}
+  },
+  "waffle baking game": {
+   "us": {"ours": null, "small": 2, "half": 4281.0, "games": 9},
+   "ph": {"ours": null, "small": 10, "half": 0.5, "games": 10}
+  },
+  "ice cream truck": {
+   "us": {"ours": 103, "small": 3, "half": 890.5, "games": 9},
+   "ph": {"ours": null, "small": 3, "half": 112.0, "games": 8}
+  },
+  "ice cream truck game": {
+   "us": {"ours": 124, "small": 4, "half": 890.5, "games": 9},
+   "ph": {"ours": 56, "small": 6, "half": 35.0, "games": 9}
+  },
+  "ice cream shop": {
+   "us": {"ours": null, "small": 5, "half": 69.0, "games": 9},
+   "ph": {"ours": null, "small": 4, "half": 15.0, "games": 7}
+  },
+  "ice cream game": {
+   "us": {"ours": null, "small": 0, "half": 26188.0, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 461.5, "games": 7}
+  },
+  "cafe games": {
+   "us": {"ours": null, "small": 1, "half": 14251.0, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 433.0, "games": 10}
+  },
+  "cafe simulator": {
+   "us": {"ours": null, "small": 4, "half": 1447.0, "games": 10},
+   "ph": {"ours": null, "small": 4, "half": 291.5, "games": 10}
+  },
+  "cafe tycoon": {
+   "us": {"ours": 166, "small": 3, "half": 9611.0, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 747.5, "games": 10}
+  },
+  "tiny cafe": {
+   "us": {"ours": null, "small": 1, "half": 9709.0, "games": 10},
+   "ph": {"ours": null, "small": 4, "half": 329.5, "games": 10}
+  },
+  "my cafe simulator": {
+   "us": {"ours": null, "small": 4, "half": 1727.0, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 368.5, "games": 10}
+  },
+  "coffee shop game": {
+   "us": {"ours": null, "small": 3, "half": 6152.5, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 433.5, "games": 10}
+  },
+  "coffee game": {
+   "us": {"ours": null, "small": 2, "half": 22526.5, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 630.0, "games": 10}
+  },
+  "coffee shop simulator": {
+   "us": {"ours": null, "small": 6, "half": 72.0, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 429.0, "games": 10}
+  },
+  "barista game": {
+   "us": {"ours": 107, "small": 5, "half": 120.5, "games": 10},
+   "ph": {"ours": 22, "small": 6, "half": 49.0, "games": 10}
+  },
+  "barista simulator": {
+   "us": {"ours": null, "small": 6, "half": 82.0, "games": 10},
+   "ph": {"ours": null, "small": 7, "half": 29.0, "games": 10}
+  },
+  "street food game": {
+   "us": {"ours": null, "small": 3, "half": 4031.0, "games": 9},
+   "ph": {"ours": null, "small": 5, "half": 63.5, "games": 9}
+  },
+  "food tycoon games": {
+   "us": {"ours": null, "small": 0, "half": 20537.5, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 1380.5, "games": 10}
+  },
+  "lemonade stand game": {
+   "us": {"ours": null, "small": 6, "half": 36.5, "games": 10},
+   "ph": {"ours": null, "small": 7, "half": 0.0, "games": 10}
+  },
+  "smoothie game": {
+   "us": {"ours": null, "small": 3, "half": 31493.0, "games": 8},
+   "ph": {"ours": null, "small": 6, "half": 7.0, "games": 8}
+  },
+  "juice game": {
+   "us": {"ours": null, "small": 0, "half": 47467.0, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 475.5, "games": 10}
+  },
+  "kitchen games": {
+   "us": {"ours": null, "small": 0, "half": 159331.0, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 6273.0, "games": 10}
+  },
+  "chef games": {
+   "us": {"ours": null, "small": 3, "half": 26904.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 11085.5, "games": 10}
+  },
+  "hot chocolate": {
+   "us": {"ours": null, "small": 5, "half": 14.0, "games": 7},
+   "ph": {"ours": null, "small": 6, "half": 0.0, "games": 6}
+  },
+  "picnic": {
+   "us": {"ours": null, "small": 0, "half": 238.5, "games": 1},
+   "ph": {"ours": null, "small": 0, "half": 165.0, "games": 3}
+  },
+  "picnic game": {
+   "us": {"ours": null, "small": 3, "half": 2905.0, "games": 10},
+   "ph": {"ours": null, "small": 7, "half": 5.0, "games": 10}
+  },
+  "cottagecore games": {
+   "us": {"ours": null, "small": 0, "half": 9275.0, "games": 10},
+   "ph": {"ours": null, "small": 0, "half": 501.0, "games": 10}
+  },
+  "shop game": {
+   "us": {"ours": null, "small": 0, "half": 33088.0, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 1761.5, "games": 10}
+  },
+  "food games": {
+   "us": {"ours": null, "small": 1, "half": 159331.0, "games": 10},
+   "ph": {"ours": null, "small": 2, "half": 6174.5, "games": 10}
+  },
+  "food games no wifi": {
+   "us": {"ours": null, "small": 0, "half": 53618.0, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 5113.0, "games": 10}
+  },
+  "decorating games": {
+   "us": {"ours": null, "small": 0, "half": 53674.5, "games": 10},
+   "ph": {"ours": null, "small": 1, "half": 3334.5, "games": 10}
+  },
+  "winter games": {
+   "us": {"ours": null, "small": 3, "half": 223.5, "games": 10},
+   "ph": {"ours": null, "small": 7, "half": 4.0, "games": 10}
+  },
+  "beach cafe": {
+   "us": {"ours": null, "small": 0, "half": 91.0, "games": 2},
+   "ph": {"ours": null, "small": 4, "half": 90.0, "games": 8}
+  },
+  "snack bar": {
+   "us": {"ours": null, "small": 3, "half": 30.5, "games": 7},
+   "ph": {"ours": null, "small": 2, "half": 1046.0, "games": 10}
+  },
+  "cozy restaurant": {
+   "us": {"ours": 165, "small": 1, "half": 17714.0, "games": 9},
+   "ph": {"ours": 127, "small": 3, "half": 2955.0, "games": 10}
+  },
+  "cozy coffee shop": {
+   "us": {"ours": null, "small": 4, "half": 135.5, "games": 7},
+   "ph": {"ours": null, "small": 5, "half": 268.5, "games": 9}
+  },
+  "coffee shop sim": {
+   "us": {"ours": null, "small": 4, "half": 1459.0, "games": 9},
+   "ph": {"ours": null, "small": 2, "half": 6378.5, "games": 8}
+  },
+  "cute bakery": {
+   "us": {"ours": null, "small": 3, "half": 3540.5, "games": 9},
+   "ph": {"ours": 40, "small": 4, "half": 189.0, "games": 8}
+  },
+  "bakery sim": {
+   "us": {"ours": null, "small": 2, "half": 4135.5, "games": 10},
+   "ph": {"ours": null, "small": 3, "half": 387.5, "games": 8}
+  },
+  "cozy baking": {
+   "us": {"ours": null, "small": 5, "half": 29.5, "games": 8},
+   "ph": {"ours": null, "small": 5, "half": 13.5, "games": 9}
+  },
+  "cozy food truck": {
+   "us": {"ours": 4, "small": 2, "half": 85.5, "games": 3},
+   "ph": {"ours": 2, "small": 6, "half": 5.0, "games": 9}
+  },
+  "food truck sim": {
+   "us": {"ours": 104, "small": 2, "half": 940.0, "games": 9},
+   "ph": {"ours": null, "small": 5, "half": 136.5, "games": 9}
+  },
+  "cookie decorating game": {
+   "us": {"ours": null, "small": 1, "half": 3780.0, "games": 10},
+   "ph": {"ours": null, "small": 5, "half": 63.5, "games": 9}
+  },
+  "cake maker": {
+   "us": {"ours": null, "small": 2, "half": 3085.5, "games": 8},
+   "ph": {"ours": null, "small": 6, "half": 35.0, "games": 10}
+  },
+  "waffle maker": {
+   "us": {"ours": null, "small": 3, "half": 194.5, "games": 8},
+   "ph": {"ours": null, "small": 7, "half": 2.5, "games": 8}
+  },
+  "cute coffee shop": {
+   "us": {"ours": null, "small": 2, "half": 2856.5, "games": 8},
+   "ph": {"ours": null, "small": 5, "half": 89.0, "games": 10}
+  },
+  "cozy truck": {
+   "us": {"ours": 32, "small": 1, "half": 1117.0, "games": 8},
+   "ph": {"ours": 6, "small": 5, "half": 16.5, "games": 9}
+  }
+ },
+ "popularity_us": {
+  "food games": {"score": 57, "source": "Apple Ads"},
+  "kitchen games": {"score": 39, "source": "Apple Ads"},
+  "cozy tycoon": {"score": 17, "source": "estimate 6-41"},
+  "management games": {"score": 14, "source": "estimate 5-38"},
+  "cookie maker": {"score": 14, "source": "estimate 5-37"},
+  "cafe simulator": {"score": 12, "source": "estimate 5-35"},
+  "food truck simulator": {"score": 10, "source": "estimate 5-33"},
+  "tycoon games": {"score": 55, "source": "Apple Ads"},
+  "simulation games": {"score": 31, "source": "estimate 10-59"},
+  "cake games": {"score": 30, "source": "estimate 10-45"},
+  "restaurant games": {"score": 28, "source": "estimate 8-43"},
+  "cooking tycoon": {"score": 27, "source": "estimate 5-55"},
+  "cooking simulator": {"score": 18, "source": "estimate 6-41"},
+  "bakery tycoon": {"score": 17, "source": "estimate 6-41"},
+  "street food": {"score": 13, "source": "estimate 5-37"},
+  "cozy kitchen": {"score": 12, "source": "estimate 5-36"},
+  "cozy bakery": {"score": 11, "source": "estimate 5-34"},
+  "no wifi games": {"score": 65, "source": "Apple Ads"},
+  "tycoon": {"score": 62, "source": "Apple Ads"},
+  "relaxing games": {"score": 51, "source": "Apple Ads"},
+  "restaurant": {"score": 48, "source": "Apple Ads"},
+  "coffee shop": {"score": 38, "source": "Apple Ads"},
+  "barista": {"score": 23, "source": "estimate 5-51"},
+  "cute games": {"score": 20, "source": "estimate 8-43"},
+  "coffee shop game": {"score": 11, "source": "estimate 5-35"},
+  "offline games": {"score": 71, "source": "Apple Ads"},
+  "ice cream truck": {"score": 37, "source": "Apple Ads"},
+  "baking games": {"score": 35, "source": "estimate 14-63"},
+  "dessert games": {"score": 33, "source": "estimate 11-61"},
+  "cozy offline games": {"score": 18, "source": "estimate 7-42"},
+  "time management games": {"score": 15, "source": "estimate 5-39"},
+  "ice cream game": {"score": 10, "source": "estimate 5-33"},
+  "cookie decorating": {"score": 9, "source": "estimate 5-32"},
+  "cooking games": {"score": 66, "source": "Apple Ads"},
+  "cozy games": {"score": 54, "source": "Apple Ads"},
+  "bakery games": {"score": 35, "source": "estimate 14-63"},
+  "cafe games": {"score": 35, "source": "estimate 13-63"},
+  "bakery": {"score": 23, "source": "estimate 5-51"},
+  "cozy cooking": {"score": 20, "source": "estimate 8-43"},
+  "food truck": {"score": 14, "source": "estimate 9-14"},
+  "cozy cafe": {"score": 12, "source": "estimate 5-36"},
+  "cooking": {"score": 60, "source": "Apple Ads"},
+  "serve": {"score": 52, "source": "Apple Ads"},
+  "coffee": {"score": 51, "source": "Apple Ads"},
+  "cake": {"score": 50, "source": "Apple Ads"},
+  "bake": {"score": 31, "source": "estimate 9-59"},
+  "truck": {"score": 27, "source": "estimate 5-55"},
+  "cooking game": {"score": 26, "source": "Apple Ads"},
+  "food truck chef": {"score": 9, "source": "estimate 5-33"},
+  "simulator games": {"score": 62, "source": "Apple Ads"},
+  "sim": {"score": 54, "source": "Apple Ads"},
+  "shop games": {"score": 43, "source": "estimate 21-71"},
+  "chef games": {"score": 40, "source": "estimate 19-68"},
+  "cozy sim": {"score": 21, "source": "estimate 5-49"},
+  "relaxing cozy games": {"score": 20, "source": "estimate 5-48"},
+  "cute cafe": {"score": 12, "source": "estimate 5-36"},
+  "cute food games": {"score": 12, "source": "estimate 5-36"},
+  "story": {"score": 55, "source": "Apple Ads"},
+  "time management": {"score": 37, "source": "Apple Ads"},
+  "management": {"score": 32, "source": "Apple Ads"},
+  "winter": {"score": 24, "source": "estimate 5-38"},
+  "baking": {"score": 20, "source": "estimate 5-35"},
+  "offline": {"score": 59, "source": "Apple Ads"},
+  "diner": {"score": 48, "source": "Apple Ads"},
+  "chef": {"score": 43, "source": "Apple Ads"},
+  "kitchen": {"score": 43, "source": "Apple Ads"},
+  "cozy": {"score": 35, "source": "estimate 15-50"},
+  "cute": {"score": 30, "source": "estimate 11-45"},
+  "sweet": {"score": 27, "source": "estimate 5-55"},
+  "dessert": {"score": 23, "source": "estimate 5-51"},
+  "waffle": {"score": 23, "source": "estimate 5-51"},
+  "pastry": {"score": 23, "source": "estimate 5-51"}
+ }
+}
