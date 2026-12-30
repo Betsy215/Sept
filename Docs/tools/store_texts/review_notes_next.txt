@@ -1,12 +1,11 @@
 No sign-in. The tutorial runs on first launch; tap Play to start a day.
 
 New in this version:
-1. Every chapter has 20 days, 60 in all. Days 19 and 20 of a chapter are star days: the first time each is opened it gives one star.
-2. Chapters 2 and 3 open with stars and coins earned in the game: 25 stars and 500 coins, 25 stars and 1,000 coins.
-3. Chapter 3: four snowflakes over an order show how long the customer waits. When all have melted the customer leaves.
-4. New in the shop, for coins earned in the game: three more ice cream cups, a faster waffle machine and a bigger cookie batch (chapter 2), a snow globe and winter dolls (chapter 3).
-5. The music during the day changes from day to day. The night light over the table can be tapped off and on.
+1. Shop prices for coins earned in the game are higher (about double), so the shop lasts through a chapter's 20 days. Nothing bought with real money changed.
+2. Chapter 2 (the beach): customers wait a little longer for their order.
+3. Small fixes: Ready tapped twice no longer skips a step, the map's hand points to an open chapter with days left, NEW labels return after New Game, a late answer to Restore purchases is shown, small layout fixes on shop and gift cards.
+4. Store page only: the name is now "Cozy Cooking: Food Truck Cafe" (English, U.S.), and there is a new English (U.K.) page named "Food Truck Cafe Simulator". Both describe this same game; the name under the icon stays "FoodTruckCafe".
 
-As in the version before: new recipes show once how they are made; stars are earned by the day's tips.
+As in the version before: every chapter has 20 days; chapters 2 and 3 open with stars and coins earned in the game; new recipes show once how they are made; stars are earned by the day's tips.
 
 Ads are Unity Ads. Full screen ads show before days 4, 7, 10, 13, 16, 19 and 20 of a chapter, when a finished day is played again or a day is restarted, once before a newly opened chapter's first map, and when the player switches to another chapter on the map. Never closer together than 45 seconds. The one-time purchase "Remove Ads" in the shop removes them. Rewarded ads are optional.

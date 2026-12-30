@@ -12,12 +12,14 @@ import datetime, json, os, sys, time, urllib.parse, urllib.request
 
 APP = 6755611355
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "player-data", "ranks.json")
-COUNTRIES = ["us", "gb", "ph"]
+COUNTRIES = ["us", "gb", "ph", "id", "vn"]   # id and vn since 30 December 2026: the page for all countries but the US gets its own name
 WORDS = ["food truck cafe", "food truck", "food truck game", "food truck chef", "cooking game", "cooking games", "cozy cooking", "cooking tycoon", "cooking simulator",
          "bakery", "bakery game", "bakery tycoon", "cozy bakery", "cafe game", "cafe tycoon", "cozy cafe", "coffee shop game", "coffee game", "restaurant game", "restaurant tycoon",
          "cozy game", "cozy games", "cute game", "time management", "time management games", "kitchen game", "chef game", "cake game", "dessert game", "pastry",
          "diner game", "ice cream game", "waffle", "baking game",
-         "cozy cooking games", "cozy kitchen", "cozy coffee shop", "cozy food truck", "food truck tycoon", "barista game", "waffle game", "cookie maker"]   # the last eight since 30 December 2026: words a small game can win (words.py)
+         "cozy cooking games", "cozy kitchen", "cozy coffee shop", "cozy food truck", "food truck tycoon", "barista game", "waffle game", "cookie maker",
+         "food truck simulator", "cafe simulator", "bakery simulator", "coffee shop simulator", "barista simulator", "cozy sim", "cute bakery", "cute cooking", "cute cafe",
+         "relaxing cooking", "relaxing bakery", "waffle maker", "ice cream maker", "cake maker"]   # the last fourteen since 30 December 2026, before the names change: the pairs the two new names aim at   # the last eight since 30 December 2026: words a small game can win (words.py)
 
 
 def search(word, country):

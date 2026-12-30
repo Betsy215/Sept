@@ -5,7 +5,8 @@ python3 -I asc_release.py <version> status            what exists for that versi
 python3 -I asc_release.py <version> create            create the version (MANUAL release), copy every text of the live version, set WHATS_NEW
 python3 -I asc_release.py <version> build <n>         attach TestFlight build <n> of that version (must be VALID)
 python3 -I asc_release.py <version> whatsnew <file>  set the version's What's New to the text in <file> (the owner's words)
-python3 -I asc_release.py <version> subtitle          set SUBTITLE on the app info being edited (after create)
+python3 -I asc_release.py <version> subtitle          set NAME and SUBTITLE of the US page on the app info being edited (after create)
+python3 -I asc_release.py <version> page <locale>     make or update one more language page from PAGES (after create): name, subtitle, keywords of its own, the rest as the US page
 python3 -I asc_release.py <version> promo-live        set PROMO_TEXT on the live version now (no review)
 python3 -I asc_release.py <version> auto              release by itself once approved (AFTER_APPROVAL; owner's yes, 24 November 2026)
 python3 -I asc_release.py <version> submit            create the review submission with the version and submit it
@@ -23,7 +24,8 @@ APP = "6755611355"
 TOKEN = subprocess.run(["python3", "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "asc_token.py")],
                        capture_output=True, text=True).stdout.strip().splitlines()[-1]
 
-WHATS_NEW = "The cafe has grown: more game days to play, more shop items, snowflakes mechanism in chapter 3. Styles updates. Bug fixes."   # 2026.12.29: the text of 2026.12.28 with "Bug fixes." added (the owner in chat, 29 December 2026: "can we keep the same waht's new text", "just add - bug fixes")
+WHATS_NEW = "Guests at the beach wait a little longer, new prices in the shop, smoother taps. Bug fixes."   # 2026.12.30: the text the owner ticked on the report (box mk.mk45.newshort, 30 December 2026; their note: "for item 4 : i ticked")
+WHATS_NEW_2026_12_29 = "The cafe has grown: more game days to play, more shop items, snowflakes mechanism in chapter 3. Styles updates. Bug fixes."   # 2026.12.29: the text of 2026.12.28 with "Bug fixes." added (the owner in chat, 29 December 2026: "can we keep the same waht's new text", "just add - bug fixes")
 WHATS_NEW_2026_12_28 = "The cafe has grown: more game days to play, more shop items, snowflakes mechanism in chapter 3. Styles updates."   # 2026.12.28: the owner's words of 28 December 2026 (chat); only the space before the colon taken out
 WHATS_NEW_2026_12_25 = "Come in from the snow! The cabin cafe is open: decorate Christmas cookies and pour hot cocoa. New recipes now show you how they are made, new customers join as the days go by, and quick service earns your stars."   # 2026.12.24 and 2026.12.25 (owner, 25 December: "for what's new, keep the same as last time"): the owner's ticks of 24 December 2026 (What's New B; "The new texts are good" on the old-and-new picture)
 WHATS_NEW_2026_12_23 = "Chapter 3 is here: a cozy winter cafe! Decorate Christmas cookies in nine new designs, serve milk and hot cocoa, and watch the snow fall from the window seat. Open new chapters with stars, follow the truck on the new game map, and learn a new recipe as the days go by."   # 2026.12.23: the text the owner ticked "Text is good" on the report (23 December 2026; chat that night: "don't change other texts, just change what's new"); "nine" was "ten" in the ticked text, my miscount (Chapter3Proto.Designs has nine), corrected and told on the report
@@ -42,8 +44,14 @@ PROMO_TEXT_2026_12_07 = "Now open at the beach: crack coconuts, scoop ice cream 
 PROMO_TEXT_2026_11_24 = "Run a tiny bakery truck: brew coffee, bake bread and cake, gather fresh ingredients, hire staff, upgrade your kitchen, grow your bakery along the way!"   # owner, 24 November 2026
 # Whole-text replacements (owner's ticks mk.store1205b.desc/keys/sub, 7 December 2026). DESCRIPTION_FILE wins over DESCRIPTION_EDITS.
 DESCRIPTION_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "store_texts", "description_next.txt")   # "" keeps the live one
-KEYWORDS = "restaurant,kitchen,chef,coffee,dessert,cake,pastry,diner,cute,sweet,waffle,ice,cream,time,management"   # "" keeps the live one
-SUBTITLE = "Cozy Cooking & Bakery Tycoon"   # app info (not the version); set with `subtitle` after `create`; "" = no change
+KEYWORDS = "coffee,shop,kitchen,chef,tycoon,barista,waffle,ice,cream,cookie,maker,baking,dessert,sweet,bread"   # "" keeps the live one. 2026.12.30, with the new name (owner's note of 30 December 2026: "for item 1, go with your pick in this release")
+KEYWORDS_2026_12_07 = "restaurant,kitchen,chef,coffee,dessert,cake,pastry,diner,cute,sweet,waffle,ice,cream,time,management"   # live from 2026.12.07 to 2026.12.29
+NAME = "Cozy Cooking: Food Truck Cafe"   # the US page's name, app info (not the version); set with `subtitle` after `create`; "" = no change. "Food Truck Cafe" until 2026.12.29
+SUBTITLE = "Cute Relaxing Bakery Simulator"   # app info (not the version); set with `subtitle` after `create`; "" = no change. "Cozy Cooking & Bakery Tycoon" from 2026.12.07 to 2026.12.29
+# More language pages (owner, 30 December 2026: "for 2, yes build it"). English (UK) is what every country but the US and Canada sees first.
+# Each page: name, subtitle and keywords of its own; description, promotional text, What's New and links as the US page; no pictures of its own (the US ones show).
+PAGES = {"en-GB": {"name": "Food Truck Cafe Simulator", "subtitle": "Cute Bakery & Cookie Maker",
+                   "keywords": "cozy,cosy,cooking,relaxing,waffle,barista,coffee,shop,dessert,cake,picnic,offline,ice,cream,baking"}}
 DESCRIPTION_EDITS = {}   # 2026.11.30: none (the edits of 24 November 2026 are in the live text already)
 # DESCRIPTION_EDITS = {"serve two customers at a time from morning to night": "serve customers from morning to night",
 #                      "and invite new regulars to your truck.": "and invite new regulars to your truck. Hire staff with your stars to help keep every customer happy."}  # owner, 24 November 2026  # {"old words": "new words"}; filled only on the owner's tick, e.g. the "two customers" line
@@ -86,12 +94,25 @@ def live_version():
     raise SystemExit("no live version found")
 
 
-def localization(ver_id):
-    d = api("GET", f"/appStoreVersions/{ver_id}/appStoreVersionLocalizations")
-    for l in d["data"]:
-        if l["attributes"]["locale"] == "en-US":
+def localizations(ver_id):
+    return api("GET", f"/appStoreVersions/{ver_id}/appStoreVersionLocalizations")["data"]
+
+
+def localization(ver_id, locale="en-US"):
+    for l in localizations(ver_id):
+        if l["attributes"]["locale"] == locale:
             return l
+    if locale != "en-US": return None
     raise SystemExit("no en-US localization")
+
+
+def edit_info():
+    """The app info that is being edited (state PREPARE_FOR_SUBMISSION once a new version exists); name and subtitle live there."""
+    infos = api("GET", f"/apps/{APP}/appInfos")["data"]
+    live_states = ("READY_FOR_DISTRIBUTION", "READY_FOR_SALE")
+    edit = [i for i in infos if (i["attributes"].get("appStoreState") or i["attributes"].get("state")) not in live_states]
+    if not edit: raise SystemExit("no editable app info: create the version first")
+    return edit[0]["id"], api("GET", f"/appInfos/{edit[0]['id']}/appInfoLocalizations")["data"]
 
 
 def builds_of(v):
@@ -116,8 +137,11 @@ if __name__ == "__main__":
         for b in builds_of(v):
             print("  build", *b)
         if ver:
-            loc = localization(ver["id"])
-            print("  whatsNew:", (loc["attributes"].get("whatsNew") or "").replace("\n", " / "))
+            for loc in localizations(ver["id"]):
+                print(f"  {loc['attributes']['locale']} whatsNew:", (loc["attributes"].get("whatsNew") or "").replace("\n", " / "), "| keywords:", loc["attributes"].get("keywords"))
+        for i in api("GET", f"/apps/{APP}/appInfos")["data"]:
+            for l in api("GET", f"/appInfos/{i['id']}/appInfoLocalizations")["data"]:
+                print("  page", i["attributes"].get("appStoreState") or i["attributes"].get("state"), l["attributes"]["locale"], "|", l["attributes"].get("name"), "|", l["attributes"].get("subtitle"))
 
     elif what == "create":
         if ver: raise SystemExit(f"{v} already exists: {ver['id']}")
@@ -141,15 +165,43 @@ if __name__ == "__main__":
 
     elif what == "subtitle":
         # the subtitle lives on the app info that is being edited (state PREPARE_FOR_SUBMISSION once a new version exists)
-        infos = api("GET", f"/apps/{APP}/appInfos")["data"]
-        live_states = ("READY_FOR_DISTRIBUTION", "READY_FOR_SALE")
-        edit = [i for i in infos if (i["attributes"].get("appStoreState") or i["attributes"].get("state")) not in live_states]
-        if not edit: raise SystemExit("no editable app info: create the version first")
-        locs = api("GET", f"/appInfos/{edit[0]['id']}/appInfoLocalizations")["data"]
+        _, locs = edit_info()
         loc = [l for l in locs if l["attributes"]["locale"] == "en-US"][0]
-        print("subtitle was:", loc["attributes"].get("subtitle"))
-        api("PATCH", f"/appInfoLocalizations/{loc['id']}", {"data": {"type": "appInfoLocalizations", "id": loc["id"], "attributes": {"subtitle": SUBTITLE}}})
-        print("subtitle set:", SUBTITLE)
+        print("was:", loc["attributes"].get("name"), "|", loc["attributes"].get("subtitle"))
+        attrs = {k: val for k, val in (("name", NAME), ("subtitle", SUBTITLE)) if val}
+        assert all(len(val) <= 30 for val in attrs.values()), "30 letters at most"
+        api("PATCH", f"/appInfoLocalizations/{loc['id']}", {"data": {"type": "appInfoLocalizations", "id": loc["id"], "attributes": attrs}})
+        print("set:", attrs)
+
+    elif what == "page":
+        # One more language page (30 December 2026). The version's part first: Apple then adds the language to the app info by itself.
+        if not ver: raise SystemExit(f"{v} does not exist; run create first")
+        locale = sys.argv[3]; page = PAGES[locale]
+        assert len(page["name"]) <= 30 and len(page["subtitle"]) <= 30 and len(page["keywords"]) <= 100, "name and subtitle 30, keywords 100"
+        us = localization(ver["id"])["attributes"]
+        attrs = {"description": us["description"], "keywords": page["keywords"], "promotionalText": us.get("promotionalText"), "whatsNew": us.get("whatsNew"),
+                 "supportUrl": us.get("supportUrl"), "marketingUrl": us.get("marketingUrl")}
+        attrs = {k: val for k, val in attrs.items() if val}
+        loc = localization(ver["id"], locale)
+        if loc:
+            api("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": attrs}})
+        else:
+            loc = api("POST", "/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations", "attributes": dict(attrs, locale=locale),
+                      "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": ver["id"]}}}}})["data"]
+        print("version page", locale, loc["id"], "| keywords:", page["keywords"])
+        info_id, locs = edit_info()
+        us_info = [l for l in locs if l["attributes"]["locale"] == "en-US"][0]["attributes"]
+        iattrs = {"name": page["name"], "subtitle": page["subtitle"], "privacyPolicyUrl": us_info.get("privacyPolicyUrl")}
+        iattrs = {k: val for k, val in iattrs.items() if val}
+        mine = [l for l in locs if l["attributes"]["locale"] == locale]
+        if mine:
+            api("PATCH", f"/appInfoLocalizations/{mine[0]['id']}", {"data": {"type": "appInfoLocalizations", "id": mine[0]["id"], "attributes": iattrs}})
+        else:
+            api("POST", "/appInfoLocalizations", {"data": {"type": "appInfoLocalizations", "attributes": dict(iattrs, locale=locale),
+                "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info_id}}}}})
+        print("app info", locale, "|", page["name"], "|", page["subtitle"])
+        sets = api("GET", f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
+        print("picture sets of its own:", [s["attributes"]["screenshotDisplayType"] for s in sets], "(none = the US pictures show)")
 
     elif what == "promo-live":
         # promotional text changes on the live version at once, without review
@@ -168,9 +220,9 @@ if __name__ == "__main__":
     elif what == "whatsnew":
         if not ver: raise SystemExit(f"{v} does not exist")
         text = open(sys.argv[3]).read().strip()
-        loc = localization(ver["id"])
-        api("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": text}}})
-        print("whatsNew set:", text.replace("\n", " / "))
+        for loc in localizations(ver["id"]):   # every language page carries the same words
+            api("PATCH", f"/appStoreVersionLocalizations/{loc['id']}", {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"], "attributes": {"whatsNew": text}}})
+            print("whatsNew set:", loc["attributes"]["locale"], text.replace("\n", " / "))
 
     elif what == "reviewnotes":
         # Notes for the reviewer: Apple wants new features named one by one (guideline 2.3.1(a), 24 December 2026)
