@@ -11,7 +11,7 @@ on the report for me to review. We can do this ... a few times a day and for sev
 - **Alone:** read the data, play tests with the robot in the worktree's own editor, research on the web, drafts, tools, docs, the report. Balance numbers may be tried on this branch
   (`feedback-balance-test-data-is-truth`), tested, and told as "now, then".
 - **Waits for a yes typed in chat, each time:** anything on the store (texts, pictures, prices, a release, an event), any post or message to anybody, any money, any new account.
-- **A release already sent** (2026.12.29) goes live by itself; then the header check and the icon-only test back to Apple (the owner's yes of 28 December 2026).
+- **2026.12.29 is live** since 29 December, 10:27 pm PST; header checked, icon-only test back with Apple 30 December, 8:32 am (the owner's yes of 28 December 2026).
 - No new features, chapters or art in this week.
 
 ## Three rounds a day (session jobs, `CronList`; made again in a new session)

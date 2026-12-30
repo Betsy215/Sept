@@ -68,6 +68,9 @@ Needed to read every table: a jump or a drop is usually one of these.
 | 28 Dec, 10:06 pm | **2026.12.28 (3)** submitted (29 December 06:06 UTC): 20 days a chapter with star days, doors at 25 stars and 500 / 1,000 coins, snowflakes in chapter 3, new shop case, new star lines, replayed days with their own menu; new pictures and preview (r38), What's New in the owner's words. Live by itself once approved; from then on day numbers count 20 a chapter |
 | 29 Dec, about 10 am | **2026.12.28 live** (`READY_FOR_DISTRIBUTION` read at 10:03 am; in review at 9:54; about 12 hours after the submission; Apple's public lookup still showed 2026.12.25 then). 29 December UTC is a mixed day |
 | 29 Dec, 2:10 pm | **2026.12.29 (0)** submitted (22:10 UTC): nine bug fixes, the shop's star prices first; nothing in the balance, the ads or the store page changed but "Bug fixes." at the end of What's New. Live by itself once approved: numbers of 2026.12.28 and 2026.12.29 can be read together |
+| 29 Dec, 10:27 pm | **2026.12.29 live** (30 December 06:27 UTC; about 8 hours after the submission). 2026.12.28 was live for 12.5 hours. Balance, ads and store page unchanged: read both versions together |
+| 29 Dec night | **The App Store event "Winter Cabin Cafe Opens" is on the store** (`PUBLISHED`, first seen 30 December, 8:31 am; still waiting on 29 December, 8:03 pm), until 27 January 14:00 UTC. A new card on our page and maybe in search: look for its own source in Apple's numbers from 30 December UTC on |
+| 30 Dec, 8:32 am | The icon-only test sent to Apple's review again (16:32 UTC). Every visitor sees A until it starts |
 
 The rating question is asked once, in the first shop after day 3 (`RatingPrompt`).
 

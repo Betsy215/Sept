@@ -223,7 +223,7 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
   filled both, so the test's submission `bd16f3ef-2124-45bf-adf5-f65549f38353` stayed open, `READY_FOR_REVIEW`, with the experiment in
   it (the experiment's own state read `READY_FOR_REVIEW` too). `submit --icons` again reuses the open submission.
 - **Sent 26 December 2026, 1:48 pm Pacific** (21:48:38 UTC), two minutes after 2026.12.25 went live and freed a place: submission and
-  experiment `WAITING_FOR_REVIEW`. **Taken back 28 December 2026, 10:05 pm Pacific,** still unreviewed, to let 2026.12.28 in; to be sent again when a place is free. The first test started by itself on approval; if this one reads `APPROVED` without a `startDate`,
+  experiment `WAITING_FOR_REVIEW`. **Taken back 28 December 2026, 10:05 pm Pacific,** still unreviewed, to let 2026.12.28 in. **Sent again 30 December 2026, 8:32 am Pacific** (16:32:49 UTC, submission `eb546df4-470f-415b-b0b0-3673d9a4e30f`). The first test started by itself on approval; if this one reads `APPROVED` without a `startDate`,
   `start --icons`. Until the test runs, every visitor sees A.
 - Not known yet: whether Apple accepts a treatment without a localization at review. If it is refused for that, add an
   en-US localization (it copies the live pictures; they then stay as they were on that day, as B's did in the first test).
@@ -232,7 +232,9 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.29 (build 0): the fix release. SUBMITTED 29 December 2026, 2:10 pm PST (22:10 UTC), release AFTER_APPROVAL.** Review submission `e9d5d958-6d8b-4cbb-aa49-95ebe2a2954d`.
+**2026.12.29 (build 0): the fix release. LIVE since 29 December 2026, 10:27 pm PST. Submitted the same day, 2:10 pm PST (22:10 UTC), release AFTER_APPROVAL.** Review submission `e9d5d958-6d8b-4cbb-aa49-95ebe2a2954d`.
+
+- Live: Apple's lookup shows 2026.12.29, `currentVersionReleaseDate` 2026-12-30T06:27:25Z (about 8 hours after the submission). Header E3 on the live version's page: "1 of 1 Header Asset", checked 30 December, 8:34 am; it carried over by itself.
 
 - Owner's yes, in chat, 29 December 2026: "ok send it"; then on the text: "can we keep the same waht's new text", "just add - bug fixes". It covered this submission only.
 - On the version page (id `cdc07e6a-ed39-4e7b-9757-0f01205619ce`): What's New `store_texts/whatsnew_2026-12-29.txt` (the text of 2026.12.28 with "Bug fixes." added). Description, keywords, promotional text, pictures, preview and reviewer
@@ -353,7 +355,7 @@ AFTER_APPROVAL; review and release took about 12 hours (in review from about 9:5
   READY_FOR_DISTRIBUTION. Header E3 read on the live version's page ("1 of 1 Header Asset").
 - **App Store event "Winter Cabin Cafe Opens"** sent to review 25 December, about 12:50 pm PST, in a submission of its own
   (`77f2ea6d-6ee0-41af-bdcc-141a5e12561a`): 27 December 2026 14:00 UTC to 27 January 2027 14:00 UTC, 174 countries (not China
-  mainland). The owner's yes: chat, 24 December. State: `python3 -I Docs/tools/asc_event.py status`.
+  mainland). The owner's yes: chat, 24 December. **On the store:** `PUBLISHED`, first seen 30 December 2026, 8:31 am PST. State: `python3 -I Docs/tools/asc_event.py status`.
 
 - Owner's yes, in chat, 24 December 2026: "i think everything looks good, we can draft the release once everything is
   ready", "after all your above tasks", "submit it automatically after you are done with everything".

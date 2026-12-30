@@ -17,18 +17,15 @@ the code (each says when it was last checked).
 
 ## 1. State of the project
 
-**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.28 with store build (3), the 20-day chapters, is LIVE on the
-App Store since 29 December 2026, about 10 am PST** (store build commit `c5615af8`; submitted 28 December 10:06 pm PST on the owner's "submit and set it to auto
-complete"; read `READY_FOR_DISTRIBUTION` at 10:03 am). Record: `Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`. Before it: 2026.12.25 (0), live 26 to 29 December.
+**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.29 with store build (0), the fix release, is LIVE on the
+App Store since 29 December 2026, 10:27 pm PST** (store build commit `ff70b510`; submitted the same day, 2:10 pm, on the owner's "ok send it"; nine fixes on top of
+2026.12.28, the 20-day chapters). Record: `Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`. Before it: 2026.12.28 (3), live 29 December, 10:01 am to 10:27 pm; 2026.12.25 (0), 26 to 29 December.
 Main on GitHub stands at the store build of 2026.12.23 (`c522f7c8`, 24 December, the owner's yes); new work stays on this branch,
 which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at an older commit, because the owner's Unity editor
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
-**With Apple: 2026.12.29 (0), the fix release**, submitted 29 December 2026, 2:10 pm PST, live by itself once approved (the owner in chat: "ok send it"; store build commit `ff70b510`; nine fixes,
-`Docs/ios-testing-and-release.md` section 6). Until then the live version has a visible flaw: in the shop's stars tab the star lies on the first digit of every price. **When it is live:** the header check, this
-section, the report's first line, and the icon-only product page test back to Apple (`asc_ppo.py submit --icons`, the owner's yes of 28 December; it was taken back to make room, Apple reviews two things at a time).
-The App Store event has waited at Apple since 25 December.
+**With Apple: the icon-only product page test,** sent again 30 December 2026, 8:32 am PST (`asc_ppo.py status --icons`). The App Store event "Winter Cabin Cafe Opens" is on the store until 27 January 2027.
 
 **On the branch, in no build yet:** the ten small fixes of the second scan, 29 December, afternoon (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), for the release after it.
 
@@ -231,7 +228,7 @@ On this branch
   test-build checks (`AdsInitializer.IsTestFlightBuild`, `Chapter.TestBuild`); the main-menu test buttons are off on
   the branch. See `Docs/chapter3-and-secret-plan.md`.
 
-## 6. The game as it is now (2026.12.28)
+## 6. The game as it is now (2026.12.29)
 
 Rewritten on 28 December 2026 for the 20-day chapters; the section as it was for the game of November is in `Docs/history/MANUAL_section6_2026-11.md`.
 **Every number a player feels** (day lengths, prices, star lines, kitchen times, customers, ads) is on the report's Mechanisms page, source
@@ -338,7 +335,7 @@ change without the owner's yes each time.
   receipt like TestFlight, so the testers' extras would show. Set `Chapter.StoreBuild = true`
   (`Assets/Scripts/Map/Chapter.cs`) in its own commit, compile, build from that commit, then set it back to false in
   the next commit. `Docs/ios-testing-and-release.md` section 2, "The store build".
-- **Store page of 2026.12.28** (live since 29 December 2026): What's New in the owner's words (`store_texts/whatsnew_2026-12-28.txt`), `final_r38`, preview r38, header E3; everything else as below.
+- **Store page of 2026.12.28** (live since 29 December 2026; 2026.12.29 has the same page, with "Bug fixes." added to What's New): What's New in the owner's words (`store_texts/whatsnew_2026-12-28.txt`), `final_r38`, preview r38, header E3; everything else as below.
 - **Store page now:** live **2026.12.25 (0)** since 26 December 2026, with the subtitle "Cozy Cooking & Bakery Tycoon",
   description `Docs/tools/store_texts/description_2026-12-25.txt`, promotional text "Now open: a warm cozy cabin!" (since 24 December),
   What's New B (`WHATS_NEW` in `Docs/tools/asc_release.py`), screenshots

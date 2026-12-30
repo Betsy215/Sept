@@ -9,19 +9,16 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 **Development pauses** (owner, 29 December 2026: "pretty much everything I wanted to change I have done"; new chapters "not anytime soon"). Until 5 January 2027 three rounds a day by myself: `Docs/watch-week.md`.
 
 - [ ] **Old files, 48 GB:** the owner ticked "Yes, delete all four" on 29 December; moved to `Desktop/Sept/To delete 2026-12-29` (its READ ME says what). Deleted for good on a yes typed in chat; then report the free space.
-- [ ] **2026.12.29 (0), the fix release, is with Apple** since 29 December, 2:10 pm PST; live by itself once approved. `asc_release.py 2026.12.29 status`. When it is live: header E3 on its page ("1 of 1 Header
-  Asset", else pick it again and Publish: the owner's standing yes), MANUAL section 1, the release record, `Docs/analysis-log.md` section 2, the report's first line and Next.
-- [ ] **Then the icon-only test goes back to Apple** (the owner's yes, 28 December 2026: it was taken back only to let the release in): `asc_ppo.py submit --icons`, then `status --icons`; a row in
-  `Docs/analysis-log.md` section 2. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date.
+- [ ] **The icon-only test is with Apple again** since 30 December 2026, 8:32 am PST (the owner's yes, 28 December: "the test goes back as soon as a place is free"). `asc_ppo.py status --icons` once a day with the analysis;
+  a row in `Docs/analysis-log.md` section 2 when it starts. A red icon, B sky icon, half each; `start --icons` if Apple approves it without a start date.
 - [ ] **First analysis on 2026.12.28:** `players.py` and `players.sql` know the 20-day layout since 28 December (days of older versions are turned into the new numbers, star lines
   and the coin video by version, coins and stars in hand from `dayPurse`). The ad check C1 in `checks.sql` too;
   `period.sql` lists raw days: chapter 2 starts at day 21 (13 before), chapter 3 at 41 (25). Watch: do players come through chapter 1's higher door (25 stars, $ 500), do the snowflakes ever cost a guest, and does anybody miss a star in chapter 3 (no robot and no real player has so far; if so there too, its lines go up: `Docs/balance-20-days.md`, round 5)?
 - [ ] **Downloads** (owner's question, 29 December: none on 27 and 28 December): look at them in every daily analysis; still this low about 4 January: a proposal for the store page on the report (`Docs/analysis-log.md`, 29 December, F22).
 - [ ] **Chapter 4** (report section 8, ticks `c4.*`): a city street, coffees from the truck's window; `Store/chapter4_2026-12-27`. Its place on the map, locked, waits for a pick of painter
   and place (`Store/map_ch4_2026-12-27/place.py`); then built grey under a padlock, a tap says "Coming soon", the MORE SOON sign moves to the lower branch, `Chapter.Count` stays 3.
-- [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): with Apple's review since 25 December 2026; shows 27 December 14:00 UTC to 27 January 2027. `asc_event.py status`, once a
-  day with the analysis. If Apple refuses it: a proposal on the report, nothing sent again without the owner's word. The nomination's text is approved (24 December) and waits for the
-  next chapter's theme and month (`Store/event_2026-12-24`).
+- [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): **on the store** (`PUBLISHED`, seen on the public page in the US, UK and PH, 30 December 2026, 8:35 am PST), until 27 January 2027, 14:00 UTC. Look in the analysis whether it
+  brings visits. The nomination's text is approved (24 December) and waits for the next chapter's theme and month (`Store/event_2026-12-24`).
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later"). In the shop since 2026.12.28: the snow globe and the winter dolls.
   Kept on the report's list then: S1 `c13_village`, S17 `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
   `Store/cchapter_2026-12-24_deco/items` ("remove these", 27 December: off the report). The code (`CabinDecor`) stays; the eight as built: commit `37dc0eb9`.
