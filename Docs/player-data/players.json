@@ -1,18 +1,19 @@
 {
  "meta": {
-  "updated": "2026-12-30 17:18:43",
+  "updated": "2026-12-30 18:09:10",
   "from": "2026-12-24 17:22:46.675",
-  "to": "2026-12-29 17:23:29.631",
+  "to": "2026-12-30 13:56:44.689",
   "times": "UTC",
   "days_a_chapter": 20,
   "versions": [
    "2026.12.23",
    "2026.12.24",
-   "2026.12.25"
+   "2026.12.25",
+   "2026.12.29"
   ],
   "rule": "In detail: players who finished 5 or more different game days on app versions 2026.12.23 and later (tips and a day's pay). Everyone else: one short line. Owner, 26 December 2026.",
   "in_detail": 4,
-  "others": 11,
+  "others": 15,
   "source": "Unity Analytics, production; without the owner's, the editor's and Apple's devices",
   "not_in_the_data": "daily treats, gift stars, a chapter's price (worked out), stars bought with money unless Unity logged the purchase; before 2026.12.28 also the wallet: coins_left_estimate = earned - spent + 20 a coin video (50 before 2026.12.28); coins and stars_held = dayPurse, what the player holds as a day ends",
   "log": "time, version, event, day as that version numbered it, a, b as in players.sql [X2]",
@@ -1027,8 +1028,12 @@
   }
  ],
  "others": [
+  {"id": "1cce88", "country": "CN", "device": "iPhone", "first_seen": "2026-12-30 13:55:01", "first": "2026-12-30 13:55:01.894", "last": "2026-12-30 13:56:44.689", "versions": ["2026.12.29"], "days": {}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
+  {"id": "b41e0b", "country": "MY", "device": "iPhone", "first_seen": "2026-12-30 12:48:04", "first": "2026-12-30 12:48:05.138", "last": "2026-12-30 12:48:05.139", "versions": ["2026.12.29"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
+  {"id": "990527", "country": "IN", "device": "iPhone", "first_seen": "2026-12-30 11:20:53", "first": "2026-12-30 11:20:53.480", "last": "2026-12-30 11:23:50.020", "versions": ["2026.12.29"], "days": {"1": 2}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 2},
+  {"id": "7efe34", "country": "NP", "device": "iPad", "first_seen": "2026-12-30 09:35:05", "first": "2026-12-30 09:35:05.527", "last": "2026-12-30 09:49:00.258", "versions": ["2026.12.29"], "days": {"1": 3, "2": 2, "3": 2, "4": 0}, "tries": 5, "bought": 2, "spent": 430, "before": {"days": 0, "furthest": 0}, "days_finished": 4, "furthest": 4, "stars": 7},
+  {"id": "039af8", "country": "PH", "device": "iPad", "first_seen": "2026-12-29 11:35:25", "first": "2026-12-29 11:35:25.590", "last": "2026-12-30 09:30:09.765", "versions": ["2026.12.25"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "f13eac", "country": "CN", "device": "iPad", "first_seen": "2026-12-29 14:17:18", "first": "2026-12-29 14:17:18.172", "last": "2026-12-29 14:29:44.029", "versions": ["2026.12.25"], "days": {"1": 3, "2": 3, "3": 3, "4": 2}, "tries": 6, "bought": 4, "spent": 690, "before": {"days": 0, "furthest": 0}, "days_finished": 4, "furthest": 4, "stars": 11},
-  {"id": "039af8", "country": "PH", "device": "iPad", "first_seen": "2026-12-29 11:35:25", "first": "2026-12-29 11:35:25.590", "last": "2026-12-29 11:35:25.590", "versions": ["2026.12.25"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "25c81d", "country": "AU", "device": "iPad", "first_seen": "2026-12-29 06:29:14", "first": "2026-12-29 06:29:14.204", "last": "2026-12-29 06:29:14.204", "versions": ["2026.12.25"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "22087f", "country": "MY", "device": "iPhone", "first_seen": "2026-12-06 17:02:34", "first": "2026-12-28 20:25:56.018", "last": "2026-12-28 20:27:39.626", "versions": ["2026.12.25"], "days": {"3": 0}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 2, "furthest": 2}, "days_finished": 1, "furthest": 3, "stars": 0},
   {"id": "394876", "country": "SA", "device": "iPad", "first_seen": "2026-12-24 20:58:29", "first": "2026-12-24 20:58:30.003", "last": "2026-12-28 10:12:59.123", "versions": ["2026.12.23", "2026.12.25"], "days": {"1": 3}, "tries": 2, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 3},

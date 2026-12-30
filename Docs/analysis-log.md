@@ -116,6 +116,8 @@ Real numbers; in brackets per 1,000 who saw the game.
 | 21-27 Dec: seven days (the same three release days) | 2,307 | 147 (64) | 14 (6.1) | 12 (5.2) | 7 (3.0) |
 | 28 Dec: one day (read 29 Dec 22:03 UTC) | 103 | 14 (136) | 0 | 0 | 0 |
 | 22-28 Dec: seven days (release days 24 and 26 Dec; 2026.12.24 live 25 Dec) | 1,842 | 142 (77) | 12 (6.5) | 11 (6.0) | 6 (3.3) |
+| 29 Dec: release day of 2026.12.28 (live about 18:00 UTC; read 30 Dec 18:10 UTC) | 368 | 18 (49) | 3 (8.2) | 1 (2.7) | 1 (2.7) |
+| 23-29 Dec: seven days (release days 24, 26, 29 Dec; 2026.12.24 live 25 Dec) | 2,084 | 144 (69) | 12 (5.8) | 12 (5.8) | 7 (3.4) |
 | 14-20 Dec: the seven days before, no release day | 1,037 | 194 (187) | 18 (17) | 9 (8.7) | 5 (4.8) |
 | **8 Nov-7 Dec: 30 days** | 13,032 | 2,332 (179) | 173 (13) | 76 (5.8) | 40 (3.1) |
 
@@ -157,6 +159,7 @@ Where page views come from (30 days to 7 December): Browse about 73 a day, Searc
 | 26 Dec | 392 | 21 | 3 | 3 | 3 | 2 | 17 | $0.27 | **2026.12.25 live at 21:46 UTC.** Game and Unity Ads final (read 27 December 18:52-19:02 UTC). Apple read 27 December about 22:00 UTC: Search 367 saw, Browse 29; page views Browse 13, Search 9; downloads US 2, Vietnam 1 (Search 2, Browse 1), 1 redownload (US), 38 updates, crashes 0; saw by country US 162, Philippines 43, Vietnam 32, Indonesia 25, Malaysia 16. New: Georgia 89e5b1 (2026.12.23, all 12 days of chapter 1 in 37 minutes), Vietnam 694588 (2026.12.24, day 1), US c174aa (2026.12.24, days 1-9 in the morning, back at 21:54 UTC for days 10-14, 9 ads). Back: US 516e10 (days 6-11), Malaysia 32078a (2026.12.23, days 3-4). 43 day starts, 43 day ends. Stars on 2026.12.24: F35; chapter 2's door: F36 |
 | 27 Dec | 335 | 17 | **0** | 0 | 0 | 0 | 7 | $0.13 | **No download, the first such day in this table.** Final, read 28 December 20:40-20:55 UTC: Search 306 saw, Browse 31, App Referrer 1; page views Browse 12, Search 5; saw by country US 135, Philippines 33, Vietnam 32, Indonesia 28; 37 updates, 0 redownloads, crashes 0. 40 ad requests. 2 players, 20 day ends: US 516e10 (2026.12.24) chapter 1 day 12, all of chapter 2 and chapter 3 days 1-4 (F38); Saudi Arabia 969729 (first played 3 November on 26.10.26, now 2026.12.23) day 1. Nobody on 2026.12.25 |
 | 28 Dec | 103 | 14 | **0** | 0 | 0 | 0 | 0 | $0 | **Fewest who saw the game in this table, and the second day in a row without a download.** Game and Unity Ads final (read 29 December 18:05-18:15 UTC); Apple read 29 December 22:03 UTC, after the owner had signed in: Search 71 saw (306 the day before: the Search spike of the release of 26 December is over, F39), Browse 35, App Referrer 1; page views Browse 10, Search 3; saw by country Philippines 27, US 24, Japan 8, UK 8; 13 updates, 0 redownloads, crashes 0. 4 ad requests. 2 players: Saudi Arabia 394876 (iPad, 2026.12.25) 10:12 UTC, day 2 started, nothing after; Malaysia 22087f 20:25-20:27, 2026.12.09, 14 s later 2026.12.25, day 3 with tips $20, no star |
+| 29 Dec | 368 | 18 | 3 | 3 | 1 | 1 | 14 | **$0.46** | **2026.12.28 live about 18:00 UTC. Downloads again after two empty days, and the best income since 27 November.** Final, read 30 December 18:05-18:20 UTC (Unity Ads updated to 13:00 UTC). Search 327 saw, Browse 43; page views Browse 13, Search 5; downloads Browse 2, Search 1 (Australia, Hong Kong, Philippines), 1 redownload (US, nobody in our data fits it), 13 updates, crashes 0; saw by country US 120, India 39, Philippines 36, Indonesia 32, Vietnam 24. 150 ad requests. 5 players: US c174aa finished chapters 2 and 3 on 2026.12.25 (31 starts, 13 of the 14 ads); new Australia 25c81d and Philippines 039af8 (tutorial step 4), China f13eac (days 1-4, 4 buys); Vietnam 83dcf0 on 26.11.22. US 992c11 (2026.12.29, 22:14 UTC, four minutes after the submission, no tutorial step) is Apple's check |
 
 Read 14 December 2026 (17:00 UTC); 13-16 December read 17 December (17:30 UTC); 17-19 December read 20 December (17:30 UTC; Apple now gives 303 for 11 December, the row keeps the 301 read then). Cohort columns for the last three days can still grow.
 20 December read 21 December (17:06-17:12 UTC); 7-19 December read again then: Apple, the game and Unity Ads give the same numbers as in the rows above.
@@ -206,6 +209,8 @@ By period, players and ads (query P2 and Unity Ads; read 14 December). The store
 | 11-17 Dec: seven days | 21 | 13 (62 %) | 9 | 6 | 4 | 3 | 44 | $0.19 |
 | 20-26 Dec: seven days (2 of the 17 had the game before) | 17 | 12 (71 %) | 7 | 7 | 7 | 4 | 48 | $0.88 |
 | 22-28 Dec: seven days (2 of the 13 had the game before) | 13 | 11 (85 %) | 6 | 6 | 6 | 3 | 53 | $0.99 |
+| 29 Dec: one day (release day) | 3 | 1 | 1 | 1 | 1 | 1 | 14 | $0.46 |
+| 23-29 Dec: seven days (2 of the 14 had the game before) | 14 | 12 (86 %) | 7 | 7 | 7 | 4 | 62 | $1.42 |
 
 7-13 Dec read again on 21 December: 20 finished day 1 (56 %) and 11 day 2; the row keeps the 19 and 10 read on 14
 December. The one more is Malaysia b18720: new on 7 December (2026.11.30), gone during day 1, back on 21 December
@@ -247,7 +252,7 @@ point reached. "Reached day 4" = started day 4 or later.
 | 2026.12.17 (live 21 Dec 11:31 UTC; to 24 Dec 20:45 UTC) | 5 | 1 | 2 | 0 | 0 | 2 (40 %) | 1 | 1 | 1 | 1 |
 | 2026.12.23 (live 24 Dec 14:45 UTC; to 26 Dec 20:10 UTC) | 5 | 0 | 0 | 0 | 0 | 5 (100 %) | 3 | 3 | 3 | 1 |
 | 2026.12.24 (live 25 Dec 20:16 to 26 Dec 21:46 UTC; read 27 Dec 19:00 UTC) | 3 | 0 | 0 | 0 | 0 | 3 (100 %) | 2 | 2 | 2 | 1 |
-| 2026.12.25 (live 26 Dec 21:46 UTC; to 28 Dec 20:45 UTC) | 0 | | | | | | | | | |
+| 2026.12.25 (live 26 Dec 21:46 to 29 Dec about 18:00 UTC; read 30 Dec 18:10 UTC) | 3 | 0 | 2 | 0 | 0 | 1 (33 %) | 1 | 1 | 1 | 1 |
 
 Read 28 December: all rows unchanged but one: 2026.12.23 has 2 back on another day (Saudi Arabia 394876, on 28 December, now on 2026.12.25).
 
@@ -354,6 +359,7 @@ the game logged to the end. Read 13 December.
 | 25 Dec | 4 | 3 | 5 | FR, US | 2 | 1 | $0.08 |
 | 26 Dec | 5 | 4 | 35 | GE, MY, US | 11 | 2 | $0.27 |
 | 27 Dec (partial, to 19:00 UTC) | 2 | 1 | 1 | US | 0 | 1 | $0.06 |
+| 29 Dec | 5 | 2 | 34 | CN, US | 12 | 1 | $0.46 |
 
 13 December: the 5 between-days ads went to one player on days 2 and 3 (US 444ae2): a day started again brings the
 ad, whatever the day (F20).
@@ -511,6 +517,7 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | F39 | **The conversion rate falls when an update goes live, because Search shows the game to many who do not download; the page itself has not got worse** | 21-27 December against 14-20: Search 2,053 against 654 saw it (0.4 % downloaded, 0.5 % before), Browse 290 against 421; of those who opened the page 8.8 % against 9.2 % downloaded. The same on 2, 8 and 21 December | known effect: compare downloads and the rate by source, never the whole rate over a release. Browse (F22) is the real loss |
 | F40 | **Browse brings four of five downloads, and Browse is what fades. One impression from Browse is worth about ten from Search** | 9 November to 29 December: Browse 5,564 saw it, 190 downloads (34 per 1,000); Search 14,160, 42 (3.0). Browse a week from 9 November: 1,028, 1,104, 1,078, 834, 730, 421, 291. Started on 14-16 November, 995 of about 1,150 in the Philippines. In no public chart of its categories in 13 countries (30 December); 3 of 10 neighbours in the US and 4 of 10 in Vietnam show us under "You Might Also Like" | open: the levers are in `Docs/watch-week.md`, "More impressions"; the cause is not known. Goes with F1, F22, F39 |
 | F41 | **Impressions aside, the store page converts the same since October, and the game keeps its new players better** | Downloads per 1,000 who saw it: October 11 (without 15 October), November 12, December 11. New players who finished three game days within 48 hours: November 14 of 130, December 19 of 89 (Fisher p 0.04; country mix and returning players are in it); table in the entry of 30 December | open: read again about 15 January with 7 full days for all of December (query P7) |
+| F42 | **New players leave the tutorial at many places; four stopped at the same line, "Faster you serve, more tips you earn!" (step 4), all four on an iPad** | New players since 1 December, 96: 30 never got through the tutorial. Last line seen: "Tap the bread to serve it" (steps 2, 3 or 16) 10, step 4 4 (Philippines 094e47, Vietnam 40157f, Australia 25c81d, Philippines 039af8; after 19 to 111 s), "Swipe back to serve" 2, others 1 or 2 each, 6 before the first line. iPad 22 of 36 through (61 %), iPhone 44 of 60 (73 %) | open: small numbers, may be chance (four of four iPads by luck about 2 %, but I looked at many lines). The round of 31 December ("The first ten minutes") plays the tutorial at iPad size up to step 5 |
 
 ## 5. Open questions, and what would answer them
 
@@ -554,6 +561,22 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 ## 7. Entries
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 30 December 2026: daily analysis, 29 December (whole day)
+
+- **One line:** a normal day again: 3 downloads after two days without one, and one US player finished the old version's 39 days and brought $0.46, the best income since 27 November.
+- **Read:** 30 December, 18:05-18:25 UTC (10:05 am Pacific). Apple's timeseries (16-29 December, by source and country 25-29), its In-App Events page; Unity Analytics production (P1 from 15 December, P5, C2, C3, C6, C10, every event since 28 December, X1, X2, tutorial leavers
+  since 1 December) and development (the owner's play); Unity Ads (23-29 December, Daily; updated to 13:00 UTC); Event Manager.
+- **23-29 December against 16-22 December:** saw the game 2,084 against 1,436 (three release days against one), page 144 (69 per 1,000) against 167 (116), downloads 12 (5.8) against 17 (12), new players 14 against 13, finished day 1 12 against 6, reached day 4 7 against 3, ads 62 against 13, $1.42 against $0.08.
+- **China f13eac** (iPad, 2026.12.25, 12 minutes): days 1-3 three stars, day 4 three times for the third star (tips $35, $33, $37, two stars each), 4 buys in 4 days: Yoga 130, rug 140, coffee plates 160, coffee machine 260, of $977 earned. One thing a day, the pace the owner found too fast the same morning (`Docs/balance-20-days.md`, Round 6).
+- **Tutorial:** Australia 25c81d (111 s) and Philippines 039af8 (33 s) stopped at step 4; the Philippines opened the game once more on 30 December and did not play. F42.
+- **Chapter 3 on 2026.12.28 or later:** nobody has been there yet.
+- **The owner:** 30 December, 17:21-17:45 UTC, TestFlight 2026.12.29 (development environment): days 1-6, stars 3, 3, 3, 3, 2, 2, seven buys for $1,340 of $1,393 earned. The chance before day 4 is logged `testBuild`: why they saw no ad.
+- **Checks:** C1 one flag, China f13eac, 3 chances and no ad: Unity Ads does not start in China (C2 `notStarted` 3, C3 `UNKNOWN`), as always. C4 clear (13 in the game, 14 at Unity). C5 clear (1 minute). C6: Vietnam 83dcf0 on 26.11.22, older than the update card (24 November), two launches, day 1
+  begun. C7 clear (38 starts, 37 ends). C8 clear (0 invalid, no banner). C9 clear (3 downloads, 3 new; China's is Apple's Hong Kong account). C10 clear on the new versions; 83dcf0 closed and opened again once.
+- **App Store event:** on the store; Apple shows its numbers only from five downloads on. **Icon test:** waiting for review.
+- **30 December so far (partial, to 18:05 UTC), for tomorrow:** the first four new players on 2026.12.29: Nepal 7efe34 (days 1-4, stars 3, 2, 2, none; 2 buys, 2 ads skipped, 1 coin video; closed after day 4), India 990527 (day 1, two stars), Malaysia b41e0b (tutorial step 14), China 1cce88 (day 1).
+- Card: `an1230`.
 
 ### 30 December 2026, morning, asked by the owner ("i want to know in gerneral, is the game getting better performance, if we rule out the impression factor, starting from october to nov to december , what is the trend?"; "how do we increase impression in app store?")
 

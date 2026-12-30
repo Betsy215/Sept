@@ -331,6 +331,9 @@ not too fast ... I want you to increase the shop item by quite a lot ... I don't
 decoration, upgrades item also gets more expensive"; "if they lack moeny, they can watch ads to earn so it shouldn't block them anyway"; "if chapter 2 difficu;t, tune the patience is fine"; "we can tune each chapter seperately".
 So round 2's "the old card prices stay" is over.
 
+**The owner's own six days** (TestFlight 2026.12.29, 30 December, from the test environment's events): stars 3, 3, 3, 3, 2, 2, $ 1,393 earned, seven cards for $ 1,340 (Yoga, coffee plates, small plant, Kitchen top, second oven, rug, coffee machine). At the new prices
+the same money buys four (Yoga, plates, small plant, rug: $ 1,250).
+
 **The model says the same as the owner's play:** a good player (quick pace) owns 5.9 cards after 6 days, all twelve by day 12, chapter 2's by its day 5, chapter 3's by its day 5, and ends with about $ 9,600 unspent. Tool: `Docs/tools/balance20/shelf20.py`
 (four kinds of shoppers; the store's players bought the helpful cards first, looks last).
 
