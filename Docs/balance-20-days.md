@@ -371,4 +371,6 @@ Cards in all (without candies and the star): $ 4,490 -> 10,440. Doors ($ 500, $ 
 - **The owner's answer** (30 December, 10:23 am, `cur.shop43`): the coin video stays at 20; candies 100; "everything else looks good".
 - **Checked in the editor:** all 31 coin cards say on tag, popup and button what they cost (`Docs/tools/recipes/pricetags.cs`; the oven's tag, an object of its own in the scene, was forgotten at first and found on the picture); $ 299 does not buy the $ 300 plates;
   $ 1,000 buys plates and oven and leaves $ 200; the $ 1000 tag fits.
-- **A robot at the real pace** plays chapters 1 and 2 with all of it (`driver_20.py p30real`, 30 December, from 9:49 am): result below.
+- **A robot at the real pace** played chapters 1 and 2 with all of it (`driver_20.py p30real 1.5 0.43 3.5`, 30 December, 9:49 to 11:14 am), as the model says:
+  chapter 1 37 stars in 20 days (1.85 a day; model 1.82), chapter 2 38 (1.90; model 1.54), one to three a day, no day without a star; three stars only on day 1 of each chapter, two on 32 of the 40 days.
+  Chapter 2's door on the evening of day 16, chapter 3's after chapter 2's day 7. Six cards after 20 days (model 6.9), and after 40 still nine to buy, among them Chef, Third oven, Extra mug and all the looks but the rug: the shelf lasts.

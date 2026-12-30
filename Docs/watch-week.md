@@ -62,8 +62,20 @@ prove percentages. Say so with every number.
 | 30 Dec, 10:05 am | Numbers | 29 December: 3 downloads after two empty days, 3 new (one played four days, two left at tutorial step 4), $0.46, the best day since November. In December four players stopped at that tutorial line, all on an iPad (F42): **31 December's balance round plays the tutorial at iPad size up to step 5**. The owner's own test: 7 buys in 6 days | Card `an1230`, notes on Player data; US 992c11 (Apple's check of 2026.12.29) left out from now on |
 
 | 30 Dec, 10:25-11:05 am | Asked by the owner | "for next release, let's do change for markerting, combine your suggestin for marketin in one card ... for the game title change, tell me more in detail"; "do we curerntly ask player to rate the app? if not, do it". Asia lost the browsers (below); the rating question exists and works | One card `mk44` (boxes `mk.mk44.cooking/.bakery/.keep/.asia/.rate/.all/.note`) in place of `mk40`, `qaimp`, `qacozy`; card `qarate`; release card `new44` |
+| 30 Dec, 11:05-11:40 am | Asked by the owner | "changes are good, update report, let's focus on the marteting part. for the name, i am ok changing it, but what is the best name to go with? besides cozy, what are other words that are good for marketing?" | Card `mk44`, part 1 rewritten: boxes `mk.mk45.cooking/.bakery/.short`, What's New `mk.mk45.newkeep/.newshort`; cards `new44`, `qarate` ticked and removed |
 
 ## Marketing findings
+
+### The best name, and words besides "cozy" (30 December, before noon)
+
+- **Pick stays "Food Truck Cafe: Cozy Cooking".** The owner is fine with changing the name; which one is open (card `mk44`). Second "Food Truck Cafe: Cozy Bakery"; third "Cozy Food Truck Cafe" (20 letters, never cut in the search list, but loses the pair "cozy cooking").
+- **Apple's own suggestions** (`words.py hints`, US): "cozy coo" gives the plain searches "cozy cooking", "cozy cooking games", "cozy cooking asmr"; "cozy bak", "sweet bak", "happy coo" give only names of games; "cute coo" gives "cute cooking games", "relaxing coo" "relaxing cooking games"; "kawaii coo" no plain search.
+- **Mood words in front of "cooking"**, middle ratings of the first ten, US / Philippines: cozy 26 / 14, sweet 212 / 440, little 967 / 108, yummy 1,727 / 21, happy 2,073 / 28, fun 5,546 / 757, kawaii 5,801 / 295, relaxing 7,646 / 373, tiny 9,564 / 20, cute 17,194 / 1,027, tasty 25,574 / 786; plain "cooking game" 159,325 / 6,273.
+- **How much they are looked for** (US, 5 to 100; A = Apple's score, else the free checker's estimate): cozy games 54 A, relaxing games 51 A, cozy game 21 A, aesthetic games 36, cute games 20, kawaii games 20, cooking games 66 A, cooking game 26 A, cozy cooking 20, happy cooking 19, sweet bakery 11, cozy bakery 11, cozy cafe 12, barista game 13.
+- **Other open searches in the US:** little chef 5 (for children), cooking asmr 27 and coffee maker 28 (not our game), dessert cafe 43 (we are 79th, Philippines 37th), chef simulator 107, sweet cafe 122 (156th). So "sweet" takes the place of "cake" in the hidden words:
+  `kitchen,restaurant,chef,simulator,tycoon,barista,waffle,ice,cream,cookie,maker,baking,dessert,sweet` (99).
+- **Is "cozy" worn out?** On Steam the word still grows (3.1 % of the games that earned over $100,000 used it in 2025, 0.5 % in 2020; [a collection of the studies](https://gameindustrylibrary.com/research/shared/68-are-cozy-games-gaining-popularity-demand-audience-releases-and-revenue-2020-to-2)); no such count for the App Store.
+- Numbers: `Docs/player-data/words-2026-12-30-names.json`.
 
 ### The card for the next release (30 December, late morning)
 

@@ -1,0 +1,1432 @@
+{
+"read": "2026-12-30 18:49 UTC on",
+"note": "As words-2026-12-29.json: words for the store name; popularity_us from the free checker at appalize.com.",
+"words": {
+"kawaii cooking": {
+"us": {
+"ours": null,
+"found": 165,
+"half": 5801.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 117,
+"half": 295.0,
+"small": 2,
+"games": 10
+}
+},
+"happy cooking": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 2073.0,
+"small": 2,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 28.0,
+"small": 5,
+"games": 9
+}
+},
+"tasty cooking": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 25574.5,
+"small": 1,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 178,
+"half": 786.0,
+"small": 1,
+"games": 7
+}
+},
+"sweet cooking": {
+"us": {
+"ours": null,
+"found": 178,
+"half": 212.0,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 145,
+"half": 440.0,
+"small": 5,
+"games": 9
+}
+},
+"yummy cooking": {
+"us": {
+"ours": null,
+"found": 157,
+"half": 1727.5,
+"small": 1,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 145,
+"half": 21.5,
+"small": 5,
+"games": 8
+}
+},
+"tiny cooking": {
+"us": {
+"ours": null,
+"found": 180,
+"half": 9564.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 69,
+"half": 20.0,
+"small": 6,
+"games": 10
+}
+},
+"little cooking": {
+"us": {
+"ours": null,
+"found": 161,
+"half": 967.0,
+"small": 2,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 148,
+"half": 108.5,
+"small": 4,
+"games": 6
+}
+},
+"idle cooking": {
+"us": {
+"ours": null,
+"found": 180,
+"half": 4084.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 183,
+"half": 207.0,
+"small": 5,
+"games": 10
+}
+},
+"cooking sim": {
+"us": {
+"ours": null,
+"found": 183,
+"half": 26912.0,
+"small": 1,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 194,
+"half": 1374.0,
+"small": 3,
+"games": 10
+}
+},
+"cooking shop": {
+"us": {
+"ours": null,
+"found": 181,
+"half": 5385.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 5800.0,
+"small": 0,
+"games": 10
+}
+},
+"cooking game": {
+"us": {
+"ours": null,
+"found": 188,
+"half": 159325.0,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 173,
+"half": 6273.0,
+"small": 1,
+"games": 10
+}
+},
+"cooking truck": {
+"us": {
+"ours": 19,
+"found": 185,
+"half": 4142.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": 52,
+"found": 176,
+"half": 1381.5,
+"small": 3,
+"games": 10
+}
+},
+"cooking chef": {
+"us": {
+"ours": null,
+"found": 184,
+"half": 19968.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 185,
+"half": 3907.0,
+"small": 3,
+"games": 10
+}
+},
+"cooking rush": {
+"us": {
+"ours": null,
+"found": 176,
+"half": 42999.0,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 175,
+"half": 583.0,
+"small": 4,
+"games": 10
+}
+},
+"cooking asmr": {
+"us": {
+"ours": null,
+"found": 184,
+"half": 27.5,
+"small": 6,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 17.5,
+"small": 6,
+"games": 10
+}
+},
+"bakery game": {
+"us": {
+"ours": null,
+"found": 187,
+"half": 3540.5,
+"small": 2,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 192,
+"half": 510.0,
+"small": 2,
+"games": 10
+}
+},
+"bakery cafe": {
+"us": {
+"ours": null,
+"found": 185,
+"half": 914.5,
+"small": 0,
+"games": 3
+},
+"ph": {
+"ours": 140,
+"found": 182,
+"half": 765.0,
+"small": 1,
+"games": 8
+}
+},
+"sweet bakery": {
+"us": {
+"ours": 85,
+"found": 177,
+"half": 5549.5,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 182,
+"half": 4.5,
+"small": 7,
+"games": 9
+}
+},
+"happy bakery": {
+"us": {
+"ours": null,
+"found": 190,
+"half": 7289.0,
+"small": 0,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 181,
+"half": 616.5,
+"small": 2,
+"games": 10
+}
+},
+"tiny bakery": {
+"us": {
+"ours": null,
+"found": 165,
+"half": 6051.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 142,
+"half": 230.0,
+"small": 1,
+"games": 10
+}
+},
+"little bakery": {
+"us": {
+"ours": null,
+"found": 165,
+"half": 575.5,
+"small": 2,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 53,
+"half": 26.5,
+"small": 5,
+"games": 6
+}
+},
+"kawaii bakery": {
+"us": {
+"ours": null,
+"found": 172,
+"half": 2717.0,
+"small": 0,
+"games": 5
+},
+"ph": {
+"ours": null,
+"found": 47,
+"half": 134.5,
+"small": 4,
+"games": 9
+}
+},
+"bakery chef": {
+"us": {
+"ours": null,
+"found": 174,
+"half": 6238.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 181,
+"half": 891.0,
+"small": 1,
+"games": 10
+}
+},
+"bakery cooking": {
+"us": {
+"ours": null,
+"found": 171,
+"half": 6446.0,
+"small": 2,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 176,
+"half": 1600.0,
+"small": 2,
+"games": 9
+}
+},
+"bakery maker": {
+"us": {
+"ours": null,
+"found": 171,
+"half": 1150.0,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 170,
+"half": 14.5,
+"small": 7,
+"games": 8
+}
+},
+"bakery owner": {
+"us": {
+"ours": null,
+"found": 171,
+"half": 4140.0,
+"small": 0,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 9,
+"half": 0,
+"small": 6,
+"games": 6
+}
+},
+"baking game": {
+"us": {
+"ours": null,
+"found": 178,
+"half": 99039.5,
+"small": 0,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 167,
+"half": 2080.5,
+"small": 1,
+"games": 8
+}
+},
+"baking sim": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 3793.0,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 39,
+"half": 4012.5,
+"small": 3,
+"games": 9
+}
+},
+"baking simulator": {
+"us": {
+"ours": null,
+"found": 177,
+"half": 5946.0,
+"small": 0,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 169,
+"half": 359.0,
+"small": 5,
+"games": 10
+}
+},
+"baking shop": {
+"us": {
+"ours": null,
+"found": 156,
+"half": 820.5,
+"small": 0,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 155,
+"half": 684.5,
+"small": 2,
+"games": 7
+}
+},
+"baking cafe": {
+"us": {
+"ours": null,
+"found": 172,
+"half": 622.0,
+"small": 2,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 167,
+"half": 4687.5,
+"small": 2,
+"games": 8
+}
+},
+"cute baking": {
+"us": {
+"ours": null,
+"found": 156,
+"half": 1983.0,
+"small": 1,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 108,
+"half": 35.5,
+"small": 6,
+"games": 9
+}
+},
+"bake and serve": {
+"us": {
+"ours": null,
+"found": 161,
+"half": 9359.5,
+"small": 0,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 106,
+"half": 9.0,
+"small": 7,
+"games": 10
+}
+},
+"chef game": {
+"us": {
+"ours": null,
+"found": 191,
+"half": 43313.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 183,
+"half": 5174.5,
+"small": 1,
+"games": 10
+}
+},
+"chef simulator": {
+"us": {
+"ours": null,
+"found": 176,
+"half": 107.0,
+"small": 5,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 185,
+"half": 265.0,
+"small": 4,
+"games": 10
+}
+},
+"cute chef": {
+"us": {
+"ours": null,
+"found": 172,
+"half": 4815.5,
+"small": 1,
+"games": 9
+},
+"ph": {
+"ours": 59,
+"found": 168,
+"half": 147.5,
+"small": 4,
+"games": 10
+}
+},
+"kawaii chef": {
+"us": {
+"ours": null,
+"found": 171,
+"half": 2348.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 42,
+"half": 95.5,
+"small": 5,
+"games": 10
+}
+},
+"little chef": {
+"us": {
+"ours": null,
+"found": 173,
+"half": 5.5,
+"small": 5,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 179,
+"half": 0.0,
+"small": 8,
+"games": 9
+}
+},
+"cute kitchen": {
+"us": {
+"ours": null,
+"found": 170,
+"half": 3617.5,
+"small": 1,
+"games": 8
+},
+"ph": {
+"ours": 70,
+"found": 174,
+"half": 189.0,
+"small": 4,
+"games": 8
+}
+},
+"kawaii kitchen": {
+"us": {
+"ours": null,
+"found": 172,
+"half": 24012.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 33,
+"half": 143.0,
+"small": 3,
+"games": 9
+}
+},
+"kitchen simulator": {
+"us": {
+"ours": null,
+"found": 182,
+"half": 3589.0,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 193,
+"half": 379.5,
+"small": 3,
+"games": 10
+}
+},
+"tiny kitchen": {
+"us": {
+"ours": null,
+"found": 167,
+"half": 5480.0,
+"small": 2,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 214.0,
+"small": 2,
+"games": 9
+}
+},
+"cute coffee": {
+"us": {
+"ours": null,
+"found": 190,
+"half": 1589.5,
+"small": 2,
+"games": 4
+},
+"ph": {
+"ours": 59,
+"found": 170,
+"half": 1686.5,
+"small": 3,
+"games": 10
+}
+},
+"barista sim": {
+"us": {
+"ours": null,
+"found": 177,
+"half": 561.5,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 46,
+"half": 38.5,
+"small": 7,
+"games": 9
+}
+},
+"coffee maker": {
+"us": {
+"ours": null,
+"found": 178,
+"half": 28.0,
+"small": 6,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 143,
+"half": 1454.0,
+"small": 4,
+"games": 10
+}
+},
+"coffee truck": {
+"us": {
+"ours": null,
+"found": 190,
+"half": 10684.0,
+"small": 1,
+"games": 1
+},
+"ph": {
+"ours": 10,
+"found": 64,
+"half": 61.5,
+"small": 4,
+"games": 9
+}
+},
+"coffee shop tycoon": {
+"us": {
+"ours": null,
+"found": 182,
+"half": 757.5,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 189,
+"half": 65.5,
+"small": 7,
+"games": 10
+}
+},
+"dessert cafe": {
+"us": {
+"ours": 79,
+"found": 168,
+"half": 43.0,
+"small": 2,
+"games": 5
+},
+"ph": {
+"ours": 37,
+"found": 148,
+"half": 205.0,
+"small": 2,
+"games": 6
+}
+},
+"cute dessert": {
+"us": {
+"ours": null,
+"found": 146,
+"half": 32775.0,
+"small": 1,
+"games": 8
+},
+"ph": {
+"ours": 39,
+"found": 171,
+"half": 5.0,
+"small": 8,
+"games": 10
+}
+},
+"kawaii dessert": {
+"us": {
+"ours": null,
+"found": 156,
+"half": 3625.5,
+"small": 0,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 77,
+"half": 5.0,
+"small": 8,
+"games": 10
+}
+},
+"dessert simulator": {
+"us": {
+"ours": null,
+"found": 162,
+"half": 2197.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 151,
+"half": 697.0,
+"small": 2,
+"games": 10
+}
+},
+"cute restaurant": {
+"us": {
+"ours": null,
+"found": 170,
+"half": 10502.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": 109,
+"found": 166,
+"half": 5923.0,
+"small": 1,
+"games": 10
+}
+},
+"restaurant sim": {
+"us": {
+"ours": null,
+"found": 177,
+"half": 13929.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 167,
+"half": 359.5,
+"small": 3,
+"games": 10
+}
+},
+"restaurant simulator": {
+"us": {
+"ours": null,
+"found": 192,
+"half": 4016.0,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 192,
+"half": 150.5,
+"small": 5,
+"games": 10
+}
+},
+"restaurant tycoon": {
+"us": {
+"ours": null,
+"found": 196,
+"half": 20537.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 4313.0,
+"small": 1,
+"games": 10
+}
+},
+"food truck chef": {
+"us": {
+"ours": 58,
+"found": 164,
+"half": 493.0,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": 41,
+"found": 153,
+"half": 329.0,
+"small": 5,
+"games": 10
+}
+},
+"food truck cooking": {
+"us": {
+"ours": 46,
+"found": 165,
+"half": 940.0,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": 38,
+"found": 152,
+"half": 1740.5,
+"small": 2,
+"games": 10
+}
+},
+"food truck restaurant": {
+"us": {
+"ours": 59,
+"found": 165,
+"half": 940.0,
+"small": 2,
+"games": 7
+},
+"ph": {
+"ours": 35,
+"found": 165,
+"half": 1740.5,
+"small": 2,
+"games": 10
+}
+},
+"cute food truck": {
+"us": {
+"ours": 16,
+"found": 163,
+"half": 44.5,
+"small": 1,
+"games": 3
+},
+"ph": {
+"ours": 5,
+"found": 15,
+"half": 113.0,
+"small": 4,
+"games": 10
+}
+},
+"kawaii food truck": {
+"us": {
+"ours": null,
+"found": 154,
+"half": 76.0,
+"small": 1,
+"games": 2
+},
+"ph": {
+"ours": null,
+"found": 5,
+"half": 102,
+"small": 2,
+"games": 5
+}
+},
+"food truck story": {
+"us": {
+"ours": null,
+"found": 165,
+"half": 165.5,
+"small": 2,
+"games": 4
+},
+"ph": {
+"ours": null,
+"found": 26,
+"half": 2804.0,
+"small": 2,
+"games": 10
+}
+},
+"street food simulator": {
+"us": {
+"ours": null,
+"found": 182,
+"half": 490.0,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 178,
+"half": 62.5,
+"small": 5,
+"games": 10
+}
+},
+"cafe sim": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 2683.0,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 175,
+"half": 3126.5,
+"small": 3,
+"games": 9
+}
+},
+"cafe manager": {
+"us": {
+"ours": null,
+"found": 184,
+"half": 1187.5,
+"small": 1,
+"games": 7
+},
+"ph": {
+"ours": 173,
+"found": 184,
+"half": 20.5,
+"small": 3,
+"games": 7
+}
+},
+"cafe owner": {
+"us": {
+"ours": null,
+"found": 187,
+"half": 6811.5,
+"small": 1,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 192,
+"half": 1037.0,
+"small": 2,
+"games": 10
+}
+},
+"cafe game": {
+"us": {
+"ours": null,
+"found": 191,
+"half": 19664.0,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 178,
+"half": 510.0,
+"small": 3,
+"games": 10
+}
+},
+"kawaii cafe": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 6788.0,
+"small": 1,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 696.5,
+"small": 1,
+"games": 10
+}
+},
+"kawaii games": {
+"us": {
+"ours": null,
+"found": 185,
+"half": 6969.5,
+"small": 2,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 1609.5,
+"small": 1,
+"games": 9
+}
+},
+"cute games": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 113508.0,
+"small": 0,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 163,
+"half": 3820.5,
+"small": 2,
+"games": 9
+}
+},
+"aesthetic games": {
+"us": {
+"ours": null,
+"found": 187,
+"half": 26902.0,
+"small": 0,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 180,
+"half": 6568.0,
+"small": 1,
+"games": 9
+}
+},
+"cozy game": {
+"us": {
+"ours": null,
+"found": 197,
+"half": 29542.5,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 53.5,
+"small": 6,
+"games": 10
+}
+},
+"cozy life": {
+"us": {
+"ours": null,
+"found": 190,
+"half": 766.5,
+"small": 1,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 195,
+"half": 9.5,
+"small": 5,
+"games": 8
+}
+},
+"management sim": {
+"us": {
+"ours": null,
+"found": 192,
+"half": 1414.5,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 195,
+"half": 148.5,
+"small": 5,
+"games": 10
+}
+},
+"time management": {
+"us": {
+"ours": null,
+"found": 188,
+"half": 25672.0,
+"small": 0,
+"games": 0
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 672.0,
+"small": 0,
+"games": 0
+}
+},
+"serving game": {
+"us": {
+"ours": null,
+"found": 194,
+"half": 50467.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 193,
+"half": 2319.5,
+"small": 2,
+"games": 9
+}
+},
+"cafe restaurant game": {
+"us": {
+"ours": null,
+"found": 178,
+"half": 10184.0,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 5383.0,
+"small": 1,
+"games": 10
+}
+},
+"small cafe": {
+"us": {
+"ours": null,
+"found": 173,
+"half": 917.5,
+"small": 1,
+"games": 5
+},
+"ph": {
+"ours": null,
+"found": 140,
+"half": 163044.0,
+"small": 0,
+"games": 0
+}
+},
+"pastry shop": {
+"us": {
+"ours": null,
+"found": 165,
+"half": 217.0,
+"small": 1,
+"games": 5
+},
+"ph": {
+"ours": null,
+"found": 145,
+"half": 184.5,
+"small": 3,
+"games": 9
+}
+},
+"picnic cafe": {
+"us": {
+"ours": null,
+"found": 161,
+"half": 527.0,
+"small": 1,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 6,
+"half": 0.0,
+"small": 1,
+"games": 2
+}
+},
+"sweet shop": {
+"us": {
+"ours": null,
+"found": 169,
+"half": 18.5,
+"small": 3,
+"games": 4
+},
+"ph": {
+"ours": null,
+"found": 189,
+"half": 49.5,
+"small": 3,
+"games": 5
+}
+},
+"candy shop": {
+"us": {
+"ours": null,
+"found": 153,
+"half": 22.0,
+"small": 3,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 140,
+"half": 3.0,
+"small": 7,
+"games": 8
+}
+},
+"treat shop": {
+"us": {
+"ours": null,
+"found": 166,
+"half": 65435.0,
+"small": 2,
+"games": 3
+},
+"ph": {
+"ours": null,
+"found": 133,
+"half": 196.5,
+"small": 4,
+"games": 5
+}
+},
+"snack shop": {
+"us": {
+"ours": null,
+"found": 163,
+"half": 5404.5,
+"small": 1,
+"games": 3
+},
+"ph": {
+"ours": null,
+"found": 170,
+"half": 5.5,
+"small": 5,
+"games": 6
+}
+},
+"food stall": {
+"us": {
+"ours": null,
+"found": 184,
+"half": 2922.0,
+"small": 3,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 183,
+"half": 398.5,
+"small": 4,
+"games": 10
+}
+}
+},
+"popularity_us": {
+"cozy game": {
+"score": 21,
+"source": "Apple Ads"
+},
+"cooking game": {
+"score": 26,
+"source": "Apple Ads"
+},
+"food game": {
+"score": 26,
+"source": "Apple Ads"
+},
+"aesthetic games": {
+"score": 36,
+"source": "estimate 15-64"
+},
+"kawaii": {
+"score": 28,
+"source": "estimate 9-43"
+},
+"kawaii games": {
+"score": 20,
+"source": "estimate 8-43"
+},
+"happy cooking": {
+"score": 19,
+"source": "estimate 8-43"
+},
+"sweet bakery": {
+"score": 11,
+"source": "estimate 5-35"
+},
+"cooking truck": {
+"score": 19,
+"source": "estimate 8-43"
+},
+"cooking cafe": {
+"score": 20,
+"source": "estimate 8-43"
+},
+"cooking chef": {
+"score": 21,
+"source": "estimate 5-49"
+},
+"cooking shop": {
+"score": 24,
+"source": "estimate 5-52"
+},
+"cooking asmr": {
+"score": 20,
+"source": "estimate 8-43"
+},
+"barista game": {
+"score": 13,
+"source": "estimate 5-37"
+},
+"restaurant game": {
+"score": 33,
+"source": "estimate 13-47"
+},
+"serving games": {
+"score": 33,
+"source": "estimate 11-61"
+},
+"bakery game": {
+"score": 13,
+"source": "estimate 5-36"
+},
+"cafe game": {
+"score": 12,
+"source": "estimate 5-35"
+},
+"cozy cooking games": {
+"score": 18,
+"source": "estimate 7-42"
+},
+"cute cooking games": {
+"score": 18,
+"source": "estimate 7-42"
+}
+}
+}
