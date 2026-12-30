@@ -88,6 +88,10 @@ the archives of store-released builds only.
    version's texts with the edits and sets What's New. App Store Connect copies the screenshots and previews over.
 3. `python3 -I Docs/tools/asc_release.py <ver> build <n>`: attaches a `VALID` build of that version.
 4. `python3 -I Docs/tools/asc_release.py <ver> whatsnew <file>`: only if the owner's words change after `create`.
+4a. **Name, line below, more language pages** (from 2026.12.30; only what the owner picked, `Docs/plan.md` section 7 holds the row for it): `NAME`, `SUBTITLE`, `KEYWORDS`
+   and `PAGES` at the top of the script, then `asc_release.py <ver> subtitle` (name and line of the US page, on the app info being edited) and `asc_release.py <ver> page en-GB`
+   (makes or updates that language: description, promotional text, What's New and links as the US page, its own keywords, name and line; no pictures of its own, so the US ones show).
+   `whatsnew` writes every language page. A name must be free in its language (Apple answers 409 if not) and at most 30 letters.
 5. `python3 -I Docs/tools/asc_release.py <ver> auto`: release by itself once approved (AFTER_APPROVAL), when the owner
    wants that (they did for 2026.11.20 and 2026.11.24). Without it the version waits for `release`.
 6. `python3 -I Docs/tools/asc_release.py <ver> submit`: creates (or reuses) the review submission and submits.

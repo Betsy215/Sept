@@ -27,7 +27,9 @@ submission, release or store-text change needs the owner's yes again.**
 
 **With Apple: the icon-only product page test,** sent again 30 December 2026, 8:32 am PST (`asc_ppo.py status --icons`). The App Store event "Winter Cabin Cafe Opens" is on the store until 27 January 2027.
 
-**On the branch and on TestFlight as 2026.12.30 (0), for the next release** (the owner, 30 December: "we can start another release"; all changes approved 30 December): the ten small fixes of the second scan (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), shop prices about double and chapter 2 a little more patient (`Docs/balance-20-days.md` Round 6). Store changes for it wait on card `mk44` (name, subtitle, keywords, an "English (UK)" page, an earlier rating question).
+**Built and waiting for the owner's yes in chat: release 2026.12.30, store build (1)** (`7915c722`; test build (0) is on TestFlight too). In it: the ten small fixes of the second scan (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), shop prices about double and chapter 2 a little more patient (`Docs/balance-20-days.md` Round 6). On the store with it (the owner's note and ticks on the report, 30 December): the US name "Cozy Cooking: Food Truck Cafe" with "Cute Relaxing Bakery Simulator", new hidden words, a new English (UK) page "Food Truck Cafe Simulator" for all other countries, What's New `store_texts/whatsnew_2026-12-30.txt`, reviewer notes `review_notes_next.txt`. Steps after the yes: `asc_release.py 2026.12.30 create`, `subtitle`, `page en-GB`, `build 1`, `reviewnotes`, `auto`, header check, `submit`.
+
+**The standing plan until chapter 4** (owner, 30 December 2026: monitoring, marketing with impressions first, balance; no other work): **`Docs/plan.md`**. Read it with this file; keep it up to date.
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
