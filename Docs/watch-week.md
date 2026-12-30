@@ -20,7 +20,7 @@ on the report for me to review. We can do this ... a few times a day and for sev
 | --- | --- | --- |
 | 10 am | **Numbers:** the last whole UTC day (`Docs/analysis.md`), Apple's reviews | report, Analysis |
 | 3 pm | **Balance:** the day's topic below, player by player | report, Current, card `bal40` |
-| 8 pm | **Marketing:** the day's topic below | report, Marketing, card `mk44` (`mk40` until 30 December) |
+| 8 pm | **Marketing:** the day's topic below | report, Marketing, card `mk47` (`mk44` on 30 December, `mk40` before) |
 
 | Day | Balance, 3 pm | Marketing, 8 pm |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ prove percentages. Say so with every number.
    theirs to decide: in Next, with boxes. Few words, plain, "now, then".
 4. One line in the log below; findings also in `Docs/analysis-log.md` (numbers) or here (marketing). Commit, push the branch, update the report. Nothing in chat but one line with the link.
 5. Signed out of App Store Connect or Unity: ask on Next, go on with what there is.
-6. Last round (5 January, evening): the summary card, delete the 3 pm and 8 pm jobs (the 10 am one goes on), ask the owner how to go on.
+6. Last round (5 January, evening): the summary card, delete the 3 pm and 8 pm jobs (the 10 am one goes on). How it goes on is decided: `Docs/plan.md`, approved by the owner on 30 December ("the plan is good, i will leave this project to you now"): the numbers daily, a review every Monday from 11 January.
 
 ## Asked at the start (report card `plan40`)
 
@@ -67,6 +67,8 @@ prove percentages. Say so with every number.
 | 30 Dec, 11:25 am-12:20 pm | Report note and chat | Note on `mk44`: "for item 1, go with your pick in this release, but i want a future plan so we can pick the best name based on analysis data, is there harm to change the app name back and forth? ... for 2, yes build it and I also want this in future plan so we monitor and change it dynamically. 3 no change. after day 3 is fine. for item 4 : i ticked. after all of these, when you are ready, submit this release"; ticks `mk.mk44.asia`, `mk.mk45.newshort`. Chat: keep a plan for monitoring, marketing and balance, expand the options, change it with player data; chapter 4 is the next big change, impressions first | **`Docs/plan.md`** (the standing plan; it takes over from this file on 6 January); store build 2026.12.30 (1) VALID; `asc_release.py` knows the name and a second language page; card `mk44` off, cards `rel46`, `plan46`, `qaname` on; the release waits for a yes typed in chat |
 
 | 30 Dec, 11:46-11:50 am | The owner in chat: "send it" | Version 2026.12.30 created with both pages, build (1), reviewer notes, release after approval; header E3 read on the version page (US 1 of 1; the UK page uses the US header and pictures) | **Submitted 11:48 am PST**, submission `28c9f434`; report: cards `rel46` off, MVP cleared |
+
+| 30 Dec, 12:15-12:40 pm | The owner: tick `cur.plan46.ok`; chat: "the plan is good, i will leave this project to you now, also add these to docs in case we lose this session. i will prediocally check in chat with you, you can continue to do things whenever you want to" | `Docs/plan.md` section 9 (for a new session: state, open asks, what comes, the jobs' texts); MANUAL; the three jobs made again with texts that name 2026.12.30 and the plan; the pointer in `Desktop/Sept/CLAUDE.md` | Card `plan46` off the report; baseline of search places saved (56 words, five countries) |
 
 
 ## Marketing findings

@@ -7,6 +7,11 @@ impression drives the most." In the report's note of the same hour: "i want a fu
 data, is there harm to change the app name back and forth? ... we already have osme plan for analysisp layer data etc, add this to that plan,
 so future releases we know what to do"; and for the page for Asia: "I also want this in future plan so we monitor and change it dynamically".
 
+**Approved by the owner on 30 December 2026**: they ticked "The plan is good" on report card `plan46` (12:15 pm PST) and wrote in chat: "the plan is
+good, i will leave this project to you now, also add these to docs in case we lose this session. i will prediocally check in chat with you, you can
+continue to do things whenever you want to". So: I work on this plan without waiting for them, at the hours I choose; they look into the chat now and
+then, and read the report. What needs their yes (section 2) still needs it. **A new session starts at section 9.**
+
 This file is that plan. It is Claude's to keep: brought up to date at every weekly review and whenever a read changes it (section 8 says what
 changed and why). How the numbers are read: `Docs/analysis.md`; the record: `Docs/analysis-log.md`; the balance record: `Docs/balance-20-days.md`;
 the release steps: `Docs/ios-testing-and-release.md`; the first week of rounds: `Docs/watch-week.md`.
@@ -32,6 +37,8 @@ In no country's top 100 free games, Simulation or Casual (read 30 December; `itu
 - **A yes typed in chat, each time:** anything on the store (a release, a name, a page, texts, pictures, an event, prices), any post or message,
   any account, any money. A tick or a note on the report decides WHAT; the yes in chat lets it go out.
 - **Only free things** (owner's tick, 30 December).
+- **"I will leave this project to you now"** (30 December) widens when and how much I work, not what may go out: the line above stands.
+  What waits for them goes to the report's Next, "You", and into one chat line, since they check the chat now and then.
 
 ## 3. The rhythm
 
@@ -39,7 +46,7 @@ In no country's top 100 free games, Simulation or Casual (read 30 December; `itu
 | --- | --- | --- |
 | Every day, 10 am Pacific | The numbers of the last whole UTC day (`Docs/analysis.md`) | report, Analysis; Player data notes |
 | To 5 January | Balance at 3 pm, marketing at 8 pm (`Docs/watch-week.md`) | report, cards `bal40`, Marketing |
-| From 6 January, every Monday (proposed 30 December, box `cur.plan46.monday`) | **The weekly review:** due reads of section 7, the balance triggers of section 6, the options of section 5 put in order again, this plan corrected | report: one card; section 8 here |
+| From 6 January, every Monday (first one 11 January; the day is my choice: the owner approved the plan, left the Monday box unticked and wrote "you can continue to do things whenever you want to") | **The weekly review:** due reads of section 7, the balance triggers of section 6, the options of section 5 put in order again, this plan corrected | report: one card; section 8 here |
 | About every four weeks, and only when a read says what to change | **A release:** at most one store change a page, the balance changes that are tested, fixes | report Next; the yes in chat |
 
 Every store change is an experiment: before it goes out it gets a row in section 7 with what it aims at, the numbers before and the day it is read.
@@ -182,3 +189,60 @@ Also running: the icon-only test (with Apple since 30 December), the App Store e
 | Day | Change | Why |
 | --- | --- | --- |
 | 30 December 2026 | The plan is made. Rating question stays after day 3. Names: two at once, by country | The owner's words above and their note on card `mk44` ("3 no change. after day 3 is fine", "go with your pick in this release") |
+| 30 December 2026, 12:15 pm | Approved; the project is left to me; a section for a new session (9) | The owner's tick `cur.plan46.ok` and their chat line (top of this file) |
+
+## 9. If the session is lost: a new session picks up here
+
+The owner asked for this on 30 December 2026 ("add these to docs in case we lose this session").
+
+**Where to work and what to read.** `/Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow` (branch `worktree-recipe-flow`; `FoodTruckCafe/` itself
+is main and far behind). There: `Docs/MANUAL.md` section 1 (state, the owner's rules), this file, `Docs/watch-week.md` (to 5 January 2027), `Docs/analysis.md`.
+The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-page-aso` say the same in short.
+
+**The state on 30 December 2026, 12:30 pm PST.**
+
+- Live: 2026.12.29 (0). With Apple, neither approved yet: **release 2026.12.30 (1)** (submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`, releases itself) and
+  **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
+- Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
+  under their own name: asked again on 2 January with a finished draft; (3) the report's Q&A card `qaname` (name changes) is not ticked yet.
+- The report: Next and Q&A as above, Current empty, MVP empty, Marketing empty until the 8 pm round (card `mk47`).
+
+**When 2026.12.30 is live** (`asc_release.py 2026.12.30 status` says READY_FOR_SALE):
+
+1. The header: the live version page shows "1 of 1 Header Asset" (own Chrome tab, never the owner's). If not: `header_E3_upload.png` again and Publish (the owner's
+   standing yes covers that same header only).
+2. The name each country shows: `https://itunes.apple.com/lookup?id=6755611355&country=us` (then `gb`, `ph`, `ca`, `au`), field `trackName`. Canada and Australia
+   were not verified beforehand: write into section 7 which name they got.
+3. Section 7: the live day; the read day is 28 days later. `python3 -I Docs/tools/analysis/ranks.py` once a day for a week, then weekly.
+4. `Docs/MANUAL.md` section 1, the release record in `Docs/ios-testing-and-release.md` section 6, `Docs/analysis-log.md` section 2, `Docs/TODO.md`, the report's
+   first line and Next, the memory `handoff-xmas-release`. One chat line to the owner.
+
+**What comes, in order.** To 5 January: the topics of `Docs/watch-week.md`; 5 January: the two summaries, the 3 pm and 8 pm jobs deleted. From 11 January: the Monday
+review (section 3). About 20 January: a proposal for the next store event, since the cabin event ends on 27 January (an event needs the yes in chat and Apple's
+review). 28 days after 2026.12.30 went live: the read of both names (4.3), one card, and with it the proposal for the next release (the yes in chat). Chapter 4:
+only when the owner starts it.
+
+**The jobs.** They live only inside a session and end by themselves after 30 days: `CronList`, and create what is missing with `CronCreate` and the texts below
+(local time; they fire up to 30 minutes late).
+
+`31 9 * * *`, every day, with the weekly review on Mondays:
+
+```
+Food Truck Cafe, daily NUMBERS round, about 10 am Pacific. The owner approved the plan on 30 December 2026 ("the plan is good, i will leave this project to you now ... you can continue to do things whenever you want to"): read Docs/plan.md sections 2, 3, 6, 7 and 9 first; to 5 January 2027 also Docs/watch-week.md. Work in /Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow, not main. Follow Docs/analysis.md: the last WHOLE UTC day (4 pm to 4 pm Pacific, 5 pm in summer time), not the day still running; all checks C1-C10, real counts and per 1,000 impressions, players by app version. Read the report's ticks first and act on them, replace the Analysis card with the newest one, keep the important notes on the Player data page (Docs/player-data/notes.json, players.py), add the entry, rows and findings to Docs/analysis-log.md, update only the changed files of the report, commit and push the branch. Watch the balance triggers of Docs/plan.md section 6 (the shop prices doubled with 2026.12.30: read the first ten players past day 6) and the downloads.
+On a Monday from 11 January 2027 also the weekly review of Docs/plan.md section 3: the due reads of section 7, the triggers of section 6, the options of section 5 in order again, the plan corrected (section 8), one card on the report.
+Change nothing in the store beyond the next lines; anything else on the store, any post, message, account or money needs a yes the owner types in chat. If a site is signed out, ask the owner on the report to sign in and go on with the rest.
+Look once at Apple: `python3 -I Docs/tools/asc_release.py 2026.12.30 status` (submitted 30 December 2026, 11:48 am PST, releases itself once approved; the owner's yes in chat, "send it"). When it is live, do the list "When 2026.12.30 is live" in Docs/plan.md section 9. `python3 -I Docs/tools/asc_ppo.py status --icons` (the icon-only test, id d4ed33ee-dbbf-4d30-ab92-19b8a10645c6, with Apple since 30 December 2026): approved without a startDate: `asc_ppo.py start --icons` (the owner's yes of 28 December 2026). `python3 -I Docs/tools/asc_event.py status` (event 6851866704, to 27 January 2027). Still waiting: one short line. Approved or running: the report's Next "Me" and Marketing lines, the docs, the memories handoff-xmas-release and icon-product-page-test. Rejected: Apple's words (read only) and a proposal in the report's Next; send nothing again without the owner's word. NEVER use `asc_release.py cancel` (it cancels every waiting submission). This job ends by itself after 30 days: on its last run create it again with the text in Docs/plan.md section 9. In chat one line with the link.
+```
+
+`33 14 * * *`, to 5 January 2027:
+
+```
+Food Truck Cafe, daily BALANCE round, about 3 pm Pacific, to 5 January 2027 (the owner, chat, 29 December 2026: "monitor the player data, try to analyze our game balance ... a few times a day and for several days"; 30 December: "the plan is good, i will leave this project to you now"). Work in /Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow, not main. Read Docs/watch-week.md first (rules, today's balance topic, "How a round goes"), Docs/plan.md section 6 and Docs/balance-20-days.md. Report ticks first and act on them. Do today's topic with the real players' data (Unity SQL page, Docs/analysis.md) and, where it helps, the robot in the worktree's own window-less editor (never the owner's editor); balance numbers may be tried on the branch, tested and told as now -> then. Nothing on the store, no release, no post, no money. Write the one card `bal40` in the report's Current (newest finding on top, older days one line each, few plain words, a small chart or picture where it helps), the log line in Docs/watch-week.md, findings in Docs/analysis-log.md or Docs/balance-20-days.md; commit, push the branch, update only the changed files of the report. A question only when it is the owner's to decide: in Next, with boxes. In chat one line with the link. On 5 January 2027 write the summary; after that date do nothing and delete this job: the balance goes on in the Monday review (Docs/plan.md section 3).
+```
+
+`33 19 * * *`, to 5 January 2027:
+
+```
+Food Truck Cafe, daily MARKETING round, about 8 pm Pacific, to 5 January 2027 (the owner, chat, 29 December 2026: "try to come up with ways of marketing improvements ... a few times a day and for several days"; 30 December: "we just monitor and see how to improve marketing, how to improve impression, because impression drives the most"). Work in /Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow, not main. Read Docs/watch-week.md first (rules, today's marketing topic, "How a round goes"), Docs/plan.md sections 4, 5 and 7 and the memory app-store-page-aso. Report ticks first and act on them. Do today's topic: research on the web (sources with links; no project or person names and no personal details in searches or AI briefs), Apple's numbers when signed in, `python3 -I Docs/tools/analysis/ranks.py` (once a day at most). Drafts only: nothing on the store, no post, no message, no account, no money; each of those needs a yes the owner types in chat. Write the one card `mk47` in the report's Marketing (newest finding on top, older days one line each, few plain words, a picture or small chart where it helps; store texts never name counts of chapters or days and never promise what is not in the game), the log line and the findings in Docs/watch-week.md, a new or moved option in Docs/plan.md section 5; commit, push the branch, update only the changed files of the report. A question only when it is the owner's to decide: in Next, with boxes. In chat one line with the link. On 5 January 2027 write the summary with at most five proposals, best first, then delete the 3 pm and 8 pm jobs (CronList). Do not ask how to go on: the owner approved Docs/plan.md on 30 December 2026; the daily numbers go on, with the weekly review on Mondays.
+```
+

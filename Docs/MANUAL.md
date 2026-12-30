@@ -29,13 +29,13 @@ submission, release or store-text change needs the owner's yes again.**
 
 **With Apple: release 2026.12.30, store build (1), submitted 30 December 2026, 11:48 am PST on the owner's "send it"; it releases itself once approved** (`asc_release.py 2026.12.30 status`; record: `Docs/ios-testing-and-release.md` section 6). In it: shop prices about double, chapter 2 a little more patient, ten small fixes. **On the store with it, for the first time two names:** the US page "Cozy Cooking: Food Truck Cafe" / "Cute Relaxing Bakery Simulator", and a new English (UK) page "Food Truck Cafe Simulator" / "Cute Bakery & Cookie Maker" for all other countries. When it is live: header check, the names by country, the live day into `Docs/plan.md` section 7.
 
-**The standing plan until chapter 4** (owner, 30 December 2026: monitoring, marketing with impressions first, balance; no other work): **`Docs/plan.md`**. Read it with this file; keep it up to date.
+**The standing plan until chapter 4** (owner, 30 December 2026: monitoring, marketing with impressions first, balance; no other work): **`Docs/plan.md`**. Read it with this file; keep it up to date. **Approved the same day, and the project left to Claude:** "the plan is good, i will leave this project to you now ... i will prediocally check in chat with you, you can continue to do things whenever you want to". Store, posts, accounts and money still need their yes typed in chat. **A new session starts at `Docs/plan.md` section 9** (state, what is open, what comes, the scheduled jobs with their full texts).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
    `worktree-recipe-flow`), NOT in `FoodTruckCafe/`, whose files are the old game (2026.12.17) until it is pulled.
 2. **The rounds.** The 10 am numbers (`31 9 * * *`, the last whole UTC day; owner, 28 December 2026; `Docs/analysis.md`) and, from 29 December 2026 to 5 January 2027, a balance round
-   (`33 14 * * *`) and a marketing round (`33 19 * * *`) live only inside a session: run `CronList` and create them again. Plan, rules and log: **`Docs/watch-week.md`** (owner: development pauses, "I'm gonna leave this project to you").
+   (`33 14 * * *`) and a marketing round (`33 19 * * *`) live only inside a session: run `CronList` and create them again (their full texts: `Docs/plan.md` section 9). Plan, rules and log: **`Docs/watch-week.md`** (owner: development pauses, "I'm gonna leave this project to you").
 3. **Report.** Edit `Docs/tools/report_page/index.html` by hand and update the artifact with only the changed files.
    The helper that wrote the 23-24 December regions (`report_night.py`) was a scratch script and is gone.
 4. **Answers.** The owner reads the report, not the chat (rule 3).
