@@ -70,6 +70,8 @@ prove percentages. Say so with every number.
 
 | 30 Dec, 12:15-12:40 pm | The owner: tick `cur.plan46.ok`; chat: "the plan is good, i will leave this project to you now, also add these to docs in case we lose this session. i will prediocally check in chat with you, you can continue to do things whenever you want to" | `Docs/plan.md` section 9 (for a new session: state, open asks, what comes, the jobs' texts); MANUAL; the three jobs made again with texts that name 2026.12.30 and the plan; the pointer in `Desktop/Sept/CLAUDE.md` | Card `plan46` off the report; baseline of search places saved (56 words, five countries) |
 
+| 30 Dec, 2:20-2:45 pm | The owner in chat: "i will review this project's report once a day, around noon time. so i still want you to do daily analysis so i can see the game performance."; tick `qa.qaname.clear` | `glance.py` and its charts in Analysis; the 10 am job finishes before 11:45; docs | Card `qaname` off |
+
 
 ## Marketing findings
 

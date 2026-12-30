@@ -106,6 +106,10 @@ Until 5 January 2027 two more rounds a day, balance at 3 pm and marketing at 8 p
   offline play. Apple's finished day was there at every morning read, the earliest 17:00-17:06 UTC (9 am Pacific in winter); before that
   nobody has looked, and Apple's help names no hour. Read then, a day changed later by one or two people at most (363 to 365, 567 to 568).
 - 10 am Pacific is 18:00 UTC in winter and 17:00 UTC in summer time: inside what was seen, both halves of the year.
+- **On the report before 11:45 am, every day, with no end date** (owner, 30 December 2026: "i will review this project's report once a day, around noon time. so i
+  still want you to do daily analysis so i can see the game performance"). The Analysis section always shows **the two-week charts** (saw the game, downloaded, finished
+  day 1, ad income): write the day's row into table 3.2 of the record, a release day's note beginning "**<version> live at ...**", then run
+  `python3 -I Docs/tools/analysis/glance.py`. They stay when the owner ticks the day's card away. `glance.py show` prints the week sums for the card.
 - **Only the whole day** goes into the card and the tables; the day still running only when the owner asks for today.
 - The same job looks once at Apple's open reviews (`asc_ppo.py status`, `asc_event.py status`); the hourly watch was stopped on the
   owner's word on 28 December 2026 ("we don't need to do hourly watch for the review").
