@@ -71,6 +71,7 @@ Needed to read every table: a jump or a drop is usually one of these.
 | 29 Dec, 10:27 pm | **2026.12.29 live** (30 December 06:27 UTC; about 8 hours after the submission). 2026.12.28 was live for 12.5 hours. Balance, ads and store page unchanged: read both versions together |
 | 29 Dec night | **The App Store event "Winter Cabin Cafe Opens" is on the store** (`PUBLISHED`, first seen 30 December, 8:31 am; still waiting on 29 December, 8:03 pm), until 27 January 14:00 UTC. A new card on our page and maybe in search: look for its own source in Apple's numbers from 30 December UTC on |
 | 30 Dec, 8:32 am | The icon-only test sent to Apple's review again (16:32 UTC). Every visitor sees A until it starts |
+| 30 Dec, about 9:20 am | **The owner tests the App Store version (2026.12.29) on their own phone** (told in chat). Their ids are left out of all player counts; a fresh install would bring a new id: look for one from about this time. Ads in the store version are real, so theirs stand in Unity Ads' report and not in our counts (check C4) |
 
 The rating question is asked once, in the first shop after day 3 (`RatingPrompt`).
 
