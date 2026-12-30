@@ -323,3 +323,49 @@ no day stuck. **Nothing tuned.**
 - Against the aims in section 2: typical about two stars, three not usual: yes. Good: three on most days: yes. Slow: one, sometimes none, a replay gets
   them on: yes. Chapter 2 is the hardest for everybody.
 - **Watch:** nobody, robot or person, misses a star in chapter 3. Its first real days on 2026.12.28 decide whether its lines (or the 40 % for one star) go up.
+
+### Round 6, 30 December 2026: the shop lasts longer
+
+The owner, after a test play of the TestFlight copy (six days): "the price in shop is too low, so I was able to get one shop item every level ... The goal is we want player to be able to purchase, but
+not too fast ... I want you to increase the shop item by quite a lot ... I don't want to break the game balance"; then, while it was being worked out: "raise the price in everything , first day too"; "not just
+decoration, upgrades item also gets more expensive"; "if they lack moeny, they can watch ads to earn so it shouldn't block them anyway"; "if chapter 2 difficu;t, tune the patience is fine"; "we can tune each chapter seperately".
+So round 2's "the old card prices stay" is over.
+
+**The model says the same as the owner's play:** a good player (quick pace) owns 5.9 cards after 6 days, all twelve by day 12, chapter 2's by its day 5, chapter 3's by its day 5, and ends with about $ 9,600 unspent. Tool: `Docs/tools/balance20/shelf20.py`
+(four kinds of shoppers; the store's players bought the helpful cards first, looks last).
+
+| Coins | Was | Is |
+|---|---|---|
+| Yoga coach, Coffee plates, Small plant | 130, 160, 180 | 280, 300, 320 |
+| Rug, Kitchen top, rail, shelf (looks) | 140, 230, 260, 300 | 350, 650, 750, 850 |
+| Flower pot | 360 | 480 |
+| Coffee machine, Second oven, Chef, Third oven | 260, 240, 290, 240 | 500, 500, 600, 600 |
+| Cups 4, 5, 6; Bigger batch; Faster waffles | 100, 160, 220; 280; 240 | 180, 280, 380; 420; 500 |
+| Extra mug, Big tray, Baking sheet; Winter dolls, Snow globe | 100, 150, 150; 140, 160 | 300, 350, 400; 650, 800 |
+| Candies; one star | 90; 700 | 130; 1,000 |
+
+Cards in all (without candies and the star): $ 4,490 -> 10,440. Doors ($ 500, $ 1,000), star shop, star lines, clocks: unchanged. **Chapter 2's patience 5 -> 5.5 s** (`Assets/Entity/Level17Data` to `Level32Data`, `orderDisplayTime`).
+
+| Model, 150 games | Quick | Steady | Real | Slow |
+|---|---|---|---|---|
+| Cards after 6 / 20 / 40 days, was | 5.9 / 12 / 17 | 5.4 / 12 / 17 | 5.0 / 12 / 17 | |
+| is | 3.0 / 9.0 / 17 | 3.0 / 8.1 / 16.7 | 2.3 / 6.9 / 14.9 | 6.5 after 20 |
+| Every card bought on day (of 60), was -> is | 45 -> 48 | 45 -> 50 | 45 -> 59 | 45 -> never |
+| Stars a day, chapter 1 | 2.81 -> 2.77 | 2.47 -> 2.36 | 1.97 -> 1.82 | 0.86 -> 0.76 |
+| Chapter 2 | 2.81 -> 2.84 | 2.33 -> 2.35 | 1.54 -> 1.54 | 0.60 -> 0.53 |
+| Chapter 3 | 3.00 -> 3.00 | 2.75 -> 2.75 | 2.11 -> 2.15 | 0.66 -> 0.78 |
+| Days without a star, chapters 1 / 2, was | 0 / 0 % | 0 / 0 % | 0 / 9 % | 32 / 57 % |
+| is | 0 / 0 % | 0 / 0 % | 2 / 8 % | 40 / 61 % |
+| Doors, for one who saves from 25 stars on: chapter 2, 3 on day, was | 10, 28 | 11, 23 | 14, 29 | 23, 37 |
+| is | 11, 30 | 12, 25 | 14, 34 | 20, 48 |
+
+- **Which cards carry chapter 2** (`card_worth.py`, average pace, one card alone against none): each plant takes the days without a star from 45 to 30 %, the bigger batch to 31 %, waffles 37 %, Chef 39 %. So these went up least. Doubling everything alike gave
+  the average player 15 to 17 % days without a star in chapter 2.
+- **Patience tried for chapter 2:** 5.25 / 5.5 / 5.75 / 6 s: stars a day 1.52 / 1.55 / 1.60 / 1.95 at the real pace; 5.5 is today's difficulty, 6 a jump. For chapter 1's days 11 to 20, 5.5 s gives +0.01 and was left out.
+- **A player who buys every card before the door** waits long for chapter 3 now (the door's $ 1,000 competes with the shelf): real pace day 56, was 30. It is their choice, the map shows the price; watch it in the player data. $ 800 for the door
+  would save the savers about one day.
+- **A player who buys only looks first** has a hard chapter 2 (real pace 1.1 stars a day, was 1.5). No store player has done that so far.
+- **Asked on the report** (`cur.shop43`): the coin video 20 -> 40.
+- **Checked in the editor:** all 31 coin cards say on tag, popup and button what they cost (`Docs/tools/recipes/pricetags.cs`; the oven's tag, an object of its own in the scene, was forgotten at first and found on the picture); $ 299 does not buy the $ 300 plates;
+  $ 1,000 buys plates and oven and leaves $ 200; the $ 1000 tag fits.
+- **A robot at the real pace** plays chapters 1 and 2 with all of it (`driver_20.py p30real`, 30 December, from 9:49 am): result below.

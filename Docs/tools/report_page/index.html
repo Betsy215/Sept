@@ -87,7 +87,8 @@ img.zoomable{cursor:zoom-in}
 <div class="grid">
 <div class="who p1"><h3>You</h3>
 <p><b>One yes, typed in chat:</b> may I now delete the old files for good? You ticked yes on the card. I moved them to one folder on your Mac first, Desktop/Sept/To delete 2026-12-29, 48 GB; the space is free once they are gone. It cannot be undone.</p>
-<p><b>Your three questions, answered:</b> <a href="#qatrend">is the game getting better</a>, <a href="#qaimp">how to get more impressions</a>, <a href="#qacozy">why &ldquo;cozy&rdquo;</a>.</p>
+<p><b>To look at:</b> <a href="#shop43">the new shop prices</a>, each item before and after, with one pick. A test build with them? Say so in chat.</p>
+<p><b>Your questions, answered:</b> <a href="#qaads">why no ad up to day 6</a>, <a href="#qatrend">is the game getting better</a>, <a href="#qaimp">how to get more impressions</a>, <a href="#qacozy">why &ldquo;cozy&rdquo;</a>.</p>
 <p><b>One pick:</b> <a href="#mk40">a longer name in the store</a>. It is the first step to more impressions.</p>
 </div>
 <div class="who p2"><h3>Me</h3>
@@ -100,6 +101,14 @@ img.zoomable{cursor:zoom-in}
 <h2 id="qa"><span class="n">2</span>Q&amp;A</h2>
 <ul class="checks" style="margin:0 0 8px"><li><label><input type="checkbox" data-id="qa.clear"> <span>Clear: I have read this section</span></label></li></ul>
 <div id="qa-body">
+<div class="card" id="qaads">
+<p style="margin-top:0"><b>Why did you see no ad up to day 6? Because you played the TestFlight version.</b> <small>30 December</small></p>
+<p>It never shows ads between days, so that your testing does not count at the ad network. In the App Store version there is one before day 4, then before days 7, 10, 13, 16, 19 and 20.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="qa.ads30.ok"> <span><strong>Clear</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="qa.ads30.note" rows="2" placeholder="Your note"></textarea><button type="button" data-fbsend="qa.ads30.note">Submit</button></div><span class="fbsaved" data-fbsaved="qa.ads30.note"></span></li>
+</ul>
+</div>
 <div class="card" id="qatrend">
 <p style="margin-top:0"><b>Is the game getting better, impressions aside? Inside the game: yes, it looks so. The store page: the same as before.</b> <small>30 December</small></p>
 <p><b>Of 100 new players:</b></p>
@@ -162,9 +171,53 @@ img.zoomable{cursor:zoom-in}
 
 <h2 id="current"><span class="n">3</span>Current</h2>
 <!--INPROGRESS-->
-<p>Nothing open.</p>
+<div class="card" id="shop43">
+<style>
+#shop43 .prs{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:8px 12px;margin:6px 0 14px}
+#shop43 .pr{display:flex;align-items:center;gap:9px;line-height:1.3}
+#shop43 .pr i{flex:0 0 50px;height:50px;background:url(r30dec/shop43.webp) 0 0/auto 100% no-repeat}
+#shop43 .pr s{color:var(--soft)}
+#shop43 .nw{white-space:nowrap}
+</style>
+<p style="margin-top:0"><b>The shop: every price is up, about double.</b> <small>30 December. Built, for the next release.</small></p>
+<p>You were right: with the old prices, a good player buys one item a day and has all of chapter 1&rsquo;s shop by day 12.</p>
+<p style="margin:0"><b>Chapter 1</b></p>
+<div class="prs"><div class="pr"><i style="background-position:0.000% 0"></i><span>Yoga coach<br><span class="nw"><s>$130</s> &rarr; <b>$280</b></span></span></div><div class="pr"><i style="background-position:4.762% 0"></i><span>Coffee plates<br><span class="nw"><s>$160</s> &rarr; <b>$300</b></span></span></div><div class="pr"><i style="background-position:9.524% 0"></i><span>Small plant<br><span class="nw"><s>$180</s> &rarr; <b>$320</b></span></span></div><div class="pr"><i style="background-position:14.286% 0"></i><span>Rug<br><span class="nw"><s>$140</s> &rarr; <b>$350</b></span></span></div><div class="pr"><i style="background-position:19.048% 0"></i><span>Flower pot<br><span class="nw"><s>$360</s> &rarr; <b>$480</b></span></span></div><div class="pr"><i style="background-position:23.810% 0"></i><span>Coffee machine<br><span class="nw"><s>$260</s> &rarr; <b>$500</b></span></span></div><div class="pr"><i style="background-position:28.571% 0"></i><span>Second oven<br><span class="nw"><s>$240</s> &rarr; <b>$500</b></span></span></div><div class="pr"><i style="background-position:33.333% 0"></i><span>Chef<br><span class="nw"><s>$290</s> &rarr; <b>$600</b></span></span></div><div class="pr"><i style="background-position:38.095% 0"></i><span>Third oven<br><span class="nw"><s>$240</s> &rarr; <b>$600</b></span></span></div><div class="pr"><i style="background-position:42.857% 0"></i><span>Kitchen flowers<br><span class="nw"><s>$230</s> &rarr; <b>$650</b></span></span></div><div class="pr"><i style="background-position:47.619% 0"></i><span>Kitchen rail<br><span class="nw"><s>$260</s> &rarr; <b>$750</b></span></span></div><div class="pr"><i style="background-position:52.381% 0"></i><span>Kitchen shelf<br><span class="nw"><s>$300</s> &rarr; <b>$850</b></span></span></div></div>
+<p style="margin:0"><b>Chapter 2</b></p>
+<div class="prs"><div class="pr"><i style="background-position:57.143% 0"></i><span>Ice cream cup 4<br><span class="nw"><s>$100</s> &rarr; <b>$180</b></span></span></div><div class="pr"><i style="background-position:57.143% 0"></i><span>Cup 5<br><span class="nw"><s>$160</s> &rarr; <b>$280</b></span></span></div><div class="pr"><i style="background-position:57.143% 0"></i><span>Cup 6<br><span class="nw"><s>$220</s> &rarr; <b>$380</b></span></span></div><div class="pr"><i style="background-position:61.905% 0"></i><span>Bigger batch<br><span class="nw"><s>$280</s> &rarr; <b>$420</b></span></span></div><div class="pr"><i style="background-position:66.667% 0"></i><span>Faster waffles<br><span class="nw"><s>$240</s> &rarr; <b>$500</b></span></span></div></div>
+<p style="margin:0"><b>Chapter 3</b></p>
+<div class="prs"><div class="pr"><i style="background-position:71.429% 0"></i><span>Extra mug<br><span class="nw"><s>$100</s> &rarr; <b>$300</b></span></span></div><div class="pr"><i style="background-position:76.190% 0"></i><span>Big tray<br><span class="nw"><s>$150</s> &rarr; <b>$350</b></span></span></div><div class="pr"><i style="background-position:80.952% 0"></i><span>Baking sheet<br><span class="nw"><s>$150</s> &rarr; <b>$400</b></span></span></div><div class="pr"><i style="background-position:85.714% 0"></i><span>Winter dolls<br><span class="nw"><s>$140</s> &rarr; <b>$650</b></span></span></div><div class="pr"><i style="background-position:90.476% 0"></i><span>Snow globe<br><span class="nw"><s>$160</s> &rarr; <b>$800</b></span></span></div></div>
+<p style="margin:0"><b>Always</b></p>
+<div class="prs"><div class="pr"><i style="background-position:95.238% 0"></i><span>Candies<br><span class="nw"><s>$90</s> &rarr; <b>$130</b></span></span></div><div class="pr"><i style="background-position:100.000% 0"></i><span>One star<br><span class="nw"><s>$700</s> &rarr; <b>$1000</b></span></span></div></div>
+<div class="tw"><table class="mini"><tr><th>A good player</th><th>Before</th><th>After</th></tr>
+<tr><td>Items after day 1</td><td>1</td><td>none</td></tr>
+<tr><td>Items after 6 days</td><td>6</td><td>3 or 4</td></tr>
+<tr><td>Items after 20 days</td><td>12, all there are</td><td>9</td></tr>
+<tr><td>All of chapter 1 and 2&rsquo;s shop</td><td>chapter 2, day 5</td><td>chapter 2, after day 15</td></tr></table></div>
+<ul>
+<li><b>Chapter 2: guests wait a little longer,</b> 7.3 seconds instead of 6.7. The helpful items come later now; this makes up for it: an average player still gets about 1.5 stars a day there.</li>
+<li><b>Chapter 1 gets a little harder for an average player:</b> 1.8 stars a day, was 2.0. A good player: the same, 2.8.</li>
+<li><b>Went up less:</b> the two plants and the bigger batch. An average player needs those most in chapter 2.</li>
+<li><b>Not changed:</b> the star shop, what a chapter costs, the stars&rsquo; lines, the length of the days.</li>
+<li><b>What you may notice:</b> chapter 3 opens about 2 days later for a good player who saves for it, 5 days later for an average one.</li>
+</ul>
+<p>This comes from my model of the game. It gives a good player 6 items after 6 days with the old prices, what you had too. A robot is playing the 40 days of chapters 1 and 2 in the real game now; I add its result here.</p>
+<p><img src="r30dec/shelf43.jpg" alt="The shop with the new prices" style="width:100%;max-width:330px;border-radius:12px" loading="lazy"></p>
+<p><b>One pick:</b> the video in the shop gives 20 coins. With the new prices that is little: 15 videos for the coffee plates.</p>
+<ul class="checks">
+<li><label><input type="checkbox" data-id="cur.shop43.coin40"> <span>The video gives 40 coins</span></label></li>
+<li><label><input type="checkbox" data-id="cur.shop43.coin20"> <span>Keep 20</span></label></li>
+<li><label><input type="checkbox" data-id="cur.shop43.ok"> <span><strong>The prices are good</strong></span></label></li>
+<li class="fb"><div class="fbrow"><textarea data-fb="cur.shop43.note" rows="2" placeholder="Too much, too little, one item?"></textarea><button type="button" data-fbsend="cur.shop43.note">Submit</button></div><span class="fbsaved" data-fbsaved="cur.shop43.note"></span></li>
+</ul>
+</div>
 <h2 id="mvp"><span class="n">4</span>MVP</h2>
-<!--NEXTRELEASE--><p><b>Ten small fixes,</b> on top of the live 2026.12.29. Your &ldquo;Good&rdquo;: 30 December.</p>
+<!--NEXTRELEASE--><p>On top of the live 2026.12.29:</p>
+<ul>
+<li><b>New: every shop price is up,</b> about double (<a href="#shop43">the list</a>).</li>
+<li><b>New: chapter 2&rsquo;s guests</b> wait 7.3 seconds, not 6.7.</li>
+</ul>
+<p><b>Ten small fixes.</b> Your &ldquo;Good&rdquo;: 30 December.</p>
 <ul>
 <li><b>Fast or double taps</b> on READY, on the game map&rsquo;s button and in the kitchen no longer upset the screen.</li>
 <li><b>Game map:</b> the hand points to a chapter that still has days to play.</li>

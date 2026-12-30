@@ -17,7 +17,7 @@ end on an order count and 14 level assets.)
 | --- | --- |
 | `dayDurationSeconds` | `LevelManager` day clock |
 | `timeBetweenOrders` | `CustomerManager.SpawnLoop` (seconds between arrivals) |
-| `orderDisplayTime` | patience per order, before the multipliers below |
+| `orderDisplayTime` | patience per order, before the multipliers below (chapter 2: 5.5 s since 30 December 2026, 5 s before) |
 | `minOrderItems`, `maxOrderItems` | order size |
 | `ordersPerLevel` | only the no-customer fallback flow and `DayNightTint`'s fallback; it does not end a day |
 | `starThreshold1..3` | nothing that decides stars (`StarRule` does) |
@@ -138,7 +138,7 @@ chapter 1, espiecally the days we don;'t have new recipe shown"):
 | --- | --- |
 | Girl, Boy, Kid | owned from the start (`SessionData` constructor); they are also the owner's day 1 line (`CustomerManager.Day1Line`) |
 | Grandma, Businessman | **by day**, free, with a "NEW CUSTOMER!" card: `SessionManager.CustomersByDay` in that order at `SessionManager.CustomerDays` = chapter 1 day 4 and day 7 (the recipes come on days 2, 5 and 8); a player who is at the beach before those days gets them on chapter 2's days 2 and 4. Their shop cards are in `ShopManager.RemovedCards`; whoever bought them keeps them |
-| Yoga coach, Chef | shop cards ($ 130, $ 290): the card shows the price and the green "Hire her / him later with stars" note, nothing else (the four `popupInfoText` values in `Shop.unity` are the price only) |
+| Yoga coach, Chef | shop cards ($ 280, $ 600; $ 130, $ 290 until 30 December 2026): the card shows the price and the green "Hire her / him later with stars" note, nothing else (the four `popupInfoText` values in `Shop.unity` are the price only) |
 
 `SessionManager.CustomersDueAt(dayIndex)`: none in chapter 3 (everybody is seated there anyway); a slot counts as
 reached when it is in the day's chapter at or before the day, or its day is finished (`DaysDoneIn`); the next missing

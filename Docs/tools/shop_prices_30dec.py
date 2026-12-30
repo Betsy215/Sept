@@ -27,6 +27,8 @@ for i, b in enumerate(blocks):
     if not c: b, c = re.subn(r'(?m)^(  price: )%d$' % old, r'\g<1>%d' % new, b)
     print(key, '->', new, '| texts', a, '| price', c); assert c == 1 and a in (2, 3), (a, c); blocks[i] = b; done.add(key)
 assert done == set(SCENE), set(SCENE) - done
+oven = [i for i, b in enumerate(blocks) if re.match(r'--- !u!114 &1481516030\b', b)]; assert len(oven) == 1 and '  m_text: $ 240\n' in blocks[oven[0]]   # the oven's price tag is an object of its own (found on the shop's picture)
+blocks[oven[0]] = blocks[oven[0]].replace('  m_text: $ 240\n', '  m_text: $ 500\n')
 out = {}
 for f, pairs in CODE.items():
     q = REPO + '/Assets/Scripts/' + f; t = open(q).read()

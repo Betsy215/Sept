@@ -439,8 +439,8 @@ GameSceneOne by `Chapter3Proto`; opened on the game map for 25 stars and 1000 co
   on replay everytime"): no ad when a new day starts or after a finished day (`InterstitialAdService.NewDayAdsOn`
   false); a finished day played again from the map and Restart inside a day show the ad every time, also as the
   first play after the app opens; still at least 45 s between two ads, none with Remove Ads or on TestFlight.
-- **Shop** (`CookieShop`): Big decorating tray $ 150 (from day 1 since 24 December 2026; after day 2 before), Extra mug $ 100 (after day 4; $ 200 until 23 December 2026 night), Third oven $ 240
-  (after the second oven; works in every chapter), Big baking sheet $ 150 ($ 300 until 24 December 2026) (the cabin decorations of 24 December 2026 are not in the game: `systems/05`). The holding plate is always on the table;
+- **Shop** (`CookieShop`): (prices of 30 December 2026, about double the ones in the store) Big decorating tray $ 350 (from day 1 since 24 December 2026; after day 2 before), Extra mug $ 300 (after day 4), Third oven $ 600
+  (after the second oven; works in every chapter), Big baking sheet $ 400 (the cabin decorations of 24 December 2026 are not in the game: `systems/05`). The holding plate is always on the table;
   the Big cocoa jar and the Second milk bottle are no longer sold.
 - **Art of 23 December 2026:** room with a half-circle arch window whose feet touch the screen's edges, a plain upper
   wall and upright boards on the cream band (`Store/cchapter_2026-12-23_round10/wall`; the window numbers are in

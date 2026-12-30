@@ -193,19 +193,21 @@ change. Fields, by group:
 - Owned things leave the shop for the book (`IsOwned`, `LeavesShop`, `ShopCookies`); candies, the star pack and the
   coin-star card stay, and the oven card stays until it has sold the second oven (`OvenStillSells`,
   `MaxUpgradeLevel` 2); the third oven is chapter 3's own card.
+- **All coin prices went up about double on 30 December 2026** (the owner's word; in no build yet): list, model and reasons in `Docs/balance-20-days.md`, Round 6. A card's price stands in four places that must agree
+  (price, tag, popup, buy button; the oven's tag is an object of its own in `Shop.unity`): check them with `Docs/tools/recipes/pricetags.cs` in the running shop.
 - **Chapter 3's cards** (`CookieShop` in `Chapter3/Chapter3Proto.cs`, state of 23 December 2026). Coin cards, bought
   once, kept in `SessionData.kitchenDecor` (looks-only list, so no patience); usable in chapter 3 only, except the
   oven (`UsableChapters`). A card whose item the days have not brought yet is listed locked (`DayLockReason`).
 
   | Card (`itemName`) | Price | Effect | Locked until |
   | --- | --- | --- | --- |
-  | Big decorating tray (`C3ShopBoard`) | $ 150 | Two cookies on the board at once (`BoardSlots`) | from chapter 3's first day (`BoardOpen` true since 24 December 2026; "After day 2" before) |
-  | Extra mug (`C3ShopMug`) | $ 100 ($ 200 until 23 December 2026 night) | A second red mug at the cocoa station. In 2026.12.24 and 2026.12.25 a guest who had a hot cocoa also left $ 6, not $ 5, when their table was wiped; out again since 26 December 2026 (owner: "Take the $ 1 out in the next release"), every guest leaves $ 5 (`CleanTable`) | "After day 4" (`CocoaShopOpen`) |
-  | Third oven (`C3ShopOven`) | $ 240 | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
-  | Big baking sheet (`C3ShopSheet`) | $ 150 ($ 300 until 24 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
+  | Big decorating tray (`C3ShopBoard`) | $ 350 ($ 150 until 30 December 2026) | Two cookies on the board at once (`BoardSlots`) | from chapter 3's first day (`BoardOpen` true since 24 December 2026; "After day 2" before) |
+  | Extra mug (`C3ShopMug`) | $ 300 ($ 100 until 30 December 2026) | A second red mug at the cocoa station. In 2026.12.24 and 2026.12.25 a guest who had a hot cocoa also left $ 6, not $ 5, when their table was wiped; out again since 26 December 2026 (owner: "Take the $ 1 out in the next release"), every guest leaves $ 5 (`CleanTable`) | "After day 4" (`CocoaShopOpen`) |
+  | Third oven (`C3ShopOven`) | $ 600 ($ 240 until 30 December 2026) | The third oven, in every chapter's kitchen (sets the `Oven` level to 3). It was the Warm oven (ovens a third faster) until 23 December 2026; `OvenFactor` is 1 now | "After 2nd oven" (`OvensOwned` < 2) |
+  | Big baking sheet (`C3ShopSheet`) | $ 400 ($ 150 until 30 December 2026) | 6 cookies a batch, not 4 (`Batch`) | |
 
   **Cabin decorations** (`Chapter3/CabinDecor.cs`, 24 December 2026): **two are in the game since 27 December 2026** (owner: "build shop item for these two
-  and show me"; in no build yet): the Snow globe (`C3DecoGlobe`, $ 160) and the Winter dolls (`C3DecoDolls`, $ 140), redrawn in the kitchen's hand
+  and show me"; in no build yet): the Snow globe (`C3DecoGlobe`, $ 800; $ 160 until 30 December 2026) and the Winter dolls (`C3DecoDolls`, $ 650; $ 140 until 30 December 2026), redrawn in the kitchen's hand
   (`Store/cchapter_2026-12-27_shelf/game_art27.py` makes `Resources/Chapter3/deco/globe.png`, `dolls.png` and the two biscuit cards in `Resources/Cookies`).
   They stand on the cafe shelf: globe, hen, clock, dolls from the left, the four centred (`Chapter3Proto.ShelfX` 0.407, `ClockX` 0.575; the hen and the
   clock keep these places when nothing is bought). Their buy cards read like the kitchen's: "Decoration" and "For cabin" (`CabinDecor.ShopName`, `ShopWords`;

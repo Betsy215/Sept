@@ -14,6 +14,8 @@ import econ20 as E, days20 as D
 HELP = ['Coffee plates', 'Coffee machine', 'Green plant', 'Second oven', 'Yoga coach', 'Flower pot', 'Chef', 'Third oven', 'Cup 4', 'Faster waffles', 'Cup 5', 'Bigger batch', 'Cup 6', 'Big tray', 'Extra mug', 'Baking sheet']
 LOOK = ['Rug', 'Counter top', 'Rail', 'Shelf', 'Winter dolls', 'Snow globe']
 if os.environ.get('PA2'): D.L2 = {k: v[:2] + (float(os.environ['PA2']),) + tuple(v[3:]) for k, v in (D.L2.items() if isinstance(D.L2, dict) else enumerate(D.L2)) if v} 
+if os.environ.get('PA1'):
+    _p = [float(x) for x in os.environ['PA1'].split('/')]; D.L1 = {k: v[:2] + ((_p[-1] if k > 10 else _p[0] if len(_p) > 1 and k > 5 else v[2]),) + tuple(v[3:]) for k, v in D.L1.items()}
 def game(a):
     pace, seed, P, shop = a; rnd = random.Random(seed); own = set(); wallet = 0.0; stars = spent = 0; opened = {1}; out = []; ready = {}; paid = {}
     for ch in (1, 2, 3):
@@ -74,6 +76,8 @@ def load(f):
     return P
 if __name__ == '__main__':
     a = sys.argv[1:]; n = 40
+    if '-pa1' in a:                                             # chapter 1's patience on days 11 to 20 (or, as 6.5/5.5, on days 6 to 10 / 11 to 20)
+        i = a.index('-pa1'); os.environ['PA1'] = a[i + 1]; del a[i:i + 2]
     if '-pa2' in a:                                             # chapter 2's patience, seconds a flower, instead of the game's (days20.L2)
         i = a.index('-pa2'); v = float(a[i + 1]); os.environ['PA2'] = str(v); del a[i:i + 2]
     if '-n' in a: i = a.index('-n'); n = int(a[i + 1]); del a[i:i + 2]
