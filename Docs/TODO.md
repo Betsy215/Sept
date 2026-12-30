@@ -49,8 +49,8 @@ removed (git history and `Docs/history/` keep the record; the list before this r
     (`Chapter3TestButton.Allowed` false), so players never see it.
 - [ ] **Code scans** (`Docs/history/review-2026-12-07-code.md`, `Docs/history/review-2026-12-10-code.md`): C3-C6 and R15 still open
   (minor); fixed on main 10 December: R13 (candy spent on a full customer), R6 / C2 (a between-days ad that never reports its end
-  froze the day or Restart: now the game goes on after 90 s; a Daily Treats or coin video has no such way out yet). 29 December: eight fixes, in no build yet
-  (`Docs/history/review-2026-12-29-code.md`). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
+  froze the day or Restart: now the game goes on after 90 s; a Daily Treats or coin video has no such way out yet). 29 December: nine fixes in 2026.12.29,
+  ten more in the afternoon, **on the branch, in no build yet** (`Docs/history/review-2026-12-29-code.md`, second scan; four small things left as they are there). 10 December: no blocker; D1 (handle lesson at either end of the edge) fixed on main, live since 2026.12.17.
 - [ ] **Unity IAP 4 is unsupported since 8 June 2026** (Package Manager log, 4.15.1). It works today; a later Unity or
   Xcode step may force IAP 5 (a different API: `RemoveAds`, `RemoveAdsStore`). Plan the move before it is forced.
 - [ ] **Hot phones:** Unity 6's `adjustIOSFPSUsingThermalState` (on) drops to 30 / 15 fps when the phone is hot.

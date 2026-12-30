@@ -16,6 +16,8 @@ public static class ShopFlourish
     public static float FlyDuration = 0.7f;              // the editor capture slows this down
 
     public static void BeginVisit() => taggedThisVisit.Clear();
+    /// New Game: its shop starts as a first one, so what opens later is NEW again (the marks are the phone's, not the save's)
+    public static void ForgetSeen() => PlayerPrefs.DeleteKey(InitKey);
 
     private static bool Open(ShopItemController c) =>
         c != null && c.gameObject.activeInHierarchy && !c.isPurchased
@@ -29,7 +31,7 @@ public static class ShopFlourish
         {
             if (c == null) continue;
             var show = false;
-            if (!init) { if (Open(c)) PlayerPrefs.SetInt(SeenKey + c.itemName, 1); }
+            if (!init) PlayerPrefs.SetInt(SeenKey + c.itemName, Open(c) ? 1 : 0);   // 0: an older game's mark goes too
             else if (Open(c) && (PlayerPrefs.GetInt(SeenKey + c.itemName, 0) == 0 || taggedThisVisit.Contains(c.itemName)))
             { show = true; taggedThisVisit.Add(c.itemName); }
             SetTag(c, show);

@@ -1592,8 +1592,10 @@ public class ShopManager : MonoBehaviour
             StartCoroutine(RestoreAnswer(t, asked, "No answer from the App Store", 12f));   // if the store never calls back
             RemoveAds.Restore((ok, msg) =>
             {
-                if (asked != restoreSerial || t == null) return;
-                RefreshShopDisplay(); StartCoroutine(RestoreAnswer(t, ++restoreSerial, msg, 0f));
+                // also when it comes after "No answer" (the App Store may ask for the password first): it was dropped, and
+                // ads that were off again said nothing (29 December 2026)
+                if (t == null) return;
+                restoreAsking = true; RefreshShopDisplay(); StartCoroutine(RestoreAnswer(t, ++restoreSerial, msg, 0f));
             });
         });
         restoreButton = go; go.SetActive(RemoveAds.Available);   // only while the store offers the purchase
@@ -1605,9 +1607,9 @@ public class ShopManager : MonoBehaviour
     {
         if (wait > 0f) yield return new WaitForSecondsRealtime(wait);
         if (serial != restoreSerial || label == null) yield break;
-        if (wait > 0f) restoreSerial++;   // the late answer of a store that did not reply in time is dropped
         label.text = message;
         yield return new WaitForSecondsRealtime(3f);
+        if (serial != restoreSerial) yield break;   // a later answer stands there now, and clears itself
         if (label != null) label.text = "Restore purchases";
         restoreAsking = false;
     }

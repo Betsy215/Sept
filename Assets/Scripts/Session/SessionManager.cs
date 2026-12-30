@@ -1071,6 +1071,7 @@ public class SessionManager : MonoBehaviour
         CoconutInKitchen.Count = CoconutInKitchen.Full;   // the palm's coconuts are static too (21 October)
         MapScreen.ForgetTruck();                         // and the map's truck: it does not drive in from the old game's day
         MapScreen.ForgetCheers();                        // and the chapters' fanfares: they play again in the new game (24 December 2026)
+        ShopFlourish.ForgetSeen();                       // and the shop's NEW labels (29 December 2026)
 
         Debug.Log("New session started!");
 

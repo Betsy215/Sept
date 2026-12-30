@@ -534,6 +534,7 @@ public class GamePhaseManager : MonoBehaviour
         levelManager.StartGamePlay();
     }
 
+    private int readyFrame = -100;   // the frame of the last Ready tap that counted, while both Readys are asked for
     public void OnDoneButtonClicked()
     {
         // A second tap in the same frame (or a double-wired button) must not start play twice
@@ -552,6 +553,11 @@ public class GamePhaseManager : MonoBehaviour
         var kitchen = KitchenSceneManager.Instance;
         if (!direct && kitchen != null)
         {
+            // One tap, one step: two fingers on Ready in one frame opened the kitchen and started the day behind it, and a
+            // quick double tap landed on the kitchen's Ready, which comes up in the same place (29 December 2026). Counted in
+            // frames: the kitchen's loading makes one frame long, and a tap made during it arrives right after.
+            if (Time.frameCount < readyFrame + 20) return;
+            readyFrame = Time.frameCount;
             if (kitchen.IsKitchenOpen)
             {
                 if (KitchenArrange.AnyRed) return;

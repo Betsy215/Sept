@@ -323,7 +323,7 @@ public class MapScreen : MonoBehaviour
         yield return new WaitForSeconds(0.45f);   // the map shows first, then the card
         while (truckDriving || ceremonyRunning || pendingDay9Gift || pendingChapter2 || pendingStar2) yield return null;   // and the truck arrives first (owner, 23 November 2026: "once arrived, then show the day start panel automatically"); never over day 9's star scene
         if (drove) yield return new WaitForSecondsRealtime(0.3f);
-        if (popup == null && !leaving && !ceremonyRunning && page == shown) OpenDay(day);   // not over another chapter's page, if the arrow was tapped meanwhile
+        if (popup == null && !leaving && !ceremonyRunning && page == shown && !world) OpenDay(day);   // not over another chapter's page or the game map, if the arrow or the map button was tapped meanwhile
     }
 
     private void ShowPage(int p)
@@ -625,7 +625,15 @@ public class MapScreen : MonoBehaviour
         // since 27 December 2026); until then it stays, the finished days are there to play again
         var handAt = nowChapter;
         if (sm != null && sm.DaysDoneIn(nowChapter) >= Chapter.DaysIn(nowChapter))
+        {
             for (var c = 2; c <= Chapter.Count; c++) if (sm.CanUnlockChapter(c)) { handAt = c; break; }
+            // none to open: an open chapter with days left, the next one first (29 December 2026: it stayed on the finished one)
+            for (var k = 1; k < Chapter.Count && handAt == nowChapter; k++)
+            {
+                var c = (nowChapter - 1 + k) % Chapter.Count + 1;
+                if (SessionManager.IsChapterOpen(c) && sm.DaysDoneIn(c) < Chapter.DaysIn(c)) handAt = c;
+            }
+        }
         var handPlace = worldContent.Find("Place" + handAt) as RectTransform;
         if (handSprite != null && handPlace != null)
         {
@@ -1311,7 +1319,7 @@ public class MapScreen : MonoBehaviour
         Place(star.rectTransform, new Vector2(0f, 22f), new Vector2(300f, 300f));
         star.transform.localScale = Vector3.zero;
         var go = NewImage("LetsGo", panel.rectTransform, Resources.Load<Sprite>("UI/cookie_letsgo"));
-        Place(go.rectTransform, new Vector2(0f, -262f), new Vector2(340f, 122f));
+        Place(go.rectTransform, new Vector2(0f, -244f), new Vector2(340f, 122f));   // clear of the paper's inner line, as on the other cards (it was 15 from it)
         go.transform.localScale = Vector3.zero;
         var pressed = false; go.gameObject.AddComponent<Button>().onClick.AddListener(() => pressed = true);
         panel.transform.localScale = Vector3.one * 0.6f;

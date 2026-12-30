@@ -177,7 +177,7 @@ public static class ShopCase
             label.sizeDelta = new Vector2((pick + 24f) * U, 110f * U) / CardScale;            // the picture carries 12 pixels of shadow a side
             label.anchoredPosition = price.anchoredPosition + new Vector2(0f, -2f * U / CardScale);
         }
-        var sw = img.sprite.rect.width; var sh = img.sprite.rect.height; var k = Mathf.Min(400f / sw, 340f / sh);
+        var sw = img.sprite.rect.width; var sh = img.sprite.rect.height; var k = Mathf.Min(360f / sw, 340f / sh);   // 360: a wide cookie (an oven, a tray) in an outer column touched the case's post at 400 (29 December 2026)
         img.preserveAspect = true;
         icon.anchorMin = icon.anchorMax = price.anchorMin; icon.pivot = new Vector2(0.5f, 0.5f);
         icon.sizeDelta = new Vector2(sw * k, sh * k);

@@ -552,8 +552,15 @@ public static class ShopCookies
         if (pageCount > 1)
         {
             var arrowY = tabs && section == Journal ? sheetArea.yMin + 74f : gridBottom - arrowRow / 2f + 6f;
-            const float ArrowW = 230f, ArrowH = 150f;   // the map arrow's picture has wide margins
-            var count = Label(page, "PageCount", "", titleFont, 58f, new Vector2(middle, arrowY), new Vector2(240f, 70f)); count.color = new Color(Ink.r, Ink.g, Ink.b, 0.7f);
+            float ArrowW = 230f, ArrowH = 150f;   // the map arrow's picture has wide margins
+            var countSize = 58f;
+            if (tabs && section == Journal)
+            {
+                // a journal page is a picture with stickers down to its foot, and it is smaller on a phone: the arrows and the
+                // number go with it, a little smaller, so they stand under the stickers (they lay on them; 29 December 2026)
+                var u = sheetArea.width / 800f * 0.9f; ArrowW *= u; ArrowH *= u; countSize *= u; arrowY = sheetArea.yMin + 74f * u;
+            }
+            var count = Label(page, "PageCount", "", titleFont, countSize, new Vector2(middle, arrowY), new Vector2(240f, 70f)); count.color = new Color(Ink.r, Ink.g, Ink.b, 0.7f);
             var next = Child(page, "NextPage", new Vector2(0.5f, 0.5f), new Vector2(ArrowW, ArrowH), new Vector2(right - 80f, arrowY));
             var ni = next.gameObject.AddComponent<Image>(); ni.sprite = Resources.Load<Sprite>("Map/arrow_right"); ni.preserveAspect = true;
             var prev = Child(page, "PrevPage", new Vector2(0.5f, 0.5f), new Vector2(ArrowW, ArrowH), new Vector2(left + 80f, arrowY));

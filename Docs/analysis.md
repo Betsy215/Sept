@@ -99,6 +99,7 @@ Unity counts an ad at its start, the game logs it at its end, and an ad closed w
 **Since 29 December 2026: every day about 10 am Pacific, for the last whole UTC day** (owner, 28 December 2026: "what is the best
 time to do analysis based on the timezones unity/app connect use, let's pick a time and use that time to do analysis"). Cron
 `31 9 * * *` (it fires up to 30 minutes late; the job of 28 December fires at 10:01).
+Until 5 January 2027 two more rounds a day, balance at 3 pm and marketing at 8 pm: `Docs/watch-week.md`.
 
 - App Store Connect, Unity Analytics and Unity Ads all count UTC days: a day ends at 4 pm Pacific (5 pm in summer time).
 - Unity Ads runs up to ten hours behind (23 December, 20:45 UTC: data to 16:00; 28 December, 20:45 UTC: data to 11:00), the game's events up to about 70 minutes, more after
