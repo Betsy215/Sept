@@ -345,7 +345,7 @@ the same money buys four (Yoga, plates, small plant, rug: $ 1,250).
 | Coffee machine, Second oven, Chef, Third oven | 260, 240, 290, 240 | 500, 500, 600, 600 |
 | Cups 4, 5, 6; Bigger batch; Faster waffles | 100, 160, 220; 280; 240 | 180, 280, 380; 420; 500 |
 | Extra mug, Big tray, Baking sheet; Winter dolls, Snow globe | 100, 150, 150; 140, 160 | 300, 350, 400; 650, 800 |
-| Candies; one star | 90; 700 | 130; 1,000 |
+| Candies; one star | 90; 700 | 100 (130 until the owner's note the same morning: "make candy price to be 100 in stead of 130"); 1,000 |
 
 Cards in all (without candies and the star): $ 4,490 -> 10,440. Doors ($ 500, $ 1,000), star shop, star lines, clocks: unchanged. **Chapter 2's patience 5 -> 5.5 s** (`Assets/Entity/Level17Data` to `Level32Data`, `orderDisplayTime`).
 
@@ -368,7 +368,7 @@ Cards in all (without candies and the star): $ 4,490 -> 10,440. Doors ($ 500, $ 
 - **A player who buys every card before the door** waits long for chapter 3 now (the door's $ 1,000 competes with the shelf): real pace day 56, was 30. It is their choice, the map shows the price; watch it in the player data. $ 800 for the door
   would save the savers about one day.
 - **A player who buys only looks first** has a hard chapter 2 (real pace 1.1 stars a day, was 1.5). No store player has done that so far.
-- **Asked on the report** (`cur.shop43`): the coin video 20 -> 40.
+- **The owner's answer** (30 December, 10:23 am, `cur.shop43`): the coin video stays at 20; candies 100; "everything else looks good".
 - **Checked in the editor:** all 31 coin cards say on tag, popup and button what they cost (`Docs/tools/recipes/pricetags.cs`; the oven's tag, an object of its own in the scene, was forgotten at first and found on the picture); $ 299 does not buy the $ 300 plates;
   $ 1,000 buys plates and oven and leaves $ 200; the $ 1000 tag fits.
 - **A robot at the real pace** plays chapters 1 and 2 with all of it (`driver_20.py p30real`, 30 December, from 9:49 am): result below.

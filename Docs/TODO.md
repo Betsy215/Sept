@@ -64,7 +64,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
   note `roll-cake-feature`); art waits on the owner.
 - [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 20
   stars, is the cabin's second table since 23 December 2026.)
-- [ ] Marketing: a new store name, subtitle and keywords are proposed (29 December 2026, `Docs/watch-week.md` "Better search words"; the owner picks on card `mk40`, then a yes in chat, then a release); an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
+- [ ] Marketing: a new store name, subtitle and keywords are proposed (29 December 2026, `Docs/watch-week.md` "Better search words"; the owner picks on card `mk44`, which holds all marketing for the next release, then a yes in chat, then a release); an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
   iPhone Duo screenshots before April 2027 (memory note `app-store-page-aso`).
 
 ## Known issues, not fixed (owner's call)

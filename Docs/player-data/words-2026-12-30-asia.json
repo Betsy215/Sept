@@ -1,0 +1,562 @@
+{
+"read": "2026-12-30 18:26-18:39 UTC",
+"note": "Countries of the English (UK) page and local words; fields as in words-2026-12-29.json. local = words in the country's own language (Vietnam, Indonesia; Thailand in part), read until stopped.",
+"words": {
+"cookie maker": {
+"id": {
+"ours": null,
+"found": 164,
+"half": 3.5,
+"small": 10,
+"games": 10
+},
+"vn": {
+"ours": null,
+"found": 161,
+"half": 4.5,
+"small": 9,
+"games": 10
+},
+"my": {
+"ours": null,
+"found": 159,
+"half": 2.0,
+"small": 10,
+"games": 10
+},
+"th": {
+"ours": null,
+"found": 158,
+"half": 3.5,
+"small": 8,
+"games": 10
+},
+"in": {
+"ours": null,
+"found": 163,
+"half": 1.0,
+"small": 10,
+"games": 10
+}
+},
+"waffle maker": {
+"id": {
+"ours": null,
+"found": 23,
+"half": 2.0,
+"small": 8,
+"games": 9
+},
+"vn": {
+"ours": null,
+"found": 21,
+"half": 1.0,
+"small": 8,
+"games": 9
+},
+"my": {
+"ours": null,
+"found": 23,
+"half": 4.5,
+"small": 8,
+"games": 9
+},
+"th": {
+"ours": null,
+"found": 23,
+"half": 4.5,
+"small": 8,
+"games": 9
+},
+"in": {
+"ours": null,
+"found": 25,
+"half": 1.5,
+"small": 8,
+"games": 9
+}
+},
+"food truck simulator": {
+"id": {
+"ours": 47,
+"found": 152,
+"half": 2.0,
+"small": 8,
+"games": 10
+},
+"vn": {
+"ours": 45,
+"found": 143,
+"half": 11.0,
+"small": 6,
+"games": 10
+},
+"my": {
+"ours": 71,
+"found": 151,
+"half": 19.5,
+"small": 6,
+"games": 10
+},
+"th": {
+"ours": 75,
+"found": 151,
+"half": 22.0,
+"small": 8,
+"games": 10
+},
+"in": {
+"ours": 66,
+"found": 154,
+"half": 8.5,
+"small": 6,
+"games": 10
+}
+},
+"bakery simulator": {
+"id": {
+"ours": null,
+"found": 182,
+"half": 1.5,
+"small": 7,
+"games": 10
+},
+"vn": {
+"ours": 87,
+"found": 174,
+"half": 3.0,
+"small": 7,
+"games": 10
+},
+"my": {
+"ours": null,
+"found": 183,
+"half": 3.0,
+"small": 7,
+"games": 10
+},
+"th": {
+"ours": 55,
+"found": 188,
+"half": 335.0,
+"small": 3,
+"games": 10
+},
+"in": {
+"ours": null,
+"found": 185,
+"half": 1.0,
+"small": 6,
+"games": 10
+}
+},
+"cozy offline games": {
+"id": {
+"ours": null,
+"found": 191,
+"half": 244.0,
+"small": 4,
+"games": 9
+},
+"vn": {
+"ours": null,
+"found": 182,
+"half": 175.0,
+"small": 3,
+"games": 9
+},
+"my": {
+"ours": null,
+"found": 197,
+"half": 1059.0,
+"small": 3,
+"games": 9
+},
+"th": {
+"ours": null,
+"found": 196,
+"half": 418.5,
+"small": 4,
+"games": 10
+},
+"in": {
+"ours": null,
+"found": 197,
+"half": 133.5,
+"small": 4,
+"games": 9
+}
+},
+"barista game": {
+"id": {
+"ours": null,
+"found": 186,
+"half": 77.0,
+"small": 5,
+"games": 10
+},
+"vn": {
+"ours": null,
+"found": 176,
+"half": 385.5,
+"small": 5,
+"games": 10
+},
+"my": {
+"ours": null,
+"found": 184,
+"half": 15.5,
+"small": 7,
+"games": 10
+},
+"th": {
+"ours": null,
+"found": 183,
+"half": 17.0,
+"small": 7,
+"games": 10
+},
+"in": {
+"ours": null,
+"found": 185,
+"half": 7.0,
+"small": 7,
+"games": 10
+}
+},
+"cute bakery": {
+"id": {
+"ours": 40,
+"found": 185,
+"half": 41.0,
+"small": 6,
+"games": 8
+},
+"vn": {
+"ours": 37,
+"found": 157,
+"half": 162.0,
+"small": 3,
+"games": 9
+},
+"my": {
+"ours": 55,
+"found": 186,
+"half": 94.0,
+"small": 6,
+"games": 7
+},
+"th": {
+"ours": 59,
+"found": 183,
+"half": 348.0,
+"small": 4,
+"games": 8
+},
+"in": {
+"ours": 50,
+"found": 186,
+"half": 12.5,
+"small": 7,
+"games": 7
+}
+},
+"cooking games": {
+"id": {
+"ours": null,
+"found": 161,
+"half": 5686.0,
+"small": 2,
+"games": 10
+},
+"vn": {
+"ours": null,
+"found": 147,
+"half": 5496.5,
+"small": 1,
+"games": 9
+},
+"my": {
+"ours": null,
+"found": 160,
+"half": 4596.0,
+"small": 1,
+"games": 10
+},
+"th": {
+"ours": null,
+"found": 164,
+"half": 8980.5,
+"small": 2,
+"games": 10
+},
+"in": {
+"ours": null,
+"found": 168,
+"half": 6572.0,
+"small": 1,
+"games": 10
+}
+}
+},
+"local": {
+"vn": {
+"game nấu ăn": {
+"ours": null,
+"small": 3,
+"half": 3902,
+"games": 10
+},
+"nấu ăn": {
+"ours": null,
+"small": 2,
+"half": 3736,
+"games": 10
+},
+"game nhà hàng": {
+"ours": null,
+"small": 2,
+"half": 3602,
+"games": 10
+},
+"game làm bánh": {
+"ours": null,
+"small": 1,
+"half": 3902,
+"games": 9
+},
+"tiệm bánh": {
+"ours": null,
+"small": 4,
+"half": 91,
+"games": 9
+},
+"game quán cà phê": {
+"ours": null,
+"small": 3,
+"half": 214,
+"games": 10
+},
+"quán cà phê": {
+"ours": null,
+"small": 3,
+"half": 496,
+"games": 10
+},
+"game bán hàng": {
+"ours": null,
+"small": 3,
+"half": 700,
+"games": 10
+},
+"xe đồ ăn": {
+"ours": null,
+"small": 0,
+"half": 15386,
+"games": 0
+},
+"cozy cooking": {
+"ours": 172,
+"small": 7,
+"half": 27,
+"games": 10
+},
+"cozy cafe": {
+"ours": 72,
+"small": 5,
+"half": 134,
+"games": 10
+},
+"food truck": {
+"ours": 4,
+"small": 4,
+"half": 120,
+"games": 10
+},
+"cafe game": {
+"ours": null,
+"small": 2,
+"half": 1357,
+"games": 10
+},
+"bakery game": {
+"ours": null,
+"small": 0,
+"half": 1899,
+"games": 10
+},
+"cookie maker": {
+"ours": null,
+"small": 9,
+"half": 4,
+"games": 10
+}
+},
+"id": {
+"game masak": {
+"ours": null,
+"small": 2,
+"half": 6786,
+"games": 9
+},
+"game memasak": {
+"ours": null,
+"small": 3,
+"half": 4608,
+"games": 10
+},
+"game restoran": {
+"ours": null,
+"small": 1,
+"half": 8875,
+"games": 10
+},
+"game kafe": {
+"ours": null,
+"small": 5,
+"half": 431,
+"games": 10
+},
+"kafe": {
+"ours": null,
+"small": 3,
+"half": 610,
+"games": 9
+},
+"toko roti": {
+"ours": null,
+"small": 7,
+"half": 3,
+"games": 10
+},
+"game kue": {
+"ours": null,
+"small": 5,
+"half": 91,
+"games": 9
+},
+"membuat kue": {
+"ours": null,
+"small": 5,
+"half": 22,
+"games": 8
+},
+"game jualan": {
+"ours": null,
+"small": 2,
+"half": 1657,
+"games": 10
+},
+"truk makanan": {
+"ours": null,
+"small": 8,
+"half": 0,
+"games": 8
+},
+"cozy cooking": {
+"ours": null,
+"small": 4,
+"half": 222,
+"games": 10
+},
+"cozy cafe": {
+"ours": 188,
+"small": 6,
+"half": 41,
+"games": 10
+},
+"food truck": {
+"ours": 165,
+"small": 4,
+"half": 316,
+"games": 10
+},
+"cafe game": {
+"ours": null,
+"small": 3,
+"half": 1820,
+"games": 10
+},
+"bakery game": {
+"ours": null,
+"small": 2,
+"half": 161,
+"games": 9
+},
+"cookie maker": {
+"ours": null,
+"small": 10,
+"half": 3,
+"games": 10
+}
+},
+"th": {
+"เกมทำอาหาร": {
+"ours": null,
+"small": 1,
+"half": 7811,
+"games": 9
+},
+"ทำอาหาร": {
+"ours": null,
+"small": 1,
+"half": 4203,
+"games": 9
+},
+"เกมร้านอาหาร": {
+"ours": null,
+"small": 3,
+"half": 3196,
+"games": 10
+},
+"เกมร้านกาแฟ": {
+"ours": null,
+"small": 4,
+"half": 488,
+"games": 10
+},
+"ร้านกาแฟ": {
+"ours": null,
+"small": 4,
+"half": 1872,
+"games": 10
+},
+"เกมทำขนม": {
+"ours": null,
+"small": 5,
+"half": 168,
+"games": 9
+},
+"เบเกอรี่": {
+"ours": null,
+"small": 2,
+"half": 524,
+"games": 10
+},
+"เกมขายของ": {
+"ours": null,
+"small": 3,
+"half": 3190,
+"games": 10
+},
+"ฟู้ดทรัค": {
+"ours": null,
+"small": 4,
+"half": 1,
+"games": 6
+},
+"cozy cooking": {
+"ours": null,
+"small": 4,
+"half": 356,
+"games": 10
+},
+"cozy cafe": {
+"ours": null,
+"small": 6,
+"half": 17,
+"games": 10
+}
+}
+}
+}

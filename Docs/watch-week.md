@@ -20,7 +20,7 @@ on the report for me to review. We can do this ... a few times a day and for sev
 | --- | --- | --- |
 | 10 am | **Numbers:** the last whole UTC day (`Docs/analysis.md`), Apple's reviews | report, Analysis |
 | 3 pm | **Balance:** the day's topic below, player by player | report, Current, card `bal40` |
-| 8 pm | **Marketing:** the day's topic below | report, Marketing, card `mk40` |
+| 8 pm | **Marketing:** the day's topic below | report, Marketing, card `mk44` (`mk40` until 30 December) |
 
 | Day | Balance, 3 pm | Marketing, 8 pm |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ prove percentages. Say so with every number.
 
 1. `date`; ticks and notes of the report first (`db_get` doc `ticks/state`), act on them; this file's log.
 2. The topic. Real counts first; sources with links for anything read on the web; guesses named as guesses.
-3. The report: ONE card per round kind (`bal40`, `mk40`), the newest finding on top with a picture or small chart where it helps, older days as one line each. A question to the owner only when it is
+3. The report: ONE card per round kind (`bal40`, `mk44`), the newest finding on top with a picture or small chart where it helps, older days as one line each. A question to the owner only when it is
    theirs to decide: in Next, with boxes. Few words, plain, "now, then".
 4. One line in the log below; findings also in `Docs/analysis-log.md` (numbers) or here (marketing). Commit, push the branch, update the report. Nothing in chat but one line with the link.
 5. Signed out of App Store Connect or Unity: ask on Next, go on with what there is.
@@ -61,7 +61,24 @@ prove percentages. Say so with every number.
 | 30 Dec, 9:10 am | Asked by the owner | "why cozy?", "how do we increase impression in app store?", the trend since October. Browse brings four of five downloads and is what fades; the page converts the same; the game keeps new players better than in November (`Docs/analysis-log.md`, 30 December, F40, F41) | Cards `qatrend`, `qaimp`, `qacozy`; the plan ticked good, only free things; chapter 4 put away |
 | 30 Dec, 10:05 am | Numbers | 29 December: 3 downloads after two empty days, 3 new (one played four days, two left at tutorial step 4), $0.46, the best day since November. In December four players stopped at that tutorial line, all on an iPad (F42): **31 December's balance round plays the tutorial at iPad size up to step 5**. The owner's own test: 7 buys in 6 days | Card `an1230`, notes on Player data; US 992c11 (Apple's check of 2026.12.29) left out from now on |
 
+| 30 Dec, 10:25-11:05 am | Asked by the owner | "for next release, let's do change for markerting, combine your suggestin for marketin in one card ... for the game title change, tell me more in detail"; "do we curerntly ask player to rate the app? if not, do it". Asia lost the browsers (below); the rating question exists and works | One card `mk44` (boxes `mk.mk44.cooking/.bakery/.keep/.asia/.rate/.all/.note`) in place of `mk40`, `qaimp`, `qacozy`; card `qarate`; release card `new44` |
+
 ## Marketing findings
+
+### The card for the next release (30 December, late morning)
+
+- **Where the browsers went** (Apple's timeseries by country and source, weeks from Monday 9 November to 21 December): Philippines 775, 427, 167, 123, 61, 26, 13; Vietnam 27, 149, 183, 129, 94, 80, 25; Indonesia 26, 57, 101, 40, 77, 24, 28; Thailand 26, 50, 76, 82, 82, 36, 5; Malaysia 9, 30, 48, 32, 29, 14, 8;
+  **US 31, 103, 75, 65, 71, 64, 76 (steady)**. Each Asian country showed us for some weeks, then stopped. Philippines, page views from Browse 447 to 8, downloads from Browse 17 to 0 a week.
+- **A page "English (UK)":** Apple's [table of store languages](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations) gives it as the default for the Philippines, Vietnam, Indonesia, Thailand, Malaysia, India, Singapore, the UK and most others; we have only English (US), which stands in for it. In these countries other
+  words are open (`Docs/player-data/words-2026-12-30-asia.json`; middle ratings of the first ten): cookie maker 2 (PH), 3 (ID), 4 (VN), 2 (MY), 1 (IN); waffle maker 1 to 4; bakery simulator 1 to 7 (TH 335); food truck simulator 2 to 22, and we are already 45th to 75th.
+  **Proposed:** name as on the US page; subtitle `Cute Bakery & Cookie Maker Sim` (30); keywords `simulator,waffle,barista,coffee,shop,dessert,cake,picnic,offline,ice,cream,baking,restaurant,kitchen` (100). "offline" is true: no script waits for a connection, a player from the Philippines played days 1 to 3 offline (15 December).
+  Before `submit`: the icon test's treatment has no localization of its own, so it should follow both pages; Apple's rule about equal locales was between treatments. Look at the test's state after the release.
+- **How the longer name looks:** the search list cuts a name at about 22 letters (independent [measurements](https://asogauge.com/blog/app-name-and-subtitle/) say 22 to 26; Apple gives no number): "Food Truck Cafe: Cozy...". The words behind the cut still count. The product page shows two lines. The label under the icon is `FoodTruckCafe` (no spaces; the build's display name), untouched.
+  Ratings, installs and the numeric link stay; the name can only change with a version, and back with the next.
+- **The rating question** exists since 19 November (`RatingPrompt`, once, first shop after day 3). Unity calls the old `[SKStoreReviewController requestReview]`; checked in a small scene-based test app on a simulated iPhone, iOS 27.2: the window comes (about 10 seconds the first time). Never in TestFlight (Apple). Ratings on 30 December: US 2, Indonesia 1, none in 15 other countries.
+  **Proposed:** first ask after the first day with three stars from day 2 on, second ask when chapter 2 opens. Of 14 new players of 23 to 29 December, 7 finished day 3.
+- **Left alone:** icon, pictures, video (the icon test), other languages (Vietnamese and Indonesian cooking words are not easier than English ones: game nấu ăn 3,902, game masak 6,786; tiệm bánh 91, toko roti 3), a nomination.
+
 
 ### Better search words (29 December, evening)
 
@@ -97,7 +114,7 @@ with fewer than 100 ratings; 16 of them have both words in the name (Philippines
 ### More impressions (asked by the owner, 30 December, morning)
 
 - **Two doors, very different:** Browse (Games tab, lists, charts, "You Might Also Like") 34 downloads per 1,000, Search 3. Browse fell from about 1,100 a week in November to 291 (F40). Apple's [definition of the sources](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/).
-- **In my order, all free:** 1. name, subtitle and keywords (`mk40`): [one small app](https://crintech.pro/en/blog/aso-nombre-crinly/), 1,163 impressions in the two weeks before, 3,984 after, no other change. 2. The store page in more languages: each its own name, subtitle, keywords;
+- **In my order, all free:** 1. name, subtitle and keywords (`mk44`): [one small app](https://crintech.pro/en/blog/aso-nombre-crinly/), 1,163 impressions in the two weeks before, 3,984 after, no other change. 2. The store page in more languages: each its own name, subtitle, keywords;
   [a casual game](https://radaso.com/case-studies/how-to-triple-organic-impressions-and-installs-for-a-mobile-game-in-a-competitive-app-store-niche) 500 to 3,500 search impressions a day with ten countries' texts (an agency's own case); [a solo developer](https://dev.to/klukyanov/aso-on-my-own-apps-what-actually-moved-app-store-impressions-in-a-month-4jpi) moved his US and Europe share from 3 to 68 % (ads mixed in at the end). 3. Ratings
   (2 in the US): [Apple sorts search](https://developer.apple.com/app-store/search/) by text and by downloads, ratings and reviews. 4. The event, live since 29 December. 5. A nomination [at least three weeks ahead](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/), with the next chapter.
 - **Small or not now:** Remove Ads promoted on the page ([it can show in search](https://developer.apple.com/app-store/promoting-in-app-purchases/); needs a picture and the store's purchase hook in the game); [custom product pages with keywords](https://developer.apple.com/app-store/custom-product-pages/) show another page for a search we are already in, so they help the choice more than the reach.

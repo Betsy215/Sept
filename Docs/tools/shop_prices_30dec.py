@@ -6,7 +6,7 @@ game balance"; then "raise the price in everything , first day too", "not just d
 description, button text) and the cards made in code. Run ONCE on the old prices; prints every change; stops when a place is not as expected."""
 import os, re
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); P = REPO + '/Assets/Scenes/Shop.unity'
-SCENE = {('Yoga', 130): 280, ('Upgrade', 260): 500, ('Chef', 290): 600, ('PotFlowers', 360): 480, ('PotGreen', 180): 320, ('Upgrade', 160): 300, ('OvenUpgrade', 240): 500, ('Candies', 90): 130}
+SCENE = {('Yoga', 130): 280, ('Upgrade', 260): 500, ('Chef', 290): 600, ('PotFlowers', 360): 480, ('PotGreen', 180): 320, ('Upgrade', 160): 300, ('OvenUpgrade', 240): 500, ('Candies', 90): 100}
 CODE = {'Shop/Chapter2Shop.cs': [('name = Waffle, price = 240', 'name = Waffle, price = 500'), ('name = Batch,  price = 280', 'name = Batch,  price = 420')],
         'Shop/ShopManager.cs': [('IceCupPrices = { 100, 160, 220 }', 'IceCupPrices = { 180, 280, 380 }'),
                                 ('CoinStarPrice = 700;   // 2000', 'CoinStarPrice = 1000;   // 700 until 30 December 2026 (every coin price up, Docs/balance-20-days.md round 6); 2000')],
