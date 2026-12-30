@@ -374,3 +374,35 @@ Cards in all (without candies and the star): $ 4,490 -> 10,440. Doors ($ 500, $ 
 - **A robot at the real pace** played chapters 1 and 2 with all of it (`driver_20.py p30real 1.5 0.43 3.5`, 30 December, 9:49 to 11:14 am), as the model says:
   chapter 1 37 stars in 20 days (1.85 a day; model 1.82), chapter 2 38 (1.90; model 1.54), one to three a day, no day without a star; three stars only on day 1 of each chapter, two on 31 of the 40 days.
   Chapter 2's door on the evening of day 16, chapter 3's after chapter 2's day 7. Six cards after 20 days (model 6.9), and after 40 still eight to buy: Chef, Third oven, Extra mug and all the looks but the rug: the shelf lasts.
+
+### Round 7, 30 December 2026 (afternoon): orders of four come in slowly, chapter 1 days 4 to 7
+
+**Why:** the store's players since 24 December, first tries, today's lines (13 to 4 players a day): average stars day 1 2.7, day 2 2.3, day 3 2.2, **day 4 2.0, day 5 1.8**, day 6 2.4, day 7 2.3, day 8 2.0. Of the eight who finished day 4 three stopped there
+(7efe34 without a star, 32078a and f13eac with two) and ca851d after day 5. Two players left right after a day without a star (22087f on day 3, 7efe34 on day 4): the trigger of `Docs/plan.md` section 6 ("that day's line or patience"). Eight players are few; the model shows the same dip.
+On day 4 orders go from "two or three things" to "two, three or four, every size alike", at the same clock and patience: tips fall from $ 38 to 30 (real pace), and days 4 to 7 were harder than days 8 to 12, against the owner's "the difficulty grows up gradually".
+
+**Changed** (`DayPlan.cs` `Few4`, `Some4`; `days20.py` the same), chances of 2 : 3 : 4 things:
+
+| Chapter 1 | Was | Is | Things an order |
+|---|---|---|---|
+| Days 4 and 5 | 1 : 1 : 1 | 5 : 4 : 1 | 3.0 -> 2.6 (day 3: 2.5) |
+| Days 6 and 7 | 1 : 1 : 1 | 4 : 4 : 2 | 3.0 -> 2.8 |
+
+Lines, money, patience, clock and every other day: unchanged. Sizes stay random.
+
+| Model, 400 games a day, stars was -> is | Quick | Steady | Real | Slow |
+|---|---|---|---|---|
+| Day 4 | 2.2 -> 2.7 | 1.9 -> 2.4 | 1.2 -> 1.8 | 0.2 -> 0.4 |
+| Day 5 | 2.5 -> 2.8 | 2.0 -> 2.5 | 1.4 -> 1.9 | 0.3 -> 0.7 |
+| Day 6 | 2.5 -> 2.7 | 1.8 -> 2.0 | 1.4 -> 1.7 | 0.3 -> 0.5 |
+| Day 7 | 2.5 -> 2.7 | 1.8 -> 2.0 | 1.4 -> 1.6 | 0.3 -> 0.5 |
+| Chapter 1, whole game with cards (120 games) | 2.72 -> 2.77 | 2.33 -> 2.42 | 1.80 -> 1.86 | 0.64 -> 0.70 |
+| Chapter 2's door on day | 10 -> 10 | 11 -> 11 | 16 -> 15 | late |
+
+Day 4 without a star: real pace 13 -> 3 %, slow 78 -> 61 % (with cards).
+
+- **Tried and left out:** one star at 45 % of the line instead of 55 % (fewer days without a star, but the drop from day 3 to day 4 stays); patience + 0.5 s (hardly anything), + 1 s (real pace 1.2 -> 1.7 on day 4, nothing for the slow); lower lines (the asked tips would stand still after day 3).
+- **The owner's tick of 8 December** ("keep as it is", days 6 to 10 of that build) was about other lines and prices; since 27 December: "when you change things, test it out, if you want to tune it, go ahead, jsut tell me the result later". Told on card `bal40`, with a box to take it back.
+- **In the game code** (20,000 draws a day in the editor): days 4 and 5 49 / 40 / 10 %, days 6 and 7 40 / 39 / 20 %, all others as before.
+- **A robot at the real pace** (`driver_20.py p30soft 1.5 0.43 3.5`, 30 December, 3:11 to 3:28 pm, days 1 to 10, one run): days 4 to 7 two stars each, tips $ 38, 44, 39, 47, nobody waited in vain but one guest. The same robot this morning on the old sizes: 2, 1, 1, 1 stars, $ 33, 31, 33, 33. It was also about $ 1.50 a day luckier on the unchanged days (1 to 3, 8 to 10), so most of the difference, not all, is the change. No error in its log.
+- **Not in 2026.12.30:** goes out with the release after it. **Watch:** the first ten first tries of days 4 to 7 on that version against 2.0 / 1.8 / 2.4 / 2.3, and how many of those who finish day 4 start day 6.

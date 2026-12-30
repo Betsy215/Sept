@@ -12,12 +12,16 @@ public static class DayPlan
     /// The chances of an order of 1, 2, 3 and 4 things, by the day in its chapter (from 1). Null: the level's own range,
     /// every size alike (the days as they were before 27 December 2026).
     private static readonly float[] Even234 = null;
+    // Orders of four start on day 4 of chapter 1. Until 30 December 2026 every third order had four things from that day on: tips fell by a fifth
+    // overnight, days 4 to 7 were harder than days 8 to 12, and three of the eight store players who reached day 4 stopped there. Now they come in slowly.
+    private static readonly float[] Few4 = { 0f, 5f, 4f, 1f };     // one order in ten has four things
+    private static readonly float[] Some4 = { 0f, 4f, 4f, 2f };    // two in ten
     private static readonly float[] More3 = { 0f, 3f, 4f, 3f };    // 3.0 things an order as before, fewer twos and fours apart
     private static readonly float[] Bigger = { 0f, 2f, 4f, 4f };   // 3.2 things an order
     private static readonly float[] Big = { 0f, 1f, 4f, 4f };      // 3.3 things an order
     private static readonly float[][] Chapter1 =
     {
-        Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234, Even234,   // days 1 to 10: the levels' own
+        Even234, Even234, Even234, Few4, Few4, Some4, Some4, Even234, Even234, Even234,   // days 1 to 3 (orders up to three) and 8 to 12: the levels' own
         Even234, Even234, Bigger, Bigger, Bigger, Big, Big, Big, Big, Big
     };
     private static readonly float[][] Chapter2 =

@@ -7,8 +7,9 @@ from table20 import many, foods_of
 P1 = [(2, 'Juice'), (5, 'Choux'), (8, 'Cake')]; P2 = [(3, 'Coconut'), (6, 'Cookies')]
 EVEN = None; BIGGER = [0, 2, 4, 4]; BIG = [0, 1, 4, 4]
 # day: (clock, gap, patience, min, max, sizes)
-L1 = {1: (48, 4, 7, 1, 3, EVEN), 2: (48, 4, 7, 2, 3, EVEN), 3: (58, 4, 7, 2, 3, EVEN), 4: (58, 4, 7, 2, 4, EVEN), 5: (58, 4, 7, 2, 4, EVEN),
-      **{d: (58, 4, 6, 2, 4, EVEN) for d in range(6, 11)}, 11: (58, 4, 5, 2, 4, EVEN), 12: (58, 4, 5, 2, 4, EVEN),
+FEW4 = [0, 5, 4, 1]; SOME4 = [0, 4, 4, 2]     # chapter 1's days 4 and 5, 6 and 7, since 30 December 2026 (EVEN before; Docs/balance-20-days.md, round 7)
+L1 = {1: (48, 4, 7, 1, 3, EVEN), 2: (48, 4, 7, 2, 3, EVEN), 3: (58, 4, 7, 2, 3, EVEN), 4: (58, 4, 7, 2, 4, FEW4), 5: (58, 4, 7, 2, 4, FEW4),
+      6: (58, 4, 6, 2, 4, SOME4), 7: (58, 4, 6, 2, 4, SOME4), **{d: (58, 4, 6, 2, 4, EVEN) for d in range(8, 11)}, 11: (58, 4, 5, 2, 4, EVEN), 12: (58, 4, 5, 2, 4, EVEN),
       **{d: (58, 4, 5, 2, 4, BIGGER) for d in (13, 14, 15)}, **{d: (58, 4, 5, 2, 4, BIG) for d in range(16, 21)}}
 # chapter 2: 5.5 s since 30 December 2026 (5 before), with the higher shop prices (Docs/balance-20-days.md, round 6)
 L2 = {1: (58, 6, 5.5, 1, 2, EVEN), **{d: (75, 5, 5.5, 2, 4, EVEN) for d in range(2, 15)},

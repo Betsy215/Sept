@@ -2,6 +2,32 @@
  "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
  "entries": [
   {
+   "date": "30 December 2026, 3 pm",
+   "covers": "first tries of days 1 to 12, every store player since 24 December",
+   "notes": [
+    [
+     "Days 4 and 5 give the fewest stars of the first week.",
+     "First tries, average stars: day 1 2.7 (13 players), day 2 2.3 (8), day 3 2.2 (10), day 4 2.0 (8), day 5 1.8 (5), day 6 2.4 (5). From day 4 on every third order had four things."
+    ],
+    [
+     "Of eight players who finished day 4, three stopped there and one after day 5.",
+     "7efe34 (Nepal) without a star, 32078a and f13eac with two; ca851d (Iraq) with one star on day 5. The next release brings the big orders in slowly: one in ten on days 4 and 5, one in five on days 6 and 7."
+    ],
+    [
+     "A day without a star in the first week ended the game twice.",
+     "22087f (Malaysia, day 3, $ 20) and 7efe34 (Nepal, day 4, $ 21). Later such days were played again."
+    ],
+    [
+     "Shopping every day, once more.",
+     "ca851d (Iraq) bought seven things in five days, for $ 790 of $ 983. At the next release's prices that money buys about three."
+    ],
+    [
+     "Nobody is past day 5 on the 20-day chapters yet.",
+     "Three players finished days there on 30 December; days 13 to 20 wait for their first."
+    ]
+   ]
+  },
+  {
    "date": "30 December 2026, 10 am",
    "covers": "29 December, 4 pm the day before to 4 pm (Pacific)",
    "notes": [

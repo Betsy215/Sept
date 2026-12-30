@@ -207,7 +207,9 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
   **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
   under their own name: asked again on 2 January with a finished draft.
-- The report: Next and Q&A as above, Current empty, MVP empty, Marketing empty until the 8 pm round (card `mk47`).
+- The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing empty until the 8 pm round (card `mk47`).
+- **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). Goes out with the next release unless the owner ticks `cur.bal40.back`.
+  A new build of 2026.12.30 (only if Apple turns it down) is made from commit `7915c722`, not from the branch's tip.
 
 **When 2026.12.30 is live** (`asc_release.py 2026.12.30 status` says READY_FOR_SALE):
 
