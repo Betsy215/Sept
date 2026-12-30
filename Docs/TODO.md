@@ -8,7 +8,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 
 **Development pauses** (owner, 29 December 2026: "pretty much everything I wanted to change I have done"; new chapters "not anytime soon"). Until 5 January 2027 three rounds a day by myself: `Docs/watch-week.md`.
 
-- [ ] **Shop prices about double, chapter 2 a little more patient** (the owner, 30 December 2026, after a test play; `Docs/balance-20-days.md` Round 6): built, in no build yet. On the report `#shop43` with one pick (coin video 20 or 40).
+- [ ] **Shop prices about double, chapter 2 a little more patient** (the owner, 30 December 2026, after a test play; `Docs/balance-20-days.md` Round 6): built, in no build yet; approved 30 December, 10:23 am (coin video stays 20, candies 100). Card `new44`. Still to do: the running shop's price tags with `pricetags.cs`, the test build, then a yes in chat before Apple.
   Goes out with the next release. After it: does the shelf last in the real players' data, and do they reach chapter 3's door ($ 1,000)?
 - [ ] **Old files, 48 GB:** the owner ticked "Yes, delete all four" on 29 December; moved to `Desktop/Sept/To delete 2026-12-29` (its READ ME says what). Deleted for good on a yes typed in chat; then report the free space.
 - [ ] **The icon-only test is with Apple again** since 30 December 2026, 8:32 am PST (the owner's yes, 28 December: "the test goes back as soon as a place is free"). `asc_ppo.py status --icons` once a day with the analysis;
