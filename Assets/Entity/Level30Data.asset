@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 30
   levelName: Day 30
   ordersPerLevel: 14
-  orderDisplayTime: 5
+  orderDisplayTime: 5.5
   timeBetweenOrders: 5
   dayDurationSeconds: 75
   minOrderItems: 2

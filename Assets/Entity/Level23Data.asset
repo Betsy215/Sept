@@ -15,7 +15,7 @@ MonoBehaviour:
   levelNumber: 23
   levelName: Day 23
   ordersPerLevel: 14
-  orderDisplayTime: 5
+  orderDisplayTime: 5.5
   timeBetweenOrders: 5
   dayDurationSeconds: 75
   minOrderItems: 2

@@ -1929,11 +1929,11 @@ public static class CookieShop
     public static readonly Def[] Defs =
     {
         // owner, 23 December 2026: "let's make a shop item, a bigger decorating tray" (the day starts with a one-cookie board)
-        new Def { name = Board, price = 150, shownName = "Big decorating tray", words = "Decorate two\ncookies at once", icon = "Cookies/C3ShopBoard" },
+        new Def { name = Board, price = 350, shownName = "Big decorating tray", words = "Decorate two\ncookies at once", icon = "Cookies/C3ShopBoard" },
         new Def { name = Pot,   price = 180, shownName = "Big cocoa jar",    words = "Milk and cocoa\nserve eight",      icon = "Cookies/C3ShopPot" },
-        new Def { name = Oven,  price = 240, shownName = "Third oven",       words = "One more oven\nin the kitchen",   icon = "Cookies/C3ShopOven" },   // the third oven since 23 December 2026 evening (owner: "This one should just be the third oven ... use the name and description similar to the second oven"); the old card sells the second only; was the warm oven, $120, ovens a third faster
-        new Def { name = Sheet, price = 150, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },   // $ 300 until 24 December 2026: it adds about $ 1 a day
-        new Def { name = Mug,   price = 100, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
+        new Def { name = Oven,  price = 600, shownName = "Third oven",       words = "One more oven\nin the kitchen",   icon = "Cookies/C3ShopOven" },   // the third oven since 23 December 2026 evening (owner: "This one should just be the third oven ... use the name and description similar to the second oven"); the old card sells the second only; was the warm oven, $120, ovens a third faster
+        new Def { name = Sheet, price = 400, shownName = "Big baking sheet", words = "Six cookies\nin every batch",       icon = "Cookies/C3ShopSheet" },   // $ 300 until 24 December 2026: it adds about $ 1 a day
+        new Def { name = Mug,   price = 300, shownName = "Extra mug",        words = "Two hot cocoas\nat once",           icon = "Cookies/C3ShopMug" },   // a second red mug by the cocoa jar (owner, 21 December 2026)
         // owner, 22 December 2026 (qa.shop1221, my pick A and B): the serving plate (decorate ahead: a finished cookie nobody
         // ordered waits on it) and a second milk bottle (twice the milk before a kitchen trip)
         new Def { name = Plate, price = 260, shownName = "Serving plate",    words = "Two cookies wait\nfor their orders", icon = "Cookies/C3ShopPlate" },

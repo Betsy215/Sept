@@ -31,8 +31,8 @@ public static class CabinDecor
     public static readonly Def[] Defs =
     {
         new Def { name = "C3DecoVillage", shownName = "Snowy village", art = "village", price = 180, at = new Vector2(0.185f, 0.1262f), high = 0.043f, pin = new Vector2(182.5f, 245f), tall = 219f, lit = true },
-        new Def { name = "C3DecoGlobe", shownName = "Snow globe", art = "globe", price = 160, at = new Vector2(0.2620f, 0.1250f), high = 0.0530f, pin = new Vector2(148.5f, 361f), tall = 335f, lit = false },
-        new Def { name = "C3DecoDolls", shownName = "Winter dolls", art = "dolls", price = 140, at = new Vector2(0.7245f, 0.1250f), high = 0.0523f, pin = new Vector2(199.0f, 368f), tall = 342f, lit = false },
+        new Def { name = "C3DecoGlobe", shownName = "Snow globe", art = "globe", price = 800, at = new Vector2(0.2620f, 0.1250f), high = 0.0530f, pin = new Vector2(148.5f, 361f), tall = 335f, lit = false },
+        new Def { name = "C3DecoDolls", shownName = "Winter dolls", art = "dolls", price = 650, at = new Vector2(0.7245f, 0.1250f), high = 0.0523f, pin = new Vector2(199.0f, 368f), tall = 342f, lit = false },
         new Def { name = "C3DecoWreath", shownName = "Orange wreath", art = "wreath", price = 120, at = new Vector2(0.082f, 0.2030f), high = 0.058f, pin = new Vector2(175.5f, 26f), tall = 305f, lit = false },
         new Def { name = "C3DecoStockings", shownName = "Stockings", art = "stockings", price = 120, at = new Vector2(0.915f, 0.2000f), high = 0.056f, pin = new Vector2(160.0f, 26f), tall = 320f, lit = false },
         new Def { name = "C3DecoStove", shownName = "Cabin stove", art = "stove", price = 300, at = new Vector2(0.092f, 0.5560f), high = 0.112f, pin = new Vector2(150.5f, 414f), tall = 388f, lit = true },

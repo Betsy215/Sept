@@ -1,0 +1,108 @@
+{
+ "cards": {
+  "1": [
+   [
+    "Yoga coach",
+    280
+   ],
+   [
+    "Coffee plates",
+    300
+   ],
+   [
+    "Green plant",
+    320
+   ],
+   [
+    "Rug",
+    350
+   ],
+   [
+    "Flower pot",
+    480
+   ],
+   [
+    "Coffee machine",
+    500
+   ],
+   [
+    "Second oven",
+    500
+   ],
+   [
+    "Chef",
+    600
+   ],
+   [
+    "Third oven",
+    600
+   ],
+   [
+    "Counter top",
+    650
+   ],
+   [
+    "Rail",
+    750
+   ],
+   [
+    "Shelf",
+    850
+   ]
+  ],
+  "2": [
+   [
+    "Cup 4",
+    180
+   ],
+   [
+    "Cup 5",
+    280
+   ],
+   [
+    "Cup 6",
+    380
+   ],
+   [
+    "Bigger batch",
+    420
+   ],
+   [
+    "Faster waffles",
+    500
+   ]
+  ],
+  "3": [
+   [
+    "Extra mug",
+    300
+   ],
+   [
+    "Big tray",
+    350
+   ],
+   [
+    "Baking sheet",
+    400
+   ],
+   [
+    "Winter dolls",
+    650
+   ],
+   [
+    "Snow globe",
+    800
+   ]
+  ]
+ },
+ "door": {
+  "2": [
+   25,
+   500
+  ],
+  "3": [
+   25,
+   1000
+  ]
+ }
+}

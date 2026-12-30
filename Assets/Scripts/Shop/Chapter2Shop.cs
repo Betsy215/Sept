@@ -13,8 +13,8 @@ public static class Chapter2Shop
     public const string Waffle = "C2ShopWaffle", Batch = "C2ShopBatch";
     public static readonly Def[] Defs =
     {
-        new Def { name = Waffle, price = 240, shownName = "Faster waffles", words = "The waffle machine\nbakes faster.", icon = "Cookies/C2ShopWaffle" },
-        new Def { name = Batch,  price = 280, shownName = "Bigger batch",   words = "Six cookies\nin every bake.",      icon = "Cookies/C2ShopBatch" },
+        new Def { name = Waffle, price = 500, shownName = "Faster waffles", words = "The waffle machine\nbakes faster.", icon = "Cookies/C2ShopWaffle" },
+        new Def { name = Batch,  price = 420, shownName = "Bigger batch",   words = "Six cookies\nin every bake.",      icon = "Cookies/C2ShopBatch" },
     };
     public static bool Is(string name) => name == Waffle || name == Batch;
     public static bool Owned(string name) => SessionManager.Instance != null && SessionManager.Instance.IsDecorPurchased(name);

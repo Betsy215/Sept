@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// Shop customer ($130), bought so she can be hired later with stars (YogaHire). No customer has a trait of their own since 24 December 2026 (owner: "chef has nothing special, no one has anything special, remove all the sepcial features off all customers").
+/// Shop customer ($ 280), bought so she can be hired later with stars (YogaHire). No customer has a trait of their own since 24 December 2026 (owner: "chef has nothing special, no one has anything special, remove all the sepcial features off all customers").
 /// Before: her order stayed open 50 percent longer.
 public class YogaCustomer : CustomerController
 {

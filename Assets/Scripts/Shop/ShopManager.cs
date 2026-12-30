@@ -917,7 +917,7 @@ public class ShopManager : MonoBehaviour
     // (IceCreamStation.CupsOwned) and the card stays with the next glass's price; with the sixth glass it leaves for the
     // book like every owned thing. While the next glass has no place (the small station holds four) it wears the lock.
     public const string IceCupCardName = "IceCup";
-    public static readonly int[] IceCupPrices = { 100, 160, 220 };   // the fourth, the fifth and the sixth glass
+    public static readonly int[] IceCupPrices = { 180, 280, 380 };   // the fourth, the fifth and the sixth glass
     private static bool IsCupCard(ShopItemController c) => c != null && c.itemType == ItemType.Upgrade && c.upgradeFoodType == IceCreamStation.CupUpgrade;
     private static bool CupStillSells(ShopItemController c) =>
         IsCupCard(c) && SessionManager.Instance != null && SessionManager.Instance.CanUpgradeFood(IceCreamStation.CupUpgrade);
@@ -1379,7 +1379,7 @@ public class ShopManager : MonoBehaviour
     // --- A star for coins (owner, 19 November 2026: "player can buy 1 star in shop using 1000 coin", then "actually, use
     // 999 coin"): a card on the coins tab, cloned like the others, bought as often as the coins allow. ---------------
     public const string CoinStarCardName = "CoinStar";   // not "Star...": names that start so belong to the star tab
-    public const int CoinStarPrice = 700;   // 2000 until 20 December 2026 (owner, 4 December: "change star price from 999 to 2000"); a third with the new money rule
+    public const int CoinStarPrice = 1000;   // 700 until 30 December 2026 (every coin price up, Docs/balance-20-days.md round 6); 2000 until 20 December 2026 (owner, 4 December: "change star price from 999 to 2000"); a third with the new money rule
 
     private void EnsureCoinStarCard()
     {
