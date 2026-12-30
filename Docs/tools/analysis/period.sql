@@ -67,6 +67,19 @@ select EVENT_DATE d, left(USER_ID,6) id, max(USER_COUNTRY) c, max(CLIENT_VERSION
        max(datediff('minute', EVENT_TIMESTAMP, try_to_timestamp(EVENT_JSON:collectInsertedTimestamp::string))) maxlag
 from EVENTS where EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED group by 1,2 order by 1, min(EVENT_TIMESTAMP);
 
+-- [P7] Is the game getting better? Every new player since 28 October 2026 (the first day with data), one row: what they did in their first
+--      48 hours and whether they opened the game again within 7 days. Group by half month outside; players of the last 2 (7) days still grow.
+with f as (select USER_ID u, min(EVENT_TIMESTAMP) t0, min_by(CLIENT_VERSION,EVENT_TIMESTAMP) v, count_if(EVENT_NAME='newPlayer') np from EVENTS
+           where EVENT_DATE >= '2026-10-01' and left(USER_ID,6) not in EXCLUDED group by 1),
+e as (select e.USER_ID u, e.USER_COUNTRY c, e.EVENT_NAME n, e.EVENT_TIMESTAMP t, e.EVENT_JSON:day::int day, f.t0,
+             datediff('second', lag(e.EVENT_TIMESTAMP) over (partition by e.USER_ID order by e.EVENT_TIMESTAMP), e.EVENT_TIMESTAMP) gap
+      from EVENTS e join f on f.u = e.USER_ID where e.EVENT_DATE >= '2026-10-01'),
+p as (select u, max(c) c, count_if(n='tutorialFinished') tut, count(distinct iff(n='dayFinished',day,null)) days, sum(iff(gap<180,gap,0))/60 mins,
+             count_if(n='adWatched') ads, count_if(n='shopPurchase') buys from e where t < dateadd('hour',48,t0) group by 1),
+b as (select u, max(iff(t::date = dateadd('day',1,t0::date),1,0)) nextday, max(iff(t::date > t0::date and t < dateadd('day',7,t0),1,0)) week from e group by 1)
+select left(f.u,6) id, to_char(f.t0,'YYYY-MM-DD') d, f.v, f.np, p.c, p.tut, p.days, round(p.mins,1) mins, p.ads, p.buys, b.nextday, b.week
+from f join p on p.u = f.u join b on b.u = f.u where f.np > 0 order by 2,1;
+
 -- [P6] The ad events one by one (to explain a difference with Unity Ads' report in check C4). No device excluded.
 select to_char(EVENT_TIMESTAMP,'MM-DD HH24:MI:SS') t, left(USER_ID,6) id, USER_COUNTRY c, CLIENT_VERSION v, EVENT_NAME n,
        coalesce(EVENT_JSON:adType::string,'') ad, coalesce(EVENT_JSON:placement::string, EVENT_JSON:place::string, '') place,

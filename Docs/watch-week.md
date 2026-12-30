@@ -27,9 +27,9 @@ on the report for me to review. We can do this ... a few times a day and for sev
 | Tue 29 Dec | none (the plan was made) | Search words: where are we found? Done in the afternoon (`Docs/tools/analysis/ranks.py`). 8 pm: better search words, a proposal for name, subtitle and keywords. Done (`words.py`) |
 | Wed 30 Dec | The first players on the 20-day chapters: every day of theirs against today's star lines and the robots | First sight: our icon, header and first three pictures beside the games shown for our words |
 | Thu 31 Dec | The first ten minutes: where do new players leave, from the tutorial to day 4? | Countries: who sees us, who downloads, which languages would be worth a page (each brings its own 100 keyword letters; table below) |
-| Fri 1 Jan | The hard days: days without a star, second tries, who comes back after one | Browse and being featured: why Apple shows us less, the nomination, the next event |
+| Fri 1 Jan | The hard days: days without a star, second tries, who comes back after one | Browse and being featured: what is left after 30 December ("More impressions" below): does the event bring anything, the "You Might Also Like" lists, the nomination |
 | Sat 2 Jan | Chapter 3: does anybody miss a star? If not: harder lines, tried with the robot | Outside the store: short videos and communities, with one finished draft of each |
-| Sun 3 Jan | Money: what is bought, what never, the doors, coins left over | Apple Search Ads: what a small test would cost and could tell |
+| Sun 3 Jan | Money: what is bought, what never, the doors, coins left over | More ratings (we have 2 in the US): when and how the game asks, what other small games do, all free. (Was: Apple Search Ads; the owner ticked "Only free things", 30 December) |
 | Mon 4 Jan | Ads: where they show, who leaves on one, what a player brings | Second reading of all search places (`ranks.py`); open ends of the week; the drafts made ready |
 | Tue 5 Jan | Summary: is the balance right, and what would I change? | Summary: at most five proposals, best first, each with effort and what to expect; the owner picks |
 
@@ -48,9 +48,9 @@ prove percentages. Say so with every number.
 
 ## Asked at the start (report card `plan40`)
 
-- `cur.plan40.free` / `.test`: marketing without money only, or may a small paid test be among the proposals? (I go on without money until answered.)
-- `cur.plan40.post` / `.nopost`: would the owner post short videos or a text I make, under their own name? (Drafts are made either way, 3 January.)
-- `cur.plan40.note`: directions.
+- `cur.plan40.free` / `.test`: marketing without money only, or may a small paid test be among the proposals? **Answered 30 December: "Only free things".** No paid test among the proposals.
+- `cur.plan40.post` / `.nopost`: would the owner post short videos or a text I make, under their own name? **Not answered** (30 December); asked again on 2 January, together with a finished draft to look at.
+- `cur.plan40.ok`: **ticked 30 December, "The plan is good".** The card is off the report.
 
 ## Log
 
@@ -58,6 +58,7 @@ prove percentages. Say so with every number.
 | --- | --- | --- | --- |
 | 29 Dec, 2:40 pm | Marketing | First reading of `ranks.py`, 34 words in US, UK, Philippines (`Docs/player-data/ranks.json`): first for "food truck cafe" everywhere; 25 words not found anywhere (all of cooking, bakery, cafe, restaurant, cozy, cake "game"); the rest far down (food truck 108 / - / 83, food truck chef 58 / 152 / 41, cozy bakery - / - / 64, waffle - / - / 63, cozy cafe 173 / - / 86) | Card `mk40` |
 | 29 Dec, 8:03 pm | Marketing | Small "cozy" searches are open to a game of our size, and there the words stand in the game's NAME; ours has 15 of 30 letters free. Proposal below | Card `mk40` (boxes `mk.mk41.cooking/.bakery/.keep/.none`), `words.py`, `Docs/player-data/words-2026-12-29.json`, eight words more in `ranks.py`; topics moved up a day |
+| 30 Dec, 9:10 am | Asked by the owner | "why cozy?", "how do we increase impression in app store?", the trend since October. Browse brings four of five downloads and is what fades; the page converts the same; the game keeps new players better than in November (`Docs/analysis-log.md`, 30 December, F40, F41) | Cards `qatrend`, `qaimp`, `qacozy`; the plan ticked good, only free things; chapter 4 put away |
 
 ## Marketing findings
 
@@ -92,3 +93,16 @@ with fewer than 100 ratings; 16 of them have both words in the name (Philippines
 - **More room:** every extra language page brings its own name, subtitle and keywords. By a [2022 test](https://www.apptweak.com/en/aso-blog/how-to-benefit-from-cross-localization-on-the-app-store) the US store also reads Spanish (Mexico), and the Philippines, Vietnam, Indonesia, Malaysia, India and Thailand read English (UK). For 31 December.
 - **Gingerbread and Christmas cookie words** are easy and in the game (chapter 3), but only from October on.
 
+### More impressions (asked by the owner, 30 December, morning)
+
+- **Two doors, very different:** Browse (Games tab, lists, charts, "You Might Also Like") 34 downloads per 1,000, Search 3. Browse fell from about 1,100 a week in November to 291 (F40). Apple's [definition of the sources](https://developer.apple.com/help/app-store-connect-analytics/acquisition/acquisition/).
+- **In my order, all free:** 1. name, subtitle and keywords (`mk40`): [one small app](https://crintech.pro/en/blog/aso-nombre-crinly/), 1,163 impressions in the two weeks before, 3,984 after, no other change. 2. The store page in more languages: each its own name, subtitle, keywords;
+  [a casual game](https://radaso.com/case-studies/how-to-triple-organic-impressions-and-installs-for-a-mobile-game-in-a-competitive-app-store-niche) 500 to 3,500 search impressions a day with ten countries' texts (an agency's own case); [a solo developer](https://dev.to/klukyanov/aso-on-my-own-apps-what-actually-moved-app-store-impressions-in-a-month-4jpi) moved his US and Europe share from 3 to 68 % (ads mixed in at the end). 3. Ratings
+  (2 in the US): [Apple sorts search](https://developer.apple.com/app-store/search/) by text and by downloads, ratings and reviews. 4. The event, live since 29 December. 5. A nomination [at least three weeks ahead](https://developer.apple.com/help/app-store-connect/manage-featuring-nominations/nominate-your-app-for-featuring/), with the next chapter.
+- **Small or not now:** Remove Ads promoted on the page ([it can show in search](https://developer.apple.com/app-store/promoting-in-app-purchases/); needs a picture and the store's purchase hook in the game); [custom product pages with keywords](https://developer.apple.com/app-store/custom-product-pages/) show another page for a search we are already in, so they help the choice more than the reach.
+- **Does not help:** more releases (search impressions of a day, hardly a download).
+
+### Why "cozy" (asked by the owner on `mk40`, 30 December)
+
+Middle number of ratings of the first ten (US / Philippines; `Docs/player-data/words-2026-12-30.json`): cozy cooking 26 / 15, fun cooking 5,547 / 758, relaxing cooking 7,647 / 373, cute cooking 17,195 / 1,028; cozy cafe 103 / 43, sweet cafe 123 / 493, cute cafe 3,335 / 498, relaxing cafe 6,686 / 147, happy cafe 22,206 / 1,659.
+Apple's own scores: cozy games 54, relaxing games 51, cute games about 20 (estimate). Told the owner what speaks against it: players who want "cozy" may not want a clock and impatient guests.

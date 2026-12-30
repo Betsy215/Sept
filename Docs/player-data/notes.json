@@ -2,6 +2,24 @@
  "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
  "entries": [
   {
+   "date": "30 December 2026",
+   "covers": "every new player from 28 October to 28 December",
+   "notes": [
+    [
+     "New players get further than in November.",
+     "Of 100 new players 45 finished the first game day in November and 58 in December; 11 and 21 finished three days within two days of their first; 13 and 20 opened the game again within a week."
+    ],
+    [
+     "The best weeks are the last two, but on 24 people.",
+     "16 to 28 December: 17 of 24 finished day 1, 9 finished three days. Three of the 24 had the game before."
+    ],
+    [
+     "The first half of November was the weakest.",
+     "1 to 15 November: 6 of 31 finished day 1, 1 finished three days."
+    ]
+   ]
+  },
+  {
    "date": "29 December 2026",
    "covers": "play up to 29 December, 10 am (Pacific)",
    "notes": [

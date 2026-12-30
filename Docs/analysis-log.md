@@ -508,6 +508,8 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 | F37 | **`foodsOn` in `dayStarted` was dead data since 18 December: "Bread,Coffee,Apple" for every new player on every day** | 86 of the 87 different player-days from 24 to 27 December; the other is France, an older save with Juice in the list; recipes by day (juice day 2, choux 5, cake 8, chapter 2's three) never showed. The event sent the save's old menu book list, which nothing keeps up since the menu is no longer chosen | **fixed 27 December in code** (`AnalyticsLog.FoodsInPlay`: the foods `IsFoodItemActive` says are in play; chapter 3 "Cookies"), compiled; in the next build. Until then do not read foods from the player record |
 | F38 | **Chapter 3 is too easy: an average player gets three stars there at once** | US 516e10, 2026.12.24, 27 December: never three stars in the 24 days of chapters 1 and 2 (first tries about 74 % and 71 % of the three-star line), then in chapter 3 day 1 $42 of 50 (two stars, the tutorial day), day 2 $56 of 55, day 3 $90 of 55, day 4 $84 of 60. They earn at the same pace as before (chapter 2 days 4-12 $41 in 75 s, chapter 3 days 3-4 $87 in 150 s: $33 and $35 a minute); the line asks about half as much a minute ($42 against $22 to 24). The second player ever in chapter 3; the first, d3b223, had three stars on all 13 days (F31) | **proposed on the report (28 December):** the next release keeps the same ease (110 s, lines 35 to 62; at this pace about $64 a day, three stars on every day; the average robot had 18 of 20). Raise the lines to about 45 to 80, then let the robots play it. **Done 28 December, the owner's tick `cur.tune35.c3hard`:** lines 45 to 80, one star at 40 % of the line, snowflakes as patience (`Docs/balance-20-days.md` round 4); in the release after 2026.12.25 **29 December: confirmed by a third player, and changed.** c174aa (US, 2026.12.25, 29 December): three stars on 6 of 12 days of chapter 1, 3 of 12 of chapter 2, 10 of 15 of chapter 3. 2026.12.28 (live 29 December) has 110 s and lines 45 to 80: at the same pace c174aa would get two stars on 13 of the 15 days, one star on 2, three on none |
 | F39 | **The conversion rate falls when an update goes live, because Search shows the game to many who do not download; the page itself has not got worse** | 21-27 December against 14-20: Search 2,053 against 654 saw it (0.4 % downloaded, 0.5 % before), Browse 290 against 421; of those who opened the page 8.8 % against 9.2 % downloaded. The same on 2, 8 and 21 December | known effect: compare downloads and the rate by source, never the whole rate over a release. Browse (F22) is the real loss |
+| F40 | **Browse brings four of five downloads, and Browse is what fades. One impression from Browse is worth about ten from Search** | 9 November to 29 December: Browse 5,564 saw it, 190 downloads (34 per 1,000); Search 14,160, 42 (3.0). Browse a week from 9 November: 1,028, 1,104, 1,078, 834, 730, 421, 291. Started on 14-16 November, 995 of about 1,150 in the Philippines. In no public chart of its categories in 13 countries (30 December); 3 of 10 neighbours in the US and 4 of 10 in Vietnam show us under "You Might Also Like" | open: the levers are in `Docs/watch-week.md`, "More impressions"; the cause is not known. Goes with F1, F22, F39 |
+| F41 | **Impressions aside, the store page converts the same since October, and the game keeps its new players better** | Downloads per 1,000 who saw it: October 11 (without 15 October), November 12, December 11. New players who finished three game days within 48 hours: November 14 of 130, December 19 of 89 (Fisher p 0.04; country mix and returning players are in it); table in the entry of 30 December | open: read again about 15 January with 7 full days for all of December (query P7) |
 
 ## 5. Open questions, and what would answer them
 
@@ -551,6 +553,37 @@ Status words: **open** (still true, nothing done), **acted** (a change shipped; 
 ## 7. Entries
 
 Newest first. The report cards of each entry are kept in `Docs/history/`.
+
+### 30 December 2026, morning, asked by the owner ("i want to know in gerneral, is the game getting better performance, if we rule out the impression factor, starting from october to nov to december , what is the trend?"; "how do we increase impression in app store?")
+
+- **One line:** the store page converts as in October and November; inside the game new players get further than in November (F41). What is missing is impressions from Browse (F40).
+- **Read:** 30 December, about 17:15 UTC. Apple's timeseries by source, 1 October to 29 December; Unity Analytics production, query P7 (237 people with a first event since 28 October, the first day with data).
+
+| Apple | October | November | 1-29 December |
+| --- | ---: | ---: | ---: |
+| Saw it: Browse / Search | 224 / 2,153 | 3,606 / 9,536 | 2,212 / 5,595 |
+| Opened the page: Browse / Search | 119 / 77 | 1,915 / 139 | 978 / 90 |
+| Downloads: Browse / Search / no source | 13 / 32 / 0 | 124 / 27 / 6 | 69 / 19 / 1 |
+| Per 1,000 from Browse | 58 (few) | 34 | 31 |
+| Per 1,000 from Search | 15 | 2.8 | 3.4 |
+
+  October has one day out of line: 15 October, 20 downloads. Without it 25 of about 2,320, 11 per 1,000. (Daily unique devices added up, so one person can count on several days.)
+
+| New players by first day (UTC) | 28-31 Oct | 1-15 Nov | 16-30 Nov | 1-15 Dec | 16-28 Dec |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| New players | 8 | 31 | 99 | 65 | 24 |
+| Finished the tutorial | 5 | 13 (42 %) | 65 (66 %) | 44 (68 %) | 18 (75 %) |
+| Finished day 1 within 48 hours | 3 | 6 (19 %) | 53 (54 %) | 35 (54 %) | 17 (71 %) |
+| Finished 3 different days | 1 | 1 (3 %) | 13 (13 %) | 10 (15 %) | 9 (38 %) |
+| Minutes played, mean / middle | 6.9 / 1.5 | 1.6 / 1.3 | 7.2 / 1.9 | 5.6 / 2.1 | 15.5 / 3.5 |
+| Ads watched to the end, per player | 1.6 | 0.3 | 1.1 | 0.9 | 1.3 |
+| Opened again on another day within 7 days | 2 | 1 (3 %) | 16 (16 %) | 12 (18 %) | 6 (25 %, still growing) |
+
+- **How sure:** November against December, day 1 45 % and 58 % (Fisher p 0.07), three days 11 % and 21 % (0.04), back within a week 13 % and 20 % (0.19). The half months 16-30 November and 1-15 December are the same; the last step rests on 24 people, 10 of them since 2026.12.23
+  (all 10 finished day 1). Without the three known to have had the game before (d3b223, 3ccc94, 516e10): 14 of 21 day 1, 6 of 21 three days, 4 of 21 back. The mix of countries moved too (Philippines 34 of 130 in November, 7 of 89 in December); without the Philippines and China: three days 11 of 85 and 17 of 70.
+- **Since 29 December (partial):** 8 new, 5 of them on 2026.12.29; for the 10 am read.
+- **Search on release days:** 2, 8, 21, 24, 26, 29 December 466, 510, 532, 430, 367, 327 against 90 to 100 on other days; hardly any downloads from them (F27, F39).
+- Cards: `qatrend`, `qaimp`, `qacozy` in the report's Q&A.
 
 ### 29 December 2026, afternoon, asked by the owner ("is it normal that both 27th and 28th has no downloads at all?")
 
