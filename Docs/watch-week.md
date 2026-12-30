@@ -63,8 +63,20 @@ prove percentages. Say so with every number.
 
 | 30 Dec, 10:25-11:05 am | Asked by the owner | "for next release, let's do change for markerting, combine your suggestin for marketin in one card ... for the game title change, tell me more in detail"; "do we curerntly ask player to rate the app? if not, do it". Asia lost the browsers (below); the rating question exists and works | One card `mk44` (boxes `mk.mk44.cooking/.bakery/.keep/.asia/.rate/.all/.note`) in place of `mk40`, `qaimp`, `qacozy`; card `qarate`; release card `new44` |
 | 30 Dec, 11:05-11:40 am | Asked by the owner | "changes are good, update report, let's focus on the marteting part. for the name, i am ok changing it, but what is the best name to go with? besides cozy, what are other words that are good for marketing?" | Card `mk44`, part 1 rewritten: boxes `mk.mk45.cooking/.bakery/.short`, What's New `mk.mk45.newkeep/.newshort`; cards `new44`, `qarate` ticked and removed |
+| 30 Dec, 11:15 am-12:10 pm | Asked by the owner | "how about simulation? bakery, cooking, relaxing, these are all fine, our game is relaxing too. what other words should we consider?", "and cute", "we can change food truck cafe if needed", "can we launch a/b testing for app name too?" | Card `mk44`, part 1 again: boxes `mk.mk46.test/.one/.cafe` in place of `mk.mk45.cooking/.bakery/.short`; test build 2026.12.30 (0) VALID on TestFlight |
 
 ## Marketing findings
+
+### New pick after the owner's words (30 December, noon)
+
+- **US: name `Cozy Cooking: Food Truck Cafe` (29), subtitle `Cute Relaxing Bakery Simulator` (30), keywords** `coffee,shop,kitchen,chef,tycoon,barista,waffle,ice,cream,cookie,maker,baking,dessert,sweet,bread` (96). This replaces the texts below.
+- **Asia and UK (English UK page), as the second name of a test:** `Food Truck Cafe Simulator` (25), `Cute Bakery & Cookie Maker` (26), keywords `cozy,cooking,relaxing,waffle,barista,coffee,shop,dessert,cake,picnic,offline,ice,cream,baking` (93).
+- **Why the searched words go first:** [4,372 US searches](https://asotool.dev/app-name-keywords), top-ten apps with the search in the name: 48.7 % first when the name starts with it, 12.1 % when it comes later; both-in-name pairs 56.3 % (their [December study](https://asotool.dev/app-store-ranking-factors)). They warn it is no proof. Against it: [Radaso's test](https://radaso.com/asomythbusters-experiments/experiment-is-it-worth-using-a-brand-name-in-the-app-title), no effect.
+- **"Food Truck Cafe" stays, second:** the owner would let it go; we are first for it, the icon is a truck, five games already start with "Cozy Cafe", two with "Cozy Cooking" ("Healing ASMR", "Games: Taco Shop").
+- **"Relaxing" is in:** the owner says the game is relaxing (I had left it out because of the clock).
+- **More words read** (US / Philippines, middle ratings): simulation games 84,490 / 2,031, cooking simulation 10,130 / 1,027, bakery simulation 835 / 243, food truck simulation 492 / 146 (ours 76th and 41st without the word in our texts: the category gives it), relaxing games 63,296 / 4,459, relaxing cooking games 41,676 / 1,190,
+  relaxing bakery 2,282 / 58, chill cooking 1,039 / 250, chill games 42,630, calm games 10,260, stress relief games 16,056, bread game 589 / 6, food simulator 2,403 / 70, baker game 13,086 / 3, breakfast game 9,303 / 12.
+- **A/B test of names:** Apple's product page tests take icon, screenshots and preview only; custom product pages share the name too. Each language page has its own name, so two names can run side by side in different countries. Judge four weeks after the release: `ranks.py` in US, PH, ID, VN, GB, and Apple's impressions and downloads by country and source, each against its own four weeks before.
 
 ### The best name, and words besides "cozy" (30 December, before noon)
 

@@ -27,7 +27,7 @@ submission, release or store-text change needs the owner's yes again.**
 
 **With Apple: the icon-only product page test,** sent again 30 December 2026, 8:32 am PST (`asc_ppo.py status --icons`). The App Store event "Winter Cabin Cafe Opens" is on the store until 27 January 2027.
 
-**On the branch, in no build yet, for the next release** (the owner, 30 December: "we can start another release"; all changes approved 30 December): the ten small fixes of the second scan (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), shop prices about double and chapter 2 a little more patient (`Docs/balance-20-days.md` Round 6). Store changes for it wait on card `mk44` (name, subtitle, keywords, an "English (UK)" page, an earlier rating question).
+**On the branch and on TestFlight as 2026.12.30 (0), for the next release** (the owner, 30 December: "we can start another release"; all changes approved 30 December): the ten small fixes of the second scan (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), shop prices about double and chapter 2 a little more patient (`Docs/balance-20-days.md` Round 6). Store changes for it wait on card `mk44` (name, subtitle, keywords, an "English (UK)" page, an earlier rating question).
 
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch

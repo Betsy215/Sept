@@ -1345,6 +1345,566 @@
 "small": 4,
 "games": 10
 }
+},
+"cooking simulation": {
+"us": {
+"ours": null,
+"found": 190,
+"half": 10130.0,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 1027.5,
+"small": 2,
+"games": 10
+}
+},
+"bakery simulation": {
+"us": {
+"ours": null,
+"found": 176,
+"half": 835.0,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 174,
+"half": 243.5,
+"small": 5,
+"games": 10
+}
+},
+"cafe simulation": {
+"us": {
+"ours": null,
+"found": 185,
+"half": 2141.0,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 189,
+"half": 673.5,
+"small": 2,
+"games": 10
+}
+},
+"restaurant simulation": {
+"us": {
+"ours": null,
+"found": 185,
+"half": 9478.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 197,
+"half": 503.0,
+"small": 3,
+"games": 10
+}
+},
+"simulation games": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 84490.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 182,
+"half": 2031.0,
+"small": 0,
+"games": 10
+}
+},
+"food truck simulation": {
+"us": {
+"ours": 76,
+"found": 173,
+"half": 492.5,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": 41,
+"found": 149,
+"half": 146.0,
+"small": 4,
+"games": 10
+}
+},
+"food simulator": {
+"us": {
+"ours": null,
+"found": 183,
+"half": 2403.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 177,
+"half": 70.0,
+"small": 6,
+"games": 10
+}
+},
+"relaxing cooking games": {
+"us": {
+"ours": null,
+"found": 191,
+"half": 41676.5,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 187,
+"half": 1190.5,
+"small": 4,
+"games": 10
+}
+},
+"relaxing bakery": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 2282.0,
+"small": 2,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 58.5,
+"small": 6,
+"games": 10
+}
+},
+"relaxing baking": {
+"us": {
+"ours": null,
+"found": 170,
+"half": 2146.0,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 147,
+"half": 194.0,
+"small": 4,
+"games": 10
+}
+},
+"relaxing simulator": {
+"us": {
+"ours": null,
+"found": 187,
+"half": 10187.0,
+"small": 0,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 193,
+"half": 198.5,
+"small": 3,
+"games": 9
+}
+},
+"relaxing simulation games": {
+"us": {
+"ours": null,
+"found": 186,
+"half": 10187.0,
+"small": 0,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 195,
+"half": 7017.5,
+"small": 2,
+"games": 10
+}
+},
+"relaxing food games": {
+"us": {
+"ours": null,
+"found": 178,
+"half": 11268.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 191,
+"half": 2205.0,
+"small": 1,
+"games": 10
+}
+},
+"relaxing games": {
+"us": {
+"ours": null,
+"found": 196,
+"half": 63296.0,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 195,
+"half": 4459.0,
+"small": 2,
+"games": 10
+}
+},
+"chill cooking": {
+"us": {
+"ours": null,
+"found": 170,
+"half": 1039.5,
+"small": 4,
+"games": 7
+},
+"ph": {
+"ours": null,
+"found": 60,
+"half": 250.0,
+"small": 4,
+"games": 10
+}
+},
+"chill games": {
+"us": {
+"ours": null,
+"found": 194,
+"half": 42630.0,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 184,
+"half": 1520.0,
+"small": 2,
+"games": 10
+}
+},
+"calm games": {
+"us": {
+"ours": null,
+"found": 191,
+"half": 10260.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 190,
+"half": 2008.0,
+"small": 1,
+"games": 9
+}
+},
+"stress relief games": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 16056.5,
+"small": 1,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 200,
+"half": 4459.0,
+"small": 2,
+"games": 9
+}
+},
+"casual cooking": {
+"us": {
+"ours": null,
+"found": 185,
+"half": 7772.0,
+"small": 2,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 183,
+"half": 692.5,
+"small": 4,
+"games": 9
+}
+},
+"baker game": {
+"us": {
+"ours": null,
+"found": 171,
+"half": 13086.5,
+"small": 0,
+"games": 9
+},
+"ph": {
+"ours": null,
+"found": 125,
+"half": 3.0,
+"small": 4,
+"games": 8
+}
+},
+"bread game": {
+"us": {
+"ours": null,
+"found": 179,
+"half": 589.0,
+"small": 4,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 152,
+"half": 6.0,
+"small": 7,
+"games": 10
+}
+},
+"breakfast game": {
+"us": {
+"ours": null,
+"found": 159,
+"half": 9303.0,
+"small": 1,
+"games": 8
+},
+"ph": {
+"ours": null,
+"found": 116,
+"half": 12.0,
+"small": 5,
+"games": 8
+}
+},
+"street food": {
+"us": {
+"ours": null,
+"found": 187,
+"half": 2572.0,
+"small": 1,
+"games": 6
+},
+"ph": {
+"ours": null,
+"found": 192,
+"half": 172.5,
+"small": 4,
+"games": 10
+}
+},
+"cooking story": {
+"us": {
+"ours": null,
+"found": 179,
+"half": 11775.0,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 182,
+"half": 1867.0,
+"small": 2,
+"games": 10
+}
+},
+"cafe story": {
+"us": {
+"ours": null,
+"found": 179,
+"half": 6542.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 187,
+"half": 820.0,
+"small": 2,
+"games": 10
+}
+},
+"cafe life": {
+"us": {
+"ours": null,
+"found": 175,
+"half": 5160.5,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 182,
+"half": 2081.5,
+"small": 2,
+"games": 10
+}
+},
+"cooking travel": {
+"us": {
+"ours": null,
+"found": 168,
+"half": 782.5,
+"small": 2,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 153,
+"half": 183.0,
+"small": 5,
+"games": 9
+}
+},
+"cooking adventure": {
+"us": {
+"ours": null,
+"found": 182,
+"half": 35218.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 172,
+"half": 3438.5,
+"small": 2,
+"games": 10
+}
+},
+"cook and serve": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 23788.5,
+"small": 3,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 187,
+"half": 1751.5,
+"small": 2,
+"games": 10
+}
+},
+"food serving": {
+"us": {
+"ours": null,
+"found": 180,
+"half": 30323.5,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 181,
+"half": 1102.5,
+"small": 2,
+"games": 10
+}
+},
+"cute simulator": {
+"us": {
+"ours": null,
+"found": 189,
+"half": 9640.5,
+"small": 0,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 188,
+"half": 325.0,
+"small": 1,
+"games": 10
+}
+},
+"cozy simulator": {
+"us": {
+"ours": null,
+"found": 196,
+"half": 6606.5,
+"small": 1,
+"games": 10
+},
+"ph": {
+"ours": null,
+"found": 193,
+"half": 361.0,
+"small": 4,
+"games": 10
+}
+},
+"winter cafe": {
+"us": {
+"ours": null,
+"found": 176,
+"half": 1465.5,
+"small": 2,
+"games": 8
+},
+"ph": {
+"ours": 19,
+"found": 43,
+"half": 1533.0,
+"small": 4,
+"games": 9
+}
+},
+"garden cafe": {
+"us": {
+"ours": null,
+"found": 169,
+"half": 1.5,
+"small": 0,
+"games": 2
+},
+"ph": {
+"ours": null,
+"found": 113,
+"half": 6899.0,
+"small": 1,
+"games": 8
+}
+},
+"sunny cafe": {
+"us": {
+"ours": null,
+"found": 173,
+"half": 488.0,
+"small": 0,
+"games": 3
+},
+"ph": {
+"ours": null,
+"found": 35,
+"half": 0.0,
+"small": 4,
+"games": 4
+}
 }
 },
 "popularity_us": {
@@ -1427,6 +1987,70 @@
 "cute cooking games": {
 "score": 18,
 "source": "estimate 7-42"
+},
+"simulator games": {
+"score": 62,
+"source": "Apple Ads"
+},
+"sim": {
+"score": 54,
+"source": "Apple Ads"
+},
+"simulation games": {
+"score": 31,
+"source": "estimate 10-59"
+},
+"cafe simulator": {
+"score": 12,
+"source": "estimate 5-35"
+},
+"coffee shop simulator": {
+"score": 11,
+"source": "estimate 5-34"
+},
+"food truck simulator": {
+"score": 10,
+"source": "estimate 5-33"
+},
+"bakery simulator": {
+"score": 8,
+"source": "estimate 5-32"
+},
+"stress relief games": {
+"score": 45,
+"source": "Apple Ads"
+},
+"calm games": {
+"score": 44,
+"source": "estimate 22-71"
+},
+"chill games": {
+"score": 38,
+"source": "Apple Ads"
+},
+"casual games": {
+"score": 26,
+"source": "estimate 7-41"
+},
+"cozy sim": {
+"score": 21,
+"source": "estimate 5-49"
+},
+"bread game": {
+"score": 14,
+"source": "estimate 5-37"
+},
+"casual cooking": {
+"score": 25,
+"source": "estimate 5-53"
+},
+"food truck cafe": {
+"score": 10,
+"source": "estimate 5-34"
+},
+"food truck game": {
+"score": 10,
+"source": "estimate 5-34"
 }
 }
 }
