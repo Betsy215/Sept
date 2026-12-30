@@ -30,6 +30,8 @@ submission, release or store-text change needs the owner's yes again.**
 section, the report's first line, and the icon-only product page test back to Apple (`asc_ppo.py submit --icons`, the owner's yes of 28 December; it was taken back to make room, Apple reviews two things at a time).
 The App Store event has waited at Apple since 25 December.
 
+**On the branch, in no build yet:** the ten small fixes of the second scan, 29 December, afternoon (`67ef53cb`; `Docs/history/review-2026-12-29-code.md`), for the release after it.
+
 **Three things a new session does not inherit (owner asked on 24 December that they be handed over):**
 1. **Working folder.** Work in the chapter 3 worktree, `FoodTruckCafe/.claude/worktrees/recipe-flow` (branch
    `worktree-recipe-flow`), NOT in `FoodTruckCafe/`, whose files are the old game (2026.12.17) until it is pulled.
