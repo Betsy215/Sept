@@ -1,0 +1,2 @@
+var a = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name; var sm = SessionManager.Instance; var s = sm != null ? sm.GetCurrentSession() : null;
+return a + " t=" + UnityEngine.Time.time.ToString("F1") + " scale " + UnityEngine.Time.timeScale + " save " + (s == null ? "none" : ("done " + s.levelsCompleted + " tut " + s.tutorialSeen + " $" + s.totalScore)) + " map " + (UnityEngine.Object.FindObjectOfType<MapScreen>() != null) + " treats " + (UnityEngine.GameObject.Find("DailyTreatsCanvas") != null);

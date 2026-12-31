@@ -165,7 +165,7 @@ the counts below, or when a robot shows the same. Every change: robot before and
 | --- | --- | --- |
 | Stars at the first try, by chapter | ten or more player-days of a chapter show three stars on more than half of them, or fewer than 1.3 stars a day | that chapter's star lines |
 | Days that end without a star | the same day does so for three of five players, or two players leave right after one | that day's line or patience |
-| Where new players stop (tutorial steps, days 1 to 4) | three in a month at the same place | the place itself (first: step 4 on an iPad, F42) |
+| Where new players stop (tutorial steps, days 1 to 4) | three in a month at the same place | the place itself (step 4 on an iPad and "Swipe back to serve" were looked at on 31 December: no fault, F42) |
 | The shop | a player owns all cards of a chapter before day 14; or three players pass day 6 with coins for a card and buy none | prices (round 6 doubled them on 30 December: the first read is the next ten players past day 6) |
 | The doors | players hold 25 stars for three days and lack the coins; or the door opens after day 18 | the door's coins, the star lines |
 | The evening after day 1 (F46), on 2026.12.30 and later | fewer than half of the first 12 who finish day 1 also finish day 2 | something other than a price: the cheaper Yoga coach (280 -> 150) was offered on 31 December and the owner ticked "No, keep the prices"; ask about it again only with new numbers of 2026.12.30 |
