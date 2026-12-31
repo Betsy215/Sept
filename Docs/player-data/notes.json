@@ -2,6 +2,36 @@
  "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
  "entries": [
   {
+   "date": "31 December 2026, 10 am",
+   "covers": "30 December, 4 pm the day before to 4 pm (Pacific)",
+   "notes": [
+    [
+     "First stars on the 20-day chapters: 2.0 a day.",
+     "Ten first tries by three new players, days 1 to 5: three stars 3 times, two stars 5 times, one star once, none once. That is what we aim for: about two a day, three not usual."
+    ],
+    [
+     "Five new players on 2026.12.29, from five countries.",
+     "Iraq ca851d reached day 5, Nepal 7efe34 day 4, India 990527 day 1. China 1cce88 left during day 1, Malaysia b41e0b at the tutorial's \"Swipe back to serve\"."
+    ],
+    [
+     "The tutorial's step 4 did not stop anybody that day.",
+     "All five went past \"Faster you serve, more tips you earn!\", two of them on an iPad. In December four had stopped there, all on an iPad."
+    ],
+    [
+     "Try again gives the first try's tips back.",
+     "7efe34 played day 3 again for the third star: tips $ 32, then $ 33, so the wallet grew by $ 1. From 2026.12.29 on we read the wallet itself at each day's end."
+    ],
+    [
+     "The last day at the old shop prices.",
+     "ca851d bought seven things in five days, four of them after day 4. The doubled prices are live since 30 December, 9:22 pm: the next ten players past day 6 show whether they hold."
+    ],
+    [
+     "The week 24 to 30 December:",
+     "18 new, 14 finished day 1, 8 reached day 4, 58 ads, $ 0.99. The week before: 13, 6, 3, 22 ads, $ 0.50."
+    ]
+   ]
+  },
+  {
    "date": "30 December 2026, 3 pm",
    "covers": "first tries of days 1 to 12, every store player since 24 December",
    "notes": [

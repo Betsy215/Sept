@@ -72,8 +72,8 @@ A release without such a row changes nothing on the store but What's New.
   names can run side by side in different countries ([how others do it](https://appmetis.com/guides/measure-the-impact-of-aso-changes)).
 - **Who sees which page** ([Apple's table](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations/)):
   the US store reads English (US). English (UK) is the first language of the Philippines, Vietnam, Indonesia, India, Thailand, Malaysia, the UK
-  and most other stores. So "the page for Asia" is the page of nearly every country but the US. To check after the first release with it: the name
-  Apple shows in Canada and Australia (`itunes.apple.com/lookup?id=6755611355&country=ca`).
+  and most other stores. So "the page for Asia" is the page of nearly every country but the US. **Read on 31 December 2026, the first morning with two names:** Canada, Australia, the UK, the Philippines, Vietnam, Indonesia,
+  India, Malaysia and Thailand show "Food Truck Cafe Simulator"; the US, Germany and Japan "Cozy Cooking: Food Truck Cafe" (probably because their own language has no page of ours, so our main language, English (US), shows).
 - **Our size:** 2 ratings. Words where the first ten games are small are the ones to aim at (`Docs/tools/analysis/words.py`,
   `Docs/player-data/words-2026-12-29.json`, `words-2026-12-30-asia.json`, `words-2026-12-30-names.json`).
 
@@ -117,7 +117,7 @@ About 95 people a day come from Search and about two a day download in all: only
 
 | Round | US page | The other page (English UK) | Read |
 | --- | --- | --- | --- |
-| 1: 2026.12.30 | **Cozy Cooking: Food Truck Cafe** / Cute Relaxing Bakery Simulator | **Food Truck Cafe Simulator** / Cute Bakery & Cookie Maker | 28 days after live |
+| 1: 2026.12.30 (live 30 December) | **Cozy Cooking: Food Truck Cafe** / Cute Relaxing Bakery Simulator | **Food Truck Cafe Simulator** / Cute Bakery & Cookie Maker | 27 January 2027 |
 | 2: about February | The weaker page takes a name built like the stronger one (searched words first, or the game's name first), in its own words. The stronger page keeps its name; one word of its line below or hidden words may change | | 28 days after |
 | 3: about March | The same again | | 28 days after |
 | Then | The name that holds stays until chapter 4, whose release may carry a new line below | | |
@@ -137,7 +137,7 @@ sweet, bread, tycoon, chef, picnic, offline, calm, chill, casual, restaurant, ca
 
 | # | Option | What it could bring | What it costs | State, next step |
 | --- | --- | --- | --- | --- |
-| 1 | Names, lines below, hidden words, page by page | Search in every country | texts, a release | round 1 goes with 2026.12.30 |
+| 1 | Names, lines below, hidden words, page by page | Search in every country | texts, a release | round 1 is live since 30 December, 9:22 pm; read on 27 January |
 | 2 | More language pages: Vietnamese, Indonesian, Thai; Spanish (Mexico), whose words Apple also reads in the US store | 160 more letters a page; searches in the country's own language | texts only (the US pictures show); the game stays English, the page must say so | read on 31 December (countries and languages), then proposed |
 | 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented). Not provable at our size | words on the pictures and the video's order; no new art | read 30 December (`Docs/watch-week.md`, "First sight"): words half as large as the others', the night scene twice, the video opens with the map. Draft on card `mk47`; on a tick with the next release. Icon: after the icon test |
 | 4 | The next App Store event | a card in search and on the page; can be featured | needs something timely in the game (the owner's decision) | "Winter Cabin Cafe Opens" runs to 27 January: read its numbers on 1 January |
@@ -175,8 +175,8 @@ the counts below, or when a robot shows the same. Every change: robot before and
 
 | Live | Page | What changed | Aims at | Before | Read on | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026.12.30, submitted 30 December 11:48 am PST; live day to be filled in | US (English US) | Name Food Truck Cafe -> Cozy Cooking: Food Truck Cafe; line Cozy Cooking & Bakery Tycoon -> Cute Relaxing Bakery Simulator; hidden words: out restaurant, cake, pastry, diner, time, management (cute moved to the line); in shop, tycoon, barista, cookie, maker, baking, bread | cozy cooking, cozy cooking games, cozy bakery, cute cooking, relaxing cooking, bakery simulator, cooking simulator, cozy sim | `Docs/player-data/ranks.json`, reading of 30 December; Search and Browse by week in `Docs/analysis-log.md` | live day + 28 | |
-| the same | All other countries (English UK, new) | A page of its own: Food Truck Cafe Simulator / Cute Bakery & Cookie Maker; hidden words of its own (4.5) | food truck simulator, cafe simulator, bakery simulator, cookie maker, cute bakery, waffle maker; Browse in Asia | the same; Browse by country and week, F43 | live day + 28 | |
+| 2026.12.30, **live 30 December 2026, 9:22 pm PST** (31 December 05:22 UTC) | US (English US) | Name Food Truck Cafe -> Cozy Cooking: Food Truck Cafe; line Cozy Cooking & Bakery Tycoon -> Cute Relaxing Bakery Simulator; hidden words: out restaurant, cake, pastry, diner, time, management (cute moved to the line); in shop, tycoon, barista, cookie, maker, baking, bread | cozy cooking, cozy cooking games, cozy bakery, cute cooking, relaxing cooking, bakery simulator, cooking simulator, cozy sim | `Docs/player-data/ranks.json`, reading of 30 December; Search and Browse by week in `Docs/analysis-log.md` | 27 January 2027 | |
+| the same | All other countries (English UK, new) | A page of its own: Food Truck Cafe Simulator / Cute Bakery & Cookie Maker; hidden words of its own (4.5) | food truck simulator, cafe simulator, bakery simulator, cookie maker, cute bakery, waffle maker; Browse in Asia | the same; Browse by country and week, F43 | 27 January 2027 | |
 
 **The places before** (`ranks.json`, reading of 30 December 2026, 19:59 UTC, the old name still live; us / gb / ph / id / vn, "-" = not in the first 200):
 food truck cafe 1 / 1 / 1 / 1 / 1; cozy food truck 4 / 13 / 2 / 3 / 2; cozy cooking games 93 / - / 13 / 84 / 50; cozy cooking - / - / - / - / 172; cozy bakery - / - / 64 / 68 / 46;
@@ -193,6 +193,7 @@ Also running: the icon-only test (with Apple since 30 December), the App Store e
 | 30 December 2026 | The plan is made. Rating question stays after day 3. Names: two at once, by country | The owner's words above and their note on card `mk44` ("3 no change. after day 3 is fine", "go with your pick in this release") |
 | 30 December 2026, 12:15 pm | Approved; the project is left to me; a section for a new session (9) | The owner's tick `cur.plan46.ok` and their chat line (top of this file) |
 | 30 December 2026, 8:45 pm | Option 3 has a draft (larger words, another first video scene); option 3b is new. Pictures may go out in the same release as a name: the name is judged by places and by the people who see us in Search, the pictures by page views and downloads per 1,000 | First look at the search lists beside 107 other apps |
+| 31 December 2026, 10:30 am | 2026.12.30 is live; both names are read on 27 January 2027 | Live 30 December, 9:22 pm PST, plus 28 days |
 | 30 December 2026, 2:20 pm | The daily analysis is a standing ask, also after 5 January, and is on the report before noon; two-week charts always stand in Analysis | The owner in chat (section 3) |
 
 ## 9. If the session is lost: a new session picks up here
@@ -203,19 +204,19 @@ The owner asked for this on 30 December 2026 ("add these to docs in case we lose
 is main and far behind). There: `Docs/MANUAL.md` section 1 (state, the owner's rules), this file, `Docs/watch-week.md` (to 5 January 2027), `Docs/analysis.md`.
 The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-page-aso` say the same in short.
 
-**The state on 30 December 2026, 12:30 pm PST.**
+**The state on 31 December 2026, 10:30 am PST.**
 
-- Live: 2026.12.29 (0). With Apple, neither approved yet: **release 2026.12.30 (1)** (submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`, releases itself) and
-  **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
+- Live: **2026.12.30 (1)** since 30 December, 9:22 pm PST, with both names and header E3. With Apple: **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`).
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`);
+  (4) the sign-in to App Store Connect (out since the night of 30 December): then fill Apple's numbers of 30 December into the record ("not read" in table 3.2, and the week's row of 3.1) and the report.
 - The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing: card `mk47`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). Goes out with the next release unless the owner ticks `cur.bal40.back`.
-  A new build of 2026.12.30 (only if Apple turns it down) is made from commit `7915c722`, not from the branch's tip.
+  The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries this change too.
 
-**When 2026.12.30 is live** (`asc_release.py 2026.12.30 status` says READY_FOR_SALE):
+**When a release goes live** (`asc_release.py <version> status` says READY_FOR_DISTRIBUTION; done for 2026.12.30 on 31 December 2026, only point 3's daily `ranks.py` runs on, to 6 January):
 
-1. The header: the live version page shows "1 of 1 Header Asset" (own Chrome tab, never the owner's). If not: `header_E3_upload.png` again and Publish (the owner's
+1. The header: the live version page shows "1 of 1 Header Asset" (own Chrome tab, never the owner's), or without a sign-in the public page's data (`"uber"`, `Docs/ios-testing-and-release.md` section 6, 2026.12.30). If not: `header_E3_upload.png` again and Publish (the owner's
    standing yes covers that same header only).
 2. The name each country shows: `https://itunes.apple.com/lookup?id=6755611355&country=us` (then `gb`, `ph`, `ca`, `au`), field `trackName`. Canada and Australia
    were not verified beforehand: write into section 7 which name they got.
@@ -225,7 +226,7 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 
 **What comes, in order.** To 5 January: the topics of `Docs/watch-week.md`; 5 January: the two summaries, the 3 pm and 8 pm jobs deleted. From 11 January: the Monday
 review (section 3). About 20 January: a proposal for the next store event, since the cabin event ends on 27 January (an event needs the yes in chat and Apple's
-review). 28 days after 2026.12.30 went live: the read of both names (4.3), one card, and with it the proposal for the next release (the yes in chat). Chapter 4:
+review). 27 January 2027, 28 days after 2026.12.30 went live: the read of both names (4.3), one card, and with it the proposal for the next release (the yes in chat). Chapter 4:
 only when the owner starts it.
 
 **The jobs.** They live only inside a session and end by themselves after 30 days: `CronList`, and create what is missing with `CronCreate` and the texts below
@@ -237,7 +238,7 @@ only when the owner starts it.
 Food Truck Cafe, daily NUMBERS round, about 10 am Pacific. The owner approved the plan on 30 December 2026 ("the plan is good, i will leave this project to you now ... you can continue to do things whenever you want to"): read Docs/plan.md sections 2, 3, 6, 7 and 9 first; to 5 January 2027 also Docs/watch-week.md. Work in /Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow, not main. Follow Docs/analysis.md: the last WHOLE UTC day (4 pm to 4 pm Pacific, 5 pm in summer time), not the day still running; all checks C1-C10, real counts and per 1,000 impressions, players by app version. The owner reads the report once a day around noon (30 December 2026: "i will review this project's report once a day, around noon time. so i still want you to do daily analysis so i can see the game performance"): the report is updated before 11:45 am, with everything that waits for them on Next, "You". Read the report's ticks first and act on them, replace the Analysis card with the newest one, write the day's row into table 3.2 of Docs/analysis-log.md and then run `python3 -I Docs/tools/analysis/glance.py` (the two-week charts above the card; they always stay), keep the important notes on the Player data page (Docs/player-data/notes.json, players.py), add the entry, rows and findings to Docs/analysis-log.md, update only the changed files of the report, commit and push the branch. Watch the balance triggers of Docs/plan.md section 6 (the shop prices doubled with 2026.12.30: read the first ten players past day 6) and the downloads.
 On a Monday from 11 January 2027 also the weekly review of Docs/plan.md section 3: the due reads of section 7, the triggers of section 6, the options of section 5 in order again, the plan corrected (section 8), one card on the report.
 Change nothing in the store beyond the next lines; anything else on the store, any post, message, account or money needs a yes the owner types in chat. If a site is signed out, ask the owner on the report to sign in and go on with the rest (Apple's numbers are then added in the 3 pm round, or as soon as they are signed in).
-Look once at Apple: `python3 -I Docs/tools/asc_release.py 2026.12.30 status` (submitted 30 December 2026, 11:48 am PST, releases itself once approved; the owner's yes in chat, "send it"). When it is live, do the list "When 2026.12.30 is live" in Docs/plan.md section 9. `python3 -I Docs/tools/asc_ppo.py status --icons` (the icon-only test, id d4ed33ee-dbbf-4d30-ab92-19b8a10645c6, with Apple since 30 December 2026): approved without a startDate: `asc_ppo.py start --icons` (the owner's yes of 28 December 2026). `python3 -I Docs/tools/asc_event.py status` (event 6851866704, to 27 January 2027). Still waiting: one short line. Approved or running: the report's Next "Me" and Marketing lines, the docs, the memories handoff-xmas-release and icon-product-page-test. Rejected: Apple's words (read only) and a proposal in the report's Next; send nothing again without the owner's word. NEVER use `asc_release.py cancel` (it cancels every waiting submission). This job ends by itself after 30 days: on its last run create it again with the text in Docs/plan.md section 9. In chat one line with the link.
+Look once at Apple: `python3 -I Docs/tools/asc_ppo.py status --icons` (the icon-only test, id d4ed33ee-dbbf-4d30-ab92-19b8a10645c6, with Apple since 30 December 2026): approved without a startDate: `asc_ppo.py start --icons` (the owner's yes of 28 December 2026). `python3 -I Docs/tools/asc_event.py status` (event 6851866704, to 27 January 2027). Release 2026.12.30 is live since 30 December 2026, 9:22 pm PST, with two store names (US page and all other countries): `python3 -I Docs/tools/analysis/ranks.py` once a day to 6 January 2027 (about 20 minutes, run it in the background), then on Mondays; the names are read on 27 January 2027 (Docs/plan.md 4.3). Still waiting: one short line. Approved or running: the report's Next "Me" and Marketing lines, the docs, the memories handoff-xmas-release and icon-product-page-test. Rejected: Apple's words (read only) and a proposal in the report's Next; send nothing again without the owner's word. NEVER use `asc_release.py cancel` (it cancels every waiting submission). This job ends by itself after 30 days: on its last run create it again with the text in Docs/plan.md section 9. In chat one line with the link.
 ```
 
 `33 14 * * *`, to 5 January 2027:

@@ -236,7 +236,7 @@ own, so it shows the live page's pictures and video; `trafficProportion` 50 (hal
 
 Older releases: MANUAL section 1 (rows "Live" and "Before it").
 
-**2026.12.30 (build 1): the shop prices, and the first release with two store names. SUBMITTED 30 December 2026, 11:48 am PST (19:48:22 UTC), release AFTER_APPROVAL.** Review submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`; version id `ffe2e8b9-ae4d-4b22-92e7-36f8bb688adb`.
+**2026.12.30 (build 1): the shop prices, and the first release with two store names. LIVE since 30 December 2026, 9:22 pm PST. Submitted the same day, 11:48 am PST (19:48:22 UTC), release AFTER_APPROVAL.** Review submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`; version id `ffe2e8b9-ae4d-4b22-92e7-36f8bb688adb`.
 
 - Owner's yes, in chat, 30 December 2026: "send it" (asked in chat with what goes: the US name, the new page for all other countries, the ticked What's New, release after approval). Before it, their note on report card `mk44`: "for item 1, go with your pick in this release ... for 2, yes build it ... 3 no change. after day 3 is fine. for item 4 : i ticked. after all of these, when you are ready, submit this release". It covered this submission only.
 - **US page (English US):** name "Cozy Cooking: Food Truck Cafe" (was "Food Truck Cafe"), line "Cute Relaxing Bakery Simulator" (was "Cozy Cooking & Bakery Tycoon"), keywords `coffee,shop,kitchen,chef,tycoon,barista,waffle,ice,cream,cookie,maker,baking,dessert,sweet,bread`.
@@ -246,7 +246,8 @@ Older releases: MANUAL section 1 (rows "Live" and "Before it").
 - Build (1) `047cdffb-9db1-42b2-9d9f-12003eae4431`, store build commit `7915c722`; `AppIconSky` in the archive's Info.plist; five day tracks in it. Test build (0) `55f0d799`, commit `3d0bb4a2`.
 - Checked before: a robot of average pace through chapters 1 and 2 at the new prices (40 days: 37 and 38 stars, no day without a star, 8 cards still to buy; `Docs/balance-20-days.md` Round 6); the shop's 31 coin cards against their prices; the rating question's trigger; compile.
 - Apple held two review places after it: this release and the icon-only test (`eb546df4`, since 8:32 am).
-- **When live:** header on the live page ("1 of 1 Header Asset"); the name Apple shows by country (`itunes.apple.com/lookup?id=6755611355&country=us|gb|ph|ca|au`); the live day into `Docs/plan.md` section 7 (the read is 28 days later); `ranks.py` daily for a week.
+- **Live:** Apple's lookup, `currentVersionReleaseDate` 2026-12-31T05:22:42Z (9.6 hours after the submission; read 31 December, 10:02 am). **Names by country:** "Cozy Cooking: Food Truck Cafe" in the US, Germany, Japan; "Food Truck Cafe Simulator" in the UK, the Philippines, Vietnam, Indonesia, India, Malaysia, Thailand, Canada, Australia.
+- **Header E3 is on both live pages.** Checked without App Store Connect (signed out that morning): the public page `apps.apple.com/us/app/id6755611355` (and `/gb/`) carries the header in its data as `"uber"`, 3840 x 1646; the picture was fetched and compared with `header_E3_upload.png` (the same). This way needs no sign-in.
 - In it, as it stood in the report's MVP:
   1. Every shop price is up, about double; candies $ 100; a star $ 1,000 (was 700).
   2. Chapter 2's customers wait a little longer (`orderDisplayTime` 5 -> 5.5 s on its sixteen levels).

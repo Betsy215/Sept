@@ -1,6 +1,6 @@
 # TODO
 
-Open items as of 29 December 2026, afternoon. The live game is 2026.12.28 (3) since about 10 am PST that day, from branch
+Open items as of 31 December 2026, morning. The live game is 2026.12.30 (1) since 30 December, 9:22 pm PST, from branch
 `worktree-recipe-flow`. The report's Next and Current hold the owner's asks; this file holds what is left over in the code and the store. Done items are
 removed (git history and `Docs/history/` keep the record; the list before this release: `Docs/history/TODO_now_2026-12-28_before_release.md`).
 
@@ -8,8 +8,8 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 
 **Development pauses** (owner, 29 December 2026: "pretty much everything I wanted to change I have done"; new chapters "not anytime soon"). Until 5 January 2027 three rounds a day by myself: `Docs/watch-week.md`.
 
-- [ ] **Shop prices about double, chapter 2 a little more patient** (the owner, 30 December 2026, after a test play; `Docs/balance-20-days.md` Round 6): in 2026.12.30, with Apple since 30 December; approved 30 December, 10:23 am (coin video stays 20, candies 100). All changes approved again at 10:46 am. Price tags checked (31 cards), robot at the real pace done, test build 2026.12.30 (0) on TestFlight. Store build 2026.12.30 (1) is VALID; the owner's picks are in (`Docs/plan.md` section 7); `asc_release.py` has `subtitle` (name and line) and `page en-GB`. **Submitted 30 December 2026, 11:48 am PST** (the owner: "send it"). When live: header check, names by country, the live day into `Docs/plan.md` section 7, `ranks.py` daily for a week.
-  After it is live: does the shelf last in the real players' data, and do they reach chapter 3's door ($ 1,000)?
+- [ ] **Watch the doubled shop prices** (the owner, 30 December 2026; `Docs/balance-20-days.md` Round 6; live with 2026.12.30 since 30 December, 9:22 pm PST): does the shelf last in the real players' data, and do they reach chapter 3's door ($ 1,000)? First read: the first ten players past day 6 (`Docs/plan.md` section 6).
+- [ ] **Watch the two store names** (live since the same minute): `ranks.py` once a day to 6 January, then with the Monday review; read on 27 January 2027 (`Docs/plan.md` 4.3 and section 7).
 - [ ] **Chapter 1, days 4 to 7: orders of four come in slowly** (30 December 2026, `Docs/balance-20-days.md` Round 7): built on the branch, robot-tested, NOT in 2026.12.30; next release. The owner can take it back on card `bal40` (`cur.bal40.back`: `DayPlan.cs` days 4 to 7 to `Even234`, `days20.py` too).
 - [ ] **Store pictures with larger words and another start of the video** (marketing round of 30 December 2026; report card `mk47`, `mk.mk47.good` / `.keep`): waits for the owner's tick. How: `Docs/watch-week.md`, "First sight". Next release at the earliest, on the yes in chat.
 - [ ] **Old files, 48 GB:** the owner ticked "Yes, delete all four" on 29 December; moved to `Desktop/Sept/To delete 2026-12-29` (its READ ME says what). Deleted for good on a yes typed in chat; then report the free space.

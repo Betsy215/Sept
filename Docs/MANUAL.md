@@ -17,17 +17,15 @@ the code (each says when it was last checked).
 
 ## 1. State of the project
 
-**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.29 with store build (0), the fix release, is LIVE on the
-App Store since 29 December 2026, 10:27 pm PST** (store build commit `ff70b510`; submitted the same day, 2:10 pm, on the owner's "ok send it"; nine fixes on top of
-2026.12.28, the 20-day chapters). Record: `Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`. Before it: 2026.12.28 (3), live 29 December, 10:01 am to 10:27 pm; 2026.12.25 (0), 26 to 29 December.
+**THE LIVE GAME IS THIS BRANCH (`worktree-recipe-flow`), NOT MAIN. Version 2026.12.30 with store build (1) is LIVE on the App Store since
+30 December 2026, 9:22 pm PST** (store build commit `7915c722`; submitted the same day, 11:48 am, on the owner's "send it"): shop prices about double, chapter 2 a little more patient, ten small fixes. **On the store it has two names:** "Cozy Cooking: Food Truck Cafe" / "Cute Relaxing Bakery Simulator" (US page; Germany and Japan show it too) and
+"Food Truck Cafe Simulator" / "Cute Bakery & Cookie Maker" (English (UK) page: UK, Philippines, Vietnam, Indonesia, India, Malaysia, Thailand, Canada, Australia). Both are read on 27 January 2027 (`Docs/plan.md` section 7). Record: `Docs/ios-testing-and-release.md` section 6, `Docs/balance-20-days.md`. Before it: 2026.12.29 (0), 29 December, 10:27 pm, to 30 December, 9:22 pm; 2026.12.28 (3), the 20-day chapters, 29 December.
 Main on GitHub stands at the store build of 2026.12.23 (`c522f7c8`, 24 December, the owner's yes); new work stays on this branch,
 which is ahead of it. The LOCAL main checkout (`FoodTruckCafe/`) still stands at an older commit, because the owner's Unity editor
 has it open: `git pull --ff-only` there once they have closed it. **A fix for the live game is made on this branch. Every later
 submission, release or store-text change needs the owner's yes again.**
 
 **With Apple: the icon-only product page test,** sent again 30 December 2026, 8:32 am PST (`asc_ppo.py status --icons`). The App Store event "Winter Cabin Cafe Opens" is on the store until 27 January 2027.
-
-**With Apple: release 2026.12.30, store build (1), submitted 30 December 2026, 11:48 am PST on the owner's "send it"; it releases itself once approved** (`asc_release.py 2026.12.30 status`; record: `Docs/ios-testing-and-release.md` section 6). In it: shop prices about double, chapter 2 a little more patient, ten small fixes. **On the store with it, for the first time two names:** the US page "Cozy Cooking: Food Truck Cafe" / "Cute Relaxing Bakery Simulator", and a new English (UK) page "Food Truck Cafe Simulator" / "Cute Bakery & Cookie Maker" for all other countries. When it is live: header check, the names by country, the live day into `Docs/plan.md` section 7.
 
 **The standing plan until chapter 4** (owner, 30 December 2026: monitoring, marketing with impressions first, balance; no other work): **`Docs/plan.md`**. Read it with this file; keep it up to date. **Approved the same day, and the project left to Claude:** "the plan is good, i will leave this project to you now ... i will prediocally check in chat with you, you can continue to do things whenever you want to". Store, posts, accounts and money still need their yes typed in chat. **The owner reads the report once a day about noon** (30 December 2026): the daily analysis is on it before 11:45 am, every day, and what waits for them stands on Next, "You". **A new session starts at `Docs/plan.md` section 9** (state, what is open, what comes, the scheduled jobs with their full texts).
 

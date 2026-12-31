@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updated": "2026-12-30 23:15:16",
+  "updated": "2026-12-31 18:20:22",
   "from": "2026-12-24 17:22:46.675",
-  "to": "2026-12-30 20:25:52.557",
+  "to": "2026-12-30 22:05:25.731",
   "times": "UTC",
   "days_a_chapter": 20,
   "versions": [
@@ -13,7 +13,7 @@
   ],
   "rule": "In detail: players who finished 5 or more different game days on app versions 2026.12.23 and later (tips and a day's pay). Everyone else: one short line. Owner, 26 December 2026.",
   "in_detail": 5,
-  "others": 15,
+  "others": 16,
   "source": "Unity Analytics, production; without the owner's, the editor's and Apple's devices",
   "not_in_the_data": "daily treats, gift stars, a chapter's price (worked out), stars bought with money unless Unity logged the purchase; before 2026.12.28 also the wallet: coins_left_estimate = earned - spent + 20 a coin video (50 before 2026.12.28); coins and stars_held = dayPurse, what the player holds as a day ends",
   "log": "time, version, event, day as that version numbered it, a, b as in players.sql [X2]",
@@ -1139,6 +1139,7 @@
   }
  ],
  "others": [
+  {"id": "05bfca", "country": "DE", "device": "iPhone", "first_seen": "2026-11-21 12:49:06", "first": "2026-12-30 22:01:50.489", "last": "2026-12-30 22:05:25.731", "versions": ["2026.12.25"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 9, "furthest": 9}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "1cce88", "country": "CN", "device": "iPhone", "first_seen": "2026-12-30 13:55:01", "first": "2026-12-30 13:55:01.894", "last": "2026-12-30 13:56:44.689", "versions": ["2026.12.29"], "days": {}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "b41e0b", "country": "MY", "device": "iPhone", "first_seen": "2026-12-30 12:48:04", "first": "2026-12-30 12:48:05.138", "last": "2026-12-30 12:48:05.139", "versions": ["2026.12.29"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "990527", "country": "IN", "device": "iPhone", "first_seen": "2026-12-30 11:20:53", "first": "2026-12-30 11:20:53.480", "last": "2026-12-30 11:23:50.020", "versions": ["2026.12.29"], "days": {"1": 2}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 2},

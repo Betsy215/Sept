@@ -108,7 +108,7 @@ Until 5 January 2027 two more rounds a day, balance at 3 pm and marketing at 8 p
 - 10 am Pacific is 18:00 UTC in winter and 17:00 UTC in summer time: inside what was seen, both halves of the year.
 - **On the report before 11:45 am, every day, with no end date** (owner, 30 December 2026: "i will review this project's report once a day, around noon time. so i
   still want you to do daily analysis so i can see the game performance"). The Analysis section always shows **the two-week charts** (saw the game, downloaded, finished
-  day 1, ad income): write the day's row into table 3.2 of the record, a release day's note beginning "**<version> live at ...**", then run
+  day 1, ad income): write the day's row into table 3.2 of the record (a number that could not be read: "not read", never empty or 0), a release day's note beginning "**<version> live at ...**", then run
   `python3 -I Docs/tools/analysis/glance.py`. They stay when the owner ticks the day's card away. `glance.py show` prints the week sums for the card.
 - **Only the whole day** goes into the card and the tables; the day still running only when the owner asks for today.
 - The same job looks once at Apple's open reviews (`asc_ppo.py status`, `asc_event.py status`); the hourly watch was stopped on the
@@ -229,7 +229,8 @@ to replay and 3 stars is good".
   (`day`, `coins`, `starsHeld`: what the player holds as a day ends), in builds after 2026.12.25 (26 December 2026;
   defined in Unity's Event Manager in both environments the same day). Once a build with it is live: add it to
   `players.sql` and let `players.py` show the real wallet and stars in hand beside the estimate (two days' coins
-  apart, less what was earned and spent between, is what treats, gifts and a chapter's price moved).
+  apart, less what was earned and spent between, is what treats, gifts and a chapter's price moved). **In the data since 2026.12.29's first players (30 December 2026).** "Try again" on the
+  day-end card takes that try's tips back before the day runs again, so `earned` and `coins_left_estimate` are too high after it; the purse is right.
 
 ## The card
 
