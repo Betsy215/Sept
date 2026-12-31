@@ -168,6 +168,7 @@ the counts below, or when a robot shows the same. Every change: robot before and
 | Where new players stop (tutorial steps, days 1 to 4) | three in a month at the same place | the place itself (first: step 4 on an iPad, F42) |
 | The shop | a player owns all cards of a chapter before day 14; or three players pass day 6 with coins for a card and buy none | prices (round 6 doubled them on 30 December: the first read is the next ten players past day 6) |
 | The doors | players hold 25 stars for three days and lack the coins; or the door opens after day 18 | the door's coins, the star lines |
+| The evening after day 1 (F46), on 2026.12.30 and later | fewer than half of the first 12 who finish day 1 also finish day 2 | one card within reach after day 1 (asked: card `bal48`, Yoga coach 280 -> 150) |
 | Chapter 3 (F38: too easy before 2026.12.28) | its first ten player-days on the new lines | its lines |
 | Ads | a player closes the app on an ad twice | when the ad comes |
 

@@ -86,3 +86,26 @@ select to_char(EVENT_TIMESTAMP,'MM-DD HH24:MI:SS') t, left(USER_ID,6) id, USER_C
        coalesce(EVENT_JSON:result::string,'') result, coalesce(EVENT_JSON:day::string,'') day
 from EVENTS where EVENT_DATE >= ':FROM' and EVENT_NAME in ('adWatched','adSlot','adProblem','adsStarted','gameStarted','dayStarted','dayFinished','shopPurchase')
 order by USER_ID, EVENT_TIMESTAMP, EVENT_JSON:eventID::int limit 400;
+
+-- [P8] The tutorial line by line, all new players of the period: who saw the line, for whom it was the last one (tutorial never finished, no day
+--      started), and how long the line stands until the next one (median and the slowest tenth, in seconds). iPad and iPhone apart (31 December 2026).
+with np as (select USER_ID u, min(EVENT_TIMESTAMP) t0, max(iff(EVENT_JSON:deviceModel::string ilike 'iPad%', 'iPad', 'iPhone')) dev
+            from EVENTS where EVENT_NAME = 'newPlayer' and EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED group by 1),
+d as (select np.u, count_if(e.EVENT_NAME in ('tutorialFinished','dayStarted')) done from np join EVENTS e on e.USER_ID = np.u and e.EVENT_DATE >= ':FROM' group by 1),
+s as (select np.u, np.dev, d.done, e.EVENT_JSON:stepNumber::int n, replace(e.EVENT_JSON:stepText::string, chr(10), ' ') txt, e.EVENT_NAME nm, e.EVENT_TIMESTAMP t,
+             lead(e.EVENT_TIMESTAMP) over (partition by np.u order by e.EVENT_TIMESTAMP, e.EVENT_JSON:eventID::int) nx,
+             lead(e.EVENT_NAME) over (partition by np.u order by e.EVENT_TIMESTAMP, e.EVENT_JSON:eventID::int) nxn
+      from np join d on d.u = np.u join EVENTS e on e.USER_ID = np.u and e.EVENT_DATE >= ':FROM' and e.EVENT_NAME in ('tutorialStep','tutorialFinished'))
+select round(avg(n),1) step, txt, count(distinct u) saw, count(distinct iff(dev='iPad',u,null)) saw_ipad,
+       count(distinct iff(nx is null and done = 0, u, null)) left_here, count(distinct iff(nx is null and done = 0 and dev='iPad', u, null)) left_ipad,
+       round(median(datediff('millisecond', t, nx))/1000,1) sec, round(percentile_cont(0.9) within group (order by datediff('millisecond', t, nx))/1000,1) sec90
+from s where nm = 'tutorialStep' group by txt having count(distinct u) > 1 order by 1;
+
+-- [P9] The players who left in the tutorial, one row each: the last line, how long they had been there, and whether they opened the game again.
+with np as (select USER_ID u, min(EVENT_TIMESTAMP) t0, max(USER_COUNTRY) c, max(CLIENT_VERSION) v, max(iff(EVENT_JSON:deviceModel::string ilike 'iPad%', 'iPad', 'iPhone')) dev
+            from EVENTS where EVENT_NAME = 'newPlayer' and EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED group by 1)
+select to_char(min(np.t0),'MM-DD HH24:MI') t, left(np.u,6) id, max(np.c) c, max(np.v) v, max(np.dev) dev, max(iff(e.EVENT_NAME='tutorialStep', e.EVENT_JSON:stepNumber::int, null)) step,
+       replace(max_by(iff(e.EVENT_NAME='tutorialStep', e.EVENT_JSON:stepText::string, null), iff(e.EVENT_NAME='tutorialStep', e.EVENT_TIMESTAMP, null)), chr(10), ' ') line,
+       datediff('second', min(np.t0), max(iff(e.EVENT_NAME='tutorialStep', e.EVENT_TIMESTAMP, null))) sec_line,
+       datediff('second', min(np.t0), max(iff(e.EVENT_NAME='gameEnded', e.EVENT_TIMESTAMP, null))) sec_end, count_if(e.EVENT_NAME='gameStarted') launches
+from np join EVENTS e on e.USER_ID = np.u and e.EVENT_DATE >= ':FROM' group by np.u having count_if(e.EVENT_NAME in ('tutorialFinished','dayStarted')) = 0 order by 1;
