@@ -215,8 +215,7 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 
 - Live: **2026.12.30 (1)** since 30 December, 9:22 pm PST, with both names and header E3. With Apple: **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`);
-  (4) the sign-in to App Store Connect (out since the night of 30 December): then fill Apple's numbers of 30 December into the record ("not read" in table 3.2, and the week's row of 3.1) and the report.
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`).
 - The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing: card `mk47`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). Goes out with the next release unless the owner ticks `cur.bal40.back`.
   The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries this change too.
