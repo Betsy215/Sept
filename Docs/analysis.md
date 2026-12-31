@@ -113,7 +113,7 @@ Until 5 January 2027 two more rounds a day, balance at 3 pm and marketing at 8 p
 - **Player by player** (the owner, 31 December 2026: "for the daily analysis, show me player by plaer so i know how each play plays, like which day etc, what version etc."): the day's card lists every player of that day, by
   `python3 -I Docs/tools/analysis/dayplayers.py <UTC day>`, between `<!--PLAYERS-->` and `<!--/PLAYERS-->` in the card. It needs three results of `players.sql` for that day in the raw folder: X1, X2 (as for the player record) and X3 (one row a player and day, every version;
   save its lines as `X3_<from>_<to>.txt`). For each player: country, device, version, new or back (and how far before), time and minutes, each day played with stars and money, what they bought after which day, ads, where they stopped. `show` prints the same in words.
-  `earned` on a replayed day is the tips alone. When a day has more than about fifteen players, keep the ones who finished a day in full and give the rest one line each.
+  `earned` on a replayed day is the tips alone. The last whole card as a pattern: `git show ea495f8e:Docs/tools/report_page/index.html`, card `an1231`. When a day has more than about fifteen players, keep the ones who finished a day in full and give the rest one line each.
 - **Only the whole day** goes into the card and the tables; the day still running only when the owner asks for today.
 - The same job looks once at Apple's open reviews (`asc_ppo.py status`, `asc_event.py status`); the hourly watch was stopped on the
   owner's word on 28 December 2026 ("we don't need to do hourly watch for the review").

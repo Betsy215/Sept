@@ -48,7 +48,7 @@ In no country's top 100 free games, Simulation or Casual (read 30 December; `itu
 | Every day about noon | **The owner reads the report** (30 December 2026: "i will review this project's report once a day, around noon time. so i still want you to do daily analysis so i can see the game performance") | what waits for them stands on Next, "You", before then; their ticks are read in the 3 pm round |
 | To 5 January | Balance at 3 pm, marketing at 8 pm (`Docs/watch-week.md`) | report, cards `bal40`, Marketing |
 | From 6 January, every Monday (first one 11 January; the day is my choice: the owner approved the plan, left the Monday box unticked and wrote "you can continue to do things whenever you want to") | **The weekly review:** due reads of section 7, the balance triggers of section 6, the options of section 5 put in order again, this plan corrected | report: one card; section 8 here |
-| About every four weeks, and only when a read says what to change | **A release:** at most one store change a page, the balance changes that are tested, fixes | report Next; the yes in chat |
+| When enough changes are needed, not by the calendar (the owner, 31 December 2026: "no need to release right away, keep mornitoring, if more changes needed, we will release") | **A release:** at most one store change a page, the balance changes that are tested, fixes | report Next; the yes in chat |
 
 Every store change is an experiment: before it goes out it gets a row in section 7 with what it aims at, the numbers before and the day it is read.
 A release without such a row changes nothing on the store but What's New.
@@ -139,7 +139,7 @@ sweet, bread, tycoon, chef, picnic, offline, calm, chill, casual, restaurant, ca
 | --- | --- | --- | --- | --- |
 | 1 | Names, lines below, hidden words, page by page | Search in every country | texts, a release | round 1 is live since 30 December, 9:22 pm; read on 27 January |
 | 2 | More language pages: Vietnamese, Indonesian, Thai; Spanish (Mexico), whose words Apple also reads in the US store | 160 more letters a page; searches in the country's own language | texts only (the US pictures show); the game stays English, the page must say so | read on 31 December (countries and languages), then proposed |
-| 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented). Not provable at our size | words on the pictures and the video's order; no new art | read 30 December (`Docs/watch-week.md`, "First sight"): words half as large as the others', the night scene twice, the video opens with the map. Draft on card `mk47`; on a tick with the next release. Icon: after the icon test |
+| 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented). Not provable at our size | words on the pictures and the video's order; no new art | read 30 December (`Docs/watch-week.md`, "First sight"): words half as large as the others', the night scene twice, the video opens with the map. Draft ticked "Good" on 31 December: set r39 and video r39 are made (`Store/screenshots/final_r39.py`, `Store/video/cut_r39.py`; report card `mk49`), for the next release. Icon: after the icon test |
 | 4 | The next App Store event | a card in search and on the page; can be featured | needs something timely in the game (the owner's decision) | "Winter Cabin Cafe Opens" runs to 27 January: read its numbers on 1 January |
 | 5 | Outside the store: short videos, cozy game communities | people who search the name, downloads that lift Browse | the owner's account and yes; a finished draft from me | asked again 2 January, with a draft |
 | 6 | Ratings (2 in the US) | Apple counts them in search; people trust them | the owner keeps the question after day 3 (30 December) | 3 January: what else is free |
@@ -168,7 +168,7 @@ the counts below, or when a robot shows the same. Every change: robot before and
 | Where new players stop (tutorial steps, days 1 to 4) | three in a month at the same place | the place itself (first: step 4 on an iPad, F42) |
 | The shop | a player owns all cards of a chapter before day 14; or three players pass day 6 with coins for a card and buy none | prices (round 6 doubled them on 30 December: the first read is the next ten players past day 6) |
 | The doors | players hold 25 stars for three days and lack the coins; or the door opens after day 18 | the door's coins, the star lines |
-| The evening after day 1 (F46), on 2026.12.30 and later | fewer than half of the first 12 who finish day 1 also finish day 2 | one card within reach after day 1 (asked: card `bal48`, Yoga coach 280 -> 150) |
+| The evening after day 1 (F46), on 2026.12.30 and later | fewer than half of the first 12 who finish day 1 also finish day 2 | something other than a price: the cheaper Yoga coach (280 -> 150) was offered on 31 December and the owner ticked "No, keep the prices"; ask about it again only with new numbers of 2026.12.30 |
 | Chapter 3 (F38: too easy before 2026.12.28) | its first ten player-days on the new lines | its lines |
 | Ads | a player closes the app on an ad twice | when the ad comes |
 
@@ -201,6 +201,7 @@ Also running: the icon-only test (with Apple since 30 December), the App Store e
 | 30 December 2026 | The plan is made. Rating question stays after day 3. Names: two at once, by country | The owner's words above and their note on card `mk44` ("3 no change. after day 3 is fine", "go with your pick in this release") |
 | 30 December 2026, 12:15 pm | Approved; the project is left to me; a section for a new session (9) | The owner's tick `cur.plan46.ok` and their chat line (top of this file) |
 | 30 December 2026, 8:45 pm | Option 3 has a draft (larger words, another first video scene); option 3b is new. Pictures may go out in the same release as a name: the name is judged by places and by the people who see us in Search, the pictures by page views and downloads per 1,000 | First look at the search lists beside 107 other apps |
+| 31 December 2026, 1:30 pm | No release by the calendar; shop prices stay; days 4 to 7 and the larger words are for the next release | The owner in chat: "no need to release right away, keep mornitoring, if more changes needed, we will release", and the ticks `cur.bal48.no`, `cur.bal40.ok`, `mk.mk47.good` |
 | 31 December 2026, noon | Every daily card shows the day's players one by one | The owner in chat: "for the daily analysis, show me player by plaer so i know how each play plays, like which day etc, what version etc." |
 | 31 December 2026, 10:30 am | 2026.12.30 is live; both names are read on 27 January 2027 | Live 30 December, 9:22 pm PST, plus 28 days |
 | 30 December 2026, 2:20 pm | The daily analysis is a standing ask, also after 5 January, and is on the report before noon; two-week charts always stand in Analysis | The owner in chat (section 3) |
@@ -213,13 +214,13 @@ The owner asked for this on 30 December 2026 ("add these to docs in case we lose
 is main and far behind). There: `Docs/MANUAL.md` section 1 (state, the owner's rules), this file, `Docs/watch-week.md` (to 5 January 2027), `Docs/analysis.md`.
 The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-page-aso` say the same in short.
 
-**The state on 31 December 2026, 10:30 am PST.**
+**The state on 31 December 2026, 2 pm PST.**
 
 - Live: **2026.12.30 (1)** since 30 December, 9:22 pm PST, with both names and header E3. With Apple: **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`).
-- The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing: card `mk47`.
-- **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). Goes out with the next release unless the owner ticks `cur.bal40.back`.
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`). No release for now (their words above, section 3).
+- The report: Next as above, Current empty, MVP two lines, Marketing: card `mk49`.
+- **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). The owner ticked "Good, keep it" on 31 December; goes out with the next release, with the store pictures and video r39.
   The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries this change too.
 
 **When a release goes live** (`asc_release.py <version> status` says READY_FOR_DISTRIBUTION; done for 2026.12.30 on 31 December 2026, only point 3's daily `ranks.py` runs on, to 6 January):

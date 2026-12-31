@@ -77,6 +77,7 @@ prove percentages. Say so with every number.
 | 31 Dec, 10:32-10:45 am | Marketing, early | First search places with the new names: up in the Philippines and the UK, no change yet where Apple's search still has the old name (Indonesia, Vietnam, part of the US). `ranks.py` now notes which version the answers show | Card `mk48` (`mk.mk48.seen`, `.note`) |
 | 31 Dec, 11:40 am-12:00 pm | Balance, early (the owner in chat: "continue") | The first ten minutes: the tutorial loses 31 of 98 at many places, nobody seems stuck; the evening after day 1 loses 25 of 57, and all 15 who bought something there went on (F46). At the new prices nothing but candies is in reach after day 1 | Card `bal48`: Yoga coach 280 -> 150, `cur.bal48.yes` / `.no` / `.note`. **Left for 3 pm:** the tutorial at iPad size up to step 5, a picture of the first shop |
 | 31 Dec, 12:00-12:20 pm | Asked by the owner | "for the daily analysis, show me player by plaer so i know how each play plays, like which day etc, what version etc." | "Player by player" in card `an1231`, by `dayplayers.py` and query X3; in every daily card from now on |
+| 31 Dec, 1:26-1:55 pm | Asked by the owner ("check report") | Ticks: days 4 to 7 kept, shop prices kept, both analysis cards seen, larger words "Good". In chat: "no need to release right away, keep mornitoring, if more changes needed, we will release" | Store set and video r39 made, shop and map taken again; card `mk49` (`mk.mk49.good`, `.note`); nothing on the store |
 
 ## Marketing findings
 
