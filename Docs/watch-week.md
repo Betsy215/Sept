@@ -72,9 +72,27 @@ prove percentages. Say so with every number.
 
 | 30 Dec, 2:20-2:45 pm | The owner in chat: "i will review this project's report once a day, around noon time. so i still want you to do daily analysis so i can see the game performance."; tick `qa.qaname.clear` | `glance.py` and its charts in Analysis; the 10 am job finishes before 11:45; docs | Card `qaname` off |
 | 30 Dec, 3:03-3:35 pm | Balance | The first players on the 20-day chapters: three finished days (up to day 5), so days 13 to 20 are not tested by players yet. All store players: days 4 and 5 are the dip, three of eight stopped at day 4. **Changed for the next release:** chapter 1's days 4 to 7, orders of four 1 in 3 -> 1 in 10 (days 4, 5) and 1 in 5 (days 6, 7); model and robot agree (Round 7) | Card `bal40`: "Good, keep it" or "No, days 4 to 7 as they were" |
-
+| 30 Dec, 8:03-8:45 pm | Marketing | First sight: our row in the search list beside 107 other apps. The words on our first pictures are about half as large as the others' (cabin picture: 4 points high in the list), the video's still picture is the same night scene as picture 2, and the video opens with three seconds of map. As a whole we are average: 1.83 % against 1.75 % (Apple, simulation games). "First sight" below | Card `mk47` with a draft: fewer words, twice as large, no new art; boxes `mk.mk47.good/.keep/.note`. Nothing on the store |
 
 ## Marketing findings
+
+### First sight in the search list (30 December, evening)
+
+- **What was compared:** the first ten for eight US words and six Philippine ones (the pairs the two new names aim at), 107 apps without us; icon and first three pictures from Apple's public search, letter sizes read by the Mac's text recognition.
+  Scripts, the list and the readings: `Desktop/Sept/Store/firstsight_2026-12-30/tools` (outside git; the other games' pictures are not kept).
+- **What a searcher sees of us:** icon, name (cut after about 22 letters), line, then [up to three pictures or videos](https://developer.apple.com/app-store/search/): the video first, then pictures 1 and 2. While browsing only icon, name and line.
+- **The words are too small.** Height of the word line as a share of the picture's width: our first picture 0.064, the middle of the 16 games of the "cozy" and "cute cooking" lists that put words on an upright first picture 0.12 (0.04 to 0.21). In the list a picture is about 115 points wide: our capitals are 3.8 points high,
+  Apple's smallest text for apps about twice that. On the iPad our notes are drawn at two thirds of that again (`final_r38.py`, NOTE_SCALE). Apple asks for [short phrases, legible text, and in search a purpose that is obvious at a glance](https://developer.apple.com/app-store/asset-best-practices/).
+- **The same scene twice:** the video's still picture is at 5.01 s (`previewFrameTimeCode`), the night picnic, which is also picture 2. The beach, picture 3, is not in the row on an iPhone.
+- **The video opens with the map** for 2.7 s, before any food or guest.
+- **Draft:** the video starts with `rec38/c1day` ("Cozy cooking"), still picture in that part, the map near the end; pictures 1 "Decorate cookies", 2 "Scoop ice cream", 3 the night, "Serve day and night"; then "Unlock new chapters", "Upgrade your kitchen", "Your cafe journal", "Unlock new guests", "Make hot cocoa".
+  Same takes, same note, letters 140 to 170 instead of 56 to 80. Measured the same way: 0.12 to 0.15. Made by `Store/firstsight_2026-12-30/row.py`. On a "good": `final_r38.py` -> r39 with these words, `cut_r38.py` -> r39 with the new order, all eight and the video shown on the report, then the next release (yes in chat).
+- **What to expect:** little that can be measured. 2 November to 29 December, Apple: Search showed us to 14,970 and brought 45 downloads (3.0 per 1,000), Browse 5,775 and 192 (33). A test on Apple's page would need far more people than we have (its own examples: 154,000 to 2 million a side).
+- **Icon:** 27 of 41 icons in the five US "cozy" and "cute" lists show a face (16 of them an animal), none a truck; in "food truck simulator" (Philippines) five of ten show a truck. Is a face better? The published tests point both ways: [robots lost 3.5 %, a brain won 8 %](https://developer.apple.com/app-store/product-page-optimization/);
+  [a pumpkin beat a face by 9.3 %](https://splitmetrics.com/cases/mytona-app-icons-halloween-update). So nothing before the icon test (red or sky) has its answer. An idea for the one after: a guest of ours in the truck's window.
+- **A winter picture first?** In [Apple's own example](https://developer.apple.com/videos/play/tech-talks/110349/) an all-year picture beat a Christmas one by 1.5 %, in December. Our cabin is part of the game all year; the draft puts the day picnic before it.
+- **A video at all?** [A field experiment, 53 apps, 110,000 people](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4533039): 4.2 % fewer downloads with one; Apple's example 3 % fewer. For simulation games a better video brought 6.8 % in the App Store, better pictures 7.9 % ([SplitMetrics, 2021](https://f.hubspotusercontent10.net/hubfs/4980268/ASO%20Benchmarks%20and%20Mobile%20Trend%20Report%202021.pdf), averages of their own tests). No reason to take ours out.
+- **For later:** one wide picture (3:2) in place of the three in the search list, iOS 27 only: 46 % of the people who saw us in December. It needs no release. The owner chose the header only (24 November), so it waits until the names are read.
 
 ### New pick after the owner's words (30 December, noon)
 

@@ -139,12 +139,13 @@ sweet, bread, tycoon, chef, picnic, offline, calm, chill, casual, restaurant, ca
 | --- | --- | --- | --- | --- |
 | 1 | Names, lines below, hidden words, page by page | Search in every country | texts, a release | round 1 goes with 2026.12.30 |
 | 2 | More language pages: Vietnamese, Indonesian, Thai; Spanish (Mexico), whose words Apple also reads in the US store | 160 more letters a page; searches in the country's own language | texts only (the US pictures show); the game stays English, the page must say so | read on 31 December (countries and languages), then proposed |
-| 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented) | pictures; the icon test must end first | icon test with Apple; round of 30 December, 8 pm |
+| 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented). Not provable at our size | words on the pictures and the video's order; no new art | read 30 December (`Docs/watch-week.md`, "First sight"): words half as large as the others', the night scene twice, the video opens with the map. Draft on card `mk47`; on a tick with the next release. Icon: after the icon test |
 | 4 | The next App Store event | a card in search and on the page; can be featured | needs something timely in the game (the owner's decision) | "Winter Cabin Cafe Opens" runs to 27 January: read its numbers on 1 January |
 | 5 | Outside the store: short videos, cozy game communities | people who search the name, downloads that lift Browse | the owner's account and yes; a finished draft from me | asked again 2 January, with a draft |
 | 6 | Ratings (2 in the US) | Apple counts them in search; people trust them | the owner keeps the question after day 3 (30 December) | 3 January: what else is free |
 | 7 | Keeping new players (tutorial on iPad, F42; balance) | more who play on, more ratings | fixes, robots | 31 December, balance round |
 | 8 | Ask Apple to feature the game | Browse | a form, three weeks ahead | with chapter 4, or with a strong event |
+| 3b | One wide picture in the search list instead of three small ones (iOS 27, no release needed) | readable at a glance for about 46 % of the people | one picture from art we have; the owner's yes (they chose the header only, 24 November) | after the names are read |
 | 9 | Pages for one theme each (beach, cabin), shown for matching searches | better fit for those searches, not more people | pictures in another order | later |
 | 10 | Charts: a country's top free game lists | Browse there | nothing to do: a sign to watch | in none today; looked at monthly |
 | - | Releases only to be seen | 300 to 500 more people from Search for a day, hardly a download (F27, F34, F39) | - | not done |
@@ -191,6 +192,7 @@ Also running: the icon-only test (with Apple since 30 December), the App Store e
 | --- | --- | --- |
 | 30 December 2026 | The plan is made. Rating question stays after day 3. Names: two at once, by country | The owner's words above and their note on card `mk44` ("3 no change. after day 3 is fine", "go with your pick in this release") |
 | 30 December 2026, 12:15 pm | Approved; the project is left to me; a section for a new session (9) | The owner's tick `cur.plan46.ok` and their chat line (top of this file) |
+| 30 December 2026, 8:45 pm | Option 3 has a draft (larger words, another first video scene); option 3b is new. Pictures may go out in the same release as a name: the name is judged by places and by the people who see us in Search, the pictures by page views and downloads per 1,000 | First look at the search lists beside 107 other apps |
 | 30 December 2026, 2:20 pm | The daily analysis is a standing ask, also after 5 January, and is on the report before noon; two-week charts always stand in Analysis | The owner in chat (section 3) |
 
 ## 9. If the session is lost: a new session picks up here
@@ -206,8 +208,8 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 - Live: 2026.12.29 (0). With Apple, neither approved yet: **release 2026.12.30 (1)** (submission `28c9f434-b4a2-410b-a36a-f1fb9e83cec1`, releases itself) and
   **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft.
-- The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing empty until the 8 pm round (card `mk47`).
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk47`: larger words on the store pictures for the next release (`mk.mk47.good` / `.keep`).
+- The report: Next and Q&A as above, Current and MVP: card `bal40` (below), Marketing: card `mk47`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). Goes out with the next release unless the owner ticks `cur.bal40.back`.
   A new build of 2026.12.30 (only if Apple turns it down) is made from commit `7915c722`, not from the branch's tip.
 
