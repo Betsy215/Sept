@@ -39,3 +39,19 @@ where EVENT_DATE >= ':FROM' and CLIENT_VERSION like '2026.%' and CLIENT_VERSION 
   and (EVENT_NAME in ('gameStarted','newPlayer','tutorialFinished','dayStarted','dayFinished','dayPurse','dayLeft','shopPurchase','adWatched','transaction','gameEnded')
        or (EVENT_NAME = 'adSlot' and EVENT_JSON:result::string = 'shown'))
 order by USER_ID, EVENT_TIMESTAMP, EVENT_JSON:eventID::int;
+
+-- [X3] One row a player and UTC day, all versions, as one text with | between the fields: for "Player by player" on the day's card (dayplayers.py;
+--      the owner, 31 December 2026). Save the lines as X3_<first day>_<last day>.txt in the same folder. Fields: day, id, country, device, version,
+--      new (1), first day ever, launches, first and last event (UTC), minutes (gaps under three minutes), last tutorial line's number and words,
+--      tutorial finished, days finished with their stars in the order played (the numbers that version sent).
+with e as (select USER_ID u, EVENT_DATE d, EVENT_TIMESTAMP t, EVENT_NAME n, CLIENT_VERSION v, USER_COUNTRY c, EVENT_JSON j,
+             lag(EVENT_TIMESTAMP) over (partition by USER_ID, EVENT_DATE order by EVENT_TIMESTAMP) p
+           from EVENTS where EVENT_DATE >= ':FROM' and left(USER_ID,6) not in EXCLUDED),
+f as (select USER_ID u, to_char(min(EVENT_TIMESTAMP),'YYYY-MM-DD') f0,
+             max(case when EVENT_JSON:deviceModel::string ilike 'iPad%' then 'iPad' when EVENT_JSON:deviceModel::string is not null then 'iPhone' end) dev
+      from EVENTS where USER_ID in (select u from e) group by 1)
+select concat_ws('|', to_char(e.d,'YYYY-MM-DD'), left(e.u,8), coalesce(max(e.c),''), coalesce(max(f.dev),''), max(e.v), count_if(n='newPlayer'), max(f.f0), count_if(n='gameStarted'),
+       to_char(min(t),'HH24:MI'), to_char(max(t),'HH24:MI'), round(sum(iff(datediff('second',p,t)<180, datediff('second',p,t),0))/60,1),
+       coalesce(max(iff(n='tutorialStep', j:stepNumber::int, null)),0), coalesce(replace(max_by(iff(n='tutorialStep', j:stepText::string, null), iff(n='tutorialStep', t, null)), chr(10), ' '),''),
+       count_if(n='tutorialFinished'), listagg(iff(n='dayFinished', j:day::string||':'||j:stars::string, null), ',') within group (order by t)) X
+from e join f on f.u = e.u group by e.d, e.u order by 1;
