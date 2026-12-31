@@ -183,6 +183,13 @@ food truck cafe 1 / 1 / 1 / 1 / 1; cozy food truck 4 / 13 / 2 / 3 / 2; cozy cook
 cute bakery - / - / 40 / 40 / 37; food truck simulator - / - / 52 / 47 / 45; bakery simulator - / - / 122 / - / 87; cozy cafe 173 / - / 86 / 188 / 72; food truck chef 58 / 152 / 41 / 63 / 35;
 food truck - / - / 83 / 165 / 4 (the US had 108 the day before). Nowhere: cooking simulator, cafe simulator, cookie maker, waffle maker, cozy sim, relaxing cooking, relaxing bakery. 65 places of 280 in all.
 
+**The first reading with the new names** (31 December 2026, 18:06-18:32 UTC, 13 hours after going live): 77 places of 280. **Not a clean one: Apple's search changes over country by country.** Asked about 18:35 UTC with one word, "cozy food truck":
+the Philippines and the UK answered with 2026.12.30 and the new name, Indonesia, Vietnam and the US still with 2026.12.29 and "Food Truck Cafe". All 35 places in Indonesia and Vietnam were the same as the day before; the US was mixed (six words new).
+- Philippines 16 -> 21 places: cozy bakery 64 -> 13, cozy food truck 2 -> 1, cute cafe 161 -> 61; new: cute cooking 32, relaxing cooking 32, barista simulator 38, cozy coffee shop 50, cozy cooking 71; lost: food truck (83), pastry (99).
+- UK 3 -> 5: food truck chef 152 -> 72; new: cozy cooking 57, cozy bakery 81. "Cozy food truck" was 13 in the reading and 1 a few minutes later.
+- US 11 -> 16: cozy cafe 173 -> 100, bakery tycoon 166 -> 101; new: barista simulator 88, relaxing cooking 93, waffle maker 124, cute cooking 139, bakery simulator 151, coffee shop simulator 166; worse: food truck tycoon 27 -> 48; lost: cafe tycoon (166). "Cozy cooking" itself: still not among the first 200.
+- The large words (cooking game, bakery game, cafe game, cookie maker and so on): nowhere, as before.
+
 Not store changes, but live at the same time (they can move the numbers): shop prices about double, chapter 2 a little more patient, ten small fixes.
 Also running: the icon-only test (with Apple since 30 December), the App Store event to 27 January.
 

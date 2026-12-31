@@ -587,6 +587,7 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
 - **The owner:** no play after their test of 30 December, 9:21-9:45 am.
 - **31 December so far (to 18:02 UTC):** no event from any player since 30 December, 22:05 UTC; nobody on 2026.12.30 yet, 12.7 hours after it went live. Its analytics work (Apple's check sent events). Looked at again in the 3 pm round.
 - **Store:** 2026.12.30 live; header E3 on the US and the UK page (the page's own picture compared with ours); icon test waiting for review; event on the store.
+- **Search places, first reading with the new names** (18:06-18:32 UTC, `ranks.json`): 77 of 280 against 65 the day before; Philippines and UK already search with the new name, Indonesia, Vietnam and part of the US not yet. Details: `Docs/plan.md` section 7. Card `mk48`.
 - Card: `an1231`.
 
 ### 30 December 2026: daily analysis, 29 December (whole day)

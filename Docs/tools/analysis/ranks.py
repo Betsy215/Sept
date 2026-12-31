@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Where Food Truck Cafe stands in Apple's search, word by word and country by country (29 December 2026).
 
-  python3 -I Docs/tools/analysis/ranks.py                 one reading (about 6 to 10 minutes), added to Docs/player-data/ranks.json
+  python3 -I Docs/tools/analysis/ranks.py                 one reading (about 26 minutes; run it in the background), added to Docs/player-data/ranks.json
   python3 -I Docs/tools/analysis/ranks.py show            the newest reading against the first and the one before
   python3 -I Docs/tools/analysis/ranks.py top <word> [us] the first ten games for a word: name, ratings, id
 
 Source: Apple's public search service (itunes.apple.com/search, no sign-in, at most 200 results a word, about 20 calls a
 minute). Its order is close to the App Store's own search but not the same: read changes and "found or not", not single places.
-"-" = not among the results Apple gave. Nothing about us is sent: only the word and the country."""
+"-" = not among the results Apple gave. Nothing about us is sent: only the word and the country.
+After a release Apple's search keeps old copies for a while, country by country: from 1 January 2027 on a reading also counts which version its answers
+showed ("versions"). A country whose answers still show the version before says nothing yet about a new name."""
 import datetime, json, os, sys, time, urllib.parse, urllib.request
 
 APP = 6755611355
@@ -45,15 +47,19 @@ if __name__ == "__main__":
     elif what == "show":
         d = load(); new, old, first = d[-1], d[-2] if len(d) > 1 else None, d[0]
         print("newest", new["read"], "| before", old and old["read"], "| first", first["read"])
+        if new.get("versions"): print("versions in the answers:", new["versions"])
         for w in new["ranks"]:
             print(f"{w:24}", "  ".join(f"{c} {str(new['ranks'][w][c] or '-'):>4}" + (f" ({(old['ranks'].get(w) or {}).get(c) or '-'}; {(first['ranks'].get(w) or {}).get(c) or '-'})" if old else "") for c in new["ranks"][w]))
     else:
-        r = {}
+        r = {}; seen = {c: {} for c in COUNTRIES}
         for w in WORDS:
             r[w] = {}
             for c in COUNTRIES:
-                ids = [x["trackId"] for x in search(w, c)]
+                found = search(w, c)
+                ids = [x["trackId"] for x in found]
+                for x in found:
+                    if x["trackId"] == APP: v = x.get("version") or "?"; seen[c][v] = seen[c].get(v, 0) + 1
                 r[w][c] = ids.index(APP) + 1 if APP in ids else None
                 time.sleep(3.1)
-        d = load(); d.append({"read": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "ranks": r})
+        d = load(); d.append({"read": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "ranks": r, "versions": seen})
         json.dump(d, open(OUT, "w"), indent=0); print("saved", len(r), "words,", sum(1 for w in r for c in r[w] if r[w][c]), "places found")
