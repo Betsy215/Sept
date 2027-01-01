@@ -591,6 +591,7 @@ Newest first. The report cards of each entry are kept in `Docs/history/`.
   C6: 2026.12.28 (China f13eac, 1 January 07:57 UTC) and 2026.12.29: allowed until 1 January, 17:22 UTC (36 hours after the release). C7 clear. C8: one `adsStarted` refused, "Event timestamp outside valid boundaries": an event of 25 November that had waited five weeks on c7e187's phone; harmless, no banner. C9: not possible without Apple. C10: one relaunch within 10 seconds on 2026.12.29 (Iraq, no ad before it) and one on 2026.12.28 (China, no ad).
 - **The owner:** no play since their TestFlight test of 30 December, 9:21-9:45 am (production and development read).
 - **Store:** icon-only test waiting for review (since 30 December, 8:32 am); event published, to 27 January; both pages live.
+- **Search places, second reading with the new names** (18:01-18:21 UTC): 95 of 280 (65 before, 77 the day after), 52 among the first 50 (26, 31). Details: `Docs/plan.md` section 7. Card `mk51`.
 - Card: `an0101`.
 
 ### 31 December 2026: daily analysis, 30 December (whole day)

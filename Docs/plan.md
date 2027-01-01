@@ -191,6 +191,12 @@ the Philippines and the UK answered with 2026.12.30 and the new name, Indonesia,
 - US 11 -> 16: cozy cafe 173 -> 100, bakery tycoon 166 -> 101; new: barista simulator 88, relaxing cooking 93, waffle maker 124, cute cooking 139, bakery simulator 151, coffee shop simulator 166; worse: food truck tycoon 27 -> 48; lost: cafe tycoon (166). "Cozy cooking" itself: still not among the first 200.
 - The large words (cooking game, bakery game, cafe game, cookie maker and so on): nowhere, as before.
 
+**The second reading** (1 January 2027, 18:01-18:21 UTC, 37 hours after going live): **95 places of 280** (65 before, 77 the day after); **52 of them among the first 50** (26 before, 31). Now Indonesia, Vietnam and the US search with the new names too. By country (30 December -> 31 December -> 1 January): Vietnam 18 -> 18 -> 25, Philippines 16 -> 21 -> 23, Indonesia 17 -> 17 -> 21, US 11 -> 16 -> 19, UK 3 -> 5 -> 7.
+- US: **cozy cooking nowhere -> 19**, cozy bakery nowhere -> 34, cozy cooking games 93 -> 36, cozy cafe 173 -> 64, cozy food truck 4 -> 1, food truck nowhere -> 159, relaxing bakery nowhere -> 130; bakery simulator 151 -> lost.
+- Indonesia, Vietnam: cozy cooking nowhere -> 26, 172 -> 16; cute cooking 122 -> 26, 119 -> 17; food truck simulator 47 -> 18, 45 -> 19; cozy cooking games 84 -> 29, 50 -> 17; waffle maker nowhere -> 17, 12; relaxing bakery nowhere -> 25, 19; Vietnam cozy bakery 46 -> 13, bakery simulator 87 -> 23. Lost: food truck tycoon (Indonesia, 64), cafe tycoon (both), pastry (Indonesia).
+- Philippines: food truck simulator 52 -> 32, waffle maker nowhere -> 16, relaxing bakery nowhere -> 25. UK: cozy food truck 13 -> 1, waffle maker nowhere -> 105, food truck simulator nowhere -> 172.
+- The large words still nowhere. New names often stand high in their first days and settle later: nothing is decided before 27 January.
+
 Not store changes, but live at the same time (they can move the numbers): shop prices about double, chapter 2 a little more patient, ten small fixes.
 Also running: the icon-only test (with Apple since 30 December), the App Store event to 27 January.
 
