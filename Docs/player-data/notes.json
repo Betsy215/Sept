@@ -2,6 +2,40 @@
  "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
  "entries": [
   {
+   "date": "1 January 2027, 10 am",
+   "covers": "31 December, 4 pm the day before to 4 pm (Pacific); and what was already there of 1 January",
+   "notes": [
+    [
+     "A quiet last day of the year: three players, one new, no ad.",
+     "The new one, UK 30da7e, left in the tutorial at \"Swipe back to serve\" after 90 seconds. US c7e187, here since November, only opened the game."
+    ],
+    [
+     "First look at the new shop prices: they slow the shopping down.",
+     "After nine days Vietnam d3a600 owns four things (earned $ 1,701). Iraq ca851d, at the old prices, owned seven after nine days (earned $ 1,783). One player each; eight or nine more will tell."
+    ],
+    [
+     "The first player through a 20-day chapter: Iraq ca851d.",
+     "Twenty days in about 45 minutes of play on three days. 2.15 stars a day at the first try. 27 stars in hand after day 15; we aimed for 25 around day 12 to 14."
+    ],
+    [
+     "They could have opened the beach three times and bought other things.",
+     "After days 15, 17 and 19 they held 25 stars and $ 500 or more; they took the flower pot, the Chef and the yoga lady. Now they have $ 707 and 17 stars, eight too few."
+    ],
+    [
+     "Stars on the 20-day chapters stay where we want them: 1.9 a day.",
+     "18 first tries by three players to 31 December: three stars 4 times, two 10, one 2, none 2."
+    ],
+    [
+     "Playing without internet hides a day.",
+     "ca851d looked as if they had stopped after day 5 on 30 December; they played on offline to day 12, and it arrived up to 37 hours later. The card of that day was too low."
+    ],
+    [
+     "The week 25 to 31 December:",
+     "14 new players, 9 finished day 1, 6 reached day 4, 50 ads, $ 0.95. The week before: 16, 9, 4, 27 ads, $ 0.53. Apple's numbers of 31 December are not read yet."
+    ]
+   ]
+  },
+  {
    "date": "31 December 2026, 10 am",
    "covers": "30 December, 4 pm the day before to 4 pm (Pacific)",
    "notes": [

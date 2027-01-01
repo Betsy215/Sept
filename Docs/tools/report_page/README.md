@@ -118,6 +118,7 @@ and have a submit button next to the input." So:
   `base_version` = the live version. Default patch mode keeps files not named; list deleted pictures in `remove`.
 - Small text changes: `edit_version` (exact unique `old_text`).
 - A new section id needs a chip in `nav.toc` (only when the owner asks for a section).
+- Before every publish: `python3 -I Docs/tools/report_check.py` (open tags, ids and ticks used twice, dead links, media no page uses); it must say ALL CLEAR.
 - After every publish: `git add Docs/tools/report_page && git commit && git push origin <the branch you work on>`.
 - **Chapter 3 section pictures:** CSS `#ch3-sec img` caps every picture at 300 px tall (click to zoom). For a large
   picture wrap it in `<figure class="big" ...>` (then `width:100%` of its figure works); option grids use
