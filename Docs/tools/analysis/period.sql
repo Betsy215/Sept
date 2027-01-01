@@ -109,3 +109,12 @@ select to_char(min(np.t0),'MM-DD HH24:MI') t, left(np.u,6) id, max(np.c) c, max(
        datediff('second', min(np.t0), max(iff(e.EVENT_NAME='tutorialStep', e.EVENT_TIMESTAMP, null))) sec_line,
        datediff('second', min(np.t0), max(iff(e.EVENT_NAME='gameEnded', e.EVENT_TIMESTAMP, null))) sec_end, count_if(e.EVENT_NAME='gameStarted') launches
 from np join EVENTS e on e.USER_ID = np.u and e.EVENT_DATE >= ':FROM' group by np.u having count_if(e.EVENT_NAME in ('tutorialFinished','dayStarted')) = 0 order by 1;
+
+-- [L1] Which language is the phone in, by country: new players since 28 October 2026, and how far they got (31 December 2026).
+--      The language stands only in gameStarted (userLocale, e.g. vi_ZZ).
+with np as (select USER_ID u, max(USER_COUNTRY) c, max(EVENT_JSON:userLocale::string) loc, min(EVENT_TIMESTAMP) t0 from EVENTS
+            where EVENT_DATE >= '2026-10-28' and left(USER_ID,6) not in EXCLUDED group by 1 having count_if(EVENT_NAME='newPlayer') > 0),
+p as (select np.u, np.c, np.loc, np.t0, max(iff(e.EVENT_NAME in ('tutorialFinished','dayStarted'),1,0)) tut, max(iff(e.EVENT_NAME='dayFinished',1,0)) d1,
+             count(distinct iff(e.EVENT_NAME='dayFinished', e.EVENT_JSON:day::int, null)) days
+      from np join EVENTS e on e.USER_ID = np.u and e.EVENT_DATE >= '2026-10-28' group by 1,2,3,4)
+select loc, c, count(*) n, sum(tut) tutorial, sum(d1) day1, sum(iff(days>=3,1,0)) three_days, sum(iff(t0>='2026-12-01',1,0)) n_dec from p group by 1,2 order by 3 desc, 1;

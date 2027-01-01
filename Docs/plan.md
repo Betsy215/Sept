@@ -130,7 +130,7 @@ sweet, bread, tycoon, chef, picnic, offline, calm, chill, casual, restaurant, ca
 
 - Every Monday, by country (Philippines, Vietnam, Indonesia, Thailand, Malaysia, India, UK): people who saw us in Browse and in Search, downloads; places in ph, id, vn, gb.
 - At each round `words.py read` for ph and id on the page's words: a hidden word that brought no place after 28 days gives its letters to the next one in waiting.
-- If one country carries the page, a page in its own language is the next step (section 5, number 2).
+- Pages in the countries' own languages: section 5, number 2 (Vietnamese, Indonesian, Thai drafted on 31 December). Once they are live, `ranks.py` also reads their words, and Vietnam, Indonesia and Thailand no longer count for the name of the English page.
 - Hidden words now: `cozy,cosy,cooking,relaxing,waffle,barista,coffee,shop,dessert,cake,picnic,offline,ice,cream,baking` (98). "cosy" is the British spelling, added on 30 December.
 
 ## 5. More ways to be seen (the options, best first; put in order again every Monday)
@@ -138,7 +138,7 @@ sweet, bread, tycoon, chef, picnic, offline, calm, chill, casual, restaurant, ca
 | # | Option | What it could bring | What it costs | State, next step |
 | --- | --- | --- | --- | --- |
 | 1 | Names, lines below, hidden words, page by page | Search in every country | texts, a release | round 1 is live since 30 December, 9:22 pm; read on 27 January |
-| 2 | More language pages: Vietnamese, Indonesian, Thai; Spanish (Mexico), whose words Apple also reads in the US store | 160 more letters a page; searches in the country's own language | texts only (the US pictures show); the game stays English, the page must say so | read on 31 December (countries and languages), then proposed |
+| 2 | More language pages: **Vietnamese, Indonesian, Thai**; later Chinese (Traditional) for Hong Kong and Taiwan | the three countries bring one in four downloads; their phones are in their own language (Vietnam 23 of 24 players); each page 160 more letters, open words (bakery, cafe). My guess: two or three downloads a week more | texts only (the US pictures show); the game stays English, each page says so | read 31 December (`Docs/watch-week.md`, "Languages"); texts drafted (`Docs/tools/store_texts/languages_draft.py`); card `mk50`; on a yes with the first release after 27 January, so the two names are read first. Spanish, Malay, Japanese: not worth it |
 | 3 | First sight in lists: icon, first three pictures, the video's first seconds | more taps for the same impressions; Apple is said to show more of what gets tapped (not documented). Not provable at our size | words on the pictures and the video's order; no new art | read 30 December (`Docs/watch-week.md`, "First sight"): words half as large as the others', the night scene twice, the video opens with the map. Draft ticked "Good" on 31 December: set r39 and video r39 are made (`Store/screenshots/final_r39.py`, `Store/video/cut_r39.py`; report card `mk49`), for the next release. Icon: after the icon test |
 | 4 | The next App Store event | a card in search and on the page; can be featured | needs something timely in the game (the owner's decision) | "Winter Cabin Cafe Opens" runs to 27 January: read its numbers on 1 January |
 | 5 | Outside the store: short videos, cozy game communities | people who search the name, downloads that lift Browse | the owner's account and yes; a finished draft from me | asked again 2 January, with a draft |

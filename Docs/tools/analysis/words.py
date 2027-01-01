@@ -34,7 +34,7 @@ def read(word, country):
     u = "https://itunes.apple.com/search?" + urllib.parse.urlencode(dict(term=word, country=country, entity="software", limit=200))
     r = json.loads(get(u))["results"]
     ids = [x["trackId"] for x in r]
-    top = [dict(name=x["trackName"], ratings=x.get("userRatingCount", 0), id=x["trackId"], game="Games" in x.get("genres", []), since=x["releaseDate"][:10]) for x in r[:10]]
+    top = [dict(name=x["trackName"], ratings=x.get("userRatingCount", 0), id=x["trackId"], game="6014" in x.get("genreIds", []), since=x["releaseDate"][:10]) for x in r[:10]]
     n = [x["ratings"] for x in top]
     return dict(ours=ids.index(APP) + 1 if APP in ids else None, found=len(r), half=statistics.median(n) if n else 0,
                 small=sum(1 for x in top if x["ratings"] < 100 and x["game"]), games=sum(x["game"] for x in top), top=top)

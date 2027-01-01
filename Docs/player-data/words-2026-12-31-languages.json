@@ -1,0 +1,3136 @@
+{
+"vn": {
+"game nấu ăn": {
+"ours": null,
+"found": 157,
+"half": 3902.0,
+"small": 3,
+"top": [
+{
+"name": "Crazy Cooking Star Chef",
+"ratings": 4352,
+"id": 1247069377,
+"since": "2017-06-16"
+},
+{
+"name": "Grandma Thảo: Rice Stall",
+"ratings": 23,
+"id": 6839452239,
+"since": "2026-11-30"
+},
+{
+"name": "Cookzii: Cozy Cooking ASMR",
+"ratings": 7538,
+"id": 6747218021,
+"since": "2025-07-03"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Cooking Fever: Restaurant Game",
+"ratings": 10775,
+"id": 714796093,
+"since": "2014-08-19"
+}
+]
+},
+"nấu ăn": {
+"ours": null,
+"found": 156,
+"half": 3736.5,
+"small": 2,
+"top": [
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Cookzii: Cozy Cooking ASMR",
+"ratings": 7538,
+"id": 6747218021,
+"since": "2025-07-03"
+},
+{
+"name": "Crazy Cooking Star Chef",
+"ratings": 4352,
+"id": 1247069377,
+"since": "2017-06-16"
+},
+{
+"name": "Cá Viên Chiên: Fish Ball Stall",
+"ratings": 247,
+"id": 6813763291,
+"since": "2026-10-21"
+},
+{
+"name": "Grandma Thảo: Rice Stall",
+"ratings": 23,
+"id": 6839452239,
+"since": "2026-11-30"
+}
+]
+},
+"game nhà hàng": {
+"ours": null,
+"found": 161,
+"half": 3602.0,
+"small": 2,
+"top": [
+{
+"name": "Quán Xóm",
+"ratings": 13,
+"id": 6844652571,
+"since": "2026-12-08"
+},
+{
+"name": "My Sushi Story",
+"ratings": 32794,
+"id": 6444689949,
+"since": "2023-05-15"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Tiệm trà của ngoại",
+"ratings": 2,
+"id": 6839512528,
+"since": "2026-11-28"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2871,
+"id": 6472629015,
+"since": "2024-04-12"
+}
+]
+},
+"game làm bánh": {
+"ours": null,
+"found": 143,
+"half": 3902.0,
+"small": 1,
+"top": [
+{
+"name": "Baking black forest cake games",
+"ratings": 15506,
+"id": 1451738588,
+"since": "2019-02-13"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Pizza Ready",
+"ratings": 51311,
+"id": 6450917563,
+"since": "2023-07-19"
+},
+{
+"name": "Ice Cream Roll Maker Game",
+"ratings": 3,
+"id": 6463610814,
+"since": "2023-08-31"
+},
+{
+"name": "Crazy Cooking Star Chef",
+"ratings": 4352,
+"id": 1247069377,
+"since": "2017-06-16"
+}
+]
+},
+"tiệm bánh": {
+"ours": null,
+"found": 156,
+"half": 91.0,
+"small": 5,
+"top": [
+{
+"name": "Trợ lý Bánh - Tiệm Bánh",
+"ratings": 1,
+"id": 6847691967,
+"since": "2026-12-16"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Lẩu Bà Mơ",
+"ratings": 74,
+"id": 6829775156,
+"since": "2026-11-08"
+},
+{
+"name": "My Sushi Story",
+"ratings": 32794,
+"id": 6444689949,
+"since": "2023-05-15"
+},
+{
+"name": "Pizza Ready",
+"ratings": 51311,
+"id": 6450917563,
+"since": "2023-07-19"
+}
+]
+},
+"game quán cà phê": {
+"ours": null,
+"found": 161,
+"half": 214.0,
+"small": 3,
+"top": [
+{
+"name": "Tiny Coffee Shop Story",
+"ratings": 3540,
+"id": 6450659665,
+"since": "2024-01-21"
+},
+{
+"name": "Big Coffee: Coffee Shop Tycoon",
+"ratings": 28,
+"id": 6818213028,
+"since": "2026-11-27"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2871,
+"id": 6472629015,
+"since": "2024-04-12"
+},
+{
+"name": "Campfire Cat Cafe",
+"ratings": 1584,
+"id": 6443801418,
+"since": "2023-05-18"
+},
+{
+"name": "Cozy Boba: Bubble Tea Cafe",
+"ratings": 155,
+"id": 6819298201,
+"since": "2026-10-06"
+}
+]
+},
+"quán cà phê": {
+"ours": null,
+"found": 183,
+"half": 496.5,
+"small": 3,
+"top": [
+{
+"name": "Tiny Coffee Shop Story",
+"ratings": 3540,
+"id": 6450659665,
+"since": "2024-01-21"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2871,
+"id": 6472629015,
+"since": "2024-04-12"
+},
+{
+"name": "Big Coffee: Coffee Shop Tycoon",
+"ratings": 28,
+"id": 6818213028,
+"since": "2026-11-27"
+},
+{
+"name": "Góc Phố Việt",
+"ratings": 32,
+"id": 6819031562,
+"since": "2026-10-05"
+},
+{
+"name": "Cozy Boba: Bubble Tea Cafe",
+"ratings": 155,
+"id": 6819298201,
+"since": "2026-10-06"
+}
+]
+},
+"game bán hàng": {
+"ours": null,
+"found": 170,
+"half": 700.5,
+"small": 3,
+"top": [
+{
+"name": "Burger Please!",
+"ratings": 11092,
+"id": 1668713081,
+"since": "2023-02-19"
+},
+{
+"name": "Supermarket Tycoon 3D",
+"ratings": 1180,
+"id": 6739697316,
+"since": "2025-02-14"
+},
+{
+"name": "Late Night Rice: Food Stall",
+"ratings": 17,
+"id": 6841613395,
+"since": "2026-12-02"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3452,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "My Food Street",
+"ratings": 221,
+"id": 6736931912,
+"since": "2025-03-12"
+}
+]
+},
+"xe đồ ăn": {
+"ours": null,
+"found": 195,
+"half": 15386.5,
+"small": 3,
+"top": [
+{
+"name": "Grab: Food Delivery, Taxi Ride",
+"ratings": 1850849,
+"id": 647268330,
+"since": "2013-05-15"
+},
+{
+"name": "VILL: Đặt xe & giao đồ ăn",
+"ratings": 96296,
+"id": 1506703946,
+"since": "2020-04-13"
+},
+{
+"name": "maxim — order taxi & delivery",
+"ratings": 20598,
+"id": 579985456,
+"since": "2016-04-13"
+},
+{
+"name": "Việt Ship: Đặt xe, đồ ăn",
+"ratings": 12,
+"id": 6753581417,
+"since": "2025-10-03"
+},
+{
+"name": "Rocketigo - Ship Đồ Ăn",
+"ratings": 3,
+"id": 6842495990,
+"since": "2026-12-04"
+}
+]
+},
+"cozy cooking": {
+"ours": 172,
+"found": 176,
+"half": 27.0,
+"small": 7,
+"top": [
+{
+"name": "Cookzii: Cozy Cooking ASMR",
+"ratings": 7538,
+"id": 6747218021,
+"since": "2025-07-03"
+},
+{
+"name": "Tusok! Tusok! Street Food Sim",
+"ratings": 2,
+"id": 6825867082,
+"since": "2026-11-01"
+},
+{
+"name": "ASMR Chef Cozy Cooking game",
+"ratings": 5,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Cozy Steps: A Cozy Home",
+"ratings": 6,
+"id": 6821607928,
+"since": "2026-11-06"
+},
+{
+"name": "ASMR Chef Cozy Kitchen Cooking",
+"ratings": 3,
+"id": 6749449872,
+"since": "2025-08-05"
+}
+]
+},
+"cozy cafe": {
+"ours": 72,
+"found": 184,
+"half": 134.0,
+"small": 5,
+"top": [
+{
+"name": "Idle Internet Cafe Tycoon",
+"ratings": 2,
+"id": 6779939467,
+"since": "2026-06-15"
+},
+{
+"name": "Tasty Chef: Restaurant Game",
+"ratings": 0,
+"id": 6776490063,
+"since": "2026-11-13"
+},
+{
+"name": "Coffee Shop Simulator 3D Cafe",
+"ratings": 258,
+"id": 6544800806,
+"since": "2024-07-17"
+},
+{
+"name": "Cozy Cafe Tycoon: Idle Coffee",
+"ratings": 1,
+"id": 6823342146,
+"since": "2026-11-25"
+},
+{
+"name": "PawMall: Cozy Cat Shops",
+"ratings": 3,
+"id": 6833553127,
+"since": "2026-11-25"
+}
+]
+},
+"food truck": {
+"ours": 4,
+"found": 166,
+"half": 120.5,
+"small": 4,
+"top": [
+{
+"name": "Food Truck - Yo.Doggies",
+"ratings": 10,
+"id": 6822096616,
+"since": "2026-11-05"
+},
+{
+"name": "Food Truck Chef™: Cooking Game",
+"ratings": 1122,
+"id": 1250825794,
+"since": "2017-07-25"
+},
+{
+"name": "My Food Truck Simulator",
+"ratings": 16,
+"id": 6756356887,
+"since": "2025-12-11"
+},
+{
+"name": "Food Truck Cafe",
+"ratings": 0,
+"id": 6755611355,
+"since": "2025-11-29"
+},
+{
+"name": "Food Truck Pup",
+"ratings": 1050,
+"id": 1437764328,
+"since": "2018-10-13"
+}
+]
+},
+"cafe game": {
+"ours": null,
+"found": 167,
+"half": 1357.0,
+"small": 2,
+"top": [
+{
+"name": "Campfire Cat Cafe",
+"ratings": 1584,
+"id": 6443801418,
+"since": "2023-05-18"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2339,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2871,
+"id": 6472629015,
+"since": "2024-04-12"
+},
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 9217,
+"id": 1147665432,
+"since": "2016-11-16"
+},
+{
+"name": "Hẻm 7: Banh Mi Cooking Game",
+"ratings": 108,
+"id": 6826171474,
+"since": "2026-11-17"
+}
+]
+},
+"bakery game": {
+"ours": null,
+"found": 167,
+"half": 1899.0,
+"small": 0,
+"top": [
+{
+"name": "Bakery Story 2",
+"ratings": 321,
+"id": 1012151919,
+"since": "2015-11-05"
+},
+{
+"name": "Baker Business 3",
+"ratings": 114,
+"id": 1467009128,
+"since": "2019-06-22"
+},
+{
+"name": "Bear Bakery",
+"ratings": 137,
+"id": 1621033498,
+"since": "2022-11-07"
+},
+{
+"name": "Star Chef™ : Cooking Game",
+"ratings": 1130,
+"id": 594753075,
+"since": "2014-08-21"
+},
+{
+"name": "Kitchen Craze: Cooking Games",
+"ratings": 6727,
+"id": 1155324155,
+"since": "2016-12-21"
+}
+]
+},
+"cookie maker": {
+"ours": null,
+"found": 161,
+"half": 4.5,
+"small": 9,
+"top": [
+{
+"name": "Cookie Maker",
+"ratings": 6,
+"id": 409115638,
+"since": "2011-01-12"
+},
+{
+"name": "Cookie Maker! by Bluebear",
+"ratings": 10,
+"id": 1479287685,
+"since": "2019-09-23"
+},
+{
+"name": "Cookie Maker & Cooking Games",
+"ratings": 1,
+"id": 597711224,
+"since": "2013-02-25"
+},
+{
+"name": "Cookie Dessert Maker - FREE Cooking Game for Kids",
+"ratings": 2,
+"id": 551461683,
+"since": "2012-09-04"
+},
+{
+"name": "Cookie Dessert Maker - Food Kids Games!",
+"ratings": 0,
+"id": 1033446889,
+"since": "2015-09-12"
+}
+]
+},
+"game làm bánh kem": {
+"ours": null,
+"found": 153,
+"half": 1058.5,
+"small": 2,
+"top": [
+{
+"name": "DIY Cake Bakery: Dessert Maker",
+"ratings": 82,
+"id": 6757228119,
+"since": "2026-01-09"
+},
+{
+"name": "Baking black forest cake games",
+"ratings": 15508,
+"id": 1451738588,
+"since": "2019-02-13"
+},
+{
+"name": "My Bakery Empire",
+"ratings": 1982,
+"id": 1258500723,
+"since": "2017-10-10"
+},
+{
+"name": "Makeup Styling -Makeover Games",
+"ratings": 8352,
+"id": 1619719913,
+"since": "2022-04-19"
+},
+{
+"name": "Little Panda's Ice Cream Game",
+"ratings": 1517,
+"id": 1146395500,
+"since": "2016-12-29"
+}
+]
+},
+"game làm bánh mì": {
+"ours": null,
+"found": 154,
+"half": 93.5,
+"small": 5,
+"top": [
+{
+"name": "Hẻm 7: Banh Mi Cooking Game",
+"ratings": 113,
+"id": 6826171474,
+"since": "2026-11-17"
+},
+{
+"name": "Grandma Thảo: Rice Stall",
+"ratings": 23,
+"id": 6839452239,
+"since": "2026-11-30"
+},
+{
+"name": "Anh Hai's Pho Restaurant",
+"ratings": 240,
+"id": 6754902701,
+"since": "2026-08-05"
+},
+{
+"name": "Lẩu Bà Mơ",
+"ratings": 74,
+"id": 6829775156,
+"since": "2026-11-08"
+},
+{
+"name": "Opening day of a fresh baker’s",
+"ratings": 21,
+"id": 1375538436,
+"since": "2018-06-05"
+}
+]
+},
+"game quán ăn": {
+"ours": null,
+"found": 179,
+"half": 135.0,
+"small": 5,
+"top": [
+{
+"name": "Late Night Rice: Food Stall",
+"ratings": 19,
+"id": 6841613395,
+"since": "2026-12-02"
+},
+{
+"name": "My Sushi Story",
+"ratings": 32810,
+"id": 6444689949,
+"since": "2023-05-15"
+},
+{
+"name": "Quán Xóm",
+"ratings": 15,
+"id": 6844652571,
+"since": "2026-12-08"
+},
+{
+"name": "Anh Hai's Pho Restaurant",
+"ratings": 240,
+"id": 6754902701,
+"since": "2026-08-05"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2873,
+"id": 6472629015,
+"since": "2024-04-12"
+}
+]
+},
+"game nấu ăn nhà hàng": {
+"ours": null,
+"found": 156,
+"half": 2357.5,
+"small": 2,
+"top": [
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3457,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Quán Xóm",
+"ratings": 15,
+"id": 6844652571,
+"since": "2026-12-08"
+},
+{
+"name": "Cooking Journey: Food Games",
+"ratings": 1258,
+"id": 1617229878,
+"since": "2022-04-13"
+},
+{
+"name": "My Sushi Story",
+"ratings": 32810,
+"id": 6444689949,
+"since": "2023-05-15"
+},
+{
+"name": "Hẻm 7: Banh Mi Cooking Game",
+"ratings": 113,
+"id": 6826171474,
+"since": "2026-11-17"
+}
+]
+},
+"nấu ăn không cần mạng": {
+"ours": null,
+"found": 162,
+"half": 180.5,
+"small": 4,
+"top": [
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 3457,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Crazy Cooking Star Chef",
+"ratings": 4353,
+"id": 1247069377,
+"since": "2017-06-16"
+},
+{
+"name": "ASMR Chef Cozy Cooking game",
+"ratings": 5,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Crazy Chef Cooking Games",
+"ratings": 9566,
+"id": 1439301304,
+"since": "2019-01-21"
+},
+{
+"name": "Cleaning Games - Home Decor",
+"ratings": 3,
+"id": 6788823957,
+"since": "2026-08-13"
+}
+]
+},
+"game quán cafe": {
+"ours": null,
+"found": 104,
+"half": 113.0,
+"small": 4,
+"top": [
+{
+"name": "Tiny Coffee Shop Story",
+"ratings": 3545,
+"id": 6450659665,
+"since": "2024-01-21"
+},
+{
+"name": "Hẻm 7: Banh Mi Cooking Game",
+"ratings": 113,
+"id": 6826171474,
+"since": "2026-11-17"
+},
+{
+"name": "Cafe Life: Coffee Mania",
+"ratings": 1063,
+"id": 6747019708,
+"since": "2025-06-23"
+},
+{
+"name": "Happy Dessert Cafe",
+"ratings": 2873,
+"id": 6472629015,
+"since": "2024-04-12"
+},
+{
+"name": "Coffee Rush: Barista Game",
+"ratings": 0,
+"id": 6793933394,
+"since": "2026-08-31"
+}
+]
+}
+},
+"id": {
+"game masak": {
+"ours": null,
+"found": 168,
+"half": 6786.0,
+"small": 2,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133472,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Royal Cooking",
+"ratings": 5713,
+"id": 1664415775,
+"since": "2023-05-23"
+},
+{
+"name": "My Cooking: Restaurant Games",
+"ratings": 5659,
+"id": 1490371187,
+"since": "2020-02-22"
+},
+{
+"name": "ASMR Chef Cozy Cooking game",
+"ratings": 1,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Cookingdom",
+"ratings": 8525,
+"id": 6742222069,
+"since": "2025-03-06"
+}
+]
+},
+"game memasak": {
+"ours": null,
+"found": 166,
+"half": 4608.5,
+"small": 3,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133416,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "We Are Cooking",
+"ratings": 1591,
+"id": 6498920694,
+"since": "2025-01-08"
+},
+{
+"name": "Cookingdom",
+"ratings": 8525,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "Angkringan Simulator",
+"ratings": 75,
+"id": 6841879135,
+"since": "2026-12-04"
+},
+{
+"name": "Cooking City - Cooking Games",
+"ratings": 13734,
+"id": 1397824035,
+"since": "2018-11-30"
+}
+]
+},
+"game restoran": {
+"ours": null,
+"found": 182,
+"half": 8875.5,
+"small": 1,
+"top": [
+{
+"name": "Suzy's Food Restaurant Game",
+"ratings": 1716,
+"id": 6478958700,
+"since": "2024-11-14"
+},
+{
+"name": "Happy Diner Story™",
+"ratings": 3587,
+"id": 6453477632,
+"since": "2023-11-16"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133472,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19362,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "My Cooking: Restaurant Games",
+"ratings": 5659,
+"id": 1490371187,
+"since": "2020-02-22"
+}
+]
+},
+"game kafe": {
+"ours": null,
+"found": 182,
+"half": 431.0,
+"small": 5,
+"top": [
+{
+"name": "Pak Kos : Kost Simulator 3D",
+"ratings": 1,
+"id": 6847337481,
+"since": "2026-12-16"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19362,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Happy Diner Story™",
+"ratings": 3588,
+"id": 6453477632,
+"since": "2023-11-16"
+},
+{
+"name": "Restaurant Paradise",
+"ratings": 5733,
+"id": 1094555222,
+"since": "2016-12-19"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2331,
+"id": 1603584945,
+"since": "2025-02-27"
+}
+]
+},
+"kafe": {
+"ours": null,
+"found": 185,
+"half": 610.0,
+"small": 4,
+"top": [
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19363,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Cafe Life: Coffee Mania",
+"ratings": 1304,
+"id": 6747019708,
+"since": "2025-06-23"
+},
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 4404,
+"id": 1147665432,
+"since": "2016-09-20"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2332,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Coffee Rush: Barista Game",
+"ratings": 2,
+"id": 6793933394,
+"since": "2026-08-31"
+}
+]
+},
+"toko roti": {
+"ours": null,
+"found": 157,
+"half": 3.5,
+"small": 7,
+"top": [
+{
+"name": "Cafe Bakery Simulator",
+"ratings": 2,
+"id": 6743050334,
+"since": "2025-03-21"
+},
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 292,
+"id": 6758516023,
+"since": "2026-03-19"
+},
+{
+"name": "Opening day of a fresh baker’s",
+"ratings": 13,
+"id": 1375538436,
+"since": "2018-06-05"
+},
+{
+"name": "Bakery Story",
+"ratings": 321,
+"id": 400506026,
+"since": "2010-12-02"
+},
+{
+"name": "Hot Cakes! Idle Bakery Tycoon",
+"ratings": 1,
+"id": 6821699854,
+"since": "2026-11-07"
+}
+]
+},
+"game kue": {
+"ours": null,
+"found": 169,
+"half": 91.5,
+"small": 5,
+"top": [
+{
+"name": "Cake Cooking Games for Kids 2+",
+"ratings": 317,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "ASMR Baker - Cake Baking Games",
+"ratings": 0,
+"id": 6751024348,
+"since": "2025-08-18"
+},
+{
+"name": "DIY Cake Bakery: Dessert Maker",
+"ratings": 42,
+"id": 6757228119,
+"since": "2026-01-09"
+},
+{
+"name": "Baking black forest cake games",
+"ratings": 3013,
+"id": 1451738588,
+"since": "2019-02-13"
+},
+{
+"name": "Food Cooking Baking Girl Games",
+"ratings": 57,
+"id": 6478943239,
+"since": "2024-05-08"
+}
+]
+},
+"membuat kue": {
+"ours": null,
+"found": 48,
+"half": 22.5,
+"small": 6,
+"top": [
+{
+"name": "DIY Cake Bakery: Dessert Maker",
+"ratings": 42,
+"id": 6757228119,
+"since": "2026-01-09"
+},
+{
+"name": "Cake Cooking Games for Kids 2+",
+"ratings": 317,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "Cooking strawberry short cake",
+"ratings": 261,
+"id": 819641191,
+"since": "2014-02-18"
+},
+{
+"name": "Cocobi Cake Maker",
+"ratings": 3,
+"id": 6458732667,
+"since": "2023-08-27"
+},
+{
+"name": "Perfect Cake: Dessert DIY Game",
+"ratings": 0,
+"id": 6473621480,
+"since": "2023-12-05"
+}
+]
+},
+"game jualan": {
+"ours": null,
+"found": 174,
+"half": 1657.0,
+"small": 2,
+"top": [
+{
+"name": "Warung Life Simulator",
+"ratings": 15716,
+"id": 6832916163,
+"since": "2026-11-11"
+},
+{
+"name": "Suzy's Food Restaurant Game",
+"ratings": 1723,
+"id": 6478958700,
+"since": "2024-11-14"
+},
+{
+"name": "Burger Please!",
+"ratings": 3437,
+"id": 1668713081,
+"since": "2023-02-19"
+},
+{
+"name": "We Are Cooking",
+"ratings": 1591,
+"id": 6498920694,
+"since": "2025-01-08"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133472,
+"id": 1323901884,
+"since": "2017-12-13"
+}
+]
+},
+"truk makanan": {
+"ours": null,
+"found": 23,
+"half": 0.0,
+"small": 9,
+"top": [
+{
+"name": "Cooking Travel - Food truck",
+"ratings": 13,
+"id": 1549623292,
+"since": "2021-01-28"
+},
+{
+"name": "Food Games: Street Cooking",
+"ratings": 95,
+"id": 1188565450,
+"since": "2017-03-08"
+},
+{
+"name": "Food Trucks - All you can Eat",
+"ratings": 0,
+"id": 1326166424,
+"since": "2018-01-05"
+},
+{
+"name": "Street Food Truck Festival",
+"ratings": 0,
+"id": 1326128184,
+"since": "2018-01-19"
+},
+{
+"name": "Rainbow Ice Cream Truck",
+"ratings": 0,
+"id": 1640476488,
+"since": "2022-08-19"
+}
+]
+},
+"cozy cooking": {
+"ours": null,
+"found": 194,
+"half": 222.0,
+"small": 4,
+"top": [
+{
+"name": "Cozy Cooking: Healing ASMR",
+"ratings": 6,
+"id": 6753145231,
+"since": "2025-10-29"
+},
+{
+"name": "Cookingdom",
+"ratings": 8525,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "Cookzii: Cozy Cooking ASMR",
+"ratings": 2210,
+"id": 6747218021,
+"since": "2025-07-03"
+},
+{
+"name": "Oishii - Cooking Journey",
+"ratings": 104,
+"id": 6746470425,
+"since": "2025-08-07"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2332,
+"id": 1603584945,
+"since": "2025-02-27"
+}
+]
+},
+"cozy cafe": {
+"ours": 188,
+"found": 198,
+"half": 41.5,
+"small": 6,
+"top": [
+{
+"name": "Cozy Byte Café: Gaming Tycoon",
+"ratings": 1,
+"id": 6849626148,
+"since": "2026-12-24"
+},
+{
+"name": "Cozy Brew Café: Coffee Shop",
+"ratings": 59,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "Cozy Boba: Bubble Tea Cafe",
+"ratings": 24,
+"id": 6819298201,
+"since": "2026-10-06"
+},
+{
+"name": "Pier Patty: Burger Cooking",
+"ratings": 0,
+"id": 6842180740,
+"since": "2026-12-06"
+},
+{
+"name": "Matcha Bar: Cafe Game",
+"ratings": 13,
+"id": 6841154904,
+"since": "2026-12-01"
+}
+]
+},
+"food truck": {
+"ours": 165,
+"found": 169,
+"half": 316.5,
+"small": 4,
+"top": [
+{
+"name": "Food Truck - Yo.Doggies",
+"ratings": 4,
+"id": 6822096616,
+"since": "2026-11-05"
+},
+{
+"name": "Food Truck Chef™: Cooking Game",
+"ratings": 2480,
+"id": 1250825794,
+"since": "2017-07-25"
+},
+{
+"name": "My Food Truck Simulator",
+"ratings": 23,
+"id": 6756356887,
+"since": "2025-12-11"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133472,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cooking Fun:Food Games",
+"ratings": 210,
+"id": 6464368664,
+"since": "2023-09-09"
+}
+]
+},
+"cafe game": {
+"ours": null,
+"found": 178,
+"half": 1820.0,
+"small": 3,
+"top": [
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19363,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Cozy Byte Café: Gaming Tycoon",
+"ratings": 1,
+"id": 6849626148,
+"since": "2026-12-24"
+},
+{
+"name": "Tasty Chef: Restaurant Game",
+"ratings": 0,
+"id": 6776490063,
+"since": "2026-11-13"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2332,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Cafe Life: Coffee Mania",
+"ratings": 1308,
+"id": 6747019708,
+"since": "2025-06-23"
+}
+]
+},
+"bakery game": {
+"ours": null,
+"found": 178,
+"half": 161.5,
+"small": 3,
+"top": [
+{
+"name": "Baker Business 3",
+"ratings": 112,
+"id": 1467009128,
+"since": "2019-06-22"
+},
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 292,
+"id": 6758516023,
+"since": "2026-03-19"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19363,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Dessert Shop ~ROSE Bakery~",
+"ratings": 61,
+"id": 1259089601,
+"since": "2017-08-30"
+},
+{
+"name": "Bunny's Town: Doll House Game",
+"ratings": 3,
+"id": 6776526277,
+"since": "2026-06-15"
+}
+]
+},
+"cookie maker": {
+"ours": null,
+"found": 164,
+"half": 3.5,
+"small": 10,
+"top": [
+{
+"name": "Cookie Maker",
+"ratings": 10,
+"id": 409115638,
+"since": "2011-01-12"
+},
+{
+"name": "Cookie Dessert Maker - FREE Cooking Game for Kids",
+"ratings": 0,
+"id": 551461683,
+"since": "2012-09-04"
+},
+{
+"name": "Cookie Maker! by Bluebear",
+"ratings": 12,
+"id": 1479287685,
+"since": "2019-09-23"
+},
+{
+"name": "Cookie Maker & Cooking Games",
+"ratings": 2,
+"id": 597711224,
+"since": "2013-02-25"
+},
+{
+"name": "Cupcake Maker Games",
+"ratings": 3,
+"id": 402439375,
+"since": "2010-11-23"
+}
+]
+},
+"toko roti simulator": {
+"ours": null,
+"found": 106,
+"half": 2.0,
+"small": 6,
+"top": [
+{
+"name": "Cafe Bakery Simulator",
+"ratings": 2,
+"id": 6743050334,
+"since": "2025-03-21"
+},
+{
+"name": "Bakery Station: Idle Tycoon",
+"ratings": 0,
+"id": 6791142197,
+"since": "2026-07-30"
+},
+{
+"name": "Baker Business 2: Lite",
+"ratings": 0,
+"id": 704959884,
+"since": "2013-09-18"
+},
+{
+"name": "My Supermarket Simulator 3D",
+"ratings": 9804,
+"id": 6511238101,
+"since": "2024-07-05"
+},
+{
+"name": "Baker Business 3",
+"ratings": 112,
+"id": 1467009128,
+"since": "2019-06-22"
+}
+]
+},
+"game toko roti": {
+"ours": null,
+"found": 155,
+"half": 22.5,
+"small": 6,
+"top": [
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 292,
+"id": 6758516023,
+"since": "2026-03-19"
+},
+{
+"name": "Bakery Story",
+"ratings": 322,
+"id": 400506026,
+"since": "2010-12-02"
+},
+{
+"name": "ASMR Baker - Cake Baking Games",
+"ratings": 0,
+"id": 6751024348,
+"since": "2025-08-18"
+},
+{
+"name": "My Pizza Cafe Simulation Game",
+"ratings": 13,
+"id": 6746710710,
+"since": "2025-10-24"
+},
+{
+"name": "Opening day of a fresh baker’s",
+"ratings": 13,
+"id": 1375538436,
+"since": "2018-06-05"
+}
+]
+},
+"kafe simulator": {
+"ours": null,
+"found": 180,
+"half": 14.0,
+"small": 8,
+"top": [
+{
+"name": "VIP Club Guard - Security Game",
+"ratings": 0,
+"id": 6746122063,
+"since": "2025-05-21"
+},
+{
+"name": "Internet Cafe Business Tycoon",
+"ratings": 15,
+"id": 1616308238,
+"since": "2022-03-28"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 2338,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 19364,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Internet Cafe Simulator Games",
+"ratings": 13,
+"id": 1664729944,
+"since": "2023-02-22"
+}
+]
+},
+"game masak masakan": {
+"ours": null,
+"found": 166,
+"half": 5470.5,
+"small": 2,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 133518,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "My Cooking: Restaurant Games",
+"ratings": 5665,
+"id": 1490371187,
+"since": "2020-02-22"
+},
+{
+"name": "Crazy Chef Cooking Games",
+"ratings": 5276,
+"id": 1439301304,
+"since": "2019-01-21"
+},
+{
+"name": "Royal Cooking",
+"ratings": 5725,
+"id": 1664415775,
+"since": "2023-05-23"
+},
+{
+"name": "Cookingdom",
+"ratings": 8528,
+"id": 6742222069,
+"since": "2025-03-06"
+}
+]
+},
+"masak simulator": {
+"ours": null,
+"found": 180,
+"half": 11.5,
+"small": 7,
+"top": [
+{
+"name": "Angkringan Simulator",
+"ratings": 76,
+"id": 6841879135,
+"since": "2026-12-04"
+},
+{
+"name": "Martabak Simulator Indonesia",
+"ratings": 6,
+"id": 6847486563,
+"since": "2026-12-16"
+},
+{
+"name": "MBG - Street Food Grill",
+"ratings": 17,
+"id": 6834656985,
+"since": "2026-11-17"
+},
+{
+"name": "Food Simulator Drive thru Game",
+"ratings": 115,
+"id": 1544759424,
+"since": "2020-12-24"
+},
+{
+"name": "Cookingdom",
+"ratings": 8528,
+"id": 6742222069,
+"since": "2025-03-06"
+}
+]
+},
+"game kue ulang tahun": {
+"ours": null,
+"found": 81,
+"half": 45.5,
+"small": 8,
+"top": [
+{
+"name": "Cake Cooking Games for Kids 2+",
+"ratings": 317,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "DIY Cake Bakery: Dessert Maker",
+"ratings": 46,
+"id": 6757228119,
+"since": "2026-01-09"
+},
+{
+"name": "Birthday Party Cake Factory",
+"ratings": 0,
+"id": 1488582035,
+"since": "2019-12-03"
+},
+{
+"name": "Cake maker Cooking games",
+"ratings": 45,
+"id": 1013583883,
+"since": "2015-07-07"
+},
+{
+"name": "ASMR Cake Baking Games",
+"ratings": 0,
+"id": 6789677454,
+"since": "2026-07-14"
+}
+]
+}
+},
+"th": {
+"เกมทำเค้ก": {
+"ours": null,
+"found": 140,
+"half": 1292.0,
+"small": 4,
+"top": [
+{
+"name": "DIY Cake Bakery: Dessert Maker",
+"ratings": 33,
+"id": 6757228119,
+"since": "2026-01-09"
+},
+{
+"name": "Baking black forest cake games",
+"ratings": 7590,
+"id": 1451738588,
+"since": "2019-02-13"
+},
+{
+"name": "Cake Cooking Games for Kids 2+",
+"ratings": 272,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 4155,
+"id": 1468882189,
+"since": "2019-12-23"
+},
+{
+"name": "Ice Cream Roll Maker Game",
+"ratings": 0,
+"id": 6463610814,
+"since": "2023-08-31"
+}
+]
+},
+"ทำอาหารไม่ใช้เน็ต": {
+"ours": null,
+"found": 53,
+"half": 82.0,
+"small": 6,
+"top": [
+{
+"name": "Cooking Crunch Cooking Games",
+"ratings": 99,
+"id": 6754305934,
+"since": "2025-11-04"
+},
+{
+"name": "We Are Cooking",
+"ratings": 2924,
+"id": 6498920694,
+"since": "2025-01-08"
+},
+{
+"name": "Cooking Games - Burger Shop",
+"ratings": 65,
+"id": 6757750250,
+"since": "2026-05-08"
+},
+{
+"name": "Royal Cooking",
+"ratings": 11374,
+"id": 1664415775,
+"since": "2023-05-23"
+},
+{
+"name": "Cozy Brew Café: Coffee Shop",
+"ratings": 457,
+"id": 6840253416,
+"since": "2026-11-30"
+}
+]
+},
+"ร้านกาแฟของฉัน": {
+"ours": null,
+"found": 46,
+"half": 4475.0,
+"small": 0,
+"top": [
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 23453,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 3309,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Bakery Story",
+"ratings": 1148,
+"id": 400506026,
+"since": "2010-12-02"
+},
+{
+"name": "The Sims™ FreePlay",
+"ratings": 31399,
+"id": 466966101,
+"since": "2011-12-01"
+},
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 1409,
+"id": 6758516023,
+"since": "2026-03-19"
+}
+]
+}
+},
+"tw": {
+"咖啡廳模擬經營": {
+"ours": null,
+"found": 165,
+"half": 143.0,
+"small": 5,
+"top": [
+{
+"name": "Cozy Brew Café: 咖啡廳模擬經營",
+"ratings": 261,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "Cozy Byte Café: 網咖經營模擬",
+"ratings": 25,
+"id": 6849626148,
+"since": "2026-12-24"
+},
+{
+"name": "咖啡忙不停：咖啡師遊戲",
+"ratings": 3,
+"id": 6793933394,
+"since": "2026-08-31"
+},
+{
+"name": "可口的咖啡，美味的咖啡",
+"ratings": 1389,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Fresh Today: Cozy Supermarket",
+"ratings": 1798,
+"id": 6836499974,
+"since": "2026-11-20"
+}
+]
+},
+"咖啡廳遊戲": {
+"ours": null,
+"found": 183,
+"half": 742.5,
+"small": 4,
+"top": [
+{
+"name": "Cozy Brew Café: 咖啡廳模擬經營",
+"ratings": 261,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "我的咖啡廳—餐廳經營遊戲",
+"ratings": 8735,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Cozy Byte Café: 網咖經營模擬",
+"ratings": 25,
+"id": 6849626148,
+"since": "2026-12-24"
+},
+{
+"name": "Fresh Today: Cozy Supermarket",
+"ratings": 1798,
+"id": 6836499974,
+"since": "2026-11-20"
+},
+{
+"name": "萌娘餐廳2-超萌二次元模擬經營遊戲",
+"ratings": 4558,
+"id": 1078814844,
+"since": "2016-09-02"
+}
+]
+},
+"咖啡店": {
+"ours": null,
+"found": 177,
+"half": 522.0,
+"small": 3,
+"top": [
+{
+"name": "Cozy Brew Café: 咖啡廳模擬經營",
+"ratings": 261,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "瘋狂餐廳(Cooking Madness)",
+"ratings": 48361,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "可口的咖啡，美味的咖啡",
+"ratings": 1389,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Cafe Days：咖啡店經營",
+"ratings": 157,
+"id": 6817821959,
+"since": "2026-10-15"
+},
+{
+"name": "我的咖啡廳—餐廳經營遊戲",
+"ratings": 8735,
+"id": 1068204657,
+"since": "2016-05-25"
+}
+]
+},
+"麵包店": {
+"ours": null,
+"found": 184,
+"half": 601.5,
+"small": 2,
+"top": [
+{
+"name": "洋果子店ROSE～麵包店開幕了～",
+"ratings": 1594,
+"id": 1259089601,
+"since": "2017-08-30"
+},
+{
+"name": "My Bakery Town",
+"ratings": 130,
+"id": 6758516023,
+"since": "2026-10-14"
+},
+{
+"name": "鄉間小鎮麵包店",
+"ratings": 0,
+"id": 6824745365,
+"since": "2026-11-05"
+},
+{
+"name": "新鮮麵包師的開幕日",
+"ratings": 113,
+"id": 1375538436,
+"since": "2018-06-05"
+},
+{
+"name": "街坊麵包店：模擬經營放置遊戲",
+"ratings": 0,
+"id": 6823446041,
+"since": "2026-12-05"
+}
+]
+},
+"煮飯遊戲": {
+"ours": null,
+"found": 175,
+"half": 4810.5,
+"small": 2,
+"top": [
+{
+"name": "瘋狂餐廳(Cooking Madness)",
+"ratings": 48361,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cookingdom - 烹飪之地",
+"ratings": 8202,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "再一下：鹽酥雞",
+"ratings": 2,
+"id": 6813990095,
+"since": "2026-10-07"
+},
+{
+"name": "Cooking Mama: 來煮飯吧!",
+"ratings": 770,
+"id": 987360477,
+"since": "2015-05-14"
+},
+{
+"name": "小鎮大廚-瘋狂餐廳之旅",
+"ratings": 12229,
+"id": 1397824035,
+"since": "2018-11-30"
+}
+]
+},
+"料理遊戲": {
+"ours": null,
+"found": 180,
+"half": 4810.5,
+"small": 1,
+"top": [
+{
+"name": "再一下：鹽酥雞",
+"ratings": 2,
+"id": 6813990095,
+"since": "2026-10-07"
+},
+{
+"name": "老爹熱炒店",
+"ratings": 832,
+"id": 6444692469,
+"since": "2022-11-28"
+},
+{
+"name": "Cooking Mama: 來煮飯吧!",
+"ratings": 770,
+"id": 987360477,
+"since": "2015-05-14"
+},
+{
+"name": "Cookingdom - 烹飪之地",
+"ratings": 8202,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "瘋狂餐廳(Cooking Madness)",
+"ratings": 48361,
+"id": 1323901884,
+"since": "2017-12-13"
+}
+]
+},
+"療癒遊戲": {
+"ours": null,
+"found": 193,
+"half": 685.0,
+"small": 4,
+"top": [
+{
+"name": "拔粉刺達人 - 草莓鼻掰掰",
+"ratings": 2,
+"id": 6814175899,
+"since": "2026-09-30"
+},
+{
+"name": "脆皮捏捏樂－解壓療癒捏捏ASMR",
+"ratings": 2,
+"id": 6834238549,
+"since": "2026-11-20"
+},
+{
+"name": "收納小家 - 收納達人 整理遊戲",
+"ratings": 303,
+"id": 1670815805,
+"since": "2023-02-14"
+},
+{
+"name": "Satisgame",
+"ratings": 4629,
+"id": 1669869019,
+"since": "2023-03-11"
+},
+{
+"name": "Cut & Fit: 方塊拼圖",
+"ratings": 6,
+"id": 6849656493,
+"since": "2026-12-22"
+}
+]
+},
+"餐車": {
+"ours": null,
+"found": 78,
+"half": 3.5,
+"small": 7,
+"top": [
+{
+"name": "明星大廚",
+"ratings": 108,
+"id": 941072621,
+"since": "2015-02-07"
+},
+{
+"name": "烹飪日記：餐廳遊戲",
+"ratings": 10636,
+"id": 1214763610,
+"since": "2018-08-07"
+},
+{
+"name": "烹饪魅力餐廳遊戲",
+"ratings": 8,
+"id": 1601387895,
+"since": "2022-03-02"
+},
+{
+"name": "烘焙食譜成本計算 - BakeCost",
+"ratings": 1,
+"id": 6770001554,
+"since": "2026-05-28"
+},
+{
+"name": "TidaKitchen",
+"ratings": 0,
+"id": 6759185372,
+"since": "2026-04-09"
+}
+]
+}
+},
+"hk": {
+"咖啡店": {
+"ours": null,
+"found": 179,
+"half": 436.0,
+"small": 4,
+"top": [
+{
+"name": "Cozy Brew Café: 咖啡廳模擬經營",
+"ratings": 78,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "Big Coffee: 療癒咖啡廳經營",
+"ratings": 1,
+"id": 6818213028,
+"since": "2026-11-27"
+},
+{
+"name": "可口的咖啡，美味的咖啡",
+"ratings": 2364,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "我的咖啡廳—餐廳經營遊戲",
+"ratings": 3689,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "瑞幸咖啡",
+"ratings": 325,
+"id": 1296749505,
+"since": "2017-10-26"
+}
+]
+},
+"咖啡廳": {
+"ours": null,
+"found": 178,
+"half": 1043.0,
+"small": 3,
+"top": [
+{
+"name": "Cozy Brew Café: 咖啡廳模擬經營",
+"ratings": 78,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "我的咖啡廳—餐廳經營遊戲",
+"ratings": 3689,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "軍城咖啡廳",
+"ratings": 11,
+"id": 6740189125,
+"since": "2025-01-22"
+},
+{
+"name": "可口的咖啡，美味的咖啡",
+"ratings": 2364,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "萌娘餐廳2-超萌二次元模擬經營遊戲",
+"ratings": 1438,
+"id": 1078814844,
+"since": "2016-09-02"
+}
+]
+},
+"煮食遊戲": {
+"ours": null,
+"found": 11,
+"half": 1.0,
+"small": 8,
+"top": [
+{
+"name": "烹飪發燒友",
+"ratings": 4433,
+"id": 714796093,
+"since": "2014-08-19"
+},
+{
+"name": "香港雞蛋仔",
+"ratings": 2,
+"id": 6828365154,
+"since": "2026-11-02"
+},
+{
+"name": "飛沙走奶",
+"ratings": 7,
+"id": 6830014750,
+"since": "2026-11-06"
+},
+{
+"name": "可口的披薩，美味的披薩！",
+"ratings": 18731,
+"id": 911121200,
+"since": "2015-03-06"
+},
+{
+"name": "烹饪 熱狗 儿童游戏 - 兒童遊戲 和 寶寶 2-5歲",
+"ratings": 36,
+"id": 6444614120,
+"since": "2022-12-30"
+}
+]
+},
+"麵包店": {
+"ours": null,
+"found": 160,
+"half": 24.0,
+"small": 8,
+"top": [
+{
+"name": "My Bakery Town",
+"ratings": 47,
+"id": 6758516023,
+"since": "2026-10-14"
+},
+{
+"name": "洋果子店ROSE～麵包店開幕了～",
+"ratings": 774,
+"id": 1259089601,
+"since": "2017-08-30"
+},
+{
+"name": "新鮮麵包師的開幕日",
+"ratings": 63,
+"id": 1375538436,
+"since": "2018-06-05"
+},
+{
+"name": "鄉間小鎮麵包店",
+"ratings": 1,
+"id": 6824745365,
+"since": "2026-11-05"
+},
+{
+"name": "朵拉的生日蛋糕麵包店-親子遊戲年齡2+",
+"ratings": 58,
+"id": 994024175,
+"since": "2015-05-30"
+}
+]
+},
+"餐車": {
+"ours": null,
+"found": 79,
+"half": 1.0,
+"small": 8,
+"top": [
+{
+"name": "星光之海餐車",
+"ratings": 2,
+"id": 6748990337,
+"since": "2025-09-23"
+},
+{
+"name": "烹飪日記：餐廳遊戲",
+"ratings": 3076,
+"id": 1214763610,
+"since": "2017-12-27"
+},
+{
+"name": "Star Chef™ : Cooking Game",
+"ratings": 803,
+"id": 594753075,
+"since": "2014-08-21"
+},
+{
+"name": "動物餐廳美食餐車",
+"ratings": 0,
+"id": 1521398702,
+"since": "2020-07-13"
+},
+{
+"name": "廚師賽：快餐車第 3 場比賽",
+"ratings": 0,
+"id": 1669225681,
+"since": "2023-03-29"
+}
+]
+}
+},
+"jp": {
+"パン屋ゲーム": {
+"ours": null,
+"found": 179,
+"half": 1054.0,
+"small": 4,
+"top": [
+{
+"name": "いなかまちのパンやさん",
+"ratings": 6,
+"id": 6824745365,
+"since": "2026-11-05"
+},
+{
+"name": "洋菓子店ローズ ～パン屋はじめました～",
+"ratings": 10634,
+"id": 1259089601,
+"since": "2017-08-30"
+},
+{
+"name": "Happy Sandwich Cafe",
+"ratings": 24627,
+"id": 1003611920,
+"since": "2016-01-26"
+},
+{
+"name": "おいしいパン図鑑 - パン屋さん放置経営",
+"ratings": 0,
+"id": 6840023267,
+"since": "2026-12-03"
+},
+{
+"name": "焼きたて！パン工房〜作って売って大繁盛！〜",
+"ratings": 528,
+"id": 6754323766,
+"since": "2026-06-09"
+}
+]
+},
+"お菓子作りゲーム": {
+"ours": null,
+"found": 153,
+"half": 467.0,
+"small": 4,
+"top": [
+{
+"name": "洋菓子店ローズ ～パン屋はじめました～",
+"ratings": 10634,
+"id": 1259089601,
+"since": "2017-08-30"
+},
+{
+"name": "脱出ゲーム　駄菓子屋から出たい、再び。",
+"ratings": 16865,
+"id": 6450021989,
+"since": "2023-06-14"
+},
+{
+"name": "ケーキ作りゲーム：2～5歳の子供向けお菓子ゲーム",
+"ratings": 160,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "デコの達人 - カスタムボールペンASMR",
+"ratings": 19831,
+"id": 6761046556,
+"since": "2026-04-22"
+},
+{
+"name": "ねこの手も借りたい洋菓子店",
+"ratings": 774,
+"id": 1396965169,
+"since": "2018-07-25"
+}
+]
+},
+"ケーキ屋さん": {
+"ours": null,
+"found": 169,
+"half": 717.5,
+"small": 3,
+"top": [
+{
+"name": "ケーキ作りゲーム：2～5歳の子供向けお菓子ゲーム",
+"ratings": 160,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "マイ・ベーカリーの王国",
+"ratings": 3017,
+"id": 1258500723,
+"since": "2017-10-10"
+},
+{
+"name": "クッキングフィーバー【爽快グルメアクション！】",
+"ratings": 34523,
+"id": 714796093,
+"since": "2014-08-19"
+},
+{
+"name": "マイカフェ — レストランゲーム",
+"ratings": 11479,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "ケーキ作りゲーム：スイーツシェフ",
+"ratings": 1,
+"id": 6789677454,
+"since": "2026-07-14"
+}
+]
+},
+"カフェゲーム": {
+"ours": null,
+"found": 186,
+"half": 440.5,
+"small": 4,
+"top": [
+{
+"name": "Cozy Byte Café: ネットカフェ経営",
+"ratings": 2,
+"id": 6849626148,
+"since": "2026-12-24"
+},
+{
+"name": "マイカフェ — レストランゲーム",
+"ratings": 11479,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "カフェライフ：コーヒーマニア (Cafe Life)",
+"ratings": 2459,
+"id": 6747019708,
+"since": "2025-06-23"
+},
+{
+"name": "Cozy Brew Café: カフェ経営ゲーム",
+"ratings": 36,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "Nom Nom Diner: レストランゲーム",
+"ratings": 71,
+"id": 6737042439,
+"since": "2026-07-01"
+}
+]
+},
+"料理ゲーム": {
+"ours": null,
+"found": 167,
+"half": 11701.0,
+"small": 2,
+"top": [
+{
+"name": "クッキングマッドネス(Cooking Madness)",
+"ratings": 83009,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cookingdom - 料理の国",
+"ratings": 20590,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "クッキングシティ(Cooking City) - 料理ゲーム",
+"ratings": 39218,
+"id": 1397824035,
+"since": "2018-11-30"
+},
+{
+"name": "Toca Boca Jr: 楽しい子供向きゲーム",
+"ratings": 2092,
+"id": 943869618,
+"since": "2014-12-17"
+},
+{
+"name": "しょくいく - 料理をつくってお弁当",
+"ratings": 41,
+"id": 6823850734,
+"since": "2026-11-07"
+}
+]
+},
+"キッチンカー": {
+"ours": null,
+"found": 177,
+"half": 29.5,
+"small": 6,
+"top": [
+{
+"name": "SHOP STOP（ショップストップ）",
+"ratings": 6351,
+"id": 1198454992,
+"since": "2017-02-08"
+},
+{
+"name": "全国キッチンカーマップ KITCHENCAR'S JAPAN",
+"ratings": 0,
+"id": 6839913707,
+"since": "2026-11-30"
+},
+{
+"name": "ドーラのキッチンカー",
+"ratings": 38,
+"id": 6781212498,
+"since": "2026-08-04"
+},
+{
+"name": "出店場（キッチンカーオーナー）",
+"ratings": 21,
+"id": 1543508776,
+"since": "2021-01-21"
+},
+{
+"name": "クッキングフィーバー【爽快グルメアクション！】",
+"ratings": 34523,
+"id": 714796093,
+"since": "2014-08-19"
+}
+]
+}
+},
+"mx": {
+"juegos de cocina": {
+"ours": null,
+"found": 176,
+"half": 9187.0,
+"small": 2,
+"top": [
+{
+"name": "Cookingdom-Tierra de la cocina",
+"ratings": 14075,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "Juegos de Cocina Chef y Comida",
+"ratings": 141,
+"id": 6754305934,
+"since": "2025-11-04"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 63698,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cooking Fever: Juego de Chef",
+"ratings": 38515,
+"id": 714796093,
+"since": "2014-08-19"
+},
+{
+"name": "Juego de cocina ASMR Chef",
+"ratings": 1,
+"id": 6755190860,
+"since": "2026-07-19"
+}
+]
+},
+"juego de cafeteria": {
+"ours": null,
+"found": 179,
+"half": 3569.5,
+"small": 3,
+"top": [
+{
+"name": "Buen café, Gran café",
+"ratings": 5596,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "My Cafe: juego de restaurante",
+"ratings": 15649,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Cafe Panic: Cocina Restaurante",
+"ratings": 148,
+"id": 1248121294,
+"since": "2017-12-14"
+},
+{
+"name": "Cafeland: Juego de Restaurante",
+"ratings": 4588,
+"id": 1147665432,
+"since": "2016-11-16"
+},
+{
+"name": "Coffee Break - Cafe Simulation",
+"ratings": 2551,
+"id": 6443812056,
+"since": "2022-11-07"
+}
+]
+},
+"juegos de cocina sin internet": {
+"ours": null,
+"found": 168,
+"half": 14229.0,
+"small": 1,
+"top": [
+{
+"name": "Cookingdom-Tierra de la cocina",
+"ratings": 14075,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "Juegos de Cocina Chef y Comida",
+"ratings": 141,
+"id": 6754305934,
+"since": "2025-11-04"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 63698,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Juego de cocina ASMR Chef",
+"ratings": 1,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Cooking Fever: Juego de Chef",
+"ratings": 38515,
+"id": 714796093,
+"since": "2014-08-19"
+}
+]
+},
+"pasteleria": {
+"ours": null,
+"found": 127,
+"half": 790.0,
+"small": 4,
+"top": [
+{
+"name": "Mi imperio de pastelería",
+"ratings": 2450,
+"id": 1258500723,
+"since": "2017-10-10"
+},
+{
+"name": "Panadería de Rosita Fresita",
+"ratings": 24540,
+"id": 658439903,
+"since": "2013-11-06"
+},
+{
+"name": "Juegos de Pasteles para Niños",
+"ratings": 1162,
+"id": 6447835025,
+"since": "2023-07-23"
+},
+{
+"name": "Cocinando Pastel Selva Negra",
+"ratings": 25428,
+"id": 1451738588,
+"since": "2019-02-13"
+},
+{
+"name": "Cafescapes: Match & Story",
+"ratings": 14,
+"id": 1551786310,
+"since": "2026-11-27"
+}
+]
+},
+"panaderia": {
+"ours": null,
+"found": 172,
+"half": 7.5,
+"small": 6,
+"top": [
+{
+"name": "Cozy Brew Café: Tu cafetería",
+"ratings": 10,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "Simulador cafetería panadería",
+"ratings": 0,
+"id": 6743050334,
+"since": "2025-03-21"
+},
+{
+"name": "Baker Business 2: Lite",
+"ratings": 3,
+"id": 704959884,
+"since": "2013-09-18"
+},
+{
+"name": "Panadería de Rosita Fresita",
+"ratings": 24540,
+"id": 658439903,
+"since": "2013-11-06"
+},
+{
+"name": "panadería fresca",
+"ratings": 5,
+"id": 1375538436,
+"since": "2018-06-05"
+}
+]
+}
+},
+"us": {
+"juegos de cocina": {
+"ours": null,
+"found": 171,
+"half": 159390.5,
+"small": 1,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 802936,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cookingdom",
+"ratings": 149147,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "Cooking Fun®: Food Games",
+"ratings": 30328,
+"id": 6464368664,
+"since": "2023-09-09"
+},
+{
+"name": "Cooking Fever: Restaurant Game",
+"ratings": 348843,
+"id": 714796093,
+"since": "2014-08-19"
+},
+{
+"name": "Royal Cooking",
+"ratings": 189886,
+"id": 1664415775,
+"since": "2023-05-23"
+}
+]
+},
+"juego de cafeteria": {
+"ours": null,
+"found": 159,
+"half": 20283.5,
+"small": 2,
+"top": [
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 93577,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 39969,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 37838,
+"id": 1147665432,
+"since": "2017-02-21"
+},
+{
+"name": "ASMR Chef Cozy Cooking Game",
+"ratings": 5,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 802936,
+"id": 1323901884,
+"since": "2017-12-13"
+}
+]
+},
+"juegos de cocina sin internet": {
+"ours": null,
+"found": 160,
+"half": 43339.5,
+"small": 2,
+"top": [
+{
+"name": "Cooking City: Restaurant Games",
+"ratings": 169634,
+"id": 1397824035,
+"since": "2018-11-30"
+},
+{
+"name": "My Cooking: Restaurant Games",
+"ratings": 33625,
+"id": 1490371187,
+"since": "2020-02-22"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 802936,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cooking Crunch Cooking Games",
+"ratings": 1871,
+"id": 6754305934,
+"since": "2025-11-04"
+},
+{
+"name": "ASMR Chef Cozy Cooking Game",
+"ratings": 5,
+"id": 6755190860,
+"since": "2026-07-19"
+}
+]
+},
+"panaderia": {
+"ours": null,
+"found": 172,
+"half": 465.5,
+"small": 3,
+"top": [
+{
+"name": "Panaderia la Esperanza",
+"ratings": 0,
+"id": 1596363941,
+"since": "2021-11-19"
+},
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 789,
+"id": 6758516023,
+"since": "2026-03-19"
+},
+{
+"name": "Strawberry Shortcake Bake Shop",
+"ratings": 186853,
+"id": 658439903,
+"since": "2013-11-06"
+},
+{
+"name": "Opening day of a fresh baker’s",
+"ratings": 390,
+"id": 1375538436,
+"since": "2018-06-05"
+},
+{
+"name": "Real Cake Maker 3D Bakery",
+"ratings": 5655,
+"id": 1156447726,
+"since": "2016-11-30"
+}
+]
+},
+"game nấu ăn": {
+"ours": null,
+"found": 163,
+"half": 26031.0,
+"small": 3,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 802936,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Cookingdom",
+"ratings": 149147,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "My Hot Pot Story",
+"ratings": 41976,
+"id": 1623328997,
+"since": "2022-06-13"
+},
+{
+"name": "ASMR Chef Cozy Cooking Game",
+"ratings": 5,
+"id": 6755190860,
+"since": "2026-07-19"
+},
+{
+"name": "Cooking Crush Cooking Games",
+"ratings": 21734,
+"id": 1468882189,
+"since": "2019-12-23"
+}
+]
+},
+"煮飯遊戲": {
+"ours": null,
+"found": 191,
+"half": 10613.0,
+"small": 2,
+"top": [
+{
+"name": "Cooking Games - Burger Shop",
+"ratings": 88,
+"id": 6757750250,
+"since": "2026-05-08"
+},
+{
+"name": "Cooking City: Restaurant Games",
+"ratings": 169634,
+"id": 1397824035,
+"since": "2018-11-30"
+},
+{
+"name": "Breakfast Story: cooking game",
+"ratings": 6446,
+"id": 1512355786,
+"since": "2020-06-09"
+},
+{
+"name": "Cooking Mama: Let's cook!",
+"ratings": 9880,
+"id": 987360477,
+"since": "2015-05-14"
+},
+{
+"name": "Happy Chef Mania: Cooking Game",
+"ratings": 3,
+"id": 6757796935,
+"since": "2026-06-01"
+}
+]
+},
+"咖啡廳遊戲": {
+"ours": null,
+"found": 179,
+"half": 4409.5,
+"small": 3,
+"top": [
+{
+"name": "Cozy Brew Café: Coffee Shop",
+"ratings": 223,
+"id": 6840253416,
+"since": "2026-11-30"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 93577,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 37838,
+"id": 1147665432,
+"since": "2017-02-21"
+},
+{
+"name": "Moe Girl Cafe 2",
+"ratings": 2373,
+"id": 1078814844,
+"since": "2016-09-02"
+},
+{
+"name": "Cats Mansion - Cute Merge Game",
+"ratings": 9015,
+"id": 6470771978,
+"since": "2023-11-07"
+}
+]
+},
+"juego de panaderia": {
+"ours": null,
+"found": 170,
+"half": 6746.0,
+"small": 1,
+"top": [
+{
+"name": "Strawberry Shortcake Bake Shop",
+"ratings": 186853,
+"id": 658439903,
+"since": "2013-11-06"
+},
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 37838,
+"id": 1147665432,
+"since": "2017-02-21"
+},
+{
+"name": "My Sweet Bakery!",
+"ratings": 10336,
+"id": 6447353563,
+"since": "2023-04-17"
+},
+{
+"name": "Cocobi Life World - city, town",
+"ratings": 431,
+"id": 6468973417,
+"since": "2024-01-18"
+},
+{
+"name": "My Bakery Town : Bake & Build",
+"ratings": 789,
+"id": 6758516023,
+"since": "2026-03-19"
+}
+]
+}
+},
+"my": {
+"permainan masak": {
+"ours": null,
+"found": 178,
+"half": 2088.0,
+"small": 2,
+"top": [
+{
+"name": "My Cooking: Restaurant Games",
+"ratings": 2074,
+"id": 1490371187,
+"since": "2020-02-22"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 68300,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Makeover Games: Makeup Salon",
+"ratings": 1756,
+"id": 1526097733,
+"since": "2020-12-24"
+},
+{
+"name": "We Are Cooking",
+"ratings": 2102,
+"id": 6498920694,
+"since": "2024-11-19"
+},
+{
+"name": "Crazy Chef Cooking Games",
+"ratings": 1782,
+"id": 1439301304,
+"since": "2019-01-21"
+}
+]
+},
+"game masak": {
+"ours": null,
+"found": 178,
+"half": 2088.0,
+"small": 4,
+"top": [
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 68300,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Royal Cooking",
+"ratings": 5488,
+"id": 1664415775,
+"since": "2023-05-23"
+},
+{
+"name": "Cooking Games - Burger Shop",
+"ratings": 24,
+"id": 6757750250,
+"since": "2026-05-08"
+},
+{
+"name": "Cookingdom",
+"ratings": 5845,
+"id": 6742222069,
+"since": "2025-03-06"
+},
+{
+"name": "YoYa Perfecook: ASMR Kitchen",
+"ratings": 8,
+"id": 6761358914,
+"since": "2026-04-15"
+}
+]
+},
+"kedai roti": {
+"ours": null,
+"found": 103,
+"half": 0.0,
+"small": 10,
+"top": [
+{
+"name": "安娜开心学做蛋糕-厨师换装做饭游戏",
+"ratings": 27,
+"id": 994024175,
+"since": "2015-05-30"
+},
+{
+"name": "Pizza Maker Bakery",
+"ratings": 0,
+"id": 1546695543,
+"since": "2021-01-07"
+},
+{
+"name": "Unicorn Rainbow Bakery Shop",
+"ratings": 0,
+"id": 1455442239,
+"since": "2019-03-16"
+},
+{
+"name": "Bakery pastry delivery boy & rider sim",
+"ratings": 0,
+"id": 1217770682,
+"since": "2017-04-21"
+},
+{
+"name": "My Bakery: Idle Baking Game",
+"ratings": 0,
+"id": 6810635607,
+"since": "2026-09-23"
+}
+]
+},
+"kafe": {
+"ours": null,
+"found": 180,
+"half": 1057.0,
+"small": 2,
+"top": [
+{
+"name": "Cafeland - Restaurant Cooking",
+"ratings": 6410,
+"id": 1147665432,
+"since": "2016-09-20"
+},
+{
+"name": "My Cafe — Restaurant Game",
+"ratings": 10559,
+"id": 1068204657,
+"since": "2016-05-25"
+},
+{
+"name": "Good Coffee, Great Coffee",
+"ratings": 1847,
+"id": 1603584945,
+"since": "2025-02-27"
+},
+{
+"name": "Cooking Madness-Kitchen Frenzy",
+"ratings": 68300,
+"id": 1323901884,
+"since": "2017-12-13"
+},
+{
+"name": "Coffee Break - Cafe Simulation",
+"ratings": 681,
+"id": 6443812056,
+"since": "2022-11-07"
+}
+]
+}
+}
+}
