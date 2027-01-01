@@ -406,3 +406,38 @@ Day 4 without a star: real pace 13 -> 3 %, slow 78 -> 61 % (with cards).
 - **In the game code** (20,000 draws a day in the editor): days 4 and 5 49 / 40 / 10 %, days 6 and 7 40 / 39 / 20 %, all others as before.
 - **A robot at the real pace** (`driver_20.py p30soft 1.5 0.43 3.5`, 30 December, 3:11 to 3:28 pm, days 1 to 10, one run): days 4 to 7 two stars each, tips $ 38, 44, 39, 47, nobody waited in vain but one guest. The same robot this morning on the old sizes: 2, 1, 1, 1 stars, $ 33, 31, 33, 33. It was also about $ 1.50 a day luckier on the unchanged days (1 to 3, 8 to 10), so most of the difference, not all, is the change. No error in its log.
 - **Not in 2026.12.30:** goes out with the release after it. **Watch:** the first ten first tries of days 4 to 7 on that version against 2.0 / 1.8 / 2.4 / 2.3, and how many of those who finish day 4 start day 6.
+
+### Round 8, 1 January 2027 (afternoon): chapter 2's orders grow as chapter 1's do, days 2 to 7
+
+**Why:** the two store players who reached chapter 2 since stars count by tips (US c174aa and 516e10, 26 to 29 December, 2026.12.24 and 12.25, patience 5 s), first tries, average stars day 1 to 12: 2.0, **0.0, 0.5, 0.5, 1.0**, 1.5, 1.5, 1.0, 2.5, 2.0, 1.5, 2.0. Tips on day 2: $ 22 and 22,
+a line of 45. In chapter 1 they had had 2.2 and 1.6 a day. Six of the eleven days without a star since 24 December were in chapter 2, five of them on its days 2 to 4. Two players are few; the model, at today's patience of 5.5 s, shows the same step at every pace: from day 1 to day 2 an order goes from 1 or 2 things to 2, 3 or 4 alike
+(1.5 -> 3.0), the line from 36 to 45, and day 2 is harder than days 3 to 7. That is against the owner's "the difficulty grows up gradually". The model knows no learning (the first cones are slow), so for real players the step is higher still.
+
+**Changed** (`DayPlan.cs` `Two3` new, `Few4`, `Some4`; `days20.py` the same), chances of 2 : 3 : 4 things. It is chapter 1's own build-up, day for day:
+
+| Chapter 2 | Was | Is | Things an order |
+|---|---|---|---|
+| Days 2 and 3 | 1 : 1 : 1 | 1 : 1 : 0 | 3.0 -> 2.5 (day 1: 1.5) |
+| Days 4 and 5 | 1 : 1 : 1 | 5 : 4 : 1 | 3.0 -> 2.6 |
+| Days 6 and 7 | 1 : 1 : 1 | 4 : 4 : 2 | 3.0 -> 2.8 |
+
+Lines, money, patience, clock, day 1 and days 8 to 20: unchanged. Sizes stay random.
+
+| Model, whole games with cards (300 games), stars was -> is | Quick | Steady | Real | Slow |
+|---|---|---|---|---|
+| Day 2 | 2.7 -> 2.9 | 2.2 -> 2.6 | **1.3 -> 2.0** | 0.3 -> 0.9 |
+| Day 3 | 2.8 -> 3.0 | 2.4 -> 2.8 | 1.6 -> 2.1 | 0.6 -> 1.3 |
+| Day 4 | 2.8 -> 2.9 | 2.4 -> 2.7 | 1.6 -> 2.0 | 0.5 -> 1.1 |
+| Day 5 | 2.8 -> 2.9 | 2.3 -> 2.7 | 1.5 -> 1.9 | 0.4 -> 0.9 |
+| Day 6 | 2.8 -> 2.8 | 2.3 -> 2.4 | 1.6 -> 1.8 | 0.4 -> 0.7 |
+| Day 7 | 2.7 -> 2.9 | 2.2 -> 2.3 | 1.5 -> 1.7 | 0.5 -> 0.7 |
+| Chapter 2 | 2.74 -> 2.79 | 2.22 -> 2.32 | 1.42 -> 1.54 | 0.54 -> 0.68 |
+| Day 2 without a star | 0 -> 0 % | 2 -> 0 % | 21 -> 2 % | 72 -> 37 % |
+| Chapter 3's door on day (of 60) | 31 -> 31 | 26 -> 25 | 32 -> 31 | late |
+
+- **Real pace, days 2 to 10:** 1.3, 1.6, 1.6, 1.5, 1.6, 1.5, 1.3, 1.4, 1.4 -> 2.0, 2.1, 2.0, 1.9, 1.8, 1.7, 1.3, 1.4, 1.4: about two stars first, then slowly harder.
+- **Tried and left out:** 5 : 4 : 1 from day 2 on (day 2 at the real pace 1.7, 9 % without a star, and day 3 easier than day 2); two days of it instead of four (day 5 falls back to 1.7).
+- **Patience** went 5 -> 5.5 s with 2026.12.30 (Round 6); in the model that is worth 0.1 stars a day, so it does not remove the step.
+- **In the game code** (20,000 draws a day in the editor): days 2 and 3 49 / 50 / 0 %, 4 and 5 50 / 39 / 10 %, 6 and 7 39 / 40 / 20 %, day 8 and later as before.
+- **A robot at the real pace** (`driver_20.py j01soft2 1.5 0.43 3.5 8 9 0 1`, 1 January, 3:10 to 3:43 pm, from chapter 1 day 10 on the saved game of Round 7's robot to chapter 2 day 8, one run): days 2 to 7 tips $ 51, 41, 44, 42, 45, 53 = 3, 2, 2, 2, 2, 3 stars, nobody lost; the same robot on the old orders (`p30real`, 30 December): $ 43, 36, 43, 37, 38, 40, two stars each, five guests lost. Day 8, unchanged: $ 39, two stars (47 then). The robot makes a cone in one action, a player needs two to four taps, so it does not feel the step of day 2 as the two players did; the model counts the taps. No error, no day stuck.
+- **Not in 2026.12.30:** goes out with the next release, together with Round 7. **Watch:** the first five players on chapter 2's days 2 to 7. Way back: `DayPlan.cs` Chapter2 days 2 to 7 to `Even234`, `days20.py` too.

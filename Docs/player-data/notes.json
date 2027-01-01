@@ -2,6 +2,24 @@
  "what": "The important notes of every analysis, newest first (owner, 27 December 2026: keep the important notes on the Player data tab, every time an analysis is done). players.py puts them at the top of the page. Plain words, one fact a line, with its numbers and its date; correct a line that later data overturns and say when.",
  "entries": [
   {
+   "date": "1 January 2027, 3 pm",
+   "covers": "every day finished since 24 December, when stars began to count by tips",
+   "notes": [
+    [
+     "Chapter 2 starts too hard: no star on day 2 for both players who got there.",
+     "US c174aa and 516e10 had about two stars a day in chapter 1. In chapter 2, days 2 to 5: 0, 0.5, 0.5 and 1 on average, two again from day 9. The next release lets its orders grow slowly."
+    ],
+    [
+     "A day without a star is played again.",
+     "11 such days, 9 played again, most within a minute, then two stars on average. Two players stopped there: 22087f on day 3, 7efe34 on day 4."
+    ],
+    [
+     "Few play a day again just for more stars.",
+     "12 of 86 times after a day with one or two stars."
+    ]
+   ]
+  },
+  {
    "date": "1 January 2027, 10 am",
    "covers": "31 December, 4 pm the day before to 4 pm (Pacific); and what was already there of 1 January",
    "notes": [
@@ -35,7 +53,7 @@
     ],
     [
      "The week 25 to 31 December:",
-     "14 new players, 9 finished day 1, 6 reached day 4, 50 ads, $ 0.95. The week before: 16, 9, 4, 27 ads, $ 0.53. Apple's numbers of 31 December are not read yet."
+     "14 new players, 9 finished day 1, 6 reached day 4, 50 ads, $ 0.95. The week before: 16, 9, 4, 27 ads, $ 0.53."
     ]
    ]
   },

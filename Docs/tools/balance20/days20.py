@@ -12,7 +12,8 @@ L1 = {1: (48, 4, 7, 1, 3, EVEN), 2: (48, 4, 7, 2, 3, EVEN), 3: (58, 4, 7, 2, 3, 
       6: (58, 4, 6, 2, 4, SOME4), 7: (58, 4, 6, 2, 4, SOME4), **{d: (58, 4, 6, 2, 4, EVEN) for d in range(8, 11)}, 11: (58, 4, 5, 2, 4, EVEN), 12: (58, 4, 5, 2, 4, EVEN),
       **{d: (58, 4, 5, 2, 4, BIGGER) for d in (13, 14, 15)}, **{d: (58, 4, 5, 2, 4, BIG) for d in range(16, 21)}}
 # chapter 2: 5.5 s since 30 December 2026 (5 before), with the higher shop prices (Docs/balance-20-days.md, round 6)
-L2 = {1: (58, 6, 5.5, 1, 2, EVEN), **{d: (75, 5, 5.5, 2, 4, EVEN) for d in range(2, 15)},
+TWO3 = [0, 1, 1, 0]                           # chapter 2's days 2 and 3, then FEW4 and SOME4 as in chapter 1, since 1 January 2027 (EVEN before; round 8)
+L2 = {1: (58, 6, 5.5, 1, 2, EVEN), **{d: (75, 5, 5.5, 2, 4, TWO3 if d < 4 else FEW4 if d < 6 else SOME4 if d < 8 else EVEN) for d in range(2, 15)},
       **{d: (75, 5, 5.5, 2, 4, BIGGER) for d in (15, 16, 17, 18)}, 19: (75, 5, 5.5, 2, 4, BIG), 20: (75, 5, 5.5, 2, 4, BIG)}
 LINE = {1: [34, 36, 42, 46, 48, 48, 48, 48, 48, 48, 50, 50] + [47] * 8, 2: [36, 45, 46, 46, 47, 50, 52, 54, 54, 54, 56, 56] + [56] * 8}
 def stars(tips, line): return 3 if tips >= line else 2 if tips >= round(line * 0.70) else 1 if tips >= round(line * 0.55) else 0

@@ -164,7 +164,7 @@ the counts below, or when a robot shows the same. Every change: robot before and
 | Watched (Player data page, `players.py`) | I change something when | Then |
 | --- | --- | --- |
 | Stars at the first try, by chapter | ten or more player-days of a chapter show three stars on more than half of them, or fewer than 1.3 stars a day | that chapter's star lines |
-| Days that end without a star | the same day does so for three of five players, or two players leave right after one | that day's line or patience |
+| Days that end without a star | the same day does so for three of five players, or two players leave right after one | that day's line or patience. **Done 1 January:** chapter 2's days 2 to 7 (both players without a star on day 2, the model the same; Round 8, F50), next release. Chapter 1 day 3: two of seven, watched |
 | Where new players stop (tutorial steps, days 1 to 4) | three in a month at the same place | the place itself (step 4 on an iPad and "Swipe back to serve" were looked at on 31 December: no fault, F42) |
 | The shop | a player owns all cards of a chapter before day 14; or three players pass day 6 with coins for a card and buy none | prices (round 6 doubled them on 30 December: the first read is the next ten players past day 6; **1 of 10 on 1 January:** Vietnam d3a600 owns four things after nine days, Iraq at the old prices had seven, F48) |
 | The doors | players hold 25 stars for three days and lack the coins; or the door opens after day 18; or three players hold the door's stars and coins and spend them in the shop (1 of 3 on 1 January: Iraq ca851d, F49) | the door's coins, the star lines; for the third case a word on the evening card that the beach can be opened |
@@ -229,7 +229,8 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
   under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`); (4) chapter 4's drawings, cards `c4shop` and `c4d1` (`c4.*`). No release for now (their words above, section 3).
 - The report: Next as above, Current empty, MVP two lines, Marketing: card `mk49`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). The owner ticked "Good, keep it" on 31 December; goes out with the next release, with the store pictures and video r39.
-  The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries this change too.
+  Since 1 January also chapter 2's days 2 to 7 (Round 8), card `bal41` (`cur.bal41.ok`, `.no`, `.note`).
+  The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries both changes.
 
 **When a release goes live** (`asc_release.py <version> status` says READY_FOR_DISTRIBUTION; done for 2026.12.30 on 31 December 2026, only point 3's daily `ranks.py` runs on, to 6 January):
 

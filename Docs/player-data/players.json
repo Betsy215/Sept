@@ -1,8 +1,8 @@
 {
  "meta": {
-  "updated": "2027-01-01 22:05:54",
+  "updated": "2027-01-01 23:44:03",
   "from": "2026-12-24 17:22:46.675",
-  "to": "2027-01-01 16:20:39.324",
+  "to": "2027-01-01 19:12:46.576",
   "times": "UTC",
   "days_a_chapter": 20,
   "versions": [
@@ -15,7 +15,7 @@
   ],
   "rule": "In detail: players who finished 5 or more different game days on app versions 2026.12.23 and later (tips and a day's pay). Everyone else: one short line. Owner, 26 December 2026.",
   "in_detail": 7,
-  "others": 19,
+  "others": 21,
   "source": "Unity Analytics, production; without the owner's, the editor's and Apple's devices",
   "not_in_the_data": "daily treats, gift stars, a chapter's price (worked out), stars bought with money unless Unity logged the purchase; before 2026.12.28 also the wallet: coins_left_estimate = earned - spent + 20 a coin video (50 before 2026.12.28); coins and stars_held = dayPurse, what the player holds as a day ends",
   "log": "time, version, event, day as that version numbered it, a, b as in players.sql [X2]",
@@ -1503,6 +1503,8 @@
   }
  ],
  "others": [
+  {"id": "d4ebf0", "country": "ID", "device": "iPhone", "first_seen": "2027-01-01 19:10:23", "first": "2027-01-01 19:10:23.462", "last": "2027-01-01 19:12:46.576", "versions": ["2026.12.30"], "days": {"1": 2}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 2},
+  {"id": "746644", "country": "US", "device": "iPhone", "first_seen": "2027-01-01 18:25:02", "first": "2027-01-01 18:25:02.657", "last": "2027-01-01 18:26:41.026", "versions": ["2026.12.30"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "32078a", "country": "MY", "device": "iPad", "first_seen": "2026-11-19 18:03:28", "first": "2026-12-26 15:40:59.184", "last": "2027-01-01 16:20:39.324", "versions": ["2026.12.23", "2026.12.30"], "days": {"3": 2, "4": 2}, "tries": 2, "bought": 6, "spent": 1430, "before": {"days": 3, "furthest": 2}, "days_finished": 2, "furthest": 4, "stars": 4},
   {"id": "680952", "country": "MY", "device": "iPad", "first_seen": "2027-01-01 13:36:47", "first": "2027-01-01 13:36:48.030", "last": "2027-01-01 13:36:48.030", "versions": ["2026.12.30"], "days": {}, "tries": 0, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 0, "furthest": 0, "stars": 0},
   {"id": "cc7a9f", "country": "JP", "device": "iPhone", "first_seen": "2027-01-01 05:46:43", "first": "2027-01-01 05:46:43.526", "last": "2027-01-01 05:49:07.048", "versions": ["2026.12.30"], "days": {"1": 2}, "tries": 1, "bought": 0, "spent": 0, "before": {"days": 0, "furthest": 0}, "days_finished": 1, "furthest": 1, "stars": 2},
