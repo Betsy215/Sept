@@ -22,7 +22,7 @@ the release steps: `Docs/ios-testing-and-release.md`; the first week of rounds: 
 2. **More of those who see it download** (first sight: icon, name, first pictures; then the page).
 3. **Those who come stay**: the balance holds its aims (section 6) and nobody is lost to a flaw.
 
-Chapter 4 is the next big change (`chapter4-city-coffee-truck` in memory; one card on the report). Until the owner starts it: no new features,
+Chapter 4 is the next big change. **Since 31 December 2026 its concept art is drawn every evening** (the owner's word; `Docs/chapter4-art.md`), nothing is built. Until the owner starts it: no new features,
 chapters or art of my own; only store changes, balance numbers and fixes of real bugs. Sprites only from the owner's list (section 8, 31 December).
 
 **Where we stand (30 December 2026):** a calm week shows the game to about 1,000 people, 190 open the page, 18 download (14 to 20 December).
@@ -202,6 +202,7 @@ Also running: the icon-only test (with Apple since 30 December), the App Store e
 | 30 December 2026, 12:15 pm | Approved; the project is left to me; a section for a new session (9) | The owner's tick `cur.plan46.ok` and their chat line (top of this file) |
 | 30 December 2026, 8:45 pm | Option 3 has a draft (larger words, another first video scene); option 3b is new. Pictures may go out in the same release as a name: the name is judged by places and by the people who see us in Search, the pictures by page views and downloads per 1,000 | First look at the search lists beside 107 other apps |
 | 31 December 2026, 2:45 pm | Sprite work may go on during the pause, on the owner's list; my proposal on report card `spr50` (`qa.spr50.good`, `.note`): every day at 1 pm, 6 pictures (ChatGPT 2, Gemini 4) = 12 small things, or 6 table items, or 2 customers, or 1 room. Starts when the list is in chat; nothing goes into the game before they pick it | The owner in chat: "another thing i want to do while we are on pause of developemnt - since gpt and gemini has quota ... i think we can do sprite works everyday, first tell me how many sprites everyday and when we should do that, i wil give you al ist of things i want to create" |
+| 31 December 2026, 6:20 pm | The list: **concept art for chapter 4**, a coffee shop on a busy street, every day, drawn by ChatGPT and Gemini in our style, on the report each day. Day 1 drawn the same evening; job at 6:45 pm (ChatGPT's pictures come back 24 hours after the first). `Docs/chapter4-art.md` | The owner in chat: "start working with GPT and Gemini to design all kinds of images for chapter 4 ... We can just use up the quota every day" |
 | 31 December 2026, 1:30 pm | No release by the calendar; shop prices stay; days 4 to 7 and the larger words are for the next release | The owner in chat: "no need to release right away, keep mornitoring, if more changes needed, we will release", and the ticks `cur.bal48.no`, `cur.bal40.ok`, `mk.mk47.good` |
 | 31 December 2026, noon | Every daily card shows the day's players one by one | The owner in chat: "for the daily analysis, show me player by plaer so i know how each play plays, like which day etc, what version etc." |
 | 31 December 2026, 10:30 am | 2026.12.30 is live; both names are read on 27 January 2027 | Live 30 December, 9:22 pm PST, plus 28 days |
@@ -219,7 +220,7 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 
 - Live: **2026.12.30 (1)** since 30 December, 9:22 pm PST, with both names and header E3. With Apple: **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`); (4) their list of sprites, in chat (card `spr50`, section 8). No release for now (their words above, section 3).
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`); (4) chapter 4's drawings, cards `c4shop` and `c4d1` (`c4.*`). No release for now (their words above, section 3).
 - The report: Next as above, Current empty, MVP two lines, Marketing: card `mk49`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). The owner ticked "Good, keep it" on 31 December; goes out with the next release, with the store pictures and video r39.
   The live game is commit `7915c722`; a fix release starts from the branch's tip and so carries this change too.
@@ -236,8 +237,8 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 
 **What comes, in order.** To 5 January: the topics of `Docs/watch-week.md`; 5 January: the two summaries, the 3 pm and 8 pm jobs deleted. From 11 January: the Monday
 review (section 3). About 20 January: a proposal for the next store event, since the cabin event ends on 27 January (an event needs the yes in chat and Apple's
-review). 27 January 2027, 28 days after 2026.12.30 went live: the read of both names (4.3), one card, and with it the proposal for the next release (the yes in chat). Chapter 4:
-only when the owner starts it.
+review). 27 January 2027, 28 days after 2026.12.30 went live: the read of both names (4.3), one card, and with it the proposal for the next release (the yes in chat). Chapter 4: concept art
+every evening (`Docs/chapter4-art.md`); building only when the owner starts it.
 
 **The jobs.** They live only inside a session and end by themselves after 30 days: `CronList`, and create what is missing with `CronCreate` and the texts below
 (local time; they fire up to 30 minutes late).
@@ -256,6 +257,8 @@ Look once at Apple: `python3 -I Docs/tools/asc_ppo.py status --icons` (the icon-
 ```
 Food Truck Cafe, daily BALANCE round, about 3 pm Pacific, to 5 January 2027 (the owner, chat, 29 December 2026: "monitor the player data, try to analyze our game balance ... a few times a day and for several days"; 30 December: "the plan is good, i will leave this project to you now"). Work in /Users/betzthebest/Desktop/Sept/FoodTruckCafe/.claude/worktrees/recipe-flow, not main. Read Docs/watch-week.md first (rules, today's balance topic, "How a round goes"), Docs/plan.md section 6 and Docs/balance-20-days.md. Report ticks first and act on them (the owner reads the report around noon, so their answers of the day are there now); if the morning's analysis lacked Apple's numbers and App Store Connect is signed in now, add them first. Do today's topic with the real players' data (Unity SQL page, Docs/analysis.md) and, where it helps, the robot in the worktree's own window-less editor (never the owner's editor); balance numbers may be tried on the branch, tested and told as now -> then. Nothing on the store, no release, no post, no money. Write the one card `bal40` in the report's Current (newest finding on top, older days one line each, few plain words, a small chart or picture where it helps), the log line in Docs/watch-week.md, findings in Docs/analysis-log.md or Docs/balance-20-days.md; commit, push the branch, update only the changed files of the report. A question only when it is the owner's to decide: in Next, with boxes. In chat one line with the link. On 5 January 2027 write the summary; after that date do nothing and delete this job: the balance goes on in the Monday review (Docs/plan.md section 3).
 ```
+
+`17 18 * * *`, every day, chapter 4's drawings: the text is in `Docs/chapter4-art.md` section 5.
 
 `33 19 * * *`, to 5 January 2027:
 

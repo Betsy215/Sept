@@ -55,10 +55,9 @@ effects, detailed "AI Christmas illustration" decoration, soft grey blob shadows
   grid of states, light and shadow, "plain white background, wide white gaps, no words".
 - **Style paragraphs** for table and kitchen items, and words that help or hurt: `Store/brushes/STYLE.md` section
   "What to tell ChatGPT". Hurt: "watercolour" alone, "realistic", "3D", "isometric", "cartoon", any text in an image.
-- **How many a day** (both accounts are free; read 31 December 2026). ChatGPT: 2 pictures, sometimes 3, back 24 hours after the day's first one
-  (its help page names no number). Gemini: refills every 5 hours up to a weekly limit (`gemini.google.com/usage` shows both; support.google.com/gemini/answer/16275805);
-  a sitting gave 3 to 4 pictures in November, 10 on 8 December; on 28 November the week stood at 30 % after three full sittings, so about 4 a day
-  should last the week (an estimate). One sheet holds 12 small things (about 280 px each from ChatGPT, 200 px from Gemini) or 6 table items.
+- **How many a day** (both accounts are free; measured 31 December 2026). ChatGPT: 2 pictures, sometimes 3, back 24 hours after the day's first one
+  (its help page names no number). Gemini: about 12 pictures in one 5-hour refill; 8 pictures were 65 % of a refill and 3 % of the week (`gemini.google.com/usage` shows both).
+  One sheet holds 12 small things (about 280 px each from ChatGPT, 200 px from Gemini) or 6 table items. The daily work and the reference pictures: `Docs/chapter4-art.md`.
 - **ChatGPT** keeps a given shape. Typing right after an
   upload loses the text: wait, click the box, type. Pull a picture: `fetch(img.src, {credentials:'omit'})` → canvas →
   blob, a one-time click listener calls `navigator.clipboard.write`, one real click, then osascript
