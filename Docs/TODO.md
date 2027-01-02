@@ -23,7 +23,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 - [ ] **Chapter 4: concept art every evening** since 31 December 2026 (the owner: a coffee shop on a busy street, drinks made on the counter). Everything in `Docs/chapter4-art.md`; report section 8. Nothing is built, nothing on the map, until the owner starts it. (30 December: "for chapter 4 ,clear everthing for now".)
   The dropped cards (place on the map, the plan for the city morning, how coffees are made): `Docs/history/report_ch4_cards_dropped_2026-12-30.html`; art in `Store/chapter4_2026-12-27` and `Store/map_ch4_2026-12-27`.
 - [ ] **App Store event "Winter Cabin Cafe Opens"** (id 6851866704): **on the store** (`PUBLISHED`, seen on the public page in the US, UK and PH, 30 December 2026, 8:35 am PST), until 27 January 2027, 14:00 UTC. Look in the analysis whether it
-  brings visits. The nomination's text is approved (24 December) and waits for the next chapter's theme and month (`Store/event_2026-12-24`).
+  brings visits (1 January 2027: none shown yet). The nomination's text is approved (24 December) and waits for the next chapter's theme and month (`Store/event_2026-12-24`); a second one, for iPhone Duo, is drafted and waits on card `mk52`.
 - [ ] **Cabin decorations: the owner decides later** (24 December 2026: "don't ship in game yet. I still need to decide later"). In the shop since 2026.12.28: the snow globe and the winter dolls.
   Kept on the report's list then: S1 `c13_village`, S17 `g12_carousel`, W2 `c10_stockings`, W3 `c11_picture`, C1 `c06_cat`, C3 `c19_bunny`, C5 `g09_kitten`, all in
   `Store/cchapter_2026-12-24_deco/items` ("remove these", 27 December: off the report). The code (`CabinDecor`) stays; the eight as built: commit `37dc0eb9`.
@@ -68,7 +68,7 @@ removed (git history and `Docs/history/` keep the record; the list before this r
 - [ ] The locked star card Chef (20) says "Coming soon": what it does is the owner's to decide. (The Dining table, 20
   stars, is the cabin's second table since 23 December 2026.)
 - [ ] Marketing: a new store name, subtitle and keywords are proposed (29 December 2026, `Docs/watch-week.md` "Better search words"; the owner picks on card `mk44`, which holds all marketing for the next release, then a yes in chat, then a release); an Apple Search Ads test, short-video clips, cozy-game communities, a featuring request;
-  iPhone Duo screenshots before April 2027 (memory note `app-store-page-aso`).
+  iPhone Duo screenshots before April 2027, proposed for the next release (card `mk52`); try the game in Apple's Duo simulator first.
 
 ## Known issues, not fixed (owner's call)
 
