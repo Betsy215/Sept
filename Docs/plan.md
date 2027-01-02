@@ -226,7 +226,7 @@ The memories `handoff-xmas-release`, `standing-plan-until-chapter4`, `app-store-
 
 - Live: **2026.12.30 (1)** since 30 December, 9:22 pm PST, with both names and header E3. With Apple: **the icon-only test** (`eb546df4-470f-415b-b0b0-3673d9a4e30f`). The store event runs to 27 January 2027.
 - Open with the owner: (1) a yes typed in chat before `Desktop/Sept/To delete 2026-12-29` (48 GB) is deleted for good; (2) would they post short videos or a text
-  under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`); (4) chapter 4's drawings, cards `c4shop` and `c4d1` (`c4.*`). No release for now (their words above, section 3).
+  under their own name: asked again on 2 January with a finished draft; (3) card `mk49`: the finished set r39 and the video (`mk.mk49.good`); (4) chapter 4's drawings, cards `c4shop`, `c4d1` and `c4d2` (`c4.*`). No release for now (their words above, section 3).
 - The report: Next as above, Current empty, MVP two lines, Marketing: card `mk49`.
 - **On the branch, not in 2026.12.30** (30 December, 3:35 pm): chapter 1's days 4 to 7 get orders of four more slowly (`Docs/balance-20-days.md` Round 7). The owner ticked "Good, keep it" on 31 December; goes out with the next release, with the store pictures and video r39.
   Since 1 January also chapter 2's days 2 to 7 (Round 8), card `bal41` (`cur.bal41.ok`, `.no`, `.note`).

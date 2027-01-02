@@ -40,7 +40,15 @@ About 6:45 pm: ChatGPT's pictures come back 24 hours after the day's first one (
 6. Report, section 8: a card "Day n", numbered pictures, a tick under each, one note box. What is liked moves to one card "Liked so far"; the rest goes off the page.
 
 **What the limits really allow** (measured 31 December 2026): ChatGPT 3 pictures. Gemini: 8 pictures = 65 % of one 5-hour refill and 3 % of the week, so about 12 pictures a refill and
-far more a week than we need.
+far more a week than we need. 1 January 2027: 11 Gemini pictures = 96 % of a refill, 5 % of the week; ChatGPT 3 again, back 24 hours after the day's first (6:49 pm), so **start with Gemini, ChatGPT after**.
+
+**What works in the briefs** (1 January 2027):
+
+- Gemini: begin with **"Draw a picture: ..."** and keep it under about 200 words. "Please create an image" with a long text was answered with words only twice, with an error once, and hung once. Stop after four minutes, new chat.
+- Sheets of things: the reference is `ref/drinks.png` (ChatGPT's twelve drinks), not `ref/items.png`: Gemini then keeps the thick lines. Say "simple chunky rounded shapes with few details" and, for things with corners, "turned straight to us, never from a corner".
+- The same thing in several states: the reference is that one thing alone, large, on white (`ref/machine.png`, `ref/latte.png`).
+- Another light: send the finished picture back ("paint exactly the same ... only the light changes"); every line stays in its place.
+- ChatGPT: the copy button under the picture puts the PNG on the clipboard.
 
 ## 4. Day by day
 
@@ -63,13 +71,33 @@ My pick of the rooms: 1 (its heights match chapter 3's screen almost exactly; 2 
 
 **Liked by the owner:** nothing ticked yet.
 
+### Day 2, 1 January 2027 (`Store/chapter4_2027-01-01`), card `c4d2`, ticks `c4.d2.1` to `c4.d2.10`, note `c4.d2.note`
+
+No tick and no note since day 1 (the owner had not looked yet), so day 1 stays on the page whole and the pictures came from the "Next" list.
+
+| No. | Picture | By |
+| --- | --- | --- |
+| 1 | Attic room, a wide low window over roofs and street, blue counter; day and night | ChatGPT; Gemini |
+| 2 | Round corner shop, five tall panes, plum wall, red bench, curved counter with a brass rail | ChatGPT |
+| 3 | Day 1's street without snow, full of people, by day; the same by night | ChatGPT; Gemini |
+| 4 | Twelve more coffees: black, flat white, macchiato, Vienna; whipped (dalgona), cold brew, with sparkling water and lemon, iced mocha; pumpkin, rose, honey, lavender | Gemini |
+| 5 | Twelve milk pictures in the latte cup | Gemini |
+| 6 | The machine at rest, with cups, running, full, steaming milk; a green one with three handles as an upgrade | Gemini |
+| 7 | Eight empty cups, four glasses | Gemini |
+| 8 | Twelve breakfast things and cakes | Gemini |
+| 9 | Twelve things for the shelf and the counter (second try; the first was too thin-lined and seen from a corner: `gemini/shelf_first.png`) | Gemini |
+| 10 | Twelve people walking past, six to each side; too brown, ask for more colours | Gemini |
+
+My pick of the day: 1. Both rooms take the game's things at chapter 3's sizes; the counter starts lower than in day 1's rooms (69 % of the screen, not 63 %), so there is more floor and less counter.
+
 ### Next, if the owner says nothing else
 
-1. Twelve things for the wall shelf and the counter, as shop items of the chapter.
-2. Happy faces for the new customers they like (waiting and happy, same person).
-3. The street without snow, by day and by night, and people walking on it.
-4. Two more rooms, further away from chapter 3 (an upstairs room over the street; a narrow shop with a curved counter).
-5. Breakfast and cakes for the counter; cups in other shapes.
+1. Happy faces for the new customers they like (waiting and happy, same person).
+2. The people on the street again with more colours, and as far-away small figures.
+3. The six tables of day 1 in the room they like.
+4. The steps of the new coffees (four pictures each, like the latte's), first those the owner likes.
+5. The chapter on the map: the coffee shop as a level picture, the road to it.
+6. Day 1's round green room or day 2's attic in two more colours.
 
 ## 5. The job's text (`17 18 * * *`, every day; session-only, ends after 30 days)
 
